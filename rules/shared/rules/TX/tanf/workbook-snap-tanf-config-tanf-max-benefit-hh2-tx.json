@@ -9,33 +9,68 @@
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 17500,
+      "value": 33100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 11, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Texas Works Handbook C-111, Revision 25-4 (effective October 1, 2025)",
           "role": "sets",
-          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf"
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "Family size 2, Caretaker Cases Without Second Parent, Max Grant",
+          "quote": "Temporary Assistance for Needy Families (TANF) Budgetary Allowances (Oct. 1, 2025) ... | 2 | $369 | $92 | $188 | $650 | $163 | $331 |",
+          "quote_sha256": "875d3c6ef49f07072fe407c42c153213cdb49ef73aff6ebcbe30d2b22f7d573e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $175 is not in the Texas table. For 2 with one caretaker the maximum grant is $336 from October 1, 2026 and was $331 from October 1, 2025."
       },
       "title": "Texas TANF maximum benefit, household of 2",
-      "notes": "Texas does not use Broad-Based Cat-El. HHSC administers SNAP (Lone Star Card). TX TANF benefit levels are among the lowest nationally (17% FPL income limit per 1 Tex. Admin. Code Sec. 372.303). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $331/month maximum grant, caretaker without second parent (eff. Oct 1, 2025). Quote: \"Temporary Assistance for Needy Families (TANF) Budgetary Allowances (Oct. 1, 2025) ... 2 | $369 | $92 | $188 | $650 | $163 | $331 | $498 | $125** | $253\" (https://www.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf). Value left as loaded until Graham decides."
+      "notes": "Caretaker case without a second parent. Child-only cases get up to $188 and two-parent cases $253. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 33600,
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook C-111, Revision 26-4 (effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "Family size 2, Caretaker Cases Without Second Parent, Max Grant",
+          "quote": "Temporary Assistance for Needy Families (TANF) Budgetary Allowances Effective Oct. 1, 2026 ... | 2 | $369 | $92 | $191 | $650 | $163 | $336 |",
+          "quote_sha256": "c611914cadb36a28bbd2948211eaebf7864ef4bb132c8ae44997baf8217fcfa2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $175 is not in the Texas table. For 2 with one caretaker the maximum grant is $336 from October 1, 2026 and was $331 from October 1, 2025."
+      },
+      "title": "Texas TANF maximum benefit, household of 2",
+      "notes": "Caretaker case without a second parent. Child-only cases get up to $191 and two-parent cases $257. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_az_chip_income_200fpl"
   ],
-  "title": "Arizona KidsCare - CHIP Income Test (200% FPL federal floor; A.R.S. Sec. 36-2901)",
-  "statement": "Arizona KidsCare - CHIP Income Test (200% FPL federal floor; A.R.S. Sec. 36-2901)",
+  "title": "Arizona KidsCare - CHIP Income Test (225% FPL)",
+  "statement": "Arizona KidsCare - CHIP Income Test (225% FPL)",
   "program": "chip",
   "jurisdiction": "AZ",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                200,
+                225,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 36-2901; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
+          "citation": "AHCCCS Eligibility Requirements, February 1, 2026",
           "role": "sets",
-          "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf"
+          "url": "https://www.azahcccs.gov/Members/Downloads/EligibilityRequirements.pdf",
+          "locator": "KidsCare Children Under Age 19",
+          "quote": "225% FPL ... 1 $2,993.00 ... 2 $4,058.00 ... 3 $5,123.00 ... 4 $6,188.00",
+          "quote_sha256": "e8a0e92bfeecb8e3855de3e5b69fccbebe90c46a37dec56c1c509a38d5e1e351",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS, Fact Sheet: KidsCare Expansion & Parents as Paid Caregivers (updated 2/16/24)",
+          "role": "explains",
+          "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf",
+          "locator": "Effective Dates",
+          "quote": "may enroll beginning March 1, 2024",
+          "quote_sha256": "627f58b119b1c3f808b2437d720884c2ef79cb7a1d4a91c9dc237380fa662f8d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 200 percent. Arizona raised the KidsCare limit to 225 percent, with enrollment from March 1, 2024, and its February 2026 chart shows 225 percent."
       },
-      "title": "Arizona KidsCare - CHIP Income Test (200% FPL federal floor; A.R.S. Sec. 36-2901)",
-      "notes": "Arizona KidsCare (CHIP) covers children under 19 in households with income up to 200% of the Federal Poverty Level - equal to the federal floor (42 CFR Sec. 457.310). KidsCare was suspended 2010-2016 and reinstated at the federal floor via ACA. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 225% FPL (CMS approval Feb 16, 2024; enrollment from March 1, 2024). Quote: \"Arizona increased the KidsCare income eligibility limit to 225% of the federal poverty level (FPL), up from 200% FPL.\" (https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf). Value left as loaded until Graham decides."
+      "title": "Arizona KidsCare - CHIP Income Test (225% FPL)",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4); compare income after that deduction. The child must also be under 19, not eligible for Medicaid and without other health insurance. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 225 percent passes",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 299250
+      },
+      "expect": true
+    },
+    {
+      "name": "Income one cent over 225 percent fails",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 299251
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 130,
+      "value": 200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 31, column broadBasedCatElGrossLimit (no citation in the source row)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Louisiana | All households are eligible (notice) | SNAP asset limit3 | 200%",
+          "quote_sha256": "6b5400f7952e3f5277106f481270ad97b06695ab1e13b79d3e040182da863577",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 200 percent of poverty."
       },
       "title": "Louisiana bbce gross income limit pct",
-      "notes": "Louisiana does not use Broad-Based Cat-El (standard 130% FPL). DCFS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: LA operates BBCE with a 200% FPL gross income limit. Quote: \"Louisiana | All households are eligible (notice) | SNAP asset limit3 | 200%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

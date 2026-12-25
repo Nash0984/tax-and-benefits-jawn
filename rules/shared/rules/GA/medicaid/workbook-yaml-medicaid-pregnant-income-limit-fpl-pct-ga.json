@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "GA",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 211,
+      "value": 220,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "Georgia Medicaid Policy Manual 2184, Pregnant Women",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://pamms.dhs.ga.gov/dfcs/medicaid/2184",
+          "locator": "Requirements",
+          "quote": "Pregnant Women provides Medicaid to pregnant women who have Budget Group (BG) income at or below 220% of the Federal Poverty Level (FPL) and who meet all other eligibility requirements.",
+          "quote_sha256": "37ce7164b23f2a088659e209621724d0d9720ffd940f7d4b7ed3ccd1495427e2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 211 is the limit for Planning for Healthy Babies, a family planning program. The limit for pregnant women is 220 percent."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Georgia. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Pregnant Women Medicaid 220%; Pregnant Women CHIP N/A. Quote: \"Georgia | 205% | 149% | 133% | 247% | 220% | N/A | 28%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (225 percent with it)."
     }
   ],
   "origin": [

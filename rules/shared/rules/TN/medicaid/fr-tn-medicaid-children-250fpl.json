@@ -4,21 +4,26 @@
   "former_ids": [
     "fr_tn_medicaid_children_250fpl"
   ],
-  "title": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
-  "statement": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
+  "title": "Tennessee TennCare - Children Income Test (195% FPL under age 1, 142% ages 1-5, 133% ages 6-18)",
+  "statement": "Tennessee TennCare - Children Income Test (195% FPL under age 1, 142% ages 1-5, 133% ages 6-18)",
   "program": "medicaid",
   "jurisdiction": "TN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "age",
+      "unit": "count"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,23 +34,67 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "op": "mul",
+              "op": "lt",
               "args": [
-                100,
                 {
-                  "fact": "magiIncome"
-                }
+                  "fact": "age"
+                },
+                19
               ]
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                250,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "magi_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "age"
+                            },
+                            1
+                          ]
+                        },
+                        195,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "lt",
+                              "args": [
+                                {
+                                  "fact": "age"
+                                },
+                                6
+                              ]
+                            },
+                            142,
+                            133
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +103,67 @@
       },
       "legal_basis": [
         {
-          "citation": "Tenn. Code Ann. Sec. 71-5-101; TennCare Medicaid Plan Sec. 1902(a); 42 CFR 435.4",
+          "citation": "TennCare, Eligibility Categories, Children",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.tn.gov/tenncare/members-applicants/eligibility/categories.html",
+          "locator": "Children",
+          "quote": "Age 0 up to 1 (195% FPL) ... Ages 1 up to 6 (142% FPL) ... Ages 6 up to 19 (133% FPL)",
+          "quote_sha256": "b5b5258bd2e52a4310f7900a80004749d9f90901101198404c36f6dd42522a33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Tennessee",
+          "quote": "|Tennessee |195% |142% |133% |250% |195% |N/A |84%($) |No |",
+          "quote_sha256": "da4d524c843bdf644e75308f9a14371279362bc7d25e2b6ca2cba9eccd7e1991",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 250 percent limit belongs to CoverKids, the separate CHIP program, which fr-tn-chip-income-250fpl already tests. TennCare Medicaid covers children up to 195 percent under age 1, 142 percent at ages 1 to 5 and 133 percent at ages 6 to 18."
       },
-      "title": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
-      "notes": "Tennessee TennCare (Medicaid) for children: MAGI must not exceed 250% of the Federal Poverty Level. Tennessee has NOT expanded Medicaid under the ACA for adults. Children and pregnant women are covered at higher thresholds. This axiom covers the children category. The engine applies the 195% FPL limit for pregnant women via program logic. Integer cross-multiply per ADR-006: 100 x magiIncome <= 250 x federalPovertyLevel. Workbook source file: tn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Children's Medicaid: 195% (age 0-1), 142% (1-5), 133% (6-18); 250% is the separate CHIP (CoverKids) limit. Quote: \"|Tennessee |195% |142% |133% |250% |195% |N/A |84%($) |No |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Tennessee TennCare - Children Income Test (195% FPL under age 1, 142% ages 1-5, 133% ages 6-18)",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4); compare income after any deduction the child gets. Uninsured children who lose TennCare Medicaid can stay in TennCare Standard at up to 211 percent, which this rule does not test. Workbook source file: tn.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child of 10 at exactly 133 percent passes",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 133000,
+        "age": 10
+      },
+      "expect": true
+    },
+    {
+      "name": "Child of 10 one cent over 133 percent fails",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 133001,
+        "age": 10
+      },
+      "expect": false
+    },
+    {
+      "name": "Child of 5 at exactly 142 percent passes",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 142000,
+        "age": 5
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -1,0 +1,63 @@
+{
+  "format": "rule-record/1",
+  "id": "hud.fmr-two-bedroom-by-geo",
+  "title": "HUD FY2025 2-bedroom Small Area and Metro Fair Market Rent table",
+  "statement": "Versioned HUD FY2025 2-bedroom monthly Fair Market Rent in cents keyed by ZIP code (Small Area FMR), county FIPS, HUD metro area, state, and national baseline.",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "U.S. Department of Housing and Urban Development (HUD)",
+  "jurisdiction": "US",
+  "geoLevel": "zip",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "value": {
+        "zip": {
+          "19104": 182000,
+          "60601": 274000,
+          "10001": 369000
+        },
+        "county_fips": {
+          "42101": 175600,
+          "17031": 182900,
+          "36061": 292500
+        },
+        "metro_area": {
+          "METRO37980M37980": 175600,
+          "METRO16980M16980": 182900,
+          "METRO35620MM5600": 292500
+        },
+        "state": {
+          "PA": 124500,
+          "IL": 135200,
+          "NY": 189400
+        },
+        "US": 148800
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR § 888.113; HUD FY 2025 Small Area Fair Market Rents and Fair Market Rents",
+          "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Add cited HUD FY2025 2-bedroom SAFMR/FMR geographic lookup table across ZIP, county FIPS, metro area, state, and US"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/section-8-housing-choice-voucher/hud-fmr-two-bedroom-by-geo.json"
+    }
+  ]
+}

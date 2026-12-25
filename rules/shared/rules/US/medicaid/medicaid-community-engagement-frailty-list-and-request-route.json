@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid-community-engagement-frailty-list-and-request-route",
+  "title": "Medicaid medical frailty: the State list and a way to ask",
+  "description": "The State must keep a list of conditions that is auditable, justifiable and consistent with the five groups, revise it on a regular basis, and have reasonable processes for a person whose condition is not on the list to ask for consideration.",
+  "statement": "The State must keep a list of conditions that is auditable, justifiable and consistent with the five groups, revise it on a regular basis, and have reasonable processes for a person whose condition is not on the list to ask for consideration.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "stateHasConditionsList",
+      "unit": "bool"
+    },
+    {
+      "fact": "conditionsListIsAuditableAndConsistent",
+      "unit": "bool"
+    },
+    {
+      "fact": "stateRevisesListRegularly",
+      "unit": "bool"
+    },
+    {
+      "fact": "stateHasRequestForConsiderationProcess",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "stateHasConditionsList"
+            },
+            {
+              "fact": "conditionsListIsAuditableAndConsistent"
+            },
+            {
+              "fact": "stateRevisesListRegularly"
+            },
+            {
+              "fact": "stateHasRequestForConsiderationProcess"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)(ii)(A) to (C)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+          "locator": "42 CFR 435.554(c)(5)(ii)(A) to (C)",
+          "quote": "(ii) The State must develop a list of diseases, diagnoses, disorders, or other health conditions to identify individuals who meet the criteria in paragraphs (a)(5)(i)(A) through (E) of this section. (A) The list must be auditable, justifiable, and consistent with the definitions established in paragraphs (a)(5)(i)(A) through (E) of this section. (B) The State must revise this list on a regular basis to add or remove diseases, diagnoses, disorders, or health conditions based on the State's experience applying this exclusion. (C) If an individual does not have a disease, diagnosis, disorder, or health condition on this list, the State must have reasonable processes and criteria in place for such individual to request consideration for the exclusion for individuals who are medically frail or otherwise have special medical needs.",
+          "quote_sha256": "74e9ccc069524914a61434d459f426b40e91dfe6a786e3d6ec6e72a85c809d9c",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "5ec77b48ae1373f15bd9b02ca9a4d428f07bee842aadc48447f2f7f711ec956c",
+          "role_note": "The duties the State has when it uses a list."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "at": "2026-12-11",
+        "reason": "Records the State duties in 42 CFR 435.554(c)(5)(ii). The result is true when the State meets all of them.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "2fcfccff64d3689e03f4eaef24d9d19470374a6d2acde9815d3308a2f5b7e9ee"
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "a State with a list but no way to ask does not meet the rule",
+      "on": "2026-12-11",
+      "facts": {
+        "stateHasConditionsList": true,
+        "conditionsListIsAuditableAndConsistent": true,
+        "stateRevisesListRegularly": true,
+        "stateHasRequestForConsiderationProcess": false
+      },
+      "expect": false
+    },
+    {
+      "name": "a State that meets all four duties",
+      "on": "2026-12-11",
+      "facts": {
+        "stateHasConditionsList": true,
+        "conditionsListIsAuditableAndConsistent": true,
+        "stateRevisesListRegularly": true,
+        "stateHasRequestForConsiderationProcess": true
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-community-engagement-frailty-list-and-request-route.json",
+      "locator": "Written 2026-12-11 from the official texts for the medical exemption form checker on grahamoneill.com and appliedpolicysystems.com"
+    }
+  ]
+}

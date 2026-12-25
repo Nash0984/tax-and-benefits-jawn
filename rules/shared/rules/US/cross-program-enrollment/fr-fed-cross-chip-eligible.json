@@ -9,24 +9,25 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "childrenUnder19",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "chipEligible",
-      "unit": "see facts.json"
+      "fact": "chip_eligible",
+      "unit": "bool"
     },
     {
       "fact": "chipFplThresholdPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "percentOfFpl",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -40,7 +41,7 @@
           "op": "eq",
           "args": [
             {
-              "fact": "chipEligible"
+              "fact": "chip_eligible"
             },
             {
               "op": "and",
@@ -80,7 +81,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

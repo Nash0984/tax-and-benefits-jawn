@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ny_tanf_income_38fpl"
   ],
-  "title": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
-  "statement": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
+  "title": "New York Family Assistance - Needs Test: Net Income Below the Standard of Need (NY SSL Sec. 131-a; OTDA 22-ADM-11)",
+  "statement": "New York Family Assistance - Needs Test: Net Income Below the Standard of Need (NY SSL Sec. 131-a; OTDA 22-ADM-11)",
   "program": "tanf",
   "jurisdiction": "NY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,47 +30,68 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "countable_income"
             },
             {
-              "op": "mul",
-              "args": [
-                38,
-                {
-                  "fact": "federalPovertyLevel"
-                }
-              ]
+              "fact": "tanfPaymentStandard"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "NY SSL Secs. 349-358; 18 NYCRR Sec. 370; NY OTDA FY2025 Payment Standard Table; 45 CFR 260.30",
+          "citation": "OTDA 22-ADM-11, Elimination of the Gross Income Test and Poverty Level Income Test (effective October 1, 2022)",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf"
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf",
+          "locator": "Elimination of the Gross Income Test and Poverty Level Income Test",
+          "quote": "ABEL will only perform the Needs Test in determining income eligibility for PA.\nFor recipients, net income cannot equal or exceed the PA standard of need after deducting the 50%\nEID and then the $150 work expense disregard. If net income equals or exceeds the PA standard of\nneed, the recipient is ineligible.",
+          "quote_sha256": "ffe2c209e9786daaee5a7d604289bd6414ab3e7776047f5278f2e786a7a975e7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Social Services Law 131-a(2)(b)",
+          "role": "explains",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
+          "locator": "Subdivision 2, paragraph (b)",
+          "quote": "In addition to the above, the standard of need shall include amounts for shelter and fuel for heating, amounts for home energy payments (including amounts for supplemental home energy grants)",
+          "quote_sha256": "7f58fefedcd78e3288e809d306481a698d8d1e6722430d5765de58615755e616",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York has no gross income test: it ended October 1, 2022, and no 38 percent figure exists. Net income must be below the district standard of need."
       },
-      "title": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
-      "notes": "New York Family Assistance income ceiling: gross monthly income must not exceed the NY OTDA-published payment standard, which for the \"Rest of State\" (upstate social services districts, excluding NYC) is approximately $789/month for a household of 3 (NY OTDA FY2025 payment standard table). This corresponds to approximately 38% of the Federal Poverty Level for a household of 3 ($2,072/month at 100% FPL for a 3-person household in 2025). NY Family Assistance grants are differential payments: benefit = payment_standard - income. Income at or above the payment standard produces zero benefit and categorical ineligibility. DB-backed at runtime (ADR-010 fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 38 x federalPovertyLevel. Workbook source file: ny.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NY eliminated the gross income test effective Oct 1, 2022 (22-ADM-11). Eligibility is net income vs the county standard of need, which varies by county (e.g. Albany $698/month for 3 per OTDA TA FAQ).. Quote: \"Eliminate the Gross Income Test (GIT) and the Poverty Level Income Test (PLT);\" (https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf). Value left as loaded until Graham decides."
+      "title": "New York Family Assistance - Needs Test: Net Income Below the Standard of Need (NY SSL Sec. 131-a; OTDA 22-ADM-11)",
+      "notes": "tanfPaymentStandard is the standard of need for the household and its social services district, including its shelter allowance. countable_income is net income after the earned income disregard (recipients, and applicants off assistance no more than four months) and the $150 work expense disregard. The disregard percent changes every June (65 percent from June 1, 2026). Workbook source file: ny.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One cent below the standard of need passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 78899,
+        "tanfPaymentStandard": 78900
+      },
+      "expect": true
+    },
+    {
+      "name": "Equal to the standard of need fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 78900,
+        "tanfPaymentStandard": 78900
+      },
+      "expect": false
     }
   ],
   "origin": [

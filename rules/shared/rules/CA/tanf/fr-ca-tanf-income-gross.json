@@ -4,21 +4,38 @@
   "former_ids": [
     "fr_ca_tanf_income_gross"
   ],
-  "title": "California CalWORKs - Gross Income Test Against Payment Standard (Welf. & Inst. Code Sec. 11450)",
-  "statement": "California CalWORKs - Gross Income Test Against Payment Standard (Welf. & Inst. Code Sec. 11450)",
+  "title": "California CalWORKs - Applicant Income Test: Income After $450 Per Worker Under the MBSAC, and Countable Income Under the Maximum Aid Payment (Welf. & Inst. Code 11450.12)",
+  "statement": "California CalWORKs - Applicant Income Test: Income After $450 Per Worker Under the MBSAC, and Countable Income Under the Maximum Aid Payment (Welf. & Inst. Code 11450.12)",
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "monthlyEarnedIncome",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_need_standard",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,35 +46,114 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "lt",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "gross_monthly_income"
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            45000,
+                            {
+                              "fact": "tanf_employed_members"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_need_standard"
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "countable_income"
+                },
+                {
+                  "fact": "tanfPaymentStandard"
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Welf. & Inst. Code Sec. 11450; CDSS ACIN I-68-22; MPP Sec. 44-315; 45 CFR 260.30",
+          "citation": "Cal. Welf. & Inst. Code 11450.12(a)(1)",
           "role": "sets",
-          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11450.12."
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11450.12.",
+          "locator": "(a)(1)",
+          "quote": "An applicant family shall not be eligible for aid under this chapter unless the family’s income, exclusive of the first four hundred fifty dollars ($450) of earned income for each employed person, is less than the minimum basic standard of adequate care, as specified in Section 11452.",
+          "quote_sha256": "5141a77b110843ce5a31ff79ed3afb821c1a395605d6b088ed45b90ade4fa725",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11450.12(b)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11450.12.",
+          "locator": "(b)",
+          "quote": "equals or exceeds the maximum aid payment specified in Section 11450.",
+          "quote_sha256": "8ab735387baa3f93c080adc51e019e6223798703f22d8e16d74da5ab5f9af226",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The applicant limit is the MBSAC after $450 per worker is excluded, and countable income must be under the Maximum Aid Payment. The rule compared all gross income with one standard and let income equal to it pass."
       },
-      "title": "California CalWORKs - Gross Income Test Against Payment Standard (Welf. & Inst. Code Sec. 11450)",
-      "notes": "California CalWORKs gross monthly income (before disregards) must not exceed the Minimum Basic Standard of Adequate Care (MBSAC) plus any earned-income supplement for the household size, stored as tanfPaymentStandard in tanf_income_limits (jurisdictionCode=CA). Amounts are source-cited from CDSS ACIN I-68-22 (FY2026 CalWORKs payment standard table). The effective income ceiling corresponds to approximately 55% FPL for a 3-person household. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Applicant income after excluding the first $450 of earnings per employed person must be less than (not equal to) MBSAC; income less exempt income must be below the maximum aid payment; recipients use the income reporting threshold.. Quote: \"(a) (1) An applicant family shall not be eligible for aid under this chapter unless the family's income, exclusive of the first four hundred fifty dollars ($450) of earned income for each employed person, is less than the minimum basic standard of adequate care, as specified in Section 11452. ... (b\" (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11450.12.). Value left as loaded until Graham decides."
+      "title": "California CalWORKs - Applicant Income Test: Income After $450 Per Worker Under the MBSAC, and Countable Income Under the Maximum Aid Payment (Welf. & Inst. Code 11450.12)",
+      "notes": "Applicant test. tanf_need_standard is the Minimum Basic Standard of Adequate Care (MBSAC) for the unit's size and region, and tanfPaymentStandard is the Maximum Aid Payment. countable_income is income after the disability and earned income exemptions of 11451.5. Families already on aid are tested against the income reporting threshold (11450.12(c)). If one worker earns under $450, exclude only what that worker earns. Workbook source file: ca.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Unit of 3, Region 1, one worker earning $2,409.99: under $1,960 after $450, passes",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 240999,
+        "monthlyEarnedIncome": 240999,
+        "tanf_employed_members": 1,
+        "tanf_need_standard": 196000,
+        "countable_income": 90500,
+        "tanfPaymentStandard": 119600
+      },
+      "expect": true
+    },
+    {
+      "name": "Same unit earning $2,410: equals the MBSAC after $450, fails",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 241000,
+        "monthlyEarnedIncome": 241000,
+        "tanf_employed_members": 1,
+        "tanf_need_standard": 196000,
+        "countable_income": 90500,
+        "tanfPaymentStandard": 119600
+      },
+      "expect": false
     }
   ],
   "origin": [

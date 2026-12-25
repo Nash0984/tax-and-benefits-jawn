@@ -10,16 +10,17 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "inputs": [
     {
       "fact": "v.allotments_issued_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.state_payment_error_rate_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -48,7 +49,7 @@
                           "fact": "v.state_payment_error_rate_pct"
                         },
                         {
-                          "ref": "snap.qc.liability.base_error_rate_pct"
+                          "ref": "snap.qc.liability.base-error-rate-pct"
                         }
                       ]
                     },
@@ -59,7 +60,7 @@
                   "op": "mul",
                   "args": [
                     {
-                      "ref": "snap.qc.liability.multiplier_pct"
+                      "ref": "snap.qc.liability.multiplier-pct"
                     },
                     0.01
                   ]
@@ -90,7 +91,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

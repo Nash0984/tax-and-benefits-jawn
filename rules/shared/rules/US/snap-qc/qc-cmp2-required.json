@@ -11,20 +11,21 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tol",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tol_known",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -47,7 +48,7 @@
               "op": "gt",
               "args": [
                 {
-                  "ref": "qc.cmp1_diff"
+                  "ref": "qc.cmp1-diff"
                 },
                 {
                   "fact": "tol"
@@ -78,7 +79,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },

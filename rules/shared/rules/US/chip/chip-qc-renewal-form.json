@@ -1,29 +1,27 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.form",
-  "former_ids": [
-    "chip.qc.renewal.form"
-  ],
   "title": "Separate CHIP renewal form and response window",
   "statement": "Separate CHIP renewal form and response window",
   "program": "chip",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "closed_before_due",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "prepopulated",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "response_days",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [
@@ -93,7 +91,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.az_tanf_income_gross"
   ],
-  "title": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size per AZ DES EMPOWER program standards.",
-  "statement": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size per AZ DES EMPOWER program standards.",
+  "title": "Arizona Cash Assistance: countable income must not exceed the payment standard for the assistance unit.",
+  "statement": "Arizona Cash Assistance: countable income must not exceed the payment standard for the assistance unit.",
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_az_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -42,7 +43,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
                       "fact": "tanfPaymentStandard"
@@ -59,25 +60,58 @@
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 46-292; 45 CFR 260.30",
+          "citation": "Arizona DES, Cash Assistance (CA) Income Eligibility Guidelines",
           "role": "sets",
           "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines",
+          "locator": "payment standards",
           "quote": "When it is determined that a family is needy, the countable income of the assistance unit residing in the family may not exceed the applicable payment standard in order for the assistance unit to be eligible for Cash Assistance.",
-          "quote_sha256": "983a79e04062c7c375556cbbe245bc4677781ac822e3096e6bf631534a421cbb"
+          "quote_sha256": "983a79e04062c7c375556cbbe245bc4677781ac822e3096e6bf631534a421cbb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test uses countable income after the disregards, not gross income. The payment standard is the right limit."
       },
-      "title": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size per AZ DES EMPOWER program standards.",
-      "notes": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size per AZ DES EMPOWER program standards. Decides: tanf_az_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Arizona Cash Assistance: countable income must not exceed the payment standard for the assistance unit.",
+      "notes": "The family must also pass the needy family test (100 percent of the poverty level, or 130 percent for a non-parent relative asking only for the child), held by fr-az-tanf-income-46fpl as corrected. Every payment standard is below that limit. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income equal to the standard, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 34700,
+        "tanfPaymentStandard": 34700,
+        "tanf_az_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income equal to the standard, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 34700,
+        "tanfPaymentStandard": 34700,
+        "tanf_az_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Countable income one cent over the standard, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 34701,
+        "tanfPaymentStandard": 34700,
+        "tanf_az_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

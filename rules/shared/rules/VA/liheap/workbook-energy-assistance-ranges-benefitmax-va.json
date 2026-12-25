@@ -9,33 +9,68 @@
   "program": "liheap",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 70300,
+      "value": 55308,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 6, column value (no citation in the source row)",
+          "citation": "VA LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/tables/benefits.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/VA_Plan_2027.pdf",
+          "locator": "Section 2, benefit determination",
+          "quote": "For FFY2026, the maximum benefit level was $553.08. The minimum benefit level was $173.82.",
+          "quote_sha256": "60072493ddcb4b0322a4aa4041a473f49cfb6538a406e001201e5adb828793ef",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$703 was the FFY 2024 maximum ($703.90), and the $634 in the note was the FFY 2025 maximum. The FFY 2027 plan reports the actual FFY 2026 amounts: $173.82 to $553.08."
       },
       "title": "VA energy assistance benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $634 heating maximum. Quote: \"| Virginia | $181 | $634 | $50 | $700 | $4,200 | $0 | $0 |\" (https://liheapch.acf.gov/tables/benefits.htm). Value left as loaded until Graham decides."
+      "notes": "The largest heating benefit Virginia paid for FFY 2026, set in the December 2025 calculation. Workbook source file: rulesEngineAdapter.service.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 55300,
+      "legal_basis": [
+        {
+          "citation": "VA LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/VA_Plan_2027.pdf",
+          "locator": "Section 2, item 2.6",
+          "quote": "2.6 Describe estimated benefit levels for the fiscal year for which this plan applies. ... Minimum Benefit $174 Maximum Benefit $553",
+          "quote_sha256": "7a29d7110ab68e58ff85021027041eb25d6847bb3f29304e714414459e2c23ec",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$703 was the FFY 2024 maximum ($703.90), and the $634 in the note was the FFY 2025 maximum. The FFY 2027 plan reports the actual FFY 2026 amounts: $173.82 to $553.08."
+      },
+      "title": "VA energy assistance benefitMax",
+      "notes": "Virginia's estimate of the largest FFY 2027 heating benefit. The actual figure is set each December, and it was not posted on 2026-12-25. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

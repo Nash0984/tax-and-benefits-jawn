@@ -9,16 +9,21 @@
   "program": "medicaid",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "medicaid_pa_continuous_eligible",
-      "unit": "see facts.json"
+      "fact": "age",
+      "unit": "count"
     },
     {
       "fact": "months_since_enrollment",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "medicaid_pa_continuous_eligible",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -35,12 +40,26 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "months_since_enrollment"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
                     },
-                    12
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "months_since_enrollment"
+                        },
+                        12
+                      ]
+                    }
                   ]
                 }
               ]
@@ -53,25 +72,67 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 141.21; 42 CFR 435.926",
+          "citation": "42 CFR 435.926(b)(1) and (c)(1)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-435.926",
-          "quote": "(b) The agency must provide continuous eligibility ... for an individual who is: (1) Under age 19 ... (c)(1) The length of the continuous eligibility period is 12 months.",
-          "quote_sha256": "35972fd7b4ad173b19b91e9593e7eb5c8f2ae8bd5f9903bb28eb1ef71db6c99c"
+          "locator": "Paragraphs (b)(1) and (c)(1)",
+          "quote": "The agency must provide continuous eligibility for the period specified in paragraph (c) of this section for an individual who is: (1) Under age 19; and ... (1) The length of the continuous eligibility period is 12 months.",
+          "quote_sha256": "c0e97768e08f81d0430b1dd312e2e2e2340e288f79e1637a7422e4c08779944c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medicaid State Plan Amendment PA-24-0005, effective January 1, 2024",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/2023-medicaid-state-plan/SPA-24-0005.pdf",
+          "locator": "Approval letter",
+          "quote": "amendment provides 12 months of continuous Medicaid eligibility for children under age 19.",
+          "quote_sha256": "1e4e813899dd87717bd4ba2fa23633cf9e641f1ea85d4bd34eae44169e03f178",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule had no age test, so it also covered adults. Twelve months of continuous eligibility is for children under 19."
       },
       "title": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes",
-      "notes": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes Decides: medicaid_pa_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "CMS approved a longer period for children under 6 on November 14, 2024, but the agency page read on this date gives no start date for it. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 18, month 12, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 18,
+        "months_since_enrollment": 12,
+        "medicaid_pa_continuous_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Age 18, month 12, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 18,
+        "months_since_enrollment": 12,
+        "medicaid_pa_continuous_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Age 19, month 6, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 19,
+        "months_since_enrollment": 6,
+        "medicaid_pa_continuous_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

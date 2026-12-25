@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid-community-engagement-good-faith-exemption-duration",
+  "title": "Medicaid community engagement: good faith effort exemption length",
+  "description": "CMS may exempt a State that shows a good faith effort to comply. An initial exemption lasts no more than 6 months, CMS may extend it while the State keeps showing good faith effort, and no exemption lasts past 2028-12-31.",
+  "statement": "CMS may exempt a State that shows a good faith effort to comply. An initial exemption lasts no more than 6 months, CMS may extend it while the State keeps showing good faith effort, and no exemption lasts past 2028-12-31.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "status": "active",
+      "value": {
+        "initial_exemption_max_months": 6,
+        "extension_allowed_while_state_shows_good_faith_effort": true,
+        "expires_no_later_than": "2028-12-31"
+      },
+      "legal_basis": [
+        {
+          "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(11)(A) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(A))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "sec. 71119(a), new section 1902(xx)(11)(A) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(A))",
+          "quote": "Subject to subparagraph (C), the Secretary may exempt a State from compliance with the requirements of this subsection if-- (i) the State submits to the Secretary a request for such exemption, made in such form and at such time as the Secretary may require, and including the information specified in subparagraph (B); and (ii) the Secretary determines that based on such request, the State is demonstrating a good faith effort to comply with the requirements of this subsection.",
+          "quote_sha256": "10c067c37d61c3bd53434c8665de574e30f6b5dd88b5c89c0eb788ed29278b88",
+          "document_type": "Statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "84000b07c382db50ead04ce65b70983e2dcd699a931d80cd3d2edac584e9004d",
+          "role_note": "Lets the Secretary exempt a State that shows a good faith effort to comply."
+        },
+        {
+          "citation": "P.L. 119-21, sec. 71119(a), new section 1902(xx)(11)(C)(i) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(C)(i))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "sec. 71119(a), new section 1902(xx)(11)(C)(i) of the Social Security Act (42 U.S.C. 1396a(xx)(11)(C)(i))",
+          "quote": "An exemption granted under subparagraph (A) shall expire not later than December 31, 2028, and may not be renewed beyond such date.",
+          "quote_sha256": "7d45e1064676f89f32526a931d875435b5f7d2d3e31db9bc67eaa1e1b0d8863e",
+          "document_type": "Statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "84000b07c382db50ead04ce65b70983e2dcd699a931d80cd3d2edac584e9004d",
+          "role_note": "Sets the end date of any exemption."
+        },
+        {
+          "citation": "42 CFR 435.560 (eCFR, up to date as of 2026-12-02), 42 CFR 435.560(c) and (c)(1)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.560",
+          "locator": "42 CFR 435.560(c) and (c)(1)",
+          "quote": "(c) Duration of exemption. An exemption granted under paragraph (a) of this section shall expire no later than December 31, 2028, and may not be renewed beyond such date. (1) CMS will approve initial good faith effort exemptions for a period not to exceed 6 months.",
+          "quote_sha256": "831d94cabadbc2f3e654043cc8f6eeaa6cf0aaeef9ff8c75eddf030315fc64bd",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "4554e87bf052975d6c541267b6851993b3f49a4cfbd65f5325afefc9be10a740",
+          "role_note": "Sets the 6 month initial period."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "at": "2026-12-11",
+        "reason": "Records the length limits of 42 CFR 435.560(c) from the section's effective date.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "2fcfccff64d3689e03f4eaef24d9d19470374a6d2acde9815d3308a2f5b7e9ee"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-community-engagement-good-faith-exemption-duration.json",
+      "locator": "Written 2026-12-11 from the official texts for the medical exemption form checker on grahamoneill.com and appliedpolicysystems.com"
+    }
+  ]
+}

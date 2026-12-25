@@ -10,12 +10,13 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-25"
+        "from": "2018-01-01"
       },
       "status": "active",
       "value": 50000,
@@ -26,17 +27,25 @@
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
           "quote": "(A) In general: The credit determined under subsection (a) (after the application of paragraph (2)) shall be increased by $500 for each dependent of the taxpayer (as defined in section 152) other than a qualifying child described in subsection (c).",
           "quote_sha256": "2f3e675ca5f03d23b6d8c9dd8d719069393759f90407f1ecad8df92a47340c34"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(1), as amended by Pub. L. 119-21, sec. 70104(a)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/24",
+          "locator": "24(h)(1)",
+          "quote": "In the case of a taxable year beginning after December 31, 2017, this section shall be applied as provided in paragraphs (2) through (7).",
+          "quote_sha256": "ba3e169e798a5ba9ed47c60fd78215632d2a144de72ede6663f6d637dd7739fd",
+          "retrieved_at": "2026-12-12"
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2026-10-25, the import date, to 2018-01-01. Section 24(h) applies to taxable years beginning after December 31, 2017, and Pub. L. 119-21 removed its end date."
       },
       "title": "Credit for other dependents (nonrefundable)",
       "notes": "Includes qualifying children denied the CTC for lack of SSN. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."

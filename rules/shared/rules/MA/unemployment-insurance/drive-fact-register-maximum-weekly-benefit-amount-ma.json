@@ -9,16 +9,17 @@
   "program": "unemployment-insurance",
   "jurisdiction": "MA",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "person",
+  "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2025-07-01",
+        "to": "2026-06-30"
       },
       "status": "active",
-      "value": "July 2026: $1,105 (no cap on DA); July 2025: $1,051 (no cap on DA)",
+      "value": 105100,
       "legal_basis": [
         {
           "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
@@ -29,17 +30,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $60 (no cap on DA). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: $1,051 (no cap on DA). Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $60 (no cap on DA). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 110500,
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "EFFECTIVE JULY 2026 ... MA ... $60 (no cap on DA) $1,105 (no cap on DA) ... [July 2025 edition: MA ... $60 (no cap on DA) $1,051 (no cap on DA)]",
+          "quote_sha256": "ef69b43ca61b03fca60f6e102549c5e4fb3723f45314cd547cdc43e33d941336"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+      },
+      "title": "Maximum weekly benefit amount",
+      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: $1,105 (no cap on DA). Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $60 (no cap on DA). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "origin": [

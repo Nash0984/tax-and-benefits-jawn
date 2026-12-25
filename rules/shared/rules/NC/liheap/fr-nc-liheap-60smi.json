@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_nc_liheap_60smi"
   ],
-  "title": "NC LIEAP Income Test - 60% State Median Income (NC DHHS LIEAP State Plan CY2025; NCGS Sec. 108A-55.1)",
-  "statement": "NC LIEAP Income Test - 60% State Median Income (NC DHHS LIEAP State Plan CY2025; NCGS Sec. 108A-55.1)",
+  "title": "NC LIEAP Income Test - 130% FPL (150% With a Member 60 or Older or Disabled)",
+  "statement": "NC LIEAP Income Test - 130% FPL (150% With a Member 60 or Older or Disabled)",
   "program": "liheap",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_elderly_member",
+      "unit": "bool"
+    },
+    {
+      "fact": "has_disabled_member",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -29,23 +38,67 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    130,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                60,
                 {
-                  "fact": "smiMonthlyCents"
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_elderly_member"
+                    },
+                    {
+                      "fact": "has_disabled_member"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        150,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +107,90 @@
       },
       "legal_basis": [
         {
-          "citation": "NC DHHS LIEAP State Plan CY2025; NCGS Sec. 108A-55.1; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "NC LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/NC_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "the special population group (60+ or older or a disabled individual) is evaluated on a 150% FPL vs non-special population households with no members 60+ or older or a disabled individual, which are evaluated on a 130% FPL for the heating program.",
+          "quote_sha256": "cdfc0fdd6a5b0b041c1247d4f947c046a53ba4fef1090434fe2610938783c2f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NC LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/NC_Plan_2026.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "the special population group (60+ older and disabled) is evaluated on a 150% FPL vs non-special population households with no members 60+ or older and disabled, which are evaluated on a 130% FPL for the heating program.",
+          "quote_sha256": "488bd49edad6b0c56b7f22d78cbd41018bc13f4eaba8883c6affdca3081d99ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | North Carolina i | 130 FPG | | 150 FPG | 200 FPG |",
+          "quote_sha256": "6814dc50e205b93858c65793e2517dbe90429779412142e172fdf13b199e76b9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 60 percent of State median income. North Carolina uses the poverty guideline: 130 percent for heating, or 150 percent with a member 60 or older or disabled."
       },
-      "title": "NC LIEAP Income Test - 60% State Median Income (NC DHHS LIEAP State Plan CY2025; NCGS Sec. 108A-55.1)",
-      "notes": "North Carolina Low-Income Energy Assistance Program (LIEAP/LIHEAP): household gross monthly income must not exceed 60% of the CY2025 North Carolina State Median Income (SMI) for the household size. NC DHHS adopted the 60% SMI alternative per NC DHHS LIEAP State Plan CY2025 and NCGS Sec. 108A-55.1, consistent with 42 U.S.C. Sec. 8624(b)(2). Note: North Carolina calls the program LIEAP (not LIHEAP). County DSS offices administer; both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Heat 130% FPG; crisis 150% FPG (FY 2027 State Model Plan). Quote: \"The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... North Carolina i | 130 FPG | | 150 FPG | 200 FPG |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "title": "NC LIEAP Income Test - 130% FPL (150% With a Member 60 or Older or Disabled)",
+      "notes": "Heating (LIEAP): 130 percent of the poverty guideline, or 150 percent when a member is 60 or older or disabled. An elderly member here means age 60 or older. Crisis help uses 150 percent for all. Monthly figures in cents. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person under 60, not disabled, at $1,729.00 a month",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 172900,
+        "federal_poverty_level": 133000,
+        "has_elderly_member": false,
+        "has_disabled_member": false
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person under 60, not disabled, one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 172901,
+        "federal_poverty_level": 133000,
+        "has_elderly_member": false,
+        "has_disabled_member": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Member 60 or older at $1,995.00 a month",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 199500,
+        "federal_poverty_level": 133000,
+        "has_elderly_member": true,
+        "has_disabled_member": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Disabled member one cent over 150 percent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 199501,
+        "federal_poverty_level": 133000,
+        "has_elderly_member": false,
+        "has_disabled_member": true
+      },
+      "expect": false
     }
   ],
   "origin": [

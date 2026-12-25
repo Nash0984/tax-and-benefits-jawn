@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,24 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 70,
+      "value": 85,
       "legal_basis": [
         {
-          "citation": "Cal. Welf. & Inst. Code Sec. 10271; CA CDSS CCDF State Plan FY2024-2025; 45 CFR 98.20",
-          "role": "sets"
+          "citation": "Cal. Welf. & Inst. Code Sec. 10271.5(a)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article&chapter=10.&division=9.&lawCode=WIC&part=1.8.&title",
+          "locator": "Sec. 10271.5(a)",
+          "quote": "For purposes of establishing initial income eligibility for services under this chapter, “income eligible” means that a family’s adjusted monthly income is at or below 85 percent of the state median income, adjusted for family size, as specified in subdivision (c).",
+          "quote_sha256": "615571eff90e4e2c1cc354e0ea93907b2a5d7f41cb831f1e369a859cecce8cf4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS Child Care Bulletin 26-17 (June 29, 2026)",
+          "role": "explains",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/CCBs/2026/CCB_26-17.pdf",
+          "locator": "note under the FY 2026-27 income ceilings",
+          "quote": "For purposes of determining initial and ongoing income eligibility, WIC Section 10271.5 defines “income eligible” as when a family’s adjusted monthly income is at or below 85 percent of the SMI, adjusted for family size.",
+          "quote_sha256": "961fc91f7368dfba0fe90ea5822efa48c7e99117d1011e8f6b2107f77037fbee",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 70% of state median income. California law sets 85% for both initial and ongoing eligibility."
       },
       "title": "CA Child care assistance (CCDF) income limit (% of SMI)",
-      "notes": "notes: California CCDF uses 70% SMI. Comprehensive activity requirement. Multiple child care delivery systems (Alternative Payment, direct-contracted).. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 85 percent. Quote: \"(a) For purposes of establishing initial income eligibility for services under this chapter, \"income eligible\" means that a family's adjusted monthly income is at or below 85 percent of the state median income, adjusted for family size, as specified in subdivision (c).\" (http://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article&chapter=10.&division=9.&lawCode=WIC&part=1.8.&title). Value left as loaded until Graham decides."
+      "notes": "California uses adjusted monthly income and its own state median income table, reset each July 1. The same 85% applies at application and while enrolled. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

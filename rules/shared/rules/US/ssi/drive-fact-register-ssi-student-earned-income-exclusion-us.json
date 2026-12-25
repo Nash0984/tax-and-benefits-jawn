@@ -10,37 +10,65 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $2,410 a month, $9,730 a year; 2027: $2,500 a month, $10,080 a year",
+      "value": 241000,
       "legal_basis": [
         {
-          "citation": "FR Doc. 2026-21796; FR Doc. 2025-19763",
+          "citation": "FR Doc. 2025-19763",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "The maximum amount of such income that we may exclude in 2026 is $2,410 per month, but not more than $9,730 in all of 2026. ... the maximum amount of the income exclusion applicable to a student in 2027 is $2,500 per month, but not more than $10,080 in all of 2027.",
-          "quote_sha256": "12635fd5e26daec0bf514878e04e3413188c0a820e9203dad012821ef1aef454"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Therefore, the maximum amount of the income exclusion applicable to a student in 2026 is $2,410 per month, but not more than $9,730 in all of 2026.",
+          "quote_sha256": "5ed91b9f2cdb774ef3d9ebf89022b44d7b890174adc9f509f77973f83c4a731a"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "SSI student earned income exclusion",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices for 2027 and 2026."
+      "notes": "The yearly cap is $9,730. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices for 2027 and 2026."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 250000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Act will be $2,500 per month in 2027, but not more than $10,080 for all of 2027.",
+          "quote_sha256": "6f8e24b03a8a62a33915b10e49d37c847bb88a06a2a6ad04c84101b804abb9c3"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "SSI student earned income exclusion",
+      "notes": "The yearly cap is $10,080. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices for 2027 and 2026."
     }
   ],
   "origin": [

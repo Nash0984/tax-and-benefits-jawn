@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.sixty-percent-of-state-median-income.pa",
+  "title": "LIHEAP 60 percent of State median income by household size, Pennsylvania, FY2027",
+  "statement": "For LIHEAP in federal fiscal year 2027, 60 percent of Pennsylvania's median income is $40,460 a year for one person, $77,809 for four and $116,713 for twelve (the State median income for a 4-person family is $129,682).",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families, Office of Community Services",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "1": 4046000,
+        "2": 5291000,
+        "3": 6535900,
+        "4": 7780900,
+        "5": 9025800,
+        "6": 10270700,
+        "7": 10504200,
+        "8": 10737600,
+        "9": 10971000,
+        "10": 11204400,
+        "11": 11437900,
+        "12": 11671300
+      },
+      "legal_basis": [
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Households of Size 1 through 6, row Pennsylvania",
+          "quote": "State Median Income (SMI) by Household Size for Optional Use in FY26 and Mandatory Use in LIHEAP for FY27 — Households of Size 1 through 6 ... Pennsylvania $129,682 $40,460 $52,910 $65,359 $77,809 $90,258 $102,707",
+          "quote_sha256": "2780e966ceb1ff027d1bd5cd8294ba29a7ca9317050036ac20d660de90743487",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Households of Size 7 through 12, row Pennsylvania",
+          "quote": "State Median Income (SMI) by Household Size for Optional Use in FY26 and Mandatory Use in LIHEAP for FY27—Households of Size 7 through 12 ... Pennsylvania $129,682 $105,042 $107,376 $109,710 $112,044 $114,379 $116,713",
+          "quote_sha256": "7b9fe08d97119422214012e75bace0df89ee47b4e0a559f1e9ebcd2c7b5f7657",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 4, footnote 1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Footnote 1",
+          "quote": "Prepared by the Administration for Children and Families, Office of Community Services, Division of Energy Assistance. In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 52 percent for one person, 68 percent for two persons, 84 percent for three persons, 100 percent for four persons, 116 percent for five persons, and 132 percent for six persons.",
+          "quote_sha256": "36c72aa90bcc10d8e081deb5c3ddcee83e56b15a5a5e0f44c6a76c3c00077c1e",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01 (Apr. 24, 2026)",
+          "role": "explains",
+          "url": "https://acf.gov/ocs/policy-guidance/liheap-im2026-01-federal-poverty-guidelines-fpg-and-state-median-income-smi",
+          "locator": "Mandatory Use",
+          "quote": "Grant recipients must adopt these estimates by no later than October 1, 2026 (the beginning of FY27), or the beginning of the grant recipient’s fiscal year, whichever is later.",
+          "quote_sha256": "cb63f151b3ba57b0ee54e23ddc1ed06ffa493248dcfeb063e96b3baf32660f11",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's WIC and LIHEAP results (specification of 2026-12-11, section 7 rows W1, W2, L1 and L2; Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "219d367cc30b0a1ecb149536d759388c80875b0f4033d2c7e9b3a42c85bde64a"
+        }
+      },
+      "notes": "Yearly amounts in cents by household size 1 to 12. Mandatory for LIHEAP from October 1, 2026 (FY2027), or the start of the grant recipient's fiscal year if later; grant recipients could use them for FY2026 from April 24, 2026. The figures are limits by household size as 42 U.S.C. 8622(5) defines a household. Every figure equals 60 percent of the State median income for a 4-person family, rounded down to the dollar, times the size percent, rounded down; the generator checked all 624 figures that way. Sizes over 12 are computed in liheap.sixty-percent-of-state-median-income-for-household. Columns: 4-person median, then 60 percent for 1 to 6 people; then the 4-person median, then 60 percent for 7 to 12 people."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "HHS ACF Office of Community Services",
+      "path": "LIHEAP IM 2026-01, Attachment 4",
+      "locator": "row Pennsylvania, both tables"
+    }
+  ]
+}

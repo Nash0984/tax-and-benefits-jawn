@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "ME",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 200,
+      "value": 300,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines (June 23, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "locator": "Programs for Children, Age 1-18",
+          "quote": "305% $4,057 $5,501 $6,944 $8,388 $1,444 No asset test.",
+          "quote_sha256": "8dc225bf5f0426fbd0b47969ced144d9edc9b31649550296292d443339203a3b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Maine",
+          "quote": "|Maine |300% |300% |300% |N/A |209% |N/A |100% |133% ⁷ |",
+          "quote_sha256": "dcd305e9fddd401984a19b3c7dd86f2c5d2c9192570296ddbd8b4aa0fd657e50",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 200 is not the present limit. MaineCare covers children up to 300 percent."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Maine. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Children Medicaid ages 0-1 300%; ages 1-5 300%; ages 6-18 300%; Separate CHIP N/A. Quote: \"Maine | 300% | 300% | 300% | N/A | 209% | N/A | 100% | 133% 7\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (305 percent with it)."
     }
   ],
   "origin": [

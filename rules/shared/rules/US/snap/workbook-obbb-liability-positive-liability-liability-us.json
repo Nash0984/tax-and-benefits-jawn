@@ -10,6 +10,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "(statePER - nationalRate) x stateBenefitIssuanceDollars",
+      "value": "value of all allotments issued in the year x (State payment error rate - 6 percent) x 10 percent",
       "legal_basis": [
         {
-          "citation": "FNS Handbook 310 Ch. 13; 7 CFR Sec. 275.23",
+          "citation": "7 CFR 275.23(d)(2)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)"
+          "url": "https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)",
+          "quote": "The amount of the liability shall be equal to the product of the value of all allotments issued by the State agency in the second (or subsequent consecutive) fiscal year; multiplied by the difference between the State agency's payment error rate and 6 percent; multiplied by 10 percent.",
+          "quote_sha256": "7652c345d96313e10a895c258d26ff484bab575d1ac1c79668036946d6d3f4df",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula measured from the national rate and left out the 10 percent."
       },
       "title": "Positive Liability: liabilityFormula",
-      "notes": "Workbook source file: obbbLiability.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Liability = allotments issued x (PER - 6 percent) x 10 percent.. Quote: \"The amount of the liability shall be equal to the product of the value of all allotments issued by the State agency in the second (or subsequent consecutive) fiscal year; multiplied by the difference between the State agency's payment error rate and 6 percent; multiplied by 10 percent.\" (https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: obbbLiability.ts."
     }
   ],
   "origin": [

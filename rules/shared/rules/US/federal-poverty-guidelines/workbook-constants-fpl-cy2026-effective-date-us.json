@@ -10,6 +10,7 @@
   "agency": "HHS Office of the Assistant Secretary for Planning and Evaluation",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "'2026-10-01'",
+      "value": "'2026-01-13'",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 13 (no citation in the source row)",
+          "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 91 FR (Jan. 15, 2026), document 2026-00755",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+          "quote": "DATES: Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "ee55d00a13084508cfa0508e0388975f0890d448aad4ae8743318283235fe3f2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored date 2026-10-01 is not the date in the HHS notice. The notice applies from 2026-01-13, unless a program sets its own date."
       },
       "title": "FPL_CY2026_EFFECTIVE_DATE",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: January 13, 2026 (unless a program sets its own date). Quote: \"DATES: Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.\" (https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

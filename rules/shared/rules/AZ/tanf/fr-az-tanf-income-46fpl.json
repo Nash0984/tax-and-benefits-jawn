@@ -4,21 +4,26 @@
   "former_ids": [
     "fr_az_tanf_income_46fpl"
   ],
-  "title": "Arizona EMPOWER - Income Screen (~46% FPL; A.R.S. Sec. 46-292)",
-  "statement": "Arizona EMPOWER - Income Screen (~46% FPL; A.R.S. Sec. 46-292)",
+  "title": "Arizona Cash Assistance - Needy Family Income Test (100 Percent of the Federal Poverty Level, or 130 Percent for a Non-Parent Relative's Child-Only Request; A.A.C. R6-12-701)",
+  "statement": "Arizona Cash Assistance - Needy Family Income Test (100 Percent of the Federal Poverty Level, or 130 Percent for a Non-Parent Relative's Child-Only Request; A.A.C. R6-12-701)",
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_nonparent_relative_child_only_request",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -36,16 +41,33 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "countable_income"
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                46,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "tanf_nonparent_relative_child_only_request"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    130,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +76,76 @@
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 46-292; AZ DES TANF State Plan; 45 CFR 260.30",
+          "citation": "Arizona DES, Cash Assistance (CA) Income Eligibility Guidelines",
           "role": "sets",
-          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines"
+          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines",
+          "locator": "needy family income test",
+          "quote": "To be considered a needy family, the countable income of a family may not exceed: ... 130% of the current federal poverty level for families in which the head-of-household is a non-parent relative requesting Cash Assistance only for the dependent children. ... 100% of the current federal poverty level for all other families.",
+          "quote_sha256": "18d12c995b7b5828ed794ff4f85240cac4cdb660834902ec2d29af3f8f31b0fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ariz. Admin. Code R6-12-701(C)",
+          "role": "sets",
+          "url": "https://apps.azsos.gov/public_services/Title_06/6-12.pdf",
+          "locator": "R6-12-701(C)",
+          "quote": "When the net monthly income of the family exceeds 100% of the federal poverty level for the number of persons in the fam- ily, the assistance unit is ineligible for CA.",
+          "quote_sha256": "9cb6eeaf4a7b5ee2ce9a9fac985dba42d5cf0b5e20e8ea975b0bd5d963d606a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-292(P)(2)",
+          "role": "explains",
+          "url": "https://www.azleg.gov/ars/46/00292.htm",
+          "locator": "(P)(2)",
+          "quote": "who is requesting cash assistance only for a dependent child shall not exceed one hundred thirty percent of the federal poverty guidelines.",
+          "quote_sha256": "2e3a86e08cb49605d1930cd47d2ab255f8653fa50bbf8ff111acf3474f481c13",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Arizona text sets a 46 percent limit. The needy family test is countable income at or below 100 percent of the poverty level, or 130 percent when a non-parent relative asks only for the child."
       },
-      "title": "Arizona EMPOWER - Income Screen (~46% FPL; A.R.S. Sec. 46-292)",
-      "notes": "Arizona EMPOWER (TANF) payment standard income ceiling: gross monthly income must not exceed approximately 46% of the Federal Poverty Level (based on the EMPOWER payment standard table per A.R.S. Sec. 46-292 and AZ DES TANF State Plan). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 46 x federalPovertyLevel. Workbook source file: az.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Family countable income <= 100% FPL (130% for nonparent relative child-only requests), and assistance-unit countable income <= payment standard (A1 $347 / A2 $218 for 3, about 15% / 10% of FPL).. Quote: \"To be considered a needy family, the countable income of a family may not exceed: ... 100% of the current federal poverty level for all other families. ... When it is determined that a family is needy, the countable income of the assistance unit residing in the family may not exceed the applicable p\" (https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines). Value left as loaded until Graham decides."
+      "title": "Arizona Cash Assistance - Needy Family Income Test (100 Percent of the Federal Poverty Level, or 130 Percent for a Non-Parent Relative's Child-Only Request; A.A.C. R6-12-701)",
+      "notes": "First of two income tests. countable_income here is the whole family's income after the $90, 30 percent and dependent care disregards. The second test, against the payment standard, is fr-az-tanf-income-gross. It does not apply to a child in the legal custody of the Department of Child Safety placed in unlicensed foster care. Workbook source file: az.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 3, countable $2,277, 100 percent limit: passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 227700,
+        "federal_poverty_level": 227700,
+        "tanf_nonparent_relative_child_only_request": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of 3, countable $2,277.01: fails",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 227701,
+        "federal_poverty_level": 227700,
+        "tanf_nonparent_relative_child_only_request": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Grandparent asks only for the child, countable $2,960: passes at 130 percent",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 296000,
+        "federal_poverty_level": 227700,
+        "tanf_nonparent_relative_child_only_request": true
+      },
+      "expect": true
     }
   ],
   "origin": [

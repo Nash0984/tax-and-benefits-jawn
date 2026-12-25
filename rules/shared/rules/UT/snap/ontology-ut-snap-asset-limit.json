@@ -4,31 +4,33 @@
   "former_ids": [
     "ontology.ut_snap_asset_limit"
   ],
-  "title": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
-  "statement": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
+  "title": "Utah uses the federal SNAP asset limits: $3,000, or more with an elderly or disabled member",
+  "statement": "Utah uses the federal SNAP asset limits: $3,000, or more with an elderly or disabled member",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "countable_assets",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "elderly_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_ut_asset_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -58,7 +60,7 @@
                             {
                               "fact": "countable_assets"
                             },
-                            2750
+                            300000
                           ]
                         }
                       ]
@@ -75,7 +77,7 @@
                             {
                               "fact": "countable_assets"
                             },
-                            4250
+                            450000
                           ]
                         }
                       ]
@@ -92,22 +94,110 @@
       },
       "legal_basis": [
         {
-          "citation": "Utah Admin Code R982-401-4; 7 CFR 273.8(a)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
-          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Asset limits: $3,000, or $4,500 with a member age 60 or older or disabled",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amounts were old, and the formula compared dollars with cents."
       },
-      "title": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
-      "notes": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members Decides: snap_ut_asset_eligible. Modality: obligation; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $3,000; $4,500 elderly/disabled (FY 2026). Quote: \"Most households can have up to $3,000 in countable resources (like money in the bank) and still qualify for SNAP. Households that have at least one person who is age 60 or older or disabled can have up to $4,500 in countable resources.\" (https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html). Value left as loaded until Graham decides."
+      "title": "Utah uses the federal SNAP asset limits: $3,000, or more with an elderly or disabled member",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "elderly_disabled"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "countable_assets"
+                            },
+                            300000
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "elderly_disabled"
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "countable_assets"
+                            },
+                            475000
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ut_asset_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "The asset limit for households will remain unchanged for the 48 States and D.C., Alaska, Guam, Hawaii, and the U.S. Virgin Islands at $3,000. The asset limit for households where at least one person is age 60 or older, or is disabled, will increase to $4,750.",
+          "quote_sha256": "efb43e1d8c985768141eba92684c0cdb19bb7818857184d846890138afc488fa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amounts were old, and the formula compared dollars with cents."
+      },
+      "title": "Utah uses the federal SNAP asset limits: $3,000, or more with an elderly or disabled member",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

@@ -10,28 +10,30 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "state_disregard_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "eq",
@@ -61,22 +63,35 @@
       },
       "legal_basis": [
         {
-          "citation": "45 CFR 261.10",
+          "citation": "Social Security Act 402(a)(1)(B)(iii), 42 U.S.C. 602(a)(1)(B)(iii)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-45/part-261/section-261.10"
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0402.htm",
+          "locator": "402(a)(1)(B)(iii)",
+          "quote": "The document shall set forth objective criteria for the delivery of benefits and the determination of eligibility and for fair and equitable treatment",
+          "quote_sha256": "a5e0018410840b92572be1173a32ba565d4c69bb772d079d9056b8595040532b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 261.10(a)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/part-261/section-261.10",
+          "locator": "261.10(a)(1)",
+          "quote": "A parent or caretaker receiving assistance must engage in work activities when the State has determined that the individual is ready to engage in work",
+          "quote_sha256": "cc58815a689fce1a785ce641412e0242652825809d0e04cb772d6a96cd5d4a61",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Federal law does not tell States to set an earned income disregard. 45 CFR 261.10 is about work activities, and the statute only asks each State plan for objective criteria for eligibility and benefits. Each jurisdiction sets its own disregard, held in rules such as workbook.yaml.tanf-tanf-eid-flat-cents and workbook.yaml.tanf-tanf-eid-gross-earned-pct for that jurisdiction."
       },
       "title": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits",
-      "notes": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits Decides: tanf_countable_earned_income. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 45 CFR 261.10 sets individual work requirements; it says nothing about earned income disregards, which are a State option with no federal mandate. Quote: \"(a)(1) A parent or caretaker receiving assistance must engage in work activities when the State has determined that the individual is ready to engage in work or when he or she has received assistance for a total of 24 months, whichever is earlier\" (https://www.ecfr.gov/current/title-45/part-261/section-261.10). Value left as loaded until Graham decides."
+      "notes": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits Decides: tanf_countable_earned_income. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Federal law does not tell States to set an earned income disregard. 45 CFR 261.10 is about work activities, and the statute only asks each State plan for objective criteria for eligibility and benefits. Each jurisdiction sets its own disregard, held in rules such as workbook.yaml.tanf-tanf-eid-flat-cents and workbook.yaml.tanf-tanf-eid-gross-earned-pct for that jurisdiction."
     }
   ],
   "origin": [

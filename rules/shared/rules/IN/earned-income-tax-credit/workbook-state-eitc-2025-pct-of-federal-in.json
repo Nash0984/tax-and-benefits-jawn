@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,38 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 9,
+      "value": 10,
       "legal_basis": [
         {
-          "citation": "IC 6-3.1-21",
+          "citation": "Indiana DOR, IT-40 Booklet 2025, Schedule 5, line 6",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://forms.in.gov/Download.aspx?id=16915",
+          "locator": "Page 31",
+          "quote": "Your 2025 EIC will be your federal EIC multiplied by 10%.",
+          "quote_sha256": "9417555e6e34555a23980691a1d0a759089760609750342fc1c7f8e97ab1acf7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ind. Code Sec. 6-3.1-21-6(a)",
+          "role": "sets",
+          "url": "https://iga.in.gov/ic/2026/Title_6/Article_3.1.pdf",
+          "locator": "Sec. 6(a)",
+          "quote": "is eligible for a credit under this chapter equal to ten percent (10%) of the amount of the federal earned income tax credit",
+          "quote_sha256": "f8c39c98abc332994e9f6bc8a055df61e59aedb6d16423608d52a7f5fbb0812a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "9 percent was the rate before 2023. The Indiana booklet for tax year 2025 multiplies the federal credit by 10 percent."
       },
       "title": "IN EITC TY2025: rateAsFraction",
-      "notes": "notes: Indiana: 9% of federal EITC, nonrefundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 10%. Quote: \"|Indiana |Earned Income Tax Credit |TY 2025 |10 percent |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

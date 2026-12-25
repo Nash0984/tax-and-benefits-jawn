@@ -1,0 +1,106 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-aca-marketplace-eligible-gate",
+  "former_ids": [
+    "fr_fed_cross_aca_marketplace_eligible_gate"
+  ],
+  "title": "CROSS_ENROLLMENT_ACA: MarketplaceEligible — ACA Marketplace PTC Band Routing Decision",
+  "statement": "A household routes to the ACA Marketplace Premium Tax Credit band when MAGI as a percentage of FPL is above the Medicaid ceiling and at or below the Marketplace ceiling.",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "percentOfFpl",
+      "unit": "percent"
+    },
+    {
+      "fact": "marketplaceMinPct",
+      "unit": "percent"
+    },
+    {
+      "fact": "marketplaceMaxPct",
+      "unit": "percent"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "percentOfFpl"
+                },
+                {
+                  "fact": "marketplaceMinPct"
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "percentOfFpl"
+                },
+                {
+                  "fact": "marketplaceMaxPct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 36B(c)(1)(A)(ii); 26 U.S.C. § 36B(b)(3)(A)(i); 42 CFR § 435.1200",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing cross-enrollment gate fr_fed_cross_aca_marketplace_eligible_gate from Nash0984/JAWNmono1 seedZ3FormalRules.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_fed_cross_aca_marketplace_eligible_gate passes in-band",
+      "on": "2026-03-01",
+      "facts": {
+        "percentOfFpl": 250,
+        "marketplaceMinPct": 138,
+        "marketplaceMaxPct": 400
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_fed_cross_aca_marketplace_eligible_gate fails out-of-band",
+      "on": "2026-03-01",
+      "facts": {
+        "percentOfFpl": 130,
+        "marketplaceMinPct": 138,
+        "marketplaceMaxPct": 400
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedZ3FormalRules.ts",
+      "locator": "fr_fed_cross_aca_marketplace_eligible_gate"
+    }
+  ]
+}

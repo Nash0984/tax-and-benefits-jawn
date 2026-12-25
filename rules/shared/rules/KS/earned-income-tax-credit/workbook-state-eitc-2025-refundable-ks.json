@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "KS",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [
@@ -18,25 +19,38 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": false,
+      "value": true,
       "legal_basis": [
         {
-          "citation": "K.S.A. Sec. 79-32,205",
+          "citation": "K.S.A. 79-32,205(b)",
           "role": "sets",
-          "url": "https://www.ksrevenue.gov/incomebook25.html"
+          "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html",
+          "locator": "Subsection (b)",
+          "quote": "If the amount of the credit allowed by subsection (a) exceeds the taxpayer's income tax liability imposed under the Kansas income tax act, such excess amount shall be refunded to the taxpayer.",
+          "quote_sha256": "65c2cfa7dbdc5ada62efef268611aa2d4a9c7f0a60436a15a4a4d7c27643d8e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Department of Revenue, Income Tax Booklet 2025",
+          "role": "explains",
+          "url": "https://www.ksrevenue.gov/incomebook25.html",
+          "locator": "Line 22",
+          "quote": "If you have a refundable credit amount shown on line 4 of your EITC Worksheet, enter that amount on line 22.",
+          "quote_sha256": "04361d4d6960bf944420cac111cc36cea0eb478cf2d39a7c28a962f887885a1a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Kansas statute refunds any credit above the tax owed, and the 2025 booklet has a line for the refundable part."
       },
       "title": "KS EITC TY2025: isRefundable",
-      "notes": "notes: Kansas: 17% of federal EITC, nonrefundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: Refundable. Quote: \"LINE 22 (Refundable portion of earned income tax credit (EITC)): If you have a refundable credit amount shown on line 4 of your EITC Worksheet, enter that amount on line 22.\" (https://www.ksrevenue.gov/incomebook25.html). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.dc_tanf_income"
   ],
-  "title": "DC TANF (Temporary Assistance for Needy Families) income limit is 200% FPL for initial eligibility determination",
-  "statement": "DC TANF (Temporary Assistance for Needy Families) income limit is 200% FPL for initial eligibility determination",
+  "title": "DC TANF: an applicant meets the income test when income after the $160 work expense and dependent care deductions does not exceed the payment level for the family size",
+  "statement": "DC TANF: an applicant meets the income test when income after the $160 work expense and dependent care deductions does not exceed the payment level for the family size",
   "program": "tanf",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_200_percent",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income",
-      "unit": "see facts.json"
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     },
     {
       "fact": "tanf_dc_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -42,10 +43,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "gross_income"
+                      "fact": "countable_income"
                     },
                     {
-                      "fact": "fpl_200_percent"
+                      "fact": "tanfPaymentStandard"
                     }
                   ]
                 }
@@ -59,22 +60,76 @@
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 5200; 42 USC 602",
+          "citation": "DC TANF State Plan (October 2026), Benefit Calculation",
           "role": "sets",
-          "url": "https://dhs.dc.gov/service/tanf-district-families"
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "Benefit Calculation",
+          "quote": "For applicants, D.C. disregards on a monthly basis, the first $160 of earnings for work expenses.",
+          "quote_sha256": "3b4669d379228c94d7a6a2510cad896b0755a06af0d5b49f687c9de759464f7c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC TANF State Plan (October 2026), Benefit Calculation",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "Benefit Calculation",
+          "quote": "If the applicant’s remaining countable income exceeds D.C.’s maximum payment level, the applicant is ineligible for benefits.",
+          "quote_sha256": "e6c76b6fc4d999fb37df7d23e3aed1866c029620cfd7fb32343fed1c763fa33c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC DHS, Temporary Cash Assistance for Needy Families",
+          "role": "explains",
+          "url": "https://dhs.dc.gov/service/tanf-district-families",
+          "locator": "Income Limits and Maximum Monthly TANF Benefit Amounts",
+          "quote": "| 3 | $803 | $963 |",
+          "quote_sha256": "6f54132777f821a5c5f7c88355b0a61253151e7ef3c29f537ce5ce09bfe9d590",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "DC has no 200 percent of poverty limit for cash assistance. Income after the $160 work expense must not exceed the payment level ($803 for 3)."
       },
-      "title": "DC TANF (Temporary Assistance for Needy Families) income limit is 200% FPL for initial eligibility determination",
-      "notes": "DC TANF (Temporary Assistance for Needy Families) income limit is 200% FPL for initial eligibility determination Decides: tanf_dc_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Applicant earnings must be at or below the payment level plus $160 ($963 for 3, Oct 2026), about 36% FPL, not 200% FPL. Quote: \"Effective October 1, 2026 - September 30, 2027 | | * Household Size | Maximum Monthly Benefit for Cash Programs | Maximum Monthly Earnings at Application ... * 3 | $803 | $963\" (https://dhs.dc.gov/service/tanf-district-families). Value left as loaded until Graham decides."
+      "title": "DC TANF: an applicant meets the income test when income after the $160 work expense and dependent care deductions does not exceed the payment level for the family size",
+      "notes": "For an applicant, countable_income is income after $160 of each worker's earnings and dependent care costs. The payment level is $803 for 3 for both October 2025 and October 2026, so one worker may earn $963 at application. D.C. Code 4-205.10(a) also names a gross income test at 100 percent of the standard of assistance; the agency's published earnings limits allow the $160 first, and this rule follows them. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "3 people, countable $803, marked not eligible: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 80300,
+        "tanfPaymentStandard": 80300,
+        "tanf_dc_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "3 people, countable $803, marked eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 80300,
+        "tanfPaymentStandard": 80300,
+        "tanf_dc_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "3 people, countable $803.01, marked not eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 80301,
+        "tanfPaymentStandard": 80300,
+        "tanf_dc_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

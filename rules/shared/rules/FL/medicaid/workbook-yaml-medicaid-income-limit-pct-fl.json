@@ -9,14 +9,16 @@
   "program": "medicaid",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 26,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One percent cannot hold this rule, because Florida sets the parent and caretaker limit in dollars by family size. fr-fl-medicaid-non-expansion-parents-26fpl, as corrected here, holds the dollar test, and medicaid.magi-income-standards.fl holds the 24 percent that CMS converted as of December 1, 2023. MACPAC converts the same dollars to 22 percent for 2026."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Florida (non-expansion - parents at 26% FPL). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Parent/Caretaker 24%($). Quote: \"Florida | 206% | 140% | 133% | 210% (1 up to 19) | 191% | N/A | 24%($) | No 8\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Florida (non-expansion - parents at 26% FPL). Status in the source: approved. Retired 2026-12-25: One percent cannot hold this rule, because Florida sets the parent and caretaker limit in dollars by family size. fr-fl-medicaid-non-expansion-parents-26fpl, as corrected here, holds the dollar test, and medicaid.magi-income-standards.fl holds the 24 percent that CMS converted as of December 1, 2023. MACPAC converts the same dollars to 22 percent for 2026."
     }
   ],
   "origin": [

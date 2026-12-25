@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.item71",
-  "former_ids": [
-    "qc.item71"
-  ],
   "title": "Item 71 allotment test code",
   "description": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
   "statement": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
@@ -11,24 +8,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "code",
   "period": "none",
   "inputs": [
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "c_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "c_given",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tol_known",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -69,7 +67,7 @@
                       "op": "not",
                       "args": [
                         {
-                          "ref": "qc.cmp2_required"
+                          "ref": "qc.cmp2-required"
                         }
                       ]
                     },
@@ -105,10 +103,10 @@
                                   "op": "eq",
                                   "args": [
                                     {
-                                      "ref": "qc.cmp1_diff"
+                                      "ref": "qc.cmp1-diff"
                                     },
                                     {
-                                      "ref": "qc.cmp2_diff"
+                                      "ref": "qc.cmp2-diff"
                                     }
                                   ]
                                 },
@@ -120,10 +118,10 @@
                                       "op": "lt",
                                       "args": [
                                         {
-                                          "ref": "qc.cmp2_diff"
+                                          "ref": "qc.cmp2-diff"
                                         },
                                         {
-                                          "ref": "qc.cmp1_diff"
+                                          "ref": "qc.cmp1-diff"
                                         }
                                       ]
                                     },
@@ -165,7 +163,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },

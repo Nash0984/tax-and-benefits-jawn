@@ -4,33 +4,34 @@
   "former_ids": [
     "ontology.va_medicaid_famis"
   ],
-  "title": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income up to 200% FPL; children below 138% qualify for full Medicaid",
-  "statement": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income up to 200% FPL; children below 138% qualify for full Medicaid",
+  "title": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income above 143% and up to 200% FPL; children at or below 143% qualify for full Medicaid",
+  "statement": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income above 143% and up to 200% FPL; children at or below 143% qualify for full Medicaid",
   "program": "medicaid",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "fpl_200_percent",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
       "fact": "is_uninsured",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_va_famis_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -59,18 +60,53 @@
                       ]
                     },
                     {
-                      "op": "le",
+                      "fact": "is_uninsured"
+                    },
+                    {
+                      "op": "gt",
                       "args": [
                         {
-                          "fact": "magi_income"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magi_income"
+                            },
+                            100
+                          ]
                         },
                         {
-                          "fact": "fpl_200_percent"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federal_poverty_level"
+                            },
+                            143
+                          ]
                         }
                       ]
                     },
                     {
-                      "fact": "is_uninsured"
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magi_income"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federal_poverty_level"
+                            },
+                            200
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -84,22 +120,73 @@
       },
       "legal_basis": [
         {
-          "citation": "12 VAC 30-141-10; 42 CFR 457.310",
+          "citation": "12VAC30-141-100",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://law.lis.virginia.gov/admincode/title12/agency30/chapter141/section100",
+          "locator": "Financial requirements",
+          "quote": "Children from birth to age 19 years who have income above the Medicaid-eligible limit at or below 200% of the federal poverty level, with a 5% income disregard, shall be income eligible to participate in FAMIS.",
+          "quote_sha256": "3a4c2222b7a8a042c28f840303ada42691ab028ffd32a91b0d90c9238647b5b5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M0330.300, Child Under Age 19 (FAMIS Plus)",
+          "role": "explains",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "locator": "Section M0330.300, Policy",
+          "quote": "The income limit for this group is 143% FPL.",
+          "quote_sha256": "c67fdd21f6b1d4fb7a3f084c3c012317ec5f6b6b9592099875ed4251e56c580b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 200 percent top limit was right, but the rule also marked children with Medicaid-level income as FAMIS children, and its title put the Medicaid limit at 138 percent. FAMIS starts above the Medicaid limit of 143 percent, or 148 percent with the 5-point disregard."
       },
-      "title": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income up to 200% FPL; children below 138% qualify for full Medicaid",
-      "notes": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income up to 200% FPL; children below 138% qualify for full Medicaid Decides: medicaid_va_famis_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: CHIP 200% supports; children Medicaid is 143% (not 138%). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Virginia | 143% | 143% | 143% | 200% | 143% | 200% | 49%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income above 143% and up to 200% FPL; children at or below 143% qualify for full Medicaid",
+      "notes": "The percents do not include the 5-point disregard (148 and 205 percent with it). A child up to 5 points above 143 percent can still get Medicaid instead of FAMIS. medicaid.magi-income-standards.va holds the same standards. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Uninsured child at exactly 200 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 200000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_va_famis_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Uninsured child at exactly 200 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 200000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_va_famis_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Child at exactly 143 percent belongs in Medicaid",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 143000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_va_famis_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

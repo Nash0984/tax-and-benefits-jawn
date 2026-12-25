@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 130,
+      "value": 150,
       "legal_basis": [
         {
-          "citation": "921 Ky. Admin. Regs. 3:040",
+          "citation": "KY LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/KY_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "4.1 Designate the income eligibility threshold used for the crisis component ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "f447d5d9242015ddd7d3065831863c3a4fd68b4df54dfc280c09c6f5a6bbd33a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Kentucky | 150 FPG | 150 FPG | 150 FPG | 200 FPG |",
+          "quote_sha256": "240643f42e2fc1b1baffc5f651e0596ed9869f95df3216593045eda3c12f89c8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Kentucky | 150 FPG | 150 FPG | 150 FPG | 200 FPG |",
+          "quote_sha256": "21a4be626ad332f6007c0e1705daf7c6a53585553a9f59946ce4979f4b97ffc6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave 130 percent of the poverty guideline. Kentucky's heating limit is 150 percent of the poverty guideline in FY 2026 and FY 2027."
       },
       "title": "Kentucky Utility Assistance: income limit (% of FPL)",
-      "notes": "stateDisplayName: Kentucky Utility Assistance. applicationSeason: October - April. components: LIHEAP Heating Assistance; Cooling Assistance; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for heating. Quote: \"Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Kentucky | 150 FPG | 150 FPG | 150 FPG | 200 FPG\" (https://stage.liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "150 percent of the poverty guideline for heating, cooling and crisis. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

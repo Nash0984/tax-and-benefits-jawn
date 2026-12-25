@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 185,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column incomeFPLPct (no citation in the source row)",
+          "citation": "Utah Admin. Code R986-200-239(1)(a)",
           "role": "sets",
-          "url": "https://jobs.utah.gov/department/092126tanf.pdf"
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "R986-200-239(1)(a)",
+          "quote": "To be eligible for financial assistance, the household's gross countable income must be less than or equal to 185% of the Standard Needs Budget for the size of the household.",
+          "quote_sha256": "a6cd9ce7c4155883f2ba199d9a1fb3fbd49d1139e8fea95eb0156893e15a8d8b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 185 percent is of the Utah Standard Needs Budget, not of the federal poverty level. As a poverty percent it would allow several times the true limit of $1,050 a month for three people. The rule ontology.ut-tanf-fep-income holds the test, with the limit given by household size."
       },
       "title": "UT TANF: incomeFPLPct",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit $1,050 for 3 (185% of the Standard Needs Budget, not FPL). Quote: \"They meet the following monthly income limits effective March 2026: Household Size Test 1 Gross Income Test 2 Net Income Test 3 Cash Assistance Payment Amount ... 3 $1,050 $568 $662\" (https://jobs.utah.gov/department/092126tanf.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The 185 percent is of the Utah Standard Needs Budget, not of the federal poverty level. As a poverty percent it would allow several times the true limit of $1,050 a month for three people. The rule ontology.ut-tanf-fep-income holds the test, with the limit given by household size."
     }
   ],
   "origin": [

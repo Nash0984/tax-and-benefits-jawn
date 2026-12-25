@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.hearing_program_config.snap.hearing_request_window_days.us"
   ],
-  "title": "snap hearing: statutoryWindowDays",
-  "statement": "snap hearing: statutoryWindowDays",
+  "title": "SNAP: days to request a hearing",
+  "statement": "SNAP: days to request a hearing",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "days",
   "period": "none",
   "versions": [
@@ -18,25 +19,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 10,
+      "value": 90,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Hearing Program Config, row 2, column statutoryWindowDays (no citation in the source row)",
+          "citation": "7 CFR 273.15(g)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)"
+          "url": "https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)",
+          "quote": "A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.",
+          "quote_sha256": "131c0a020331c00ff4a92b02243f9ae704bb5b1aed54a1c2711b1d27de8c0536",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "10 days is the advance notice period. A household has 90 days to ask for a hearing."
       },
-      "title": "snap hearing: statutoryWindowDays",
-      "notes": "Workbook source file: seedHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 days to request a hearing (7 CFR 273.15(g)).. Quote: \"A household shall be allowed to request a hearing on any action by the State agency or loss of benefits which occurred in the prior 90 days.\" (https://www.ecfr.gov/current/title-7/section-273.15#p-273.15(g)). Value left as loaded until Graham decides."
+      "title": "SNAP: days to request a hearing",
+      "notes": "Workbook source file: seedHearingProgramConfig.ts."
     }
   ],
   "origin": [

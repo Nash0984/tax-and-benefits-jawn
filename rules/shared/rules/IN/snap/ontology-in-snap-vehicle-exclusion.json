@@ -9,22 +9,24 @@
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "bbce_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_in_all_vehicles_excluded",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-06-30"
       },
       "status": "active",
       "logic": {
@@ -47,22 +49,31 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 6.3-3-8; 7 CFR 273.8(f)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.8#p-273.8(f)(1)(ii)"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ind. Code 12-14-30-4, as amended by P.L. 63-2026, section 5 (Senate Enrolled Act 1), effective July 1, 2026",
+          "role": "changes",
+          "url": "https://iga.in.gov/legislative/2026/bills/senate/1/details",
+          "quote": "Public Law 63",
+          "quote_sha256": "8306c4a730503617b6fe1b21ac80b871c9747d52e95bcce2e930e3e8f98422a9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026 (Senate Enrolled Act 1, P.L. 63-2026)."
       },
       "title": "Indiana excludes all vehicles from SNAP asset calculations for BBCE-eligible households; non-BBCE households have fair market value exclusion up to $4,650",
-      "notes": "Indiana excludes all vehicles from SNAP asset calculations for BBCE-eligible households; non-BBCE households have fair market value exclusion up to $4,650 Decides: snap_in_vehicle_exclusion. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $4,650 FMV rule matches, but Indiana is not listed among the 44 BBCE states on the FNS chart (Nov 18, 2026). Quote: \"Count in full toward the household's resource level, regardless of any encumbrances on the vehicle, that portion of the fair market value that exceeds $4,650 beginning October 1, 1996;\" (https://www.ecfr.gov/current/title-7/section-273.8#p-273.8(f)(1)(ii)). Value left as loaded until Graham decides."
+      "notes": "Ended June 30, 2026. Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

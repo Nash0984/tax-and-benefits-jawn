@@ -1,0 +1,185 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.pa-medicaid-work-req-adverse-action-4001",
+  "title": "When Pennsylvania may deny or end Medicaid for work-rule noncompliance",
+  "statement": "Pennsylvania may not deny or end Medicaid coverage solely for community engagement noncompliance on applications or renewals initiated through June 30, 2027. For applications or renewals initiated after that hold-harmless period, coverage may be denied or ended when the member does not meet the work requirement.",
+  "program": "medicaid",
+  "jurisdiction": "PA",
+  "kind": "permission",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Human Services, FAQ: Medicaid Changes (December 2026 update)",
+          "role": "implements",
+          "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+          "quote": "Pennsylvania has opted in to new federal option called a \"hold harmless\" period. This means that work requirements will still start January 1, 2027 for Medicaid recipients who are eligible because of Medicaid expansion, but Pennsylvanians cannot be denied or disenrolled from Medicaid coverage solely because they are not meeting work requirements. The \"hold harmless\" period will end June 30, 2027.",
+          "quote_sha256": "0ee7524daaadf0e25f7f1d9a906871c874ac1c3a1d95dcf9d4b41251d48e992f"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "CMS is offering all states an optional \"hold harmless\" period through June 30, 2027, during which states that elect the option may suspend denials of eligibility and disenrollments when applicable individuals do not demonstrate compliance with community engagement."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented Pennsylvania's hold-harmless period separately from the January 1, 2027 requirement start."
+      },
+      "notes": "This permission rule answers whether coverage may be denied or ended solely for work-requirement noncompliance. It does not delay the separate requirement-compliance rule. Evaluate on the application or renewal initiation date."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "ref": "ontology.pa-medicaid-work-req-4001"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Human Services, FAQ: Medicaid Changes (December 2026 update)",
+          "role": "implements",
+          "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+          "quote": "Pennsylvania has opted in to new federal option called a \"hold harmless\" period. This means that work requirements will still start January 1, 2027 for Medicaid recipients who are eligible because of Medicaid expansion, but Pennsylvanians cannot be denied or disenrolled from Medicaid coverage solely because they are not meeting work requirements. The \"hold harmless\" period will end June 30, 2027.",
+          "quote_sha256": "0ee7524daaadf0e25f7f1d9a906871c874ac1c3a1d95dcf9d4b41251d48e992f"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "For applications submitted and renewals initiated after the hold harmless period ends in the state, the state must deny or terminate eligibility (as applicable) when an applicable individual is determined ineligible for Medicaid because the individual has not met the community engagement requirement.",
+          "quote_sha256": "be18397fd1d403334cb16ccc30b4e4fbf546f79bd80866d164b682437d14d25b"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented Pennsylvania's post-hold-harmless adverse-action rule separately from requirement compliance."
+      },
+      "notes": "A true result means work-rule noncompliance may support denial or termination for an application or renewal initiated on this date. Other eligibility requirements and required notice procedures still apply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania cannot end coverage for work noncompliance on the requirement start date",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania cannot end coverage for work noncompliance on the hold harmless end date",
+      "on": "2027-06-30",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania may end coverage for work noncompliance after the hold harmless period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania may not end coverage for work compliance after the hold harmless period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Pennsylvania Department of Human Services",
+      "path": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+      "locator": "December 2026 update to FAQ"
+    }
+  ]
+}

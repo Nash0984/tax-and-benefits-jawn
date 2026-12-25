@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_wa_tanf_sanction_partial"
   ],
-  "title": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
-  "statement": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
+  "title": "Washington WorkFirst - Sanction: Grant Cut by One Person's Share or 40%, Whichever Is More (WAC 388-310-1600)",
+  "statement": "Washington WorkFirst - Sanction: Grant Cut by One Person's Share or 40%, Whichever Is More (WAC 388-310-1600)",
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
+      "fact": "tanfGrantCents",
+      "unit": "cents"
+    },
+    {
       "fact": "workFirstAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "workFirstSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
+    },
+    {
+      "fact": "workFirstSanctionReductionCents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -44,9 +53,37 @@
               "op": "eq",
               "args": [
                 {
-                  "fact": "workFirstAdultShareCents"
+                  "op": "mul",
+                  "args": [
+                    5,
+                    {
+                      "fact": "workFirstSanctionReductionCents"
+                    }
+                  ]
                 },
-                0
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        5,
+                        {
+                          "fact": "workFirstAdultShareCents"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "fact": "tanfGrantCents"
+                        }
+                      ]
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -54,22 +91,59 @@
       },
       "legal_basis": [
         {
-          "citation": "WAC 388-310-1700; WAC 388-478-0020; RCW 74.08A.010; 42 USC 607(e)(1); 45 CFR 261.54",
+          "citation": "WAC 388-310-1600(7)(a) and (b)",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600",
+          "locator": "subsection (7)",
+          "quote": "(a) You will receive a grant reduction sanction penalty following two months of noncompliance; (b) Your grant is reduced by one person's share or 40%, whichever is more;",
+          "quote_sha256": "e9e7ff9befdc8eb2bc5eff7befa1888a9fc3b9211d5407c79846ed350b98a1fd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-310-1600(7)(d)",
+          "role": "explains",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600",
+          "locator": "subsection (7)(d)",
+          "quote": "(d) Your case may be closed effective the first of the month after your grant has been reduced for 10 months in a row.",
+          "quote_sha256": "4a15d9d655c260d790d9ad5cdbea31400f2530bed0ddfed125715737e7377b46",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The sanction does not remove the adult. After two months of noncompliance the grant is cut by one person's share or 40 percent, whichever is more, and the case may close after 10 reduced months. The section is WAC 388-310-1600, not 1700."
       },
-      "title": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
-      "notes": "Washington WorkFirst removes the non-compliant adult from the assistance unit when WorkFirst participation requirements are violated without good cause (WAC 388-310-1700). Children in the household continue to receive a child-only WorkFirst grant. Z3 encodes: workFirstSanctionApplied = 1 -> workFirstAdultShareCents must be 0. When workFirstSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Grant reduced by one person's share or 40%, whichever is more, after two months of noncompliance; case may close after 10 months in sanction (WAC 388-310-1600(7)).. Quote: \"(a) You will receive a grant reduction sanction penalty following two months of noncompliance; (b) Your grant is reduced by one person's share or 40%, whichever is more;\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600). Value left as loaded until Graham decides."
+      "title": "Washington WorkFirst - Sanction: Grant Cut by One Person's Share or 40%, Whichever Is More (WAC 388-310-1600)",
+      "notes": "workFirstAdultShareCents is one person's share of the grant. workFirstSanctionReductionCents is the amount taken off the grant. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$706 grant cut by 40 percent, more than one share of $150",
+      "on": "2026-01-15",
+      "facts": {
+        "workFirstSanctionApplied": 1,
+        "workFirstAdultShareCents": 15000,
+        "tanfGrantCents": 70600,
+        "workFirstSanctionReductionCents": 28240
+      },
+      "expect": true
+    },
+    {
+      "name": "$706 grant cut by only one share of $150",
+      "on": "2026-01-15",
+      "facts": {
+        "workFirstSanctionApplied": 1,
+        "workFirstAdultShareCents": 15000,
+        "tanfGrantCents": 70600,
+        "workFirstSanctionReductionCents": 15000
+      },
+      "expect": false
     }
   ],
   "origin": [

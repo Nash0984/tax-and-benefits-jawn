@@ -10,16 +10,17 @@
   "program": "chip",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncomePercentOfFPL",
-      "unit": "see facts.json"
+      "fact": "countable_income_fpl_percent",
+      "unit": "percent"
     },
     {
       "fact": "verifiedCoverageGroupCode",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "versions": [
@@ -46,10 +47,10 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "countableIncomePercentOfFPL"
+                  "fact": "countable_income_fpl_percent"
                 },
                 {
-                  "ref": "chip.ga.income_limit_percent.peachcare_children"
+                  "ref": "chip.ga.income-limit-percent.peachcare-children"
                 }
               ]
             }
@@ -78,7 +79,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

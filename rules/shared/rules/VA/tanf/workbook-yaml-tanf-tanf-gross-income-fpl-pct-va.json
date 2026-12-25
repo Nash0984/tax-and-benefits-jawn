@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.tanf_tanf_gross_income_fpl_pct.va"
   ],
-  "title": "TANF tanf_gross_income_fpl_pct",
-  "statement": "TANF tanf_gross_income_fpl_pct",
+  "title": "TANF income limit for VIEW participants, percent of the federal poverty level (Virginia)",
+  "statement": "TANF income limit for VIEW participants, percent of the federal poverty level (Virginia)",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 130,
+      "value": 100,
       "legal_basis": [
         {
-          "citation": "Va. Code Ann. Sec. 63.2-608; 45 CFR Sec. 260.30",
+          "citation": "Virginia TANF Manual, Chapter 1000, enhanced disregards",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf",
+          "locator": "Chapter 1000",
+          "quote": "Enhanced disregards allow a participant to remain eligible for TANF benefits as long as the participant’s total household income does not exceed 100% of the federal poverty limit for the size of his household or 150% of the federal poverty level for TANF- UP households.",
+          "quote_sha256": "1db9371e9e0e2070668c5b793ea47fb13a35eeddf1ed18d523d42df016518df5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The poverty-level limit in VIEW, the Virginia work program, is 100 percent (150 percent for two-parent TANF-UP cases). The stored 130 percent is only a reporting threshold."
       },
-      "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Virginia TANF State Plan (VIEW) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 100% FPL for VIEW participants (150% for TANF-UP); 130% FPL is only a VIEW change-reporting threshold. Quote: \"Enhanced disregards allow a participant to remain eligible for TANF benefits as long as the participant's total household income does not exceed 100% of the federal poverty limit for the size of his household or 150% of the federal poverty level for TANF- UP households.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "TANF income limit for VIEW participants, percent of the federal poverty level (Virginia)",
+      "notes": "This limit is for people in VIEW who work. It is 150 percent in TANF-UP (two-parent) cases. Everyone else is screened against the Maximum Income Chart. Transmittal 83 repeats both percentages for October 1, 2026."
     }
   ],
   "origin": [

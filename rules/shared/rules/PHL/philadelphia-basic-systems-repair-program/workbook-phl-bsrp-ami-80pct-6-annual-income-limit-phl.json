@@ -4,38 +4,130 @@
   "former_ids": [
     "workbook.phl_bsrp_ami_80pct.6.annual_income_limit.phl"
   ],
-  "title": "Philadelphia BSRP income limit (80% AMI), household of 6",
-  "statement": "Philadelphia BSRP income limit (80% AMI), household of 6",
+  "title": "Philadelphia BSRP income limit, household of 6",
+  "statement": "Philadelphia BSRP income limit, household of 6",
   "program": "philadelphia-basic-systems-repair-program",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
-  "period": "none",
+  "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-10"
       },
       "status": "active",
-      "value": 10730000,
+      "value": 8316000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PHL BSRP AMI 80pct, row 7, column ami80pct_dollars (no citation in the source row)",
+          "citation": "PHDC, Basic Systems Repair Program page, Income Guidelines (2025 figures)",
           "role": "sets",
-          "url": "https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-and-improvements/basic-systems-repair-program",
+          "locator": "Income Guidelines table",
+          "quote": "|6 |$83,160 |",
+          "quote_sha256": "f8723f669677f3666a0d84644069c28d23b959de785a42a73c57de0d40e7aa92",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 60% column",
+          "role": "explains",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "locator": "Household size 6",
+          "quote": "6 $34,650 $43,150 $69,300 $83,160 $110,800 $138,550 $159,300 $166,250",
+          "quote_sha256": "bc4dc10ebaccc857e3bca1f9a927e065ba9c8e35c2f49572bb08947d7daae4ad",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored figure is not in any city or HUD table, and the program was never at 80 percent of area median income in this period. The program page listed 60 percent ($83,160) until City Council approved 100 percent on December 11, 2025. The 2026 table lists $142,400."
       },
-      "title": "Philadelphia BSRP income limit (80% AMI), household of 6",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- HUD FY2025 Philadelphia-Camden-Wilmington MSA. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $110,800 (HUD FY2025 Section 8 low-income 80% limit, household of 6). Quote: \"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MS FY 2025 MFI: $119,400 ... LOW-INCOME 66850 76400 85950 95500 103150 110800 118450 126100\" (https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf). Value left as loaded until Graham decides."
+      "title": "Philadelphia BSRP income limit, household of 6",
+      "notes": "The older program page was read as a saved search copy; its figures equal the 60 percent column of the 2025 city table. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-12-11",
+        "to": "2026-03-31"
+      },
+      "status": "active",
+      "value": 13855000,
+      "legal_basis": [
+        {
+          "citation": "Philadelphia City Council Resolution No. 250955, adopted December 11, 2025 (H.O.M.E. Program Statement and Budget)",
+          "role": "sets",
+          "url": "https://phila.legistar.com/LegislationDetail.aspx?FullText=1&GUID=EFAFE2C4-9D6C-4A0F-81D6-648E8C17ED8B&ID=7720192&Options=ID%7CText%7C&Search",
+          "locator": "Basic Systems Repair Program paragraph and Targeted AMI table",
+          "quote": "Eligible grant recipients shall be homeowners with household income up to 100% percent of AMI, and in owner-occupied homes which are eligible according to BSRP’s existing criteria.",
+          "quote_sha256": "8c30572c5c9f6246ac8ef1d99000b4a98b746e19064acb74f4fe2120078ee593",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 100% column",
+          "role": "sets",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "locator": "Household size 6",
+          "quote": "Basic Systems Repair (BSRP), and Philly First Home Programs - 100% ... 6 $34,650 $43,150 $69,300 $83,160 $110,800 $138,550 $159,300 $166,250",
+          "quote_sha256": "b2a243c20fd1328ca381fee9ce13f0682fea7150192961800f3787fd5b3067e5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored figure is not in any city or HUD table, and the program was never at 80 percent of area median income in this period. The program page listed 60 percent ($83,160) until City Council approved 100 percent on December 11, 2025. The 2026 table lists $142,400."
+      },
+      "title": "Philadelphia BSRP income limit, household of 6",
+      "notes": "The start is the day City Council adopted the 100 percent limit; the program may have begun using it later. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": 14240000,
+      "legal_basis": [
+        {
+          "citation": "PHDC, Basic Systems Repair Program, Income Guidelines",
+          "role": "sets",
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-improvements/basic-systems-repair-program/",
+          "locator": "Income Guidelines table",
+          "quote": "| 6 | $142,400 |",
+          "quote_sha256": "8633f714b1387e5db41bb3460a5bb5da59773ee8874e1fa43c8f199cb764708f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia DHCD, Income guidelines",
+          "role": "explains",
+          "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/",
+          "locator": "Basic Systems Repair Program row (100% AMI)",
+          "quote": "| Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800 |",
+          "quote_sha256": "c6b0fac5f42267968ad38ba613ab9ed0d770021908aa35b621342218ee99d8fa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored figure is not in any city or HUD table, and the program was never at 80 percent of area median income in this period. The program page listed 60 percent ($83,160) until City Council approved 100 percent on December 11, 2025. The 2026 table lists $142,400."
+      },
+      "title": "Philadelphia BSRP income limit, household of 6",
+      "notes": "The start follows the April 1 date the city used for the 2025 table; the 2026 table shows no date of its own. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

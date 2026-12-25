@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_ct_tanf_state_21month_limit"
   ],
-  "title": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
-  "statement": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
+  "title": "Connecticut TFA - 36-Month State Time Limit (Conn. Gen. Stat. 17b-112)",
+  "statement": "Connecticut TFA - 36-Month State Time Limit (Conn. Gen. Stat. 17b-112)",
   "program": "tanf",
   "jurisdiction": "CT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,61 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            21
+            36
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "CGS Sec. 17b-112; CGS Sec. 17b-112b; 45 CFR 264.0(b)(1)",
+          "citation": "Conn. Gen. Stat. 17b-112(a)",
           "role": "sets",
-          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance"
+          "url": "https://www.cga.ct.gov/2025/pub/chap_319s.htm",
+          "locator": "17b-112(a)",
+          "quote": "Under the temporary family assistance program, benefits shall be provided to a family for not longer than thirty-six months, except as provided in subsections (b) and (c) of this section.",
+          "quote_sha256": "5a2f53df3121a9fb2ad22cd8d90cc45dc2819963a2a41e7a6514870f1fcf8f4d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, What is Temporary Family Assistance (TFA)?",
+          "role": "explains",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance",
+          "locator": "What is the time limit for TFA?",
+          "quote": "Connecticut has a 36-month time limit for benefits issued here, unless an exemption from the time limit is granted.",
+          "quote_sha256": "bf9be3452016785f6b98b2d8e1b0468d564aa8a432b259d2549aa47fb347bed4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Public Act 23-204 replaced the 21-month limit with 36 months, before this version starts."
       },
-      "title": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
-      "notes": "Connecticut Temporary Family Assistance (TFA) imposes a 21-month cumulative state time limit on TFA benefits for adults (caretaker relatives). This state limit is more restrictive than the federal 60-month ceiling (45 CFR 264.0(b)(1)). Months in which adults are exempt (disabled, caring for a disabled child, age 60+) are not counted. After 21 months, adults may receive child-only TFA grants if children remain eligible. Authority: CGS Sec. 17b-112(b); CT DSS TFA Policy Manual. Workbook source file: ct.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 36 months (plus up to two six-month extensions; 60-month federal lifetime cap). Quote: \"Connecticut has a 36-month time limit for benefits issued here, unless an exemption from the time limit is granted.\" (https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance). Value left as loaded until Graham decides."
+      "title": "Connecticut TFA - 36-Month State Time Limit (Conn. Gen. Stat. 17b-112)",
+      "notes": "tanf_countable_months includes the month being tested, as in the present rule. Families without an employable adult are exempt. Two six-month extensions are possible, and 60 months is the lifetime cap. Workbook source file: ct.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 36: within the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_countable_months": 36
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 37: over the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_countable_months": 37
+      },
+      "expect": false
     }
   ],
   "origin": [

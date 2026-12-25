@@ -4,21 +4,26 @@
   "former_ids": [
     "ontology.mi_tanf_earned_income_disregard"
   ],
-  "title": "Michigan FIP earned income disregard: first $200 of earned income is disregarded, then 20% of the remainder is excluded from countable income",
-  "statement": "Michigan FIP earned income disregard: first $200 of earned income is disregarded, then 20% of the remainder is excluded from countable income",
+  "title": "Michigan FIP earned income disregard: $200 plus 20 percent of the rest in the test at application, and $200 plus 50 percent of the rest for the ongoing benefit (BEM 518)",
+  "statement": "Michigan FIP earned income disregard: $200 plus 20 percent of the rest in the test at application, and $200 plus 50 percent of the rest for the ongoing benefit (BEM 518)",
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "receives_tanf",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -32,21 +37,42 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
+              "op": "mul",
+              "args": [
+                10,
+                {
+                  "fact": "countable_earned_income"
+                }
+              ]
             },
             {
               "op": "mul",
               "args": [
                 {
-                  "op": "sub",
+                  "op": "max",
                   "args": [
+                    0,
                     {
-                      "fact": "earned_income"
-                    },
-                    200
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        20000
+                      ]
+                    }
                   ]
                 },
-                0.8
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "receives_tanf"
+                    },
+                    5,
+                    8
+                  ]
+                }
               ]
             }
           ]
@@ -54,25 +80,86 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3119; 42 USC 602(a)(7)",
+          "citation": "Michigan Bridges Eligibility Manual, BEM 518, Qualifying Earned Income Disregard",
           "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Income Deductions",
+          "quote": "At application, deduct $200 from each person’s countable earnings. Then deduct an additional 20 percent of each person’s remaining earnings.",
+          "quote_sha256": "8cca5745c31be44dae178ff705cf2668eb4cb8361d133ec7fbc210e3f654f535",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual, BEM 518, Issuance Earned Income Disregard",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Income Deductions",
+          "quote": "Deduct $200 from each person's countable earnings. Then deduct an additional 50 percent of each person's remaining earnings.",
+          "quote_sha256": "9affd381870b6fbb09a2a148c5a421be54b58202a4f072aa2a96f756ad662e30",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan TANF State Plan effective January 1, 2026",
+          "role": "explains",
           "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf",
-          "quote": "A qualifying income test is completed for application months. The first $200 plus 20% of the remainder of each employed person's monthly earned income is disregarded.",
-          "quote_sha256": "18d64f5c1c6aa2c519b429aabd662b5f499941ca0498e606f3834ca6456cdd49"
+          "locator": "2. Income",
+          "quote": "The first $200 plus 50% of the remainder of each employed person’s monthly earned income is disregarded when calculating the issuance amount for ongoing benefits.",
+          "quote_sha256": "40bea65f199f83865b6455ddc63a060fab8e8a3d1979a837066b2e1c269d3e2f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula took off 200 cents instead of $200. It also used the 20 percent for everyone, but that is only the test at application; the ongoing benefit takes off 50 percent."
       },
-      "title": "Michigan FIP earned income disregard: first $200 of earned income is disregarded, then 20% of the remainder is excluded from countable income",
-      "notes": "Michigan FIP earned income disregard: first $200 of earned income is disregarded, then 20% of the remainder is excluded from countable income Decides: tanf_mi_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Michigan FIP earned income disregard: $200 plus 20 percent of the rest in the test at application, and $200 plus 50 percent of the rest for the ongoing benefit (BEM 518)",
+      "notes": "Applied to each person's earnings separately. The benefit amount for the first month also uses the 50 percent disregard. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Applicant with $1,200 earned has $800 countable",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 120000,
+        "countable_earned_income": 80000,
+        "receives_tanf": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Recipient with $1,200 earned has $500 countable",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 120000,
+        "countable_earned_income": 50000,
+        "receives_tanf": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Recipient with $1,200 earned counted at $800 fails",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 120000,
+        "countable_earned_income": 80000,
+        "receives_tanf": true
+      },
+      "expect": false
+    },
+    {
+      "name": "$200 earned leaves nothing countable",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 20000,
+        "countable_earned_income": 0,
+        "receives_tanf": false
+      },
+      "expect": true
     }
   ],
   "origin": [

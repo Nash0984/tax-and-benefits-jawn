@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_fl_liheap_150fpl"
   ],
-  "title": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
-  "statement": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
+  "title": "FL LIHEAP Income Test - 60% of State Median Income (150% FPL for 10 or More People)",
+  "statement": "FL LIHEAP Income Test - 60% of State Median Income (150% FPL for 10 or More People)",
   "program": "liheap",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "smi_monthly",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -29,23 +38,79 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    9
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        60,
+                        {
+                          "fact": "smi_monthly"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                150,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    9
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        150,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +119,90 @@
       },
       "legal_basis": [
         {
-          "citation": "FL DCF LIHEAP State Plan CY2025; 45 CFR 96.85; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "FL LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/profiles/Florida.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/FL_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "4.1 Designate the income eligibility threshold used for the crisis component ... State Median Income 60.00%",
+          "quote_sha256": "8d44cf57026f18139cab54a2839a82aa61060da82c933847d10c94fb2c2d46bc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Florida i | 60 SMI | 60 SMI | 60 SMI | |",
+          "quote_sha256": "ef1a467129e6cc914aa63f797d0a4d72adec69e4b0499d2b9c8a5a3652cd2d57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Florida | 60 SMI | 60 SMI | 60 SMI | | For Cooling and Crisis: 150 FPG for households with 10+ members. |",
+          "quote_sha256": "7025cd66af8007eebbe2a19960113b761d45c21aa459e9488561a90ad0cf0ce9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule applied 150 percent of the poverty guideline to every household. Florida uses 60 percent of State median income for 1 to 9 people. The 150 percent limit is only for 10 or more."
       },
-      "title": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
-      "notes": "Florida Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Florida uses the federal-ceiling approach (150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. DCF administers the program through county-level Community Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 60% SMI (150% FPL only for households of 10 or more). Quote: \"LIHEAP Income Eligibility Level Heating, Cooling, Crisis: 60% State Median Income (10+ household members at 150% Federal Poverty Guideline)\" (https://liheapch.acf.gov/profiles/Florida.htm). Value left as loaded until Graham decides."
+      "title": "FL LIHEAP Income Test - 60% of State Median Income (150% FPL for 10 or More People)",
+      "notes": "Monthly figures in cents. 60 percent of State median income for 1 to 9 people. For 10 or more people the FY 2026 Clearinghouse comment gives 150 percent of the poverty guideline, and the FFY 2027 plan lists only sizes 1 to 9. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at 60 percent of a $4,685.00 monthly State median income",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_monthly_income": 281100,
+        "smi_monthly": 468500,
+        "federal_poverty_level": 133000
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_monthly_income": 281101,
+        "smi_monthly": 468500,
+        "federal_poverty_level": 133000
+      },
+      "expect": false
+    },
+    {
+      "name": "10 people at 150 percent of the $5,590.00 monthly guideline",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 10,
+        "gross_monthly_income": 838500,
+        "smi_monthly": 1297400,
+        "federal_poverty_level": 559000
+      },
+      "expect": true
+    },
+    {
+      "name": "10 people one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 10,
+        "gross_monthly_income": 838501,
+        "smi_monthly": 1297400,
+        "federal_poverty_level": 559000
+      },
+      "expect": false
     }
   ],
   "origin": [

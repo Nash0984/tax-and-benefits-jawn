@@ -10,6 +10,7 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,56 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "['SSI', 'SNAP', 'TANF', 'Medicaid']",
+      "value": "['SSI', 'SNAP', 'TANF', 'Needs-based veterans payments']",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 44 (no citation in the source row)",
+          "citation": "42 U.S.C. 8624(b)(2)(A)(i)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap94-subchapII-sec8624.htm",
+          "locator": "8624(b)(2)(A)(i)",
+          "quote": "assistance under the State program funded under part A of title IV of the Social Security Act [42 U.S.C. 601 et seq.];",
+          "quote_sha256": "81fda3c240b9227d085c123fbe0c93de22ddd65717fc82ee475fb1979c50807c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 8624(b)(2)(A)(ii)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap94-subchapII-sec8624.htm",
+          "locator": "8624(b)(2)(A)(ii)",
+          "quote": "supplemental security income payments under title XVI of the Social Security Act [42 U.S.C. 1381 et seq.];",
+          "quote_sha256": "44a9f5cacd36fbbfd6682e31f77fd4971e437812b12399df9123a2d190a9a6d9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 8624(b)(2)(A)(iii)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap94-subchapII-sec8624.htm",
+          "locator": "8624(b)(2)(A)(iii)",
+          "quote": "supplemental nutrition assistance program benefits under the Food and Nutrition Act of 2008 [7 U.S.C. 2011 et seq.]; or",
+          "quote_sha256": "efd53ec1faefb679576ed9039fcf76df445e894ef645e4c008dc6a71855e94ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 8624(b)(2)(A)(iv)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap94-subchapII-sec8624.htm",
+          "locator": "8624(b)(2)(A)(iv)",
+          "quote": "payments under section 1315, 1521, 1541, or 1542 of title 38, or under section 306 of the Veterans' and Survivors' Pension Improvement Act of 1978; or",
+          "quote_sha256": "9aa32aa42082cc34015e2c1a301a86768eba20753512c34061f4455bd52858f7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The list named Medicaid, which is not in the statute, and left out the needs-based veterans payments that are."
       },
       "title": "LIHEAP_CATEGORICAL_ELIGIBLE_PROGRAMS",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TANF, SSI, SNAP (clause iii) and certain needs-tested veterans payments; Medicaid is not listed. Quote: \"(A) households in which 1 or more individuals are receiving - (i) assistance under the State program funded under part A of title IV of the Social Security Act; (ii) supplemental security income payments under title XVI ... (iv) payments under section 1315, 1521, 1541, or 1542 of title 38...\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm). Value left as loaded until Graham decides."
+      "notes": "Federal law allows these four. Each jurisdiction chooses which to use, and liheap.categorical-eligibility holds the full test. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

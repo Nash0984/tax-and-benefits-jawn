@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.proration.rounded",
-  "former_ids": [
-    "snap.proration.rounded"
-  ],
   "title": "Initial month: prorated allotment, rounded down to the whole dollar",
   "description": "Full-month allotment times the days remaining over the days in the month, rounded down to the whole dollar",
   "statement": "Full-month allotment times the days remaining over the days in the month, rounded down to the whole dollar",
@@ -11,16 +8,17 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "inputs": [
     {
       "fact": "days_in_month",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "full_allotment_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -43,7 +41,7 @@
                       "fact": "full_allotment_cents"
                     },
                     {
-                      "ref": "snap.proration.days_remaining"
+                      "ref": "snap.proration.days-remaining"
                     }
                   ]
                 },
@@ -83,7 +81,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
         "verified_at": "2026-12-05"
       },

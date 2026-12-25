@@ -4,22 +4,27 @@
   "former_ids": [
     "fr_fed_section8_eli_preference"
   ],
-  "title": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
-  "statement": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
+  "title": "Section 8 HCV extremely low-income family: income at or below the higher of the poverty guideline or 30% of area median income",
+  "statement": "Section 8 HCV extremely low-income family: income at or below the higher of the poverty guideline or 30% of area median income",
   "program": "section-8-housing-choice-voucher",
   "agency": "Department of Housing and Urban Development",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "annualGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     },
     {
       "fact": "areaMedianIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "annual_federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -30,23 +35,65 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                100,
                 {
-                  "fact": "annualGrossIncome"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_annual_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    50,
+                    {
+                      "fact": "areaMedianIncome"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                30,
                 {
-                  "fact": "areaMedianIncome"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_annual_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "annual_federal_poverty_level"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        30,
+                        {
+                          "fact": "areaMedianIncome"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -55,22 +102,67 @@
       },
       "legal_basis": [
         {
-          "citation": "24 CFR 982.201(b)(2); 42 U.S.C. Sec. 1437f(o)(4)",
+          "citation": "24 CFR 5.603(b), Extremely low-income family",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-24/section-5.603"
+          "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+          "locator": "Definition of Extremely low-income family",
+          "quote": "Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services applicable to the family of the size involved (except in the case of families living in Puerto Rico or any other territory or possession of the United States); or (2) Thirty (30) percent of the median income for the area",
+          "quote_sha256": "48b472f9c06391fa00e786db298fe3a5115517ba9a8b14f5318a82d29a7d49c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "24 CFR 982.201(b)(2)(i)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-24/section-982.201",
+          "locator": "Paragraph (b)(2)(i)",
+          "quote": "Not less than 75 percent of the families admitted to a PHA's HCV program during the PHA fiscal year from the PHA waiting list shall be extremely low income families.",
+          "quote_sha256": "ddc831391888dd9683d10c4af955afb93717217f228bf3460cf67830bb325cb0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The ceiling is the higher of the poverty guideline or 30 percent of area median income, and the family must also be very low income (50 percent). The 75 percent rule is a share of new admissions for the housing agency, not a test for a family."
       },
-      "title": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
-      "notes": "HUD requires that PHAs admit at least 75% of new HCV participants from extremely low income households (<=30% AMI). This creates a de facto priority preference. Households at 30-50% AMI (\"very low income\") remain eligible but may face longer wait times as PHAs fulfill the 75% ELI requirement. 24 CFR Sec. 982.201(b)(2) requires PHAs to maintain the 75% ELI threshold annually. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: ELI ceiling is the higher of the HHS poverty guideline or 30% AMI; 982.201(b)(2)(i) requires not less than 75% of admissions from the waiting list each PHA fiscal year to be ELI families. Quote: \"Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services applicable to the family of the size involved ...; or (2) Thirty (30) percent of the median income for the ar\" (https://www.ecfr.gov/current/title-24/section-5.603). Value left as loaded until Graham decides."
+      "title": "Section 8 HCV extremely low-income family: income at or below the higher of the poverty guideline or 30% of area median income",
+      "notes": "The poverty guideline part does not apply in Puerto Rico or the territories. Workbook source file: section8Rules.seed.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "at the poverty guideline, above 30 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 3300000,
+        "areaMedianIncome": 10000000,
+        "annual_federal_poverty_level": 3300000
+      },
+      "expect": true
+    },
+    {
+      "name": "one dollar over both",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 3300100,
+        "areaMedianIncome": 10000000,
+        "annual_federal_poverty_level": 3300000
+      },
+      "expect": false
+    },
+    {
+      "name": "under the poverty guideline but over 50 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 5000100,
+        "areaMedianIncome": 10000000,
+        "annual_federal_poverty_level": 5500000
+      },
+      "expect": false
     }
   ],
   "origin": [

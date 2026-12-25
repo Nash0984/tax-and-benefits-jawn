@@ -1,0 +1,756 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.liheap.status-answer",
+  "title": "LIHEAP: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in LIHEAP. Open to qualified aliens since 1998. A VAWA self-petitioner counts once the petition is approved or found prima facie.",
+  "statement": "Open to qualified aliens since 1998. A VAWA self-petitioner counts once the petition is approved or found prima facie. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "a refugee who is admitted to the United States under section 207 of such Act [8 U.S.C. 1157],",
+                "quote_sha256": "57b22bb73c8c2accd07a04e7017f8f9c06767da068fc85ca52e2d0f362a4d7f2",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is granted asylum under section 208 of such Act [8 U.S.C. 1158],",
+                "quote_sha256": "7e7c028b31fcd6d3b8b0c22cd1ac7f528694534666c7b3bd672658ff1e7ce1c8",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien whose deportation is being withheld under section 243(h) of such Act [8 U.S.C. 1253] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [8 U.S.C. 1231(b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),",
+                "quote_sha256": "45cd8801b42678277c6a0b5aa75393af532ad311c426c52ee538059655a1a858",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or",
+                "quote_sha256": "3330e6ade1c8f55231c021dbb61bf030d743b17855d2351ca4e9d4499d2fe2b7",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+                "quote_sha256": "0c616e704d003a6f445c2ec77484652519aba332143a03a9027890f15542c504",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who has been granted nonimmigrant status under section 101(a)(15)(T) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)(T)) or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status.",
+                "quote_sha256": "882b271d23ff171f892af434e1c987a1d617e7ff79f92c1699f57a77c13640ac",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "has been approved or has a petition pending which sets forth a prima facie case for—",
+                "quote_sha256": "98b3c9aa32df06d984f42277c271a4a372cb04bd51407b458ac27097a16d8c4c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [8 U.S.C. 1153(a)(7)] as in effect prior to April 1, 1980,",
+                "quote_sha256": "01946e9e6459ad677e8a31f0aa4005e7e155c49a255b38eb646f69605ecd3312",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1611(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "63 FR 41658 (Aug. 4, 1998), HHS notice, PRWORA \"Federal public benefit\"",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+          "quote": "According to section 401 of PRWORA, aliens who are not ``qualified aliens'' are not eligible for any ``Federal public benefit,'' unless the ``Federal public benefit'' falls within a specified exception.",
+          "quote_sha256": "4e053b8e60dcbce1ed8b0781ee619957178fa1db1c6fbc0f8ee4d71e76ec70ca",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "63 FR 41658 (Aug. 4, 1998), HHS notice, PRWORA \"Federal public benefit\"",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+          "quote": "The HHS programs that provide ``Federal public benefits'' and are not otherwise excluded from the definition by the exceptions provided in section 401(b) are:",
+          "quote_sha256": "5cf64e16ab1ce02a3822b6fec0bcb8020c059a917cc722c8fd5cefeb0d2c9559",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "63 FR 41658 (Aug. 4, 1998), HHS notice, PRWORA \"Federal public benefit\"",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+          "quote": "Low Income Home Energy Assistance Program (LIHEAP)",
+          "quote_sha256": "7518970667fe93dc3933da2a97fe6f4a9b80c9abb35fa141c06c0ce7831fc0a4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "the term “qualified alien” means an alien who, at the time the alien applies for, receives, or attempts to receive a Federal public benefit, is—",
+          "quote_sha256": "b310c47be8aca38329f2bb0f926fbbe78b431a9e56e2bcf3e9130de0ef966363",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+          "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who is granted asylum under section 208 of such Act [8 U.S.C. 1158],",
+          "quote_sha256": "7e7c028b31fcd6d3b8b0c22cd1ac7f528694534666c7b3bd672658ff1e7ce1c8",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "a refugee who is admitted to the United States under section 207 of such Act [8 U.S.C. 1157],",
+          "quote_sha256": "57b22bb73c8c2accd07a04e7017f8f9c06767da068fc85ca52e2d0f362a4d7f2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+          "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien whose deportation is being withheld under section 243(h) of such Act [8 U.S.C. 1253] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [8 U.S.C. 1231(b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),",
+          "quote_sha256": "45cd8801b42678277c6a0b5aa75393af532ad311c426c52ee538059655a1a858",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [8 U.S.C. 1153(a)(7)] as in effect prior to April 1, 1980,",
+          "quote_sha256": "01946e9e6459ad677e8a31f0aa4005e7e155c49a255b38eb646f69605ecd3312",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or",
+          "quote_sha256": "3330e6ade1c8f55231c021dbb61bf030d743b17855d2351ca4e9d4499d2fe2b7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "0c616e704d003a6f445c2ec77484652519aba332143a03a9027890f15542c504",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "has been approved or has a petition pending which sets forth a prima facie case for—",
+          "quote_sha256": "98b3c9aa32df06d984f42277c271a4a372cb04bd51407b458ac27097a16d8c4c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "but only if (in the opinion of the agency providing such benefits) there is a substantial connection between such battery or cruelty and the need for the benefits to be provided; and",
+          "quote_sha256": "61f9e14ca4cc215c2b4aed8fc41e9ce2a8b4020047dc5bcc38db9bbf2543af5b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "an alien who has been granted nonimmigrant status under section 101(a)(15)(T) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)(T)) or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status.",
+          "quote_sha256": "882b271d23ff171f892af434e1c987a1d617e7ff79f92c1699f57a77c13640ac",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1611(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+          "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+          "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "22 U.S.C. 7105(b)(1)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+          "quote": "an alien who is a victim of a severe form of trafficking in persons, or an alien classified as a nonimmigrant under section 1101(a)(15)(T)(ii) of title 8, shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8.",
+          "quote_sha256": "9d3f88c211eeb28d47d40588089610551d5103b253e0facf55e61df676a67feb",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: liheap.immigration-status.qualified-alien-test. Verification flags: federalregister.gov returned an access-challenge page. The 1998 notice was read at govinfo.gov (98-20491). The 1998 HHS notice is a notice with comment period. It lists LIHEAP as a Federal public benefit. No later HHS document was checked for a change to that list. The Afghan and Ukrainian parolee statutes (Pub. L. 117-43 sec. 2502, Pub. L. 117-128 sec. 401) were not retrieved. The hp answer rests on the 1-year parole path. LIHEAP is a household benefit. A household with an eligible member can qualify even when another member is barred. Not tested here. Checked 2026-12-20: cat moved from N to U. 8 U.S.C. 1611(a) bars a person who is not a qualified alien, and whether cat is a qualified alien turns on 8 U.S.C. 1641(b)(5), which names withholding under section 241(b)(3) only (see the TANF note). The N rested on the statute's general bar, not on a text that names cat, so the law is silent on this status."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Not settled",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "U"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

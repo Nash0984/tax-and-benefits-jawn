@@ -9,33 +9,65 @@
   "program": "snap",
   "jurisdiction": "WV",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 275000,
+      "value": 300000,
       "legal_basis": [
         {
-          "citation": "W. Va. Code Sec. 9-2-1; 7 CFR Sec. 273.8(b)(1)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Asset limits: $3,000, or $4,500 with a member age 60 or older or disabled",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount was the fiscal year 2024 limit."
       },
       "title": "SNAP asset_limit_standard_cents",
-      "notes": "Source publication: West Virginia SNAP Policy Manual - non-BBCE federal resource test (FY2026); 7 CFR Sec. 273.8. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $3,000 (FY2026, all other households). Quote: \"Table 5: Maximum Asset Limits | Household with at least 1 member age 60+ or disabled | All other households | $4,500 | $3,000\" (https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf). Value left as loaded until Graham decides."
+      "notes": "Applies only to households that are not categorically eligible. Broad-based categorical eligibility has no asset limit here."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "The asset limit for households will remain unchanged for the 48 States and D.C., Alaska, Guam, Hawaii, and the U.S. Virgin Islands at $3,000. The asset limit for households where at least one person is age 60 or older, or is disabled, will increase to $4,750.",
+          "quote_sha256": "efb43e1d8c985768141eba92684c0cdb19bb7818857184d846890138afc488fa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount was the fiscal year 2024 limit."
+      },
+      "title": "SNAP asset_limit_standard_cents",
+      "notes": "Applies only to households that are not categorically eligible. Broad-based categorical eligibility has no asset limit here."
     }
   ],
   "origin": [

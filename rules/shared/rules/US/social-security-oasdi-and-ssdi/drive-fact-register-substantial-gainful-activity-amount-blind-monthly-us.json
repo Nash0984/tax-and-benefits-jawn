@@ -10,7 +10,8 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "month",
   "versions": [
     {
@@ -19,7 +20,35 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $2,830; 2027: $2,950",
+      "value": 283000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $2,830 exceeds the current amount of $2,700, the monthly SGA amount for statutorily blind individuals is $2,830 for 2026.",
+          "quote_sha256": "35f9091aeee92efc201ce0160adf1c0cb91c1dfae2a042323d88c1a86569969b"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Substantial gainful activity amount, blind (monthly)",
+      "notes": "2025 figure was $2,700. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 295000,
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796",
@@ -30,17 +59,16 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Substantial gainful activity amount, blind (monthly)",
-      "notes": "2025 value $2,700 (SSA fact sheet). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
     }
   ],
   "origin": [

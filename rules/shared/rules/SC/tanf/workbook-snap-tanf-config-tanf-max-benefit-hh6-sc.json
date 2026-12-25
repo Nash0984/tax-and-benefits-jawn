@@ -9,33 +9,69 @@
   "program": "tanf",
   "jurisdiction": "SC",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 73500,
+      "value": 72700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 32, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "South Carolina TANF State Plan, December 2025, Attachment A",
           "role": "sets",
-          "url": "https://dss.sc.gov/media/sr1fbica/tanf-policy-manual-volume-66.pdf"
+          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf",
+          "locator": "Attachment A, benefit group of 6, payment standard",
+          "quote": "TANF NEED STANDARD TABLE EFFECTIVE OCTOBER 2025 ... | 6 | $43,150 | $7190 | $3595 | **$3324** | $1797 | **$727** |",
+          "quote_sha256": "d961a8390963c3193e2e15bcbce8d2a88ce77c6f5fa52bff74e6b2894ceed3e0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $735 is not in the South Carolina table. The payment standard for 6 is $747 from October 1, 2026 and was $727 from October 1, 2025."
       },
       "title": "South Carolina TANF maximum benefit, household of 6",
-      "notes": "South Carolina does not use Broad-Based Cat-El (standard 130% FPL). DSS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $727/month payment standard (eff. Oct 1, 2025). Quote: \"8.15 Need Standard Table ... Need Standard (50% of poverty) Gross Income Limit (185% of Need) Payment Standard (40.46% of Need with no income) ... 6 $43,150 $3595 $7190 $1797 $3324 $727\" (https://dss.sc.gov/media/sr1fbica/tanf-policy-manual-volume-66.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 74700,
+      "legal_basis": [
+        {
+          "citation": "South Carolina TANF Policy Manual, Volume 68, section 8.15 (effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/3zzhudmx/tanf-policy-manual-volume-68.pdf",
+          "locator": "Section 8.15, benefit group of 6, payment standard",
+          "quote": "The gross income limit, need standard and payment standard for TANF are revised each October 1st to reflect the annual adjustment to the Federal Poverty Guidelines. ... | 6 | $44,360 | $3,696 | $7392 | $1848 | $3418 | $747 |",
+          "quote_sha256": "a2fb259c1bc0a34e6e1b5629e7ff8d4317aa20aea59467c00093c0600acf416a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $735 is not in the South Carolina table. The payment standard for 6 is $747 from October 1, 2026 and was $727 from October 1, 2025."
+      },
+      "title": "South Carolina TANF maximum benefit, household of 6",
+      "notes": "Payment standard for a benefit group with no income (40.46 percent of the need standard). Revised every October 1. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

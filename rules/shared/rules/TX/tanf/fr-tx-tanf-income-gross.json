@@ -4,21 +4,34 @@
   "former_ids": [
     "fr_tx_tanf_income_gross"
   ],
-  "title": "Texas TANF - Gross Income Test Against Payment Standard (1 Tex. Admin. Code Sec. 372.303)",
-  "statement": "Texas TANF - Gross Income Test Against Payment Standard (1 Tex. Admin. Code Sec. 372.303)",
+  "title": "Texas TANF - Budgetary Needs and Recognizable Needs Tests (Texas Works Handbook A-1341)",
+  "statement": "Texas TANF - Budgetary Needs and Recognizable Needs Tests (Texas Works Handbook A-1341)",
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanf_received_in_last_4_months",
+      "unit": "bool"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "txNetIncomeForBudgetaryNeedsTest",
+      "unit": "cents"
+    },
+    {
+      "fact": "txBudgetaryNeeds",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "txRecognizableNeeds",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,35 +42,125 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "or",
+              "args": [
+                {
+                  "fact": "tanf_received_in_last_4_months"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "fact": "txNetIncomeForBudgetaryNeedsTest"
+                        },
+                        50
+                      ]
+                    },
+                    {
+                      "fact": "txBudgetaryNeeds"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "countable_income"
+                },
+                {
+                  "fact": "txRecognizableNeeds"
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "1 Tex. Admin. Code Sec. 372.303; 42 USC 602; 45 CFR 260.30",
+          "citation": "Texas Works Handbook A-1341, TANF",
           "role": "sets",
-          "url": "https://fhb.hhs.texas.gov/node/285181"
+          "url": "https://fhb.hhs.texas.gov/node/285181",
+          "locator": "Budgetary Needs Test",
+          "quote": "The budgetary needs test is the first eligibility test for the household. It applies to all households who have not received TANF in the last four months (in Texas or another state).\n\nIf an unmet need of less than 50 cents remains, the household is ineligible.",
+          "quote_sha256": "c2dc3d6f0014bd4cca6d1ae30170e46113138bd7ba6ff3c57162a0d7cbc6d710",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1341, TANF",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/node/285181",
+          "locator": "Recognizable Needs Test",
+          "quote": "The recognizable needs test is the final eligibility test for the household. This test applies to all applicants and certified households. ... If an unmet need of one cent or more remains, the household is eligible.",
+          "quote_sha256": "73c95a4f76919a0a576b25b46bdd59f716c23d127df365fbcd746f1f9b9d526a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook C-111 (effective October 1, 2026)",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "Family size 3",
+          "quote": "| 3 | $518 | $130 | $267 | $751 | $188 | $388 |",
+          "quote_sha256": "2635f59ab57d31132ae7b4a008c1a597e7f0c8a372e10b01ff53fdc522b97e34",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas does not compare gross income with the payment standard. New applicants' net income must be below the budgetary needs amount, and every household's income after deductions must be below the recognizable needs amount."
       },
-      "title": "Texas TANF - Gross Income Test Against Payment Standard (1 Tex. Admin. Code Sec. 372.303)",
-      "notes": "Texas TANF gross monthly income must not exceed the payment standard for the household size. The Texas payment standard is the income limit - one of the most restrictive nationally (approximately 17% FPL), frozen at FY1996 levels per HHSC policy. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Workbook source file: tx.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas tests net income (after $120 work deduction and, for new applicants, a 1/3 disregard) against budgetary needs ($751 for a caretaker household of 3) and recognizable needs ($188); maximum grant $388 (Texas Works Handbook A-1340, C-110 eff. Oct 1, 2026).. Quote: \"The budgetary needs test is the first eligibility test for the household. ... The recognizable needs test is the final eligibility test for the household.\" (https://fhb.hhs.texas.gov/node/285181). Value left as loaded until Graham decides."
+      "title": "Texas TANF - Budgetary Needs and Recognizable Needs Tests (Texas Works Handbook A-1341)",
+      "notes": "New facts: txNetIncomeForBudgetaryNeedsTest (income after the $120 work expense and care costs), txBudgetaryNeeds and txRecognizableNeeds (from handbook C-111: $751 and $188 for one caretaker with two children, the same in 2025 and 2026). countable_income is after all deductions. New applicants must also pass Part A of the second test, with one-third of earnings left out. Workbook source file: tx.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One caretaker and two children, $750.50 net and $187.99 countable, passes",
+      "on": "2026-12-01",
+      "facts": {
+        "tanf_received_in_last_4_months": false,
+        "txNetIncomeForBudgetaryNeedsTest": 75050,
+        "txBudgetaryNeeds": 75100,
+        "countable_income": 18799,
+        "txRecognizableNeeds": 18800
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income equal to recognizable needs fails",
+      "on": "2026-12-01",
+      "facts": {
+        "tanf_received_in_last_4_months": true,
+        "txNetIncomeForBudgetaryNeedsTest": 0,
+        "txBudgetaryNeeds": 75100,
+        "countable_income": 18800,
+        "txRecognizableNeeds": 18800
+      },
+      "expect": false
+    },
+    {
+      "name": "New applicant with only 49 cents of unmet need fails",
+      "on": "2026-12-01",
+      "facts": {
+        "tanf_received_in_last_4_months": false,
+        "txNetIncomeForBudgetaryNeedsTest": 75051,
+        "txBudgetaryNeeds": 75100,
+        "countable_income": 0,
+        "txRecognizableNeeds": 18800
+      },
+      "expect": false
     }
   ],
   "origin": [

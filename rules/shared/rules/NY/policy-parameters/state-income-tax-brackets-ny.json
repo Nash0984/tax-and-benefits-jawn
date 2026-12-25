@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.ny",
+  "title": "NY State Income Tax Brackets (TY2025)",
+  "statement": "NY state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 1715000,
+          "rate": 4
+        },
+        {
+          "upTo": 2360000,
+          "rate": 4.5
+        },
+        {
+          "upTo": 2790000,
+          "rate": 5.25
+        },
+        {
+          "upTo": 16155000,
+          "rate": 5.85
+        },
+        {
+          "upTo": 32320000,
+          "rate": 6.25
+        },
+        {
+          "upTo": 215535000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "NY Tax Law § 601(a)(i); NY Tax Law § 601(a)(ii); NY Tax Law § 601(a)(iii)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 NY state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:NY"
+    }
+  ]
+}

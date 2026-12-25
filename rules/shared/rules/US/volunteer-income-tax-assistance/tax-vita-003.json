@@ -4,26 +4,23 @@
   "former_ids": [
     "tax_vita_003"
   ],
-  "title": "TAX_VITA_003",
-  "statement": "TAX_VITA_003",
+  "title": "VITA returns with a health savings account need the Advanced certification",
+  "statement": "VITA returns with a health savings account need the Advanced certification",
   "program": "volunteer-income-tax-assistance",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "cert_is_hsa",
-      "unit": "see facts.json"
+      "fact": "has_hsa_contributions",
+      "unit": "bool"
     },
     {
       "fact": "cert_tier_level",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "has_hsa_contributions",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -45,20 +42,12 @@
               ]
             },
             {
-              "op": "or",
+              "op": "ge",
               "args": [
                 {
-                  "fact": "cert_is_hsa"
+                  "fact": "cert_tier_level"
                 },
-                {
-                  "op": "ge",
-                  "args": [
-                    {
-                      "fact": "cert_tier_level"
-                    },
-                    4
-                  ]
-                }
+                2
               ]
             }
           ]
@@ -66,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "IRS Pub 969; IRS Pub 1084 Sec.4.3",
+          "citation": "IRS Publication 4012 (Rev. 10-2026), Scope of Service chart",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf"
+          "url": "https://www.irs.gov/pub/irs-pdf/p4012.pdf",
+          "locator": "Form 8889 row",
+          "quote": "F 8889 Yes Health Savings Accounts (HSAs)",
+          "quote_sha256": "7c4cafc3a798548f110ff8e6263ca64743ea711729035409ed78af216d01e3d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5838 (Rev. 10-2026)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5838.pdf",
+          "locator": "Example under Program Scope of Service",
+          "quote": "Because of the need for HSA knowledge, the taxpayer must be assigned to a volunteer who is certified in the Advanced course.",
+          "quote_sha256": "166912d72a5888d0eb62522a9795106a62afc5beb46e37beb9a7737de4a428f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 4491-X (Rev. 1-2026), Scope of Service chart",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p4491x.pdf",
+          "locator": "Schedule 1, line 13",
+          "quote": "S 1 13 Yes Health savings account deduction See F 8889 limitations Advanced certification required",
+          "quote_sha256": "fed4b448a981f1bea0249b791f7a6e5423ffb9b3ead49b1845fffcc1c2c7b60f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "There is no separate HSA certification and no fourth level is needed. The IRS scope chart asks for the Advanced level for health savings accounts. The December 6 finding that Basic could be enough was also wrong."
       },
-      "title": "TAX_VITA_003",
-      "notes": "Returns with HSA or Archer MSA contributions (Form 8889) require HSA certification tier. IRS Pub 969; IRS Pub 1084 Sec.4.3. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No separate HSA certification on current Form 13615; HSA falls within Basic/Advanced scope. Quote: \"Volunteer Certification Levels (Add the letter \"P\" for all passing test scores) Volunteer Standards of Conduct (Required for ALL) Intake/Interview and Quality Review Site Coordinator Basic Advanced Military International Puerto Rico ... Foreign Students\" (https://www.irs.gov/pub/irs-pdf/p4961.pdf). Value left as loaded until Graham decides."
+      "title": "VITA returns with a health savings account need the Advanced certification",
+      "notes": "Level 2 is Advanced. Archer MSAs are out of scope for VITA. Workbook source file: seedVitaCertZ3Rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "HSA return, Advanced",
+      "on": "2026-02-01",
+      "facts": {
+        "has_hsa_contributions": true,
+        "cert_tier_level": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "HSA return, Basic",
+      "on": "2026-02-01",
+      "facts": {
+        "has_hsa_contributions": true,
+        "cert_tier_level": 1
+      },
+      "expect": false
     }
   ],
   "origin": [

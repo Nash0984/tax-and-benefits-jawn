@@ -9,20 +9,21 @@
   "program": "tanf",
   "jurisdiction": "MT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "childrenUnder18",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
       "fact": "tanf_mt_categorical_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -51,7 +52,7 @@
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -72,7 +73,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

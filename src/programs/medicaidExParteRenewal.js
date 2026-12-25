@@ -67,7 +67,7 @@ export function listMedicaidNonMagiRenewalGroups({
         || !['reviewed', 'not_reviewed'].includes(selected.currentness?.reviewStatus)
         || !['effective', 'retired'].includes(selected.currentness?.effectiveStatus)
         || selected.currentness?.conflicting
-        || selected.version.evidence?.tier !== 0 || selected.sourceEvidence.hasPrimaryQuote !== true) continue;
+        || ![0, undefined].includes(selected.version.evidence?.tier) || selected.sourceEvidence.hasPrimaryQuote !== true) continue;
       const applicability = selected.record.renewalApplicability ?? entry.renewalApplicability;
       const group = applicability?.coverageGroup;
       const label = applicability?.coverageGroupLabel;

@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200000,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New Mexico has two separate limits, $1,500 for liquid resources and $2,000 for non-liquid resources, so one asset limit of $2,000 is wrong for a family with cash between $1,500 and $2,000. No rule in the repository holds the two limits yet; it needs two values, 150000 cents (liquid) and 200000 cents (non-liquid). 8.102.510.8 NMAC: \"The value of countable liquid resources may not exceed $1,500. ... The value of countable non-liquid resources may not exceed $2,000.\"."
       },
       "title": "TANF asset_limit_cents",
-      "notes": "Source publication: New Mexico HSD NM Works Policy (hsd.state.nm.us) - FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $1,500 liquid and $2,000 non-liquid (8.102.510.8 NMAC). Quote: \"A. Liquid resources: ... The value of countable liquid resources may not exceed $1,500. B. Non-liquid resources: ... The value of countable non-liquid resources may not exceed $2,000.\" (https://www.srca.nm.gov/parts/title08/08.102.0510.html). Value left as loaded until Graham decides."
+      "notes": "Source publication: New Mexico HSD NM Works Policy (hsd.state.nm.us) - FY2026. Status in the source: approved. Retired 2026-12-25: New Mexico has two separate limits, $1,500 for liquid resources and $2,000 for non-liquid resources, so one asset limit of $2,000 is wrong for a family with cash between $1,500 and $2,000. No rule in the repository holds the two limits yet; it needs two values, 150000 cents (liquid) and 200000 cents (non-liquid). 8.102.510.8 NMAC: \"The value of countable liquid resources may not exceed $1,500. ... The value of countable non-liquid resources may not exceed $2,000.\"."
     }
   ],
   "origin": [

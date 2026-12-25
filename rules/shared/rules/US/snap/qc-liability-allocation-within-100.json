@@ -10,16 +10,17 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "v.at_risk_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.new_investment_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -39,7 +40,7 @@
                   "fact": "v.new_investment_pct"
                 },
                 {
-                  "ref": "snap.qc.liability.max_investment_pct"
+                  "ref": "snap.qc.liability.max-investment-pct"
                 }
               ]
             },
@@ -50,7 +51,7 @@
                   "fact": "v.at_risk_pct"
                 },
                 {
-                  "ref": "qc.liability.at_risk_max_pct"
+                  "ref": "qc.liability.at-risk-max-pct"
                 }
               ]
             }
@@ -78,7 +79,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

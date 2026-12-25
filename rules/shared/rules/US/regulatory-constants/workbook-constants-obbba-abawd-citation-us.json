@@ -9,6 +9,7 @@
   "program": "regulatory-constants",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "'P.L. 119-21 Sec. 2001; 7 CFR Sec. 273.24 (as amended); USDA FNS Implementation Memorandum (July 2025)'",
+      "value": "'P.L. 119-21 Sec. 10102(a); 7 U.S.C. 2015(o)(3); USDA FNS Implementation Memorandum (October 3, 2025)'",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 80 (no citation in the source row)",
+          "citation": "Pub. L. 119-21 Sec. 10102",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "Section 10102",
+          "quote": "SEC. 10102. MODIFICATIONS TO SNAP WORK REQUIREMENTS FOR ABLE- BODIED ADULTS. (a) Exceptions.--Section 6(o) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)) is amended by striking paragraph (3) and inserting the following:",
+          "quote_sha256": "b90b6d852e31c3d7051fa47940a0eec0da240566a22fe780a3e2d9d2f1c73003",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS memorandum, October 3, 2025",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+          "locator": "Heading",
+          "quote": "DATE: October 3, 2025 SUBJECT: Supplemental Nutrition Assistance Program (SNAP) Provisions of the One Big Beautiful Bill Act of 2025 - ABAWD Exceptions - Implementation Memorandum",
+          "quote_sha256": "1f0625cbfe4f083173d86effec93fa9292a219b6b90de1fbfef27192e6071008",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The section number and memo date were wrong. The change is in section 10102 of the law, and the memo is dated October 3, 2025. It was reissued later with a new quality control date."
       },
       "title": "OBBBA_ABAWD_CITATION",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: P.L. 119-21 Sec. 10102; FNS implementation memo dated October 3, 2025 (revised). Quote: \"SEC. 10102. MODIFICATIONS TO SNAP WORK REQUIREMENTS FOR ABLE-BODIED ADULTS. (a) Exceptions.--Section 6(o) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)) is amended by striking paragraph (3)...\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

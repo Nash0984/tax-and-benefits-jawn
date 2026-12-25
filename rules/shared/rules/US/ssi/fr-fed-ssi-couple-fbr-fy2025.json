@@ -4,24 +4,26 @@
   "former_ids": [
     "fr_fed_ssi_couple_fbr_fy2025"
   ],
-  "title": "SSI Couple Federal Benefit Rate - FY2025 Literal ($1,450/month)",
-  "statement": "SSI Couple Federal Benefit Rate - FY2025 Literal ($1,450/month)",
+  "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
+  "statement": "SSI couple income test: countable monthly income at or under the federal benefit rate",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countableMonthlyIncomeCouple",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
@@ -45,17 +47,93 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
       },
-      "title": "SSI Couple Federal Benefit Rate - FY2025 Literal ($1,450/month)",
-      "notes": "SSI Federal Benefit Rate (FBR) for couples: $1,450/month effective January 2025 per SSA 2.5% COLA announcement (20 CFR Sec. 416.414). Prior FY2024 rate was $1,415/month. This axiom encodes the FY2025 literal in integer cents (145000) so the Z3 solver can formally verify that countableMonthlyIncomeCouple satisfies the FY2025 FBR ceiling. Applies when isCouple=true. Composes with fr_fed_ssi_countable_income (symbolic). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countableMonthlyIncomeCouple"
+            },
+            149100
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2026 under title XVI of the Act will be $994 for an eligible individual; $1,491 for an eligible individual with an eligible spouse; and $498 for an essential person.",
+          "quote_sha256": "4889c092c4583ceab606696729f94ff3b7b2a2e8fdc4bcfe58838503797b4982",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
+      },
+      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countableMonthlyIncomeCouple"
+            },
+            154400
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
+      },
+      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts."
     }
   ],
   "origin": [

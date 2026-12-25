@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 185,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -60,16 +62,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maryland has no 185% of poverty gross income screen for TCA. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds that test."
       },
       "title": "Maryland TCA - Gross Income Screen (185% FPL; COMAR 07.03.03.09B)",
-      "notes": "Maryland TCA initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the need-standard computation in COMAR 07.03.03.09D is applied. Matches the registry adapter MarylandRulesEngine.calculateTANFEligibility() at getMonthlyFPLPercent(size, 185) (COMAR 07.03.03, 185% FPL income test). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: md.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No 185% FPL gross screen; net income must not exceed the allowable payment amount (COMAR 07.03.03.11A). Quote: \"A. The assistance unit is not eligible for TCA if the total net income of the case calculated as described in Regulation .13 of this chapter is more than the allowable payment amount for the unit size as described in Regulation .17 of this chapter.\" (https://regs.maryland.gov/us/md/exec/comar/07.03.03/index.full.html). Value left as loaded until Graham decides."
+      "notes": "Maryland TCA initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the need-standard computation in COMAR 07.03.03.09D is applied. Matches the registry adapter MarylandRulesEngine.calculateTANFEligibility() at getMonthlyFPLPercent(size, 185) (COMAR 07.03.03, 185% FPL income test). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: md.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: Maryland has no 185% of poverty gross income screen for TCA. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds that test."
     }
   ],
   "origin": [

@@ -10,28 +10,30 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "liheap_auto_enroll_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_recipient",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_recipient",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -66,16 +68,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "8624(b)(2)(A) lets a jurisdiction pay households with a member on TANF, SSI, SNAP or certain veterans pensions. It says nothing about enrolling them without an application, and the cited (b)(15) is about outreach and intake. The true rule is liheap.categorical-eligibility."
       },
       "title": "States may automatically enroll households receiving SNAP or TANF benefits for LIHEAP assistance without requiring a separate application",
-      "notes": "States may automatically enroll households receiving SNAP or TANF benefits for LIHEAP assistance without requiring a separate application Decides: liheap_auto_enroll_eligible. Modality: permission; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statute makes TANF, SSI, SNAP and certain veterans households eligible (8624(b)(2)(A)); it does not provide enrollment without an application. Cited (b)(15) covers outreach and intake.. Quote: \"make payments under this subchapter only with respect to - (A) households in which 1 or more individuals are receiving - (i) assistance under the State program funded under part A of title IV of the Social Security Act\" (https://uscode.house.gov/us/usc/t42/s8624). Value left as loaded until Graham decides."
+      "notes": "States may automatically enroll households receiving SNAP or TANF benefits for LIHEAP assistance without requiring a separate application Decides: liheap_auto_enroll_eligible. Modality: permission; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: 8624(b)(2)(A) lets a jurisdiction pay households with a member on TANF, SSI, SNAP or certain veterans pensions. It says nothing about enrolling them without an application, and the cited (b)(15) is about outreach and intake. The true rule is liheap.categorical-eligibility."
     }
   ],
   "origin": [

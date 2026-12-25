@@ -1,0 +1,215 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi.poverty-guideline-for-family-size",
+  "title": "HHS poverty guideline for a person's Medicaid MAGI family size, 2026",
+  "statement": "The yearly HHS poverty guideline that a person's Medicaid and CHIP income test uses: the guideline for their MAGI family size, so a pregnant woman's guideline counts the children she is expected to deliver. Alaska and Hawaii use their own figures.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "medicaid_household",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_children_expected_to_deliver",
+      "unit": "count"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-13"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "lives_in_alaska"
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "fpl.annual.first-person.alaska"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "medicaid.magi.family-size"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "ref": "fpl.annual.each-additional-person.alaska"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "lives_in_hawaii"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "ref": "fpl.annual.first-person.hawaii"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "medicaid.magi.family-size"
+                            },
+                            1
+                          ]
+                        },
+                        {
+                          "ref": "fpl.annual.each-additional-person.hawaii"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "ref": "fpl.annual.first-person.48-states-and-dc"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "medicaid.magi.family-size"
+                            },
+                            1
+                          ]
+                        },
+                        {
+                          "ref": "fpl.annual.each-additional-person.48-states-and-dc"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(b), Family size",
+          "quote": "Family size means the number of persons counted as members of an individual's household. In the case of determining the family size of a pregnant woman, the pregnant woman is counted as herself plus the number of children she is expected to deliver.",
+          "quote_sha256": "41d55473392a1f386e73d3faa966018d2b1ed86de8197d6d612a256d00a4e6df",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard using MAGI-based methodologies",
+          "quote_sha256": "8134a0ed5305a6b9ca4ecf78080c9902c58997e0dadc151ac7bb85cb0cf890a3",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's Medicaid and CHIP results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "49b6302ca844b01681b2bfad1f8d8c7e441f766d712f8a29e13120f09f36b615"
+        }
+      },
+      "notes": "Starts on 2026-01-13, the first day the 2026 poverty guideline figures it reads exist in this repo. It reads the same figures as fpl.annual.guideline-for-household, but counts people by medicaid.magi.family-size, the way 42 CFR 435.603 applies the guideline to \"the applicable family size\"."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One person who is not pregnant",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 1596000
+    },
+    {
+      "name": "A pregnant woman living alone, one baby expected: the guideline for 2",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 2164000
+    },
+    {
+      "name": "A pregnant woman in Alaska with one child, twins expected: the guideline for 4",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 2,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 4125000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "42 CFR 435.603",
+      "locator": "(b), (d)(4)"
+    }
+  ]
+}

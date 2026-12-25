@@ -4,21 +4,34 @@
   "former_ids": [
     "fr_ct_tanf_income_30fpl"
   ],
-  "title": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
-  "statement": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
+  "title": "Connecticut TFA - Applicant Income Test (Earnings Under 55 Percent of the Federal Poverty Level; Unearned Income Under the Payment Standard)",
+  "statement": "Connecticut TFA - Applicant Income Test (Earnings Under 55 Percent of the Federal Poverty Level; Unearned Income Under the Payment Standard)",
   "program": "tanf",
   "jurisdiction": "CT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,23 +42,61 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "op": "mul",
+              "op": "lt",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        {
+                          "op": "min",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                9000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    55,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "lt",
               "args": [
-                30,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "tanf_monthly_unearned_income"
+                },
+                {
+                  "fact": "tanfPaymentStandard"
                 }
               ]
             }
@@ -54,22 +105,91 @@
       },
       "legal_basis": [
         {
-          "citation": "CGS Sec. 17b-112; CGS Secs. 17b-112 through 17b-112b; CT DSS TFA Policy Manual; 45 CFR 260.30",
+          "citation": "Conn. Gen. Stat. 17b-104(a)",
           "role": "sets",
-          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance"
+          "url": "https://www.cga.ct.gov/2025/pub/chap_319s.htm",
+          "locator": "17b-104(a)",
+          "quote": "The standard of need for the temporary family assistance program shall be fifty-five per cent of the federal poverty level.",
+          "quote_sha256": "a31e1c3b2a49e4cff6cbd9a03d8679b77ef4fffedd8f403bc44cf666800f918a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, What is Temporary Family Assistance (TFA)?",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance",
+          "locator": "What are the income limits?",
+          "quote": "New applicants must have earnings under 55% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "de1c0863fc5b9ff842e512d415e37b4ef822c090dfd821924fcf8df1e65a3ad7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027-2029, Section B, Part III",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Section B, Part III",
+          "quote": "Unearned income must be less than the Department’s payment standard for a family to be eligible",
+          "quote_sha256": "8421dea995ce58dc74f61147e87d1c6862cdf530b999d9257142eac27cd904ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027-2029",
+          "role": "explains",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "standard of need",
+          "quote": "$90 is deducted from each person’s gross earnings at the time of application.",
+          "quote_sha256": "59fd51f2bb3e783cff2ea77b5e598ce64954de697f347d5fb4e56ebe48dec5bb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Connecticut text sets 30 percent. A new applicant's earnings, less $90 per worker, must be under 55 percent of the poverty level, and unearned income must be under the payment standard."
       },
-      "title": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
-      "notes": "Connecticut TFA gross income ceiling: gross monthly income must not exceed the CT DSS TFA payment standard, which for a family of three is approximately $628/month (CT DSS FY2025 TFA payment schedule). This corresponds to approximately 30% of the Federal Poverty Level for a 3-person household ($2,072/month at 100% FPL in 2025). TFA grants are differential payments: benefit = payment_standard - income. Income at or above the payment standard produces zero benefit and categorical ineligibility. Actual standard is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 30 x federalPovertyLevel. Workbook source file: ct.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Applicant earnings under 55% FPL; recipient earnings excluded up to 100% FPL; unearned income reduces the benefit dollar for dollar against the payment standard.. Quote: \"New applicants must have earnings under 55% of the Federal Poverty Level (FPL). ... Unearned income such as unemployment or Social Security benefits are counted dollar for dollar against the TFA benefit amount. ... Earned income of TFA recipients is entirely excluded up to 100% FPL.\" (https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance). Value left as loaded until Graham decides."
+      "title": "Connecticut TFA - Applicant Income Test (Earnings Under 55 Percent of the Federal Poverty Level; Unearned Income Under the Payment Standard)",
+      "notes": "Applicant test. The payment standard is $915 for 3. A family already on TFA keeps eligibility with gross earnings up to 100 percent of the poverty level, and for up to six more months up to 230 percent (17b-112(d)). Workbook source file: ct.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 3, one worker earning $1,342.34: $1,252.34 after $90 is under $1,252.35, passes",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 134234,
+        "tanf_employed_members": 1,
+        "tanf_monthly_unearned_income": 0,
+        "federal_poverty_level": 227700,
+        "tanfPaymentStandard": 91500
+      },
+      "expect": true
+    },
+    {
+      "name": "Same worker earning $1,342.35: equals 55 percent after $90, fails",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 134235,
+        "tanf_employed_members": 1,
+        "tanf_monthly_unearned_income": 0,
+        "federal_poverty_level": 227700,
+        "tanfPaymentStandard": 91500
+      },
+      "expect": false
+    },
+    {
+      "name": "No earnings, unearned income of $915 equals the payment standard: fails",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_monthly_unearned_income": 91500,
+        "federal_poverty_level": 227700,
+        "tanfPaymentStandard": 91500
+      },
+      "expect": false
     }
   ],
   "origin": [

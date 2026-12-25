@@ -10,33 +10,98 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "json",
   "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "value": 67000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 96 (no citation in the source row)",
+          "citation": "IRS, Free tax return preparation for qualifying taxpayers (copy saved December 13, 2025)",
           "role": "sets",
-          "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+          "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+          "locator": "List of who VITA helps",
+          "quote": "* People who generally make $67,000 or less",
+          "quote_sha256": "1147a4815d0ff225c152ee39f9b29cf0eb5acbb4c3120338d7cbea95a90890be",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$67,000 was the IRS guide figure for 2025. The IRS used $69,000 for the 2026 filing season and has shown about $70,244 since October 19, 2026."
       },
       "title": "VITA_INCOME_THRESHOLD_ANNUAL",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: about $70,244 (IRS no longer sets a program-wide limit). Quote: \"Many sites offer free tax help to people who need assistance in preparing their own tax returns, including: People who generally make about $70,244 or less\" (https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers). Value left as loaded until Graham decides."
+      "notes": "This is a guide, not a legal limit. The IRS sets no program-wide income limit, and each site may set its own. Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-10-18"
+      },
+      "status": "active",
+      "value": 69000,
+      "legal_basis": [
+        {
+          "citation": "Taxpayer Advocate Service (IRS), VITA and TCE",
+          "role": "sets",
+          "url": "https://www.taxpayeradvocate.irs.gov/get-help/filing-returns/vita-and-tce",
+          "locator": "Overview",
+          "quote": "* who make $69,000 or less,",
+          "quote_sha256": "aa58b80e2311beecaa4cd2f4b23237da9d547fcc5d6432737f66dff23d6afe93",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$67,000 was the IRS guide figure for 2025. The IRS used $69,000 for the 2026 filing season and has shown about $70,244 since October 19, 2026."
+      },
+      "title": "VITA_INCOME_THRESHOLD_ANNUAL",
+      "notes": "This is a guide, not a legal limit. The IRS sets no program-wide income limit, and each site may set its own. The start is set to the 2026 filing season; the page that shows $69,000 has no date for the change. Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-19"
+      },
+      "status": "active",
+      "value": 70244,
+      "legal_basis": [
+        {
+          "citation": "IRS, Free tax return preparation for qualifying taxpayers, page last reviewed 19-Oct-2026",
+          "role": "sets",
+          "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+          "locator": "List of who VITA helps",
+          "quote": "People who generally make about $70,244 or less",
+          "quote_sha256": "6d9bada982b210da1067d2947cb9d49a02df6d745b5986f55865caaa02fe916e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$67,000 was the IRS guide figure for 2025. The IRS used $69,000 for the 2026 filing season and has shown about $70,244 since October 19, 2026."
+      },
+      "title": "VITA_INCOME_THRESHOLD_ANNUAL",
+      "notes": "This is a guide, not a legal limit. The IRS sets no program-wide income limit, and each site may set its own. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

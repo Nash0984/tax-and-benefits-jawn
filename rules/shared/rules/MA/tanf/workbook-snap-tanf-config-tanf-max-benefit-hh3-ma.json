@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.snap_tanf_config.tanf_max_benefit.hh3.ma"
   ],
-  "title": "Massachusetts TANF maximum benefit, household of 3",
-  "statement": "Massachusetts TANF maximum benefit, household of 3",
+  "title": "Massachusetts TAFDC maximum benefit, household of 3, private housing with the $40 rent allowance",
+  "statement": "Massachusetts TAFDC maximum benefit, household of 3, private housing with the $40 rent allowance",
   "program": "tanf",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 90400,
+      "value": 90100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 21, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Massachusetts DTA, While Getting TAFDC",
           "role": "sets",
-          "url": "https://www.mass.gov/info-details/while-getting-tafdc"
+          "url": "https://www.mass.gov/info-details/while-getting-tafdc",
+          "locator": "TAFDC Benefits",
+          "quote": "The maximum monthly benefit amounts are listed below. ... | Family size | Public or subsidized housing | Private housing | ... | 3 | $861 | $901 |",
+          "quote_sha256": "e9589d45711da752fc557ac207066091c85a198a195d2ad844445f2014eb0124",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts DTA, FY 2026 Report on Standard Budgets of Assistance for TAFDC (January 2026)",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/fiscal-year-2026-report-on-standard-budgets-of-assistance-for-transitional-aid-to-families-with-dependent-children-january-2026/download",
+          "locator": "Benefit table",
+          "quote": "3 $861 ... Beneficiaries living in unsubsidized private housing receive an additional $40 a month",
+          "quote_sha256": "3779478c5857c783eecab2539b0c82a1302b5b43a1edf3e79bcfe4182df4653e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches neither column of the agency table. The maximum for 3 is $901 in private housing and $861 in public or subsidized housing."
       },
-      "title": "Massachusetts TANF maximum benefit, household of 3",
-      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $861 (no rent allowance, eff. April 1, 2025; $901 with rent allowance). Quote: \"Family size | Public or subsidized housing | Private housing ... 3 | $861 | $901\" (https://www.mass.gov/info-details/while-getting-tafdc). Value left as loaded until Graham decides."
+      "title": "Massachusetts TAFDC maximum benefit, household of 3, private housing with the $40 rent allowance",
+      "notes": "This is the private housing amount, which includes the $40 rent allowance. A family in public or subsidized housing gets up to $861. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

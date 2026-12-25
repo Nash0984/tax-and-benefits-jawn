@@ -1,0 +1,158 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-lpr-vawa-ce.ca",
+  "title": "California: TANF answer for 3 immigration statuses",
+  "description": "California answer in TANF for the statuses lpr, vawa, ce. Any other status takes the federal answer.",
+  "statement": "California pays for CalWORKs for qualified noncitizens during the federal five-year wait. Answer: Yes, CalWORKs paid by California during the wait. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)); vawa (VAWA self-petitioner (abuse survivor)); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+          "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+          "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "ParaRegs say post-8/22/1996 entrants may get state-funded aid. Document names no statuses; it is general. Rev. 5/23. Issued by CDSS."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in California: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in California: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

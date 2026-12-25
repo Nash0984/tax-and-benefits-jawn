@@ -1,0 +1,487 @@
+{
+  "format": "rule-record/1",
+  "id": "free-and-reduced-price-meals.free-meals-income-eligibility-guideline-for-household-size.annual",
+  "title": "School meals yearly income eligibility guideline for free meals and milk (130 percent) for a household size, July 2026 to June 2027",
+  "statement": "The most yearly income a household can have for its children to be income eligible for free meals and milk (130 percent): the notice's figure for its household size, using the Alaska table in Alaska, the Hawaii table in Hawaii and the 48 States table everywhere else, including DC, Guam and the territories. Over 8 people, add the notice's amount for each additional family member.",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "lives_in_alaska"
+            },
+            {
+              "op": "lookupAddl",
+              "table": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.alaska",
+              "key": {
+                "fact": "household_size"
+              },
+              "from": 8,
+              "addl": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.each-additional-family-member.alaska"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "lives_in_hawaii"
+                },
+                {
+                  "op": "lookupAddl",
+                  "table": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.hawaii",
+                  "key": {
+                    "fact": "household_size"
+                  },
+                  "from": 8,
+                  "addl": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.each-additional-family-member.hawaii"
+                },
+                {
+                  "op": "lookupAddl",
+                  "table": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.48-states-and-dc",
+                  "key": {
+                    "fact": "household_size"
+                  },
+                  "from": 8,
+                  "addl": "free-and-reduced-price-meals.income-eligibility-guideline.free-meals.annual.each-additional-family-member.48-states-and-dc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "sets",
+          "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+          "locator": "Income Eligibility Guidelines table, 48 CONTIGUOUS STATES, DISTRICT OF COLUMBIA, GUAM, AND TERRITORIES",
+          "quote": "48 CONTIGUOUS STATES, DISTRICT OF COLUMBIA, GUAM, AND TERRITORIES ... HOUSEHOLD SIZE ... FEDERAL POVERTY GUIDELINES REDUCED PRICE MEALS = 185% FREE MEALS = 130% ... ANNUAL ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ... 1 …….. 15,960 29,526 2,461 1,231 1,136 568 20,748 1,729 865 798 399 ... 2 …….. 21,640 40,034 3,337 1,669 1,540 770 28,132 2,345 1,173 1,082 541 ... 3 …….. 27,320 50,542 4,212 2,106 1,944 972 35,516 2,960 1,480 1,366 683 ... 4 …….. 33,000 61,050 5,088 2,544 2,349 1,175 42,900 3,575 1,788 1,650 825 ... 5 …….. 38,680 71,558 5,964 2,982 2,753 1,377 50,284 4,191 2,096 1,934 967 ... 6 …….. 44,360 82,066 6,839 3,420 3,157 1,579 57,668 4,806 2,403 2,218 1,109 ... 7 …….. 50,040 92,574 7,715 3,858 3,561 1,781 65,052 5,421 2,711 2,502 1,251 ... 8 …….. 55,720 103,082 8,591 4,296 3,965 1,983 72,436 6,037 3,019 2,786 1,393 ... For each additional family member, add 5,680 10,508 876 438 405 203 7,384 616 308 284 142",
+          "quote_sha256": "3644d4f10abd40d8ec6276ee44cc8dc77f8f8b09496ba48337d4f52edc9a3f89",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "sets",
+          "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+          "locator": "Income Eligibility Guidelines table, ALASKA",
+          "quote": "ALASKA ... HOUSEHOLD SIZE ... FEDERAL POVERTY GUIDELINES REDUCED PRICE MEALS = 185% FREE MEALS = 130% ... ANNUAL ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ... 1 …….. 19,950 36,908 3,076 1,538 1,420 710 25,935 2,162 1,081 998 499 ... 2 …….. 27,050 50,043 4,171 2,086 1,925 963 35,165 2,931 1,466 1,353 677 ... 3 …….. 34,150 63,178 5,265 2,633 2,430 1,215 44,395 3,700 1,850 1,708 854 ... 4 …….. 41,250 76,313 6,360 3,180 2,936 1,468 53,625 4,469 2,235 2,063 1,032 ... 5 …….. 48,350 89,448 7,454 3,727 3,441 1,721 62,855 5,238 2,619 2,418 1,209 ... 6 …….. 55,450 102,583 8,549 4,275 3,946 1,973 72,085 6,008 3,004 2,773 1,387 ... 7 …….. 62,550 115,718 9,644 4,822 4,451 2,226 81,315 6,777 3,389 3,128 1,564 ... 8 …….. 69,650 128,853 10,738 5,369 4,956 2,478 90,545 7,546 3,773 3,483 1,742 ... For each additional family member, add 7,100 13,135 1,095 548 506 253 9,230 770 385 355 178",
+          "quote_sha256": "0672ac3bc9e6b4ef16854988ee305604ec3522b528536deb50256c53d3d30a20",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "sets",
+          "url": "https://public-inspection.federalregister.gov/2026-06842.pdf",
+          "locator": "Income Eligibility Guidelines table, HAWAII",
+          "quote": "HAWAII ... HOUSEHOLD SIZE ... FEDERAL POVERTY GUIDELINES REDUCED PRICE MEALS = 185% FREE MEALS = 130% ... ANNUAL ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ANNUAL MONTHLY TWICE PER MONTH EVERY TWO WEEKS WEEKLY ... 1 …….. 18,360 33,966 2,831 1,416 1,307 654 23,868 1,989 995 918 459 ... 2 …….. 24,890 46,047 3,838 1,919 1,772 886 32,357 2,697 1,349 1,245 623 ... 3 …….. 31,420 58,127 4,844 2,422 2,236 1,118 40,846 3,404 1,702 1,571 786 ... 4 …….. 37,950 70,208 5,851 2,926 2,701 1,351 49,335 4,112 2,056 1,898 949 ... 5 …….. 44,480 82,288 6,858 3,429 3,165 1,583 57,824 4,819 2,410 2,224 1,112 ... 6 …….. 51,010 94,369 7,865 3,933 3,630 1,815 66,313 5,527 2,764 2,551 1,276 ... 7 …….. 57,540 106,449 8,871 4,436 4,095 2,048 74,802 6,234 3,117 2,877 1,439 ... 8 …….. 64,070 118,530 9,878 4,939 4,559 2,280 83,291 6,941 3,471 3,204 1,602 ... For each additional family member, add 6,530 12,081 1,007 504 465 233 8,489 708 354 327 164",
+          "quote_sha256": "d7911ac54e43d1b66aaefa9a5a81b756829ef94df3b71ee100cd6cf66dea55eb",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "The Income Eligibility Guidelines",
+          "quote": "The Department's guidelines for free meals and milk, and reduced price meals were obtained by multiplying the year 2026 Federal income poverty guidelines by 1.30 and 1.85, respectively, and by rounding the result upward to the next whole dollar.",
+          "quote_sha256": "22a39b249e3a98ab66b114bb82439f614da4e9958aff19e33e13c5a503a8ea37",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "The Income Eligibility Guidelines",
+          "quote": "Income calculations are made based on the following formulas: monthly income is calculated by dividing the annual income by 12; twice monthly income is computed by dividing annual income by 24; income received every two weeks is calculated by dividing annual income by 26; and weekly income is computed by dividing annual income by 52. All numbers are rounded upward to the next whole dollar.",
+          "quote_sha256": "dc90bcfde3d611787b534f6983b89a6da9111e7cf66c37b98991857abec6362e",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "The Income Eligibility Guidelines",
+          "quote": "The following are the Income Eligibility Guidelines to be effective from July 1, 2026 through June 30, 2027.",
+          "quote_sha256": "8c21a19b0c823683be2c20eabff55dc089513f5df224028ab188682b3d93ce97",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "SUMMARY",
+          "quote": "These guidelines are used by schools, institutions, and facilities participating in the National School Lunch Program (and Commodity School Program), School Breakfast Program, Special Milk Program for Children, Child and Adult Care Food Program, and Summer Food Service Program, as well as for States and Indian Tribal Organizations that administer the Summer EBT for Children Program.",
+          "quote_sha256": "1bc3b74febaf2f4afb580f794522e7c08abb76ca822426f51b3ccb5074968388",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.2",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.2",
+          "locator": "245.2, Income eligibility guidelines",
+          "quote": "Income eligibility guidelines means the family-size income levels prescribed annually by the Secretary for use by States in establishing eligibility for free and reduced price meals and for free milk.",
+          "quote_sha256": "d277f754ff9766bdc7a2b709be50d9da9e883e92f5b0962ddd1c55d929933860",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.3(a)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.3",
+          "locator": "245.3(a)",
+          "quote": "Such family size income standards for free and reduced price meals and for free milk shall be in accordance with Income Eligibility Guidelines published by the Department by notice in the Federal Register.",
+          "quote_sha256": "e86cfe006171ffab36a87d81aeda40c1b090123d3f60f204181f5f330036fccb",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. household_size counts the people in the family: related or unrelated people living together as one economic unit (245.2); a child who is not a member of a family is a family of one (245.3(c)). The worked examples check every figure in the notice for sizes 1 to 8 in all three tables and sizes 9 and 12. The same guidelines serve the School Breakfast Program, the Special Milk Program, CACFP, SFSP and Summer EBT. Older records with the same figures: drive.fact-register.free-meals-income-limit-130-fpl-annual-household-sizes-1-8-48-states-d.us, drive.fact-register.reduced-price-meals-income-limit-185-fpl-annual-household-sizes-1-8-48.us and drive.fact-register.school-meal-income-limits-size-4-alaska-and-hawaii.us."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household of 1, the 48 States, DC, Guam and the territories: $20,748",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 2074800
+    },
+    {
+      "name": "Household of 2, the 48 States, DC, Guam and the territories: $28,132",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 2813200
+    },
+    {
+      "name": "Household of 3, the 48 States, DC, Guam and the territories: $35,516",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 3551600
+    },
+    {
+      "name": "Household of 4, the 48 States, DC, Guam and the territories: $42,900",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 4290000
+    },
+    {
+      "name": "Household of 5, the 48 States, DC, Guam and the territories: $50,284",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 5,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 5028400
+    },
+    {
+      "name": "Household of 6, the 48 States, DC, Guam and the territories: $57,668",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 6,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 5766800
+    },
+    {
+      "name": "Household of 7, the 48 States, DC, Guam and the territories: $65,052",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 7,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 6505200
+    },
+    {
+      "name": "Household of 8, the 48 States, DC, Guam and the territories: $72,436",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 8,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 7243600
+    },
+    {
+      "name": "Household of 9, the 48 States, DC, Guam and the territories: row 8 plus 1 times the added amount, $79,820",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 9,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 7982000
+    },
+    {
+      "name": "Household of 12, the 48 States, DC, Guam and the territories: row 8 plus 4 times the added amount, $101,972",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 12,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 10197200
+    },
+    {
+      "name": "Household of 1, Alaska: $25,935",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 2593500
+    },
+    {
+      "name": "Household of 2, Alaska: $35,165",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 3516500
+    },
+    {
+      "name": "Household of 3, Alaska: $44,395",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 4439500
+    },
+    {
+      "name": "Household of 4, Alaska: $53,625",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 5362500
+    },
+    {
+      "name": "Household of 5, Alaska: $62,855",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 5,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 6285500
+    },
+    {
+      "name": "Household of 6, Alaska: $72,085",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 6,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 7208500
+    },
+    {
+      "name": "Household of 7, Alaska: $81,315",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 7,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 8131500
+    },
+    {
+      "name": "Household of 8, Alaska: $90,545",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 8,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 9054500
+    },
+    {
+      "name": "Household of 9, Alaska: row 8 plus 1 times the added amount, $99,775",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 9,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 9977500
+    },
+    {
+      "name": "Household of 12, Alaska: row 8 plus 4 times the added amount, $127,465",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 12,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 12746500
+    },
+    {
+      "name": "Household of 1, Hawaii: $23,868",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 2386800
+    },
+    {
+      "name": "Household of 2, Hawaii: $32,357",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 3235700
+    },
+    {
+      "name": "Household of 3, Hawaii: $40,846",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 4084600
+    },
+    {
+      "name": "Household of 4, Hawaii: $49,335",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 4933500
+    },
+    {
+      "name": "Household of 5, Hawaii: $57,824",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 5,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 5782400
+    },
+    {
+      "name": "Household of 6, Hawaii: $66,313",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 6,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 6631300
+    },
+    {
+      "name": "Household of 7, Hawaii: $74,802",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 7,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 7480200
+    },
+    {
+      "name": "Household of 8, Hawaii: $83,291",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 8,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 8329100
+    },
+    {
+      "name": "Household of 9, Hawaii: row 8 plus 1 times the added amount, $91,780",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 9,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 9178000
+    },
+    {
+      "name": "Household of 12, Hawaii: row 8 plus 4 times the added amount, $117,247",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 12,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 11724700
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Federal Register",
+      "path": "FR Doc. 2026-06842",
+      "locator": "Income Eligibility Guidelines table, all three areas"
+    }
+  ]
+}

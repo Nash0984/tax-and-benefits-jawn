@@ -9,6 +9,7 @@
   "program": "state-and-local-refundable-tax-credits",
   "jurisdiction": "OR",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -29,7 +30,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
@@ -47,28 +47,38 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "9% / 12% in statute read; Tax Policy Center lead says 14% / 17% for 2026",
+      "value": "14% of federal EITC (17% with child under 3)",
       "legal_basis": [
         {
-          "citation": "ORS 315.266",
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266)",
           "role": "sets",
-          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
-          "quote": "an eligible resident individual shall be allowed a credit ... equal to nine percent of the earned income credit allowable ... (b) ... for a taxpayer with a dependent under the age of three ... 12 percent of the earned income credit allowable",
-          "quote_sha256": "3f1310aa2faf8b544d5e457bb802f5a0712ecbb8a558a05131cff60ec6727e04"
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "locator": "Section 3",
+          "quote": "in an amount equal to [ _nine_ ] **14** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "36650612283511ccc20988f69d5bcc65fe8742f90101572312e3054b3e509043",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 10",
+          "role": "explains",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "locator": "Section 10",
+          "quote": "Sections 2 and 5 of this 2026 Act and the amendments to ORS 315.266 by section 3 of this 2026 Act apply to tax years beginning on or after January 1, 2026.",
+          "quote_sha256": "a745204f2ef775561971c573942f0cdc13c8ac34f5d7697ef061ee8f5c415168",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The value left the 2026 increase open. The 2026 law sets 14 percent, and 17 percent with a dependent under age 3, from tax year 2026."
       },
       "title": "Oregon Earned Income Credit: amount or percent",
-      "notes": "2026 increase to 14/17 percent not confirmed in the fetched statute. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.oregonlegislature.gov/bills_laws/ors/ors315.html)."
+      "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail)."
     }
   ],
   "origin": [

@@ -4,21 +4,26 @@
   "former_ids": [
     "fr_fl_snap_net_100fpl"
   ],
-  "title": "Florida SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
-  "statement": "Florida SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+  "title": "Florida SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
+  "statement": "Florida SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
   "program": "snap",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyNetIncome",
-      "unit": "see facts.json"
+      "fact": "net_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "snap_categorically_eligible",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -29,23 +34,19 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyNetIncome"
-                }
-              ]
+              "fact": "snap_categorically_eligible"
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                100,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "net_monthly_income"
+                },
+                {
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,47 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. Sec. 2014(e)",
+          "citation": "7 CFR 273.9(a)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)"
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)",
+          "quote": "Households which are categorically eligible as defined in Sec. 273.2(j)(2) or 273.2(j)(4) do not have to meet either the gross or net income eligibility standards.",
+          "quote_sha256": "f55658ca1c2bc43d233958de3a00d05cebeda334aa0923f52a75bd5fe0ab557f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The net income limit does not apply to categorically eligible households. The old test applied it to everyone."
       },
-      "title": "Florida SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
-      "notes": "Florida SNAP net monthly income (after all allowable deductions) must not exceed 100% of the Federal Poverty Level. Florida applies the standard federal net income test. Integer cross-multiply per ADR-006: 100 x monthlyNetIncome <= 100 x federalPovertyLevel. Workbook source file: fl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 100% FPL net standard (7 CFR 273.9(a)(2)) applies only to households that are not categorically eligible; BBCE households (Florida uses BBCE per FNS chart) do not have to meet the gross or net standard.. Quote: \"Households which do not contain an elderly or disabled member shall meet both the net income eligibility standards and the gross income eligibility standards for SNAP. Households which are categorically eligible as defined in Sec. 273.2(j)(2) or 273.2(j)(4) do not have to meet either the gross or ne\" (https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)). Value left as loaded until Graham decides."
+      "title": "Florida SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
+      "notes": "Workbook source file: fl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Categorically eligible, net income over the limit: passes",
+      "on": "2026-12-01",
+      "facts": {
+        "snap_categorically_eligible": true,
+        "net_monthly_income": 200000,
+        "federal_poverty_level": 133000
+      },
+      "expect": true
+    },
+    {
+      "name": "Not categorically eligible, net income over the limit: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "net_monthly_income": 200000,
+        "federal_poverty_level": 133000
+      },
+      "expect": false
     }
   ],
   "origin": [

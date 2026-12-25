@@ -1,0 +1,68 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-income-standards.wy",
+  "title": "Medicaid and CHIP MAGI income standards, Wyoming (percent of the poverty guideline)",
+  "statement": "The income standards Wyoming uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 200%; medicaid children 1 to 5 200%; medicaid children 6 to 18 200%; chip children not covered; medicaid pregnant women 154%; chip pregnant women not covered; medicaid parents and caretaker relatives 45%; medicaid adult group not covered.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "WY",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-12-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2023-12-01",
+        "medicaid_infants_under_1": 200,
+        "medicaid_children_1_to_5": 200,
+        "medicaid_children_6_to_18": 200,
+        "chip_children": null,
+        "medicaid_pregnant_women": 154,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 45,
+        "medicaid_adult_group": null,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": true
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Wyoming",
+          "quote": "The following table provides eligibility levels in each state for key coverage groups that use Modified Adjusted Gross Income (MAGI), as of December 1, 2023. ... All income standards are expressed as a percentage of the federal poverty level (FPL). |State |Children Medicaid Ages 0-1 ¹ |Children Medicaid Ages 1-5 ¹ |Children Medicaid Ages 6-18 ¹ |Children Separate CHIP ² |Pregnant Women Medicaid |Pregnant Women CHIP ³ |Adults (Medicaid) Parent/ Caretaker ⁴ |Adults (Medicaid) Expansion to Adults | |Wyoming |200% |200% |200% |N/A |154% |N/A |45%($) |No |",
+          "quote_sha256": "d381e2c87007168d12368723c0daf7b2e1579f9f233b8590686fa84fe333ba35",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's Medicaid and CHIP results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "49b6302ca844b01681b2bfad1f8d8c7e441f766d712f8a29e13120f09f36b615"
+        }
+      },
+      "notes": "Groups: infants and children under 19, 42 CFR 435.118; pregnant women, 435.116; parents and other caretaker relatives, 435.110; the adult group, 435.119; separate CHIP, 42 CFR 457.310 and 457.320. A null value means CMS lists no coverage for the group (N/A or No). CMS has published no newer table as of 2026-12-12 (page read that day), so changes a jurisdiction made after December 1, 2023 are not reflected. The MAGI income test (medicaid.magi-income-at-or-under-standard) adds the 5 percentage point disregard. The older text record drive.fact-register.medicaid-and-chip-income-eligibility-levels-children-and-pregnant-wome.wy holds the same row as text. Footnote 4: These data show Medicaid state plan coverage of the eligibility group for parents and other caretaker relatives. In expansion states, parents and caretaker relatives with incomes above the standard shown here may be eligible for coverage in the adult group. Some states use dollar amounts based on household size instead of percentages of the FPL as the income standard for parent and caretaker relatives. For those states, CMS converted the amount to percentages of the FPL. CMS uses the highest percentage to show the eligibility level for the group. States that use dollar amounts to make determinations are indicated by ($)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "medicaid.gov",
+      "path": "Medicaid, CHIP & BHP Eligibility Levels",
+      "locator": "row Wyoming"
+    }
+  ]
+}

@@ -10,14 +10,16 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 10,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule sets 10 percent or any default. 42 CFR 435.952(c)(1) asks only whether both figures \"are either above or at or below the applicable standard or other relevant threshold\", and 435.945(j) leaves any percentage to each jurisdiction's verification plan. The rule fr-fed-medicaid-reasonable-compat, as corrected, holds the federal test."
       },
       "title": "MEDICAID_REASONABLE_COMPAT_THRESHOLD_DEFAULT",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal rule sets 10 percent or any default. 42 CFR 435.952(c)(1) asks only whether both figures \"are either above or at or below the applicable standard or other relevant threshold\", and 435.945(j) leaves any percentage to each jurisdiction's verification plan. The rule fr-fed-medicaid-reasonable-compat, as corrected, holds the federal test."
     }
   ],
   "origin": [

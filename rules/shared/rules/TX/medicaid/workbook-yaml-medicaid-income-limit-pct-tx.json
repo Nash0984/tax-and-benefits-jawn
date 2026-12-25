@@ -9,14 +9,16 @@
   "program": "medicaid",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 15,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One percent cannot hold this rule, because Texas sets the parent and caretaker limit in dollars by family size and number of parents. The register.medicaid-parent-caretaker-limit-cents records for Texas hold each dollar limit, fr-tx-medicaid-non-expansion-parents-15fpl, as corrected here, tests them, and medicaid.magi-income-standards.tx holds the 12 percent that CMS converted as of December 1, 2023. MACPAC converts the same dollars to 11 percent for 2026."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Texas (non-expansion - parents at 15% FPL). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 12% FPL (parent/caretaker, $ standard). Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Texas | 198% | 144% | 133% | 201% | 198% | N/A | 12%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Texas (non-expansion - parents at 15% FPL). Status in the source: approved. Retired 2026-12-25: One percent cannot hold this rule, because Texas sets the parent and caretaker limit in dollars by family size and number of parents. The register.medicaid-parent-caretaker-limit-cents records for Texas hold each dollar limit, fr-tx-medicaid-non-expansion-parents-15fpl, as corrected here, tests them, and medicaid.magi-income-standards.tx holds the 12 percent that CMS converted as of December 1, 2023. MACPAC converts the same dollars to 11 percent for 2026."
     }
   ],
   "origin": [

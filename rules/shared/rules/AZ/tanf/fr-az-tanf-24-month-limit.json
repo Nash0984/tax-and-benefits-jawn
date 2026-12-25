@@ -4,17 +4,30 @@
   "former_ids": [
     "fr_az_tanf_24_month_limit"
   ],
-  "title": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
-  "statement": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
+  "title": "Arizona Cash Assistance - 12-Month State Time Limit, With 12 More Months for Work and School Compliance (A.R.S. 46-294)",
+  "statement": "Arizona Cash Assistance - 12-Month State Time Limit, With 12 More Months for Work and School Compliance (A.R.S. 46-294)",
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "azEmpowerCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "tanf_work_requirement_met",
+      "unit": "bool"
+    },
+    {
+      "fact": "tanf_school_requirement_met",
+      "unit": "bool"
+    },
+    {
+      "fact": "hardshipExemptionActive",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -25,33 +38,138 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "fact": "azEmpowerCountableMonths"
+              "op": "le",
+              "args": [
+                {
+                  "fact": "azEmpowerCountableMonths"
+                },
+                12
+              ]
             },
-            24
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "azEmpowerCountableMonths"
+                    },
+                    24
+                  ]
+                },
+                {
+                  "fact": "tanf_work_requirement_met"
+                },
+                {
+                  "fact": "tanf_school_requirement_met"
+                }
+              ]
+            },
+            {
+              "fact": "hardshipExemptionActive"
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 46-297; A.R.S. Sec. 46-292; 42 USC 608(a)(7); 45 CFR 264.0",
+          "citation": "A.R.S. 46-294(A)(1)",
           "role": "sets",
-          "url": "https://www.azleg.gov/ars/46/00294.htm"
+          "url": "https://www.azleg.gov/ars/46/00294.htm",
+          "locator": "(A)(1)",
+          "quote": "A needy family is ineligible for a cash assistance grant awarded under this article, except in case of hardship or as provided in subsection G of this section, if any of the following applies: ... The needy family includes a head of household or the spouse of the head of household who has received cash assistance for himself for a total of twelve months.",
+          "quote_sha256": "250d8f0915a4122145d4c1e4fb7ac4cc10c9025431eaf8ac109118b21894d887",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-294(G)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00294.htm",
+          "locator": "(G)",
+          "quote": "A needy family may receive cash assistance for an additional twelve months if both of the following apply:",
+          "quote_sha256": "673ab5451d0defe41a3847ca21f23722935e404a1741486cfd65add353553314",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-294(G)(1)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00294.htm",
+          "locator": "(G)(1)",
+          "quote": "The head of household or other adult household member who is required to participate in the work program is in full compliance and remains in full compliance with all work activity requirements of the program.",
+          "quote_sha256": "8c72f0f4a28a29cd902dba9c0b500c51dd63a83250b96bd755f3ad056838a3c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-294(G)(2)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00294.htm",
+          "locator": "(G)(2)",
+          "quote": "Each dependent child in the assistance unit, who is required to attend school pursuant to section 15-803, not including child only cases, has a school attendance record of at least ninety percent unless the child was excused",
+          "quote_sha256": "c09137222d04fe7730cccfc2f6f74db0f1dfda9984c2590b2a23d5756a27bc61",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 12 months in total, not 24 months in 60. A second 12 months is allowed only with full work compliance and 90 percent school attendance, or for hardship."
       },
-      "title": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
-      "notes": "Arizona EMPOWER (TANF) imposes a 24-month cumulative time limit within any 60-month period. Federal 60-month lifetime limit (42 USC 608(a)(7)) also applies as the outer ceiling. A.R.S. Sec. 46-297 establishes the 24-month state limit. Countable Arizona EMPOWER months tracked in HEAplus (AZ DES eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 12-month state limit (A.R.S. 46-294(A)); one additional 12 months only if work-compliant and school attendance met (46-294(G)) or hardship.. Quote: \"A. A needy family is ineligible for a cash assistance grant awarded under this article, except in case of hardship or as provided in subsection G of this section, if any of the following applies: 1. The needy family includes a head of household or the spouse of the head of household who has received\" (https://www.azleg.gov/ars/46/00294.htm). Value left as loaded until Graham decides."
+      "title": "Arizona Cash Assistance - 12-Month State Time Limit, With 12 More Months for Work and School Compliance (A.R.S. 46-294)",
+      "notes": "azEmpowerCountableMonths includes the month being tested, as in the present rule. The limit does not apply to child only cases (46-294(C)). The federal 60-month limit applies separately (46-294(E)). Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 12, no conditions met: within the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "azEmpowerCountableMonths": 12,
+        "tanf_work_requirement_met": false,
+        "tanf_school_requirement_met": false,
+        "hardshipExemptionActive": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 13, no conditions met: over the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "azEmpowerCountableMonths": 13,
+        "tanf_work_requirement_met": false,
+        "tanf_school_requirement_met": false,
+        "hardshipExemptionActive": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Month 24, working and in school: within the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "azEmpowerCountableMonths": 24,
+        "tanf_work_requirement_met": true,
+        "tanf_school_requirement_met": true,
+        "hardshipExemptionActive": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 25, working and in school: over the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "azEmpowerCountableMonths": 25,
+        "tanf_work_requirement_met": true,
+        "tanf_school_requirement_met": true,
+        "hardshipExemptionActive": false
+      },
+      "expect": false
     }
   ],
   "origin": [

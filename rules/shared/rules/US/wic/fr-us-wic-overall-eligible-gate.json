@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-wic-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_wic_overall_eligible_gate"
+  ],
+  "title": "WIC Overall Eligible Determination (7 CFR § 246.7)",
+  "statement": "An individual is WIC-eligible when they meet a WIC participant category, satisfy income or adjunct eligibility, and have nutritional risk.",
+  "program": "wic",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "wic_category_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "wic_income_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "wic_nutritional_risk",
+      "unit": "bool"
+    },
+    {
+      "fact": "wic_adjunct_ok",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "wic_category_ok"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "wic_adjunct_ok"
+                },
+                {
+                  "fact": "wic_income_ok"
+                }
+              ]
+            },
+            {
+              "fact": "wic_nutritional_risk"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR § 246.7; 42 U.S.C. § 1786(b)(7)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_wic_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_wic_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "wic_category_ok": true,
+        "wic_income_ok": false,
+        "wic_adjunct_ok": true,
+        "wic_nutritional_risk": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_wic_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "wic_category_ok": true,
+        "wic_income_ok": false,
+        "wic_adjunct_ok": false,
+        "wic_nutritional_risk": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_wic_overall_eligible_gate"
+    }
+  ]
+}

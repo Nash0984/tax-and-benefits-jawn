@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.snap_tanf_config.telephone_allowance.ga"
   ],
-  "title": "Georgia telephone allowance",
-  "statement": "Georgia telephone allowance",
+  "title": "Georgia SNAP telephone allowance, monthly",
+  "statement": "Georgia SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "GA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,37 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 4600,
+      "value": 4700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 16, column phoneAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Georgia",
+          "quote": "FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Georgia | 405 | 358 | 0 | 0 | 0 | 0 | 0 | 47 | 4",
+          "quote_sha256": "6d939a15c27a82f1db522b5960c171cc63b6699b2dd86ad749179330572f7db6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia DFCS, SNAP Policy Manual 3617",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/snap/3617",
+          "quote": "The telephone standard of $47 is included in the SUAs.",
+          "quote_sha256": "f06c6f0f810a4e2046b0cafe13c62036e60303bd1f7d477ced89e73f94332912",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $46 does not match any published amount for this period."
       },
-      "title": "Georgia telephone allowance",
-      "notes": "Georgia does not use Broad-Based Cat-El (standard 130% FPL gross limit). DFCS administers SNAP (EBT). No SSI state supplement. GA TANF (Georgia Works) income limit 17% FPL per OCGA Sec. 49-4-183. Payment schedule @verified 2026-05-27 from GA DFCS TANF Policy Manual Appendix A (MT 82, eff. March 2026). Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $47 (Phone column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Georgia | 405 | 358 | 0 | 0 | 0 | 0 | 0 | 47 | 4\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Georgia SNAP telephone allowance, monthly",
+      "notes": "Georgia's manual still listed this amount on December 25, 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

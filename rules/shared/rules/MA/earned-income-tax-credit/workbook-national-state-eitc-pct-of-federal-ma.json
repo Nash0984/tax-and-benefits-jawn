@@ -9,33 +9,37 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01"
       },
       "status": "active",
-      "value": 30,
+      "value": 40,
       "legal_basis": [
         {
-          "citation": "MGL c. 62 Sec.6(h)",
+          "citation": "Mass.gov, Earned Income Tax Credit (EITC); M.G.L. c. 62, Sec. 6",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://www.mass.gov/info-details/earned-income-tax-credit-eitc",
+          "locator": "Tax year 2025 table introduction",
+          "quote": "For taxable years starting on or after January 1, 2023, the Massachusetts credit is equal to 40% of the federal credit.",
+          "quote_sha256": "52a6cad60d2ffc6ce5ae08c822c473a416e7f90c17b4c5cb1fced5e5e6db1bb1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "30 percent was the rate before 2023. The Massachusetts credit has been 40 percent of the federal credit since tax year 2023."
       },
-      "title": "Massachusetts EITC (% of federal)",
-      "notes": "Increased from 30% (phased increases in recent years) The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 40%. Quote: \"|Massachusetts |Earned Income Tax Credit |TY 2025 |40 percent |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "title": "Massachusetts EITC (% of federal)"
     }
   ],
   "origin": [

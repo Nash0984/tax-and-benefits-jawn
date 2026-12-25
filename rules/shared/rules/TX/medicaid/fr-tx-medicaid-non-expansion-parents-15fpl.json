@@ -4,21 +4,26 @@
   "former_ids": [
     "fr_tx_medicaid_non_expansion_parents_15fpl"
   ],
-  "title": "Texas Medicaid - Non-Expansion; Parents Income Test (~15% FPL; 1 Tex. Admin. Code Sec. 354.1081)",
-  "statement": "Texas Medicaid - Non-Expansion; Parents Income Test (~15% FPL; 1 Tex. Admin. Code Sec. 354.1081)",
+  "title": "Texas Medicaid - Non-Expansion; Parents and Caretaker Relatives Income Test (dollar limits by family size and number of parents)",
+  "statement": "Texas Medicaid - Non-Expansion; Parents and Caretaker Relatives Income Test (dollar limits by family size and number of parents)",
   "program": "medicaid",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "magi_household_size",
+      "unit": "count"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "two_parent_family",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -32,20 +37,460 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "magiIncome"
-                }
-              ]
+              "fact": "magi_income"
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                15,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "two_parent_family"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_household_size"
+                        },
+                        2
+                      ]
+                    },
+                    16100,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "magi_household_size"
+                            },
+                            3
+                          ]
+                        },
+                        25100,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "magi_household_size"
+                                },
+                                4
+                              ]
+                            },
+                            28500,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "magi_household_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                33200,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "magi_household_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    36700,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "magi_household_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        41200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "magi_household_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            44700,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "magi_household_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                50000,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "magi_household_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    53500,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "magi_household_size"
+                                                            },
+                                                            11
+                                                          ]
+                                                        },
+                                                        58700,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "magi_household_size"
+                                                                },
+                                                                12
+                                                              ]
+                                                            },
+                                                            62200,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "magi_household_size"
+                                                                    },
+                                                                    13
+                                                                  ]
+                                                                },
+                                                                67500,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "magi_household_size"
+                                                                        },
+                                                                        14
+                                                                      ]
+                                                                    },
+                                                                    71000,
+                                                                    {
+                                                                      "op": "add",
+                                                                      "args": [
+                                                                        76200,
+                                                                        {
+                                                                          "op": "mul",
+                                                                          "args": [
+                                                                            5200,
+                                                                            {
+                                                                              "op": "sub",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "magi_household_size"
+                                                                                },
+                                                                                15
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_household_size"
+                        },
+                        1
+                      ]
+                    },
+                    10300,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "magi_household_size"
+                            },
+                            2
+                          ]
+                        },
+                        19600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "magi_household_size"
+                                },
+                                3
+                              ]
+                            },
+                            23000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "magi_household_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                27700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "magi_household_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    31000,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "magi_household_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        35600,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "magi_household_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            38900,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "magi_household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                44100,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "magi_household_size"
+                                                        },
+                                                        9
+                                                      ]
+                                                    },
+                                                    47600,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "magi_household_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        },
+                                                        52700,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "magi_household_size"
+                                                                },
+                                                                11
+                                                              ]
+                                                            },
+                                                            56200,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "magi_household_size"
+                                                                    },
+                                                                    12
+                                                                  ]
+                                                                },
+                                                                61300,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "magi_household_size"
+                                                                        },
+                                                                        13
+                                                                      ]
+                                                                    },
+                                                                    64800,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "le",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "magi_household_size"
+                                                                            },
+                                                                            14
+                                                                          ]
+                                                                        },
+                                                                        70000,
+                                                                        {
+                                                                          "op": "add",
+                                                                          "args": [
+                                                                            73400,
+                                                                            {
+                                                                              "op": "mul",
+                                                                              "args": [
+                                                                                5200,
+                                                                                {
+                                                                                  "op": "sub",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "magi_household_size"
+                                                                                    },
+                                                                                    15
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +499,68 @@
       },
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms, row 384 (fr_tx_medicaid_non_expansion_parents_15fpl) (no citation in the source row)",
+          "citation": "Texas Works Handbook C-131.2 (Revision 15-4; Effective October 1, 2015)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-130-medical-programs",
+          "locator": "TP 08, TA 31 and TA 86, One Parent and Two Parents, family size 3",
+          "quote": "|3 |$275 |$230 |$251 |",
+          "quote_sha256": "c5885a38b5ce42089434f972c4f47a749c3f058c889e36daca35390686aa5f2a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used 15 percent of poverty. Texas sets this limit in dollars by family size and by one or two parents: $230 a month for one parent in a family of three, and $251 for two parents. The figures date from October 1, 2015."
       },
-      "title": "Texas Medicaid - Non-Expansion; Parents Income Test (~15% FPL; 1 Tex. Admin. Code Sec. 354.1081)",
-      "notes": "Texas has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). Texas Medicaid (STAR managed care) covers parents and caretaker relatives with dependent children at approximately 15% of the Federal Poverty Level MAGI - the lowest parent Medicaid threshold nationally, set by the Texas Legislature. Childless adults are generally ineligible for full Medicaid benefits absent pregnancy, disability, or aged/blind status. Children are covered at higher thresholds via CHIP (<=201% FPL under 1 Tex. Admin. Code Sec. 370.309 and 42 U.S.C. Sec. 1397bb(b)(1)). This axiom encodes the binding adult-parent income ceiling per HHSC Medicaid eligibility policy and 1 Tex. Admin. Code Sec. 354.1081. Integer cross-multiply per ADR-006: 100 x magiIncome <= 15 x federalPovertyLevel. Workbook source file: tx.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Parent/caretaker standard 12% FPL (dollar-based, converted by CMS, as of Dec 1, 2023). Quote: \"|Texas |198% |144% |133% |201% |198% |N/A |12%($) |No |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Texas Medicaid - Non-Expansion; Parents and Caretaker Relatives Income Test (dollar limits by family size and number of parents)",
+      "notes": "The dollar limits do not include the 5-point MAGI disregard; medicaid_magi_disregard_cents records for Texas hold that amount by family size. The register.medicaid-parent-caretaker-limit-cents records for Texas hold the same limits one by one. Each person after 15 adds $52. Workbook source file: tx.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One parent, family of three, at exactly $230 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 23000,
+        "magi_household_size": 3,
+        "two_parent_family": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One parent, family of three, one cent over $230 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 23001,
+        "magi_household_size": 3,
+        "two_parent_family": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Two parents, family of three, at exactly $251 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 25100,
+        "magi_household_size": 3,
+        "two_parent_family": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Two parents, family of four, one cent over $285 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 28501,
+        "magi_household_size": 4,
+        "two_parent_family": true
+      },
+      "expect": false
     }
   ],
   "origin": [

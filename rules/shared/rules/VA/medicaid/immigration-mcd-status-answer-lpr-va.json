@@ -1,0 +1,176 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.va",
+  "title": "Virginia: Medicaid and CHIP answer for 1 immigration status",
+  "description": "Virginia answer in MCD for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "Virginia covers green card holders under 19 and pregnant people during the five-year wait. Other adults in the wait get emergency care only. Answer: Children under 19 and pregnant people. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services and Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.200 B.3",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "The noncitizen has had LPR status for less than 5 years and does not meet an exception to the 5-year bar. Go to Step 5 to determine eligibility for Emergency Services.",
+                "quote_sha256": "49070d39a25d1a68c73d994767baaec23418532407158f7f35846cf88b0d23cb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.400",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Any noncitizen who does NOT meet the requirements for full benefits as described in section M0220.314 above is an “emergency services” noncitizen and is eligible for emergency Medicaid services only.",
+                "quote_sha256": "0d7d8015872e1076fa5ffc1f13b42ca9c51e132f6e3bd114922b4ea287991466",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+          "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+          "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.200 B.3",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "The noncitizen has had LPR status for less than 5 years and does not meet an exception to the 5-year bar. Go to Step 5 to determine eligibility for Emergency Services.",
+          "quote_sha256": "49070d39a25d1a68c73d994767baaec23418532407158f7f35846cf88b0d23cb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.400",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Any noncitizen who does NOT meet the requirements for full benefits as described in section M0220.314 above is an “emergency services” noncitizen and is eligible for emergency Medicaid services only.",
+          "quote_sha256": "0d7d8015872e1076fa5ffc1f13b42ca9c51e132f6e3bd114922b4ea287991466",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+          "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services. Flags: Site label cites M0220.200 for the \"Virginia has elected\" sentence; it is in M0220.314. Fix the label. Exceptions to the five-year bar (prior qualified status, SSI, American Indian born abroad, military and veteran families) give adults full benefits, so S is right for lpr."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Virginia: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Virginia: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

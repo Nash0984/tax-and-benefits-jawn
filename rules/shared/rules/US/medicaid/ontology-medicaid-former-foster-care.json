@@ -10,24 +10,25 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "former_foster_care",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_at_aging_out",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_former_foster_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -81,7 +82,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

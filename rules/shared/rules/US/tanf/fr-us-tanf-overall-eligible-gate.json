@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-tanf-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_tanf_overall_eligible_gate"
+  ],
+  "title": "TANF Overall Eligible Determination (42 U.S.C. § 601)",
+  "statement": "A family is TANF-eligible when it has a qualifying child or pregnancy, fewer than 60 countable TANF months, and meets the state income test.",
+  "program": "tanf",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_has_qualifying_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "tanf_countable_months",
+      "unit": "months"
+    },
+    {
+      "fact": "tanf_income_ok",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "tanf_has_qualifying_child"
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "tanf_countable_months"
+                },
+                60
+              ]
+            },
+            {
+              "fact": "tanf_income_ok"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 601; 42 U.S.C. § 608(a)(7); 45 CFR § 260.30",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_tanf_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_tanf_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "tanf_has_qualifying_child": true,
+        "tanf_countable_months": 24,
+        "tanf_income_ok": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_tanf_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "tanf_has_qualifying_child": true,
+        "tanf_countable_months": 60,
+        "tanf_income_ok": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_tanf_overall_eligible_gate"
+    }
+  ]
+}

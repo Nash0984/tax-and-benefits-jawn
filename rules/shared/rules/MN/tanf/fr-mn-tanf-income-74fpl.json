@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_mn_tanf_income_74fpl"
   ],
-  "title": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
-  "statement": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
+  "title": "Minnesota MFIP initial income test: countable income after disregards must be below the family wage level (Minn. Stat. 142G.16)",
+  "statement": "Minnesota MFIP initial income test: countable income after disregards must be below the family wage level (Minn. Stat. 142G.16)",
   "program": "tanf",
   "jurisdiction": "MN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "mfip_family_wage_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,47 +30,77 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "countable_income"
             },
             {
-              "op": "mul",
-              "args": [
-                74,
-                {
-                  "fact": "federalPovertyLevel"
-                }
-              ]
+              "fact": "mfip_family_wage_level"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec. 256J.24 subd. 5; Minn. R. 9500.1010; 45 CFR 260.30",
+          "citation": "Minn. Stat. 142G.16, subd. 1",
           "role": "sets",
-          "url": "https://www.revisor.mn.gov/statutes/2023/cite/256J/pdf"
+          "url": "https://www.revisor.mn.gov/statutes/cite/142G.16",
+          "locator": "Subdivision 1, Initial income test",
+          "quote": "To be eligible for MFIP, the assistance unit's countable income minus the earned income disregards in paragraph (a) and section 256P.03 must be below the family wage level",
+          "quote_sha256": "98b9fba6203f0246a274780b6b7b21f233781426e107df14a8d7d4fcc649be3c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 142G.17, subd. 7",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/142G.17",
+          "locator": "Subdivision 7",
+          "quote": "The family wage level is 110 percent of the transitional standard under subdivision 5.",
+          "quote_sha256": "b13240efb949e5d6a70b91fa7ef8225a5383704449cb798c4eb82108724843d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Combined Manual 0020.09 (10/2026)",
+          "role": "explains",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-087592.pdf",
+          "locator": "Family Wage Level column",
+          "quote": "3 $1,617 $1,470 $799 $671",
+          "quote_sha256": "5b7480d9ac541206157abec4509882a4195a34a6d86f4709ec83ba37246c7549",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Minnesota has no 74 percent of poverty screen. Minn. Stat. 142G.16 (formerly 256J.21) requires countable income after disregards to be below the family wage level, which for 3 is $1,573 from October 2025 and $1,617 from October 2026."
       },
-      "title": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
-      "notes": "Minnesota MFIP income ceiling: gross monthly income must not exceed approximately 74% of the Federal Poverty Level per the Transitional Standard (Minn. Stat. Sec. 256J.24, subd. 5). MFIP is among the most generous TANF programs in the 35-jurisdiction set. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 74 x federalPovertyLevel. Workbook source file: mn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income minus earned income disregards must be below the family wage level (110% of the transitional standard; transitional standard for 3 is $1,430 cash plus food as of 1/1/2026, so about $1,573). Quote: \"To be eligible for MFIP, the assistance unit's countable income minus the earned income disregards in paragraph (a) and section 256P.03 must be below the family wage level according to section 256J.24, subdivision 7, for that size assistance unit. ... Subd. 7. Family wage level. The family wage leve\" (https://www.revisor.mn.gov/statutes/2023/cite/256J/pdf). Value left as loaded until Graham decides."
+      "title": "Minnesota MFIP initial income test: countable income after disregards must be below the family wage level (Minn. Stat. 142G.16)",
+      "notes": "New fact mfip_family_wage_level: the dollar amount for the unit size in Combined Manual 0020.09. countable_income is after the disregards in Minn. Stat. 256P.03. Workbook source file: mn.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income of $1,572.99 for 3 is below the family wage level",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 157299,
+        "mfip_family_wage_level": 157300
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income equal to the family wage level fails",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 157300,
+        "mfip_family_wage_level": 157300
+      },
+      "expect": false
     }
   ],
   "origin": [

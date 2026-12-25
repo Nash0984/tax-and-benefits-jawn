@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 28900,
+      "value": 27500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 24, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Arizona DES, Cash Assistance (CA) Income Eligibility Guidelines, A1 Payment Standard",
           "role": "sets",
-          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines"
+          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines",
+          "locator": "A1 Payment Standard table",
+          "quote": "used when the participant has an obligation to pay allowable shelter costs such as rent, mortgage, taxes, etc. ... | 2 | $275 |",
+          "quote_sha256": "d5c8b90d7b7071871371c87b973dd3fe5a377a06e15b05c3db82d8f79e9c07a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-207.01",
+          "role": "explains",
+          "url": "https://www.azleg.gov/ars/46/00207-01.htm",
+          "locator": "whole section",
+          "quote": "shall not be less than thirty-six per cent of the 1992 federal poverty level adjusted for family size",
+          "quote_sha256": "a1326e214b267344c93136a413993e055c162a681f91b41637a22a76fb0e3a37",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $289 is not in Arizona's table. The A1 payment standard for 2 is $275."
       },
       "title": "Arizona TANF maximum benefit, household of 2",
-      "notes": "Arizona uses Broad-Based Cat-El at 185% FPL. DES administers SNAP (EBT). No SSI state supplement. Medicaid expansion via AHCCCS. CCDF threshold 100% FPL - most restrictive in 24-jurisdiction set. AZ TANF (EMPOWER) income limit approx. 46% FPL per A.R.S. Sec. 46-292. Payment schedule @verified 2026-05-27 from AZ DES EMPOWER (with shelter, A.R.S. Sec. 46-292), confirmed via az.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $275/month. Quote: \"A1 Payment Standard : used when the participant has an obligation to pay allowable shelter costs ... 1 | $204 2 | $275 3 | $347 4 | $418 5 | $489 6 | $561 7 | $632 8 | $703\" (https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines). Value left as loaded until Graham decides."
+      "notes": "A1 standard, for a unit with a shelter cost. A unit without one has the lower A2 standard ($218 for 3). The standard is fixed at 36 percent of the 1992 poverty level, so it does not change each year. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

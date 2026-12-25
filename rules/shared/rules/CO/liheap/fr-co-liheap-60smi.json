@@ -9,16 +9,17 @@
   "program": "liheap",
   "jurisdiction": "CO",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "smi_monthly",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 60,
                 {
-                  "fact": "smiMonthlyCents"
+                  "fact": "smi_monthly"
                 }
               ]
             }
@@ -62,7 +63,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

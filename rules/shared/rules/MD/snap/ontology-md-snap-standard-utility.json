@@ -4,27 +4,29 @@
   "former_ids": [
     "ontology.md_snap_standard_utility"
   ],
-  "title": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
-  "statement": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
+  "title": "Maryland SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+  "statement": "Maryland SNAP heating and cooling utility allowance for a household with heating or cooling costs",
   "program": "snap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "has_heating_cooling_costs",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_allowance",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-01-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -45,7 +47,7 @@
                 {
                   "fact": "utility_allowance"
                 },
-                431
+                57200
               ]
             }
           ]
@@ -53,22 +55,75 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 07.03.17.05; 7 CFR 273.9(d)(6)(iii)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Maryland",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $572 through September 30, 2026 and $592 from October 1, 2026."
       },
-      "title": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
-      "notes": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation Decides: snap_md_sua_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FY 2026 HCSUA $572 (Maryland SUA effective January 1). Quote: \"Maryland** | 572 | 350 | 0 | 0 | 0 | 0 | 0 | 41 | 0\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Maryland SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "has_heating_cooling_costs"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "utility_allowance"
+                },
+                59200
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS, Action Transmittal 27-06",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2027/27-%2006%20AT%20SNAP%20Mass%20Changes%20for%20October%202026.pdf",
+          "quote": "Standard Utility Allowance (SUA) $592 Limited Utility Allowance (LUA) $362 Telephone Allowance $42",
+          "quote_sha256": "b142944f5ed4acae36de767df3216e26b7540448cb2c39af0ce2074d2298908d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $572 through September 30, 2026 and $592 from October 1, 2026."
+      },
+      "title": "Maryland SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

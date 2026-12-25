@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l15",
-  "former_ids": [
-    "snap.l15"
-  ],
   "title": "Line 15: medical deduction",
   "description": "Medical expenses over the threshold, elderly or disabled members only",
   "statement": "Medical expenses over the threshold, elderly or disabled members only",
@@ -11,12 +8,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "inputs": [
     {
       "fact": "ed",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -43,7 +41,7 @@
                       "ref": "snap.l14"
                     },
                     {
-                      "ref": "snap.param.medical_threshold"
+                      "ref": "snap.param.medical-threshold"
                     }
                   ]
                 }
@@ -74,7 +72,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -84,6 +81,35 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Line 15: medical deduction"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Older member with $120 of medical costs: $85 deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": true,
+        "medical": 12000
+      },
+      "expect": 8500
+    },
+    {
+      "name": "Older member with $35 of medical costs: nothing deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": true,
+        "medical": 3500
+      },
+      "expect": 0
+    },
+    {
+      "name": "No older or disabled member: nothing deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": false,
+        "medical": 12000
+      },
+      "expect": 0
     }
   ],
   "origin": [

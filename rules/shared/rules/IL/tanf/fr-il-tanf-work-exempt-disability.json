@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "hasCertifiedDisability",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -54,22 +56,26 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.80(c)(1); 305 ILCS 5/4-14(a)(1); 42 USC 607(b)(5)(A)",
+          "citation": "89 Ill. Adm. Code 112.71(a)",
           "role": "sets",
-          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00710R.html"
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00710R.html",
+          "locator": "112.71(a)(8)",
+          "quote": "An individual shall be exempt from TANF Employment and Work Activity Requirements when that individual: ... Is a parent providing care for a disabled family member living in the home who does not attend school on a full-time basis.",
+          "quote_sha256": "d01155927a7edf2087f08a5c6c1554c32d09b53a3283a2f067a844149a15d689",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The list of exemptions in 89 Ill. Adm. Code 112.71 has no exemption for the adult’s own disability. It exempts a parent caring for a disabled family member. The part says parents must take part in work activities when determined able to work, which is a case decision and not a listed exemption."
       },
       "title": "Illinois TANF - Work Exemption: Certified Disability (89 Ill. Adm. Code Sec. 112.80(c)(1))",
-      "notes": "Illinois TANF exempts an adult recipient from work-participation requirements when a certified disability is documented and verified by Illinois IDHS. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 89 Ill. Adm. Code 112.71 exemption list has no exemption for the adult's own disability; it exempts a parent caring for a disabled family member (a)(8). Quote: \"a) An individual shall be exempt from TANF Employment and Work Activity Requirements when that individual: ... 3) Is 60 years of age or older. ... 8) Is a parent providing care for a disabled family member living in the home who does not attend school on a full-time basis.\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120C00710R.html). Value left as loaded until Graham decides."
+      "notes": "Illinois TANF exempts an adult recipient from work-participation requirements when a certified disability is documented and verified by Illinois IDHS. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Retired 2026-12-25: The list of exemptions in 89 Ill. Adm. Code 112.71 has no exemption for the adult’s own disability. It exempts a parent caring for a disabled family member. The part says parents must take part in work activities when determined able to work, which is a case decision and not a listed exemption."
     }
   ],
   "origin": [

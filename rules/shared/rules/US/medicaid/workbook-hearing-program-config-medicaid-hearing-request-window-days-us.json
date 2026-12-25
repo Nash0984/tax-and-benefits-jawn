@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "days",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 10,
+      "value": 90,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Hearing Program Config, row 3, column statutoryWindowDays (no citation in the source row)",
+          "citation": "42 CFR 431.221(d)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/section-431.221"
+          "url": "https://www.ecfr.gov/current/title-42/section-431.221",
+          "locator": "Paragraph (d)",
+          "quote": "The agency must allow the applicant or beneficiary a reasonable time, not to exceed 90 days from the date that notice of action is mailed, to request a hearings.",
+          "quote_sha256": "31cdcdfe6af19c0350d6bebce6764cb6b43fde060efb051c7585108d38549520",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 10 days is the usual advance notice period, not the time to ask for a hearing. Federal rules allow a reasonable time of up to 90 days from the mailing of the notice."
       },
       "title": "medicaid hearing: statutoryWindowDays",
-      "notes": "Workbook source file: seedHearingProgramConfig.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Reasonable time not to exceed 90 days (42 CFR 431.221(d)).. Quote: \"The agency must allow the applicant or beneficiary a reasonable time, not to exceed 90 days from the date that notice of action is mailed, to request a hearings.\" (https://www.ecfr.gov/current/title-42/section-431.221). Value left as loaded until Graham decides."
+      "notes": "90 days is the federal maximum, and a jurisdiction can set a shorter reasonable time. workbook.case-deadlines.medicaid.hearingrequestdays.us holds the same 90 days. Workbook source file: seedHearingProgramConfig.ts."
     }
   ],
   "origin": [

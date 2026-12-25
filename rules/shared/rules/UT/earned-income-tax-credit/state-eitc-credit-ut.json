@@ -1,0 +1,80 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.ut",
+  "title": "Utah earned income credit for tax year 2026",
+  "statement": "The Utah nonrefundable earned income tax credit for tax year 2026, in cents: 20 percent of the federal credit, no more than the Utah wages on the W-2. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only.",
+  "program": "earned-income-tax-credit",
+  "agency": "Utah State Tax Commission",
+  "jurisdiction": "UT",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 20,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1044(2) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1044.html",
+          "locator": "59-10-1044(2)",
+          "quote": "(2) Subject to Section 59-10-1002.2 , a qualifying claimant may claim a nonrefundable earned income tax credit equal to the lesser of: (2)(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and (2)(b) the total Utah wages reported on the qualifying claimant's W-2 form for the current taxable year.",
+          "quote_sha256": "7bca25a3fa5f07ae725d657d681eefe2e1100f432d4fd9e2e349a0fd28a7433c",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$2,000 federal credit: $400 before the limits",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 40000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

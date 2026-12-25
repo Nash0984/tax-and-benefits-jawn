@@ -10,6 +10,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "6.0% weighted average payment error rate; states >=105% of national average trigger enhanced federal review",
+      "value": "A payment error rate of 6 percent or more requires a corrective action plan (7 CFR 275.16(b)(1)). A rate over 105 percent of the national performance measure for the second or later fiscal year in a row leads to financial liability (7 CFR 275.23(d)(2)).",
       "legal_basis": [
         {
-          "citation": "7 CFR S 275.16/275.17",
+          "citation": "7 CFR 275.23(d)(2)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)"
+          "url": "https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)",
+          "quote": "For fiscal year 2003 and subsequent years, liability for payment shall be established whenever there is a 95 percent statistical probability that, for the second or subsequent consecutive fiscal year, a State agency's payment error rate exceeds 105 percent of the national performance measure.",
+          "quote_sha256": "66958fcb87f1ddbcd32992b7d0996cdeab196d3d58a6a313dd76526bcbab2cb1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "6 percent is where a corrective action plan is required. It is not the national average, and 105 percent leads to liability in the second year, not to a review."
       },
       "title": "Federal SNAP PER tolerance target",
-      "notes": "Kind of fact in the source: not_FY_specific (fixed regulatory threshold, not COLA-indexed). Source document: SNAP_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 6% PER triggers a corrective action plan (7 CFR 275.16(b)(1)); 105% of the national performance measure for a second consecutive year triggers financial liability, not enhanced review. Quote: \"For fiscal year 2003 and subsequent years, liability for payment shall be established whenever there is a 95 percent statistical probability that, for the second or subsequent consecutive fiscal year, a State agency's payment error rate exceeds 105 percent of the national performance measure.\" (https://www.ecfr.gov/current/title-7/section-275.23#p-275.23(d)(2)). Value left as loaded until Graham decides."
+      "notes": "Source document: SNAP_QC_GUIDE.md (Drive)."
     }
   ],
   "origin": [

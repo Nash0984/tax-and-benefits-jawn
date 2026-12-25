@@ -4,27 +4,29 @@
   "former_ids": [
     "ontology.ut_snap_sua"
   ],
-  "title": "Utah Standard Utility Allowance (SUA) of $360 for households with heating/cooling costs, $75 telephone standard",
-  "statement": "Utah Standard Utility Allowance (SUA) of $360 for households with heating/cooling costs, $75 telephone standard",
+  "title": "Utah SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+  "statement": "Utah SNAP heating and cooling utility allowance for a household with heating or cooling costs",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "has_heating_cooling_costs",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_allowance",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -45,7 +47,7 @@
                 {
                   "fact": "utility_allowance"
                 },
-                360
+                51400
               ]
             }
           ]
@@ -53,22 +55,73 @@
       },
       "legal_basis": [
         {
-          "citation": "Utah Admin Code R982-401-6(4); 7 CFR 273.9(d)(6)(iii)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Utah",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $514 through September 30, 2026 and $532 from October 1, 2026."
       },
-      "title": "Utah Standard Utility Allowance (SUA) of $360 for households with heating/cooling costs, $75 telephone standard",
-      "notes": "Utah Standard Utility Allowance (SUA) of $360 for households with heating/cooling costs, $75 telephone standard Decides: snap_ut_sua_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HCSUA $514; BUA/LUA $431; telephone $59 (FY 2026). Quote: \"Utah | 514 | 431 | 0 | 0 | 0 | 0 | 0 | 59 | 0\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Utah SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "has_heating_cooling_costs"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "utility_allowance"
+                },
+                53200
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah DWS, Changes to SNAP Benefits, October 1, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_14_-_SNAP_Standard_Deduction,_Shelter,_and_Minimum_issuance_Tables.htm",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $514 through September 30, 2026 and $532 from October 1, 2026."
+      },
+      "title": "Utah SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

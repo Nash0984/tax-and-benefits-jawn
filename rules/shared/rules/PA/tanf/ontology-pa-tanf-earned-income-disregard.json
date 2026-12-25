@@ -4,25 +4,22 @@
   "former_ids": [
     "ontology.pa_tanf_earned_income_disregard"
   ],
-  "title": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
-  "statement": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
+  "title": "Pennsylvania TANF earned income disregard: 50% of gross earnings with no time limit, then a $200 work expense deduction for each working member",
+  "statement": "Pennsylvania TANF earned income disregard: 50% of gross earnings with no time limit, then a $200 work expense deduction for each working member",
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "employment_months",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,42 +33,25 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
+              "op": "mul",
+              "args": [
+                2,
+                {
+                  "fact": "countable_earned_income"
+                }
+              ]
             },
             {
-              "op": "if",
+              "op": "max",
               "args": [
-                {
-                  "op": "le",
-                  "args": [
-                    {
-                      "fact": "employment_months"
-                    },
-                    12
-                  ]
-                },
-                {
-                  "op": "mul",
-                  "args": [
-                    {
-                      "op": "sub",
-                      "args": [
-                        {
-                          "fact": "earned_income"
-                        },
-                        90
-                      ]
-                    },
-                    0.667
-                  ]
-                },
+                0,
                 {
                   "op": "sub",
                   "args": [
                     {
                       "fact": "earned_income"
                     },
-                    90
+                    40000
                   ]
                 }
               ]
@@ -81,21 +61,82 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 183.97; 42 USC 602(a)(7)",
-          "role": "sets"
+          "citation": "55 Pa. Code 183.94(1)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/s183.94.html",
+          "locator": "Paragraph (1)",
+          "quote": "An applicant who has been a recipient of TANF in 1 of the 4 calendar months before this application is eligible to receive a continuous 50% disregard from gross earned income.",
+          "quote_sha256": "b433c960bb6e2c351950a467094b663839ef24c8f6932ea5bcf0d0adce1f35f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Cash Assistance Handbook 160.21",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm",
+          "locator": "160.21 TANF Earned Income Disregard (EID)",
+          "quote": "The CAO will apply a continuous 50 percent EID to each eligible employed client's earned income.",
+          "quote_sha256": "a25d45fa142d2c08625f0d7a6c05ddadc65c1643cad6756c9a5c0be7b69b3114",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Cash Assistance Handbook 160.222",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm",
+          "locator": "160.222 Authorizing the WED",
+          "quote": "The WED is deducted from the remaining earned income after the EID deduction in determining the monthly benefit amount.",
+          "quote_sha256": "489a3b020b77cfde7f13c5df2be4ef8efd6fc90982e736c6b524cb956a0fb5be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania TANF State Plan effective October 1, 2024",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+          "locator": "Work Expense Deduction",
+          "quote": "Effective September 26, 2020, each working individual in all TANF families with earned income may be eligible for $200 a month deduction for work expenses.",
+          "quote_sha256": "1e20a4a345388b52b837e023a11793c3a07857c78faea4ffc7c0fdf1ae462d2d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule took $90 plus one-third for 12 months. Pennsylvania takes 50 percent of earnings with no time limit, then a $200 work expense deduction; $90 is used only in the first test for new applicants."
       },
-      "title": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
-      "notes": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment Decides: tanf_pa_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Continuous 50% earned income disregard with no time limit; $90 is used only in the applicant eligibility test. Quote: \"The CAO will apply a continuous 50 percent EID to each eligible employed client's earned income.\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm). Value left as loaded until Graham decides."
+      "title": "Pennsylvania TANF earned income disregard: 50% of gross earnings with no time limit, then a $200 work expense deduction for each working member",
+      "notes": "For one working member of a family receiving TANF, or a new applicant who passes the standard of need test. In that test the applicant first gets only a $90 deduction. Care costs for an incapacitated adult are separate. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Earnings of $1,000 count as $300",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 30000,
+        "earned_income": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Earnings of $1,000 cannot count as $500",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 50000,
+        "earned_income": 100000
+      },
+      "expect": false
+    },
+    {
+      "name": "Earnings of $400 count as nothing",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 0,
+        "earned_income": 40000
+      },
+      "expect": true
     }
   ],
   "origin": [

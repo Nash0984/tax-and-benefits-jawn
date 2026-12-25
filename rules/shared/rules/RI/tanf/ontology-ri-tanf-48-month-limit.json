@@ -4,21 +4,22 @@
   "former_ids": [
     "ontology.ri_tanf_48_month_limit"
   ],
-  "title": "Rhode Island FIP TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
-  "statement": "Rhode Island FIP TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
+  "title": "Rhode Island Works limits cash assistance to 60 months in a lifetime, the same number of months as the federal limit.",
+  "statement": "Rhode Island Works limits cash assistance to 60 months in a lifetime, the same number of months as the federal limit.",
   "program": "tanf",
   "jurisdiction": "RI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "riFipCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_ri_time_limit_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -40,7 +41,7 @@
                     {
                       "fact": "riFipCountableMonths"
                     },
-                    48
+                    60
                   ]
                 }
               ]
@@ -53,21 +54,55 @@
       },
       "legal_basis": [
         {
-          "citation": "R.I. Gen. Laws Sec. 40-5.2-12; 42 U.S.C. Sec. 608(a)(7)",
-          "role": "sets"
+          "citation": "R.I. Gen. Laws 40-5.2-10(h)(1)",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "Subsection (h)(1)",
+          "quote": "On or after January 1, 2020, no cash assistance shall be provided, pursuant to this chapter, to a family or assistance unit that includes an adult member who has received cash assistance for a total of sixty (60) months (whether or not consecutive), to include any time receiving any type of cash assistance in any other state or territory of the United States of America as defined herein.",
+          "quote_sha256": "7d57ef42af64baff48012400588f6076b5c2224734de4d9af9dea9348ee3d919",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "218-RICR-20-00-2, section 2.6",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12196/download?language=en",
+          "locator": "2.6, Time Limits, paragraph A",
+          "quote": "The Rhode Island Works law (R.I. Gen. Laws Chapter 40-5.2) provides in part that all applicants and/or recipients for cash assistance shall be subject to a maximum lifetime limit of sixty (60) months of cash receipt, since May 1, 1997.",
+          "quote_sha256": "d18f9eacf6d0538fd95f12f53ee2a5310571b5b7d8890778e82130ff13511a42",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Rhode Island replaced the 48-month limit with a 60-month lifetime limit on January 1, 2020, before this version starts."
       },
-      "title": "Rhode Island FIP TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
-      "notes": "Rhode Island FIP TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit. Decides: tanf_ri_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60-month lifetime limit (218-RICR-20-00-2.6 current text and R.I. Gen. Laws 40-5.2-10); 48 months was the rule effective January 1, 2020. Quote: \"A. The Rhode Island Works law (R.I. Gen. Laws Chapter 40-5.2) provides in part that all applicants and/or recipients for cash assistance shall be subject to a maximum lifetime limit of sixty (60) months of cash receipt, since May 1, 1997.\" (http://dhs.ri.gov/media/12196/download?language=en). Value left as loaded until Graham decides."
+      "title": "Rhode Island Works limits cash assistance to 60 months in a lifetime, the same number of months as the federal limit.",
+      "notes": "riFipCountableMonths counts the month being tested. Hardship extensions and some child-only families are outside the limit. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 60: limit not passed",
+      "on": "2026-12-01",
+      "facts": {
+        "riFipCountableMonths": 60,
+        "tanf_ri_time_limit_met": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 61 must be marked as past the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "riFipCountableMonths": 61,
+        "tanf_ri_time_limit_met": false
+      },
+      "expect": false
     }
   ],
   "origin": [

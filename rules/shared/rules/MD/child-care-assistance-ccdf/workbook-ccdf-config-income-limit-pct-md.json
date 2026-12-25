@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 60,
+      "value": 75,
       "legal_basis": [
         {
-          "citation": "COMAR 07.04.03; MD MSDE CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "MSDE, Child Care Scholarship Program briefing, Feb. 4, 2026",
           "role": "sets",
-          "url": "https://mgaleg.maryland.gov/meeting_material/2026/w%26m%20-%20134146885147130127%20-%20Briefing%20materials.pdf"
+          "url": "https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf",
+          "locator": "slide 21",
+          "quote": "Income eligibility thresholds at initial application are set at 75% of SMI. Families may continue to receive CCS benefits if their income increases if it remains below the federal maximum of 85% of SMI.",
+          "quote_sha256": "3caed6c2dd3bb21dc4d6b3311b21cf24fdae93dd50a2f6e4c250859fff904a2f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MSDE, CCS Bill Implementation, June 12, 2026",
+          "role": "explains",
+          "url": "https://msde.maryland.gov/media/26090",
+          "locator": "slide 19",
+          "quote": "Maximum Family Income at Initial Application (75% SMI)",
+          "quote_sha256": "35df1ac1a871c21bec09f7de6faf76e63ee13bf6d15cd6602ee104b962814236",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 60% of state median income. The State Department of Education sets 75% at application and 85% to keep a scholarship."
       },
       "title": "MD Child care assistance (CCDF) income limit (% of SMI)",
-      "notes": "notes: Maryland CCDF uses 60% SMI. Activity requirement: work, training, or education. Sliding-fee copay applies.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 75 percent. Quote: \"Income eligibility thresholds at initial application are set at 75% of SMI. Families may continue to receive CCS benefits if their income increases if it remains below the federal maximum of 85% of SMI.\" (https://mgaleg.maryland.gov/meeting_material/2026/w%26m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
+      "notes": "Limit at first application. MSDE still uses the federal fiscal year 2025 state median income table. New enrollment has been frozen or limited since May 2025. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

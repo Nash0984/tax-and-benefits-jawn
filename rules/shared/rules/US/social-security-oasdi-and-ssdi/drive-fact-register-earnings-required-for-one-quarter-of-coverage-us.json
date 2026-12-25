@@ -10,37 +10,93 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
   "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 181000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $1,890 exceeds the current amount of $1,810, the quarter of coverage amount is $1,890 for 2026.",
+          "quote_sha256": "0e4d08b9a37f2e2dd80d40b8d9842d952c8a65cb38d25f72743ed1317e196fa0"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Earnings required for one quarter of coverage",
+      "notes": "2025 figure is the 'current amount' the 2026 notice compares against. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
     {
       "effective": {
         "from": "2026-01-01",
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2025: $1,810; 2026: $1,890; 2027: $1,970",
+      "value": 189000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $1,890 exceeds the current amount of $1,810, the quarter of coverage amount is $1,890 for 2026.",
+          "quote_sha256": "0e4d08b9a37f2e2dd80d40b8d9842d952c8a65cb38d25f72743ed1317e196fa0"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Earnings required for one quarter of coverage",
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 197000,
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796",
           "role": "sets",
-          "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
-          "quote": "Quarter of Coverage | | $1,810 | $1,890",
-          "quote_sha256": "f5242cedb0fb3b7a2be706f2a7789e8e0239095f0705112f5ba83cd715ab27fa"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The earnings required for a quarter of coverage in 2027 is $1,970.",
+          "quote_sha256": "ff6f9ca3925162662b944c52b036c2d9a75e4604a3ac1b0f03a84cb51fceffc1"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Earnings required for one quarter of coverage",
-      "notes": "2025 value from SSA 2026 fact sheet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
     }
   ],
   "origin": [

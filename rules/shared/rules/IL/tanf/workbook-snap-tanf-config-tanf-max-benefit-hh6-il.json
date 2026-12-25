@@ -9,33 +9,68 @@
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 66600,
+      "value": 125900,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 15, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Illinois DHS Manual Release 25.39",
           "role": "sets",
-          "url": "https://www.dhs.state.il.us/page.aspx?item=174142"
+          "url": "https://www.dhs.state.il.us/page.aspx?item=174142",
+          "locator": "New Payment Levels",
+          "quote": "Effective October 1, 2025, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL). ... | Child Only | Adult and Child | ... | 6 in Unit | 944 | 1259 |",
+          "quote_sha256": "0d4730f0886f220230c0f752b59d68c4468f983c005c0d795dbac96d4d138581",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no current Illinois table. The payment level for 6 was $1259 from October 1, 2025 and is $1294 from October 1, 2026."
       },
       "title": "Illinois TANF maximum benefit, household of 6",
-      "notes": "Illinois uses Broad-Based Cat-El at 165% FPL. IDHS administers SNAP. IL TANF grant amounts per 89 Ill. Adm. Code Sec. 112.64. FY2026 amounts pending IDHS regulatory verification. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1259 adult and child payment level (child only $944), eff. Oct 1, 2025. Quote: \"Effective October 1, 2025, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL). ... 6 in Unit | 944 | 1259\" (https://www.dhs.state.il.us/page.aspx?item=174142). Value left as loaded until Graham decides."
+      "notes": "Adult and child payment level. A child-only unit of 6 gets $944. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 129400,
+      "legal_basis": [
+        {
+          "citation": "Illinois DHS Manual Release 26.25",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=177396",
+          "locator": "New Payment Levels",
+          "quote": "Effective October 1, 2026, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL). ... | Child-Only | Adult and Child | ... | **6 in Unit** | 971 | 1294 |",
+          "quote_sha256": "40ffb4b86acd8ff2450d88a80be3a851a012ac632e319b3c91f6527cbea44876",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no current Illinois table. The payment level for 6 was $1259 from October 1, 2025 and is $1294 from October 1, 2026."
+      },
+      "title": "Illinois TANF maximum benefit, household of 6",
+      "notes": "Adult and child payment level. A child-only unit of 6 gets $971. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

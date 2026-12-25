@@ -10,37 +10,65 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "person",
+  "unit": "percent",
+  "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: 2.8 percent; 2027: 3.6 percent",
+      "value": 2.8,
       "legal_basis": [
         {
-          "citation": "FR Doc. 2025-19763; FR Doc. 2026-21796",
+          "citation": "FR Doc. 2025-19763",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "The cost-of-living increase is 3.6 percent for monthly benefits under title II and for monthly payments under title XVI of the Act.",
-          "quote_sha256": "4b8362847601765228cc91a422852c792be6b7336d7ce958b7e1207f0232d85e"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because of the 2.8 percent cost-of-living increase, the following items will increase for 2026:",
+          "quote_sha256": "22bed030cb30092c6f11299a4fc148e6c3dba39c264a25162f4db713cb1f4777"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Cost-of-living adjustment",
-      "notes": "Same COLA applies to Social Security benefits. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
+      "notes": "Dated by the year the increase is first paid. Same COLA applies to Social Security benefits. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 3.6,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Because of the 3.6 percent cost-of-living increase, the following items will increase for 2027:",
+          "quote_sha256": "738cce73668685fda73281574c4ac4b3a219dc1bf274863e270036a4f53c62e7"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Cost-of-living adjustment",
+      "notes": "Dated by the year the increase is first paid. Same COLA applies to Social Security benefits. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
     }
   ],
   "origin": [

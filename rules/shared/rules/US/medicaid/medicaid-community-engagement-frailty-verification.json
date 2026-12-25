@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid-community-engagement-frailty-verification",
+  "title": "Medicaid medical frailty: how the State verifies it",
+  "description": "The State first checks reliable information it has, including claims from the past 12 months and encounter data. Before 2028-01-01 it may require documentation or accept a statement under penalty of perjury each time. From 2028-01-01 it may accept such a statement only once during the period of enrollment, then must verify at the next regular redetermination. It reverifies at least every 12 months.",
+  "statement": "The State first checks reliable information it has, including claims from the past 12 months and encounter data. Before 2028-01-01 it may require documentation or accept a statement under penalty of perjury each time. From 2028-01-01 it may accept such a statement only once during the period of enrollment, then must verify at the next regular redetermination. It reverifies at least every 12 months.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-31",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "check_reliable_information_first": true,
+        "claims_look_back_months": 12,
+        "reverify_at_least_every_months": 12,
+        "when_no_reliable_information": "may require documentation or accept a statement or other information under penalty of perjury, each time medical frailty is verified"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.557 (eCFR, up to date as of 2026-12-02), 42 CFR 435.557(f)(1), (f)(1)(i) and (f)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+          "locator": "42 CFR 435.557(f)(1), (f)(1)(i) and (f)(1)(iii)",
+          "quote": "(f) Verification of medical frailty and privacy requirements for certain populations. (1) The agency must attempt to verify that an individual is a specified excluded individual on the basis that the individual is medically frail or otherwise has special medical needs as defined at § 435.554(c)(5) using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months, including those that have been paid, pended or denied, and encounter data, as relevant to the individual. (i) Before January 1, 2028, when there is no reliable information available to the State or the reliable information is not reasonably compatible with the information provided by or on behalf of the individual, the agency may require documentation or accept a statement or other information under penalty of perjury that provides sufficient information, as determined by the State, to verify an applicant or beneficiary is medically frail or otherwise has special medical needs, each time the State verifies an individual's medical frailty. (iii) After verifying an individual's specified excluded individual status on the basis of being medically frail or otherwise having special medical needs using reliable information available to the State or documentation submitted by or on behalf of the individual, the agency must reverify this status at least every 12 months.",
+          "quote_sha256": "07d39f1ea754d5ce5142a8649270d2d8aa82c60dded2b145fc1dd6325ee1887a",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "fee3d3649353e426979cd6a4811236069d0a9214d926a80078748becc103aed2",
+          "role_note": "The rule before 2028-01-01."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "at": "2026-12-11",
+        "reason": "Records 42 CFR 435.557(f) as it applies before 2028-01-01.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "2fcfccff64d3689e03f4eaef24d9d19470374a6d2acde9815d3308a2f5b7e9ee"
+        }
+      }
+    },
+    {
+      "effective": {
+        "from": "2028-01-01"
+      },
+      "status": "active",
+      "value": {
+        "check_reliable_information_first": true,
+        "claims_look_back_months": 12,
+        "reverify_at_least_every_months": 12,
+        "when_no_reliable_information": "may accept a statement or other information under penalty of perjury only once during the period of enrollment",
+        "then": "verify with reliable information or documents at the first regularly scheduled redetermination after the statement"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.557 (eCFR, up to date as of 2026-12-02), 42 CFR 435.557(f)(1), (f)(1)(ii), (f)(1)(ii)(A) and (f)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+          "locator": "42 CFR 435.557(f)(1), (f)(1)(ii), (f)(1)(ii)(A) and (f)(1)(iii)",
+          "quote": "(f) Verification of medical frailty and privacy requirements for certain populations. (1) The agency must attempt to verify that an individual is a specified excluded individual on the basis that the individual is medically frail or otherwise has special medical needs as defined at § 435.554(c)(5) using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months, including those that have been paid, pended or denied, and encounter data, as relevant to the individual. (ii) Beginning on January 1, 2028, the agency may accept a statement or other information provided under penalty of perjury that provides sufficient information, as determined by the State, to verify qualification for the exclusion only once during the beneficiary's period of enrollment defined at paragraph (a) of this section when there is no reliable information available to the State or the reliable information available to the State is not reasonably compatible with the information provided by or on behalf of the individual. (A) At the individual's first regularly scheduled redetermination after such status was determined using the individual's statement provided under penalty of perjury or other information as described in this paragraph (f)(1)(ii), the agency must verify that the individual is medically frail or otherwise has special medical needs using reliable information available to the State, or, if reliable information available to the State is not sufficient for verification, using documentation submitted by or on behalf of the individual. (iii) After verifying an individual's specified excluded individual status on the basis of being medically frail or otherwise having special medical needs using reliable information available to the State or documentation submitted by or on behalf of the individual, the agency must reverify this status at least every 12 months.",
+          "quote_sha256": "04063e1460f175831c66c9887c7db6c7b12d8fab07b1f8c0588a9e2301313a96",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "fee3d3649353e426979cd6a4811236069d0a9214d926a80078748becc103aed2",
+          "role_note": "The rule from 2028-01-01."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "at": "2026-12-11",
+        "reason": "Records 42 CFR 435.557(f) as it applies from 2028-01-01.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "2fcfccff64d3689e03f4eaef24d9d19470374a6d2acde9815d3308a2f5b7e9ee"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-community-engagement-frailty-verification.json",
+      "locator": "Written 2026-12-11 from the official texts for the medical exemption form checker on grahamoneill.com and appliedpolicysystems.com"
+    }
+  ]
+}

@@ -4,17 +4,22 @@
   "former_ids": [
     "fr_phl_loop_assessment_increase"
   ],
-  "title": "PHL LOOP - Assessment Increase Trigger (Philadelphia Code Sec. 19-1303.8)",
-  "statement": "PHL LOOP - Assessment Increase Trigger (Philadelphia Code Sec. 19-1303.8)",
+  "title": "PHL LOOP - Assessment Increase Trigger: 50% in one year or 75% in five years (Phila. Code Sec. 19-3901(4))",
+  "statement": "PHL LOOP - Assessment Increase Trigger: 50% in one year or 75% in five years (Phila. Code Sec. 19-3901(4))",
   "program": "philadelphia-longtime-owner-occupants-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "assessedValueIncreasePct",
-      "unit": "see facts.json"
+      "fact": "assessed_value_increase_pct",
+      "unit": "percent"
+    },
+    {
+      "fact": "assessed_value_increase_pct_5yr",
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -25,33 +30,89 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "ge",
+          "op": "or",
           "args": [
             {
-              "fact": "assessedValueIncreasePct"
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "assessed_value_increase_pct"
+                },
+                50
+              ]
             },
-            100
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "assessed_value_increase_pct_5yr"
+                },
+                75
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-1303.8(1)",
+          "citation": "Phila. Code Sec. 19-3901(4)",
           "role": "sets",
-          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544",
+          "locator": "Section 19-3901(4)",
+          "quote": "properties that experience a fifty percent (50%) or greater increase in certified market value, from one year to the next, or that experience a seventy-five percent (75%) increase within a five-year period",
+          "quote_sha256": "3130299a19013024dbadfdd0e45ff37ce510fa6254244aac29b08046cad51a40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Apply for the Longtime Owner Occupants Program (LOOP)",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+          "locator": "Eligibility",
+          "quote": "You may be eligible if your property assessment increased by at least 50% over last year, or by at least 75% over the past five years.",
+          "quote_sha256": "bc73a1b81d66bd144ff316bd887d59983ffd89f2d2cfc879c200355e928e8e82",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 100 percent increase is not in the Code. Since tax year 2019 an increase of 50 percent in one year or 75 percent in five years opens the program."
       },
-      "title": "PHL LOOP - Assessment Increase Trigger (Philadelphia Code Sec. 19-1303.8)",
-      "notes": "LOOP is triggered when an assessed-value increase would cause a significant tax burden. The runtime gate requires assessedValueIncreasePct >= 100 (the property assessment must have increased by at least 100%, per the ineligibility branch: assessedValueIncreasePct < 100 AND assessedValueIncreasePct < 300 -> ineligible). Effective condition for eligibility: assessedValueIncreasePct >= 100. The program notice describes this as \">=300% in most recent year or >=100% over 3 years\" but both conditions use the same assessedValueIncreasePct field in the runtime implementation. Philadelphia Code Sec. 19-1303.8(1). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Increase of 50% or more over the prior year, or 75% within five years (Phila. Code 19-3901(4); caps at 1.5x and 1.75x in 19-3905(1)(c)-(d)). The 300% (threefold) trigger applied only through TY2018. Quote: \"(4) Beginning with assessments performed in calendar year 2018 for tax year 2019, because of changes in market conditions, properties that experience a fifty percent (50%) or greater increase in certified market value, from one year to the next, or that experience a seventy-five percent (75%) increa\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544). Value left as loaded until Graham decides."
+      "title": "PHL LOOP - Assessment Increase Trigger: 50% in one year or 75% in five years (Phila. Code Sec. 19-3901(4))",
+      "notes": "Workbook source file: phl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "exactly 50 percent in one year",
+      "on": "2026-06-01",
+      "facts": {
+        "assessed_value_increase_pct": 50,
+        "assessed_value_increase_pct_5yr": 50
+      },
+      "expect": true
+    },
+    {
+      "name": "exactly 75 percent in five years",
+      "on": "2026-06-01",
+      "facts": {
+        "assessed_value_increase_pct": 10,
+        "assessed_value_increase_pct_5yr": 75
+      },
+      "expect": true
+    },
+    {
+      "name": "49 and 74 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "assessed_value_increase_pct": 49,
+        "assessed_value_increase_pct_5yr": 74
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 141,
+      "value": 139,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "Utah DHHS, 2026 Utah Medicaid Program Summary",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://medicaid-documents.dhhs.utah.gov/Documents/pdfs/Updated---Utah%20Medicaid%20Programs%20Summary%20Jan%202026.pdf",
+          "locator": "Pregnant Woman",
+          "quote": "Income Limit: 139% FPL Income Deductions: 5% FPL and expenses from Schedule 1 of the IRS 1040 form",
+          "quote_sha256": "a442d4a045d501652663bb406f5ee5ace06388a7c52adc4bed380467e67fcb1b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Utah",
+          "quote": "|Utah |139% |139% |133% |200% |139% |N/A |36%($) |133% ⁹ |",
+          "quote_sha256": "8abdc0ccd04448d39209f7b5b64a9c41a3bfbb567f7397f0d45ea78930cf36f9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 141 is not a Utah limit. Utah Admin. Code R414-303-4 and the 2026 program summary set 139 percent for pregnant women."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Utah. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 139% FPL. Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Utah | 139% | 139% | 133% | 200% | 139% | N/A | 36%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (144 percent with it)."
     }
   ],
   "origin": [

@@ -9,36 +9,98 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 100,
+      "legal_basis": [
+        {
+          "citation": "D.C. Code Sec. 47-1806.04(f)(1)(B-2)(i)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "locator": "(f)(1)(B-2)(i)",
+          "quote": "for the full calendar or fiscal year ending on December 31, 2025, an individual with a qualifying child who is allowed an earned income tax credit under § 32 of the Internal Revenue Code of 1986 shall be allowed a credit against the tax imposed by this chapter for the taxable year in an amount equal to 100% of the earned income tax credit",
+          "quote_sha256": "138559df91c0d0b4a01745ee9c5be171c0f9951be7416a55dbdd0e9a43970928",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 85 percent began with tax year 2026, not October 2025. Tax year 2025 is 100 percent. The rate returns to 100 percent in 2029."
+      },
+      "title": "Dist. of Columbia EITC (% of federal)",
+      "notes": "Tax year 2025. For a filer with a qualifying child."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2028-12-31"
       },
       "status": "active",
       "value": 85,
       "legal_basis": [
         {
-          "citation": "D.C. Code Sec.47-1806.04",
+          "citation": "D.C. Code Sec. 47-1806.04(f)(1)(B-2)(ii)",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
-          "quote": "|District of Columbia |Earned Income Tax Credit |TY 2026 |85 percent |Yes |",
-          "quote_sha256": "7a0ece1727ca0259d1b5dea956ec77f08677da1d2b67f2be0616e1f816a64bdf"
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "locator": "(f)(1)(B-2)(ii)",
+          "quote": "beginning after December 31, 2025, but before January 1, 2029, an individual with a qualifying child who is allowed an earned income tax credit under § 32 of the Internal Revenue Code of 1986 shall be allowed a credit against the tax imposed by this chapter for the taxable year in an amount equal to 85% of the earned income tax credit",
+          "quote_sha256": "b86a939c4d5990f42bde856aa69964d7eb827d860cdb6a168b48e7e9be7a0de5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 85 percent began with tax year 2026, not October 2025. Tax year 2025 is 100 percent. The rate returns to 100 percent in 2029."
       },
       "title": "Dist. of Columbia EITC (% of federal)",
-      "notes": "Was 70% for TY2024. Rising to 100% for TY2026. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Tax years 2026 to 2028. For a filer with a qualifying child."
+    },
+    {
+      "effective": {
+        "from": "2029-01-01"
+      },
+      "status": "active",
+      "value": 100,
+      "legal_basis": [
+        {
+          "citation": "D.C. Office of Tax and Revenue, EITC FAQs",
+          "role": "sets",
+          "url": "https://otr.cfo.dc.gov/page/eitc-faqs",
+          "locator": "Percent of Federal EIC table",
+          "quote": "| 2029 (and beyond) | 100% |",
+          "quote_sha256": "aa1607b2517c5e09870277e4daa5eb3f45287db8bbc75ca56a0f0a7f6200d358",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 85 percent began with tax year 2026, not October 2025. Tax year 2025 is 100 percent. The rate returns to 100 percent in 2029."
+      },
+      "title": "Dist. of Columbia EITC (% of federal)",
+      "notes": "Tax year 2029 and later. For a filer with a qualifying child."
     }
   ],
   "origin": [

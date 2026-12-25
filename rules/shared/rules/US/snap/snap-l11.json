@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l11",
-  "former_ids": [
-    "snap.l11"
-  ],
   "title": "Line 11: earned income deduction",
   "description": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
   "statement": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
@@ -11,12 +8,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2000-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -24,7 +22,7 @@
           "op": "if",
           "args": [
             {
-              "ref": "snap.opt.round_income_to_dollar"
+              "ref": "snap.opt.round-income-to-dollar"
             },
             {
               "op": "pct",
@@ -32,7 +30,7 @@
                 "ref": "snap.l1"
               },
               "rate": {
-                "ref": "snap.param.earned_ded_pct"
+                "ref": "snap.param.earned-ded-pct"
               },
               "mode": "half-up",
               "step": 100
@@ -43,7 +41,7 @@
                 "ref": "snap.l1"
               },
               "rate": {
-                "ref": "snap.param.earned_ded_pct"
+                "ref": "snap.param.earned-ded-pct"
               },
               "mode": "half-up",
               "step": 1
@@ -72,14 +70,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Line 11: earned income deduction",
       "notes": "Follows snap.opt.round_income_to_dollar, the same option as line 30, so the deduction and net income use one rounding procedure."

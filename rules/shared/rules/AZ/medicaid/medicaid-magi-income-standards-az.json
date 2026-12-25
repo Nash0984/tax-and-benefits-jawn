@@ -1,0 +1,134 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-income-standards.az",
+  "title": "Medicaid and CHIP MAGI income standards, Arizona (percent of the poverty guideline)",
+  "statement": "The income standards Arizona uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023, with the changes since then. From March 1, 2024: medicaid infants under 1 147%; medicaid children 1 to 5 141%; medicaid children 6 to 18 133%; chip children 225%; medicaid pregnant women 156%; chip pregnant women not covered; medicaid parents and caretaker relatives 106%; medicaid adult group 133%.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-12-01",
+        "to": "2024-02-29"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2023-12-01",
+        "medicaid_infants_under_1": 147,
+        "medicaid_children_1_to_5": 141,
+        "medicaid_children_6_to_18": 133,
+        "chip_children": 200,
+        "medicaid_pregnant_women": 156,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 106,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row",
+          "quote": "| Arizona | 147% | 141% | 133% | 200% | 156% | N/A | 106% | 133% |",
+          "quote_sha256": "9c28ad303b7ce228da75c64cac7845caf80ead6587d682c0d52e4da9151ce5ed",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The children CHIP (KidsCare) limit rose from 200 to 225 percent, with enrollment from March 1, 2024. The other Arizona figures are still right."
+      },
+      "notes": "The CMS table as of December 1, 2023."
+    },
+    {
+      "effective": {
+        "from": "2024-03-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2024-03-01",
+        "medicaid_infants_under_1": 147,
+        "medicaid_children_1_to_5": 141,
+        "medicaid_children_6_to_18": 133,
+        "chip_children": 225,
+        "medicaid_pregnant_women": 156,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 106,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false
+      },
+      "legal_basis": [
+        {
+          "citation": "AHCCCS, Fact Sheet: KidsCare Expansion (updated 2/16/24)",
+          "role": "sets",
+          "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf",
+          "locator": "Highlights and Effective Dates",
+          "quote": "Arizona increased the KidsCare income eligibility limit to ... 225% of the federal poverty level (FPL) ... , up from 200% FPL. ... may enroll beginning March 1, 2024",
+          "quote_sha256": "1c4dd54b86d03b22fde1c30f37aff8e4fb34216e61db2192363490465e41416d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row",
+          "quote": "| Arizona | 147% | 141% | 133% | 200% | 156% | N/A | 106% | 133% |",
+          "quote_sha256": "9c28ad303b7ce228da75c64cac7845caf80ead6587d682c0d52e4da9151ce5ed",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Table row",
+          "quote": "Arizona 147 – 141 – 133 104–133 225 – 156",
+          "quote_sha256": "8caf257cc906daf22db00f9906cb07543303d2d25e4adb87886cc2718c2ce8a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Table row",
+          "quote": "Arizona 106 133",
+          "quote_sha256": "b58705649d7a28b26d025f62ad15761b916bbfdcb50b2490c58370069386dd0b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The children CHIP (KidsCare) limit rose from 200 to 225 percent, with enrollment from March 1, 2024. The other Arizona figures are still right."
+      },
+      "notes": "Only chip_children changed. Benefits for the newly eligible began April 1, 2024."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "medicaid.gov",
+      "path": "Medicaid, CHIP & BHP Eligibility Levels",
+      "locator": "row Arizona"
+    }
+  ]
+}

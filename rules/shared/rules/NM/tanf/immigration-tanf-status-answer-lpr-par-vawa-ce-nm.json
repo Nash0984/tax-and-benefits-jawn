@@ -1,0 +1,231 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-lpr-par-vawa-ce.nm",
+  "title": "New Mexico: TANF answer for 4 immigration statuses",
+  "description": "New Mexico answer in TANF for the statuses lpr, par, vawa, ce. Any other status takes the federal answer.",
+  "statement": "Qualified noncitizens in the federal five-year wait can get state-funded New Mexico Works cash assistance. Answer: Yes, New Mexico Works paid by New Mexico during the wait. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)); par (Parolee for a year or more); vawa (VAWA self-petitioner (abuse survivor)); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+                "quote_sha256": "9fefb1b18ad660e5bd8942a7c6e980f7ca8b256e328f6f60b66223074973de71",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              },
+              {
+                "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+                "quote_sha256": "0e7153cc2441ef543b495aabaa48e6732993222e95f006bd6a09948ffc47f8d3",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+                "quote_sha256": "9fefb1b18ad660e5bd8942a7c6e980f7ca8b256e328f6f60b66223074973de71",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              },
+              {
+                "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+                "quote_sha256": "0e7153cc2441ef543b495aabaa48e6732993222e95f006bd6a09948ffc47f8d3",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+                "quote_sha256": "9fefb1b18ad660e5bd8942a7c6e980f7ca8b256e328f6f60b66223074973de71",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              },
+              {
+                "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+                "quote_sha256": "0e7153cc2441ef543b495aabaa48e6732993222e95f006bd6a09948ffc47f8d3",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+                "quote_sha256": "9fefb1b18ad660e5bd8942a7c6e980f7ca8b256e328f6f60b66223074973de71",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              },
+              {
+                "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+                "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+                "quote_sha256": "0e7153cc2441ef543b495aabaa48e6732993222e95f006bd6a09948ffc47f8d3",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+          "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+          "quote_sha256": "9fefb1b18ad660e5bd8942a7c6e980f7ca8b256e328f6f60b66223074973de71",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+        },
+        {
+          "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+          "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+          "quote_sha256": "0e7153cc2441ef543b495aabaa48e6732993222e95f006bd6a09948ffc47f8d3",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. 8.102.410.10(E)(8) NMAC (amended 7/1/2024; New Mexico Health Care Authority) lets a qualified non-citizen under the five-year bar take part in the state-funded TANF program. Flags: Paragraph (8) applies to qualified non-citizens subject to the five-year bar and pays from state funds. The 'par', 'vawa' and 'ce' statuses depend on those groups being qualified non-citizens under 8.102.410.10(C)-(D); the section lists parolee of at least one year, battered non-citizen and Cuban or Haitian entrant as qualified. Archive capture is 2025-10-31; later amendments not checked. Updated 2026-12-20: 8.102.410.10 NMAC was amended effective 6/1/2025. The state-funded TANF sentence is now E(9) (it was E(8)) and the five-year bar definition is B(3). Answer Y unchanged."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in New Mexico: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in New Mexico: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

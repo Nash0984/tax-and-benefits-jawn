@@ -4,27 +4,29 @@
   "former_ids": [
     "ontology.mi_snap_sua"
   ],
-  "title": "Michigan Standard Utility Allowance (SUA) of $567 for households with heating/cooling costs; $336 for non-heating utility standard; $49 telephone standard",
-  "statement": "Michigan Standard Utility Allowance (SUA) of $567 for households with heating/cooling costs; $336 for non-heating utility standard; $49 telephone standard",
+  "title": "Michigan SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+  "statement": "Michigan SNAP heating and cooling utility allowance for a household with heating or cooling costs",
   "program": "snap",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "has_heating_cooling_costs",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_allowance",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -45,7 +47,7 @@
                 {
                   "fact": "utility_allowance"
                 },
-                567
+                68200
               ]
             }
           ]
@@ -53,22 +55,73 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3116(3); 7 CFR 273.9(d)(6)(iii)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Michigan",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $682 through September 30, 2026 and $706 from October 1, 2026."
       },
-      "title": "Michigan Standard Utility Allowance (SUA) of $567 for households with heating/cooling costs; $336 for non-heating utility standard; $49 telephone standard",
-      "notes": "Michigan Standard Utility Allowance (SUA) of $567 for households with heating/cooling costs; $336 for non-heating utility standard; $49 telephone standard Decides: snap_mi_sua_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FY 2026 HCSUA $682; no BUA/LUA; phone $31. Quote: \"Michigan | 682 | 0 | 181 | 33 | 119 | 119 | 30 | 31 | 4\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Michigan SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "has_heating_cooling_costs"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "utility_allowance"
+                },
+                70600
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Michigan DHHS, Reference Table 255",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/255.pdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The allowance is $682 through September 30, 2026 and $706 from October 1, 2026."
+      },
+      "title": "Michigan SNAP heating and cooling utility allowance for a household with heating or cooling costs",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

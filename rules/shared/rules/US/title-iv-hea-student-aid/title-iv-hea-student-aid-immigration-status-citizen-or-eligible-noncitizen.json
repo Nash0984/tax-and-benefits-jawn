@@ -1,0 +1,175 @@
+{
+  "format": "rule-record/1",
+  "id": "title-iv.immigration-status.citizen-or-eligible-noncitizen",
+  "title": "Title IV student aid requires U.S. citizenship, nationality or listed noncitizen status",
+  "description": "A student must be a citizen or national, or provide evidence of permanent residence or of presence in the United States for other than a temporary purpose with the intention of becoming a citizen or permanent resident.",
+  "statement": "To receive title IV, HEA program assistance a student must be a citizen or national of the United States, or must provide evidence that the student is a permanent resident or is in the United States for other than a temporary purpose with the intention of becoming a citizen or permanent resident.",
+  "program": "title-iv-hea-student-aid",
+  "agency": "U.S. Department of Education Federal Student Aid",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence",
+      "unit": "bool"
+    },
+    {
+      "fact": "ins_evidence_permanent_resident",
+      "unit": "bool"
+    },
+    {
+      "fact": "us_citizen_or_national",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2009-07-01"
+      },
+      "status": "draft",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "us_citizen_or_national"
+            },
+            {
+              "fact": "ins_evidence_permanent_resident"
+            },
+            {
+              "fact": "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "34 CFR 668.33(a)",
+          "locator": "34 CFR 668.33(a), introductory text",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+          "role": "sets",
+          "quote": "to be eligible to receive title IV, HEA program assistance, a student must",
+          "quote_sha256": "69b5b44b7820f9700d648d416443b74ac7e4237f989b005e57a3c87f1d7981c1",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "bc0459ffdb8b82d65ab223b559df410bad5d1b660b485da7ed961e5b522c4351"
+        },
+        {
+          "citation": "34 CFR 668.33(a)(1)",
+          "locator": "34 CFR 668.33(a)(1)",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+          "role": "sets",
+          "quote": "Be a citizen or national of the United States; or",
+          "quote_sha256": "354e982d0ad49f62191071303a4a6b32553c287085dc526ac5253fd4a7da06bb",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "bc0459ffdb8b82d65ab223b559df410bad5d1b660b485da7ed961e5b522c4351"
+        },
+        {
+          "citation": "34 CFR 668.33(a)(2)",
+          "locator": "34 CFR 668.33(a)(2), introductory text",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+          "role": "sets",
+          "quote": "Provide evidence from the U.S. Immigration and Naturalization Service that he or she",
+          "quote_sha256": "1394f06ea175914a51f841b6adce1cb469214b324b046de8c4b20512d955db52",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "bc0459ffdb8b82d65ab223b559df410bad5d1b660b485da7ed961e5b522c4351"
+        },
+        {
+          "citation": "34 CFR 668.33(a)(2)(i)",
+          "locator": "34 CFR 668.33(a)(2)(i)",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+          "role": "sets",
+          "quote": "Is a permanent resident of the United States; or",
+          "quote_sha256": "a5abb13853ddd6ff5e4b0e59f3286e808720c4819710048496854bd6136bf1e1",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "bc0459ffdb8b82d65ab223b559df410bad5d1b660b485da7ed961e5b522c4351"
+        },
+        {
+          "citation": "34 CFR 668.33(a)(2)(ii)",
+          "locator": "34 CFR 668.33(a)(2)(ii)",
+          "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+          "role": "sets",
+          "quote": "Is in the United States for other than a temporary purpose with the intention of becoming a citizen or permanent resident;",
+          "quote_sha256": "f713c10dcb2233627506feb0f54c657f72e3abb1a64e1061f6ae73c161ff550f",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "bc0459ffdb8b82d65ab223b559df410bad5d1b660b485da7ed961e5b522c4351"
+        },
+        {
+          "citation": "74 FR 20210",
+          "locator": "Dates section, final rule that last amended 34 CFR 668.33",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2009-05-01/html/E9-10094.htm",
+          "role": "changes",
+          "quote": "DATES: These regulations are effective July 1, 2009.",
+          "quote_sha256": "75bd66911bb3623ef96c801fa6d109a651e31505df1b23d7fa43b469bd66e0c0",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "62ea286c5d351e061a52ec91e6a1088625c09860bb2f408efed188bf083f35b6",
+          "role_note": "The rule removed paragraph (c) and redesignated paragraph (d), leaving the text quoted above. It sets the start of this version."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Sonnet 5.5 (AI draft)",
+        "at": "2026-12-11",
+        "reason": "Federal immigration-status rule for federal student aid, from the Applied Policy Systems benefits-by-immigration-status crosswalk (program fsa), drafted from the official text of 34 CFR 668.33.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
+        }
+      },
+      "notes": "The start date is the effective date of 74 FR 20210, the rule named in the authority note that last amended section 668.33. The regulation still names the Immigration and Naturalization Service as the source of evidence; the regulation text read here has not been changed to name the Department of Homeland Security. Text read from the eCFR API (as of 2026-12-09). The crosswalk also cites the FSA Handbook, which is guidance and was not read for this rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "citizen",
+      "on": "2026-12-11",
+      "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
+        "ins_evidence_permanent_resident": false,
+        "us_citizen_or_national": true
+      },
+      "expect": true
+    },
+    {
+      "name": "permanent resident with evidence",
+      "on": "2026-12-11",
+      "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
+        "ins_evidence_permanent_resident": true,
+        "us_citizen_or_national": false
+      },
+      "expect": true
+    },
+    {
+      "name": "no citizenship or evidence",
+      "on": "2026-12-11",
+      "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
+        "ins_evidence_permanent_resident": false,
+        "us_citizen_or_national": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/apsllccode",
+      "commit": "131992c",
+      "path": "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/crosswalk.json",
+      "locator": "program fsa"
+    }
+  ]
+}

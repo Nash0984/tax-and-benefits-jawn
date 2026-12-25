@@ -4,21 +4,26 @@
   "former_ids": [
     "fr_va_wic_chip_adjunct_eligibility"
   ],
-  "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
-  "statement": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
+  "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS at the $2.00 Co-pay Level Bypasses Income Test",
+  "statement": "Virginia WIC CHIP Adjunct Eligibility - FAMIS at the $2.00 Co-pay Level Bypasses Income Test",
   "program": "wic",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "chipEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
+    },
+    {
+      "fact": "famis_two_dollar_copay_level",
+      "unit": "bool"
     },
     {
       "fact": "wicIncomeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -35,7 +40,15 @@
               "op": "not",
               "args": [
                 {
-                  "fact": "chipEnrolled"
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "chipEnrolled"
+                    },
+                    {
+                      "fact": "famis_two_dollar_copay_level"
+                    }
+                  ]
                 }
               ]
             },
@@ -47,22 +60,76 @@
       },
       "legal_basis": [
         {
-          "citation": "12VAC5-195; VA WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
+          "citation": "12VAC5-195-70(A)",
           "role": "sets",
-          "url": "https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/"
+          "url": "https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/",
+          "locator": "subsection A",
+          "quote": "The state agency also allows Family Access to Medical Insurance Security Plan (FAMIS) and a $2.00 co-pay level to be used in determining adjunctive financial eligibility.",
+          "quote_sha256": "59b3008dee97ec20615042c54cf21ae3ecf8feac0431f49ce69a4dfc338ac7d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia WIC Policy CRT 05.1",
+          "role": "explains",
+          "url": "https://www.vdh.virginia.gov/content/uploads/sites/42/2019/03/CRT-05.1-C.pdf",
+          "locator": "II.D.5.d",
+          "quote": "d. If the applicant is responsible for the $5.00 FAMIS co-pay amount, ... or if no co-pay amount is shown, the required income eligibility screening procedures shall be performed",
+          "quote_sha256": "41836125df7bd289566249bfb9d5eac43d87897bed3ddbbcc8e8d4773af5886c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia DMAS memo, Removal of Co-Payments for Medicaid and FAMIS Enrollees",
+          "role": "explains",
+          "url": "https://vamedicaid.dmas.virginia.gov/memo/removal-co-payments-medicaid-and-famis-enrollees",
+          "locator": "first paragraph",
+          "quote": "as of April 1, 2022, the Department of Medical Assistance Services (DMAS) and its managed care organizations (MCOs) removed co-payments for Medicaid and FAMIS enrollees",
+          "quote_sha256": "f27cf0cce82138c61a9240bc0d36c8c83b96b24ff0d971d7613f06bdd82003a7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Not every FAMIS child qualifies. The regulation counts only FAMIS members at the $2.00 co-pay level, and those with no co-pay go through the income test. Virginia ended all FAMIS co-pays in 2022, so in practice FAMIS alone no longer makes anyone income eligible."
       },
-      "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
-      "notes": "Virginia WIC program regulations (12VAC5-195) extend adjunct WIC income eligibility to households with an active FAMIS (Family Access to Medical Insurance Security) Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only FAMIS enrollees at the $2.00 co-pay level are adjunctively eligible (12VAC5-195-70 A); other FAMIS enrollees need an income screen. Quote: \"The state agency also allows Family Access to Medical Insurance Security Plan (FAMIS) and a $2.00 co-pay level to be used in determining adjunctive financial eligibility.\" (https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/). Value left as loaded until Graham decides."
+      "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS at the $2.00 Co-pay Level Bypasses Income Test",
+      "notes": "The policy dated March 15, 2019 is still the one listed in the Virginia WIC manual, and the regulation still names the $2.00 level. Set famis_two_dollar_copay_level true only where a $2.00 co-pay is documented. Workbook source file: wicRules.seed.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "FAMIS at the $2 level, income eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "chipEnrolled": true,
+        "famis_two_dollar_copay_level": true,
+        "wicIncomeEligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "FAMIS at the $2 level, not treated as income eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "chipEnrolled": true,
+        "famis_two_dollar_copay_level": true,
+        "wicIncomeEligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "FAMIS without the $2 level need not be income eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "chipEnrolled": true,
+        "famis_two_dollar_copay_level": false,
+        "wicIncomeEligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

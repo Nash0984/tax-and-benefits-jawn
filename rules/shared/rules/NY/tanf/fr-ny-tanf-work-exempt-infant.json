@@ -4,21 +4,34 @@
   "former_ids": [
     "fr_ny_tanf_work_exempt_infant"
   ],
-  "title": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
-  "statement": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
+  "title": "New York Family Assistance - Work Exemption: Care of a Child Under One Year, 3 Months per Child and 12 Months in All (NY SSL Sec. 332(1)(d))",
+  "statement": "New York Family Assistance - Work Exemption: Care of a Child Under One Year, 3 Months per Child and 12 Months in All (NY SSL Sec. 332(1)(d))",
   "program": "tanf",
   "jurisdiction": "NY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "infantAgeMonths",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "nyInfantCareExemptionMonthsUsed",
+      "unit": "months"
+    },
+    {
+      "fact": "nyInfantCareExemptionMonthsUsedForThisChild",
+      "unit": "months"
+    },
+    {
+      "fact": "nyInfantCareExemptionExtendedByDistrict",
+      "unit": "bool"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -41,6 +54,37 @@
               ]
             },
             {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "nyInfantCareExemptionMonthsUsed"
+                },
+                12
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "nyInfantCareExemptionMonthsUsedForThisChild"
+                    },
+                    3
+                  ]
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "nyInfantCareExemptionExtendedByDistrict"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "op": "eq",
               "args": [
                 {
@@ -54,22 +98,52 @@
       },
       "legal_basis": [
         {
-          "citation": "NY SSL Sec. 341(2)(b); 18 NYCRR Sec. 385.2(d)(2); 42 USC 607(b)(5)(B)",
+          "citation": "N.Y. Social Services Law 332(1)(d)",
           "role": "sets",
-          "url": "https://www.nysenate.gov/legislation/laws/SOS/332"
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/332",
+          "locator": "Subdivision 1, paragraph (d)",
+          "quote": "a parent or other relative of a child who is personally providing\ncare for such child under one year of age for a maximum period of twelve\nmonths, only three months of which shall be attributable to any one\nchild, except as otherwise extended up to the twelve month period by the\nsocial services official;",
+          "quote_sha256": "771c77f411ea769268c80537bf06e14e77fd7f486af9aca068c526c4b05b93b7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The exemption for care of a child under one is limited: 12 months in all, and only 3 months for any one child unless the district extends it. The stored rule had no limit."
       },
-      "title": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
-      "notes": "New York Family Assistance exempts a parent or caretaker from work-activity requirements when the youngest child in the household is under 12 months of age (NY SSL Sec. 341(2)(b)). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Exempt for a child under 1 year, but capped at 12 months per caretaker lifetime and only 3 months per child unless the district extends it (SSL Sec. 332(1)(d); 18 NYCRR 385.2).. Quote: \"(d) a parent or other relative of a child who is personally providing care for such child under one year of age for a maximum period of twelve months, only three months of which shall be attributable to any one child, except as otherwise extended up to the twelve month period by the social services \" (https://www.nysenate.gov/legislation/laws/SOS/332). Value left as loaded until Graham decides."
+      "title": "New York Family Assistance - Work Exemption: Care of a Child Under One Year, 3 Months per Child and 12 Months in All (NY SSL Sec. 332(1)(d))",
+      "notes": "The three nyInfantCareExemption facts are new: months of this exemption already used in all, months used for this child, and whether the district extended it. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child 2 months old, 2 months used, must be exempt",
+      "on": "2026-12-01",
+      "facts": {
+        "infantAgeMonths": 2,
+        "nyInfantCareExemptionMonthsUsed": 2,
+        "nyInfantCareExemptionMonthsUsedForThisChild": 2,
+        "nyInfantCareExemptionExtendedByDistrict": false,
+        "workParticipationExempt": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "3 months already used for this child, not extended: no exemption owed",
+      "on": "2026-12-01",
+      "facts": {
+        "infantAgeMonths": 4,
+        "nyInfantCareExemptionMonthsUsed": 3,
+        "nyInfantCareExemptionMonthsUsedForThisChild": 3,
+        "nyInfantCareExemptionExtendedByDistrict": false,
+        "workParticipationExempt": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

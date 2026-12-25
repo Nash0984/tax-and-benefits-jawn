@@ -4,38 +4,82 @@
   "former_ids": [
     "workbook.snap_tanf_config.tanf_max_benefit.hh2.mn"
   ],
-  "title": "Minnesota TANF maximum benefit, household of 2",
-  "statement": "Minnesota TANF maximum benefit, household of 2",
+  "title": "Minnesota MFIP maximum monthly cash portion, household of 2",
+  "statement": "Minnesota MFIP maximum monthly cash portion, household of 2",
   "program": "tanf",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 83800,
+      "value": 66100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 25, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Minnesota Combined Manual 0020.09, MFIP Assistance Standards (10/2025)",
           "role": "sets",
-          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072967.pdf"
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072967.pdf",
+          "locator": "Section 0020.09, issue date 10/2025, Cash Portion column",
+          "quote": "The EFFECTIVE DATE of the changes is the same as the issuance date unless stated otherwise. ... 2 $1,225 $1,114 $661 $453",
+          "quote_sha256": "d2985f873b3ea647c38e65bd50efb8706d6a2919921d79091336f2b7206bcd83",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 142G.17, subd. 5(c)",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/142G.17",
+          "locator": "Subdivision 5(c)",
+          "quote": "On October 1 of each year, the commissioner of children, youth, and families shall adjust the cash assistance portion under paragraph (a) for inflation based on the CPI-U for the prior calendar year.",
+          "quote_sha256": "10a262ff0c27d2dcb0a8bef409ec8fd71c38e609ab3bd9e0a393c90ebe2c4d0c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $838 is neither the cash portion nor the full standard. The most MFIP cash for 2 is $661 from October 1, 2025 and $679 from October 1, 2026. The food portion is separate SNAP money."
       },
-      "title": "Minnesota TANF maximum benefit, household of 2",
-      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $661 cash portion (full transitional standard $1114), eff. Oct 1, 2025. Quote: \"# Eligible People Full Standard Cash Portion Food Portion 2 $1,225 $1,114 $661 $453\" (https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072967.pdf). Value left as loaded until Graham decides."
+      "title": "Minnesota MFIP maximum monthly cash portion, household of 2",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 67900,
+      "legal_basis": [
+        {
+          "citation": "Minnesota Combined Manual 0020.09, MFIP Assistance Standards (10/2026)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-087592.pdf",
+          "locator": "Cash Portion column",
+          "quote": "2 $1,260 $1,145 $679 $466",
+          "quote_sha256": "15c01229fb5ba14c4a8d582e124409a4e4e6fd7ea31ccbf725a89a38da882da8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $838 is neither the cash portion nor the full standard. The most MFIP cash for 2 is $661 from October 1, 2025 and $679 from October 1, 2026. The food portion is separate SNAP money."
+      },
+      "title": "Minnesota MFIP maximum monthly cash portion, household of 2",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

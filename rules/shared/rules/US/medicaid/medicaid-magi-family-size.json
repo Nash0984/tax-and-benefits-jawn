@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi.family-size",
+  "title": "Medicaid MAGI family size of a person (42 CFR 435.603(b))",
+  "statement": "A person's Medicaid family size is the number of people in their MAGI household. A pregnant woman counts as herself plus the number of children she is expected to deliver.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "medicaid_household",
+  "unit": "count",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_children_expected_to_deliver",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2017-01-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "fact": "household_size"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "x_is_pregnant"
+                },
+                {
+                  "fact": "x_children_expected_to_deliver"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(b), Family size",
+          "quote": "Family size means the number of persons counted as members of an individual's household. In the case of determining the family size of a pregnant woman, the pregnant woman is counted as herself plus the number of children she is expected to deliver.",
+          "quote_sha256": "41d55473392a1f386e73d3faa966018d2b1ed86de8197d6d612a256d00a4e6df",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's Medicaid and CHIP results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "49b6302ca844b01681b2bfad1f8d8c7e441f766d712f8a29e13120f09f36b615"
+        }
+      },
+      "notes": "Starts on 2017-01-20, the last amendment of 42 CFR 435.603 in the eCFR history, as the MAGI household rules do. How others in her household count a pregnant woman (1, 2, or herself plus expected children) is a State option the same paragraph leaves to each jurisdiction; this rule covers her own family size. CHIP uses the same rule through 42 CFR 457.315."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent with two children",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0
+      },
+      "expect": 3
+    },
+    {
+      "name": "A pregnant woman living alone, one baby expected",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1
+      },
+      "expect": 2
+    },
+    {
+      "name": "A pregnant woman with one child, twins expected",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 2
+      },
+      "expect": 4
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "42 CFR 435.603",
+      "locator": "(b)"
+    }
+  ]
+}

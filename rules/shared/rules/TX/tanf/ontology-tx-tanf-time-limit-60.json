@@ -4,21 +4,30 @@
   "former_ids": [
     "ontology.tx_tanf_time_limit_60"
   ],
-  "title": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
-  "statement": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
+  "title": "Texas limits caretakers and second parents to 12, 24 or 36 months of TANF by tier, on top of the 60-month lifetime limit",
+  "statement": "Texas limits caretakers and second parents to 12, 24 or 36 months of TANF by tier, on top of the 60-month lifetime limit",
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "tanf_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "txStateTimeLimitMonthsUsed",
+      "unit": "months"
+    },
+    {
+      "fact": "txStateTimeLimitMonths",
+      "unit": "months"
     },
     {
       "fact": "tanf_tx_time_limit_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -35,12 +44,28 @@
               "op": "not",
               "args": [
                 {
-                  "op": "lt",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "tanf_months_received"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "tanf_months_received"
+                        },
+                        60
+                      ]
                     },
-                    60
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "txStateTimeLimitMonthsUsed"
+                        },
+                        {
+                          "fact": "txStateTimeLimitMonths"
+                        }
+                      ]
+                    }
                   ]
                 }
               ]
@@ -53,22 +78,59 @@
       },
       "legal_basis": [
         {
-          "citation": "1 Tex. Admin. Code Sec. 372.314; 42 USC 608(a)(7)",
+          "citation": "Texas Works Handbook A-2510, General Policy",
           "role": "sets",
-          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy"
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy",
+          "locator": "TANF, second paragraph",
+          "quote": "The TANF Program and TANF State Program limit caretakers and second parents to a 60-month lifetime limit. When a caretaker or second parent receives 60 months of benefits, their entire household is ineligible.",
+          "quote_sha256": "92aab2d42077bb0ee30814eaf172741b7245832407a7457c944337580127a767",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-2510, General Policy",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy",
+          "locator": "TANF, third paragraph",
+          "quote": "Caretakers and second parents are also subject to a state time limit of 12, 24 or 36 months of benefits based on their work history and education. Other household members may continue to receive benefits after a caretaker or second parent reaches their 12-, 24- or 36-month time limit.",
+          "quote_sha256": "c5e54b8279d5b0c16023f14610b20829d74a2ce030f5f098aa6e8bbff15de484",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas does have shorter limits. A caretaker or second parent can get 12, 24 or 36 months, depending on education and work history, on top of the 60-month lifetime limit."
       },
-      "title": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
-      "notes": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit Decides: tanf_tx_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: State time limits of 12, 24 or 36 months (by tier) apply to caretakers and second parents, with a five-year freeze-out, on top of the 60-month lifetime limit. Quote: \"Caretakers and second parents are also subject to a state time limit of 12, 24 or 36 months of benefits based on their work history and education.\" (https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy). Value left as loaded until Graham decides."
+      "title": "Texas limits caretakers and second parents to 12, 24 or 36 months of TANF by tier, on top of the 60-month lifetime limit",
+      "notes": "New facts: txStateTimeLimitMonths is 12, 24 or 36 by tier; txStateTimeLimitMonthsUsed counts months with an open Choices case. A caretaker who reaches the state limit is out for five years unless a hardship exemption applies; the children stay eligible. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "10 months used of a 12-month tier must be eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "tanf_months_received": 10,
+        "txStateTimeLimitMonthsUsed": 10,
+        "txStateTimeLimitMonths": 12,
+        "tanf_tx_time_limit_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "12 months used of a 12-month tier does not have to be",
+      "on": "2026-12-01",
+      "facts": {
+        "tanf_months_received": 12,
+        "txStateTimeLimitMonthsUsed": 12,
+        "txStateTimeLimitMonths": 12,
+        "tanf_tx_time_limit_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

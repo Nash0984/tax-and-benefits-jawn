@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_nj_tanf_income_gross"
   ],
-  "title": "New Jersey WorkFirst NJ - Gross Income Test Against Payment Standard (N.J.A.C. 10:90-3.3)",
-  "statement": "New Jersey WorkFirst NJ - Gross Income Test Against Payment Standard (N.J.A.C. 10:90-3.3)",
+  "title": "New Jersey WorkFirst NJ - Countable Income at Application Against Schedule I (N.J.A.C. 10:90-3.2 and 3.3)",
+  "statement": "New Jersey WorkFirst NJ - Countable Income at Application Against Schedule I (N.J.A.C. 10:90-3.2 and 3.3)",
   "program": "tanf",
   "jurisdiction": "NJ",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,35 +33,221 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    1
+                  ]
+                },
+                32100,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        2
+                      ]
+                    },
+                    63800,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            3
+                          ]
+                        },
+                        83900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                4
+                              ]
+                            },
+                            96600,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                109200,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    122100,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        134100,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            144200,
+                                            {
+                                              "op": "add",
+                                              "args": [
+                                                144200,
+                                                {
+                                                  "op": "mul",
+                                                  "args": [
+                                                    9900,
+                                                    {
+                                                      "op": "sub",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        8
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "N.J.A.C. 10:90-3.3; N.J.S.A. 44:10-54; 45 CFR 260.30",
+          "citation": "N.J.A.C. 10:90-3.2(a)",
           "role": "sets",
-          "url": "https://www.nj.gov/humanservices/providers/rulefees/regs/rulesfiles/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
-          "quote": "(a) ... all countable income available to the assistance unit shall be considered and compared to the initial maximum allowable income levels for the appropriate eligible assistance unit size in Schedule I at N.J.A.C. 10:90-3.3. If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists.",
-          "quote_sha256": "e8213c250c7aca95e43ca2e9d984c759e4d6c1a5edca530d1324782c703c6ebf"
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.2(a)",
+          "quote": "all countable income available to the assistance unit shall be considered and compared to the initial maximum allowable income levels for the appropriate eligible assistance unit size in Schedule I ... If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists.",
+          "quote_sha256": "0c0a7cf9c834c11a93ad534ad378acce021666ed002672ac3334171070ba8f5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:90-3.3, Schedules I and II",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.3, Schedule I (left) and Schedule II (right)",
+          "quote": "$ 321 1 $ 214 $ 638 2 $ 425 $ 839 3 $ 559 $ 966 4 $ 644 $ 1,092 5 $ 728 $ 1,221 6 $ 814 $ 1,341 7 $ 894 $ 1,442 8 $ 961 Add $ 99 for each additional person More than 8 Add $ 66 for each additional person",
+          "quote_sha256": "326515b924df5d8e1e3183af91807037fdb8fbfc5e822aa3890af5b72c703ba4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:90-3.8(a)",
+          "role": "explains",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.8(a)",
+          "quote": "An earned income disregard shall not be applied in the initial financial eligibility determination for applicants who are employed.",
+          "quote_sha256": "f62db140bc4762399761851c0b095e5bd6e9662bbe53767d8e41f4b5b73926f1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with the payment standard ($559 for 3). At application New Jersey compares countable income with Schedule I, which is higher ($839 for 3)."
       },
-      "title": "New Jersey WorkFirst NJ - Gross Income Test Against Payment Standard (N.J.A.C. 10:90-3.3)",
-      "notes": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I income eligibility level for the household size, stored in tanf_income_limits (jurisdictionCode=NJ) as maxGrossIncome. Source: N.J.A.C. 10:90-3.3 Schedule I & II (Admin. Change 7/10/2023, 55 N.J.R. 1738(a)). Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "title": "New Jersey WorkFirst NJ - Countable Income at Application Against Schedule I (N.J.A.C. 10:90-3.2 and 3.3)",
+      "notes": "Initial test for new applicants, reapplicants and reopened cases. Countable income here has no earned income disregard taken off. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people with countable income of $839 pass",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 83900,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people one cent over $839 fail",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 83901,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Nine people with $1,541 pass ($1,442 plus $99)",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 154100,
+        "household_size": 9
+      },
+      "expect": true
     }
   ],
   "origin": [

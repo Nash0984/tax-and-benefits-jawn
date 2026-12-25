@@ -9,33 +9,57 @@
   "program": "tanf",
   "jurisdiction": "WI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 53600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 26, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Wis. Stat. 49.148(1)(b)1.",
           "role": "sets",
-          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2504.pdf"
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.148",
+          "locator": "49.148(1)(b)1.",
+          "quote": "for a participant in a community service job under s. 49.147 (4) , a monthly grant of $653.",
+          "quote_sha256": "6ca27a13f56f8f7f90ef14c7a84da314d7167036fff934e298a70550257e6719",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148(1)(c)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.148",
+          "locator": "49.148(1)(c)",
+          "quote": "For a participant in a transitional placement under s. 49.147 (5) or in a transitional placement and in technical college education under s. 49.147 (5m) , a monthly grant of $608.",
+          "quote_sha256": "0c205953400ed68ec9b9ed55d62849086727019f31026955edbfc44ac4d18a2e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148(1m)(a)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.148",
+          "locator": "49.148(1m)(a)",
+          "quote": "Any of the following may receive a monthly grant of $673:",
+          "quote_sha256": "0bdc963c73e1de2b575398a4a84d7710b21a1755ba37284c457ec338eb9038dc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin Works does not pay by household size. It pays a flat monthly grant by placement: $653 in a community service job, $608 in a transitional placement and $673 for the parent of a newborn. The stored amount for 2 is not in the law, and no rule in the repository holds the three grants yet."
       },
       "title": "Wisconsin TANF maximum benefit, household of 2",
-      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: W-2 pays a flat amount by placement ($653 CSJ, $608 W-2 T, $673 CMC/ARP), not by household size. Quote: \"W-2 participants in the following W-2 placement types receive payments: Placement Type Monthly Payment Full CSJ $653 ... W-2 T $608 CMC $673 ARP $673\" (https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2504.pdf). Value left as loaded until Graham decides."
+      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Wisconsin Works does not pay by household size. It pays a flat monthly grant by placement: $653 in a community service job, $608 in a transitional placement and $673 for the parent of a newborn. The stored amount for 2 is not in the law, and no rule in the repository holds the three grants yet."
     }
   ],
   "origin": [

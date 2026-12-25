@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_de_tanf_lifetime_limit"
   ],
-  "title": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
-  "statement": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
+  "title": "Delaware TANF - 36-Month State Lifetime Limit (TANF State Plan)",
+  "statement": "Delaware TANF - 36-Month State Lifetime Limit (TANF State Plan)",
   "program": "tanf",
   "jurisdiction": "DE",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,61 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            48
+            36
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "31 Del. C. Sec. 503; DE DHSS DSS TANF Policy Manual; 45 CFR 264.0(b)(1)",
+          "citation": "Delaware TANF State Plan 2026-2029, time limit",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/"
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "time limit",
+          "quote": "Effective January 1, 2000, the time limit for receipt of TANF cash benefits is thirty-six (36) cumulative months.",
+          "quote_sha256": "01ba1995537a1631285e9647cd6fb4d0eb050dc2e7a3e3466517495f409d2e69",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware DSS, Temporary Assistance for Needy Families (TANF)",
+          "role": "explains",
+          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/",
+          "locator": "introduction",
+          "quote": "Most eligible individuals can receive TANF for up to 36 months.",
+          "quote_sha256": "fecb02f83cc7da0da75a37968709a4f8862fbeefeecc379d3958aaf96564ac09",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 36 months for anyone found eligible on or after January 1, 2000. The 48 months is the older limit."
       },
-      "title": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
-      "notes": "Delaware TANF state lifetime limit is 48 months - more restrictive than the federal 60-month ceiling. 31 Del. C. Sec. 503 and the DE DHSS DSS TANF Policy Manual establish this state limit. Workbook source file: de.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 36 months. Quote: \"Most eligible individuals can receive TANF for up to 36 months.\" (https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/). Value left as loaded until Graham decides."
+      "title": "Delaware TANF - 36-Month State Lifetime Limit (TANF State Plan)",
+      "notes": "The month being tested counts, as in the present rule. An extension of up to 12 months can be granted. People found eligible before January 1, 2000 keep a 48-month limit. The agency's page also stated 36 months in 2025-2026. Workbook source file: de.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 36: within the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_countable_months": 36
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 37: over the limit",
+      "on": "2026-12-25",
+      "facts": {
+        "tanf_countable_months": 37
+      },
+      "expect": false
     }
   ],
   "origin": [

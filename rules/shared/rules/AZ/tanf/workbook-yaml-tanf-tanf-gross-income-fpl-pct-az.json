@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,24 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 46,
+      "value": 100,
       "legal_basis": [
         {
-          "citation": "A.A.C. R6-14-104; 45 CFR Sec. 260.30",
-          "role": "sets"
+          "citation": "Arizona DES, Cash Assistance (CA) Income Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines",
+          "locator": "needy family income test",
+          "quote": "To be considered a needy family, the countable income of a family may not exceed: ... 130% of the current federal poverty level for families in which the head-of-household is a non-parent relative requesting Cash Assistance only for the dependent children. ... 100% of the current federal poverty level for all other families.",
+          "quote_sha256": "18d12c995b7b5828ed794ff4f85240cac4cdb660834902ec2d29af3f8f31b0fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ariz. Admin. Code R6-12-701(C)",
+          "role": "sets",
+          "url": "https://apps.azsos.gov/public_services/Title_06/6-12.pdf",
+          "locator": "R6-12-701(C)",
+          "quote": "When the net monthly income of the family exceeds 100% of the federal poverty level for the number of persons in the fam- ily, the assistance unit is ineligible for CA.",
+          "quote_sha256": "9cb6eeaf4a7b5ee2ce9a9fac985dba42d5cf0b5e20e8ea975b0bd5d963d606a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 46-292(P)(2)",
+          "role": "explains",
+          "url": "https://www.azleg.gov/ars/46/00292.htm",
+          "locator": "(P)(2)",
+          "quote": "who is requesting cash assistance only for a dependent child shall not exceed one hundred thirty percent of the federal poverty guidelines.",
+          "quote_sha256": "2e3a86e08cb49605d1930cd47d2ab255f8653fa50bbf8ff111acf3474f481c13",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Arizona text sets 46 percent. The needy family limit is 100 percent of the poverty level (130 percent for a non-parent relative's child-only request)."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Arizona TANF State Plan (EMPOWER) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Countable (net) income at or below 100% FPL (130% for non-parent relative child-only requests); R6-12-701(C). Quote: \"To be considered a needy family, the countable income of a family may not exceed: ... 100% of the current federal poverty level for all other families.\" (http://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines). Value left as loaded until Graham decides."
+      "notes": "Applies to the family's countable income after disregards, not to gross income. The figure is 130 when a non-parent relative asks for cash only for the child. The unit's countable income must also be at or below the payment standard."
     }
   ],
   "origin": [

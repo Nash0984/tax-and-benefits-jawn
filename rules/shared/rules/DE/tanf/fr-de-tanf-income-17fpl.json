@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_de_tanf_income_17fpl"
   ],
-  "title": "Delaware TANF - Gross Income Screen (17% FPL; DE DHSS DSS TANF Policy Manual)",
-  "statement": "Delaware TANF - Gross Income Screen (17% FPL; DE DHSS DSS TANF Policy Manual)",
+  "title": "Delaware TANF - Gross Income Test (185 Percent of a Standard of Need Set at 75 Percent of the Federal Poverty Level)",
+  "statement": "Delaware TANF - Gross Income Test (185 Percent of a Standard of Need Set at 75 Percent of the Federal Poverty Level)",
   "program": "tanf",
   "jurisdiction": "DE",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,20 +33,50 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "gross_monthly_income"
             },
             {
               "op": "mul",
               "args": [
-                17,
+                100,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            185,
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "add",
+                                  "args": [
+                                    {
+                                      "op": "mul",
+                                      "args": [
+                                        75,
+                                        {
+                                          "fact": "federal_poverty_level"
+                                        }
+                                      ]
+                                    },
+                                    9999
+                                  ]
+                                },
+                                10000
+                              ]
+                            }
+                          ]
+                        },
+                        50
+                      ]
+                    },
+                    100
+                  ]
                 }
               ]
             }
@@ -54,22 +85,64 @@
       },
       "legal_basis": [
         {
-          "citation": "31 Del. C. Sec. 503; DE DHSS DSS TANF Policy Manual; 45 CFR 260.30",
+          "citation": "Delaware TANF State Plan 2023-2026, income tests",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/"
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf",
+          "locator": "Income tests",
+          "quote": "185% of the standard of need will be used in the gross income test. The standard of need used is 75% of the federal poverty level.",
+          "quote_sha256": "fcceffe4a8a741963811331771d16620fb24a4de5f13dd2eb331a00aab191915",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan 2026-2029, Exhibit 1",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Exhibit 1",
+          "quote": "Assistance is denied if the income exceeds 185% of the applicable TANF standard of need.",
+          "quote_sha256": "2c3de62131836de3a9f37783bc01d9b7bbd5cf36081c7cfb3499751f92617a2e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Delaware text sets 17 percent. The gross limit is 185 percent of a standard of need set at 75 percent of the poverty level, about 139 percent."
       },
-      "title": "Delaware TANF - Gross Income Screen (17% FPL; DE DHSS DSS TANF Policy Manual)",
-      "notes": "Delaware TANF categorical income ceiling: gross monthly income must not exceed 17% of the Federal Poverty Level (DE DHSS DSS TANF Policy Manual payment standard). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: de.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: For 3: maximum gross income $3,160 (about 139% of the 2026 FPL); applicant net income limit $405 (about 18% FPL) after $90 work, up to $200 child care and $50 child support deductions; recipient net limit $1,708.. Quote: \"Effective October 1, 2026 - September 30, 2027 | Number of People in the Budget Group | Maximum Gross Monthly Income | Recipient Maximum Net Monthly Income | Applicant Maximum Net Monthly Income | Payment Amount | ... | 3 | $3,160 | $1,708 | $405 | $405 |\" (https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/). Value left as loaded until Graham decides."
+      "title": "Delaware TANF - Gross Income Test (185 Percent of a Standard of Need Set at 75 Percent of the Federal Poverty Level)",
+      "notes": "Gross income test for applicants and recipients. The standard of need is 75 percent of the monthly poverty level, rounded up to a dollar, and the gross limit is 185 percent of it, rounded to the nearest dollar. That gives every published limit for 1 to 8 people from October 2025 and October 2026 ($3,082, then $3,160, for 3). Delaware changes to the new year's poverty guideline on October 1, not in January. Workbook source file: de.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 3 from October 2026, gross $3,160: passes",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 316000,
+        "federal_poverty_level": 227667
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of 3 from October 2026, gross $3,160.01: fails",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 316001,
+        "federal_poverty_level": 227667
+      },
+      "expect": false
+    },
+    {
+      "name": "Family of 3 in 2025-2026, gross $3,082.01: fails",
+      "on": "2025-12-01",
+      "facts": {
+        "gross_monthly_income": 308201,
+        "federal_poverty_level": 222083
+      },
+      "expect": false
     }
   ],
   "origin": [

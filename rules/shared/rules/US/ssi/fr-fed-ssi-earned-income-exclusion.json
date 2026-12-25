@@ -10,16 +10,17 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableEarnedIncome",
-      "unit": "see facts.json"
+      "fact": "countable_earned_income",
+      "unit": "cents"
     },
     {
-      "fact": "earnedIncome",
-      "unit": "see facts.json"
+      "fact": "earned_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -33,13 +34,13 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countableEarnedIncome"
+              "fact": "countable_earned_income"
             },
             {
               "op": "div",
               "args": [
                 {
-                  "fact": "earnedIncome"
+                  "fact": "earned_income"
                 },
                 2
               ]
@@ -57,7 +58,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

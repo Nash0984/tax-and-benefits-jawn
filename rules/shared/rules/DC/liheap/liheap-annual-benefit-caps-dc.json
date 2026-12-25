@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.dc",
+  "title": "DC LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 DC LIHEAP annual heating benefit cap ($1200) and cooling benefit cap ($300) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 120000,
+        "annualCoolingBenefitCents": 30000
+      },
+      "legal_basis": [
+        {
+          "citation": "DC Municipal Regulations Title 29 Ch. 37; DC DHCF EAAP FY2025 benefit schedule",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 DC LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "DC"
+    }
+  ]
+}

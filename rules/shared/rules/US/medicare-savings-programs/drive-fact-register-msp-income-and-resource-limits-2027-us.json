@@ -9,6 +9,7 @@
   "program": "medicare-savings-programs",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2027-12-31"
       },
       "status": "active",
-      "value": "Not yet published; income limits follow the 2027 poverty guidelines (January 2027) and resource limits follow the CPI-U (CMS bulletin expected around December 2026)",
+      "value": "Resource limits for QMB, SLMB and QI: individual $10,320; couple $15,470. Income limits follow the 2027 poverty guidelines, not yet published on December 25, 2026",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396d(p)",
+          "citation": "CMCS Informational Bulletin, 2027 SSI and Spousal Impoverishment Standards (November 24, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf"
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "MSP Resource Standards",
+          "quote": "Effective January 1, 2027, the resource standards for single and married QMBs, SLMBs, and QIs will be, respectively, $10,320 and $15,470.",
+          "quote_sha256": "660b4fde79cac57996543dea454da990e623393940e979fc38ca1351fd775b51",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the 2027 limits were not published. CMS published the resource limits on November 24, 2026. The income limits still wait for the 2027 poverty guidelines, expected in January 2027."
       },
       "title": "MSP income and resource limits, 2027",
-      "notes": "Jurisdictions with higher MSP limits: no single federal list was found; not collected. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin series. Proof task, 2026-12-06: the source differs. Source: 2027 MSP resource limits published Nov 24, 2026: individual $10,320, couple $15,470 (income limits still await 2027 poverty guidelines). Quote: \"the resource standards for single and married QMBs, SLMBs, and QIs will be, respectively, $10,320 and $15,470.\" (https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). Value left as loaded until Graham decides."
+      "notes": "QDWI resource limits stay at $4,000 and $6,000. Add the 2027 income limits when the 2027 poverty guidelines are published."
     }
   ],
   "origin": [

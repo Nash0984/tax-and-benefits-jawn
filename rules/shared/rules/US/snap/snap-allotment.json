@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.allotment",
-  "former_ids": [
-    "snap.allotment"
-  ],
   "title": "Allotment issued",
   "description": "Allotment, or 0 when ineligible",
   "statement": "Allotment, or 0 when ineligible",
@@ -11,12 +8,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2000-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -54,14 +52,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
         "verified_at": "2026-11-30"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Allotment issued",
       "notes": "Tier 2: Implementation helper (allotment is 0 when ineligible). No single source passage states it; the FNS-380 computation sheet stops at the income line for an ineligible household."

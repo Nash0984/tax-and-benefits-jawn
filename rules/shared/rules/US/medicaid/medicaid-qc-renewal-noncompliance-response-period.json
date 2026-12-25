@@ -10,20 +10,21 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "coverage_ended",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "days_from_notice_to_action",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "days_from_notice_to_deadline",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [
@@ -49,7 +50,7 @@
                           "fact": "days_from_notice_to_deadline"
                         },
                         {
-                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt-days"
                         }
                       ]
                     },
@@ -57,7 +58,7 @@
                   ]
                 },
                 {
-                  "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                  "ref": "medicaid.qc.renewal.noncompliance.response-days"
                 }
               ]
             },
@@ -82,12 +83,12 @@
                           "fact": "days_from_notice_to_action"
                         },
                         {
-                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt-days"
                         }
                       ]
                     },
                     {
-                      "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                      "ref": "medicaid.qc.renewal.noncompliance.response-days"
                     }
                   ]
                 }
@@ -117,9 +118,6 @@
           "document_sha256": "b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Imported",
         "at": "2026-12-06",

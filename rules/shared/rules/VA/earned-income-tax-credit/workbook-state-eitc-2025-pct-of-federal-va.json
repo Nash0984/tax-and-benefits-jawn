@@ -9,34 +9,69 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
     {
       "effective": {
         "from": "2022-01-01",
-        "to": "2025-12-31"
+        "to": "2024-12-31"
       },
       "status": "active",
       "value": 15,
       "legal_basis": [
         {
-          "citation": "Va. Code Sec. 58.1-339.8",
+          "citation": "Va. Code Sec. 58.1-339.8(B)(3)(a)",
           "role": "sets",
-          "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8"
+          "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8",
+          "locator": "Subdivision B 3 a",
+          "quote": "For taxable years beginning on and after January 1, 2022, but before January 1, 2025 any individual or married individuals filing jointly, eligible for a tax credit pursuant to § 32 of the Internal Revenue Code, may for the taxable year, in lieu of the credit authorized under subdivision 1 or 2, claim a refundable credit ... in an amount equal to 15 percent of the credit",
+          "quote_sha256": "63ea6b5f0c766f037ec94645d3677cb77c98a63c1dc8da9386bbd5256cec21e3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "15 percent is right only for tax years 2022 to 2024. Virginia law sets the refundable credit at 20 percent for tax years 2025 and 2026."
       },
       "title": "VA EITC TY2025: rateAsFraction",
-      "notes": "notes: Virginia: 15% of federal EITC, refundable effective TY2022 (Va. Code Sec. 58.1-339.8 as amended).. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 20%. Quote: \"b. For taxable years beginning on and after January 1, 2025 but before January 1, 2027, any individual or married individuals filing jointly may, for the taxable year, in lieu of the credit authorized under subdivision 1 or 2, claim a refundable credit ... in an amount equal to 20 percent of the cre\" (https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 20,
+      "legal_basis": [
+        {
+          "citation": "Va. Code Sec. 58.1-339.8(B)(3)(b)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8",
+          "locator": "Subdivision B 3 b",
+          "quote": "For taxable years beginning on and after January 1, 2025 but before January 1, 2027, any individual or married individuals filing jointly may, for the taxable year, in lieu of the credit authorized under subdivision 1 or 2, claim a refundable credit ... in an amount equal to 20 percent of the credit",
+          "quote_sha256": "24c55f29e06ffbc21db4c3f93d6b0d170d92772d7b72873bb81687a816c6ea03",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "15 percent is right only for tax years 2022 to 2024. Virginia law sets the refundable credit at 20 percent for tax years 2025 and 2026."
+      },
+      "title": "VA EITC TY2025: rateAsFraction",
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

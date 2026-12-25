@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_wv_tanf_income_35fpl"
   ],
-  "title": "WV WORKS - Income Screen (~35% FPL; W. Va. Code R. Sec. 78-6-2)",
-  "statement": "WV WORKS - Income Screen (~35% FPL; W. Va. Code R. Sec. 78-6-2)",
+  "title": "WV WORKS - Gross Income Test: 100% of the Standard of Need (Income Maintenance Manual 4.5.3.A)",
+  "statement": "WV WORKS - Gross Income Test: 100% of the Standard of Need (Income Maintenance Manual 4.5.3.A)",
   "program": "tanf",
   "jurisdiction": "WV",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,20 +33,26 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "gross_monthly_income"
             },
             {
-              "op": "mul",
+              "op": "add",
               "args": [
-                35,
+                58100,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "mul",
+                  "args": [
+                    20500,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        1
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +61,64 @@
       },
       "legal_basis": [
         {
-          "citation": "W. Va. Code Sec. 9-9-1; W. Va. Code R. Sec. 78-6-2; 45 CFR 260.30",
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
           "role": "sets",
-          "url": "https://bfa.wv.gov/media/40015/download?inline="
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 1: Add together the total countable gross earned income, the gross profit from self- employment, and the countable gross unearned income of the AG and any disqualified person(s). Step 2: Determine the 100% of the SON amount in Appendix A for the appropriate AG size, excluding the disqualified person(s).",
+          "quote_sha256": "08dc12876b919032296ef6a0f42dbacac73cf974f39705c2d433a5f0b5cbb0cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 3: If the amount in Step 1 is greater than the amount in Step 2, the AG is ineligible.",
+          "quote_sha256": "480fb231ba791a80e42de207d468a97eedd0196679eb17b424d861f0758ffbd6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual, Chapter 4, Appendix A, Income Limits",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "100 % SON column",
+          "quote": "**1** 1330 1596 1769 1876 1995 2102 2461 2660 2807 2926 3325 3990 4323 187 417 581 ... **2** 1804 2164 2399 2543 2750 2850 3337 3607 3806 3968 4509 5410 5861 252 480 786 ... **3** 2277 3028 3211 3415 3598 4212 4554 4804 5009 5692 6830 7400 317 542 991 ... **4** 2750 3658 3878 4125 4345 5088 5500 5803 6050 6875 8250 8938 389 612 1196 ... **5** 3224 4288 4545 4835 5093 5964 6447 6802 7092 8059 9670 10476 450 670 1401 ... **6** 3697 4917 5213 5545 5841 6839 7394 7800 8133 9242 11090 12015 516 734 1606 ... **7** 4170 5547 5880 6255 6589 7715 8340 8799 9174 10425 12510 13553 578 793 1811 ... **8** 4644 6176 6548 6965 7337 8591 9287 9798 10216 11609 13930 15091 606 811 2016",
+          "quote_sha256": "72df2b21ddc89b41198c96acbb9b8c881e20b0cd8ff798814ab3750ed71588c6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "West Virginia tests gross income against its own Standard of Need, a dollar table ($991 a month for three), not 35 percent of the poverty level. Net income must then be less than the maximum payment."
       },
-      "title": "WV WORKS - Income Screen (~35% FPL; W. Va. Code R. Sec. 78-6-2)",
-      "notes": "WV WORKS (TANF) income ceiling: gross monthly income must not exceed approximately 35% of the Federal Poverty Level per the West Virginia income need standard. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 35 x federalPovertyLevel. Workbook source file: wv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income <= 100% of the Standard of Need; SON is $991 for an AG of 3 (WV IMM ch. 10 App. A), about 44% of 2026 FPL.. Quote: \"Financial eligibility for cash assistance is 100% Standard of Need (SON) and $2,000 asset limit.\" (https://bfa.wv.gov/media/40015/download?inline=). Value left as loaded until Graham decides."
+      "title": "WV WORKS - Gross Income Test: 100% of the Standard of Need (Income Maintenance Manual 4.5.3.A)",
+      "notes": "The Standard of Need is $581 for one person and $205 more for each added person, which matches every row of the table from 1 to 10. A second test compares countable income, after the 40 percent earnings disregard, with the maximum WV WORKS payment. Workbook source file: wv.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "three people at $991",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_monthly_income": 99100,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "three people one cent over $991",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_monthly_income": 99101,
+        "household_size": 3
+      },
+      "expect": false
     }
   ],
   "origin": [

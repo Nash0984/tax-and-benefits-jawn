@@ -9,24 +9,26 @@
   "program": "philadelphia-splash-utility-assistance",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fplMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "grossMonthlyIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "grossMonthlyIncomeCents"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 150,
                 {
-                  "fact": "fplMonthlyCents"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,21 +56,26 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 14-306; Philadelphia Water Revenue Code Sec. 19-1602",
-          "role": "sets"
+          "citation": "City of Philadelphia, Water Bill Customer Assistance, Water Bill Assistance Eligibility",
+          "role": "explains",
+          "url": "https://cap.phila.gov/eligibility",
+          "locator": "Tiered Assistance Program (TAP)",
+          "quote": "If your household income is equal to or less than 150% of the Federal Poverty Level (FPL), your monthly water bill payment could be fixed at between 2% and 3% of household income.",
+          "quote_sha256": "ecf3194a8cb9ef05f59296815b11f72b4c7f2bc48ae21e60baf425e0e38de98c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No city page or Code section names a program called SPLASH. The water bill help program is the Tiered Assistance Program (TAP), Philadelphia Code 19-1605."
       },
       "title": "PHL SPLASH - 150% FPL Income Test (Philadelphia Code Sec. 14-306)",
-      "notes": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance: gross household monthly income must not exceed 150% of the federal poverty level. Cross-multiplication form (ADR-006): 100 * grossMonthlyIncomeCents <= 150 * fplMonthlyCents. Both values are integer cents. Philadelphia Water Department (PWD) administers SPLASH; maximum discount is 25% on the fixed charge. Philadelphia Code Sec. 14-306. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance: gross household monthly income must not exceed 150% of the federal poverty level. Cross-multiplication form (ADR-006): 100 * grossMonthlyIncomeCents <= 150 * fplMonthlyCents. Both values are integer cents. Philadelphia Water Department (PWD) administers SPLASH; maximum discount is 25% on the fixed charge. Philadelphia Code Sec. 14-306. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No city page or Code section names a program called SPLASH. The water bill help program is the Tiered Assistance Program (TAP), Philadelphia Code 19-1605."
     }
   ],
   "origin": [

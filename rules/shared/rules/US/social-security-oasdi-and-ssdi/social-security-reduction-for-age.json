@@ -1,0 +1,261 @@
+{
+  "format": "rule-record/1",
+  "id": "social-security-reduction-for-age",
+  "title": "Social Security reduction for starting retirement benefits before full retirement age",
+  "description": "months_early = max(0, full retirement age months - start age months). reduction = 10 cents x ceiling(benefit x (20 x min(months_early, 36) + 15 x max(0, months_early - 36)) / 36,000). The factor 20/3,600 is 5/9 of 1 percent and 15/3,600 is 5/12 of 1 percent, so the arithmetic stays whole numbers.",
+  "statement": "The monthly amount taken off a retired worker's old-age benefit when it starts before full retirement age: 5/9 of 1 percent of the benefit at full retirement age for each of the first 36 months early, then 5/12 of 1 percent for each further month, rounded up to the next 10 cents. It is zero at or after full retirement age. Full retirement age comes from social-security-full-retirement-age-by-birth-year. Benefits for spouses, widows and widowers use other rates and are not covered.",
+  "program": "social-security-oasdi-and-ssdi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "birth_year",
+      "unit": "count"
+    },
+    {
+      "fact": "social_security_start_age_months",
+      "unit": "months"
+    },
+    {
+      "fact": "social_security_benefit_at_full_retirement_age",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            10,
+            {
+              "op": "sub",
+              "args": [
+                0,
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        0,
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "social_security_benefit_at_full_retirement_age"
+                            },
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    20,
+                                    {
+                                      "op": "min",
+                                      "args": [
+                                        {
+                                          "op": "max",
+                                          "args": [
+                                            0,
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "ref": "social-security-full-retirement-age-by-birth-year"
+                                                },
+                                                {
+                                                  "fact": "social_security_start_age_months"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        36
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    15,
+                                    {
+                                      "op": "max",
+                                      "args": [
+                                        0,
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "op": "max",
+                                              "args": [
+                                                0,
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "ref": "social-security-full-retirement-age-by-birth-year"
+                                                    },
+                                                    {
+                                                      "fact": "social_security_start_age_months"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            36
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    36000
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 402(q)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(q)(1)(A)",
+          "quote": "(A) 5/9 of 1 percent of such amount if such benefit is an old-age insurance benefit, 25/36 of 1 percent of such amount if such benefit is a wife's or husband's insurance benefit, or 19/40 of 1 percent of such amount if such benefit is a widow's or widower's insurance benefit, multiplied by",
+          "quote_sha256": "2921a631de5fc53f5e9554722ab6ee8875e744fd5e9c27bb4a1bf066e4736384"
+        },
+        {
+          "citation": "42 U.S.C. 402(q)(9)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(q)(9)(A)",
+          "quote": "(A) for old-age insurance benefits, wife's insurance benefits, and husband's insurance benefits, shall be the amount specified in such paragraph for the first 36 months of the reduction period (as defined in paragraph (6)) or adjusted reduction period (as defined in paragraph (7)), and five-twelfths of 1 percent for any additional months included in such periods; and",
+          "quote_sha256": "06040185fd724f1a952846a5ab0766a80af26618d4f333f62f3c1851bf2d7872"
+        },
+        {
+          "citation": "42 U.S.C. 402(q)(8)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(q)(8)",
+          "quote": "If the amount of any reduction computed under paragraph (1), (2), or (3) is not a multiple of $0.10, it shall be increased to the next higher multiple of $0.10.",
+          "quote_sha256": "5788d60d15220378069a973ed651f6e4670e9e060fc6af3dc44bd20de836b413"
+        },
+        {
+          "citation": "20 CFR 404.410(a)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-20/section-404.410",
+          "locator": "(a)",
+          "quote": "The reduction is 5 ⁄ 9 of 1 percent for each of the first 36 months and 5 ⁄ 12 of 1 percent for each month in excess of 36.",
+          "quote_sha256": "a9f88e0d37fa2f63b47810d0573a2bf7160fbe9774de9e566fd8b52480191cf8"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on govinfo.gov and eCFR",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: 42 U.S.C. 402(q)(1), (8) and (9)(A) for retired-worker benefits."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Born 1964, starts at 62 (60 months early): 30 percent of $1,000.00 is $300.00",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 744,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 30000
+    },
+    {
+      "name": "Born 1964, starts at 65 (24 months early): 13.33 percent rounds up to $133.40",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 780,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 13340
+    },
+    {
+      "name": "Born 1964, starts at 67 (full retirement age): no reduction",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 804,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 0
+    },
+    {
+      "name": "Born 1964, starts at 68 (after full retirement age): no reduction",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 816,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 0
+    },
+    {
+      "name": "Born 1950, starts at 62 (48 months early): 25 percent, 36 months at 5/9 and 12 at 5/12",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1950,
+        "social_security_start_age_months": 744,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 25000
+    },
+    {
+      "name": "Born 1937, starts at 62 (36 months early): 20 percent",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1937,
+        "social_security_start_age_months": 744,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 20000
+    },
+    {
+      "name": "Born 1955, starts at 66 and 2 months (full retirement age): no reduction",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1955,
+        "social_security_start_age_months": 794,
+        "social_security_benefit_at_full_retirement_age": 250000
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/social-security-oasdi-and-ssdi/social-security-reduction-for-age.json",
+      "locator": "written from the statute for this repository"
+    }
+  ]
+}

@@ -10,14 +10,16 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2001-01-01"
+        "from": "2001-01-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": "yearsOwned gte",
       "legal_basis": [
         {
@@ -27,16 +29,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The program sets no minimum number of years of ownership. The owner must own and live in the home, own no other home in the city, and be current on property tax and water. The rule ontology.phl-bsrp-income-ownership, as corrected here, holds the real conditions. The rule fr-phl-bsrp-ownership-min makes the same claim and is not in this package."
       },
       "title": "PHL-BSRP-OWNERSHIP-MIN: yearsOwned gte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: PHDC lists no minimum years of ownership for BSRP. Quote: \"To be eligible for free emergency repairs you must: Not own any other residential property in Philadelphia; Own and live in the single-family house with the problem; Be current or under current payment agreement for both your property taxes and your water bill; Meet the income guidelines\" (https://phdcphila.org/repair/basic-systems-repair-program). Value left as loaded until Graham decides."
+      "notes": "The source row names the field and the comparison but not the amount. Retired 2026-12-25: The program sets no minimum number of years of ownership. The owner must own and live in the home, own no other home in the city, and be current on property tax and water. The rule ontology.phl-bsrp-income-ownership, as corrected here, holds the real conditions. The rule fr-phl-bsrp-ownership-min makes the same claim and is not in this package."
     }
   ],
   "origin": [

@@ -1,0 +1,778 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.allowance-schedule.pa",
+  "title": "Pennsylvania cash assistance allowance schedule for a county",
+  "statement": "The allowance schedule (group) 1, 2, 3 or 4 that sets the family size allowance and standard of need for a county, from 55 Pa. Code Chapter 183 Appendix B; 0 for a name that is not a Pennsylvania county. `pennsylvania_county` is the county name in lower case with no spaces or punctuation (philadelphia, mckean, northumberland).",
+  "program": "tanf",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "count",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "pennsylvania_county",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "1990-02-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "pennsylvania_county"
+                    },
+                    "bucks"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "pennsylvania_county"
+                    },
+                    "chester"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "pennsylvania_county"
+                    },
+                    "lancaster"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "pennsylvania_county"
+                    },
+                    "montgomery"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "pennsylvania_county"
+                    },
+                    "pike"
+                  ]
+                }
+              ]
+            },
+            1,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "adams"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "allegheny"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "berks"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "blair"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "bradford"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "butler"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "centre"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "columbia"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "crawford"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "cumberland"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "dauphin"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "delaware"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "erie"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "lackawanna"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "lebanon"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "lehigh"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "luzerne"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "lycoming"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "monroe"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "montour"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "northampton"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "philadelphia"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "sullivan"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "susquehanna"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "union"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "warren"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "wayne"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "westmoreland"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "wyoming"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "pennsylvania_county"
+                        },
+                        "york"
+                      ]
+                    }
+                  ]
+                },
+                2,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "beaver"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "cameron"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "carbon"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "clinton"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "elk"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "franklin"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "indiana"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "lawrence"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "mckean"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "mercer"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "mifflin"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "perry"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "potter"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "snyder"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "tioga"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "venango"
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "pennsylvania_county"
+                            },
+                            "washington"
+                          ]
+                        }
+                      ]
+                    },
+                    3,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "armstrong"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "bedford"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "cambria"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "clarion"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "clearfield"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "fayette"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "forest"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "fulton"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "greene"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "huntingdon"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "jefferson"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "juniata"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "northumberland"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "schuylkill"
+                              ]
+                            },
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "pennsylvania_county"
+                                },
+                                "somerset"
+                              ]
+                            }
+                          ]
+                        },
+                        4,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Chapter 183, Appendix B, Table 3, Family Size Allowances (20 Pa.B. 554, effective 1990-02-03) (read 2026-12-12 on the official site through a fetch tool; the site runs table cells together, and a line break is joined)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/chap183toc.html",
+          "locator": "Appendix B, Table 3, Schedule 1",
+          "quote": "SCHEDULE 1NUMBER OF PERSONS IN BUDGET GROUP* * *123456each additional person$215$330$421$514$607$687$83* * *BucksChesterLancasterMontgomeryPike",
+          "quote_sha256": "14c6f72a6ba8fab5088bce946ad79b0692a6fdabe5d723594132cf5dd7990c21",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "55 Pa. Code Chapter 183, Appendix B, Table 3, Family Size Allowances (20 Pa.B. 554, effective 1990-02-03) (read 2026-12-12 on the official site through a fetch tool; the site runs table cells together, and a line break is joined)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/chap183toc.html",
+          "locator": "Appendix B, Table 3, Schedule 2",
+          "quote": "SCHEDULE 2NUMBER OF PERSONS IN BUDGET GROUP* * *123456each additional person$205$316$403$497$589$670$83* * *Adams Allegheny Berks Blair Bradford ButlerCentre Columbia Crawford Cumberland Dauphin DelawareErie Lackawanna Lebanon Lehigh Luzerne LycomingMonroe Montour Northampton Philadelphia Sullivan SusquehannaUnion Warren Wayne Westmoreland Wyoming York",
+          "quote_sha256": "c49c0c81fc82c15c41979a93c8408819ff6de7de08acbbca51d439335b62189d",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "55 Pa. Code Chapter 183, Appendix B, Table 3, Family Size Allowances (20 Pa.B. 554, effective 1990-02-03) (read 2026-12-12 on the official site through a fetch tool; the site runs table cells together, and a line break is joined)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/chap183toc.html",
+          "locator": "Appendix B, Table 3, Schedule 3",
+          "quote": "SCHEDULE 3NUMBER OF PERSONS IN BUDGET GROUP* * *123456each additional person$195$305$393$479$569$647$83* * *Beaver Cameron Carbon ClintonElk Franklin IndianaLawrence McKean MercerMifflin Perry PotterSnyder Tioga Venango Washington",
+          "quote_sha256": "775266a1d756cabe055d215a3e1706e3821ab9c428d440c95f71597ab89a0afe",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "55 Pa. Code Chapter 183, Appendix B, Table 3, Family Size Allowances (20 Pa.B. 554, effective 1990-02-03) (read 2026-12-12 on the official site through a fetch tool; the site runs table cells together, and a line break is joined)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/chap183toc.html",
+          "locator": "Appendix B, Table 3, Schedule 4",
+          "quote": "SCHEDULE 4NUMBER OF PERSONS IN BUDGET GROUP* * *123456each additional person$174$279$365$454$543$614$83* * *Armstrong Bedford CambriaClarion Clearfield FayetteForest Fulton GreeneHuntingdon Jefferson JuniataNorthumberland Schuylkill Somerset",
+          "quote_sha256": "31e4a7956a2809ab50612a4555aeeaaf3896b560456a4e672f05df49ed4196e0",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "The Pa. Code schedule lists, which match the DHS Cash Assistance Handbook ch. 168 Appendix B groups: 67 counties."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Philadelphia: schedule 2",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "philadelphia"
+      },
+      "expect": 2
+    },
+    {
+      "name": "Montgomery: schedule 1",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "montgomery"
+      },
+      "expect": 1
+    },
+    {
+      "name": "McKean: schedule 3",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "mckean"
+      },
+      "expect": 3
+    },
+    {
+      "name": "Fayette: schedule 4",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "fayette"
+      },
+      "expect": 4
+    },
+    {
+      "name": "Not a county: 0",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "camden"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

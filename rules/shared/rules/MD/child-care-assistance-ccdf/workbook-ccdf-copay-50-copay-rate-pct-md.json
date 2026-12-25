@@ -9,14 +9,16 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 4,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The bracket \"income up to 50%, copay 4% of income\" is not on any Maryland chart. The copay in force is a flat $1, $2 or $3 per child each week by hours of care. The State Board’s new scale is also weekly dollar amounts ($0 to $106.74 in 12 income bands, capped at 7% of income) and starts \"no sooner than January 1, 2027\". No rule in the repository holds either scale."
       },
       "title": "CCDF copay rate for income up to 50%",
-      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Flat $1, $2 or $3 per child per week by hours of care, not a percent of income. Quote: \"Children receiving 0 - 15 hours of care per week were assigned a $1 copayment. Children receiving 16 - 29 hours of care per week were assigned a $2 copayment Children receiving 30 + hours of care per week were assigned a $3 copayment.\" (https://msde.maryland.gov/media/26602). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The bracket \"income up to 50%, copay 4% of income\" is not on any Maryland chart. The copay in force is a flat $1, $2 or $3 per child each week by hours of care. The State Board’s new scale is also weekly dollar amounts ($0 to $106.74 in 12 income bands, capped at 7% of income) and starts \"no sooner than January 1, 2027\". No rule in the repository holds either scale."
     }
   ],
   "origin": [

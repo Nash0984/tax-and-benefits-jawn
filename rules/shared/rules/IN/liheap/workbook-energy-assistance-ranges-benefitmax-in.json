@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50000,
+      "value": 62500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 12, column value (no citation in the source row)",
+          "citation": "IN LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/tables/benefits.htm"
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/IN_Plan_2026.pdf",
+          "locator": "Section 2, item 2.6",
+          "quote": "2.6 Describe estimated benefit levels for the fiscal year for which this plan applies. ... Minimum Benefit $100 Maximum Benefit $625",
+          "quote_sha256": "b81fb47bac8c85ad24c30a231bd30593b479b62821493b1af4661bab6bffec9c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana Housing and Community Development Authority, LIHEAP Detailed Model Plan, 10/01/2026 to 09/30/2027, accepted by HHS",
+          "role": "sets",
+          "url": "https://in.gov/ihcda/files/DETAILED%20MODEL%20PLAN%20(LIHEAP)_10_01_2026%20-%20Final.pdf",
+          "locator": "Section 2, item 2.6",
+          "quote": "2.6 Describe estimated benefit levels for the fiscal year for which this plan applies. ... Minimum Benefit $100 Maximum Benefit $625",
+          "quote_sha256": "b81fb47bac8c85ad24c30a231bd30593b479b62821493b1af4661bab6bffec9c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave $500. The 2026 and 2027 plans give a regular benefit of $100 to $625. The PY2027 manual shows $500 is only the points part, before up to $125 for electricity."
       },
       "title": "IN energy assistance benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $625 heating maximum (crisis winter max $800). Quote: \"| Indiana | $100 | $625 | $0 | $0 | $800 | $0 | $0 |\" (https://liheapch.acf.gov/tables/benefits.htm). Value left as loaded until Graham decides."
+      "notes": "Largest regular benefit, heating and electric together, in program years 2026 and 2027. Crisis help is separate and can reach $800. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

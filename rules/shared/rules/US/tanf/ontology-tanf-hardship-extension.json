@@ -10,24 +10,25 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "hardship_determination",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "state_exemption_rate",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "tanf_hardship_extension_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [
@@ -87,7 +88,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

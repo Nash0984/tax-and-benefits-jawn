@@ -10,33 +10,57 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-28"
       },
       "status": "active",
       "value": 90,
       "legal_basis": [
         {
-          "citation": "45 CFR Sec. 205.10",
+          "citation": "45 CFR 205.10(a)(5)(iii), as of July 31, 2026",
           "role": "sets",
-          "url": "https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10"
+          "url": "https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10",
+          "locator": "205.10(a)(5)(iii)",
+          "quote": "The claimant shall be provided reasonable time, not to exceed 90 days, in which to appeal an agency action;",
+          "quote_sha256": "32ba1aedb4c7f45a25671ad90f7818edc3ea543cf1a758ac2285263971ba0755",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Reducing Bureaucracy and Burden for Family Assistance Programs, 91 FR 48268",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15567/reducing-bureaucracy-and-burden-for-family-assistance-programs",
+          "locator": "DATES",
+          "quote": "_Effective date_ September 29, 2026.",
+          "quote_sha256": "5ce4e9ff8eb2bfbfc3f7eaed43ce8207825e328dcbfc8bf998ee153e9109420f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Reducing Bureaucracy and Burden for Family Assistance Programs, 91 FR 48268",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15567/reducing-bureaucracy-and-burden-for-family-assistance-programs",
+          "locator": "Section 205.10 discussion",
+          "quote": "Section 205.10 governed the administration of the former AFDC program and is no longer mandatory",
+          "quote_sha256": "22fc3a32f136b7a4ce40baec6d09ed771901f1b2257bca045ed55178bd73b7f1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 90 days ended. It was the longest time to appeal in 45 CFR 205.10, which HHS removed effective September 29, 2026 with no federal deadline in its place. Each jurisdiction now sets its own."
       },
       "title": "TANF: hearingRequestDays",
-      "notes": "Hearing timeframe: Within 90 days of action - state-specific timelines may vary. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 90 days through 2026-09-28; current eCFR shows 45 CFR 205.10 [Reserved] as of 2026-09-29. Quote: \"(iii) The claimant shall be provided reasonable time, not to exceed 90 days, in which to appeal an agency action;\" (https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10). Value left as loaded until Graham decides."
+      "notes": "The 90 days was the most a State plan could allow, so a jurisdiction could set fewer days."
     }
   ],
   "origin": [

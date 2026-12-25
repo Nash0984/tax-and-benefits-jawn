@@ -9,6 +9,7 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,56 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "SNAP: PER>=6.0% (7 CFR 275.16, $10k/case sanction) | Medicaid/CHIP: >3% eligibility error rate (CMS recoupment, SSA S1903(u)) | TANF: WPR below 50%/90% (45 CFR 261.50, penalty up to 5% of TANF grant) | LIHEAP: LPIWG targets, no statutory penalty threshold",
+      "value": "SNAP: corrective action plan when the payment error rate is 6 percent or greater (7 CFR 275.16(b)(1)) | Medicaid: no federal payment for erroneous excess payments above a 3 percent error rate (42 U.S.C. 1396b(u)(1)) | TANF: work participation below 50 percent of all families or 90 percent of two-parent families (42 U.S.C. 607(a)); penalty of 5 percent of the adjusted grant, plus 2 points for each year in a row, up to 21 percent (45 CFR 261.50) | LIHEAP: no error-rate trigger found",
       "legal_basis": [
         {
-          "citation": "7 CFR 275.16; SSA S1903(u); 45 CFR 261.50",
+          "citation": "7 CFR 275.16(b)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-275.16"
+          "url": "https://www.ecfr.gov/current/title-7/section-275.16",
+          "locator": "Paragraph (b)(1)",
+          "quote": "(1) Result from a payment error rate of 6 percent or greater",
+          "quote_sha256": "4f51da908ac1e0480fc6bd907bbed6f95827ce48509ab74d73d90a5100041e3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 261.50(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/section-261.50",
+          "locator": "Paragraph (b)",
+          "quote": "(b)(1) If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG. (2) For each consecutive year that the State is subject to a penalty under this part, we will increase the amount of the base penalty by two percentage points over the previous year's penalty. However, the penalty can never exceed 21 percent of the State's adjusted SFAG.",
+          "quote_sha256": "5a061605107b58c6cf8b966afca7b2ab00c79555bb19248f67d86e332ede7417",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(u)(1)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1396b",
+          "locator": "Subsection (u)(1)(A)",
+          "quote": "the Secretary shall make no payment for such period or fiscal year with respect to so much of such erroneous excess payments as exceeds such allowable error rate of 0.03.",
+          "quote_sha256": "98e862f6ad8654f0803dab141bce13075df6e47a7d2b3538d62d2f095660de13",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s607",
+          "locator": "Subsection (a) tables",
+          "quote": "| 2002 or thereafter | 50. | ... | 1999 or thereafter | 90. |",
+          "quote_sha256": "ae2629e0217931ec13a963c2517e6c01ab9a9ea9fb17e9936c15ea67d35ee017",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The SNAP rule names no $10,000 sanction for each case. The TANF penalty starts at 5 percent of the grant, rises 2 points each year in a row and stops at 21 percent, so \"up to 5%\" was wrong."
       },
       "title": "CAP trigger thresholds by program",
-      "notes": "First place all four programs' CAP triggers compared side by side Kind of fact in the source: not_FY_specific (fixed regulatory thresholds, not COLA-indexed). Source document: PROGRAM_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 275.16 sets corrective action at PER of 6 percent or greater and names no $10k per-case sanction; 45 CFR 261.50 TANF penalty is 5 percent base, rising 2 points per consecutive year, capped at 21 percent of adjusted SFAG (not \"up to 5%\").. Quote: \"(b) ... (1) Result from a payment error rate of 6 percent or greater ... || 45 CFR 261.50: (b)(1) If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG. (2) For each consecutive year that the State is subject to a pen\" (https://www.ecfr.gov/current/title-7/section-275.16). Value left as loaded until Graham decides."
+      "notes": "The LIHEAP line rests on no source; none was found that sets a trigger. Source document: PROGRAM_QC_GUIDE.md (Drive)."
     }
   ],
   "origin": [

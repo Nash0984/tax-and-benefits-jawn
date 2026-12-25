@@ -9,22 +9,23 @@
   "program": "medicaid",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2020-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -56,23 +57,22 @@
         {
           "citation": "Utah Admin. Code R414-303; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://dhhs.utah.gov/featured-news/utah-to-implement-full-medicaid-expansion",
-          "quote": "The expansion will extend Medicaid eligibility to Utah adults whose annual income is up to 138% of the federal poverty level ($16,753 for an individual or $34,638 for a family of four). Enrollment and coverage for the newly eligible individuals will begin on January 1.",
-          "quote_sha256": "35cffaeae388575ee8e677b957e17cd645df9ca418b434b596e4f19433487c78"
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Utah |139% |139% |133% |200% |139% |N/A |36%($) |133% 9 |",
+          "quote_sha256": "4c834973956dd818450eb9130bb715555e5bad7355687bc105e5bb259d7d4bf9"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Verified against Utah DHHS's full expansion announcement dated December 23, 2019",
-        "verified_at": "2026-12-16"
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Verified against Utah DHHS's full expansion announcement dated December 23, 2019",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the January 1, 2020 full-expansion coverage start date."
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Utah Medicaid - MAGI Income Test (138% FPL; Utah Admin. Code R414-303)",
-      "notes": "Utah DHHS states that full Medicaid expansion covers adults up to 138% FPL and that coverage begins January 1, following its December 23, 2019 approval announcement."
+      "notes": "Utah Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
   "origin": [

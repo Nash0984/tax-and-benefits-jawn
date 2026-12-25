@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi.methods-apply-by-age",
+  "title": "MAGI methods may apply given the person's age (42 CFR 435.603(j)(2))",
+  "statement": "MAGI income methods do not apply to a person 65 or older when age is a condition of eligibility for the group being tested; for everyone else age does not stop them.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count"
+    },
+    {
+      "fact": "age_is_condition_of_eligibility",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "age"
+                    },
+                    65
+                  ]
+                },
+                {
+                  "fact": "age_is_condition_of_eligibility"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(j)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-603.xml",
+          "locator": "435.603(j) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.603)",
+          "quote": "The financial methodologies described in this section are not applied in determining the Medicaid eligibility of individuals described in this paragraph.",
+          "quote_sha256": "5404cf30027e6468e4275692692880cf903e80d7821bab89d69ba70a9291599a",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(j)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-603.xml",
+          "locator": "435.603(j)(2) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.603)",
+          "quote": "(2) Individuals who are age 65 or older when age is a condition of eligibility.",
+          "quote_sha256": "ddd2eec0b15c69b79cafec029c436a0d873c3902df4e3a2601c7d701eb0c838c",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Moves the screening tool's coverage group logic (groupsFor in medicaid-and-chip.js) into shared rules so every app runs it through the shared engine (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
+        }
+      },
+      "notes": "A screen that tests no group for people 65 or older (the adult group ends at 64) passes age_is_condition_of_eligibility true and sends people 65 or older to the non-MAGI methods of 435.601 and 435.602. Other paragraphs of 435.603(j), such as SSI recipients, blindness or disability, long-term care and the medically needy, are not covered by this rule. Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+    }
+  ],
+  "tests": [
+    {
+      "name": "A 64-year-old",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 64,
+        "age_is_condition_of_eligibility": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A 65-year-old tested for a group with an age condition",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 65,
+        "age_is_condition_of_eligibility": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 70-year-old tested for a group with an age condition",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 70,
+        "age_is_condition_of_eligibility": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 66-year-old tested for a group with no age condition, such as parents and other caretaker relatives",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 66,
+        "age_is_condition_of_eligibility": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js",
+      "locator": "groupsFor() and medicaidAndChip()"
+    },
+    {
+      "repository": "eCFR and govinfo.gov",
+      "path": "42 CFR 435.603(j)(2)"
+    }
+  ]
+}

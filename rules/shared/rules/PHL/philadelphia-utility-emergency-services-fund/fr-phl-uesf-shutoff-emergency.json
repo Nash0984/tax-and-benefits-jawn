@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_phl_uesf_shutoff_emergency"
   ],
-  "title": "PHL UESF - Utility Shutoff Emergency Pre-condition (UESF Agreement; 52 Pa. Code Sec. 56)",
-  "statement": "PHL UESF - Utility Shutoff Emergency Pre-condition (UESF Agreement; 52 Pa. Code Sec. 56)",
+  "title": "PHL UESF utility grant - shutoff or past-due condition for PECO and water",
+  "statement": "PHL UESF utility grant - shutoff or past-due condition for PECO and water",
   "program": "philadelphia-utility-emergency-services-fund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "hasShutoffNotice",
-      "unit": "see facts.json"
+      "fact": "utility_provider",
+      "unit": "code"
     },
     {
-      "fact": "utilityServiceTerminated",
-      "unit": "see facts.json"
+      "fact": "has_shutoff_notice",
+      "unit": "bool"
+    },
+    {
+      "fact": "utility_service_terminated",
+      "unit": "bool"
+    },
+    {
+      "fact": "utility_arrearage_balance",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,32 +41,121 @@
           "op": "or",
           "args": [
             {
-              "fact": "hasShutoffNotice"
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "utility_provider"
+                    },
+                    "PECO"
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_shutoff_notice"
+                    },
+                    {
+                      "fact": "utility_service_terminated"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "utilityServiceTerminated"
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "utility_provider"
+                    },
+                    "PWD"
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_shutoff_notice"
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "utility_arrearage_balance"
+                        },
+                        7500
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "UESF Operating Agreement; 52 Pa. Code Sec. 56.81",
+          "citation": "UESF, Utility Grant Program",
           "role": "sets",
-          "url": "https://uesfacts.org/our-programs/utility-grant-program/"
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/",
+          "locator": "Eligibility list",
+          "quote": "* Have a notice of termination or be off service for PECO. * Have a notice of termination or be behind $75 or more.",
+          "quote_sha256": "063062a3083f762aa62f802bd587fb442b7e71f106345be1c69dec7e420cd834",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule left out the water rule. UESF accepts a termination notice or service already off for PECO, and a termination notice or a balance of $75 or more for water."
       },
-      "title": "PHL UESF - Utility Shutoff Emergency Pre-condition (UESF Agreement; 52 Pa. Code Sec. 56)",
-      "notes": "UESF requires a documented imminent shutoff threat or existing service termination. Z3 disjunction: (or hasShutoffNotice utilityServiceTerminated). The boolean variables represent a shutoff notice on file from the utility (hasShutoffNotice) or an already- terminated service account (utilityServiceTerminated). UESF grants are limited to once per 12-month period per household. 52 Pa. Code Sec. 56.81 governs the shutoff procedure. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PECO: termination notice or off service. Water: termination notice or $75 or more behind. Repeat limit: 24 months for water, 12 months for PECO. Quote: \"Have a notice of termination or be off service for PECO. Have a notice of termination or be behind $75 or more. ... Have not received a UGP grant in the past 24 months for water and 12 months for Peco.\" (https://uesfacts.org/our-programs/utility-grant-program/). Value left as loaded until Graham decides."
+      "title": "PHL UESF utility grant - shutoff or past-due condition for PECO and water",
+      "notes": "UESF is the nonprofit that runs the grant; its own page is the source. PECO is the electric and gas company, PWD the city water department. The page does not name water in the second line; the first line covers PECO. Workbook source file: phl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "water, $75 behind, no notice",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PWD",
+        "has_shutoff_notice": false,
+        "utility_service_terminated": false,
+        "utility_arrearage_balance": 7500
+      },
+      "expect": true
+    },
+    {
+      "name": "water, $74 behind, no notice",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PWD",
+        "has_shutoff_notice": false,
+        "utility_service_terminated": false,
+        "utility_arrearage_balance": 7400
+      },
+      "expect": false
+    },
+    {
+      "name": "PECO, $75 behind, no notice",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PECO",
+        "has_shutoff_notice": false,
+        "utility_service_terminated": false,
+        "utility_arrearage_balance": 7500
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,25 +4,22 @@
   "former_ids": [
     "ontology.nc_tanf_dependent_child"
   ],
-  "title": "North Carolina Work First TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-  "statement": "North Carolina Work First TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+  "title": "North Carolina Work First cash assistance requires a dependent child age 17 or younger. Pregnancy alone does not qualify.",
+  "statement": "North Carolina Work First cash assistance requires a dependent child age 17 or younger. Pregnancy alone does not qualify.",
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "childrenUnder18",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanf_nc_categorical_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,20 +36,12 @@
               "op": "not",
               "args": [
                 {
-                  "op": "or",
+                  "op": "gt",
                   "args": [
                     {
-                      "op": "gt",
-                      "args": [
-                        {
-                          "fact": "childrenUnder18"
-                        },
-                        0
-                      ]
+                      "fact": "childrenUnder18"
                     },
-                    {
-                      "fact": "isPregnant"
-                    }
+                    0
                   ]
                 }
               ]
@@ -65,21 +54,64 @@
       },
       "legal_basis": [
         {
-          "citation": "NCGS Sec. 108A-27; 42 U.S.C. Sec. 608(a)(1)",
-          "role": "sets"
+          "citation": "North Carolina DHHS, About Work First",
+          "role": "sets",
+          "url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/about-work-first",
+          "locator": "Pregnant women",
+          "quote": "Work First cash assistance is not provided to pregnant women without other dependent children.",
+          "quote_sha256": "5ad53b8a5f6eaf9827fcf598182b9b114ec382fa0b85ed5b74531f2ecad9f19d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina DHHS, About Work First",
+          "role": "sets",
+          "url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/about-work-first",
+          "locator": "Children",
+          "quote": "Children must be age 17 or younger at application.",
+          "quote_sha256": "f2ed96d3c7d2b4471feb4391d2385f1477bce27cba91052b6ba1381f746654ae",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pregnancy alone does not qualify. NCDHHS says cash assistance is not provided to pregnant women without other dependent children."
       },
-      "title": "North Carolina Work First TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-      "notes": "North Carolina Work First TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_nc_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Child must be 17 or younger; a pregnant woman with no other dependent child is not eligible. Quote: \"Work First cash assistance is not provided to pregnant women without other dependent children. Children Children must be age 17 or younger at application.\" (http://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/about-work-first). Value left as loaded until Graham decides."
+      "title": "North Carolina Work First cash assistance requires a dependent child age 17 or younger. Pregnancy alone does not qualify.",
+      "notes": "A recipient child aged 18 who is in high school and due to graduate by the month of the 19th birthday can stay on until graduation. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A family with one child under 18 is categorically eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_nc_categorical_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A family with one child under 18 cannot be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_nc_categorical_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant woman with no child may be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "childrenUnder18": 0,
+        "tanf_nc_categorical_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

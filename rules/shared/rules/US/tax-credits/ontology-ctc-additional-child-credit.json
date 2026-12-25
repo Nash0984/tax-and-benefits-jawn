@@ -4,40 +4,42 @@
   "former_ids": [
     "ontology.ctc_additional_child_credit"
   ],
-  "title": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child",
-  "statement": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child",
+  "title": "Additional child tax credit: 15 percent of earned income over $2,500, up to the refundable limit for each qualifying child",
+  "statement": "Additional child tax credit: 15 percent of earned income over $2,500, up to the refundable limit for each qualifying child",
   "program": "tax-credits",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "additional_ctc",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ctc_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "number_qualifying_children",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tax_liability",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -82,7 +84,7 @@
                                 {
                                   "fact": "earned_income"
                                 },
-                                2500
+                                250000
                               ]
                             },
                             0
@@ -93,7 +95,7 @@
                     {
                       "op": "mul",
                       "args": [
-                        1700,
+                        170000,
                         {
                           "fact": "number_qualifying_children"
                         }
@@ -116,17 +118,136 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amounts were 100 times too small. The refundable limit is $1,800 for each child in tax year 2027."
       },
-      "title": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child",
-      "notes": "If the Child Tax Credit exceeds the taxpayer's tax liability, the refundable Additional Child Tax Credit equals 15 percent of earned income exceeding $2,500, up to $1,700 per qualifying child Decides: additional_ctc_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Additional child tax credit: 15 percent of earned income over $2,500, up to the refundable limit for each qualifying child",
+      "notes": "Workbook source file: baseRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "ctc_amount"
+                    },
+                    {
+                      "fact": "tax_liability"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "additional_ctc"
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        0.15,
+                        {
+                          "op": "max",
+                          "args": [
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "earned_income"
+                                },
+                                250000
+                              ]
+                            },
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        180000,
+                        {
+                          "fact": "number_qualifying_children"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(d) and (h); Rev. Proc. 2026-35, section .05",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Child tax credit, refundable portion",
+          "quote": "For taxable years beginning in 2027, the amount used in § 24(d)(1)(A) to determine the amount of the credit under § 24 that may be refundable is $1,800.",
+          "quote_sha256": "6e8a03e473ae2b79b6ba6df47c9b85f80c648252b5a90d044988e124d69272ea",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amounts were 100 times too small. The refundable limit is $1,800 for each child in tax year 2027."
+      },
+      "title": "Additional child tax credit: 15 percent of earned income over $2,500, up to the refundable limit for each qualifying child",
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$12,500 earned, one child: $1,500",
+      "on": "2026-12-01",
+      "facts": {
+        "ctc_amount": 220000,
+        "tax_liability": 0,
+        "earned_income": 1250000,
+        "number_qualifying_children": 1,
+        "additional_ctc": 150000
+      },
+      "expect": true
+    },
+    {
+      "name": "$30,000 earned, one child, 2027: $1,800",
+      "on": "2027-02-01",
+      "facts": {
+        "ctc_amount": 230000,
+        "tax_liability": 0,
+        "earned_income": 3000000,
+        "number_qualifying_children": 1,
+        "additional_ctc": 180000
+      },
+      "expect": true
     }
   ],
   "origin": [

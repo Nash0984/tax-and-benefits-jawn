@@ -10,32 +10,33 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "child_age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "child_residency_months",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "eitc_qualifying_child_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "full_time_student",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "meets_relationship_test",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "permanently_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -120,7 +121,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

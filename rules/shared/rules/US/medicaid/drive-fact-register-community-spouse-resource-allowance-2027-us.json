@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -19,25 +20,29 @@
         "to": "2027-12-31"
       },
       "status": "active",
-      "value": "Not yet published; CMS issues the CPI-based 2027 figures around December 2026",
+      "value": "Minimum $33,744; maximum $168,720",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396r-5(g)",
+          "citation": "CMCS Informational Bulletin, 2027 SSI and Spousal Impoverishment Standards (November 24, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf"
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Spousal Impoverishment, effective 1-1-27",
+          "quote": "Minimum Resource Standard: 33,744.00 ... Maximum Resource Standard 168,720.00",
+          "quote_sha256": "5b866a355f0b10c42b0e959decb9e21fb773d320f5f014802ee7a65821d5982d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the 2027 figures were not published. CMS published them on November 24, 2026."
       },
       "title": "Community spouse resource allowance, 2027",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin series. Proof task, 2026-12-06: the source differs. Source: Published: 2027 minimum $33,744; maximum $168,720 (CMCS bulletin November 24, 2026). Quote: \"Community Spouse Resources: Minimum Resource Standard: 33,744.00 Maximum Resource Standard 168,720.00\" (https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). Value left as loaded until Graham decides."
+      "notes": "Each jurisdiction sets its own amount between the minimum and the maximum."
     }
   ],
   "origin": [

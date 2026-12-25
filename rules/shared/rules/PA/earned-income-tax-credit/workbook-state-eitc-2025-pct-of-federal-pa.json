@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,38 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 0,
+      "value": 10,
       "legal_basis": [
         {
-          "citation": "null",
+          "citation": "Act 45 of 2025, Fiscal Code Sec. 1603-W.2(c)",
           "role": "sets",
-          "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "Article XVI-W.2, Section 1603-W.2(c)",
+          "quote": "The tax credit shall be equal to 10% of the Federal earned income tax credit received by the taxpayer for the same taxable year.",
+          "quote_sha256": "176c61c4beb27a025de2d638aecea4f85cea6dbdf29d86f457c0f22f8fe56dec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Act 45 of 2025, Fiscal Code Article XVI-W.2, applicability",
+          "role": "explains",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "Article XVI-W.2, last section",
+          "quote": "This article shall apply to taxable years beginning after December 31, 2024.",
+          "quote_sha256": "47bed525671b44e567e0a1fc4695c1e4abc974cb3b38f5856d3a039e27efbd12",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania created the Working Pennsylvanians Tax Credit in November 2025. It is 10 percent of the federal credit for tax years beginning after December 31, 2024."
       },
       "title": "PA EITC TY2025: rateAsFraction",
-      "notes": "notes: Pennsylvania does not have a personal income EITC equivalent to the federal credit. . Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 10%. Quote: \"The state credit equals 10 percent of your federal credit .\" (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

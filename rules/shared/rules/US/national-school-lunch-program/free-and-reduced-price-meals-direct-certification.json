@@ -1,0 +1,283 @@
+{
+  "format": "rule-record/1",
+  "id": "free-and-reduced-price-meals.direct-certification",
+  "title": "Direct certification for free meals: required with SNAP, allowed with other programs (7 CFR 245.6(b))",
+  "statement": "The local educational agency must certify a child for free meals without an application when the child is in a household that gets SNAP (\"required\"). It may do so when the household gets FDPIR or TANF, or the child is a foster, homeless, migrant, runaway or Head Start child (\"allowed\"). Otherwise the family applies (\"none\").",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_homeless_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_migrant_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_runaway_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "household_member_receives_snap"
+            },
+            "required",
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "household_member_receives_fdpir"
+                    },
+                    {
+                      "fact": "household_member_receives_tanf_assistance"
+                    },
+                    {
+                      "fact": "child_is_foster_child"
+                    },
+                    {
+                      "fact": "child_is_homeless_child"
+                    },
+                    {
+                      "fact": "child_is_migrant_child"
+                    },
+                    {
+                      "fact": "child_is_runaway_child"
+                    },
+                    {
+                      "fact": "child_is_head_start_child"
+                    }
+                  ]
+                },
+                "allowed",
+                "none"
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 245.6(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6",
+          "locator": "245.6(b)",
+          "quote": "In lieu of requiring a household to complete the free and reduced price meal or free milk application, as specified in paragraph (a) of this section, the local educational agency must certify children as eligible for free meals or free milk in accordance with paragraph (b)(1)(i) of this section or may certify children as eligible for free meals or free milk in accordance with paragraph (b)(2) of this section.",
+          "quote_sha256": "15a59371491d2d16fbaa611602e7d23b9ba244d0d09527388c239d5be59b059c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.6(b)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6",
+          "locator": "245.6(b)(1)(i)",
+          "quote": "All local educational agencies conducting eligibility determinations must directly certify children who are members of a household receiving assistance under SNAP, as defined in § 245.2, in School Year 2008-2009, which begins on July 1, 2008, and each subsequent school year.",
+          "quote_sha256": "4beeb14cfd7c79c25d849202937f91bfbb5b3aa74f0f597a175f770274c64576",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.6(b)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6",
+          "locator": "245.6(b)(2)",
+          "quote": "The local educational agency may directly certify children for free meals or free milk based on documentation received from the appropriate State or local agency that administers FDPIR or TANF, as defined in § 245.2, when that agency indicates that the children are members of a household receiving assistance under one of these programs. In addition, the local educational agency may directly certify children for free meals or free milk based on documentation from the appropriate State or local agency or other appropriate individual, as specified by FNS, that the child is a Foster child, a Homeless child, a Migrant, a Runaway child, or a Head Start child, as defined in § 245.2.",
+          "quote_sha256": "9f16db5f0c630a768cdef3394e057d8c8bcbb853939feaab5efacc0e0109a70f",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.2",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.2",
+          "locator": "245.2, Direct certification",
+          "quote": "Direct certification means determining a child is eligible for free meals or free milk, as applicable, based on documentation obtained directly from the appropriate State or local agency or individuals authorized to certify that the child is a member of a household receiving assistance under SNAP, as defined in this section; is a member of a household receiving assistance under FDPIR or under the TANF program, as defined in this section; a Foster child, Homeless child, a Migrant child, a Head Start child and a Runaway child, as defined in this section.",
+          "quote_sha256": "140455b15fa4b1f256749f86b40bc8cd006da5b6145c4a5e3706870a02a47571",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.2",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.2",
+          "locator": "245.2, SNAP household",
+          "quote": "SNAP household means any individual or group of individuals currently certified to receive assistance as a household from SNAP.",
+          "quote_sha256": "777b48120f71adbb0a046bffc86f79f61d6729af5a6d7a9bce9554b53d0ff5cf",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.6(b)(1)(ii)",
+          "role": "excepts",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6",
+          "locator": "245.6(b)(1)(ii)",
+          "quote": "Schools participating only in the Special Milk Program authorized under part 215 of this chapter may directly certify children for that program but are not required to conduct direct certification with SNAP.",
+          "quote_sha256": "667e37738945ad0beb6bd19888f33758b6b717f7e922c5a61dbea171c67e2e22",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 Income Eligibility Guidelines take effect (91 FR 17932). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. Direct certification gives free meals, not reduced price meals. A directly certified child needs no application, and direct certification takes precedence over an application (245.6(b)). Schools in only the Special Milk Program, and residential child care institutions with no non-residential children, do not have to match with SNAP (245.6(b)(1)(ii)). Medicaid is not a direct certification source in 7 CFR 245.6. Older records on the same subject: fr-fed-nslp-direct-cert."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A Pennsylvania household that gets SNAP: required",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "required"
+    },
+    {
+      "name": "SNAP and TANF together: required",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": true,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "required"
+    },
+    {
+      "name": "TANF only: allowed",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": true,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "allowed"
+    },
+    {
+      "name": "FDPIR only: allowed",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": true,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "allowed"
+    },
+    {
+      "name": "A homeless child: allowed",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": true,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "allowed"
+    },
+    {
+      "name": "A Head Start child: allowed",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": true
+      },
+      "expect": "allowed"
+    },
+    {
+      "name": "No program: none, the family applies",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "none"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 245.6",
+      "locator": "(b), (b)(1)(i), (b)(2)"
+    }
+  ]
+}

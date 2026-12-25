@@ -9,16 +9,17 @@
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyNetIncome",
-      "unit": "see facts.json"
+      "fact": "net_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyNetIncome"
+                  "fact": "net_monthly_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 100,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -62,7 +63,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

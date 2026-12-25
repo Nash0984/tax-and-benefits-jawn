@@ -4,39 +4,33 @@
   "former_ids": [
     "ontology.va_tanf_work_requirement"
   ],
-  "title": "Virginia VIEW requires participants to engage in work activities for 30 hours per week for single parents; two-parent families require 35 combined hours per week",
-  "statement": "Virginia VIEW requires participants to engage in work activities for 30 hours per week for single parents; two-parent families require 35 combined hours per week",
+  "title": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
+  "statement": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "combined_work_hours",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "single_parent",
-      "unit": "see facts.json"
+      "fact": "employed_full_time",
+      "unit": "bool"
     },
     {
       "fact": "tanf_va_work_requirement_met",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "two_parent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -50,10 +44,19 @@
                   "op": "or",
                   "args": [
                     {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        35
+                      ]
+                    },
+                    {
                       "op": "and",
                       "args": [
                         {
-                          "fact": "single_parent"
+                          "fact": "employed_full_time"
                         },
                         {
                           "op": "ge",
@@ -62,23 +65,6 @@
                               "fact": "work_hours"
                             },
                             30
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "op": "and",
-                      "args": [
-                        {
-                          "fact": "two_parent"
-                        },
-                        {
-                          "op": "ge",
-                          "args": [
-                            {
-                              "fact": "combined_work_hours"
-                            },
-                            35
                           ]
                         }
                       ]
@@ -95,22 +81,67 @@
       },
       "legal_basis": [
         {
-          "citation": "22 VAC 40-295-80; 42 USC 607",
+          "citation": "Virginia TANF Manual, Chapter 1000, VIEW participation requirements",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf",
+          "locator": "Chapter 1000, participation requirements",
+          "quote": "35 hours per week per VIEW participant, or 30 hours if the participant is employed full time, including employment in an On the Job Training (OJT) position.",
+          "quote_sha256": "169875d1e825338aad118966bd9ff6f15a6ffb677ce03fde2b3634879276c9a7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual Transmittal 83, October 1, 2026",
+          "role": "explains",
+          "url": "https://townhall.virginia.gov/L/GetFile.cfm?File=C:%5CTownHall%5Cdocroot%5CGuidanceDocs_Proposed%5C765%5CGDoc_DSS_8778_20261113.pdf",
+          "locator": "Significant changes to the manual",
+          "quote": "No minimum hours of participation required with the exceptions of FEP stipends depending on hours of work and CWEP having maximum hours requirements based on TANF and SNAP allotments",
+          "quote_sha256": "6627def765b28ebf118bbcdb9a2c080f9099efd174ba1e05235a2e34a5141f86",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The hours were the federal ones, not those of Virginia. Each person in VIEW owed 35 hours a week, or 30 if employed full time, with no two-parent total. Since October 1, 2026 VIEW activities have no weekly hours, so the rule ends on September 30, 2026."
       },
-      "title": "Virginia VIEW requires participants to engage in work activities for 30 hours per week for single parents; two-parent families require 35 combined hours per week",
-      "notes": "Virginia VIEW requires participants to engage in work activities for 30 hours per week for single parents; two-parent families require 35 combined hours per week Decides: tanf_va_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 35 hours a week per VIEW participant (30 if employed full time), not 30 single / 35 two-parent combined. Quote: \"35 hours per week per VIEW participant, or 30 hours if the participant is employed full time, including employment in an On the Job Training (OJT) position.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
+      "notes": "From October 1, 2026 each activity is fitted to the person (Transmittal 83, the federal TANF pilot). The two-parent and single-parent facts are dropped. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "35 hours, counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "employed_full_time": false,
+        "work_hours": 35,
+        "tanf_va_work_requirement_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "35 hours, not counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "employed_full_time": false,
+        "work_hours": 35,
+        "tanf_va_work_requirement_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "34 hours and not employed full time need not be met",
+      "on": "2026-01-15",
+      "facts": {
+        "employed_full_time": false,
+        "work_hours": 34,
+        "tanf_va_work_requirement_met": false
+      },
+      "expect": true
     }
   ],
   "origin": [

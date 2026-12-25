@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.income-tax.flat-rate",
+  "former_ids": [
+    "pa.income_tax.flat_rate",
+    "tax_pa40.state_tax_rate_pct"
+  ],
+  "title": "Pennsylvania Personal Income Tax Flat Rate (PA-40)",
+  "statement": "Pennsylvania imposes a flat personal income tax rate of 3.07% on taxable income under 72 P.S. § 7302.",
+  "program": "tax-pa40",
+  "agency": "Pennsylvania Department of Revenue",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "percent",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 3.07,
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Revenue, 2025 PA-40 Instructions",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported PA-40 flat rate from Nash0984/jawnarch."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "TY2025 PA flat rate is 3.07%",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": 3.07
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "pa.income_tax.flat_rate"
+    }
+  ]
+}

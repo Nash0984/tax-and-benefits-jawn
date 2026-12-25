@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_pa_chip_income_300fpl"
   ],
-  "title": "PA CHIP Income Test - 300% FPL (55 Pa. Code Sec. 168)",
-  "statement": "PA CHIP Income Test - 300% FPL (55 Pa. Code Sec. 168)",
+  "title": "PA CHIP Income Test for subsidized coverage - 314% FPL",
+  "statement": "PA CHIP Income Test for subsidized coverage - 314% FPL",
   "program": "chip",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                300,
+                314,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,46 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 168; 42 U.S.C. Sec. 1397aa; 42 CFR Sec. 457.310",
+          "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf"
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf",
+          "locator": "Low-Cost CHIP",
+          "quote": "CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.",
+          "quote_sha256": "eee406e5bad32ea18a6b9bc871be240efa218c032f1d884e8d6311c47bbf789f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 300 percent. Subsidized CHIP covers families up to 314 percent, and families above that can buy Full-Cost CHIP."
       },
-      "title": "PA CHIP Income Test - 300% FPL (55 Pa. Code Sec. 168)",
-      "notes": "Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Subsidized CHIP up to 314% FPL; Full-Cost CHIP above 314% with no income limit. Quote: \"CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf). Value left as loaded until Graham decides."
+      "title": "PA CHIP Income Test for subsidized coverage - 314% FPL",
+      "notes": "No 5-point disregard is added: Pennsylvania charges the full cost above 314 percent. Full-Cost CHIP has no income limit. Workbook source file: pa-programs.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 314 percent passes",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 417620
+      },
+      "expect": true
+    },
+    {
+      "name": "Income one cent over 314 percent fails",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 417621
+      },
+      "expect": false
     }
   ],
   "origin": [

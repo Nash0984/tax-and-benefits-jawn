@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "summer-ebt.jurisdiction-takes-part",
+  "title": "The jurisdiction takes part in Summer EBT for the summer (7 CFR 292.1(a))",
+  "statement": "Summer EBT reaches a child only where a State or an Indian Tribal Organization elected to take part and its Summer EBT agency has an approved plan for the summer.",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "summer_ebt_agency_has_approved_plan_for_the_summer",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "summer_ebt_agency_has_approved_plan_for_the_summer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 292.1(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.1(a)",
+          "quote": "Section 13A of the Richard B. Russell National School Lunch Act authorizes the Secretary to establish a Program under which States, and Indian Tribal Organizations (ITOs) that administer the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC), electing to participate in the Summer EBT Program must, beginning in Summer 2024 and annually thereafter, issue to each eligible household Summer EBT benefits.",
+          "quote_sha256": "cb814165e8f8a03f72fe67ad2a62f9838a406bbb6fb837e45e12a43388462d93",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "FNS, Summer EBT Participating Areas (page updated August 14, 2026)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sebt/participating",
+          "locator": "2026 Participating Agencies",
+          "quote": "To operate the program an agency must have an approved plan.",
+          "quote_sha256": "77c6ec861ae6eff5c2c047ead06af3f5ce722c60045cc2e29f89dcb35ee7f441",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "FNS, Summer EBT Participating Areas (page updated August 14, 2026)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sebt/participating",
+          "locator": "2026 Participating Agencies",
+          "quote": "2026 Participating Agencies ... Choose your state, territory, or Tribal Nation on the map to find out if Summer EBT is available where you live and learn how to apply. ... This page will be updated regularly as agencies finalize their plans to participate in Summer EBT.",
+          "quote_sha256": "943e09b4a6254a753e5df4b9295a86ca01500012579532365e9e5b866dd20969",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-01-01, the first summer whose participating agencies FNS's page lists; the regulation is older and its eCFR history was not read. FNS shows which States, territories and Tribal Nations take part only as a colored map, with no list in the page text; the only names in the text are the five Oklahoma Tribal Nations that issue benefits on Tribal land (Cherokee Nation, Chickasaw Nation, Choctaw Nation of Oklahoma, Muscogee (Creek) Nation and Otoe-Missouria Tribe). So no rule lists the participating jurisdictions for 2026 or 2027, and the person running the screen sets the fact. FNS had published nothing for summer 2027 when read. Older records read from the map: drive.fact-register.summer-ebt-jurisdictions-participating-in-summer-2026.us and the 2027 record."
+    }
+  ],
+  "tests": [
+    {
+      "name": "An agency with an approved plan for summer 2026: takes part",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_agency_has_approved_plan_for_the_summer": true
+      },
+      "expect": true
+    },
+    {
+      "name": "An agency with no approved plan for summer 2026: does not take part",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_agency_has_approved_plan_for_the_summer": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 292.1",
+      "locator": "(a)"
+    },
+    {
+      "repository": "FNS",
+      "path": "sebt/participating"
+    }
+  ]
+}

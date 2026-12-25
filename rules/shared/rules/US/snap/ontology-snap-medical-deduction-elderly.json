@@ -10,20 +10,21 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "elderly_or_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medical_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medical_expenses",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -51,7 +52,7 @@
                         {
                           "fact": "medical_expenses"
                         },
-                        35
+                        3500
                       ]
                     }
                   ]
@@ -70,7 +71,7 @@
                     {
                       "fact": "medical_expenses"
                     },
-                    35
+                    3500
                   ]
                 }
               ]
@@ -84,21 +85,33 @@
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(3)",
           "quote": "(3) Excess medical deduction. That portion of medical expenses in excess of $35 per month, excluding special diets, incurred by any household member who is elderly or disabled as defined in Sec. 271.2.",
-          "quote_sha256": "3b46ae8cc860a62b00cb8e6f4e443b5ef5a825ebabd75739edadee4baee669fd"
+          "quote_sha256": "3b46ae8cc860a62b00cb8e6f4e443b5ef5a825ebabd75739edadee4baee669fd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
       },
       "title": "Households with elderly or disabled members may deduct allowable medical expenses in excess of $35 per month",
-      "notes": "Households with elderly or disabled members may deduct allowable medical expenses in excess of $35 per month Decides: snap_medical_deduction. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$135 in medical costs: $100 deduction",
+      "on": "2026-12-01",
+      "facts": {
+        "elderly_or_disabled": true,
+        "medical_expenses": 13500,
+        "medical_deduction": 10000
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -10,24 +10,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "inputs": [
     {
       "fact": "v.C_completion_decimal",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.S1_overpayment_std_error",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.r1_regressed_overpayment_rate",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.sample_completion_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -47,7 +48,7 @@
                   "fact": "v.sample_completion_pct"
                 },
                 {
-                  "ref": "qc.rate.completion_adjust_threshold"
+                  "ref": "qc.rate.completion-adjust-threshold"
                 }
               ]
             },
@@ -109,7 +110,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

@@ -10,16 +10,21 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "m.countable_months_in_window",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "m.county_abawd_waived",
+      "unit": "bool"
     },
     {
       "fact": "m.meets_abawd_work_or_program",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -33,10 +38,13 @@
           "op": "or",
           "args": [
             {
-              "ref": "snap.elig.member.abawd_exempt"
+              "ref": "snap.elig.member.abawd-exempt"
             },
             {
               "fact": "m.meets_abawd_work_or_program"
+            },
+            {
+              "fact": "m.county_abawd_waived"
             },
             {
               "op": "lt",
@@ -45,7 +53,7 @@
                   "fact": "m.countable_months_in_window"
                 },
                 {
-                  "ref": "snap.abawd.countable_months"
+                  "ref": "snap.abawd.countable-months"
                 }
               ]
             }
@@ -73,7 +81,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -83,7 +90,7 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Individual has not used up the ABAWD time limit",
-      "notes": "countable_months_in_window is the count of months in the preceding 36 where benefits were received without working or participating 20 hours, without an exception, and not under a (o)(2)(D) month. Start date is enactment because the exceptions changed then; the 3-in-36 rule itself is older."
+      "notes": "countable_months_in_window is the count of months in the preceding 36 where benefits were received without working or participating 20 hours, without an exception, and not under a (o)(2)(D) month. For California, evaluate snap.ca.abawd.county-waiver-active for the member's county and benefit month, then pass that result as m.county_abawd_waived. The statewide California waiver ended January 31, 2026; it does not replace this county-and-month check. Start date is enactment because the exceptions changed then; the 3-in-36 rule itself is older."
     }
   ],
   "origin": [

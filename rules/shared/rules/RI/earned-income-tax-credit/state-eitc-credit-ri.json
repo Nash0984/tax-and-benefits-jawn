@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.ri",
+  "title": "Rhode Island earned income credit for tax year 2026",
+  "statement": "The Rhode Island earned-income credit for tax year 2026, in cents: 16 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "program": "earned-income-tax-credit",
+  "agency": "Rhode Island Division of Taxation",
+  "jurisdiction": "RI",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 16,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(2)(N)(1) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "44-30-2.6(c)(2)(N)(1)",
+          "quote": "For tax years beginning on or after January 1, 2024, a taxpayer entitled to a federal earned-income credit shall be allowed a Rhode Island earned-income credit equal to sixteen percent (16%) of the federal earned-income credit.",
+          "quote_sha256": "0bb517cb56e21040eca654ce20c4b42524d9e731d873102cd32569a1091ea204",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(2)(N)(2)(ii) (line breaks joined)",
+          "role": "sets",
+          "locator": "44-30-2.6(c)(2)(N)(2)(ii)",
+          "quote": "(ii) For tax years beginning on or after January 1, 2015, for purposes of paragraph (2) refundable earned-income credit means one hundred percent (100%) of the amount by which the Rhode Island earned-income credit exceeds the Rhode Island income tax.",
+          "quote_sha256": "40ab940df39ae9127213bb2bca240ba38948bf7ac46f68b3e8adf6df990e4ca1",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$2,000 federal credit: $320",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 32000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

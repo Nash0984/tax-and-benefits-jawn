@@ -9,20 +9,22 @@
   "program": "philadelphia-wage-tax-refund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "isPhiladelphiaResident",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "eq",
@@ -42,16 +44,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The refund is open to nonresidents who paid the tax as well as residents. The Code has a low-income rate for each group. The rule fr-phl-wage-tax-refund-income, as corrected here, holds the income test."
       },
       "title": "PHL Wage Tax Refund - Philadelphia Residency Requirement (Philadelphia Code Sec. 19-509)",
-      "notes": "Philadelphia Wage Tax Low-Income Refund: the claimant must be a Philadelphia resident (isPhiladelphiaResident = true). Only residents who paid Philadelphia City Wage Tax are eligible for the low-income refund. Non-residents who paid the non-resident wage tax rate are not eligible. Philadelphia Code Sec. 19-509(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Refund relief covers both Low Income Residents (rate zero) and Low Income Non-Residents (rate 1.5%) under Sec. 19-1508(1)-(2). Quote: \"(b) Beginning January 1, 2020, the rate of tax imposed on Low Income Non-Residents under subsection 19-1502(1)(b) (tax on salaries, wages, etc.) shall be as follows:\" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342). Value left as loaded until Graham decides."
+      "notes": "Philadelphia Wage Tax Low-Income Refund: the claimant must be a Philadelphia resident (isPhiladelphiaResident = true). Only residents who paid Philadelphia City Wage Tax are eligible for the low-income refund. Non-residents who paid the non-resident wage tax rate are not eligible. Philadelphia Code Sec. 19-509(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The refund is open to nonresidents who paid the tax as well as residents. The Code has a low-income rate for each group. The rule fr-phl-wage-tax-refund-income, as corrected here, holds the income test."
     }
   ],
   "origin": [

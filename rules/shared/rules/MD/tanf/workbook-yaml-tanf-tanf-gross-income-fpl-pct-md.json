@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 185,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maryland sets no percent-of-poverty income limit for TCA, so 185 percent is not in the law. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds the test and workbook.tanf-need-standard.1.monthly.md through .8.monthly.md hold the amounts."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Maryland TANF State Plan (TCA) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Net countable income (after 20% earned disregard) must be below the TCA payment amount ($773 for 3); no FPL-percent test. Quote: \"(a) 20 percent of the gross earned income or 50 percent of gross self-employment income to test for eligibility during the application process; ... (1) The local department shall determine a TCA benefit payment amount by deducting the net countable income ... from the allowable amount for the assist\" (https://dsd.maryland.gov/regulations/Pages/07.03.03.13.aspx). Value left as loaded until Graham decides."
+      "notes": "Source publication: Maryland TANF State Plan (TCA) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Maryland sets no percent-of-poverty income limit for TCA, so 185 percent is not in the law. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds the test and workbook.tanf-need-standard.1.monthly.md through .8.monthly.md hold the amounts."
     }
   ],
   "origin": [

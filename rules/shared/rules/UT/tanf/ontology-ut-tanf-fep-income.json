@@ -9,20 +9,21 @@
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_ut_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ut_fep_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -67,7 +68,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 100,
+      "value": 165,
       "legal_basis": [
         {
-          "citation": "AZ DES CCDF State Plan FY2024-2025; A.R.S. Sec. 46-803; 45 CFR 98.20",
+          "citation": "A.R.S. Sec. 46-803(D)",
           "role": "sets",
-          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf"
+          "url": "https://www.azleg.gov/ars/46/00803.htm",
+          "locator": "subsection D",
+          "quote": "The department may provide child care assistance to support eligible families with incomes of one hundred sixty-five percent or less of the federal poverty level at the time of application to accept or maintain employment.",
+          "quote_sha256": "ef329e63f4172c4bcd6f3241381e20f404801984f6a8582bf01b872e6e8a4f29",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DES CCA-0229A, FFY 2026 chart",
+          "role": "explains",
+          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf",
+          "locator": "page 1, Initial Application",
+          "quote": "Initial Application: A family’s gross monthly income must be at or below 165% of the Federal Poverty Level (FPL)",
+          "quote_sha256": "f383f1fc688852fe5e75c3a6bb89e28f2dcc7be2d8cd2aac3e451c48bd540f17",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DES CCA-0229A (08/26), income amounts effective October 1, 2026",
+          "role": "explains",
+          "url": "https://des.az.gov/sites/default/files/document-center/CCA-0229AFY27.pdf",
+          "locator": "page 1, note under Step 1",
+          "quote": "When you first apply for Child Care Assistance, your gross monthly household income must be at the highest income for Fee Level 6 or less to be eligible.",
+          "quote_sha256": "0c8f2d19ad7d0e8046b445fd4dca226de4febfda4b00011254ce6660b6e06299",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 100% of the poverty level. Arizona law sets 165% at application; 100% is only the priority group for the waiting list."
       },
       "title": "AZ Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: Arizona CCDF threshold at 100% FPL - the most restrictive in the 24-jurisdiction set, consistent with the note in JURISDICTION_SNAP_CONFIGS. Per AZ DES CCDF State Plan FY2024-2025 (A.R.S. Sec. 46-803). @source-cited - verify against FY2026 AZ DES rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 165 percent. Quote: \"Initial Application: A family's gross monthly income must be at or below 165% of the Federal Poverty Level (FPL) / (L1-L6) .\" (https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf). Value left as loaded until Graham decides."
+      "notes": "Limit at first application. At the 12-month review the limit is 85% of state median income. The October 2026 chart keeps 165% (Fee Level 6). Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

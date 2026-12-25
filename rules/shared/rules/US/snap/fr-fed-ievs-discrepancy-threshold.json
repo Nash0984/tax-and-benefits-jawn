@@ -10,24 +10,26 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "discrepancyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "discrepancyPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "and",
@@ -55,22 +57,25 @@
       },
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1320b-7; 7 CFR 272.8; 7 CFR 273.12(c)(1); 42 CFR 435.940; 45 CFR 205.56",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.12"
+          "citation": "7 CFR 273.12(a)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.12",
+          "quote": "(A) A change of more than $100 in the amount of unearned income, except changes relating to public assistance (PA) or general assistance (GA) in project areas in which GA and SNAP cases are jointly processed.",
+          "quote_sha256": "e933728593b34be58ce41fb7d528e216e07b59d8a5c9763ab33ce6b1a8530281",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal rules set no percent or dollar threshold for acting on an income match. The $100 in 7 CFR 273.12(a) is when a household must report a change."
       },
       "title": "IEVS Income Discrepancy Threshold - FR_IEVS_DISCREPANCY_THRESHOLD",
-      "notes": "Federal IEVS cross-match discrepancy threshold per 42 U.S.C. Sec. 1320b-7 and 7 CFR 272.8. Adverse action is required when the IEVS-verified income discrepancy exceeds the jurisdiction-configurable threshold (default 10.00%, encoded as 1000 per ADR-006) AND exceeds the $100/month absolute materiality floor (10_000 cents, 7 CFR 273.12(c)(1)). Cross-match sources: SSA wages, IRS unearned income, UC benefits, state wage records, and new hire registry (42 U.S.C. Sec. 1320b-7(a)(1)-(4)). Applies federally to SNAP, TANF, Medicaid, and OHEP across all jurisdictions. Due process: adverse action triggers 10-day advance notice (7 CFR 273.12(c)(3)) and fair hearing rights (7 CFR 273.15; Goldberg v. Kelly, 397 U.S. 254). Implementation: ievsCrossMatch.adapter.ts, routes: /api/ievs/cross-match. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 272.8 and 273.2(f)(9) set no percent or dollar discrepancy threshold for IEVS action; $100 is a household change-reporting threshold in 273.12(a) (FY2026 FNS memo: $125), not an adverse-action floor.. Quote: \"(A) A change of more than $100 in the amount of unearned income, except changes relating to public assistance (PA) or general assistance (GA) in project areas in which GA and SNAP cases are jointly processed.\" (https://www.ecfr.gov/current/title-7/section-273.12). Value left as loaded until Graham decides."
+      "notes": "Federal IEVS cross-match discrepancy threshold per 42 U.S.C. Sec. 1320b-7 and 7 CFR 272.8. Adverse action is required when the IEVS-verified income discrepancy exceeds the jurisdiction-configurable threshold (default 10.00%, encoded as 1000 per ADR-006) AND exceeds the $100/month absolute materiality floor (10_000 cents, 7 CFR 273.12(c)(1)). Cross-match sources: SSA wages, IRS unearned income, UC benefits, state wage records, and new hire registry (42 U.S.C. Sec. 1320b-7(a)(1)-(4)). Applies federally to SNAP, TANF, Medicaid, and OHEP across all jurisdictions. Due process: adverse action triggers 10-day advance notice (7 CFR 273.12(c)(3)) and fair hearing rights (7 CFR 273.15; Goldberg v. Kelly, 397 U.S. 254). Implementation: ievsCrossMatch.adapter.ts, routes: /api/ievs/cross-match. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The federal rules set no percent or dollar threshold for acting on an income match. The $100 in 7 CFR 273.12(a) is when a household must report a change."
     }
   ],
   "origin": [

@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "TN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 17,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Tennessee sets dollar limits, not a percent of poverty. The 17 percent is roughly the size of the grant ($387 for three), not an income limit. TDHS Policy 23.05: \"Gross income is tested against a Gross Income Standard (GIS) which is 185% of the Consolidated Need Standard (CNS) for the appropriate AU size\". The rule fr-tn-tanf-income-17fpl, as corrected in this file, holds the dollar tests."
       },
       "title": "Tennessee tanf income limit fpl pct",
-      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit $2,866 for 3 (about 129% FPL); net limit (CNS) $1,549 for 3 (about 70% FPL); no 17% FPL figure. Quote: \"AU/HH Size 1 2 3 4 5 6 7 8 9 10 FF Gross (GIS) $1,806 $2,535 $2,866 $3,241 $3,487 $3,717 $3,924 $4,114 $4,255 $4,390 FF Net (CNS) $976 $1,370 $1,549 $1,752 $1,885 $2,009 $2,121 $2,224 $2,300 $2,373\" (https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf). Value left as loaded until Graham decides."
+      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Tennessee sets dollar limits, not a percent of poverty. The 17 percent is roughly the size of the grant ($387 for three), not an income limit. TDHS Policy 23.05: \"Gross income is tested against a Gross Income Standard (GIS) which is 185% of the Consolidated Need Standard (CNS) for the appropriate AU size\". The rule fr-tn-tanf-income-17fpl, as corrected in this file, holds the dollar tests."
     }
   ],
   "origin": [

@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.pa"
   ],
-  "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "title": "Highest income limit for subsidized children’s coverage across Medicaid and CHIP, Pennsylvania (percent of the poverty guideline)",
+  "statement": "Highest income limit for subsidized children’s coverage across Medicaid and CHIP, Pennsylvania (percent of the poverty guideline)",
   "program": "medicaid",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 324,
+      "value": 314,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf",
+          "locator": "Low-Cost CHIP",
+          "quote": "CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.",
+          "quote_sha256": "eee406e5bad32ea18a6b9bc871be240efa218c032f1d884e8d6311c47bbf789f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Pennsylvania",
+          "quote": "|Pennsylvania |215% |157% |133% |314% |215% |N/A |33% |133% |",
+          "quote_sha256": "3cd586e7b277d946599e144b8f2ba63e2d86c61afcc50b9eb8f1bcd6eee8ca18",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 324 adds the 5-point disregard twice. The highest limit for children is 314 percent, through subsidized CHIP."
       },
-      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Pennsylvania. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 314% FPL (separate CHIP); Medicaid 133-215%. Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Pennsylvania | 215% | 157% | 133% | 314% | 215% | N/A | 33% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Highest income limit for subsidized children’s coverage across Medicaid and CHIP, Pennsylvania (percent of the poverty guideline)",
+      "notes": "The percent does not include a 5-point disregard. This is the highest limit across Medicaid and CHIP. Medicaid alone stops at 215 percent under age 1, 157 percent at ages 1 to 5 and 133 percent at ages 6 to 18; medicaid.magi-income-standards.pa holds each one. Full-Cost CHIP has no income limit."
     }
   ],
   "origin": [

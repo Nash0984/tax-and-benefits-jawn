@@ -1,0 +1,333 @@
+{
+  "format": "rule-record/1",
+  "id": "social-security-full-retirement-age-by-birth-year",
+  "title": "Full retirement age by birth year (retirement age, months)",
+  "description": "Statute 416(l) gives retirement age by the year a person reaches 62. Born in year Y reaches 62 in Y + 62, so each calendar year of birth maps to one row.",
+  "statement": "A person's full retirement age in months, from the calendar year of birth: 65 years for births through 1937, then 2 more months for each birth year 1938 through 1942, 66 years for 1943 through 1954, 2 more months for each birth year 1955 through 1959, and 67 years for 1960 and later. The birth year is the one 20 CFR 404.409 reads, so a person born on January 1 uses the previous year. This table is for old-age benefits and a spouse's benefits; widow's and widower's benefits use a different table.",
+  "program": "social-security-oasdi-and-ssdi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "months",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "birth_year",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1937
+              ]
+            },
+            "then": 780
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1938
+              ]
+            },
+            "then": 782
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1939
+              ]
+            },
+            "then": 784
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1940
+              ]
+            },
+            "then": 786
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1941
+              ]
+            },
+            "then": 788
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1942
+              ]
+            },
+            "then": 790
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "birth_year"
+                    },
+                    1943
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "birth_year"
+                    },
+                    1954
+                  ]
+                }
+              ]
+            },
+            "then": 792
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1955
+              ]
+            },
+            "then": 794
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1956
+              ]
+            },
+            "then": 796
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1957
+              ]
+            },
+            "then": 798
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1958
+              ]
+            },
+            "then": 800
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1959
+              ]
+            },
+            "then": 802
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "birth_year"
+                },
+                1960
+              ]
+            },
+            "then": 804
+          }
+        ],
+        "default": 804
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 416(l)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec416.htm",
+          "locator": "(l)(1)",
+          "quote": "(1) The term \"retirement age\" means— (A) with respect to an individual who attains early retirement age (as defined in paragraph (2)) before January 1, 2000, 65 years of age; (B) with respect to an individual who attains early retirement age after December 31, 1999, and before January 1, 2005, 65 years of age plus the number of months in the age increase factor (as determined under paragraph (3)) for the calendar year in which such individual attains early retirement age; (C) with respect to an individual who attains early retirement age after December 31, 2004, and before January 1, 2017, 66 years of age; (D) with respect to an individual who attains early retirement age after December 31, 2016, and before January 1, 2022, 66 years of age plus the number of months in the age increase factor (as determined under paragraph (3)) for the calendar year in which such individual attains early retirement age; and (E) with respect to an individual who attains early retirement age after December 31, 2021, 67 years of age.",
+          "quote_sha256": "3f39d584175497fd72a8c9e8611bc2e24f5c3172488147e076c89d180c45c9a1"
+        },
+        {
+          "citation": "42 U.S.C. 416(l)(3)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec416.htm",
+          "locator": "(l)(3)",
+          "quote": "(A) With respect to an individual who attains early retirement age in the 5-year period consisting of the calendar years 2000 through 2004, the age increase factor shall be equal to two-twelfths of the number of months in the period beginning with January 2000 and ending with December of the year in which the individual attains early retirement age. (B) With respect to an individual who attains early retirement age in the 5-year period consisting of the calendar years 2017 through 2021, the age increase factor shall be equal to two-twelfths of the number of months in the period beginning with January 2017 and ending with December of the year in which the individual attains early retirement age.",
+          "quote_sha256": "e20dd7fbe6316de773fd473c2aae9f0c3810c52788eb96dc9d9f23a337b62cf0"
+        },
+        {
+          "citation": "20 CFR 404.409(a)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-20/section-404.409",
+          "locator": "(a)",
+          "quote": "Before 1/2/1938 65 years. 1/2/1938—1/1/1939 65 years and 2 months. 1/2/1939—1/1/1940 65 years and 4 months. 1/2/1940—1/1/1941 65 years and 6 months. 1/2/1941—1/1/1942 65 years and 8 months. 1/2/1942—1/1/1943 65 years and 10 months. 1/2/1943—1/1/1955 66 years. 1/2/1955—1/1/1956 66 years and 2 months. 1/2/1956—1/1/1957 66 years and 4 months. 1/2/1957—1/1/1958 66 years and 6 months. 1/2/1958—1/1/1959 66 years and 8 months. 1/2/1959—1/1/1960 66 years and 10 months. 1/2/1960 and later 67 years.",
+          "quote_sha256": "577066fabb334496c6f7e64698b1983d7999546a4655d2d245f124bca801c850"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on govinfo.gov and eCFR",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: the 42 U.S.C. 416(l) cohort table, with the 20 CFR 404.409(a) table as a cross-check."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Born 1937: full retirement age 65 years",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1937
+      },
+      "expect": 780
+    },
+    {
+      "name": "Born 1938: full retirement age 65 years and 2 months",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1938
+      },
+      "expect": 782
+    },
+    {
+      "name": "Born 1942: full retirement age 65 years and 10 months",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1942
+      },
+      "expect": 790
+    },
+    {
+      "name": "Born 1943: full retirement age 66 years",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1943
+      },
+      "expect": 792
+    },
+    {
+      "name": "Born 1954: full retirement age 66 years",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1954
+      },
+      "expect": 792
+    },
+    {
+      "name": "Born 1955: full retirement age 66 years and 2 months",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1955
+      },
+      "expect": 794
+    },
+    {
+      "name": "Born 1959: full retirement age 66 years and 10 months",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1959
+      },
+      "expect": 802
+    },
+    {
+      "name": "Born 1960: full retirement age 67 years",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1960
+      },
+      "expect": 804
+    },
+    {
+      "name": "Born 1985: full retirement age 67 years",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1985
+      },
+      "expect": 804
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/social-security-oasdi-and-ssdi/social-security-full-retirement-age-by-birth-year.json",
+      "locator": "written from the statute for this repository"
+    }
+  ]
+}

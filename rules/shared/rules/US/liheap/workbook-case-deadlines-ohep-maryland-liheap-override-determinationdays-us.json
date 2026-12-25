@@ -10,6 +10,7 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 30,
+      "value": 45,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 8624; COMAR 07.03.07",
+          "citation": "COMAR 07.03.21.06D(1)",
           "role": "sets",
-          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.21/index.full.html"
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.21/index.full.html",
+          "locator": "Regulation .06D(1)",
+          "quote": "The local agency shall approve or deny the application within 45 calendar days of receipt of a completed application",
+          "quote_sha256": "7227bf2588234af5e4bf6c9c14acf370f0d9554e8ea07705d5fc2a5c18199bc3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave 30 days. COMAR 07.03.21.06D(1) gives 45 calendar days."
       },
       "title": "OHEP (Maryland): determinationDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 45 calendar days. Quote: \"(1) The local agency shall approve or deny the application within 45 calendar days of receipt of a completed application ...\" (https://regs.maryland.gov/us/md/exec/comar/07.03.21/index.full.html). Value left as loaded until Graham decides."
+      "notes": "Calendar days from a completed application. Crisis benefits are due within 18 or 48 hours."
     }
   ],
   "origin": [

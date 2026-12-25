@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_need_standard.5.monthly.va"
   ],
-  "title": "VA TANF need standard, household of 5 (monthly)",
-  "statement": "VA TANF need standard, household of 5 (monthly)",
+  "title": "VA TANF need standard (standard of assistance), Group II localities, household of 5 (monthly)",
+  "statement": "VA TANF need standard (standard of assistance), Group II localities, household of 5 (monthly)",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 53900,
+      "value": 68100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 46, column needStandard (no citation in the source row)",
+          "citation": "Virginia TANF Manual 304, Appendix 2, Assistance Standards, Group II (7/22)",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304 Appendix 2, Group II, unit of 5",
+          "quote": "5 **681**",
+          "quote_sha256": "0463e5d49d1bc4113d177d23651015b2a59371787c221a08e11613f0af0fea96",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 2, Assistance Standards, Group III (7/22)",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304 Appendix 2, Group III, unit of 5",
+          "quote": "5 **811**",
+          "quote_sha256": "49cbb98ac0e4ff8e8b844873333448535e4fcbaaa0071819f71857414f0dda48",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount is an old standard. The standard of assistance for 5 is $681 a month in Group II localities and $811 in Group III, unchanged since July 2022."
       },
-      "title": "VA TANF need standard, household of 5 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $681 (standard of assistance, Group II, 5 persons). Quote: \"STANDARDS OF ASSISTANCE 7/22 APPENDIX 2 ASSISTANCE STANDARDS GROUP II Size of Assistance Unit Standards of Assistance 1 $262 2 385 3 482 4 577 5 681 6 761 7 851 8 951\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf). Value left as loaded until Graham decides."
+      "title": "VA TANF need standard (standard of assistance), Group II localities, household of 5 (monthly)",
+      "notes": "Group II covers most cities and counties. Group III, the higher-cost localities listed in Section 304 Appendix 1, uses $811. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

@@ -1,0 +1,49 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.community-engagement.start-date.mt",
+  "title": "Montana Medicaid community engagement start date",
+  "statement": "Montana implements the Medicaid community engagement requirement effective 2026-07-01 under CMS-approved State Plan Amendment.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "date",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": "2026-07-01",
+      "legal_basis": [
+        {
+          "citation": "CMS approval of Montana SPA MT-26-0008 (approved 2026-11-04)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/MT-26-0008.pdf",
+          "quote": "with an effective date of July 01, 2026",
+          "quote_sha256": "f72aa9fbf92fe08948e5fb9d2ff53df6c51eb7ddb834770215346b1706bd03c6"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from CMS SPA approval letter (recorded in jawn_the_younger)",
+        "verified_at": "2026-11-27"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested CMS-approved Montana Medicaid community engagement SPA start date from Nash0984/jawn_the_younger."
+      },
+      "notes": "CMS approval of Montana SPA MT-26-0008, approved 2026-11-04, \"with an effective date of July 01, 2026\"; 3 months at renewal, whether or not consecutive; the applicant look-back choice was not legible in the copy read"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawn_the_younger",
+      "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
+      "path": "rules/medicaid/medicaid-community-engagement-pl119-21.json",
+      "locator": "jurisdictions[code=MT]"
+    }
+  ]
+}

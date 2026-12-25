@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MO",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 45,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Missouri sets no percent-of-poverty limit for Temporary Assistance, so 45 percent is not in the law. 13 CSR 40-2.310 uses percentages of the Standard of Need in dollars. The corrected rule fr-mo-tanf-income-45fpl holds the gross test."
       },
       "title": "Missouri tanf income limit fpl pct",
-      "notes": "Missouri does not use Broad-Based Cat-El (standard 130% FPL). FSD administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit 185% of standard of need ($1,565 for 3, about 70% FPL); payment test 34.526% of need ($292 for 3); no 45% FPL figure. Quote: \"The assistance group's gross income (less overhead expenses only) may not exceed 185 percent of the Consolidated Standard Expense. ... $846 (standard for 3) x 185 percent = $1,565.\" (https://dssmanuals.mo.gov/temporary-assistance-case-management/0210-010-05-185). Value left as loaded until Graham decides."
+      "notes": "Missouri does not use Broad-Based Cat-El (standard 130% FPL). FSD administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Missouri sets no percent-of-poverty limit for Temporary Assistance, so 45 percent is not in the law. 13 CSR 40-2.310 uses percentages of the Standard of Need in dollars. The corrected rule fr-mo-tanf-income-45fpl holds the gross test."
     }
   ],
   "origin": [

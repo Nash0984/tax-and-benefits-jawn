@@ -1,0 +1,42 @@
+{
+  "format": "rule-record/1",
+  "id": "ca.state-disability-insurance.rate",
+  "title": "California State Disability Insurance (SDI) Wage Tax Rate (TY2025)",
+  "statement": "California State Disability Insurance (SDI) Wage Tax Rate (TY2025) in percent by locality.",
+  "program": "policy-parameters",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "CALIFORNIA SDI": 1.1
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Unemp. Ins. Code § 984; EDD SDI Rate Notice TY2025",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported CA_LOCAL_TAX_RATES_TY2025 (1 localities) from Nash0984/JAWNmono1 seedMarylandTenantParams.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedMarylandTenantParams.ts",
+      "locator": "CA_LOCAL_TAX_RATES_TY2025"
+    }
+  ]
+}

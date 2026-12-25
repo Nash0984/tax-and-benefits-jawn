@@ -1,0 +1,98 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.slcsp-age40-benchmark-premium",
+  "title": "ACA age-40 SLCSP monthly benchmark premium by rating area",
+  "statement": "Returns the monthly age-40 Second-Lowest-Cost Silver Plan (SLCSP) benchmark premium in cents for the household's CMS rating area, falling back to state and national benchmarks.",
+  "program": "aca-marketplace",
+  "agency": "Centers for Medicare & Medicaid Services (CMS)",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "rating_area",
+      "unit": "code"
+    },
+    {
+      "fact": "state",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "aca.slcsp-age40-benchmark-by-rating-area",
+          "levels": [
+            "rating_area",
+            "state",
+            "US"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 36B(b)(3)(B); 26 CFR § 1.36B-3(f)",
+          "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.36B-3",
+          "role": "implements"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Wire ACA rating-area SLCSP benchmark lookup via geoLookup"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Philadelphia CMS rating area PA-08 resolves to $512/month",
+      "on": "2026-01-15",
+      "facts": {
+        "rating_area": "PA-08",
+        "state": "PA"
+      },
+      "expect": 51200
+    },
+    {
+      "name": "Cook County CMS rating area IL-01 resolves to $468/month",
+      "on": "2026-01-15",
+      "facts": {
+        "rating_area": "IL-01",
+        "state": "IL"
+      },
+      "expect": 46800
+    },
+    {
+      "name": "Unlisted PA rating area falls back to PA state benchmark $489/month",
+      "on": "2026-01-15",
+      "facts": {
+        "rating_area": "PA-04",
+        "state": "PA"
+      },
+      "expect": 48900
+    },
+    {
+      "name": "Unlisted state falls back to US benchmark $497/month",
+      "on": "2026-01-15",
+      "facts": {
+        "rating_area": "TX-01",
+        "state": "TX"
+      },
+      "expect": 49700
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/aca-marketplace/aca-slcsp-age40-benchmark-premium.json"
+    }
+  ]
+}

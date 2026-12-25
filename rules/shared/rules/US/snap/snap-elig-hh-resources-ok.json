@@ -10,16 +10,17 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "ed",
-      "unit": "see facts.json"
+      "fact": "countable_resources",
+      "unit": "cents"
     },
     {
-      "fact": "hh.countable_resources",
-      "unit": "see facts.json"
+      "fact": "ed",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -34,7 +35,7 @@
           "op": "or",
           "args": [
             {
-              "ref": "snap.elig.hh.categorically_eligible"
+              "ref": "snap.elig.hh.categorically-eligible"
             },
             {
               "op": "if",
@@ -46,10 +47,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.countable_resources"
+                      "fact": "countable_resources"
                     },
                     {
-                      "ref": "snap.param.resource_limit_ed"
+                      "ref": "snap.param.resource-limit-ed"
                     }
                   ]
                 },
@@ -57,10 +58,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.countable_resources"
+                      "fact": "countable_resources"
                     },
                     {
-                      "ref": "snap.param.resource_limit"
+                      "ref": "snap.param.resource-limit"
                     }
                   ]
                 }
@@ -90,7 +91,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

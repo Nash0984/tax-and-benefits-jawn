@@ -4,35 +4,37 @@
   "former_ids": [
     "ontology.in_snap_shelter_deduction"
   ],
-  "title": "Indiana uses the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; elderly/disabled households have no shelter deduction cap",
-  "statement": "Indiana uses the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; elderly/disabled households have no shelter deduction cap",
+  "title": "Indiana uses the federal excess shelter deduction cap for households with no elderly or disabled member",
+  "statement": "Indiana uses the federal excess shelter deduction cap for households with no elderly or disabled member",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "adjusted_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "elderly_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "shelter_costs",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "shelter_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -97,7 +99,7 @@
                         0
                       ]
                     },
-                    624
+                    74400
                   ]
                 }
               ]
@@ -107,22 +109,120 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 6.3-4-3; 7 CFR 273.9(d)(6)",
+          "citation": "USDA FNS, SNAP FY 2026 Maximum Allotments and Deductions",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf",
+          "locator": "Maximum excess shelter deduction, 48 States and DC: $744",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The cap is $744 from October 1, 2025 and $769 from October 1, 2026."
       },
-      "title": "Indiana uses the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; elderly/disabled households have no shelter deduction cap",
-      "notes": "Indiana uses the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; elderly/disabled households have no shelter deduction cap Decides: snap_in_shelter_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FY 2026 maximum excess shelter deduction is $744 (48 States and DC). Quote: \"The following tables provide the monthly maximum allotment and allowable deductions for FY 2026 (effective October 1, 2025, through September 30, 2026). ... Maximum Excess Shelter Deductions: $744 $1,189 $873 $1,003 $586\" (https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf). Value left as loaded until Graham decides."
+      "title": "Indiana uses the federal excess shelter deduction cap for households with no elderly or disabled member",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "shelter_deduction"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "elderly_disabled"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "shelter_costs"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_income"
+                            },
+                            0.5
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "shelter_costs"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "adjusted_income"
+                                },
+                                0.5
+                              ]
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    76900
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "locator": "Maximum excess shelter deduction, 48 States and DC: $769",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was old, and the formula compared dollars with cents. The cap is $744 from October 1, 2025 and $769 from October 1, 2026."
+      },
+      "title": "Indiana uses the federal excess shelter deduction cap for households with no elderly or disabled member",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

@@ -4,25 +4,34 @@
   "former_ids": [
     "ontology.fl_tanf_income"
   ],
-  "title": "Florida Temporary Cash Assistance (TCA) income limit equals the payment standard for the household size; amounts frozen at FY1996 levels (~26% FPL) per DCF policy",
-  "statement": "Florida Temporary Cash Assistance (TCA) income limit equals the payment standard for the household size; amounts frozen at FY1996 levels (~26% FPL) per DCF policy",
+  "title": "Florida Temporary Cash Assistance: gross family income must not exceed 185 percent of the federal poverty level, and net income must be below the payment standard (Fla. Stat. 414.085 and 414.095).",
+  "statement": "Florida Temporary Cash Assistance: gross family income must not exceed 185 percent of the federal poverty level, and net income must be below the payment standard (Fla. Stat. 414.085 and 414.095).",
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fl_tanf_income_limit",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     },
     {
       "fact": "tanf_fl_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +48,41 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "gross_income"
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "fact": "gross_income"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            185,
+                            {
+                              "fact": "federal_poverty_level"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "fl_tanf_income_limit"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "countable_income"
+                        },
+                        {
+                          "fact": "tanfPaymentStandard"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,25 +96,73 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Admin. Code Sec. 65A-4.201 (DCF); 42 USC 602",
+          "citation": "Fla. Stat. 414.085(1)(a)",
           "role": "sets",
-          "url": "https://www.myflfamilies.com/services/public-assistance/temporary-cash-assistance",
-          "quote": "Income and Deductions: Gross income must be less than 185% of the Federal Poverty Level, and countable income cannot exceed the payment standard for the family size.",
-          "quote_sha256": "d5e807965b8e21a48d1e550e45b58fa01a6d74121ee83128abf33593bb2f7b5c"
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.085.html",
+          "locator": "(1)(a)",
+          "quote": "Participation in the temporary cash assistance program shall be limited to those families whose gross family income is equal to or less than 185 percent of the federal poverty level",
+          "quote_sha256": "beacc04d0e5d428438bd2d8dec73bbfdfcd7fedf597e1387075aa871e66bfb36",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.095(12)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.095.html",
+          "locator": "(12)(a)",
+          "quote": "The resulting monthly net income amount shall be subtracted from the applicable payment standard to determine the monthly amount of temporary cash assistance.",
+          "quote_sha256": "6d1e89301c80f4524ec83be3cb9978331093925afb116c008f79f164214f495d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule called the payment standard the income limit. Florida limits gross family income to 185 percent of the poverty level, and uses the payment standard only for net income."
       },
-      "title": "Florida Temporary Cash Assistance (TCA) income limit equals the payment standard for the household size; amounts frozen at FY1996 levels (~26% FPL) per DCF policy",
-      "notes": "Florida Temporary Cash Assistance (TCA) income limit equals the payment standard for the household size; amounts frozen at FY1996 levels (~26% FPL) per DCF policy Decides: tanf_fl_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Florida Temporary Cash Assistance: gross family income must not exceed 185 percent of the federal poverty level, and net income must be below the payment standard (Fla. Stat. 414.085 and 414.095).",
+      "notes": "countable_income is monthly income after the disregards. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Gross income equal to 185 percent and net income under the standard, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 421245,
+        "federal_poverty_level": 227700,
+        "countable_income": 30299,
+        "tanfPaymentStandard": 30300,
+        "tanf_fl_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Gross income equal to 185 percent and net income under the standard, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 421245,
+        "federal_poverty_level": 227700,
+        "countable_income": 30299,
+        "tanfPaymentStandard": 30300,
+        "tanf_fl_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Gross income one cent over 185 percent, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 421246,
+        "federal_poverty_level": 227700,
+        "countable_income": 0,
+        "tanfPaymentStandard": 30300,
+        "tanf_fl_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

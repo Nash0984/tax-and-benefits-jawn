@@ -1,0 +1,333 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.dependents.qualifying-relative",
+  "title": "Qualifying relative of the filer (26 U.S.C. 152(d))",
+  "description": "The relationship or household, gross income, support, not-a-qualifying-child and citizenship tests for one person.",
+  "statement": "A person is the filer's qualifying relative when they are not anyone's qualifying child, are a listed relative or lived with the filer as a member of the household all year, had gross income under $5,300 in 2026, got over half their support from the filer, and are a U.S. citizen, national or resident of the U.S., Canada or Mexico.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "relationship",
+      "unit": "code"
+    },
+    {
+      "fact": "months_lived_with_filer",
+      "unit": "count"
+    },
+    {
+      "fact": "was_spouse_during_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "qualifying_child_of_any_taxpayer",
+      "unit": "bool"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filer_provided_over_half_support",
+      "unit": "bool"
+    },
+    {
+      "fact": "citizen_national_or_resident_of_us_canada_or_mexico",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "qualifying_child_of_any_taxpayer"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "child"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "descendant"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "sibling"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "sibling_descendant"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "parent"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "other_relative"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "not_related"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "months_lived_with_filer"
+                        },
+                        12
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "was_spouse_during_year"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "gross_income"
+                },
+                {
+                  "ref": "federal.dependents.qualifying-relative-gross-income-limit"
+                }
+              ]
+            },
+            {
+              "fact": "filer_provided_over_half_support"
+            },
+            {
+              "fact": "citizen_national_or_resident_of_us_canada_or_mexico"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 152(d)(1)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/152",
+          "locator": "152(d)(1)(B)",
+          "quote": "whose gross income for the calendar year in which such taxable year begins is less than the exemption amount (as defined in section 151(d)),",
+          "quote_sha256": "74350429381e3373c8edab2c44b5dff3200d8eab5325395cae987245babb0d2c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(2)(H)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/152",
+          "locator": "152(d)(2)(H)",
+          "quote": "An individual (other than an individual who at any time during the taxable year was the spouse, determined without regard to section 7703, of the taxpayer) who, for the taxable year of the taxpayer, has the same principal place of abode as the taxpayer and is a member of the taxpayer’s household.",
+          "quote_sha256": "b6828726ee43be4ac3b0ddd2ef18777730dc9e7187e55ab8978c6e5456a19191",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(1)(D)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/152",
+          "locator": "152(d)(1)(D)",
+          "quote": "who is not a qualifying child of such taxpayer or of any other taxpayer for any taxable year beginning in the calendar year in which such taxable year begins.",
+          "quote_sha256": "f12053d64da57b26d9f68b31aebf809dd91e8bfd11bfe9e5a659179378282acb",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "26 U.S.C. 152(b)(3)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/152",
+          "locator": "152(b)(3)(A)",
+          "quote": "The term “dependent” does not include an individual who is not a citizen or national of the United States unless such individual is a resident of the United States or a country contiguous to the United States.",
+          "quote_sha256": "6574db48603805be5856b653ccdb05929295640c0cc186e0471a00f55d858e14",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(1)(C)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/152",
+          "locator": "152(d)(1)(C): the taxpayer provides over one-half of the individual's support",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Graham O'Neill, his message of 2026-12-12: \"They don't need to be draft or even considered draft\"; quotes checked against the source pages on 2026-12-12",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the grahamoneill.com screening tool, which Graham built, into the shared rules repo (his message of 2026-12-11: \"Start with federal tax\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "2f19295f595b3bcf6fb23ea0830b01e33cc31cf1ce241e8cecb125a2af9d73b3"
+        }
+      },
+      "notes": "The one rule here that no repo ran before: the screening tool only named a possible qualifying relative. relationship uses the codes of federal.dependents.qualifying-child; other_relative means a stepparent, aunt, uncle or in-law (152(d)(2)(D), (F) and (G)). A cousin is not a listed relative and counts only through the household test. Leaves out multiple support agreements (152(d)(3)) and children of divorced parents (152(e))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A mother with $3,000 of income whom the filer supports",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "parent",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Gross income of exactly $5,300 is not under the limit",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "parent",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 530000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A friend who lived with the filer all year",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "not_related",
+        "months_lived_with_filer": 12,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A friend who lived with the filer 11 months",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "not_related",
+        "months_lived_with_filer": 11,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Someone else's qualifying child",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "sibling",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": true,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    },
+    {
+      "name": "The filer paid under half of the support",
+      "on": "2026-12-31",
+      "facts": {
+        "relationship": "parent",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": false,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "163c3aa",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/household.js",
+      "locator": "evaluateHousehold: possible qualifying relative named, not worked out"
+    }
+  ]
+}

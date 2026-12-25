@@ -4,29 +4,34 @@
   "former_ids": [
     "ontology.mi_medicaid_michild"
   ],
-  "title": "MIChild covers uninsured children under 19 with family income between 195% and 217% FPL; children below 195% FPL qualify for full Medicaid",
-  "statement": "MIChild covers uninsured children under 19 with family income between 195% and 217% FPL; children below 195% FPL qualify for full Medicaid",
+  "title": "MIChild covers children under 19 without comprehensive health insurance with family income up to 212% FPL; children at or below 195% FPL (under age 1) or 160% FPL (ages 1 to 18) qualify for other Medicaid",
+  "statement": "MIChild covers children under 19 without comprehensive health insurance with family income up to 212% FPL; children at or below 195% FPL (under age 1) or 160% FPL (ages 1 to 18) qualify for other Medicaid",
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "fpl_217_percent",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "is_uninsured",
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_mi_child_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -55,13 +60,28 @@
                       ]
                     },
                     {
+                      "fact": "is_uninsured"
+                    },
+                    {
                       "op": "le",
                       "args": [
                         {
-                          "fact": "magi_income"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magi_income"
+                            },
+                            100
+                          ]
                         },
                         {
-                          "fact": "fpl_217_percent"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federal_poverty_level"
+                            },
+                            212
+                          ]
                         }
                       ]
                     }
@@ -77,22 +97,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3405; 42 CFR 457.310",
+          "citation": "Michigan Bridges Eligibility Manual 130, MIChild",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/130.pdf",
+          "locator": "Overview; Income Eligibility; Income",
+          "quote": "MIChild is a MAGI-related Medicaid Expansion program for children who are under 19 years of age and who are not enrolled in comprehensive health insurance. ... Countable income as determined by MAGI rules cannot exceed 212% of the federal poverty level (FPL).",
+          "quote_sha256": "56c1267cb2f3e3b5d696d0ed7c78066988207381be12cb3f4e6177babf01c486",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule had no insurance test, and its title gave one lower limit of 195 percent for every age. MIChild covers children under 19 without comprehensive insurance up to 212 percent, starting above 195 percent under age 1 and above 160 percent from age 1."
       },
-      "title": "MIChild covers uninsured children under 19 with family income between 195% and 217% FPL; children below 195% FPL qualify for full Medicaid",
-      "notes": "MIChild covers uninsured children under 19 with family income between 195% and 217% FPL; children below 195% FPL qualify for full Medicaid Decides: medicaid_mi_child_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Children Medicaid (incl. CHIP-funded) up to 212% (217% with disregard); no separate CHIP. Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Michigan | 212% | 212% | 212% | N/A | 195% | N/A | 54% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "MIChild covers children under 19 without comprehensive health insurance with family income up to 212% FPL; children at or below 195% FPL (under age 1) or 160% FPL (ages 1 to 18) qualify for other Medicaid",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (217 percent with it). Children below the lower limits get other Medicaid with the same result, so this rule tests only the top limit. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 212 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "is_uninsured": true,
+        "magi_income": 212000,
+        "medicaid_mi_child_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 212 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "is_uninsured": true,
+        "magi_income": 212000,
+        "medicaid_mi_child_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 212 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "is_uninsured": true,
+        "magi_income": 212001,
+        "medicaid_mi_child_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

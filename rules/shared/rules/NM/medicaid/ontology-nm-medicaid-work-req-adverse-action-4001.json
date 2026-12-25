@@ -1,0 +1,185 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-medicaid-work-req-adverse-action-4001",
+  "title": "When New Mexico may deny or end Medicaid for work-rule noncompliance",
+  "statement": "New Mexico may not deny or end Medicaid coverage solely for community engagement noncompliance on applications or renewals initiated through June 30, 2027. For applications or renewals initiated after that grace period, coverage may be denied or ended when the member does not meet the work requirement.",
+  "program": "medicaid",
+  "jurisdiction": "NM",
+  "kind": "permission",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "New Mexico Health Care Authority, State adopts grace period for federal Medicaid work rules (Dec. 8, 2026)",
+          "role": "implements",
+          "url": "https://www.hca.nm.gov/about-us/news-updates/state-adopts-grace-period-federal-medicaid-work-rules",
+          "quote": "The New Mexico Health Care Authority announced today that the six-month grace period will run from Jan. 1 through June 30, 2027. Under H.R. 1, the federal budget law signed by President Trump in July 2025, new work or activity rules take effect Jan. 1 for Medicaid members ages 19 to-64.",
+          "quote_sha256": "b87a2a22330ccb29623a62675bbe3943cbd8fbcd15ae855a8b0b6d04ddf3f090"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "CMS is offering all states an optional \"hold harmless\" period through June 30, 2027, during which states that elect the option may suspend denials of eligibility and disenrollments when applicable individuals do not demonstrate compliance with community engagement."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented New Mexico's grace period separately from the January 1, 2027 requirement start."
+      },
+      "notes": "This permission rule answers whether coverage may be denied or ended solely for work-requirement noncompliance. It does not delay the separate requirement-compliance rule. Evaluate on the application or renewal initiation date."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "ref": "ontology.nm-medicaid-work-req-4001"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Mexico Health Care Authority, State adopts grace period for federal Medicaid work rules (Dec. 8, 2026)",
+          "role": "implements",
+          "url": "https://www.hca.nm.gov/about-us/news-updates/state-adopts-grace-period-federal-medicaid-work-rules",
+          "quote": "The New Mexico Health Care Authority announced today that the six-month grace period will run from Jan. 1 through June 30, 2027. Under H.R. 1, the federal budget law signed by President Trump in July 2025, new work or activity rules take effect Jan. 1 for Medicaid members ages 19 to-64.",
+          "quote_sha256": "b87a2a22330ccb29623a62675bbe3943cbd8fbcd15ae855a8b0b6d04ddf3f090"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "For applications submitted and renewals initiated after the hold harmless period ends in the state, the state must deny or terminate eligibility (as applicable) when an applicable individual is determined ineligible for Medicaid because the individual has not met the community engagement requirement.",
+          "quote_sha256": "be18397fd1d403334cb16ccc30b4e4fbf546f79bd80866d164b682437d14d25b"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented New Mexico's post-grace-period adverse-action rule separately from requirement compliance."
+      },
+      "notes": "A true result means work-rule noncompliance may support denial or termination for an application or renewal initiated on this date. Other eligibility requirements and required notice procedures still apply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico cannot end coverage for work noncompliance on the requirement start date",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "medicaid_nm_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "New Mexico cannot end coverage for work noncompliance on the grace period end date",
+      "on": "2027-06-30",
+      "facts": {
+        "age": 30,
+        "medicaid_nm_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "New Mexico may end coverage for work noncompliance after the grace period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_nm_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "New Mexico may not end coverage for work compliance after the grace period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_nm_work_req_exempt": false,
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "New Mexico may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_nm_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "New Mexico Health Care Authority",
+      "path": "https://www.hca.nm.gov/about-us/news-updates/state-adopts-grace-period-federal-medicaid-work-rules",
+      "locator": "Dec. 8, 2026 press release"
+    }
+  ]
+}

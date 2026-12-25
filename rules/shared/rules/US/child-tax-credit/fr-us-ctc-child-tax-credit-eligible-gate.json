@@ -1,0 +1,141 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ctc-child-tax-credit-eligible-gate",
+  "former_ids": [
+    "fr_us_ctc_child_tax_credit_eligible_gate"
+  ],
+  "title": "CTC Child Tax Credit Eligible Determination Gate (26 U.S.C. § 24)",
+  "statement": "A taxpayer is CTC-eligible under 26 U.S.C. § 24 with at least one qualifying child under age 17 who has a valid Social Security Number and modified AGI at or below the phaseout threshold.",
+  "program": "child-tax-credit",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "qualifying_child_count",
+      "unit": "count"
+    },
+    {
+      "fact": "youngest_qualifying_child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "child_has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "modified_agi_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "ctc_phaseout_threshold_cents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "qualifying_child_count"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "youngest_qualifying_child_age"
+                },
+                17
+              ]
+            },
+            {
+              "fact": "child_has_valid_ssn"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "modified_agi_cents"
+                },
+                {
+                  "fact": "ctc_phaseout_threshold_cents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 24(c), § 24(h)(7); 26 CFR § 1.24-1",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported fr_us_ctc_child_tax_credit_eligible_gate from Nash0984/JAWNmono1, aligned effective date to calendar tax year, and added the 26 U.S.C. § 24(h)(7) valid-SSN requirement for qualifying children."
+      },
+      "notes": "Source assertion used FY2026 (2025-10-01) and omitted the qualifying-child SSN check described in its own text; corrected before activation."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Qualifying child under 17 with valid SSN below MAGI phaseout passes",
+      "on": "2026-03-01",
+      "facts": {
+        "qualifying_child_count": 2,
+        "youngest_qualifying_child_age": 8,
+        "child_has_valid_ssn": true,
+        "modified_agi_cents": 12000000,
+        "ctc_phaseout_threshold_cents": 40000000
+      },
+      "expect": true
+    },
+    {
+      "name": "Qualifying child without valid SSN fails 26 U.S.C. § 24(h)(7)",
+      "on": "2026-03-01",
+      "facts": {
+        "qualifying_child_count": 1,
+        "youngest_qualifying_child_age": 8,
+        "child_has_valid_ssn": false,
+        "modified_agi_cents": 12000000,
+        "ctc_phaseout_threshold_cents": 40000000
+      },
+      "expect": false
+    },
+    {
+      "name": "Child aged 17 fails age-under-17 requirement",
+      "on": "2026-03-01",
+      "facts": {
+        "qualifying_child_count": 1,
+        "youngest_qualifying_child_age": 17,
+        "child_has_valid_ssn": true,
+        "modified_agi_cents": 12000000,
+        "ctc_phaseout_threshold_cents": 40000000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_ctc_child_tax_credit_eligible_gate"
+    }
+  ]
+}

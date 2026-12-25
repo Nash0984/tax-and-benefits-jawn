@@ -1,0 +1,1011 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-ref-and-13-more.pa",
+  "title": "Pennsylvania: Medicaid and CHIP answer for 14 immigration statuses",
+  "description": "Pennsylvania answer in MCD for the statuses ref, asy, wh, cat, par, t, vawa, u, hp, tps, pasy, padj, nim, ce. Any other status takes the federal answer.",
+  "statement": "Lawfully present children under 21, and people who are pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups. Answer: Children under 21, pregnant people and some adults. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); hp (Afghan or Ukrainian humanitarian parolee); tps (Temporary Protected Status (TPS)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+                "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+                "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+                "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+                "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PA MAEH 322.3",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+          "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+          "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+          "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+          "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+          "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+          "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Memo: after 2026-10-01 these groups keep federal MA only if under 21 or pregnant/postpartum; adults 21+ get State-funded GA-related MA (conditions of GA apply). Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations. Flags: pasy counts as lawfully present only with employment authorization (or under 14 and pending 180 days); padj only if the visa petition is approved. Site answer S still holds, but the rule text says \"lawfully present\" without those conditions. Handbook 322.32 says DACA is not lawfully present; DACA is correctly absent from this rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Refugee, no green card yet in Pennsylvania: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in Pennsylvania: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

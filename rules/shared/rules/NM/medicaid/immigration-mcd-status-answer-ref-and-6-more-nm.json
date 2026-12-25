@@ -1,0 +1,394 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-ref-and-6-more.nm",
+  "title": "New Mexico: Medicaid and CHIP answer for 7 immigration statuses",
+  "description": "New Mexico answer in MCD for the statuses ref, asy, wh, par, t, vawa, hp. Any other status takes the federal answer.",
+  "statement": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico. Answer: Children under 21, pregnant people and people enrolled on September 30, 2026. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); par (Parolee for a year or more); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); hp (Afghan or Ukrainian humanitarian parolee). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NM HCA Medicaid changes page",
+                "role": "sets",
+                "url": "https://www.hca.nm.gov/medicaid-changes",
+                "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+                "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+                "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NM HCA Medicaid changes page",
+          "role": "sets",
+          "url": "https://www.hca.nm.gov/medicaid-changes",
+          "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+          "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+          "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        },
+        {
+          "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+          "quote_sha256": "9ff766a93c0530ee7fa8b91bca6d97de37eaf30428c4e778a2ac86f90a707e6b",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. 8.200.410.11 NMAC (capture 2025-04-01, last amended 9/1/2024; New Mexico Health Care Authority) exempts lawfully present children under 21 and pregnant individuals from the five-year bar. HCA page quote carried from earlier output. Flags: The site quote for 8.200.410 NMAC differs from the source only in the apostrophe (straight in the site input, curly in the NMAC). The NMAC covers children under 21 and pregnant individuals, which matches the answer S. The BeWell/state program for people enrolled Sept. 30, 2026 rests on the HCA page, not on the NMAC. Updated 2026-12-20: 8.200.410.11 NMAC was amended effective 10/1/2026. The old intro quote is now the heading of subsection C and the qualified non-citizen item is C(14). Answer S unchanged."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Refugee, no green card yet in New Mexico: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in New Mexico: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

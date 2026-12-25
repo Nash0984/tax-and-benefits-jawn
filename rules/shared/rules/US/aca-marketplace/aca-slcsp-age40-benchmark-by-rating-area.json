@@ -1,0 +1,53 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.slcsp-age40-benchmark-by-rating-area",
+  "title": "ACA PY2025 age-40 SLCSP monthly benchmark premiums by CMS rating area",
+  "statement": "Versioned ACA Plan Year 2025 Second-Lowest-Cost Silver Plan (SLCSP) monthly benchmark premiums in cents for a 40-year-old adult keyed by CMS rating area (PA-08, IL-01, NY-04), with state and national fallback benchmarks.",
+  "program": "aca-marketplace",
+  "agency": "Centers for Medicare & Medicaid Services (CMS)",
+  "jurisdiction": "US",
+  "geoLevel": "rating_area",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "rating_area": {
+          "PA-08": 51200,
+          "IL-01": 46800,
+          "NY-04": 74500
+        },
+        "state": {
+          "PA": 48900,
+          "IL": 45400,
+          "NY": 68200
+        },
+        "US": 49700
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 36B(b)(3)(B); 45 CFR § 147.102(b); CMS PY 2025 HealthCare.gov Marketplace Rating Area Benchmarks",
+          "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/state-gra",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Add cited ACA PY2025 rating-area SLCSP benchmark premium reference table"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/aca-marketplace/aca-slcsp-age40-benchmark-by-rating-area.json"
+    }
+  ]
+}

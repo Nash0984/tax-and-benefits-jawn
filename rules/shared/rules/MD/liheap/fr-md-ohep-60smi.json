@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_md_ohep_60smi"
   ],
-  "title": "MD OHEP Income Test - 60% State Median Income (COMAR 07.01.10.07)",
-  "statement": "MD OHEP Income Test - 60% State Median Income (COMAR 07.01.10.07)",
+  "title": "MD OHEP Income Test - 200% FPL (60% State Median Income for 11 or More People)",
+  "statement": "MD OHEP Income Test - 200% FPL (60% State Median Income for 11 or More People)",
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "grossIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "smi_monthly",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -29,23 +38,79 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                100,
                 {
-                  "fact": "grossIncomeCents"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    10
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        200,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                60,
                 {
-                  "fact": "smiMonthlyCents"
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    10
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        60,
+                        {
+                          "fact": "smi_monthly"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,21 +119,90 @@
       },
       "legal_basis": [
         {
-          "citation": "COMAR 07.01.10.07; 42 U.S.C. Sec. 8624",
-          "role": "sets"
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP and MEAP Guidelines table",
+          "quote": "EUSP and MEAP Guidelines - 200% FPL",
+          "quote_sha256": "97146da1235b0b00b422e3afbf02209d9fd6e7b53a0e487a7143712dee86fb9f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "MEAP Guidelines for households of 11 or more",
+          "quote": "MEAP Guidelines for HH of 11+ 60% SMI",
+          "quote_sha256": "cc383fc462eac6eab40722212b0c570dc90016f3ad285b6c1bd8fca646ab3bba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY26 LIHEAP Model Plan",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf",
+          "locator": "Heating, crisis and weatherization income eligibility thresholds",
+          "quote": "1 1 HHS Poverty Guidelines 200.00% ... 10 10 HHS Poverty Guidelines 200.00% 11 11 State Median Income 60.00%",
+          "quote_sha256": "65e974c8361a2c5259e64cbcbc0e1d677532e8c14e6b14e75a9264f5260f7e17",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule applied 60 percent of State median income to every household. That limit is only for MEAP households of 11 or more. All others use 200 percent of the poverty guideline. COMAR 07.01.10.07 is not the energy assistance regulation; COMAR 07.03.21.03 defers to the LIHEAP plan."
       },
-      "title": "MD OHEP Income Test - 60% State Median Income (COMAR 07.01.10.07)",
-      "notes": "Maryland Office of Home Energy Programs (OHEP): household gross income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Maryland has set a stricter 60% SMI threshold per COMAR 07.01.10.07. The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Utility allowances and medical expenses may further reduce countable income. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% FPL for households of 1-10 (MEAP and EUSP, FY27); 60% SMI applies to MEAP only for households of 11+. Quote: \"FY27 OHEP Income Guidelines EUSP and MEAP Guidelines - 200% FPL ... 200 degrees /t the Federal Poverty Level exceeds 60% of state med income for households of 11 or more. Therefore ME eligibility for households of 11 or more is determim based on 60% State Median Income below.\" (http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf). Value left as loaded until Graham decides."
+      "title": "MD OHEP Income Test - 200% FPL (60% State Median Income for 11 or More People)",
+      "notes": "200 percent of the poverty guideline for 1 to 10 people. For 11 or more people MEAP uses 60 percent of State median income because federal law caps it there, and EUSP stays at 200 percent. A member with SNAP, cash assistance, SSI or a means-tested veterans benefit makes the household income-eligible. Money facts are monthly, in cents. Workbook source file: state-energy.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at the $2,660 monthly limit",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_income": 266000,
+        "federal_poverty_level": 133000,
+        "smi_monthly": 685472
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_income": 266001,
+        "federal_poverty_level": 133000,
+        "smi_monthly": 685472
+      },
+      "expect": false
+    },
+    {
+      "name": "11 people at 60 percent of State median income",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 11,
+        "gross_income": 1162666,
+        "federal_poverty_level": 606333,
+        "smi_monthly": 1937778
+      },
+      "expect": true
+    },
+    {
+      "name": "11 people one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 11,
+        "gross_income": 1162667,
+        "federal_poverty_level": 606333,
+        "smi_monthly": 1937778
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,26 +4,27 @@
   "former_ids": [
     "ontology.tanf_immunization_requirement"
   ],
-  "title": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
-  "statement": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
+  "title": "A State may make immunizing children an obligation in a TANF family's individual responsibility plan",
+  "statement": "A State may make immunizing children an obligation in a TANF family's individual responsibility plan",
   "program": "tanf",
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "child_immunized",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "state_requires_immunization",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_immunization_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -65,22 +66,57 @@
       },
       "legal_basis": [
         {
-          "citation": "42 USC 608(a)(3)",
+          "citation": "Social Security Act 408(b)(2)(A)(ii), 42 U.S.C. 608(b)(2)(A)(ii)",
           "role": "sets",
-          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm"
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "locator": "408(b)(2)(A)(ii)",
+          "quote": "sets forth the obligations of the individual, which may include a requirement that the individual attend school, maintain certain grades and attendance, keep school age children of the individual in school, immunize children, attend parenting and money management classes, or do other things that will help the individual become and remain employed in the private sector;",
+          "quote_sha256": "05cffa1aa86d8fb996e5f96044b2003d265942790c4a5ab3790566327c73cab3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Social Security Act 408(b)(3), 42 U.S.C. 608(b)(3)",
+          "role": "explains",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "locator": "408(b)(3)",
+          "quote": "the State may reduce, by such amount as the State considers appropriate, the amount of assistance otherwise payable under the State program to a family that includes an individual who fails without good cause to comply with a responsibility plan signed by the individual.",
+          "quote_sha256": "3893cd6aab1ce8da56340139a5844ec4eb130b6b371c3fd8230c7aafc499bf38",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The citation and title were wrong and the formula stands. Section 608(a)(3) is about child support rights. Immunizing children appears in 608(b)(2)(A)(ii), as something an individual responsibility plan may require."
       },
-      "title": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
-      "notes": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance Decides: tanf_immunization_met. Modality: permission; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 42 USC 608(a)(3) is the assignment of child support rights; immunization appears only in 608(b)(2)(A)(ii) as an optional item in an individual responsibility plan. Quote: \"No assistance for families not assigning certain support rights to the state. - A State to which a grant is made under section 403 shall require, as a condition of paying assistance to a family ...\" (https://www.ssa.gov/OP_Home/ssact/title04/0408.htm). Value left as loaded until Graham decides."
+      "title": "A State may make immunizing children an obligation in a TANF family's individual responsibility plan",
+      "notes": "The federal penalty for breaking a signed plan is a reduction the State chooses, so this is an option for each jurisdiction and never a federal bar on assistance. Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "immunization required and done, requirement counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "state_requires_immunization": true,
+        "child_immunized": true,
+        "tanf_immunization_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "immunization required and done, requirement not counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "state_requires_immunization": true,
+        "child_immunized": true,
+        "tanf_immunization_met": false
+      },
+      "expect": false
     }
   ],
   "origin": [

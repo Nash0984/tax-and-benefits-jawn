@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.nd_medicaid_pregnant_133fpl"
   ],
-  "title": "North Dakota Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
-  "statement": "North Dakota Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
+  "title": "North Dakota Medicaid covers pregnant women at up to 170% of the Federal Poverty Level.",
+  "statement": "North Dakota Medicaid covers pregnant women at up to 170% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "ND",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_nd_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            133
+                            170
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "N.D.C.C. Sec. 50-24.1-37; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "North Dakota Medicaid Release 26.3, income levels effective April 1, 2026",
           "role": "sets",
-          "url": "https://www.hhs.nd.gov/healthcare/medicaid/eligibility"
+          "url": "https://www.nd.gov/dhs/policymanuals/40029/MLs/Medicaid%20Release%2026.3%20Effective%204.1.2026.pdf",
+          "locator": "Item 6",
+          "quote": "Pregnant Women - 170% + 5% Disregard or 175%",
+          "quote_sha256": "5030029d722b460ce09e4b2f6e352017eeb51ac13b722050d2a8b83bd14cb70e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: North Dakota",
+          "quote": "|North Dakota |170% |170% |170% |N/A |170% |N/A |43%($) |133% |",
+          "quote_sha256": "1477e5412c97a7130e0663343c884b92bcbd87b6e163777e2e4dfd5dd46e2f64",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 133 percent. North Dakota covers pregnant women up to 170 percent, or 175 percent with the 5-point disregard."
       },
-      "title": "North Dakota Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
-      "notes": "North Dakota Medicaid covers pregnant women at up to 133% of the Federal Poverty Level. Decides: medicaid_nd_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 175%. Quote: \"Note: Add each unborn child to the household size. ... 175% Federal Poverty Level Income levels effective: April 1, 2026\" (https://www.hhs.nd.gov/healthcare/medicaid/eligibility). Value left as loaded until Graham decides."
+      "title": "North Dakota Medicaid covers pregnant women at up to 170% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (175 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 170 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 170000,
+        "medicaid_nd_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 170 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 170000,
+        "medicaid_nd_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 170 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 170001,
+        "medicaid_nd_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -4,38 +4,81 @@
   "former_ids": [
     "workbook.national_state_eitc.pct_of_federal.mn"
   ],
-  "title": "Minnesota EITC (% of federal)",
-  "statement": "Minnesota EITC (% of federal)",
+  "title": "Minnesota Working Family Credit: how it is figured",
+  "statement": "Minnesota Working Family Credit: how it is figured",
   "program": "earned-income-tax-credit",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
-      "value": "Up to 43%",
+      "value": "4% of earned income, up to $379 (plus set amounts for older children); not a percent of the federal credit",
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec.290.0671",
+          "citation": "IRS, States and local governments with Earned Income Tax Credit, page last reviewed 16-Nov-2026",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
+          "locator": "Minnesota row",
+          "quote": "| Minnesota | Working Family Credit | TY 2025 | 4% of earned income (up to maximum credit of $379) | Yes |",
+          "quote_sha256": "8a4d8ec98f4b5fe2c7ccee420fcfadf1cab7d7ce47d31187eb6f1da3ed99494d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. Sec. 290.0671, subd. 1",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/290.0671",
+          "locator": "Subdivision 1(a)",
+          "quote": "An individual who is a resident of Minnesota is allowed a credit against the tax imposed by this chapter equal to a percentage of earned income.",
+          "quote_sha256": "e3436116399077ca2cc0cd6a234aa5d848f057e5506af4af0e7f0cdd032e0850",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 25 to 43 percent range belongs to the old formula. Since tax year 2023 Minnesota pays 4 percent of earned income up to a yearly amount, not a percent of the federal credit: at most $379 for 2025 and $388 for 2026, plus set amounts for older children."
       },
-      "title": "Minnesota EITC (% of federal)",
-      "notes": "Graduated rate - ranges 25%-43% based on income. Higher credit for low-income filers. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Minnesota Working Family Credit is figured on earned income (IRS: 4% of earned income, up to $379), not a percent of the federal credit. Quote: \"|Minnesota |Working Family Credit |TY 2025 |4% of earned income (up to maximum credit of $379) |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "title": "Minnesota Working Family Credit: how it is figured"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": "4% of the first $9,690 of earned income, up to $388 (plus set amounts for older children); not a percent of the federal credit",
+      "legal_basis": [
+        {
+          "citation": "Minnesota Department of Revenue, 2026 Schedule M1CWFC",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Page 2, Purpose of this Schedule",
+          "quote": "The Working Family Credit is four percent of your first $9,690 of earned income plus an additional amount for up to three qualifying older children.",
+          "quote_sha256": "7f9ca7fdb2c0ad5935dc6de5b0f468163977146e1c74e350348208b33ce5d833",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 25 to 43 percent range belongs to the old formula. Since tax year 2023 Minnesota pays 4 percent of earned income up to a yearly amount, not a percent of the federal credit: at most $379 for 2025 and $388 for 2026, plus set amounts for older children."
+      },
+      "title": "Minnesota Working Family Credit: how it is figured"
     }
   ],
   "origin": [

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.counts",
-  "former_ids": [
-    "qc.counts"
-  ],
   "title": "Variance counts toward the error rate",
   "description": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
   "statement": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
@@ -11,6 +8,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -64,17 +62,25 @@
           "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Variance counts toward the error rate)",
           "url": "https://www.fns.usda.gov/taxonomy/term/142",
           "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        },
+        {
+          "citation": "7 CFR 275.12(f)(2), as amended by 64 FR 38287 effective October 1, 1999, quoted in 76 FR 67315",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2011-11-01/html/2011-28230.htm",
+          "locator": "I. Background",
+          "quote": "If the reviewer determines that food stamp allotments were either overissued or underissued to eligible households in the sample month, in an amount exceeding $25.00, the occurrence and the amount of the error shall be coded and reported.",
+          "quote_sha256": "09c4aa92235b4a207e197007fef44df498eb02e415f846728676ce105fa3a406",
+          "retrieved_at": "2026-12-12"
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds the regulation in force on 2000-01-01. The tolerance figure it reads now has a version on that date."
       },
       "title": "Variance counts toward the error rate"
     }

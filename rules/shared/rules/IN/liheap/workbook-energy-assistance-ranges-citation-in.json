@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "IC 4-4-36",
+      "value": "IC 4-4-33-1",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 13, column value (no citation in the source row)",
+          "citation": "Indiana Code 4-4-33-1 (2026)",
           "role": "sets",
-          "url": "https://iga.in.gov/ic/2026/Title_4.html"
+          "url": "https://iga.in.gov/ic/2026/Title_4.html",
+          "locator": "IC 4-4-33-1(3)",
+          "quote": "Sec. 1. The lieutenant governor shall administer the following: ... (3) Home energy assistance programs, including the Low Income Home Energy Assistance Block Grant under 42 U.S.C. 8621 et seq.",
+          "quote_sha256": "ff185bf79ca8c0c997c93bc2a40f1b97bf62e30b97cc294e8ffe9be0e81467b1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "IC 4-4-36 is listed as an expired chapter in the 2026 Indiana Code. The section that names LIHEAP administration is IC 4-4-33-1. The earlier note pointed to IC 4-4-33-2, which only covers education savings accounts."
       },
       "title": "IN energy assistance citation",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: IC 4-4-36 is an expired chapter (expired 12-31-2016); it is not an energy assistance statute. IC 4-4-33-2 is the Indiana Code section that names LIHEAP.. Quote: \"IC 4-4-36 Chapter 36. Expired Expired 12-31-2016 by P.L.187-2014, SEC.8.\" (https://iga.in.gov/ic/2026/Title_4.html). Value left as loaded until Graham decides."
+      "notes": "IC 4-4-33-1 is the section that puts LIHEAP under a named office. The Indiana Housing and Community Development Authority runs it. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

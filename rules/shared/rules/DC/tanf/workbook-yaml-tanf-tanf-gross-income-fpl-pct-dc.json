@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "DC tests income against a dollar standard ($803 for 3), not a percent of the poverty level. D.C. Code 4-205.10 and 4-205.11 use 100 percent of the standard of assistance. The true rule is ontology.dc-tanf-income, as corrected."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: DC TANF State Plan (TANF-DC) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Gross income at or below 100% of the DC standard of assistance (dollar standard); no FPL-percent test. Quote: \"(a) When the gross income of family applying for, or receiving TANF exceeds 100% of the standard of assistance for a family of the same composition, as set forth in Sec. 4-205.52, the family is not eligible for assistance.\" (https://code.dccouncil.gov/us/dc/council/code/sections/4-205.10). Value left as loaded until Graham decides."
+      "notes": "Source publication: DC TANF State Plan (TANF-DC) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: DC tests income against a dollar standard ($803 for 3), not a percent of the poverty level. D.C. Code 4-205.10 and 4-205.11 use 100 percent of the standard of assistance. The true rule is ontology.dc-tanf-income, as corrected."
     }
   ],
   "origin": [

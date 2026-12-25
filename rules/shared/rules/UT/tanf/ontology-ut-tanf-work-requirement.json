@@ -4,33 +4,38 @@
   "former_ids": [
     "ontology.ut_tanf_work_requirement"
   ],
-  "title": "Utah FEP requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 hours per week of combined work participation",
-  "statement": "Utah FEP requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 hours per week of combined work participation",
+  "title": "Utah FEP requires 30 hours a week from a single parent (20 with a child under six) and 60 combined hours a week from two-parent families",
+  "statement": "Utah FEP requires 30 hours a week from a single parent (20 with a child under six) and 60 combined hours a week from two-parent families",
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "combined_work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "single_parent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_ut_work_requirement_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "two_parent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
+    },
+    {
+      "fact": "youngest_child_age",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -70,6 +75,32 @@
                       "op": "and",
                       "args": [
                         {
+                          "fact": "single_parent"
+                        },
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "youngest_child_age"
+                            },
+                            6
+                          ]
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "work_hours"
+                            },
+                            20
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
                           "fact": "two_parent"
                         },
                         {
@@ -78,7 +109,7 @@
                             {
                               "fact": "combined_work_hours"
                             },
-                            35
+                            60
                           ]
                         }
                       ]
@@ -95,22 +126,89 @@
       },
       "legal_basis": [
         {
-          "citation": "Utah Admin Code R986-200-203; 42 USC 607",
+          "citation": "Utah Admin. Code R986-200-210(11)",
           "role": "sets",
-          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined"
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "R986-200-210(11)",
+          "quote": "The number of hours of participation in subsection (3)(c) of this section will not be lower than 30 hours per week. All 30 hours must be in eligible activities. 20 of those 30 hours must be in priority activities. ... If the client has a child in the household under the age of six, the number of hours of participation in subsection (3)(c) of this section is a minimum of 20 hours per week and all of those 20 hours must be in priority activities.",
+          "quote_sha256": "8fbe76fa539a23403507eb0ac91c2c9cc3958329f62e7e27ab80aa17605a62d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-215(3)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "R986-200-215(3)",
+          "quote": "Both parents must participate in eligible activities for a combined total of 60 hours per week, as defined in the employment plan. At least 50 of those hours must be in priority activities.",
+          "quote_sha256": "8ce6fffa9c094ada59fce69024969acbe306725b7386cc357be1b8160258765b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Two-parent families need 60 combined hours a week, not 35. A single parent needs 30 hours, or 20 hours with a child under six at home."
       },
-      "title": "Utah FEP requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 hours per week of combined work participation",
-      "notes": "Utah FEP requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 hours per week of combined work participation Decides: tanf_ut_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Single parent: not lower than 30 hours a week (R986-200); two-parent FEPTP: 60 combined hours a week, 50 in priority activities (R986-200-215). Quote: \"(3) Both parents must participate in eligible activities for a combined total of 60 hours per week, as defined in the employment plan. At least 50 of those hours must be in priority activities.\" (https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined). Value left as loaded until Graham decides."
+      "title": "Utah FEP requires 30 hours a week from a single parent (20 with a child under six) and 60 combined hours a week from two-parent families",
+      "notes": "The formula counts total hours. The priority-activity share (20 of 30 hours, all 20 hours, or 50 of 60 hours) is a further condition. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "two parents at 60 combined hours, counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "single_parent": false,
+        "two_parent": true,
+        "work_hours": 0,
+        "youngest_child_age": 8,
+        "combined_work_hours": 60,
+        "tanf_ut_work_requirement_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "two parents at 60 combined hours, not counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "single_parent": false,
+        "two_parent": true,
+        "work_hours": 0,
+        "youngest_child_age": 8,
+        "combined_work_hours": 60,
+        "tanf_ut_work_requirement_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "two parents at 59 combined hours need not be counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "single_parent": false,
+        "two_parent": true,
+        "work_hours": 0,
+        "youngest_child_age": 8,
+        "combined_work_hours": 59,
+        "tanf_ut_work_requirement_met": false
+      },
+      "expect": true
+    },
+    {
+      "name": "single parent at 20 hours with a child of 5, not counted as met",
+      "on": "2026-01-15",
+      "facts": {
+        "single_parent": true,
+        "two_parent": false,
+        "work_hours": 20,
+        "combined_work_hours": 0,
+        "youngest_child_age": 5,
+        "tanf_ut_work_requirement_met": false
+      },
+      "expect": false
     }
   ],
   "origin": [

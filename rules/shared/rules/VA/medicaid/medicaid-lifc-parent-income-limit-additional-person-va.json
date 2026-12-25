@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.va.lifc-income-limit.each-additional-person",
+  "title": "Virginia LIFC parent income limit for each additional person",
+  "statement": "Virginia's monthly LIFC parent/caretaker income limit increases by the listed amount for each household member beyond size eight.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": { "from": "2025-07-01", "to": "2026-06-30" },
+      "status": "active",
+      "value": {
+        "1": 13900,
+        "2": 15500,
+        "3": 18800
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M04, Appendix 3, LIFC Income Limits (effective July 1, 2025)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/0aynyhxk/m04-1-1-26a.pdf",
+          "locator": "Appendix 3, additional-person amounts for Groups I, II, and III",
+          "document_type": "manual"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official Virginia DMAS Chapter M04 checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Record the official additional-person increments for the Virginia LIFC income schedules." }
+    },
+    {
+      "effective": { "from": "2026-07-01" },
+      "status": "active",
+      "value": {
+        "1": 14300,
+        "2": 16000,
+        "3": 19300
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts, Low-Income Families with Children (LIFC) Income Limits (effective July 1, 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "LIFC Income Limits, Groups I, II and III Income Charts, additional person, monthly amounts",
+          "document_type": "manual",
+          "quote": "Group I Income Chart ... Additional $143 $1,716 ... Group II Income Chart ... Additional $160 $1,920 ... Group III Income Chart ... Additional $193 $2,316"
+        }
+      ],
+      "evidence": { "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked manual chart", "verified_at": "2026-12-25" },
+      "change": { "by": "Claude Code session, 2026-12-25, for Graham O'Neill", "at": "2026-12-25", "reason": "The July 1, 2025 limits were still answering for dates after Virginia raised them on July 1, 2026." }
+    }
+  ],
+  "origin": [
+    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Eligibility Manual, Chapter M04, Appendix 3", "locator": "LIFC Income Limits, additional-person amounts" }
+  ]
+}

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_az_ccdf_100fpl"
   ],
-  "title": "AZ CCDF Income Test - 100% FPL @needs-research (A.R.S. Sec. 46-803) [MOST RESTRICTIVE]",
-  "statement": "AZ CCDF Income Test - 100% FPL @needs-research (A.R.S. Sec. 46-803) [MOST RESTRICTIVE]",
+  "title": "AZ CCDF Income Test at Initial Application - 165% FPL (A.R.S. Sec. 46-803)",
+  "statement": "AZ CCDF Income Test at Initial Application - 165% FPL (A.R.S. Sec. 46-803)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "AZ",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                100,
+                165,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 46-803; AZ DES CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "citation": "A.R.S. Sec. 46-803(D)",
           "role": "sets",
-          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf"
+          "url": "https://www.azleg.gov/ars/46/00803.htm",
+          "locator": "subsection D",
+          "quote": "The department may provide child care assistance to support eligible families with incomes of one hundred sixty-five percent or less of the federal poverty level at the time of application to accept or maintain employment.",
+          "quote_sha256": "ef329e63f4172c4bcd6f3241381e20f404801984f6a8582bf01b872e6e8a4f29",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DES CCA-0229A, FFY 2026 chart",
+          "role": "explains",
+          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf",
+          "locator": "page 1, Initial Application",
+          "quote": "Initial Application: A family’s gross monthly income must be at or below 165% of the Federal Poverty Level (FPL)",
+          "quote_sha256": "f383f1fc688852fe5e75c3a6bb89e28f2dcc7be2d8cd2aac3e451c48bd540f17",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DES CCA-0229A (08/26), income amounts effective October 1, 2026",
+          "role": "explains",
+          "url": "https://des.az.gov/sites/default/files/document-center/CCA-0229AFY27.pdf",
+          "locator": "page 1, note under Step 1",
+          "quote": "When you first apply for Child Care Assistance, your gross monthly household income must be at the highest income for Fee Level 6 or less to be eligible.",
+          "quote_sha256": "0c8f2d19ad7d0e8046b445fd4dca226de4febfda4b00011254ce6660b6e06299",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 100% of the poverty level. Arizona law sets 165% at application; 100% is only the priority group for the waiting list."
       },
-      "title": "AZ CCDF Income Test - 100% FPL @needs-research (A.R.S. Sec. 46-803) [MOST RESTRICTIVE]",
-      "notes": "Arizona Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 100% of the Federal Poverty Level for the household size. AZ has the most restrictive CCDF income threshold among all 24 JAWN-configured jurisdictions - significantly below the 85% SMI federal ceiling. @needs-research - verify against direct AZ DES CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 100 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 165% FPL at initial eligibility (DES Child Care Assistance Gross Monthly Income Eligibility Chart and Fee Schedule FFY 2026). Quote: \"A family's gross monthly income must be at or below 165% of the Federal Poverty Level (FPL)\" (https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf). Value left as loaded until Graham decides."
+      "title": "AZ CCDF Income Test at Initial Application - 165% FPL (A.R.S. Sec. 46-803)",
+      "notes": "Limit at first application. At the 12-month review the limit is 85% of state median income. The October 2026 chart keeps 165% (Fee Level 6). Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 165% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 495000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 165% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 495001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,33 +4,34 @@
   "former_ids": [
     "ontology.phl_wage_tax_refund_income"
   ],
-  "title": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
-  "statement": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
+  "title": "People who paid Philadelphia Wage Tax, resident or not, may get part of it back if their income is within the Pennsylvania tax forgiveness limit",
+  "statement": "People who paid Philadelphia Wage Tax, resident or not, may get part of it back if their income is within the Pennsylvania tax forgiveness limit",
   "program": "philadelphia-wage-tax-refund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federal_poverty_level_cents",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income_cents",
-      "unit": "see facts.json"
+      "fact": "married",
+      "unit": "bool"
     },
     {
-      "fact": "is_phl_resident",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "phl_wage_tax_refund_eligible",
-      "unit": "see facts.json"
+      "fact": "number_of_dependents",
+      "unit": "count"
     },
     {
       "fact": "wage_tax_paid_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "phl_wage_tax_refund_eligible",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -50,16 +51,34 @@
                   "op": "and",
                   "args": [
                     {
-                      "fact": "is_phl_resident"
-                    },
-                    {
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_income_cents"
+                          "fact": "gross_annual_income"
                         },
                         {
-                          "fact": "federal_poverty_level_cents"
+                          "op": "add",
+                          "args": [
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "fact": "married"
+                                },
+                                1525000,
+                                875000
+                              ]
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                950000,
+                                {
+                                  "fact": "number_of_dependents"
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     },
@@ -84,22 +103,79 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-509(3)(a)",
+          "citation": "Phila. Code Sec. 19-1508",
           "role": "sets",
-          "url": "https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298404",
+          "locator": "Section 19-1508, paragraph on the application form",
+          "quote": "explain that a person who is eligible for any tax forgiveness under those provisions is also entitled to relief under this Section if they have had tax withheld pursuant to this Chapter",
+          "quote_sha256": "e08e2ede9d1d0c35dcc69d6f6612a7b060bbd21221e5e1c842fbc741d1b78b25",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Personal Income Tax Guide, Tax Forgiveness, Eligibility Income Table 1 (10% column)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness",
+          "locator": "Table 1, Unmarried, Separated or Deceased Taxpayers",
+          "quote": "|**You** |$6,500 |$6,750 |$7,000 |$7,250 |$7,500 |$7,750 |$8,000 |$8,250 |$8,500 |$8,750 | ... |**1** |$16,000 |$16,250 |$16,500 |$16,750 |$17,000 |$17,250 |$17,500 |$17,750 |$18,000 |$18,250 |",
+          "quote_sha256": "182bfeecc4ab1af44a9edaa3d37995ed6fe7716a96bd158e8b8fdab3091ceaf8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Personal Income Tax Guide, Tax Forgiveness, Eligibility Income Table 2 (10% column)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness",
+          "locator": "Table 2, Married Taxpayers",
+          "quote": "|**You & Spouse** |$13,000 |$13,250 |$13,500 |$13,750 |$14,000 |$14,250 |$14,500 |$14,750 |$15,000 |$15,250 | ... |**1** |$22,500 |$22,750 |$23,000 |$23,250 |$23,500 |$23,750 |$24,000 |$24,250 |$24,500 |$24,750 |",
+          "quote_sha256": "8934ae70cc7cc4ceef9fa7e8e9bdcb4822a63b6a087e28036627161ef7e12e7f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Department of Revenue, March 30, 2026",
+          "role": "sets",
+          "url": "https://www.phila.gov/2026-03-30-do-you-qualify-for-phillys-income-based-wage-tax-refund",
+          "locator": "How does the income-based refund program work?",
+          "quote": "Residents and nonresidents can benefit from this relief. However, you must first file and be approved for Pennsylvania tax forgiveness.",
+          "quote_sha256": "ee08c18689e58e8a36091508c95e4110e58ff2cf59e0447dc5c1612562527f64",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The refund does not require Philadelphia residency and does not use the federal poverty level. It goes to anyone who paid the tax and qualifies for any Pennsylvania tax forgiveness."
       },
-      "title": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
-      "notes": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sources) must be at or below the federal poverty level for the household size (100% FPL). Non-residents who work in Philadelphia and whose employer erroneously withheld Wage Tax may file a separate employer-initiated refund regardless of income. Decides: phl_wage_tax_refund_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Eligibility follows PA Special Tax Forgiveness (Schedule SP) income limits, not FPL; approved filers pay a 1.5% rate. Quote: \"To qualify for the refund, applicants must: Be approved for Pennsylvania Tax Forgiveness by filing a PA Schedule SP when filing their PA Personal Income Tax returns, Have an income below the limit set by Pennsylvania for the relevant tax year and family size.\" (https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund). Value left as loaded until Graham decides."
+      "title": "People who paid Philadelphia Wage Tax, resident or not, may get part of it back if their income is within the Pennsylvania tax forgiveness limit",
+      "notes": "The limit is $8,750 for a single filer or $15,250 for a married couple, plus $9,500 for each dependent child. Pennsylvania counts nontaxable income too. The filer must first be approved for Pennsylvania tax forgiveness. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "at the limit, tax paid, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 875000,
+        "married": false,
+        "number_of_dependents": 0,
+        "wage_tax_paid_cents": 1,
+        "phl_wage_tax_refund_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "one dollar over the limit, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 875100,
+        "married": false,
+        "number_of_dependents": 0,
+        "wage_tax_paid_cents": 1,
+        "phl_wage_tax_refund_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

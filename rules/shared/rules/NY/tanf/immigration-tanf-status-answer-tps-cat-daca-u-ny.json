@@ -1,0 +1,261 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-tps-cat-daca-u.ny",
+  "title": "New York: TANF answer for 4 immigration statuses",
+  "description": "New York answer in TANF for the statuses tps, cat, daca, u. Any other status takes the federal answer.",
+  "statement": "New York counts these people as PRUCOL, so they can get Safety Net Assistance, paid by New York. Answer: Yes, Safety Net Assistance paid by New York. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: tps (Temporary Protected Status (TPS)); cat (Protection under the Convention Against Torture); daca (DACA (Deferred Action for Childhood Arrivals)); u (U visa holder (crime survivor)). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "New York State Department of Health and Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+                "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+                "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+                "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+                "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+                "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+                "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+                "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+                "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+                "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+                "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+                "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+                "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+          "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+          "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+          "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+          "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+          "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+          "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "OTDA GIS 23 TA/DC039 (May 12 2023, eff. immediately) lists TPS, DED, CAT, DACA granted, U visa as PRUCOL for SNA."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Temporary Protected Status (TPS) in New York: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in New York: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

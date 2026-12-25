@@ -10,16 +10,17 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "federalBenefitRate",
-      "unit": "see facts.json"
+      "fact": "federal_benefit_rate",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -33,10 +34,10 @@
           "op": "lt",
           "args": [
             {
-              "fact": "countableMonthlyIncome"
+              "fact": "countable_monthly_income"
             },
             {
-              "fact": "federalBenefitRate"
+              "fact": "federal_benefit_rate"
             }
           ]
         }
@@ -51,7 +52,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

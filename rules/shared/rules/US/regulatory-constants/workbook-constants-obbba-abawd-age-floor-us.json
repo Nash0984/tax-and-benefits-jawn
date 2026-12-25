@@ -9,6 +9,7 @@
   "program": "regulatory-constants",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 17,
+      "value": 18,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 78 (no citation in the source row)",
+          "citation": "USDA FNS memorandum, October 3, 2025, SNAP provisions of Pub. L. 119-21, ABAWD exceptions",
           "role": "sets",
-          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+          "locator": "Increase of the Upper Age Limit",
+          "quote": "Therefore, individuals aged 18 to 64 are now subject to the time limit, unless they meet another exception.",
+          "quote_sha256": "d522030dd4e5c73c64422574e60990b26450f0e95cab2a59a98a20e4752b7d09",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law excuses people under 18, so 18 is the youngest age under the time limit, not 17."
       },
       "title": "OBBBA_ABAWD_AGE_FLOOR",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 18 (exception for those under 18). Quote: \"The OBBB increases the age of those subject to the time limit to age 64. Therefore, individuals aged 18 to 64 are now subject to the time limit, unless they meet another exception.\" (https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

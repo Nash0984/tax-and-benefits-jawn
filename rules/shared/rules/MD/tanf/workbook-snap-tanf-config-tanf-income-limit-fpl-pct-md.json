@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 57,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maryland sets no percent-of-poverty income limit for TCA, so 57 percent is not in the law. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds the test and workbook.tanf-need-standard.1.monthly.md through .8.monthly.md hold the amounts."
       },
       "title": "Maryland tanf income limit fpl pct",
-      "notes": "Maryland uses Broad-Based Categorical Eligibility (200% FPL gross test). SUA updated annually by DHS. MD SSP varies by living arrangement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income limit is the benefit level ($753 for 3 in Oct 2025, about 34% FPL), not 57% FPL. Quote: \"Earned and unearned income cannot exceed the benefit level paid for the assistance unit size\" (https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance). Value left as loaded until Graham decides."
+      "notes": "Maryland uses Broad-Based Categorical Eligibility (200% FPL gross test). SUA updated annually by DHS. MD SSP varies by living arrangement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Maryland sets no percent-of-poverty income limit for TCA, so 57 percent is not in the law. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The corrected rule ontology.md-tanf-tca-income holds the test and workbook.tanf-need-standard.1.monthly.md through .8.monthly.md hold the amounts."
     }
   ],
   "origin": [

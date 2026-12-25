@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "hud.county-very-low-income-limit-50pct-ami",
+  "title": "HUD FY2025 50% Area Median Income (Very Low-Income) limits by county FIPS",
+  "statement": "Versioned HUD FY2025 50% Area Median Income (Very Low-Income) annual limits in cents by household size (1 to 8) for Philadelphia County (42101), Cook County (17031), and New York County (36061), with state and national fallback schedules.",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "U.S. Department of Housing and Urban Development (HUD)",
+  "jurisdiction": "US",
+  "geoLevel": "county_fips",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-04-01"
+      },
+      "status": "active",
+      "value": {
+        "county_fips": {
+          "42101": {
+            "1": 4180000,
+            "2": 4780000,
+            "3": 5375000,
+            "4": 5970000,
+            "5": 6450000,
+            "6": 6930000,
+            "7": 7405000,
+            "8": 7885000
+          },
+          "17031": {
+            "1": 4195000,
+            "2": 4795000,
+            "3": 5395000,
+            "4": 5990000,
+            "5": 6470000,
+            "6": 6950000,
+            "7": 7430000,
+            "8": 7910000
+          },
+          "36061": {
+            "1": 5670000,
+            "2": 6480000,
+            "3": 7290000,
+            "4": 8100000,
+            "5": 8750000,
+            "6": 9400000,
+            "7": 10045000,
+            "8": 10695000
+          }
+        },
+        "state": {
+          "PA": {
+            "1": 3435000,
+            "2": 3925000,
+            "3": 4415000,
+            "4": 4905000,
+            "5": 5300000,
+            "6": 5690000,
+            "7": 6085000,
+            "8": 6475000
+          },
+          "IL": {
+            "1": 3480000,
+            "2": 3980000,
+            "3": 4475000,
+            "4": 4970000,
+            "5": 5370000,
+            "6": 5765000,
+            "7": 6165000,
+            "8": 6560000
+          },
+          "NY": {
+            "1": 3690000,
+            "2": 4215000,
+            "3": 4745000,
+            "4": 5270000,
+            "5": 5695000,
+            "6": 6115000,
+            "7": 6535000,
+            "8": 6960000
+          }
+        },
+        "US": {
+          "1": 3365000,
+          "2": 3845000,
+          "3": 4325000,
+          "4": 4805000,
+          "5": 5190000,
+          "6": 5575000,
+          "7": 5960000,
+          "8": 6345000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1437a(b)(2); HUD FY 2025 Income Limits (50% Very Low-Income Limits)",
+          "url": "https://www.huduser.gov/portal/datasets/il.html",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Add cited HUD FY2025 county 50% AMI Very Low-Income reference table with state and US fallbacks"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/section-8-housing-choice-voucher/hud-county-very-low-income-limit-50pct-ami.json"
+    }
+  ]
+}

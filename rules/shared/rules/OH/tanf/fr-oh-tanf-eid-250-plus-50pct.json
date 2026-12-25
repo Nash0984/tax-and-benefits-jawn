@@ -4,25 +4,26 @@
   "former_ids": [
     "fr_oh_tanf_eid_250_plus_50pct"
   ],
-  "title": "Ohio Works First - Earned Income Disregard: $250 Flat + 50% of Earned Income (OAC Sec. 5101:1-23-10)",
-  "statement": "Ohio Works First - Earned Income Disregard: $250 Flat + 50% of Earned Income (OAC Sec. 5101:1-23-10)",
+  "title": "Ohio Works First - Earned Income Disregard: First $250 and One-Half of the Remainder (OAC Sec. 5101:1-23-20(H)(2); ORC Sec. 5107.10(D)(3))",
+  "statement": "Ohio Works First - Earned Income Disregard: First $250 and One-Half of the Remainder (OAC Sec. 5101:1-23-20(H)(2); ORC Sec. 5107.10(D)(3))",
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
       "fact": "monthlyEarnedIncome",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,29 +37,57 @@
           "op": "le",
           "args": [
             {
-              "op": "add",
+              "op": "mul",
+              "args": [
+                2,
+                {
+                  "fact": "countable_income"
+                }
+              ]
+            },
+            {
+              "op": "sub",
               "args": [
                 {
                   "op": "mul",
                   "args": [
                     2,
                     {
-                      "fact": "countableIncome"
+                      "fact": "gross_monthly_income"
                     }
                   ]
                 },
                 {
-                  "fact": "monthlyEarnedIncome"
-                },
-                50000
-              ]
-            },
-            {
-              "op": "mul",
-              "args": [
-                2,
-                {
-                  "fact": "monthlyGrossIncome"
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        },
+                        25000
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        },
+                        25000
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -67,22 +96,67 @@
       },
       "legal_basis": [
         {
-          "citation": "OAC Sec. 5101:1-23-10; ORC Sec. 5107.10(C); 42 USC 608(a)(11); 45 CFR 261.61",
+          "citation": "Ohio Adm. Code 5101:1-23-20(H)(2)",
           "role": "sets",
-          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-23-20"
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-23-20",
+          "locator": "Paragraph (H)(2)(a) to (d)",
+          "quote": "(a) The assistance group's gross earned income; minus,\n\n(b) The two hundred-fifty dollar and one-half of the remainder disregards described in division (D)(3) of section 5107.10 of the Revised Code, when applicable; minus,",
+          "quote_sha256": "f080d3523349d1569929a36d7a39b3832a03b4da0f3e1fee217cc112d5d20307",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.10(D)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.10",
+          "locator": "Division (D)(3)",
+          "quote": "In making this determination, the county department shall disregard an amount specified in rules adopted under section 5107.05 of the Revised Code and fifty per cent of the remainder of the assistance group's gross earned income.",
+          "quote_sha256": "021e95af4c3de6fb9923b0ebaa80e8d8f0ff24682048eb84647cc550ea2263f8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored formula took $250 and then half of all earnings. Ohio takes $250 and then half of what is left, which is $125 plus half of earnings."
       },
-      "title": "Ohio Works First - Earned Income Disregard: $250 Flat + 50% of Earned Income (OAC Sec. 5101:1-23-10)",
-      "notes": "Ohio Works First disregards the first $250 (25,000 cents) of monthly earned income plus 50% of any additional earned income when calculating countable income for the payment standard test. disregard = 25,000 cents + earnedIncome/2. Cross-multiply by 2 to avoid integer division per ADR-006: 2-countableIncome + monthlyEarnedIncome + 50,000 <= 2-monthlyGrossIncome. All monetary variables in cents. @source-cited, pending-fy2026-verification - ODJFS may update the flat-dollar amount annually. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Disregard = $250 plus one-half of the remainder after the $250 (i.e. $125 + 50% of earnings); applies to continuing eligibility, not the initial 50% FPG test.. Quote: \"(a) The assistance group's gross earned income; minus, (b) The two hundred-fifty dollar and one-half of the remainder disregards described in division (D)(3) of section 5107.10 of the Revised Code, when applicable;\" (https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-23-20). Value left as loaded until Graham decides."
+      "title": "Ohio Works First - Earned Income Disregard: First $250 and One-Half of the Remainder (OAC Sec. 5101:1-23-20(H)(2); ORC Sec. 5107.10(D)(3))",
+      "notes": "Applies to families already receiving and to those off assistance no more than four months. It does not apply to the first test, which compares gross income with 50 percent of poverty. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Earnings of $850 count as $300",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 30000,
+        "gross_monthly_income": 85000,
+        "monthlyEarnedIncome": 85000
+      },
+      "expect": true
+    },
+    {
+      "name": "Earnings of $850 counted as $300.01 is too much",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 30001,
+        "gross_monthly_income": 85000,
+        "monthlyEarnedIncome": 85000
+      },
+      "expect": false
+    },
+    {
+      "name": "Earnings of $200 count as nothing",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 0,
+        "gross_monthly_income": 20000,
+        "monthlyEarnedIncome": 20000
+      },
+      "expect": true
     }
   ],
   "origin": [

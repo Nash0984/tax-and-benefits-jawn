@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -17,7 +18,7 @@
         "from": "2024-01-01",
         "to": "2024-12-31"
       },
-      "status": "active",
+      "status": "retired",
       "value": 40,
       "legal_basis": [
         {
@@ -27,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "California does not set its credit as a percent of the federal credit, so no single percent can hold the rule. It has its own percentages and income amounts times a Budget Act factor. The rule workbook.national.state-eitc.pct-of-federal.ca already says \"Own formula\", and the workbook.caleitc.* rules hold the figures."
       },
       "title": "CA EITC TY2024 (% of federal)",
-      "notes": "Workbook source file: regulatory.ts. Proof task, 2026-12-06: the source differs. Source: Not a percentage of federal EITC: CalEITC uses its own credit table (7.65%/34%/40%/45% of earned income) times a Budget Act adjustment factor. Quote: \"(b) (1) In lieu of the table prescribed in Section 32(b)(1) of the Internal Revenue Code, relating to percentages, the credit percentage and the phaseout percentage shall be determined as follows:\" (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: regulatory.ts. Retired 2026-12-25: California does not set its credit as a percent of the federal credit, so no single percent can hold the rule. It has its own percentages and income amounts times a Budget Act factor. The rule workbook.national.state-eitc.pct-of-federal.ca already says \"Own formula\", and the workbook.caleitc.* rules hold the figures."
     }
   ],
   "origin": [

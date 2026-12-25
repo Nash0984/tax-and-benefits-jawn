@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "dc.eitc.childless-income-limit",
+  "former_ids": [
+    "dc.income_tax.eitc.childless_income_limit_inclusive_cents.2025"
+  ],
+  "title": "District of Columbia childless EITC inclusive income limit (TY2025)",
+  "statement": "For tax year 2025, District of Columbia filers without a qualifying child cannot claim the DC EITC if earned income or federal AGI exceeds $30,941 (3,094,100 cents).",
+  "program": "earned-income-tax-credit",
+  "agency": "District of Columbia Office of Tax and Revenue",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 3094100,
+      "legal_basis": [
+        {
+          "citation": "DC 2025 D-40 Booklet, childless EITC worksheet, Sections A and C, pages 24–26",
+          "role": "sets",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "quote": "If your earned income or federal adjusted gross income (fed AGI) is greater than $30,941, STOP, you cannot claim this credit.",
+          "quote_sha256": "aad4d737c035758bc37d4b8f6cf1dbba954633e3b5c53c139b292e2edc5b7983",
+          "document_sha256": "6c1df426c2a6b4cdbe5182f7b83b3f9c0cf31011ce177f1ce404ed566d1754d0",
+          "retrieved_at": "2026-10-25T04:55:37Z"
+        },
+        {
+          "citation": "DC 2025 D-40 Booklet, childless EITC worksheet, Sections A and C, pages 24–26",
+          "role": "sets",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "quote": "This Earned Income Credit Worksheet is for filers without a qualifying child only.",
+          "quote_sha256": "cb916d3a2eb9f5b3fdb298f597382c76ba0367cfb63f52e35503c085e4db3e2a",
+          "document_sha256": "6c1df426c2a6b4cdbe5182f7b83b3f9c0cf31011ce177f1ce404ed566d1754d0",
+          "retrieved_at": "2026-10-25T04:55:37Z"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from DC 2025 D-40 Booklet, childless EITC worksheet (jawnarch policy-parameters)",
+        "verified_at": "2026-10-25"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested quoted TY2025 DC childless EITC income ceiling from Nash0984/jawnarch."
+      },
+      "notes": "Unit: USD cents per tax year."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "commit": "bf5be0220c5c25e8e4372ecf9e0d204a40f4b543",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "key=dc.income_tax.eitc.childless_income_limit_inclusive_cents.2025"
+    }
+  ]
+}

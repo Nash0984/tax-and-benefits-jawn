@@ -9,33 +9,69 @@
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-06-30"
       },
       "status": "active",
-      "value": 133600,
+      "value": 344500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 57, column needStandard (no citation in the source row)",
+          "citation": "CDSS All County Letter 25-36, Attachment A, MBSAC Payment Standards",
           "role": "sets",
-          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf"
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf",
+          "locator": "Region 1",
+          "quote": "MBSAC Payment Standards July 1, 2025, to June 30, 2026 ... Assistance Unit Size MBSAC Housing Utilities Food Clothing ... 8 $3,445 645 111 1,332 538",
+          "quote_sha256": "92a158240e5b7c3ca388c905682b5d544ce81cc63383fad1c1ef495ad27f9bd8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,336 is not in either regional table. California's need standard is the MBSAC: $3,445 for 8 in Region 1 through June 30, 2026, then $3,569."
       },
       "title": "CA TANF need standard, household of 8 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $3,445 (MBSAC Region 1, 8 persons). Quote: \"MBSAC Payment Standards July 1, 2025, to June 30, 2026 Region 1 ... Assistance Unit Size MBSAC ... 1 $930 ... 2 $1,526 ... 3 $1,892 ... 4 $2,244 ... 5 $2,561 ... 6 $2,880 ... 7 $3,166 ... 8 $3,445\" (https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf). Value left as loaded until Graham decides."
+      "notes": "Region 1. In effect since July 1, 2025. Region 2 is $3,279. Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 356900,
+      "legal_basis": [
+        {
+          "citation": "CDSS All County Letter 26-39, Attachment A, MBSAC Payment Standards",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-39.pdf",
+          "locator": "Region 1",
+          "quote": "July 1, 2026, to June 30, 2027 ... 8 $3,569 668 115 1,380 557",
+          "quote_sha256": "704fb2940e3d68b2daabd18fd508ee874a36cda2b5db09b055aab0b5215fa847",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,336 is not in either regional table. California's need standard is the MBSAC: $3,445 for 8 in Region 1 through June 30, 2026, then $3,569."
+      },
+      "title": "CA TANF need standard, household of 8 (monthly)",
+      "notes": "Region 1. Region 2 is $3,397. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

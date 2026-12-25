@@ -10,33 +10,69 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": 8.5,
+      "value": 9.96,
       "legal_basis": [
         {
-          "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+          "citation": "Rev. Proc. 2025-25, section 3.01",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf",
+          "locator": "Applicable Percentage Table for 2026",
+          "quote": "At least 300% but not more than 400% 9.96% 9.96%",
+          "quote_sha256": "4a1f8fac6e4e14d88b5de41fa96a3d91a7084559c9eddd915cf22a698c6898ed",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 8.5 percent was only the top of a sliding band in 2025 (6.00 to 8.50). From 2026 the band is flat: 9.96 for 2026 and 10.22 for 2027. The first version starts January 1, 2026 because one number cannot hold the 2025 band."
       },
       "title": "ACA applicable percentage, 300-400% FPL",
-      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 6.00% to 8.50% sliding (8.5 is only the final percentage). Quote: \"At least 300% but less than 400% 6.00% 8.50%\" (https://www.irs.gov/pub/irs-drop/rp-24-35.pdf). Value left as loaded until Graham decides."
+      "notes": "Taxable years beginning in 2026. Above 400 percent there is no credit from 2026. Workbook source file: acaPolicyConstants.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 10.22,
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-26, section 3.01",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+          "locator": "Applicable Percentage Table for 2027",
+          "quote": "At least 300% but not more than 400% 10.22% 10.22%",
+          "quote_sha256": "8e143043cae215919eb80b2db81bb2798d661db9570cf30fb9ec7fac1dfa3430",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 8.5 percent was only the top of a sliding band in 2025 (6.00 to 8.50). From 2026 the band is flat: 9.96 for 2026 and 10.22 for 2027. The first version starts January 1, 2026 because one number cannot hold the 2025 band."
+      },
+      "title": "ACA applicable percentage, 300-400% FPL",
+      "notes": "Taxable years beginning in 2027. Workbook source file: acaPolicyConstants.ts."
     }
   ],
   "origin": [

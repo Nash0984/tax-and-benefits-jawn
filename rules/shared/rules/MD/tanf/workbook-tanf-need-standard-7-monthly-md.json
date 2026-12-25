@@ -4,38 +4,112 @@
   "former_ids": [
     "workbook.tanf_need_standard.7.monthly.md"
   ],
-  "title": "MD TANF need standard, household of 7 (monthly)",
-  "statement": "MD TANF need standard, household of 7 (monthly)",
+  "title": "Maryland TCA income standard (allowable payment), household of 7 (monthly)",
+  "statement": "Maryland TCA income standard (allowable payment), household of 7 (monthly)",
   "program": "tanf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
-      "value": 111700,
+      "value": 129200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 8, column needStandard (no citation in the source row)",
+          "citation": "Maryland DHS, FIA Information Memo 25-12, FIP Schedule",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2025/25-12%20IM%202025%20TCA%20TDAP%20RCA%20Benefit%20Increase.pdf"
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2025/25-12%20IM%202025%20TCA%20TDAP%20RCA%20Benefit%20Increase.pdf",
+          "locator": "FIP Schedule, effective January 1, 2025",
+          "quote": "Effective January 1, 2025, the monthly benefit amount for TCA and RCA will follow the Family Investment Program (FIP) Schedule below ... 7 $1,292 $2,027 6",
+          "quote_sha256": "9b09c9e0b8de5e7d68d26d7586babaf3b871b0b60e53571eaf741c4731a4bcc2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,117 is not in the COMAR or DHS schedule. Maryland tests net income against the allowable payment (COMAR 07.03.03.11A), which is $1,292 in 2025 and $1,327 in 2026 for 7. DHS announced $1,399 from January 1, 2027."
       },
-      "title": "MD TANF need standard, household of 7 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,292 (allowable TCA payment, 7 persons). Quote: \"FIP SCHEDULE Effective January 1, 2025 Household Size Allowable TCA Payment ... 1 $339 ... 2 $596 ... 3 $753 ... 4 $902 ... 5 $1,046 ... 6 $1,149 ... 7 $1,292 ... 8 $1,421\" (https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2025/25-12%20IM%202025%20TCA%20TDAP%20RCA%20Benefit%20Increase.pdf). Value left as loaded until Graham decides."
+      "title": "Maryland TCA income standard (allowable payment), household of 7 (monthly)",
+      "notes": "The schedule took effect January 1, 2025. The table printed in COMAR 07.03.03.17 is the 2013 one. Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 132700,
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS, FIA Information Memo 26-13, FIP Schedule - R",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-13-IM-2026-TCA-TDAP-Benefit-Increase.pdf",
+          "locator": "FIP Schedule and FIP Schedule - R, effective January 1, 2026",
+          "quote": "Effective January 1, 2026, the monthly benefit amounts for TCA follow the Family Investment Program (FIP) Schedule below ... 7 $1,327 $132 $265",
+          "quote_sha256": "97bd3a11bcbd581a9cc1f15c486bbbfb0de8fda2e65c99535350de425017d5d3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,117 is not in the COMAR or DHS schedule. Maryland tests net income against the allowable payment (COMAR 07.03.03.11A), which is $1,292 in 2025 and $1,327 in 2026 for 7. DHS announced $1,399 from January 1, 2027."
+      },
+      "title": "Maryland TCA income standard (allowable payment), household of 7 (monthly)",
+      "notes": "Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "draft",
+      "value": 139900,
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS report to the General Assembly, MD Minimum Living Level and TCA Benefit Levels, October 1, 2026 (2026 Joint Chairmen's Report p. 197)",
+          "role": "sets",
+          "url": "https://dlslibrary.state.md.us/publications/JCR/2026/2026_197-198.pdf",
+          "locator": "Table 6, Allowable TCA Payment column",
+          "quote": "FFY 2027 TCA & SNAP MAXIMUM GRANTS ... 7 $1,399 $1,616",
+          "quote_sha256": "748e05359e7c81fe4af88d5249e30cdba93dffc9ab5f5d4710814d7dfb24b01f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Legislative Services, 2026 Spending Affordability Committee Technical Supplement",
+          "role": "explains",
+          "url": "https://dls.maryland.gov/pubs/prod/RecurRpt/2026_Spending_Affordability_Committee_Technical_Supplement.pdf",
+          "locator": "TDAP Expenditure Trends",
+          "quote": "On October 1, 2026, DHS reported an increase in the one-person TCA benefit to $367 (a $19 increase), which is used as the basis for the TDAP benefit, beginning January 1, 2027.",
+          "quote_sha256": "86cf5bb605bbd455f86e3f431f18bdc8035454459968c4a94ed2d157c5f8ceb8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,117 is not in the COMAR or DHS schedule. Maryland tests net income against the allowable payment (COMAR 07.03.03.11A), which is $1,292 in 2025 and $1,327 in 2026 for 7. DHS announced $1,399 from January 1, 2027."
+      },
+      "title": "Maryland TCA income standard (allowable payment), household of 7 (monthly)",
+      "notes": "Announced amount. DHS says funding is subject to confirmation, and its 2027 schedule memo was not posted by December 25, 2026. The DHS report misprints the start date as January 1, 2026. Workbook source file: regulatory.ts. Draft: the source says the 2027 funding still needs confirmation, and the agency has not posted its 2027 schedule."
     }
   ],
   "origin": [

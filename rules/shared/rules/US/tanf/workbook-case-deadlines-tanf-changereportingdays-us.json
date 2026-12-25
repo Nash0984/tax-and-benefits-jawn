@@ -10,33 +10,39 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 10,
       "legal_basis": [
         {
-          "citation": "45 CFR Sec. 205.10",
+          "citation": "45 CFR 205.10(a)(4)(i)(A), as of July 31, 2026",
           "role": "sets",
-          "url": "https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10"
+          "url": "https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10",
+          "locator": "205.10(a)(4)(i)(A)",
+          "quote": "_Timely_ means that the notice is mailed at least 10 days before the date of action, that is, the date upon which the action would become effective;",
+          "quote_sha256": "bb3fab555e50d251cc8c82b6679a54ad57a182b6d5b89bbbce038060d2b9419b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule gives TANF families 10 days to report a change. The 10 days in the old 45 CFR 205.10 was the notice an agency had to give before cutting assistance, and that section was removed on September 29, 2026. Each jurisdiction sets its own reporting deadline."
       },
       "title": "TANF: changeReportingDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 10 days is advance notice of adverse action, not change reporting; 45 CFR 205.10 shows [Reserved] in eCFR as of 2026-09-29. Quote: \"Timely means that the notice is mailed at least 10 days before the date of action, that is, the date upon which the action would become effective;\" (https://www.ecfr.gov/on/2026-07-31/title-45/subtitle-B/chapter-II/part-205/section-205.10). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal rule gives TANF families 10 days to report a change. The 10 days in the old 45 CFR 205.10 was the notice an agency had to give before cutting assistance, and that section was removed on September 29, 2026. Each jurisdiction sets its own reporting deadline."
     }
   ],
   "origin": [

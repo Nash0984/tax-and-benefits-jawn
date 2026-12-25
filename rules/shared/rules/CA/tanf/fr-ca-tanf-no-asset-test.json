@@ -4,54 +4,313 @@
   "former_ids": [
     "fr_ca_tanf_no_asset_test"
   ],
-  "title": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
-  "statement": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
+  "title": "California CalWORKs - Resource Limit (Welf. & Inst. Code 11155)",
+  "statement": "California CalWORKs - Resource Limit (Welf. & Inst. Code 11155)",
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "calWorksAssetTestApplies",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
+    },
+    {
+      "fact": "householdHasElderly",
+      "unit": "count"
+    },
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "eq",
+          "op": "le",
           "args": [
             {
-              "fact": "calWorksAssetTestApplies"
+              "fact": "countable_assets"
             },
-            0
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "householdHasElderly"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "hasCertifiedDisability"
+                        },
+                        1
+                      ]
+                    }
+                  ]
+                },
+                1820600,
+                1213700
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Welf. & Inst. Code Sec. 11155.2 (ABX2 8, Stats. 2016); 42 USC 608(a)(2); MPP Sec. 44-111.1",
+          "citation": "CDSS All County Letter 24-54 (August 2, 2024)",
           "role": "sets",
-          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-56.pdf"
+          "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2024/24-54.pdf?ver=2024-08-02-081116-287",
+          "locator": "Maximum Asset Limit Increase",
+          "quote": "The new maximum resource limit for CalWORKs applicants and recipients will be $12,137 or $18,206 for Assistance Units (AUs) that include at least one member who is age 60 or older or disabled.",
+          "quote_sha256": "f17dadec89e2f766132ee1d4e4c27704f6a9e7682691c5b16e5f817d9c161617",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11155",
+          "role": "explains",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=WIC&division=9.&title=&part=3.&chapter=1.&article=4.",
+          "locator": "11155, resource limit",
+          "quote": "the resources thresholds described in subdivision (a) shall be increased on January 1 of each subsequent year by an amount equal to the increase in the California Necessities Index for the most recent fiscal year.",
+          "quote_sha256": "bd3e9bff0bce948989cb93550342fbe89cfc0ecf081450d55fd88254e166d554",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CalWORKs has a resource limit. Section 11155.2, which the rule cites, is about restricted savings accounts and removes no limit."
       },
-      "title": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
-      "notes": "California CalWORKs eliminated the asset/resource test effective January 1, 2017 under Welf. & Inst. Code Sec. 11155.2 (ABX2 8, Stats. 2016). No countable-resource limit applies to CalWORKs households. The solver asserts calWorksAssetTestApplies = 0 to confirm that no asset test is applied - consistent with 42 USC 608(a)(2) which permits states to waive. ADR-006 integer pattern: boolean flag encoded as 0 (false) / 1 (true). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: CalWORKs has a resource limit under WIC 11155 and 11257: $13,003, or $19,505 with a disabled or 60+ member, from Jan 1, 2027 (ACL 26-56).. Quote: \"Effective January 1, 2027, the maximum resource limit will increase by 3.59 percent, based on the CNI for the most recent fiscal year. The new maximum resource limit for CalWORKs applicants and recipients will be $13,003, or $19,505 for Assistance Units (AUs) that include at least one member who is \" (https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-56.pdf). Value left as loaded until Graham decides."
+      "title": "California CalWORKs - Resource Limit (Welf. & Inst. Code 11155)",
+      "notes": "In effect since January 1, 2025. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countable_assets"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "householdHasElderly"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "hasCertifiedDisability"
+                        },
+                        1
+                      ]
+                    }
+                  ]
+                },
+                1882900,
+                1255200
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS All County Letter 25-65 (September 22, 2025)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-65.pdf?ver=DKCgsvXwA4vTsijEhV39Zg%3d%3d",
+          "locator": "Maximum Asset Limit Increase",
+          "quote": "applicants and recipients will be $12,552, or $18,829 for families that include at least one member who is 60 years of age or older or disabled.",
+          "quote_sha256": "37223d88faaf837357234b1abff034cc67a810233be88d01a4e28f35c5676c3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11155",
+          "role": "explains",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=WIC&division=9.&title=&part=3.&chapter=1.&article=4.",
+          "locator": "11155, resource limit",
+          "quote": "the resources thresholds described in subdivision (a) shall be increased on January 1 of each subsequent year by an amount equal to the increase in the California Necessities Index for the most recent fiscal year.",
+          "quote_sha256": "bd3e9bff0bce948989cb93550342fbe89cfc0ecf081450d55fd88254e166d554",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CalWORKs has a resource limit. Section 11155.2, which the rule cites, is about restricted savings accounts and removes no limit."
+      },
+      "title": "California CalWORKs - Resource Limit (Welf. & Inst. Code 11155)",
+      "notes": "Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countable_assets"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "householdHasElderly"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "hasCertifiedDisability"
+                        },
+                        1
+                      ]
+                    }
+                  ]
+                },
+                1950500,
+                1300300
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS All County Letter 26-56",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-56.pdf",
+          "locator": "Maximum Asset Limit Increase",
+          "quote": "The new maximum resource limit for CalWORKs applicants and recipients will be $13,003, or $19,505 for Assistance Units (AUs) that include at least one member who is disabled or 60 years of age or older.",
+          "quote_sha256": "629459b036b4afe64a4d21eeb4492bd5aa32de9f9d87eafec0a6f5a85bf7218e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11155",
+          "role": "explains",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=WIC&division=9.&title=&part=3.&chapter=1.&article=4.",
+          "locator": "11155, resource limit",
+          "quote": "the resources thresholds described in subdivision (a) shall be increased on January 1 of each subsequent year by an amount equal to the increase in the California Necessities Index for the most recent fiscal year.",
+          "quote_sha256": "bd3e9bff0bce948989cb93550342fbe89cfc0ecf081450d55fd88254e166d554",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CalWORKs has a resource limit. Section 11155.2, which the rule cites, is about restricted savings accounts and removes no limit."
+      },
+      "title": "California CalWORKs - Resource Limit (Welf. & Inst. Code 11155)",
+      "notes": "The limit rises again each January 1. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026, no member 60 or disabled, $12,552: passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_assets": 1255200,
+        "householdHasElderly": 0,
+        "hasCertifiedDisability": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "2026, no member 60 or disabled, $12,552.01: fails",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_assets": 1255201,
+        "householdHasElderly": 0,
+        "hasCertifiedDisability": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "2026, a member 60 or older, $18,829: passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_assets": 1882900,
+        "householdHasElderly": 1,
+        "hasCertifiedDisability": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "January 1, 2027, no member 60 or disabled, $13,003: passes",
+      "on": "2027-01-01",
+      "facts": {
+        "countable_assets": 1300300,
+        "householdHasElderly": 0,
+        "hasCertifiedDisability": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "2025, no member 60 or disabled, $12,137.01: fails",
+      "on": "2025-12-31",
+      "facts": {
+        "countable_assets": 1213701,
+        "householdHasElderly": 0,
+        "hasCertifiedDisability": 0
+      },
+      "expect": false
     }
   ],
   "origin": [

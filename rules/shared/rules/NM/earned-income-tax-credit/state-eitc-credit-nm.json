@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.nm",
+  "title": "New Mexico earned income credit for tax year 2026",
+  "statement": "The Working families tax credit for tax year 2026, in cents: 25 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "program": "earned-income-tax-credit",
+  "agency": "New Mexico Taxation and Revenue Department",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 25,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMSA 1978 7-2-18.15(A) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "7-2-18.15(A)",
+          "quote": "A taxpayer who is a resident and who files an individual New Mexico income tax return may claim a credit in an amount equal to twenty percent for taxable years beginning on or after January 1, 2021, and twenty-five percent for taxable years beginning on or after January 1, 2023, of the federal earned income tax credit for which that taxpayer is eligible for the same taxable year",
+          "quote_sha256": "b0be287325338dd106074b382fe069516fd56c934e2e3e03e730fbf0c5dd3dee",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "NMSA 1978 7-2-18.15(D)",
+          "role": "sets",
+          "locator": "7-2-18.15(D)",
+          "quote": "If the credit exceeds the individual's income tax liability for the taxable year, the excess shall be refunded to the individual.",
+          "quote_sha256": "075ebb9a6fedf035da773a0f93d7f7c96b38d4fb112fc7e3315e25ee16831709",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$2,000 federal credit: $500",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 50000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

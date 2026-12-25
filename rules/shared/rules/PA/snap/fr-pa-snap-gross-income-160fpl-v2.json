@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_pa_snap_gross_income_160fpl.v2"
   ],
-  "title": "Pennsylvania SNAP - Gross Income Test (160% FPL BBCE; 55 Pa. Code Sec. 501.1)",
-  "statement": "Pennsylvania SNAP - Gross Income Test (160% FPL BBCE; 55 Pa. Code Sec. 501.1)",
+  "title": "Pennsylvania SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Pennsylvania SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                160,
+                200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,25 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 501.1; 62 Pa. Stat. Sec. 432.3(h); 7 CFR 273.10(e)(1)(i)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%",
+          "quote_sha256": "77373130ce10500481dc9bc2b8cd51585550ec3fc82decf80c5ab4641a6935e3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 200 percent of poverty under broad-based categorical eligibility."
       },
-      "title": "Pennsylvania SNAP - Gross Income Test (160% FPL BBCE; 55 Pa. Code Sec. 501.1)",
-      "notes": "Pennsylvania SNAP gross monthly income test under broad-based categorical eligibility (BBCE): gross income must not exceed 160% of the Federal Poverty Level. Pennsylvania expanded the federal 130% FPL floor via BBCE per 62 Pa. Stat. Sec. 432.3(h), effective statewide. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 160 x federalPovertyLevel. Workbook source file: pa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL BBCE gross limit. Quote: \"Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Pennsylvania SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+      "notes": "Workbook source file: pa.rules.ts."
     }
   ],
   "origin": [

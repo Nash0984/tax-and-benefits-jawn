@@ -1,0 +1,229 @@
+{
+  "format": "rule-record/1",
+  "id": "wic.categorical-eligibility",
+  "title": "A person is in a WIC category (7 CFR 246.2, 246.7(c)(1))",
+  "statement": "A person meets WIC categorical eligibility when they are a pregnant, breastfeeding or postpartum woman, an infant or a child under 5 (wic.category is not \"none\").",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_is_breastfeeding",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_pregnancy_ended",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_months_since_pregnancy_ended",
+      "unit": "count"
+    },
+    {
+      "fact": "x_age_in_months",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ne",
+          "args": [
+            {
+              "ref": "wic.category"
+            },
+            "none"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.2",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-A/section-246.2",
+          "locator": "246.2, Categorical eligibility",
+          "quote": "Categorical eligibility means persons who meet the definitions of pregnant women, breastfeeding women, postpartum women, or infants or children.",
+          "quote_sha256": "a6c119cce3754cf04bb0e79938fc93166fea8bc0d03166a593b515f3c2d5a562",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 246.7(c)(1)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+          "locator": "246.7(c)(1)",
+          "quote": "To qualify for the Program, infants, children, and pregnant, postpartum, and breastfeeding women must:",
+          "quote_sha256": "93c96beee591326370a07fe7e2f2ac9ecc2cf6e0a6b43cc55e1185bdcbe4c534",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's WIC and LIHEAP results (specification of 2026-12-11, section 7 rows W1, W2, L1 and L2; Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "219d367cc30b0a1ecb149536d759388c80875b0f4033d2c7e9b3a42c85bde64a"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 WIC income eligibility guidelines take effect (91 FR 23050). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. Months are whole months: x_months_since_pregnancy_ended counts full months since the baby was born or the pregnancy ended, and x_age_in_months counts full months since birth. \"Up to one year postpartum\" is read as under 12 full months and \"up to six months after termination of pregnancy\" as under 6 full months; a postpartum woman's certification still runs to the last day of the sixth month (246.7(g)(1)(ii)). A woman breastfeeding in her first 6 months is both breastfeeding and postpartum; this rule names breastfeeding. Being in a category is one of three tests in 246.7(c)(1): residence, income (wic.income-eligibility) and nutritional risk (246.7(e)), which a WIC competent professional authority decides. Older records on the same subject: workbook.policy-snapshot.wic-category.us."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A pregnant woman",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 360
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman breastfeeding 8 months after giving birth",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 8,
+        "x_age_in_months": 360
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman breastfeeding 2 months after giving birth counts as breastfeeding",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 2,
+        "x_age_in_months": 360
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman still breastfeeding 12 months after giving birth is past one year",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 12,
+        "x_age_in_months": 360
+      },
+      "expect": false
+    },
+    {
+      "name": "A woman not breastfeeding 5 months after the pregnancy ended",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 5,
+        "x_age_in_months": 360
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman not breastfeeding 6 months after the pregnancy ended",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 6,
+        "x_age_in_months": 360
+      },
+      "expect": false
+    },
+    {
+      "name": "A baby 11 months old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 11
+      },
+      "expect": true
+    },
+    {
+      "name": "A child who just turned 1",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 12
+      },
+      "expect": true
+    },
+    {
+      "name": "A child 4 years and 11 months old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 59
+      },
+      "expect": true
+    },
+    {
+      "name": "A child who just turned 5",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 60
+      },
+      "expect": false
+    },
+    {
+      "name": "An adult who is not pregnant and was not pregnant recently",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 360
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 246.2, 246.7",
+      "locator": "Categorical eligibility; 246.7(c)(1)"
+    }
+  ]
+}

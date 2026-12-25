@@ -4,39 +4,62 @@
   "former_ids": [
     "workbook.policy_snapshot.pa_liheap_60smi.us"
   ],
-  "title": "PA-LIHEAP-60SMI: grossMonthlyIncome lte",
-  "statement": "PA-LIHEAP-60SMI: grossMonthlyIncome lte",
+  "title": "PA-LIHEAP income test: grossAnnualIncome lte 150% FPIG",
+  "statement": "PA-LIHEAP income test: grossAnnualIncome lte 150% FPIG",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
-  "period": "month",
+  "period": "year",
   "versions": [
     {
       "effective": {
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "grossMonthlyIncome lte",
+      "value": "grossAnnualIncome lte 150% FPIG",
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 601.1; PA DHS LIHEAP State Plan CY2025",
+          "citation": "55 Pa. Code Sec. 601.31(1)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "locator": "Sec. 601.31(1)",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), Section 2, item 2.1, as filed with HHS and posted by the LIHEAP Clearinghouse; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/PA_Plan_2026.pdf",
+          "locator": "Section 2, item 2.1",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "ed4dc32db0ba76b66dce73e6e455b0b450153e2d2fa119cfe4eb47ec8381a6f7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027 (2026-2027 season), Income Limits, p. 9",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "locator": "p. 9, Income Limits",
+          "quote": "DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each February when the annual guidelines are posted.",
+          "quote_sha256": "19d73f8ccddf2a25bba3b24f3619cfb09b08f805d469dde19ad3ed3f21ac74e3",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the linked documents",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "The row name said 60SMI and the plan link was dead. Pennsylvania sets the LIHEAP income limit at 150 percent of the HHS poverty guidelines on gross annual income (55 Pa. Code Sec. 601.31(1); FFY 2026 plan filed with HHS; FFY 2027 State Plan). Name, value and link corrected; id kept."
       },
-      "title": "PA-LIHEAP-60SMI: grossMonthlyIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 150% of the Federal Poverty Income Guidelines. Quote: \"DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each January when the annual guidelines are posted.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf). Value left as loaded until Graham decides."
+      "title": "PA-LIHEAP income test: grossAnnualIncome lte 150% FPIG",
+      "notes": "Pennsylvania LIHEAP income test: household gross annual income must not exceed 150 percent of the HHS poverty income guidelines (FPIG) for the household size, from 55 Pa. Code Sec. 601.31(1). The loaded row named the field and the comparison but not the amount, and its title said 60SMI (60 percent of State median income), which Pennsylvania does not use. The earlier plan link (pa.gov 2026-liheap-state-plan.pdf) no longer loads (404 on 2026-12-19); the links now are the Pennsylvania Code, the FFY 2026 plan as filed with HHS (LIHEAP Clearinghouse copy) and the FFY 2027 State Plan. The row's start date 2024-10-01 is kept as loaded: the Code sentence is not dated, and the plans read here cover FFY 2026 and FFY 2027 only. The rule id keeps the old 60smi text so references do not break. The tested limits are in fr-pa-liheap-60smi."
     }
   ],
   "origin": [

@@ -10,20 +10,22 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "statePaymentErrorRateBps",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -37,22 +39,25 @@
       },
       "legal_basis": [
         {
-          "citation": "7 U.S.C. Sec. 2025(c) as amended; P.L. 119-21 Sec. 10104; 7 CFR 275.16; 7 CFR 273.24(b)",
-          "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+          "citation": "P.L. 119-21, section 10105",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "(I) less than 6 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 100 percent, and the State share shall be 0 percent; (II) equal to or greater than 6 percent but less than 8 percent, the Federal share of the cost of the allot",
+          "quote_sha256": "9c6ad70f6624d90c0218276d8d74f30bee279d2a1817abb0b9771a06f257949b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "P.L. 119-21 has no work verification rule tied to a State payment error rate. The error rate sets the State share of benefit costs: see snap.cost-share.tiers."
       },
       "title": "SNAP Enhanced Work-Hour Verification - States with Payment Error Rate >= 6%",
-      "notes": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10104, eff. Oct. 1, 2026) mandates enhanced work-hour verification for any state whose annual SNAP combined payment error rate equals or exceeds 6.0% (600 basis points). States must remain below this threshold (600 bps) to avoid triggering corrective action under 7 CFR 275.16 and fiscal sanctions under 7 U.S.C. Sec. 2025(c). Z3 compliance assertion: statePaymentErrorRateBps <= 600. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: A payment error rate of 6% or more triggers a State share of benefit costs (5%, 10%, 15% by tier) beginning FY 2028 under sec. 10105; no work-hour verification requirement found. Quote: \"(I) less than 6 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 100 percent, and the State share shall be 0 percent; (II) equal to or greater than 6 percent but less than 8 percent, the Federal share of the cost of the allot\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+      "notes": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10104, eff. Oct. 1, 2026) mandates enhanced work-hour verification for any state whose annual SNAP combined payment error rate equals or exceeds 6.0% (600 basis points). States must remain below this threshold (600 bps) to avoid triggering corrective action under 7 CFR 275.16 and fiscal sanctions under 7 U.S.C. Sec. 2025(c). Z3 compliance assertion: statePaymentErrorRateBps <= 600. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: P.L. 119-21 has no work verification rule tied to a State payment error rate. The error rate sets the State share of benefit costs: see snap.cost-share.tiers."
     }
   ],
   "origin": [

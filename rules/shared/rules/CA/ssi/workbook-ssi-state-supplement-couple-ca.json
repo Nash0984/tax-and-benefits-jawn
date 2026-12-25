@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.ssi_state_supplement.couple.ca"
   ],
-  "title": "CA SSI state supplement, couple (monthly)",
-  "statement": "CA SSI state supplement, couple (monthly)",
+  "title": "California SSI State supplement, aged or disabled couple living independently",
+  "statement": "California SSI State supplement, aged or disabled couple living independently",
   "program": "ssi",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 40714,
+      "value": 60783,
       "legal_basis": [
         {
-          "citation": "W&I Code Sec. 12200 (California SSP)",
+          "citation": "SSA POMS SI 01415.057, payment levels for California, January 2025",
           "role": "sets",
-          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415057",
+          "locator": "Couple payment levels, code A, OS code A",
+          "quote": "| A | A | Aged/Aged | 1450.00 | 607.83 |",
+          "quote_sha256": "8e4b5b33db291fe806476fc4acf81ba2b138138aea89164156e2adcbaee6cb64",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.058, payment levels for California, January 2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+          "locator": "Couple payment levels, code A, OS code A",
+          "quote": "| A | A | Aged/Aged | 1491.00 | 607.83 |",
+          "quote_sha256": "46476ba9f5f894b005bdbc70cdc387948db47afd4f608d2e790c2e3effa2095c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, payment levels for California, January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "locator": "Couple payment levels, code A, OS code A",
+          "quote": "| A | A | Aged/Aged | 1544.00 | 607.83 |",
+          "quote_sha256": "af6fa1f3c52f49f895f04ce881f31b83e6d952af4690020b8ba876aac58a5631",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $407.14 was an old amount. SSA lists $607.83 for the couple."
       },
-      "title": "CA SSI state supplement, couple (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $607.83 (aged/disabled couple, independent living, Jan 2026). Quote: \"b. Couple payment levels for California ... | A | A | Aged/Aged | 1491.00 | 607.83 | 2098.83 | ... | Disabled/Disabled | 1491.00 | 607.83 | 2098.83 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
+      "title": "California SSI State supplement, aged or disabled couple living independently",
+      "notes": "Total for the couple. The amount is the same in January 2025, 2026 and 2027. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

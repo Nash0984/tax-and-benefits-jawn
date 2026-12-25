@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "PR",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2027-09-30"
       },
       "status": "active",
-      "value": "Not an expansion jurisdiction (territory without the adult group)",
+      "value": "Expanded; covers the adult group",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396a(a)(10)(A)(i)(VIII)",
+          "citation": "MACPAC, Medicaid and CHIP in Puerto Rico",
           "role": "sets",
-          "url": "https://data.medicaid.gov/api/1/datastore/query/6c114b2c-cb83-559b-832f-4d8b06d6c1b9/0/download?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bproperty%5D=enrollment_year&conditions%5B0%5D%5Bvalue%5D=2024&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=enrollment_month&conditions%5B1%5D%5Bvalue%5D=12&format=csv"
+          "url": "https://www.macpac.gov/wp-content/uploads/2020/08/Medicaid-and-CHIP-in-Puerto-Rico.pdf",
+          "locator": "Eligibility and Enrollment",
+          "quote": "Puerto Rico elected to expand Medicaid eligibility to the new adult group under the Patient Protection and Affordable Care Act (ACA, P.L. 111-148, as amended) (CMS 2016a).",
+          "quote_sha256": "1ef750f6132ae9d45f7c4946ba2b4c49793a8a4754242cce4dbd82341a128184",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said Puerto Rico has no adult group. MACPAC says Puerto Rico elected the expansion, and the CMS new adult group dataset counts its adult group enrollees."
       },
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
-      "notes": "Dataset reports no new adult group enrollment for this territory; CMS has not published an expansion date. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: data.medicaid.gov, Medicaid Enrollment - New Adult Group (updated February 5, 2026). Proof task, 2026-12-06: the source differs. Source: CMS New Adult Group dataset reports 621,561 VIII Group (adult group) enrollees for Puerto Rico in December 2024. Quote: \"\"Puerto Rico \",1343033,621561.0,,621561.0,2026,2,2024,12,\" (https://data.medicaid.gov/api/1/datastore/query/6c114b2c-cb83-559b-832f-4d8b06d6c1b9/0/download?conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B0%5D%5Bproperty%5D=enrollment_year&conditions%5B0%5D%5Bvalue%5D=2024&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=enrollment_month&conditions%5B1%5D%5Bvalue%5D=12&format=csv). Value left as loaded until Graham decides."
+      "notes": "No official page read gives the start date, so the value gives none. The community engagement rules in 42 CFR 435.550 to 435.563 do not apply to the territories."
     }
   ],
   "origin": [

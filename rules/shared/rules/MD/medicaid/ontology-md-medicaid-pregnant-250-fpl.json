@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.md_medicaid_pregnant_250_fpl"
   ],
-  "title": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 250% FPL, exceeding the federal minimum of 138% FPL",
-  "statement": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 250% FPL, exceeding the federal minimum of 138% FPL",
+  "title": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 259% FPL (264% with the 5-point disregard)",
+  "statement": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 259% FPL (264% with the 5-point disregard)",
   "program": "medicaid",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_250_percent",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_md_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,10 +53,22 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "magi_income"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magi_income"
+                            },
+                            100
+                          ]
                         },
                         {
-                          "fact": "fpl_250_percent"
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federal_poverty_level"
+                            },
+                            259
+                          ]
                         }
                       ]
                     }
@@ -71,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 10.09.24.04; 42 CFR 435.116",
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Maryland",
+          "quote": "|Maryland |317% |317% |317% |N/A |259% |N/A |123% |133% |",
+          "quote_sha256": "dfc98b09df43f93ebf4acabfec4e2a84dedd7163a559a212ae285db79f420688",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Health, Quick Reference to Medical Care Program Coverage Groups (April 2025)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://health.maryland.gov/mmcp/Coverage%20Groups/coverage-group-quick-reference-guide.pdf",
+          "locator": "Pregnant Women, P11",
+          "quote": "Pregnant Women 190% – 264% FPL",
+          "quote_sha256": "4c88e96025385a8a7b8265f74a1a52fd2fb5837c406cbf32dcc8533759227d80",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule tested 250 percent, which state law and COMAR 10.09.24.03 still print. Maryland applies 259 percent under the MAGI rules, or 264 percent with the 5-point disregard, in its coverage group guide and its 2026 income chart."
       },
-      "title": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 250% FPL, exceeding the federal minimum of 138% FPL",
-      "notes": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 250% FPL, exceeding the federal minimum of 138% FPL Decides: medicaid_md_pregnant_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 259% (264% with 5% disregard). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Maryland | 317% | 317% | 317% | N/A | 259% | N/A | 123% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Pregnant women are eligible for Medicaid in Maryland with MAGI income up to 259% FPL (264% with the 5-point disregard)",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (264 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 259 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 259000,
+        "medicaid_md_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 259 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 259000,
+        "medicaid_md_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 259 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 259001,
+        "medicaid_md_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

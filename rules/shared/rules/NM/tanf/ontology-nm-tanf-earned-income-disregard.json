@@ -4,21 +4,26 @@
   "former_ids": [
     "ontology.nm_tanf_earned_income_disregard"
   ],
-  "title": "New Mexico NMW earned income disregard: first $90 of earned income and 30% of the remainder is excluded from countable income",
-  "statement": "New Mexico NMW earned income disregard: first $90 of earned income and 30% of the remainder is excluded from countable income",
+  "title": "New Mexico Works earned income disregard: first $125 and one-half of the remainder for a single parent; $225 and one-half of the remainder for each parent in a two-parent group",
+  "statement": "New Mexico Works earned income disregard: first $125 and one-half of the remainder for a single parent; $225 and one-half of the remainder for each parent in a two-parent group",
   "program": "tanf",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "two_parent",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -32,21 +37,36 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
-            },
-            {
               "op": "mul",
               "args": [
+                2,
+                {
+                  "fact": "countable_earned_income"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
                 {
                   "op": "sub",
                   "args": [
                     {
                       "fact": "earned_income"
                     },
-                    90
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "two_parent"
+                        },
+                        22500,
+                        12500
+                      ]
+                    }
                   ]
-                },
-                0.7
+                }
               ]
             }
           ]
@@ -54,22 +74,58 @@
       },
       "legal_basis": [
         {
-          "citation": "NMAC 8.102.400.12; 42 USC 602(a)(7)",
+          "citation": "8.102.520.12(C)(2) NMAC (effective July 1, 2024)",
           "role": "sets",
-          "url": "https://www.srca.nm.gov/parts/title08/08.102.0520.html"
+          "url": "https://www.srca.nm.gov/parts/title08/08.102.0520.html",
+          "locator": "8.102.520.12 C(2), work incentive deduction",
+          "quote": "Allowing the deduction: The work incentive deduction is allowed with no time limit as follows:\n**(a)** $125\nand one-half of the remainder for the parent in a single-parent benefit group;\n**(b)** $225\nand one-half of the remainder for each parent in a two-parent group;",
+          "quote_sha256": "5e3be7389bb7c86dc7ad3c1bce6be6ebb7776e925c88f7a86088c2dd10dd1344",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used $90 and 30 percent. The New Mexico rule gives $125 plus one-half of the rest to a single parent, and $225 plus one-half to each parent in a two-parent group, with no time limit. The old formula also mixed dollars and cents."
       },
-      "title": "New Mexico NMW earned income disregard: first $90 of earned income and 30% of the remainder is excluded from countable income",
-      "notes": "New Mexico NMW earned income disregard: first $90 of earned income and 30% of the remainder is excluded from countable income Decides: tanf_nm_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $125 plus one-half of the remainder (single parent); $225 plus one-half for each parent in a two-parent group (8.102.520.12 NMAC). Quote: \"(2) Allowing the deduction: The work incentive deduction is allowed with no time limit as follows: (a) $125 and one-half of the remainder for the parent in a single-parent benefit group; (b) $225 and one-half of the remainder for each parent in a two-parent group;\" (https://www.srca.nm.gov/parts/title08/08.102.0520.html). Value left as loaded until Graham decides."
+      "title": "New Mexico Works earned income disregard: first $125 and one-half of the remainder for a single parent; $225 and one-half of the remainder for each parent in a two-parent group",
+      "notes": "earned_income is one parent's monthly gross earnings in cents; two_parent is true when the benefit group has two parents. The excess-hours and child care deductions are separate. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single parent earning $525 counts $200",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 20000,
+        "earned_income": 52500,
+        "two_parent": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Single parent earning $525 cannot count $150",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 15000,
+        "earned_income": 52500,
+        "two_parent": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Parent in a two-parent group earning $525 counts $150",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 15000,
+        "earned_income": 52500,
+        "two_parent": true
+      },
+      "expect": true
     }
   ],
   "origin": [

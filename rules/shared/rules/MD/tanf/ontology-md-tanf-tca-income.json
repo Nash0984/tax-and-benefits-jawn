@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.md_tanf_tca_income"
   ],
-  "title": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
-  "statement": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
+  "title": "Maryland TCA income test: net income must not be more than the allowable payment for the assistance unit size",
+  "statement": "Maryland TCA income test: net income must not be more than the allowable payment for the assistance unit size",
   "program": "tanf",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "gross_income",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "md_standard_of_need",
-      "unit": "see facts.json"
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     },
     {
       "fact": "tanf_md_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -42,16 +43,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "gross_income"
+                      "fact": "countable_income"
                     },
                     {
-                      "op": "mul",
-                      "args": [
-                        {
-                          "fact": "md_standard_of_need"
-                        },
-                        0.61
-                      ]
+                      "fact": "tanfPaymentStandard"
                     }
                   ]
                 }
@@ -65,22 +60,67 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 07.03.03.07; 42 USC 602",
+          "citation": "COMAR 07.03.03.11A",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance"
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.03.11",
+          "locator": "Section A",
+          "quote": "A. The assistance unit is not eligible for TCA if the total net income of the case calculated as described in Regulation .13 of this chapter is more than the allowable payment amount for the unit size as described in Regulation .17 of this chapter.",
+          "quote_sha256": "82ed17c3e8b82c605088f85c9cd84ac241045e21196a7e2c95d4bc7fc9ad8956",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, Temporary Cash Assistance page",
+          "role": "explains",
+          "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance",
+          "locator": "Eligibility",
+          "quote": "Earned and unearned income cannot exceed the benefit level paid for the assistance unit size",
+          "quote_sha256": "1fc2b11d7e3b826fc21b75e3b198f20802ed3ec381dae3fee9d0dc4563d32abf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No 61 percent of standard of need test applies to a family. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The 61 percent figure in Human Services 5-316 is a State budget funding rule."
       },
-      "title": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
-      "notes": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size Decides: tanf_md_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net countable income must be below the TCA benefit amount for the unit size (COMAR 07.03.03.13E); no 61% of standard of need test. Quote: \"Earned and unearned income cannot exceed the benefit level paid for the assistance unit size\" (https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance). Value left as loaded until Graham decides."
+      "title": "Maryland TCA income test: net income must not be more than the allowable payment for the assistance unit size",
+      "notes": "tanfPaymentStandard is the allowable payment for the unit size. countable_income is net income after the COMAR 07.03.03.13 disregards. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Net income equal to the $773 payment is income eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 77300,
+        "tanfPaymentStandard": 77300,
+        "tanf_md_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Net income equal to the payment cannot be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 77300,
+        "tanfPaymentStandard": 77300,
+        "tanf_md_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Net income one cent over the payment may be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 77301,
+        "tanfPaymentStandard": 77300,
+        "tanf_md_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

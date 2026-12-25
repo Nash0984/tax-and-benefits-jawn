@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.me_medicaid_pregnant_200fpl"
   ],
-  "title": "Maine MaineCare covers pregnant women at up to 200% of the Federal Poverty Level.",
-  "statement": "Maine MaineCare covers pregnant women at up to 200% of the Federal Poverty Level.",
+  "title": "Maine MaineCare covers pregnant women at up to 209% of the Federal Poverty Level.",
+  "statement": "Maine MaineCare covers pregnant women at up to 209% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "ME",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_me_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            200
+                            209
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "22 M.R.S. Sec. 3174; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines (June 23, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "locator": "Pregnant Individuals",
+          "quote": "214% $2,847 $3,860 $4,873 $5,886 $1,013 Pregnant individuals are provided coverage for 12 months postpartum.",
+          "quote_sha256": "e099e5f43b4292bd6c766fc01714495d8ba19bd57ba5f3f7d188512c82236d35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Maine",
+          "quote": "|Maine |300% |300% |300% |N/A |209% |N/A |100% |133% ⁷ |",
+          "quote_sha256": "dcd305e9fddd401984a19b3c7dd86f2c5d2c9192570296ddbd8b4aa0fd657e50",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 200 percent. State law (22 MRSA 3174-G) sets 209 percent, and MaineCare applies 214 percent with the 5-point disregard."
       },
-      "title": "Maine MaineCare covers pregnant women at up to 200% of the Federal Poverty Level.",
-      "notes": "Maine MaineCare covers pregnant women at up to 200% of the Federal Poverty Level. Decides: medicaid_me_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 209%. Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Maine | 300% | 300% | 300% | N/A | 209% | N/A | 100% | 133% 7\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Maine MaineCare covers pregnant women at up to 209% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (214 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 209 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 209000,
+        "medicaid_me_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 209 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 209000,
+        "medicaid_me_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 209 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 209001,
+        "medicaid_me_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -9,33 +9,75 @@
   "program": "philadelphia-homestead-exemption",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2023-01-01"
+        "from": "2023-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 8000000,
+      "legal_basis": [
+        {
+          "citation": "Phila. Code Sec. 19-1301.2(2.3)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215",
+          "locator": "Subsection (2.3)",
+          "quote": "Commencing in tax year 2023, and continuing through and including tax year 2024, a homestead exclusion is hereby provided in the amount of eighty thousand dollars ($80,000).",
+          "quote_sha256": "e78b8250e65c0a0aff2d41d3efc3951662219da4cf88ea9aac2da8e4706eb78d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$100,000 did not apply in tax years 2023 and 2024. The Code sets $80,000 for those two years and $100,000 from tax year 2025."
+      },
+      "title": "PHL_HOMESTEAD exemption_amount_cents"
+    },
+    {
+      "effective": {
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": 10000000,
       "legal_basis": [
         {
-          "citation": "Phila. Code Sec. 19-1301.1; Philadelphia Ordinance No. 220730",
+          "citation": "Phila. Code Sec. 19-1301.2(2.4)",
           "role": "sets",
-          "url": "https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215",
+          "locator": "Subsection (2.4)",
+          "quote": "Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount of one hundred thousand dollars ($100,000).",
+          "quote_sha256": "c29a5efe46bc1ff07f8ec41c3edfb21c8c4cb52e4efe9730e9b82f569b153881",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Bill No. 240492",
+          "role": "explains",
+          "url": "https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F",
+          "locator": "Section 1",
+          "quote": "(2.4) Commencing in tax year 2025, and continuing thereafter, a homestead_ _exclusion is hereby provided in the amount of one hundred thousand dollars ($100,000).",
+          "quote_sha256": "1768d7f370781bca3f75e7d582e8edd49223f2bf54d14220973cd933cd8b0252",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$100,000 did not apply in tax years 2023 and 2024. The Code sets $80,000 for those two years and $100,000 from tax year 2025."
       },
-      "title": "PHL_HOMESTEAD exemption_amount_cents",
-      "notes": "Source publication: Philadelphia OPA Homestead Exemption Program (phila.gov); Ordinance No. 220730 (eff. TY2023). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $80,000 for TY2023-2024; $100,000 from TY2025 (Bill No. 240492). Quote: \"(2.3) Commencing in tax year 2023, and continuing ... through and including tax year 2024, a homestead exclusion is hereby provided in the amount of eighty thousand dollars ($80,000). (2.4) Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount\" (https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F). Value left as loaded until Graham decides."
+      "title": "PHL_HOMESTEAD exemption_amount_cents"
     }
   ],
   "origin": [

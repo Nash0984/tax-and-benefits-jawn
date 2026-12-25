@@ -4,39 +4,70 @@
   "former_ids": [
     "workbook.program_parameters.snap.income_variance_threshold_cents.cents.us"
   ],
-  "title": "SNAP income_variance_threshold_cents",
-  "statement": "SNAP income_variance_threshold_cents",
+  "title": "SNAP: monthly income change that a household must report",
+  "statement": "SNAP: monthly income change that a household must report",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2023-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 5000,
+      "value": 12500,
       "legal_basis": [
         {
-          "citation": "7 CFR Sec. 273.12(a)(1)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments; 7 CFR 273.12(a)(1)(i)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.12"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Income change reporting threshold",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $50 in the regulation is something else. A household must report a change in income over $125 in fiscal year 2026 and over $150 in fiscal year 2027."
       },
-      "title": "SNAP income_variance_threshold_cents",
-      "notes": "sourcePublication: FNS SNAP Certification Policy. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: $100 for unearned income and for earned income changes; $50 appears only for decreases that raise benefits (273.12(c)(1)(ii)). Quote: \"(A) A change of more than $100 in the amount of unearned income, except changes relating to public assistance (PA) or general assistance (GA)...\" (https://www.ecfr.gov/current/title-7/section-273.12). Value left as loaded until Graham decides."
+      "title": "SNAP: monthly income change that a household must report",
+      "notes": "Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 15000,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments; 7 CFR 273.12(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "locator": "Income change reporting threshold",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $50 in the regulation is something else. A household must report a change in income over $125 in fiscal year 2026 and over $150 in fiscal year 2027."
+      },
+      "title": "SNAP: monthly income change that a household must report",
+      "notes": "Workbook source file: seedProgramParameters.ts."
     }
   ],
   "origin": [

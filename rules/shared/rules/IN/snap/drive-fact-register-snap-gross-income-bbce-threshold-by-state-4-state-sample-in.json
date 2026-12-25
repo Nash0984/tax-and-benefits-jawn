@@ -9,33 +9,76 @@
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-06-30"
       },
       "status": "active",
       "value": "Maryland 200% FPL | Utah 130% FPL (no BBCE) | Indiana 130% FPL (BBCE, same as federal) | Michigan 200% FPL",
       "legal_basis": [
         {
-          "citation": "7 CFR 273.2(j)(2) + respective state admin codes",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ind. Code 12-14-30-4, as amended by P.L. 63-2026, section 5 (Senate Enrolled Act 1), effective July 1, 2026",
+          "role": "changes",
+          "url": "https://iga.in.gov/legislative/2026/bills/senate/1/details",
+          "quote": "Public Law 63",
+          "quote_sha256": "8306c4a730503617b6fe1b21ac80b871c9747d52e95bcce2e930e3e8f98422a9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026 (Senate Enrolled Act 1, P.L. 63-2026)."
       },
-      "title": "SNAP gross income BBCE threshold by state (4-state sample)",
-      "notes": "Confirms MD's 200% FPL BBCE threshold already in register Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline) - UNDATED. Source document: POLICY_CODEX.md v9.0.0 (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Indiana is not listed in the FNS BBCE table (page updated Nov 18, 2026), so Indiana has no BBCE; its 130% gross limit is the federal standard. Quote: \"Maryland | All households are eligible (referral to services on application) | No limit on assets | 200% ... Michigan | All households are eligible (language on application and notice) | No limit on assets | 200%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "SNAP gross income BBCE threshold by state (4-state sample)"
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": "Maryland 200% FPL | Utah 130% FPL (no BBCE) | Indiana 130% FPL (no BBCE since July 1, 2026) | Michigan 200% FPL",
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ind. Code 12-14-30-4, as amended by P.L. 63-2026, section 5 (Senate Enrolled Act 1), effective July 1, 2026",
+          "role": "changes",
+          "url": "https://iga.in.gov/legislative/2026/bills/senate/1/details",
+          "quote": "Public Law 63",
+          "quote_sha256": "8306c4a730503617b6fe1b21ac80b871c9747d52e95bcce2e930e3e8f98422a9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026 (Senate Enrolled Act 1, P.L. 63-2026)."
+      },
+      "title": "SNAP gross income BBCE threshold by state (4-state sample)"
     }
   ],
   "origin": [

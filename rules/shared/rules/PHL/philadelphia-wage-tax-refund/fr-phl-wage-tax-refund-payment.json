@@ -9,12 +9,13 @@
   "program": "philadelphia-wage-tax-refund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "wageTaxPaidCents",
-      "unit": "see facts.json"
+      "fact": "wage_tax_paid_cents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "gt",
           "args": [
             {
-              "fact": "wageTaxPaidCents"
+              "fact": "wage_tax_paid_cents"
             },
             0
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

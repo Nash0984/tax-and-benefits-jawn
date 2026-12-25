@@ -4,21 +4,26 @@
   "former_ids": [
     "ontology.va_tanf_earned_income_disregard"
   ],
-  "title": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
-  "statement": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
+  "title": "Virginia TANF earned income disregard: the SNAP standard deduction, then 20% of the remaining earned income",
+  "statement": "Virginia TANF earned income disregard: the SNAP standard deduction, then 20% of the remaining earned income",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "snap_standard_deduction",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,27 +37,33 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
+              "op": "mul",
+              "args": [
+                5,
+                {
+                  "fact": "countable_earned_income"
+                }
+              ]
             },
             {
-              "op": "sub",
+              "op": "mul",
               "args": [
+                4,
                 {
-                  "op": "sub",
+                  "op": "max",
                   "args": [
                     {
-                      "fact": "earned_income"
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        {
+                          "fact": "snap_standard_deduction"
+                        }
+                      ]
                     },
-                    90
-                  ]
-                },
-                {
-                  "op": "mul",
-                  "args": [
-                    {
-                      "fact": "earned_income"
-                    },
-                    0.3
+                    0
                   ]
                 }
               ]
@@ -62,22 +73,57 @@
       },
       "legal_basis": [
         {
-          "citation": "22 VAC 40-295-70; 42 USC 602(a)(7)",
+          "citation": "22VAC40-295-50(C)",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://law.lis.virginia.gov/admincode/title22/agency40/chapter295/section50",
+          "locator": "subsection C",
+          "quote": "When determining initial eligibility, or ongoing eligibility for non-VIEW participants, the following is disregarded from the monthly earned income of the assistance unit: 1. An amount equal to the standard deduction used in the Food Stamp program; and 2. Twenty percent of the remainder.",
+          "quote_sha256": "702f2e805429830dcb91b7fc2ccaaf45df9c77fd1f813ef466a109e19c6d3ab3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 305.3 B",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.3 B",
+          "quote": "deduct 20% of the remaining earned income, including profit produced by self-employment.",
+          "quote_sha256": "89e309d8331448c14f404da115d498fa24a8b6889b681b03ccbdf1a13385b6d9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia takes off the SNAP standard deduction and then 20 percent of the rest, with no 12-month limit. The stored $90 and 30 percent is the old AFDC formula, and the 90 was also counted as cents."
       },
-      "title": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
-      "notes": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment Decides: tanf_va_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Standard deduction by unit size ($198 for 2) plus 20% of the remainder; VIEW participants keep eligibility up to 100% FPL for 24 months (enhanced disregard). Quote: \"3. Standard Deduction - A standard deduction is subtracted from the gross earned income for the assistance unit whose income is not otherwise exempt. ... 4. 20% Deduction of the Remaining Earned Income - After applying the disregards in items 1-3, deduct 20% of the remaining earned income\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "Virginia TANF earned income disregard: the SNAP standard deduction, then 20% of the remaining earned income",
+      "notes": "Child care costs come off after this step. People in VIEW, the work program, use the same steps and stay eligible up to 100 percent of the poverty level (150 percent for two-parent TANF-UP cases). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,000 earned, $209 deduction, 20 percent of $791 off",
+      "on": "2026-01-15",
+      "facts": {
+        "earned_income": 100000,
+        "snap_standard_deduction": 20900,
+        "countable_earned_income": 63280
+      },
+      "expect": true
+    },
+    {
+      "name": "old $90 and 30 percent formula",
+      "on": "2026-01-15",
+      "facts": {
+        "earned_income": 100000,
+        "snap_standard_deduction": 20900,
+        "countable_earned_income": 61000
+      },
+      "expect": false
     }
   ],
   "origin": [

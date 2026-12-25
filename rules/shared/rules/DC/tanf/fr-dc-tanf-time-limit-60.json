@@ -4,57 +4,127 @@
   "former_ids": [
     "fr_dc_tanf_time_limit_60"
   ],
-  "title": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
-  "statement": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
+  "title": "District of Columbia TANF - 60-Month Time Limit From October 1, 2027, With Hardship Extension (D.C. Code Sec. 4-205.11a)",
+  "statement": "District of Columbia TANF - 60-Month Time Limit From October 1, 2027, With Hardship Extension (D.C. Code Sec. 4-205.11a)",
   "program": "tanf",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "totalTanfMonthsReceived",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "hardshipExemptionActive",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-10-01"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "lt",
+          "op": "or",
           "args": [
             {
-              "fact": "totalTanfMonthsReceived"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "totalTanfMonthsReceived"
+                },
+                60
+              ]
             },
-            60
+            {
+              "fact": "hardshipExemptionActive"
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19; 42 U.S.C. Sec. 608(a)(7)(A)",
+          "citation": "DC DHS, TANF Program Update",
+          "role": "explains",
+          "url": "https://dhs.dc.gov/page/tanf-program-update",
+          "locator": "What happens to my TANF benefits after 60 months?",
+          "quote": "Beginning October 1, 2027, if you have been receiving TANF benefits for 60 months or longer, your household will no longer be eligible for TANF benefits unless your household qualifies for a hardship extension.",
+          "quote_sha256": "31135b735d848e1802e5b6aa52e6e67d6a666511ccbd7de3b4f09c00272a6d37",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Law 26-189, section 5063",
           "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189",
+          "locator": "section 5063",
+          "quote": "is amended by striking the date \"October 1, 2026\" and inserting the date \"October 1, 2027\" in its place.",
+          "quote_sha256": "ecfcaa85e33cb25c5d9a5867800ba99465a6d11c5db5cca2965790dfb44d48db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Law 26-189 (Fiscal Year 2027 Budget Support Act of 2026), section 552(c-4)(2)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189",
+          "locator": "section 552(c-4)(2)",
+          "quote": "The level of District-funded TANF assistance paid to each assistance unit receiving benefits under section 511a(a-1) shall be as follows: ... For Fiscal Year 2028 and thereafter, $0.",
+          "quote_sha256": "4f707efc992a67d01717033129b89471fcf818b7af19e35b223f855c04f06766",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Code 4-205.11a, applicability note",
+          "role": "explains",
           "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11a",
-          "quote": "(a) Federally-funded TANF benefits shall not be provided to any assistance unit that includes an adult who has received federally-funded TANF benefits for 60 months (whether or not consecutive) after February 28, 1997.",
-          "quote_sha256": "25996719b24444ed989a97fc294d344067ab5873b49e2fae118a28ad8ba8b150"
+          "locator": "Applicability",
+          "quote": "Section 5063 of D.C. Law 26-55 provided that the amendments made to this section by section 5062 of D.C. Law 26-55 shall apply as of October 1, 2027.",
+          "quote_sha256": "974a6e1b9732799a916bdf4a14f9a07cb1fae97cc9703f08b6b2e2b3d098f3b4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "DC has no 60-month cutoff now: it keeps paying with District funds. The cutoff starts October 1, 2027, with a hardship extension, so the rule cannot run from October 1, 2025."
       },
-      "title": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
-      "notes": "DC TANF follows the federal 60-month lifetime limit per D.C. Code Sec. 4-205.19 and DCMR Title 29 Sec. 5204. DC does not impose a shorter state-level time limit. Households that have received TANF cash assistance (DC POWER) for 60 or more cumulative months are ineligible for further federally-funded TANF unless a hardship extension applies. Months during which a Family Violence Option (FVO) waiver was active are tolled per 29 DCMR Sec. 5207.2. Axiom: totalTanfMonthsReceived < 60 is required for continued eligibility. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "District of Columbia TANF - 60-Month Time Limit From October 1, 2027, With Hardship Extension (D.C. Code Sec. 4-205.11a)",
+      "notes": "No version covers October 1, 2025 to September 30, 2027, because no month count ends DC cash assistance in that time. ontology.dc-tanf-time-limit-60, as corrected, states that period. Workbook source file: state-energy.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "59 months in October 2027 passes",
+      "on": "2027-10-01",
+      "facts": {
+        "totalTanfMonthsReceived": 59,
+        "hardshipExemptionActive": false
+      },
+      "expect": true
+    },
+    {
+      "name": "60 months in October 2027 with no hardship extension fails",
+      "on": "2027-10-01",
+      "facts": {
+        "totalTanfMonthsReceived": 60,
+        "hardshipExemptionActive": false
+      },
+      "expect": false
+    },
+    {
+      "name": "72 months with a hardship extension passes",
+      "on": "2027-10-01",
+      "facts": {
+        "totalTanfMonthsReceived": 72,
+        "hardshipExemptionActive": true
+      },
+      "expect": true
     }
   ],
   "origin": [

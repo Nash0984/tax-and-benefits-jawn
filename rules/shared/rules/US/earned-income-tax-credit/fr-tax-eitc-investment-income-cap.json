@@ -5,23 +5,25 @@
     "fr_tax_eitc_investment_income_cap"
   ],
   "title": "EITC Investment Income Cap (IRC Sec. 32(i))",
-  "statement": "EITC Investment Income Cap (IRC Sec. 32(i))",
+  "statement": "The investment-income condition for EITC permits up to $11,950 in tax year 2025 and up to $12,200 in tax year 2026, including the limit itself.",
   "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "investmentIncome",
-      "unit": "see facts.json"
+      "fact": "investment_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -29,9 +31,11 @@
           "op": "le",
           "args": [
             {
-              "fact": "investmentIncome"
+              "fact": "investment_income"
             },
-            1195000
+            {
+              "ref": "register.eitc-investment-cap-cents.default.us"
+            }
           ]
         }
       },
@@ -45,17 +49,58 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
         "by": "Proof task, 2026-12-06: quote read on the linked official page",
         "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "reason": "Corrected the inferred October 2025 start and unbounded $11,950 literal by using the existing dated tax-year parameter for 2025 and 2026, checked against IRS EITC tables."
       },
       "title": "EITC Investment Income Cap (IRC Sec. 32(i))",
-      "notes": "Earned Income Tax Credit: a filer is not eligible if investment income exceeds $11,950 for tax year 2025 (Rev. Proc. 2024-40, Sec. 3.12). Investment income includes taxable interest, dividends, capital gains, and passive income. Threshold is in integer cents (1,195,000). Variable: investmentIncome (cents integer, lowercased from InvestmentIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The imported source used a fixed $11,950 literal with an inferred October 1, 2025 start and no end date. IRS EITC tables identify calendar-tax-year limits: $11,950 for 2025 and $12,200 for 2026. This component now resolves the dated parameter instead of extending a tax-year figure indefinitely. This condition alone does not determine EITC eligibility."
+    }
+  ],
+  "tests": [
+    {
+      "name": "TY2025 investment limit includes $11,950",
+      "on": "2025-01-01",
+      "facts": {
+        "investment_income": 1195000
+      },
+      "expect": true
+    },
+    {
+      "name": "TY2025 excludes one cent above $11,950",
+      "on": "2025-12-31",
+      "facts": {
+        "investment_income": 1195001
+      },
+      "expect": false
+    },
+    {
+      "name": "TY2026 includes investment income between the old and new limits",
+      "on": "2026-01-01",
+      "facts": {
+        "investment_income": 1200000
+      },
+      "expect": true
+    },
+    {
+      "name": "TY2026 investment limit includes $12,200",
+      "on": "2026-12-31",
+      "facts": {
+        "investment_income": 1220000
+      },
+      "expect": true
+    },
+    {
+      "name": "TY2026 excludes one cent above $12,200",
+      "on": "2026-12-31",
+      "facts": {
+        "investment_income": 1220001
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-wic-participant-category",
+  "former_ids": [
+    "fr_fed_wic_participant_category"
+  ],
+  "title": "WIC Participant Category Requirement",
+  "statement": "WIC covers pregnant, postpartum, and breastfeeding women, infants, and children under age 5.",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "hasInfant",
+      "unit": "bool"
+    },
+    {
+      "fact": "isBreastfeeding",
+      "unit": "bool"
+    },
+    {
+      "fact": "isPostpartum",
+      "unit": "bool"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "is_pregnant"
+            },
+            {
+              "fact": "isPostpartum"
+            },
+            {
+              "fact": "isBreastfeeding"
+            },
+            {
+              "fact": "hasInfant"
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "child_age"
+                },
+                5
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(b); 42 U.S.C. § 1786",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing WIC participant category axiom fr_fed_wic_participant_category from Nash0984/JAWNmono1 engine/z3/wicRules.ts."
+      },
+      "title": "WIC Participant Category Requirement"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household with a 3-year-old child passes WIC participant category",
+      "on": "2026-03-01",
+      "facts": {
+        "is_pregnant": false,
+        "isPostpartum": false,
+        "isBreastfeeding": false,
+        "hasInfant": false,
+        "child_age": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Household with only a 6-year-old child and no qualifying woman/infant fails",
+      "on": "2026-03-01",
+      "facts": {
+        "is_pregnant": false,
+        "isPostpartum": false,
+        "isBreastfeeding": false,
+        "hasInfant": false,
+        "child_age": 6
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/wicRules.ts",
+      "locator": "WIC_PARTICIPANT_CATEGORY_RULE, id fr_fed_wic_participant_category"
+    }
+  ]
+}

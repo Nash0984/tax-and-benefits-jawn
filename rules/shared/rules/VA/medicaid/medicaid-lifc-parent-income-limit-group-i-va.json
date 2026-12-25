@@ -1,0 +1,69 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.va.lifc-income-limit.group-i",
+  "title": "Virginia LIFC parent income limits, locality group I",
+  "statement": "Virginia's monthly Low-Income Families with Children (LIFC) parent/caretaker income limits for locality Group I are listed by household size.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": { "from": "2025-07-01", "to": "2026-06-30" },
+      "status": "active",
+      "value": {
+        "1": 32900,
+        "2": 49500,
+        "3": 63200,
+        "4": 76400,
+        "5": 89600,
+        "6": 101000,
+        "7": 114200,
+        "8": 127600
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M04, Appendix 3, LIFC Income Limits (effective July 1, 2025)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/0aynyhxk/m04-1-1-26a.pdf",
+          "locator": "Appendix 3, Group I monthly income limits, household sizes 1-8",
+          "document_type": "manual"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official Virginia DMAS Chapter M04 checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Record the exact Virginia LIFC parent/caretaker dollar limits instead of using CMS's percentage conversion." }
+    },
+    {
+      "effective": { "from": "2026-07-01" },
+      "status": "active",
+      "value": {
+        "1": 33800,
+        "2": 50900,
+        "3": 64900,
+        "4": 78500,
+        "5": 92000,
+        "6": 103700,
+        "7": 117300,
+        "8": 131000
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts, Low-Income Families with Children (LIFC) Income Limits (effective July 1, 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "LIFC Income Limits, Group I Income Chart, monthly amounts, household sizes 1-8",
+          "document_type": "manual",
+          "quote": "Low-Income Families with Children (LIFC) Income Limits Effective Date: July 1, 2026 ... Group I Income Chart ... 1 $338 $4,056 ... 2 $509 $6,108 ... 3 $649 $7,788 ... 4 $785 $9,420 ... 5 $920 $11,040 ... 6 $1,037 $12,444 ... 7 $1,173 $14,076 ... 8 $1,310 $15,720"
+        }
+      ],
+      "evidence": { "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked manual chart", "verified_at": "2026-12-25" },
+      "change": { "by": "Claude Code session, 2026-12-25, for Graham O'Neill", "at": "2026-12-25", "reason": "The July 1, 2025 limits were still answering for dates after Virginia raised them on July 1, 2026." }
+    }
+  ],
+  "origin": [
+    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Eligibility Manual, Chapter M04, Appendix 3", "locator": "LIFC Income Limits, Group I" }
+  ]
+}

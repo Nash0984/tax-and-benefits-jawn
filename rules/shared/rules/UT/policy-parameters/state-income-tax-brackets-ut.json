@@ -1,0 +1,45 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.ut",
+  "title": "UT State Income Tax Brackets (TY2025)",
+  "statement": "UT state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": null,
+          "rate": 4.65
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "Utah Code § 59-10-104(2)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 UT state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:UT"
+    }
+  ]
+}

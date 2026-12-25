@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.ny",
+  "title": "NY LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 NY LIHEAP annual heating benefit cap ($900) and cooling benefit cap ($100) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 90000,
+        "annualCoolingBenefitCents": 10000
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Soc. Serv. Law § 97; NY OTDA HEAP 2025-2026 benefit schedule @source-cited",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 NY LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "NY"
+    }
+  ]
+}

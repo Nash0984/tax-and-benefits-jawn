@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "VT",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 200,
+      "value": 208,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "Vermont Health Benefits Eligibility and Enrollment Rule 7.03(a)(2) (01/01/2026, GCR 25-051)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://humanservices.vermont.gov/sites/ahsnew/files/documents/HBEE-Part-2-Eligibility-Standards.pdf",
+          "locator": "Pregnant woman, paragraph (i)",
+          "quote": "with a MAGI-based household income, as defined in § 28.03, that is at or below 208 percent of the FPL for the applicable family size.",
+          "quote_sha256": "479ee33f75bf88ca5998b8e9c058d1f98dae9880f6c822b3a74c5f3df0acf7d2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Vermont",
+          "quote": "|Vermont |312% |312% |312% |N/A |208% |N/A |43%($) |133% |",
+          "quote_sha256": "48556894c645c491e4977e0d2fe2c8bd4c058e9042ed5d3246c38faca12b2791",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 200 is not a Vermont limit. The limit for pregnant women is 208 percent."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Vermont. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 208% FPL. Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Vermont | 312% | 312% | 312% | N/A | 208% | N/A | 43%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (213 percent with it)."
     }
   ],
   "origin": [

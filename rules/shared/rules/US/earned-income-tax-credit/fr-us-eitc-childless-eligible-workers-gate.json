@@ -10,28 +10,29 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "agi_cents",
-      "unit": "see facts.json"
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
     },
     {
       "fact": "childless_agi_phaseout_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "earned_income_cents",
-      "unit": "see facts.json"
+      "fact": "earned_income",
+      "unit": "cents"
     },
     {
       "fact": "eitc_childless_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "taxpayer_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -72,7 +73,7 @@
                   "op": "gt",
                   "args": [
                     {
-                      "fact": "earned_income_cents"
+                      "fact": "earned_income"
                     },
                     0
                   ]
@@ -81,7 +82,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "agi_cents"
+                      "fact": "adjusted_gross_income"
                     },
                     {
                       "fact": "childless_agi_phaseout_cents"
@@ -103,7 +104,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

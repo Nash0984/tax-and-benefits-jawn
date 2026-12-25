@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 74,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Minnesota sets no percent-of-poverty income limit for MFIP, so 74 percent is not in the law. Minn. Stat. 142G.16 tests income against the family wage level in dollars. The corrected rule fr-mn-tanf-income-74fpl holds the test."
       },
       "title": "Minnesota tanf income limit fpl pct",
-      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Dollar standards: transitional standard $1,430 for 3 (about 64% FPL) and family wage level $1,573 for 3 (about 71% FPL); no 74% FPL figure. Quote: \"FAMILY WAGE LEVEL ... TRANSITIONAL STANDARD ... # Eligible People Full Standard Cash Portion Food Portion ... 3 $1,573 $1,430 $778 $652\" (https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072967.pdf). Value left as loaded until Graham decides."
+      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Minnesota sets no percent-of-poverty income limit for MFIP, so 74 percent is not in the law. Minn. Stat. 142G.16 tests income against the family wage level in dollars. The corrected rule fr-mn-tanf-income-74fpl holds the test."
     }
   ],
   "origin": [

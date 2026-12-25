@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.tax_yctc_agi_ceiling_cents.ca"
   ],
-  "title": "California Young Child Tax Credit AGI ceiling, tax year 2024",
-  "statement": "California Young Child Tax Credit AGI ceiling, tax year 2024",
+  "title": "California Young Child Tax Credit income ceiling",
+  "statement": "California Young Child Tax Credit income ceiling",
   "program": "policy-parameters",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -18,25 +19,86 @@
         "to": "2024-12-31"
       },
       "status": "active",
-      "value": 3113700,
+      "value": 3195000,
       "legal_basis": [
         {
-          "citation": "jurisdictionEitcTables.ts",
+          "citation": "2024 Instructions for Form FTB 3514",
           "role": "sets",
-          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
+          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html",
+          "locator": "General Information",
+          "quote": "the credit amount phases out as earned income exceeds the threshold amount of $26,626, and completely phases out at $31,951.",
+          "quote_sha256": "f2c6b916315b026e91053c8598fdd915c7913b475e17b233b861980332b46337",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
       },
-      "title": "California Young Child Tax Credit AGI ceiling, tax year 2024",
-      "notes": "Depends on the CalEITC value (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: Set equal to the CalEITC ceiling in code.. Proof task, 2026-12-06: the source differs. Source: $31,950. Quote: \"If your federal AGI exceeds $31,950, check the box on line 23b and stop here, you do not qualify for the credit. ... the credit amount phases out as earned income exceeds the threshold amount of $26,626, and completely phases out at $31,951.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
+      "title": "California Young Child Tax Credit income ceiling"
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 3290000,
+      "legal_basis": [
+        {
+          "citation": "FTB CalEITC eligibility and credit page, 2025 table",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "locator": "2025 CalEITC credit table, \"CalEITC, YCTC, FYTC max income\" column",
+          "quote": "|**1** |$32,900 |$2,016 |$1,189 |$1,189 |$4,328 |",
+          "quote_sha256": "d36442d851a0a2e500074ed1b069e999564b4bbcdf870d0c2e178c0ceb386dd6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
+      },
+      "title": "California Young Child Tax Credit income ceiling"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 3405000,
+      "legal_basis": [
+        {
+          "citation": "2026 Instructions for Form FTB 3514",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "General Information",
+          "quote": "the credit amount phases out as earned income exceeds the threshold amount of $28,357, and completely phases out at $34,051.",
+          "quote_sha256": "33b3a46919e06c6b0bb2b5fb2a947206dae1ad592cb6f341ecf50c041a597d13",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
+      },
+      "title": "California Young Child Tax Credit income ceiling"
     }
   ],
   "origin": [

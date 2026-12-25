@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_nc_tanf_income_gross"
   ],
-  "title": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
-  "statement": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
+  "title": "North Carolina Work First income test: countable income must be below the need standard (N.C. Gen. Stat. 108A-27.01)",
+  "statement": "North Carolina Work First income test: countable income must be below the need standard (N.C. Gen. Stat. 108A-27.01)",
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,35 +30,68 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
-              "fact": "tanfPaymentStandard"
+              "fact": "tanf_standard_of_need"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "10A NCAC 71W .0501; NCGS Sec. 108A-27; 45 CFR 260.30",
+          "citation": "N.C. Gen. Stat. 108A-27.01",
           "role": "sets",
-          "url": "https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment="
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html",
+          "locator": "Income table",
+          "quote": "The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below. The payment level for Work First Family Assistance shall be fifty percent (50%) of the standard of need. ... 3 6,528",
+          "quote_sha256": "f5881342119a9ba83c5ce499b69934841b78d0eb9e860ee1923d6fa9094eedee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "explains",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "locator": "Need Standard by number in the budget unit",
+          "quote": "Subtract the total from the Need Standard for the number in the family unit. The payment is 50% of the difference unless there is recoupment and/or sanction. ... Need Standard $362 $472 $544 $594 $648 $698 $746",
+          "quote_sha256": "ee54fcd452bf74d90160de4cde7bc700e380a2cbf15a668412d3c114e223c51e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "North Carolina tests net income, not gross, and against the need standard ($544 for 3), not the maximum payment ($272 for 3). The payment is half the gap."
       },
-      "title": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
-      "notes": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size, stored in tanf_income_limits (jurisdictionCode=NC). Source: NCDHHS Work First Maximum Allotment table (ncdhhs.gov). Income limit ~ 49% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income (after 27.5% earned income exclusion) is compared with the need standard ($544 for 3); the $272 maximum allotment is the maximum payment, not the income limit. Quote: \"The Work First monthly payment is 50% of the difference between the total countable income and the need standard. The need standard is based on the number of eligible family members: ... 3 ... $544\" (https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment=). Value left as loaded until Graham decides."
+      "title": "North Carolina Work First income test: countable income must be below the need standard (N.C. Gen. Stat. 108A-27.01)",
+      "notes": "countable_income is after the 27.5 percent earned income exclusion. No payment is made when the amount would be under $25. New fact tanf_standard_of_need: $362, $472, $544, $594, $648, $698, $746, $772 for sizes 1 to 8. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income of $543 for 3 is below the $544 need standard",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 54300,
+        "tanf_standard_of_need": 54400
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income equal to the need standard fails",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 54400,
+        "tanf_standard_of_need": 54400
+      },
+      "expect": false
     }
   ],
   "origin": [

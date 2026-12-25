@@ -9,24 +9,25 @@
   "program": "liheap",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "fpl_150_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "heat_termination_risk",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_pa_crisis_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -71,25 +72,62 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 6140.81; 42 USC 8623(c)",
+          "citation": "55 Pa. Code Sec. 601.32(1)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf",
-          "quote": "DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each January when the annual guidelines are posted.",
-          "quote_sha256": "7835deb15b404f223b8e5f7ff1611c0be297367cbaa8bced8a5c7d41815b587d"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.32.html&d=reduce",
+          "locator": "Sec. 601.32(1)",
+          "quote": "The household shall meet the general eligibility requirements under § 601.31 (relating to general eligibility requirements), the responsibility for heating costs and Pennsylvania residency.",
+          "quote_sha256": "2fc1dc20ac942e7f1dd0a3b3abb1d4e9c523a3cf57d8e67982053d583af7dca4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "55 Pa. Code Sec. 601.32(2)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.32.html&d=reduce",
+          "locator": "Sec. 601.32(2)",
+          "quote": "The household shall be without heat or in imminent danger of being without heat because of a weather-related or energy supply shortage emergency.",
+          "quote_sha256": "2e616dda272063cd53fa6ae78f3fcf70e62d081ae49e21b20f6eebd4eafbe8cc",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "55 Pa. Code Sec. 601.31(1)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "locator": "Sec. 601.31(1)",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027 (2026-2027 season), Income Limits, p. 9",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "locator": "p. 9, Income Limits",
+          "quote": "DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each February when the annual guidelines are posted.",
+          "quote_sha256": "19d73f8ccddf2a25bba3b24f3619cfb09b08f805d469dde19ad3ed3f21ac74e3",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. Sec. 8623(c)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8623.htm",
+          "locator": "Sec. 8623(c)",
+          "quote": "a reasonable amount based on data from prior years shall be reserved until March 15 of each program year by each State for energy crisis intervention.",
+          "quote_sha256": "6673aebdb348f2503e1cafed3231ced6c1822b98174ffcfedac502a289e8e91d",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the linked documents",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "The citation 55 Pa. Code Sec. 6140.81 is wrong: no Chapter 6140 or Sec. 6140.81 exists on the Pennsylvania Code site (File not found), and Title 55 has Chapter 6100 for intellectual disability and autism services. The LIHEAP crisis rule is 55 Pa. Code Sec. 601.32 (eligibility requirements for crisis benefits), which requires the general eligibility requirements of Sec. 601.31 (the 150 percent income limit) and a household without heat or in imminent danger of being without heat."
       },
       "title": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants",
-      "notes": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants Decides: liheap_pa_crisis_eligible. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants Decides: liheap_pa_crisis_eligible. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is the 2026-2027 plan; the 2025-2026 plan file at pa.gov is gone. Citation corrected 2026-12-19 from 55 Pa. Code Sec. 6140.81 (does not exist) to Sec. 601.32 and Sec. 601.31(1). Sec. 601.32(1) sends the income test to Sec. 601.31, which sets 150 percent of the poverty level; Sec. 601.32(2) is the no-heat or imminent-danger condition (the rule's heat_termination_risk input); Sec. 601.32(3) and the plan's crisis definition also require that the benefit resolve the emergency. The rule keeps its dated start; the 150 percent crisis limit is also stated in the FFY 2026 plan filed with HHS, Section 4, item 4.1 (HHS Poverty Guidelines 150.00%)."
     }
   ],
   "origin": [

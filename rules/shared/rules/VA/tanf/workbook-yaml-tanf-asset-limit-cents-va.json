@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 100000,
       "legal_basis": [
         {
-          "citation": "22 VAC 40-295-40",
+          "citation": "Virginia TANF Manual 303",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf",
+          "locator": "303",
+          "quote": "**303 – RESOURCES AFFECTING ELIGIBILITY - Repealed effective December 1, 2003.**",
+          "quote_sha256": "9ea3447de6fceeb35173dd486afee6acd90fea35ab490972abd3f872c04d6e80",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia TANF has had no resource limit since December 1, 2003, so the $1,000 limit does not exist."
       },
       "title": "TANF asset_limit_cents",
-      "notes": "Source publication: Virginia DSS VIEW Policy Manual (dss.virginia.gov) - FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: No TANF resource limit (repealed December 1, 2003). Quote: \"303 - RESOURCES AFFECTING ELIGIBILITY - Repealed effective December 1, 2003.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "notes": "Source publication: Virginia DSS VIEW Policy Manual (dss.virginia.gov) - FY2026. Status in the source: approved. Retired 2026-12-25: Virginia TANF has had no resource limit since December 1, 2003, so the $1,000 limit does not exist."
     }
   ],
   "origin": [

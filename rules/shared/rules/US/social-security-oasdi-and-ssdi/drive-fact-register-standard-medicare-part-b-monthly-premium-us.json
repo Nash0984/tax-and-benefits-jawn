@@ -10,16 +10,17 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
-      "value": "2025: $185.00; 2026: $202.90; 2027: not yet announced as of 2026-10-25",
+      "value": 18500,
       "legal_basis": [
         {
           "citation": "CMS fact sheet 2026 Medicare Parts A and B premiums and deductibles",
@@ -30,17 +31,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Standard Medicare Part B monthly premium",
-      "notes": "CMS usually announces the next premium in November. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+      "notes": "2025 figure is quoted in the CMS 2026 fact sheet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 20290,
+      "legal_basis": [
+        {
+          "citation": "CMS fact sheet 2026 Medicare Parts A and B premiums and deductibles",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+          "quote": "The standard monthly premium for Medicare Part B enrollees will be $202.90 for 2026, an increase of $17.90 from $185.00 in 2025.",
+          "quote_sha256": "ff6a04b3580e59728bdf047f5a8e529d206a51cce55497b808592b30a2f11948"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
+      },
+      "title": "Standard Medicare Part B monthly premium",
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). CMS had not announced the 2027 premium when this record was made; no 2027 version exists."
     }
   ],
   "origin": [

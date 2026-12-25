@@ -9,32 +9,33 @@
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "abawd_months_used",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "has_dependents",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_ut_abawd_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -115,7 +116,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

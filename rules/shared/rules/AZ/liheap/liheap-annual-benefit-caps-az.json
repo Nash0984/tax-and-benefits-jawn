@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.az",
+  "title": "AZ LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 AZ LIHEAP annual heating benefit cap ($200) and cooling benefit cap ($400) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 20000,
+        "annualCoolingBenefitCents": 40000
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. § 46-802; AZ DES LIHEAP State Plan CY2025 @source-cited",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 AZ LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "AZ"
+    }
+  ]
+}

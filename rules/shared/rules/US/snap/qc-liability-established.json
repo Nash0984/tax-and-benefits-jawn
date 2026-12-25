@@ -1,25 +1,23 @@
 {
   "format": "rule-record/1",
   "id": "qc.liability.established",
-  "former_ids": [
-    "qc.liability.established"
-  ],
   "title": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
   "statement": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "v.consecutive_years_over",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "v.probability_over_trigger_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -39,7 +37,7 @@
                   "fact": "v.consecutive_years_over"
                 },
                 {
-                  "ref": "snap.qc.liability.consecutive_years"
+                  "ref": "snap.qc.liability.consecutive-years"
                 }
               ]
             },
@@ -50,7 +48,7 @@
                   "fact": "v.probability_over_trigger_pct"
                 },
                 {
-                  "ref": "qc.liability.confidence_pct"
+                  "ref": "qc.liability.confidence-pct"
                 }
               ]
             }
@@ -78,7 +76,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

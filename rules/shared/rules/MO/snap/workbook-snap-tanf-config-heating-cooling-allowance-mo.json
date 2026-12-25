@@ -4,38 +4,42 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.mo"
   ],
-  "title": "Missouri heating cooling allowance",
-  "statement": "Missouri heating cooling allowance",
+  "title": "Missouri SNAP heating and cooling allowance, monthly",
+  "statement": "Missouri SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "MO",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 35000,
+      "value": 50900,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 30, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://dssmanuals.mo.gov/food-stamps/1115-000-00/1115-035-00/1115-035-25/1115-035-25-15/"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Missouri",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $350 does not match any published amount for this period."
       },
-      "title": "Missouri heating cooling allowance",
-      "notes": "Missouri does not use Broad-Based Cat-El (standard 130% FPL). FSD administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $495/month. Quote: \"Standard Utility Allowance (SUA): The standard utility allowance is $495 per month. ... Telephone Standard: The telephone standard is $79 per month.\" (https://dssmanuals.mo.gov/food-stamps/1115-000-00/1115-035-00/1115-035-25/1115-035-25-15/). Value left as loaded until Graham decides."
+      "title": "Missouri SNAP heating and cooling allowance, monthly",
+      "notes": "The agency's October 1, 2026 amount could not be found on December 25, 2026, so this version ends September 30, 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

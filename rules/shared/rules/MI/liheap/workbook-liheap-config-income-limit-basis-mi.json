@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "SMI",
+      "value": "FPL",
       "legal_basis": [
         {
-          "citation": "Mich. Admin. Code R400.141; MDHHS LIHEAP/HEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "citation": "MI LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/MI_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 110.00%",
+          "quote_sha256": "a6e8ffd1dff48bf58b1ef4d47e9b158cd37bdeb85f88e221eaaabab7236dc16f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Michigan i | 110 FPG | | 150 FPG | 60 SMI |",
+          "quote_sha256": "02f4afd424485fad3673146a0d8d124a7194ddbaa3c5b8cf2bc710b8f5b34526",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Michigan | 110 FPG | | 150 FPG | 60 SMI | For Wx: 200 FPG for households with 7+ members |",
+          "quote_sha256": "a246af7c171d4e9de43bb37b25dd3a788bbe7fcff3615b6f70ca0508d59b2551",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the limit is based on State median income. Michigan uses the federal poverty guidelines in FY 2026 and FY 2027."
       },
       "title": "MI LIHEAP income limit basis",
-      "notes": "notes: Michigan HEAP uses 60% SMI. Both DHHS (LIHEAP) and EGLE (weatherization linkage) administer related programs. High heating costs drive generous benefit caps.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FPG. Quote: \"| Michigan | 110 FPG | | 150 FPG | 60 SMI | For Wx: 200 FPG for households with 7+ members |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "Heating (the home heating credit) is 110 percent of the poverty guideline. Crisis (State Emergency Relief) is 150 percent. The 60 percent of State median income limit is for weatherization only. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

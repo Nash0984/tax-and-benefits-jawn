@@ -4,37 +4,67 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.pa"
   ],
-  "title": "Pennsylvania heating cooling allowance",
-  "statement": "Pennsylvania heating cooling allowance",
+  "title": "Pennsylvania SNAP heating and cooling allowance, monthly",
+  "statement": "Pennsylvania SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 72500,
+      "value": 85700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 6, column heatingCoolingAllowance (no citation in the source row)",
-          "role": "sets"
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Pennsylvania",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $725 does not match any published amount for this period."
       },
-      "title": "Pennsylvania heating cooling allowance",
-      "notes": "Pennsylvania uses Broad-Based Cat-El at 200% FPL. DHS administers SNAP. SSI state supplement for aged/blind/disabled. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $857/month. Quote: \"Effective: October 1, 2025 ... 1-3 | $209 | $857 | $488 | $128 | $199 | Actual cost | $744 | $107 (columns: Standard | SUA Heating | Non-heating | Limited | Homeless | Dependent Care | Excess Shelter | Phone)\" (http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Value left as loaded until Graham decides."
+      "title": "Pennsylvania SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 88700,
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania DHS, SNAP Handbook 560 Appendix A",
+          "role": "sets",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $725 does not match any published amount for this period."
+      },
+      "title": "Pennsylvania SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

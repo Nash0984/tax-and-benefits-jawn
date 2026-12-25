@@ -10,6 +10,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -22,25 +23,26 @@
       "value": 2335000,
       "legal_basis": [
         {
-          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, section 2.06",
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2024-40, section 2.06",
           "role": "sets",
-          "url": "https://www.irs.gov/irb/2024-45_IRB",
-          "quote": "For taxable years beginning in 2025, the following amounts are used to determine the earned income credit under Sec. 32(b).",
-          "quote_sha256": "d4b08da53c143ec043f283b5f121a796f0f4ffc7a564cebf57277e080c36dd99"
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+          "locator": "Earned income credit table; columns One, Two, Three or More, None",
+          "quote": "Threshold Phaseout Amount (All other filing statuses) $23,350 $23,350 $23,350 $10,620",
+          "quote_sha256": "e79cfcd90c57d9bc0858db34c241559ffa0218f25041260de9e3abefa6c28d09",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. The value matches the IRS amount. Only the note saying that the source differs was out of date."
       },
       "title": "Federal EITC TY2025, head_of_household, 3 children: phaseOutStart",
-      "notes": "Changed to the official tax year 2025 figure (official yearly figures 2026-12-06); the workbook row had $23,511. Graham approved this on 2026-12-06. evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- IRS Rev. Proc. 2024-61 Section 3.10 Table 1; canonical single source per file header. Workbook source file: eitcLimits.ts. Proof task, 2026-12-06: the source differs. Source: $23,350. Quote: \"Threshold Phaseout Amount (All other filing statuses) $23,350 $23,350 $23,350 $10,620\" (https://www.irs.gov/pub/irs-drop/rp-24-40.pdf). Value left as loaded until Graham decides."
+      "notes": "The value was checked again on 2026-12-25 and is right. Workbook source file: eitcLimits.ts."
     }
   ],
   "origin": [

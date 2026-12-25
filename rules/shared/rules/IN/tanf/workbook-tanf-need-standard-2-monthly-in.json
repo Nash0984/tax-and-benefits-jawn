@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 21500,
+      "value": 40900,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 19, column needStandard (no citation in the source row)",
+          "citation": "Indiana SNAP and TANF Policy Manual 3010.15.00, Gross Income Standards (C)",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf"
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3010.15.00",
+          "quote": "The gross income standard is 35% of the Federal Poverty Level (FPL), and the net income standard is 100% of the maximum grant amount.",
+          "quote_sha256": "b7a6720035d6c9ad906a685c0d133d22ca57a8c787ab4cac0a2a3f1a3c99025a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA Division of Family Resources, About TANF",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/",
+          "locator": "Who is eligible for TANF cash assistance?",
+          "quote": "|Assistance group size |Gross income standard |Net income standard | ... |2 |$618 |$409.00 |",
+          "quote_sha256": "d882e2b6b9aef602b6421143fb4e564a8e4831d72249168a604844e6f37da196",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no current Indiana standard. Since July 1, 2025 the net income standard for 2 is $409."
       },
       "title": "IN TANF need standard, household of 2 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $409 (net income standard, 2 persons). Quote: \"Assistance group size | Gross income standard | Net income standard ... 1 | $457 | $248.00 ... 2 | $618 | $409.00 ... 3 | $778 | $513.00 ... 4 | $938 | $617.00 ... 5 | $1099 | $721.00 ... 6 | $1259 | $825.00 ... 7 | $1420 | $929.00 ... 8 | $1580 | $1033.00\" (https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf). Value left as loaded until Graham decides."
+      "notes": "Indiana calls this the net income standard and sets it at 100 percent of the maximum grant. The older standard of need in 470 IAC 10.3-4-3 applied before June 30, 2025. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

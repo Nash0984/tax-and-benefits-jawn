@@ -9,12 +9,13 @@
   "program": "philadelphia-longtime-owner-occupants-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "yearsOwned",
-      "unit": "see facts.json"
+      "fact": "years_owned",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "yearsOwned"
+              "fact": "years_owned"
             },
             10
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

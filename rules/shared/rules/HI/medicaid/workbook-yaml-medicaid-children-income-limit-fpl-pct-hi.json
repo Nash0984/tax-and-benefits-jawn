@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 317,
+      "value": 308,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "Hawaii Med-QUEST Division, 2026 MAGI Income Standards (effective 01/13/2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://medquest.hawaii.gov/content/dam/formsanddocuments/resources/magi-and-magi-excepted-income-standard-charts/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf",
+          "locator": "Last two columns: S-CHIP Child under 19, HAR 17-1715-11, minimum and maximum standard",
+          "quote": "100% 105% 133% 138% 133% 138% 139% 144% 191% 196% 191% 196% 308% 313%",
+          "quote_sha256": "ff0e8e58ed932213ed5ca13f1dd65a93f6a20d78d9b5e2ff85b88209f6702db6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Hawaii",
+          "quote": "|Hawaii ⁵ |308% |308% |308% |N/A |191% |N/A |105% |133% |",
+          "quote_sha256": "ba52ad5d551ea8d82151e3b17ebf3824d7f10f7621d4bc75592500c3e1d75c3a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 317 is not a Hawaii limit. The limit for children under 19 is 308 percent."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Hawaii. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Children Medicaid ages 0-1 308%; ages 1-5 308%; ages 6-18 308%; Separate CHIP N/A. Quote: \"Hawaii | 308% | 308% | 308% | N/A | 191% | N/A | 105% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (313 percent with it)."
     }
   ],
   "origin": [

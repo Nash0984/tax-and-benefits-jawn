@@ -4,38 +4,68 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.mi"
   ],
-  "title": "Michigan heating cooling allowance",
-  "statement": "Michigan heating cooling allowance",
+  "title": "Michigan SNAP heating and cooling allowance, monthly",
+  "statement": "Michigan SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 55500,
+      "value": 68200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 5, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFB/2025-006.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Michigan",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $555 does not match any published amount for this period."
       },
-      "title": "Michigan heating cooling allowance",
-      "notes": "Michigan uses Broad-Based Cat-El at 200% FPL gross test. Higher SUA reflects heating costs. MI SSP supplement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $682/month. Quote: \"Additionally, FNS increased the heat and utility standard used in calculating FAP benefits from $664 to $682.\" (https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFB/2025-006.pdf). Value left as loaded until Graham decides."
+      "title": "Michigan SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 70600,
+      "legal_basis": [
+        {
+          "citation": "Michigan DHHS, Reference Table 255",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/255.pdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $555 does not match any published amount for this period."
+      },
+      "title": "Michigan SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

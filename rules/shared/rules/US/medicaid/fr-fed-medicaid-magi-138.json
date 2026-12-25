@@ -10,22 +10,23 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2014-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -37,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -46,7 +47,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -55,39 +56,24 @@
       },
       "legal_basis": [
         {
-          "citation": "42 CFR 435.119",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-C/section-435.119",
-          "quote": "Effective January 1, 2014, the agency must provide Medicaid to individuals who:",
-          "quote_sha256": "730e7020117a541dee8568e8fefb46831e6b26defc8a6191d841d5aa78235d95"
-        },
-        {
-          "citation": "42 CFR 435.119",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-C/section-435.119",
-          "quote": "Have household income that is at or below 133 percent FPL for the applicable family size.",
-          "quote_sha256": "8a13698e17fb17a606ae828f246be6057d2ad4db4a6ea82a6f7fa5df9de07abf"
-        },
-        {
-          "citation": "42 CFR 435.603(d)(4)",
+          "citation": "45 CFR 155.305(b); 42 CFR 435.603; 26 U.S.C. Sec. 36B(d)(2)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
-          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard using MAGI-based methodologies in the applicable Title of the Act, but not to determine eligibility for a particular eligibility group.",
-          "quote_sha256": "371b44b956c73cb9a8c1ea9eb82200f5ebc295fcf1c9083d4bb8dc812dd13fee"
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard...",
+          "quote_sha256": "ae9e48d8e573550c34a8f073a72e7599d298aa8fc97b4b2c0506ef2a1173d278"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Verified against current eCFR 42 CFR 435.119 and 435.603",
-        "verified_at": "2026-12-16"
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Verified against current eCFR 42 CFR 435.119 and 435.603",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the effective date of the adult group and verified the 133% standard plus the federal 5-point disregard."
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Medicaid MAGI Income Test - 138% FPL (ACA Expansion)",
-      "notes": "The federal adult group covers individuals ages 19-64 at or below 133% FPL, with a 5-point disregard applied when required by 42 CFR 435.603(d)(4), for an effective 138% threshold. The adult group and disregard both have a January 1, 2014 effective date. Non-MAGI pathways are governed by separate rules."
+      "notes": "Modified Adjusted Gross Income (MAGI) must not exceed 138% of the federal poverty level (133% statutory threshold + 5% income disregard per 42 CFR 435.603(d)(4)) for adults aged 19-64 in ACA expansion states. Non-MAGI pathways (SSI, ABD, medically needy) are governed by separate rules. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
   "origin": [

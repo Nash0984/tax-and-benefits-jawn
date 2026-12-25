@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "MA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 115,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +56,26 @@
       },
       "legal_basis": [
         {
-          "citation": "106 CMR 204.000; M.G.L. c. 18, Sec. 2; 45 CFR 260.30",
+          "citation": "106 CMR 704.260(A)",
           "role": "sets",
-          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download"
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.260(A)",
+          "quote": "Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard for the exempt or nonexempt assistance unit found at 106 CMR 704.400 and 106 CMR 704.405, respectively, are eligible.",
+          "quote_sha256": "39c43f7fc7fdaae0eac5a7d00c0b27f8b92cb7fa995df5fb84be9d64b0bf687f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Massachusetts sets no TAFDC income limit at 115 percent of the poverty level. Countable income is compared with a dollar Need Standard, $861 for three people, or $901 with the rent allowance. fr-ma-tanf-income-need-standard holds that test."
       },
       "title": "Massachusetts TAFDC - Income Screen (~115% FPL; 106 CMR 204.000)",
-      "notes": "Massachusetts TAFDC income ceiling: gross monthly income must not exceed approximately 115% of the Federal Poverty Level (based on the TAFDC income-to-need standard per 106 CMR 204.000 - among the most generous nationally). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 115 x federalPovertyLevel. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income <= Need Standard: $861 for 3 persons with no rent allowance, $901 with rent allowance (about 39% to 41% of the 2025 FPL). Quote: \"Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard for the exempt or nonexempt assistance unit found at 106 CMR 704.400 and 106 CMR 704.405, respectively, are eligible.\" (https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download). Value left as loaded until Graham decides."
+      "notes": "Massachusetts TAFDC income ceiling: gross monthly income must not exceed approximately 115% of the Federal Poverty Level (based on the TAFDC income-to-need standard per 106 CMR 204.000 - among the most generous nationally). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 115 x federalPovertyLevel. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: Massachusetts sets no TAFDC income limit at 115 percent of the poverty level. Countable income is compared with a dollar Need Standard, $861 for three people, or $901 with the rent allowance. fr-ma-tanf-income-need-standard holds that test."
     }
   ],
   "origin": [

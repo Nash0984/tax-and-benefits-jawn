@@ -10,59 +10,198 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
         "from": "2018-01-01",
-        "to": "2025-09-30"
+        "to": "2020-12-31"
       },
       "status": "active",
       "value": 200000,
       "legal_basis": [
         {
-          "citation": "IRC Sec. 24(a)",
+          "citation": "26 U.S.C. 24(h)(2), 2023 edition (tax years 2018 through 2025, before Pub. L. 119-21)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t26/s24"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "locator": "Subsection (h)(2)",
+          "quote": "(h) Special rules for taxable years 2018 through 2025 ... Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".",
+          "quote_sha256": "cef5f1d0ecf9e37744de576bdf19e53d09a7d7106fc34bbd23f89d8ea1d6ce05",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 stopped at the end of tax year 2024, because the July 2025 law set $2,200 for all of tax year 2025. Tax year 2021 also had its own amount of $3,000, or $3,600 for a child under 6. The 2025 and later amounts are in the second version of this record."
       },
       "title": "TAX_CTC amount_per_child_dollars",
-      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-10-01); it had no end date."
+      "notes": "Workbook source file: seedProgramParameters.ts."
     },
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-01-01",
+        "to": "2021-12-31"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(i)(3), 2023 edition",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "locator": "Subsection (i)(3)",
+          "quote": "Subsection (h)(2) shall not apply and subsection (a) shall be applied by substituting \"$3,000 ($3,600 in the case of a qualifying child who has not attained age 6 as of the close of the calendar year in which the taxable year of the taxpayer begins)\" for \"$1,000\".",
+          "quote_sha256": "4592258c4525e32f80c4c008617182b71aaf45687415a910b2dff2416b55e7ea",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 stopped at the end of tax year 2024, because the July 2025 law set $2,200 for all of tax year 2025. Tax year 2021 also had its own amount of $3,000, or $3,600 for a child under 6. The 2025 and later amounts are in the second version of this record."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "$3,600 for a child under age 6. Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "effective": {
+        "from": "2022-01-01",
+        "to": "2024-12-31"
       },
       "status": "active",
       "value": 200000,
       "legal_basis": [
         {
-          "citation": "IRC Sec. 24(a)",
+          "citation": "26 U.S.C. 24(h)(2), 2023 edition (tax years 2018 through 2025, before Pub. L. 119-21)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t26/s24"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "locator": "Subsection (h)(2)",
+          "quote": "(h) Special rules for taxable years 2018 through 2025 ... Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".",
+          "quote_sha256": "cef5f1d0ecf9e37744de576bdf19e53d09a7d7106fc34bbd23f89d8ea1d6ce05",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 stopped at the end of tax year 2024, because the July 2025 law set $2,200 for all of tax year 2025. Tax year 2021 also had its own amount of $3,000, or $3,600 for a child under 6. The 2025 and later amounts are in the second version of this record."
       },
       "title": "TAX_CTC amount_per_child_dollars",
-      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: seedProgramParameters.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 220000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(2) as amended by Pub. L. 119-21 Sec. 70104",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "Subsection (h)(2)",
+          "quote": "Subsection (a) shall be applied by substituting “$2,200” for “$1,000”.",
+          "quote_sha256": "f6581112ceab97f045610db47ad75b53d95da29602e12a1e878cf3348b2ae64e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, Section 2.03",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Section 2.03",
+          "quote": "the maximum amount of child tax credit is $2,200 for any taxable year beginning in 2025.",
+          "quote_sha256": "af377a0cd1da94753963337c998ea287e49bb2b029604ac3bdd961b4fffb8cc9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 is the amount from before the 2025 law. The July 2025 law set $2,200 for all of tax year 2025. The IRS lists $2,200 for 2026 and $2,300 for 2027."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "Workbook source file: eitcPolicyConstants.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 220000,
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2025-32, Section 4.05(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Child Tax Credit",
+          "quote": "For taxable years beginning in 2026, the maximum amount of the credit allowed under § 24(a) is $2,200.",
+          "quote_sha256": "1fbbd53b314b98da46630f2468d8cf350873a6166bf9d48a0470e5ed8f9a2d9e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 is the amount from before the 2025 law. The July 2025 law set $2,200 for all of tax year 2025. The IRS lists $2,200 for 2026 and $2,300 for 2027."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "Workbook source file: eitcPolicyConstants.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 230000,
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, Section 3, item .05(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Child Tax Credit",
+          "quote": "For taxable years beginning in 2027, the maximum amount of the credit allowed under § 24(a) is $2,300.",
+          "quote_sha256": "aa248faabcb0adc87c94b91aa06f67299460613cc7932879453c97f73cd49122",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,000 is the amount from before the 2025 law. The July 2025 law set $2,200 for all of tax year 2025. The IRS lists $2,200 for 2026 and $2,300 for 2027."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "Workbook source file: eitcPolicyConstants.ts."
     }
   ],
   "origin": [

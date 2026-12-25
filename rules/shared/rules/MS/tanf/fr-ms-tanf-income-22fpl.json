@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ms_tanf_income_22fpl"
   ],
-  "title": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
-  "statement": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
+  "title": "Mississippi TANF gross income test: gross income must not be more than 185% of the need standard",
+  "statement": "Mississippi TANF gross income test: gross income must not be more than 185% of the need standard",
   "program": "tanf",
   "jurisdiction": "MS",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                22,
+                185,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "tanf_standard_of_need"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "Miss. Code Ann. Sec. 43-17-1; Miss. Admin. Code Sec. 23-101; Mississippi MDHS TANF Manual; 45 CFR 260.30",
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 13, Chapter 4",
           "role": "sets",
-          "url": "https://www.mdhs.ms.gov/help/tanf/"
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Budgeting steps",
+          "quote": "Test the family's total income from all sources against the gross (185%) need standard. If ineligibility is apparent at this step, close or deny the case.",
+          "quote_sha256": "a0f06b7b67506cfb0285563cc2550363d1d7d95ee3ac013a8e1b6f2b6a19fb1f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, TANF page",
+          "role": "explains",
+          "url": "https://www.mdhs.ms.gov/help/tanf/",
+          "locator": "Who Qualifies",
+          "quote": "Have a monthly income that is at or below the gross monthly income limit for their household size (see table below). ... 3 $1074",
+          "quote_sha256": "e67bca24a3bee565e415c628b8b496d45837011f53b1a689badb7bc597608529",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Mississippi has no 22 percent of poverty screen. The TANF manual tests gross income against 185 percent of the need standard, which is $1,074 for 3 ($581 need standard)."
       },
-      "title": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
-      "notes": "Mississippi TANF gross income ceiling: gross monthly income must not exceed the MDHS TANF payment standard, which for a family of three corresponds to approximately 22% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025) - one of the most restrictive TANF income limits nationally. TANF grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 22 x federalPovertyLevel. Workbook source file: ms.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit $1,074 for 3 persons (185% of the $581 need standard; about 48% of the 2025 FPL); maximum benefit $260 for 3. Quote: \"Have a monthly income that is at or below the gross monthly income limit for their household size (see table below). ... 3 | $1074\" (https://www.mdhs.ms.gov/help/tanf/). Value left as loaded until Graham decides."
+      "title": "Mississippi TANF gross income test: gross income must not be more than 185% of the need standard",
+      "notes": "The published table rounds the 185 percent limit down to the dollar. Net income must then be tested against the need standard itself. New fact tanf_standard_of_need: $339, $460, $581, $702, $823, $944, $1,065, $1,186 for sizes 1 to 8. Workbook source file: ms.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,074 gross for 3 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 107400,
+        "tanf_standard_of_need": 58100
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,075 gross for 3 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 107500,
+        "tanf_standard_of_need": 58100
+      },
+      "expect": false
     }
   ],
   "origin": [

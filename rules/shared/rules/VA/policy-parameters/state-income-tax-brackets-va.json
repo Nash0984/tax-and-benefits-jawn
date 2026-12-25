@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.va",
+  "title": "VA State Income Tax Brackets (TY2025)",
+  "statement": "VA state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 300000,
+          "rate": 2
+        },
+        {
+          "upTo": 500000,
+          "rate": 3
+        },
+        {
+          "upTo": 1700000,
+          "rate": 5
+        },
+        {
+          "upTo": null,
+          "rate": 5.75
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "Va. Code § 58.1-320(A)(1); Va. Code § 58.1-320(A)(2); Va. Code § 58.1-320(A)(3)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 VA state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:VA"
+    }
+  ]
+}

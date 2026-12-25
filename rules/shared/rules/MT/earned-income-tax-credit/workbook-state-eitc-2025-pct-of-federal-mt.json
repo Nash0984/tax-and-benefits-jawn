@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "MT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 3,
+      "value": 10,
       "legal_basis": [
         {
-          "citation": "MCA Sec. 15-30-2320",
+          "citation": "Montana DOR, 2025 Form 2 Instructions, Line 15",
           "role": "sets",
-          "url": "https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf"
+          "url": "https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf",
+          "locator": "Line 15, Montana earned income tax credit",
+          "quote": "You are allowed a Montana earned income tax credit (EITC) of 10 percent of the federal EITC claimed on your federal return.",
+          "quote_sha256": "0ec630678750c157c78d4f4d141ce8a1c641719da6449b8de1067afc47985010",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "3 percent is an old rate. The 2025 Montana instructions set 10 percent for tax year 2025. The 20 percent rate for 2026 is in state-eitc.credit.mt."
       },
       "title": "MT EITC TY2025: rateAsFraction",
-      "notes": "notes: Montana: 3% of federal EITC, fully refundable (lowest rate in nation).. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 10%. Quote: \"You are allowed a Montana earned income tax credit (EITC) of 10 percent of the federal EITC claimed on your federal return. Your Montana EITC is refundable.\" (https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

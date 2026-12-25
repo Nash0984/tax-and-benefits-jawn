@@ -4,25 +4,34 @@
   "former_ids": [
     "ontology.va_tanf_income"
   ],
-  "title": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
-  "statement": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
+  "title": "Virginia TANF income test: gross income at or below the Maximum Income Chart, then net income below the standard of assistance",
+  "statement": "Virginia TANF income test: gross income at or below the Maximum Income Chart, then net income below the standard of assistance",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     },
     {
       "fact": "tanf_va_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "va_tanf_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -39,13 +48,29 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "gross_income"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income"
+                        },
+                        {
+                          "fact": "va_tanf_income_limit"
+                        }
+                      ]
                     },
                     {
-                      "fact": "va_tanf_income_limit"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "countable_income"
+                        },
+                        {
+                          "fact": "tanfPaymentStandard"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,22 +84,82 @@
       },
       "legal_basis": [
         {
-          "citation": "22 VAC 40-295-60; 42 USC 602",
+          "citation": "Virginia TANF Manual 305.1",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.1",
+          "quote": "If the income of the assistance unit is equal to or less than the maximum income level, income is screened at the standard of assistance, allowing income disregards when appropriate.",
+          "quote_sha256": "010f6977969978153d91835a858c2e30bb528c57575252c57fb47927a00b86cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22VAC40-295-50(A)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/admincode/title22/agency40/chapter295/section50",
+          "locator": "subsection A",
+          "quote": "The assistance unit is income eligible if the net income of the assistance unit is less than the standard of assistance.",
+          "quote_sha256": "ff71fb2a3686e7b487bd647a76883f0afdd0bb151b65a33cd7d245f3c65fb65a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 305, Appendix 1, Maximum Income Chart",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305 Appendix 1",
+          "quote": "3 **966** **1,175**",
+          "quote_sha256": "019600e7cde48561b3b8bd62ee6bf5acd7881b32b53a00b473d4e23551395435",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The gross limit is the Maximum Income Chart, not the payment standard. A second test follows: net income must be less than the standard of assistance."
       },
-      "title": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
-      "notes": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard Decides: tanf_va_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross countable income is screened against the Maximum Income Chart ($966 Group II, $1,175 Group III for 3), then net income against the standard of assistance ($482 Group II for 3); VIEW participants are screened at 100% FPL. Quote: \"Once the total gross countable income of the assistance unit is determined to be less than or equal to maximum allowable income, income must then be screened at the standard of assistance in order to allow earned income disregards where applicable.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "Virginia TANF income test: gross income at or below the Maximum Income Chart, then net income below the standard of assistance",
+      "notes": "va_tanf_income_limit is the Maximum Income Chart amount for the unit size and locality group ($966 in Group II or $1,175 in Group III for three people). tanfPaymentStandard is the standard of assistance ($482 or $587). People in VIEW are screened at 100 percent of the poverty level, or 150 percent in two-parent TANF-UP cases. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "gross at the limit and net under the standard, found eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_income": 96600,
+        "va_tanf_income_limit": 96600,
+        "countable_income": 48100,
+        "tanfPaymentStandard": 48200,
+        "tanf_va_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "gross at the limit and net under the standard, found ineligible",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_income": 96600,
+        "va_tanf_income_limit": 96600,
+        "countable_income": 48100,
+        "tanfPaymentStandard": 48200,
+        "tanf_va_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "net equal to the standard need not be eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_income": 96600,
+        "va_tanf_income_limit": 96600,
+        "countable_income": 48200,
+        "tanfPaymentStandard": 48200,
+        "tanf_va_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

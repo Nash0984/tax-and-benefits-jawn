@@ -4,38 +4,70 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.md"
   ],
-  "title": "Maryland heating cooling allowance",
-  "statement": "Maryland heating cooling allowance",
+  "title": "Maryland SNAP heating and cooling allowance, monthly",
+  "statement": "Maryland SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-01-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 39400,
+      "value": 57200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 2, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-05%20AT%20SNAP%20Mass%20Changes%20for%20October%202025.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Maryland",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $394 does not match any published amount for this period."
       },
-      "title": "Maryland heating cooling allowance",
-      "notes": "Maryland uses Broad-Based Categorical Eligibility (200% FPL gross test). SUA updated annually by DHS. MD SSP varies by living arrangement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $572/month. Quote: \"Effective October 1, 2025: ... Utility Allowance Deduction Amount Standard Utility Allowance (SUA) $572 Limited Utility Allowance (LUA) $350 Telephone Allowance $40\" (https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-05%20AT%20SNAP%20Mass%20Changes%20for%20October%202025.pdf). Value left as loaded until Graham decides."
+      "title": "Maryland SNAP heating and cooling allowance, monthly",
+      "notes": "Maryland changed its allowances on January 1 in fiscal year 2026 (FNA table). Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 59200,
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS, Action Transmittal 27-06",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2027/27-%2006%20AT%20SNAP%20Mass%20Changes%20for%20October%202026.pdf",
+          "quote": "Standard Utility Allowance (SUA) $592 Limited Utility Allowance (LUA) $362 Telephone Allowance $42",
+          "quote_sha256": "b142944f5ed4acae36de767df3216e26b7540448cb2c39af0ce2074d2298908d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $394 does not match any published amount for this period."
+      },
+      "title": "Maryland SNAP heating and cooling allowance, monthly",
+      "notes": "Maryland changed its allowances on January 1 in fiscal year 2026 (FNA table). Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

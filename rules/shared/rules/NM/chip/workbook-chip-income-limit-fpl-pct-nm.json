@@ -9,14 +9,16 @@
   "program": "chip",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 240,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One percent cannot hold this rule, because the CHIP limit depends on age: 300 percent for ages 0 to 5 and 240 percent for ages 6 to 18 (New Mexico MAD 222, revised April 1, 2026, categories 420 and 421). medicaid.magi-income-standards.nm holds both, and ontology.nm-medicaid-children, as corrected here, tests both."
       },
       "title": "NM CHIP income limit (% FPL)",
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 300% FPL for children 0-5; 240% FPL for children 6-18. Quote: \"Categories 420, 421 - Children's Health Insurance Program (CHIP) ... Income must be under the following FPL: o 420 Children 0 - 5, 240% - 300% o 421 Children 6 - 18, 190% - 240%\" (https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: One percent cannot hold this rule, because the CHIP limit depends on age: 300 percent for ages 0 to 5 and 240 percent for ages 6 to 18 (New Mexico MAD 222, revised April 1, 2026, categories 420 and 421). medicaid.magi-income-standards.nm holds both, and ontology.nm-medicaid-children, as corrected here, tests both."
     }
   ],
   "origin": [

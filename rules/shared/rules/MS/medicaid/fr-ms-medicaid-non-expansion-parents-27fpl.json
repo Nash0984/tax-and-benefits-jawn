@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ms_medicaid_non_expansion_parents_27fpl"
   ],
-  "title": "Mississippi Medicaid - Non-Expansion; Parents Income Test (27% FPL; Miss. Code Ann. Sec. 43-13-117; 42 CFR 435.110)",
-  "statement": "Mississippi Medicaid - Non-Expansion; Parents Income Test (27% FPL; Miss. Code Ann. Sec. 43-13-117; 42 CFR 435.110)",
+  "title": "Mississippi Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size; 42 CFR 435.110)",
+  "statement": "Mississippi Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size; 42 CFR 435.110)",
   "program": "medicaid",
   "jurisdiction": "MS",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "magi_household_size",
+      "unit": "count"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,20 +33,131 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "magiIncome"
-                }
-              ]
+              "fact": "magi_income"
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                27,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "magi_household_size"
+                    },
+                    1
+                  ]
+                },
+                22700,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_household_size"
+                        },
+                        2
+                      ]
+                    },
+                    30600,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "magi_household_size"
+                            },
+                            3
+                          ]
+                        },
+                        38400,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "magi_household_size"
+                                },
+                                4
+                              ]
+                            },
+                            46200,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "magi_household_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                54100,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "magi_household_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    61900,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "magi_household_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        69700,
+                                        {
+                                          "op": "add",
+                                          "args": [
+                                            77500,
+                                            {
+                                              "op": "mul",
+                                              "args": [
+                                                7800,
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "magi_household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +166,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Miss. Code Ann. Sec. 43-13-117; Miss. Code Ann. Sec. 43-13-315; 42 CFR 435.110; 42 U.S.C. Sec. 1396a",
+          "citation": "Mississippi Medicaid Eligibility Manual, Appendix A-3, MAGI Income Limits",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility%20Manual/Appendix%20A-3%20MAGI%20Income%20Limits.%202014%20to%20present.pdf",
+          "locator": "COE-075 Low-Income Parents & Caretaker Relatives, State Set Income Limit, 2024 chart, row 3",
+          "quote": "$4,020 $4,124 $2,963 $3,067 $2,217 $2,756 $2,860 $4,330 $4,434 $384 $488",
+          "quote_sha256": "48f36e54ff739055328ac847324113bfea8a73f551455460eddbe1ee94014674",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Division of Medicaid, Income Limits for Medicaid and CHIP Programs (effective March 1, 2026)",
+          "role": "explains",
+          "url": "https://medicaid.ms.gov/medicaid-coverage/who-qualifies-for-coverage/income-limits-for-medicaid-and-chip-programs",
+          "locator": "Parents and Caretaker Relatives with Dependent Children Under Age 18",
+          "quote": "|Monthly Income |$294 |$396 |$498 |$600 |$702 |$804 |$906 |$1,007 |",
+          "quote_sha256": "ea96e701438e3d024c80384a7ca45288b87ee58b3866372c8f17abf33e09b137",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used 27 percent of poverty. Mississippi sets this limit in dollars by family size: $384 a month for a family of three before the 5-point disregard, and $498 with it in 2026."
       },
-      "title": "Mississippi Medicaid - Non-Expansion; Parents Income Test (27% FPL; Miss. Code Ann. Sec. 43-13-117; 42 CFR 435.110)",
-      "notes": "Mississippi has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)) and as of FY2026 is one of the two remaining non-expansion states nationally. The Division of Medicaid (DOM) covers parents with dependent children at approximately 27% of the Federal Poverty Level MAGI (Miss. Code Ann. Sec. 43-13-117; 42 CFR 435.110). Childless adults are generally ineligible for full Medicaid absent a disability or pregnancy. Children are covered at higher thresholds (<=209% FPL via CHIP; Miss. Code Ann. Sec. 43-13-315). Confirmed by seedProgramParameters Medicaid state parameters (MS: 27% FPL). Integer cross-multiply per ADR-006: 100 x magiIncome <= 27 x federalPovertyLevel. Workbook source file: ms.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 19% FPL, dollar-based standard ($). Quote: \"|Mississippi |194% |143% |133% |209% |194% |N/A |19%($) |No |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Mississippi Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size; 42 CFR 435.110)",
+      "notes": "The dollar limits do not include the 5-point MAGI disregard, which the public chart adds. The state set limits are the same in every chart from 2014 to 2026 that was read; each person after eight adds $78. Workbook source file: ms.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of three at exactly $384 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 38400,
+        "magi_household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of three one cent over $384 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 38401,
+        "magi_household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Family of nine at exactly $853 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 85300,
+        "magi_household_size": 9
+      },
+      "expect": true
     }
   ],
   "origin": [

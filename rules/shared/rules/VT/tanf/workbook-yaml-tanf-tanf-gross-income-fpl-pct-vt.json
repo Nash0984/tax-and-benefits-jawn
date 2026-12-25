@@ -9,33 +9,48 @@
   "program": "tanf",
   "jurisdiction": "VT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 138,
       "legal_basis": [
         {
-          "citation": "33 V.S.A. Sec. 1124; 45 CFR Sec. 260.30",
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
           "role": "sets",
-          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf"
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "P-2230A",
+          "quote": "Calculate the household’s eligibility for a Reach Up benefit by comparing the household’s total countable net income to the household’s maximum benefit. The maximum benefit is also called the payment standard.",
+          "quote_sha256": "96bf43a1c672b6924f64ebbb61c484f600bbb0e503b04bade02e4c70d882abf4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "P-2230A, Calculating Benefit Amount",
+          "quote": "2. If the net income is more than the maximum benefit, the household is not eligible for Reach Up. Deny or close the benefit. ... 3. If the net income is less than the maximum benefit, drop the cents. The household is eligible for this monthly benefit.",
+          "quote_sha256": "3322c9d998d8b5dda6e566de8de0409a24a7c6104691c0e255c5ba93febdacb4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Vermont Reach Up has no income limit at 138 percent of the poverty level, which is a Medicaid figure. Net income is compared with the payment standard, and the rule fr-vt-tanf-income-gross holds that test once corrected."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Vermont TANF State Plan (Reach Up) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: No FPL gross test; countable net income must be below the maximum benefit (payment standard). Quote: \"Calculate the household's eligibility for a Reach Up benefit by comparing the household's total countable net income to the household's maximum benefit.\" (https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf). Value left as loaded until Graham decides."
+      "notes": "Source publication: Vermont TANF State Plan (Reach Up) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Vermont Reach Up has no income limit at 138 percent of the poverty level, which is a Medicaid figure. Net income is compared with the payment standard, and the rule fr-vt-tanf-income-gross holds that test once corrected."
     }
   ],
   "origin": [

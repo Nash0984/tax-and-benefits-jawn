@@ -10,6 +10,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -24,16 +25,16 @@
           "op": "and",
           "args": [
             {
-              "ref": "snap.elig.hh.state_resident"
+              "ref": "snap.elig.hh.state-resident"
             },
             {
               "ref": "snap.elig.hh.cooperates"
             },
             {
-              "ref": "snap.elig.hh.no_asset_transfer"
+              "ref": "snap.elig.hh.no-asset-transfer"
             },
             {
-              "ref": "snap.elig.hh.resources_ok"
+              "ref": "snap.elig.hh.resources-ok"
             }
           ]
         }
@@ -71,7 +72,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

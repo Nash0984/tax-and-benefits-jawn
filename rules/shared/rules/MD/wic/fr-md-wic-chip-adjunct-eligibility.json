@@ -9,24 +9,26 @@
   "program": "wic",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "chipEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wicIncomeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -47,22 +49,35 @@
       },
       "legal_basis": [
         {
-          "citation": "COMAR 10.09.05; MD WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+          "citation": "Maryland WIC 2020 Annual Report",
           "role": "sets",
-          "url": "https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf"
+          "url": "https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf",
+          "locator": "Federal Policy Changes",
+          "quote": "This guidance clarified that only individuals receiving medical assistance under Title XIX of the Social Security Act, the federal Medicaid program, are adjunctively income eligible for WIC.",
+          "quote_sha256": "f606f62637d411b9cb3a559d50ea757f29bbb384cf8a6144aa3227b726ad1869",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland WIC Policy and Procedure 2.05, revised May 29, 2026",
+          "role": "sets",
+          "url": "https://health.maryland.gov/phpa/wic/Documents/policy/2%20Chapter%20File_Cert%20and%20Eligibility.pdf",
+          "locator": "2.05 A",
+          "quote": "c. Medical Assistance (MA) under Title XIX of the Social Security Act;",
+          "quote_sha256": "9baada7b38b42fa49c13a0e160fe9cc076f0250048ea7c3a3f6bf3b282ddbfb2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CHIP coverage does not make a Maryland applicant income eligible for WIC. Only Medicaid paid under Title XIX counts, along with SNAP and Temporary Cash Assistance, and the Title XXI children stopped counting after federal guidance in June 2019. The rule wic.adjunct-income-eligibility holds the true test."
       },
       "title": "Maryland WIC CHIP Adjunct Eligibility - CHIP/MCHP Enrollment Bypasses Income Test",
-      "notes": "Maryland WIC State Plan and COMAR 10.09.05 extend adjunct WIC income eligibility Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only Title XIX Medicaid gives adjunct WIC eligibility; Title XXI-funded children (CHIP/MCHP) do not. Quote: \"This guidance clarified that only individuals receiving medical assistance under Title XIX of the Social Security Act, the federal Medicaid program, are adjunctively income eligible for WIC.\" (https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf). Value left as loaded until Graham decides."
+      "notes": "Maryland WIC State Plan and COMAR 10.09.05 extend adjunct WIC income eligibility Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: CHIP coverage does not make a Maryland applicant income eligible for WIC. Only Medicaid paid under Title XIX counts, along with SNAP and Temporary Cash Assistance, and the Title XXI children stopped counting after federal guidance in June 2019. The rule wic.adjunct-income-eligibility holds the true test."
     }
   ],
   "origin": [

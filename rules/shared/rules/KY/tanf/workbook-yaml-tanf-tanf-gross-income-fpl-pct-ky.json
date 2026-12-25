@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 56,
       "legal_basis": [
         {
-          "citation": "KRS Sec. 205.200; 45 CFR Sec. 260.30",
+          "citation": "921 KAR 2:016, Section 9(2)(b)",
           "role": "sets",
-          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016"
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016",
+          "locator": "Section 9(2)(b)",
+          "quote": "The gross income limit shall be as follows for the appropriate family size: ... | 1 Person | $890 | ... | 2 Persons | $1,021 | ... | 3 Persons | $1,169 | ... | 4 Persons | $1,315 | ... | 5 Persons | $1,462 | ... | 6 Persons | $1,608 | ... | 7 or more Persons | $1,754 |",
+          "quote_sha256": "1e79191e4cb8a1f06d5d8f5fd07905e5c8bad275292f30515482e4ee2493a192",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kentucky sets no income limit as a percent of the poverty level. The limit is a dollar table by family size, 185 percent of the standard of need. fr-ky-tanf-income-56fpl, corrected in this package, holds the table."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Kentucky TANF State Plan (KTAP) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Gross income at or below 185% of the KTAP assistance standard ($1,169 for 3); no FPL-percent test. Quote: \"\"Gross income limitation standard\" means 185 percent of the assistance standard, as established in Section 9 of this administrative regulation.\" (https://apps.legislature.ky.gov/law/kar/titles/921/002/016). Value left as loaded until Graham decides."
+      "notes": "Source publication: Kentucky TANF State Plan (KTAP) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Kentucky sets no income limit as a percent of the poverty level. The limit is a dollar table by family size, 185 percent of the standard of need. fr-ky-tanf-income-56fpl, corrected in this package, holds the table."
     }
   ],
   "origin": [

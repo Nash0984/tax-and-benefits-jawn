@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 32600,
+      "value": 66200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 3, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
           "role": "sets",
-          "url": "https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html"
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "household size 3, Max. Assistance (Test 3) FEP/FEP-TP",
+          "quote": "|3 |1050 |568 |662 |",
+          "quote_sha256": "84eb9d373d64829d349a1a110eb35fc691a3551ca7b9420327261ecc3b7a497e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "explains",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "heading",
+          "quote": "able Effective: October 1, 2022",
+          "quote_sha256": "c34cbafb462bac375653f79b5db3eeb8592f00adc661d5916bdf7f56781b5887",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount is an old or invented figure. Utah pays up to $662 a month for a household of 3, unchanged since October 1, 2022."
       },
       "title": "Utah TANF maximum benefit, household of 3",
-      "notes": "Utah uses standard federal SNAP rules without Broad-Based Cat-El. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $662/month maximum cash assistance. Quote: \"|**Household Size** |**Gross Income** |**Maximum Cash Assistance Amount** | ... |3 |$1050 |$662.00 |\" (https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

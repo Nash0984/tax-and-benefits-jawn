@@ -1,33 +1,31 @@
 {
   "format": "rule-record/1",
   "id": "snap.exp.entitled",
-  "former_ids": [
-    "snap.exp.entitled"
-  ],
   "title": "Household is entitled to expedited service",
-  "statement": "Household is entitled to expedited service",
+  "statement": "A household is entitled to expedited service (benefits within 7 days) when any one of three tests holds: (i) monthly gross income under $150 and liquid resources of $100 or less; (ii) a destitute migrant or seasonal farmworker household with liquid resources of $100 or less; or (iii) monthly gross income plus liquid resources less than the monthly rent or mortgage plus utilities. For test (iii) the utilities are the standard utility allowance the household is entitled to where the State uses one (snap.standard-utility-allowance), and its actual utility costs otherwise. Amounts are in cents.",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "hh.liquid_resources",
-      "unit": "see facts.json"
-    },
-    {
       "fact": "hh.migrant_or_seasonal_farmworker_destitute",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.monthly_gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "hh.monthly_rent_or_mortgage_and_utilities",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "liquid_resources",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -50,7 +48,7 @@
                       "fact": "hh.monthly_gross_income"
                     },
                     {
-                      "ref": "snap.exp.gross_income_max"
+                      "ref": "snap.exp.gross-income-max"
                     }
                   ]
                 },
@@ -58,10 +56,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.liquid_resources"
+                      "fact": "liquid_resources"
                     },
                     {
-                      "ref": "snap.exp.liquid_resources_max"
+                      "ref": "snap.exp.liquid-resources-max"
                     }
                   ]
                 }
@@ -77,10 +75,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.liquid_resources"
+                      "fact": "liquid_resources"
                     },
                     {
-                      "ref": "snap.exp.liquid_resources_max"
+                      "ref": "snap.exp.liquid-resources-max"
                     }
                   ]
                 }
@@ -96,7 +94,7 @@
                       "fact": "hh.monthly_gross_income"
                     },
                     {
-                      "fact": "hh.liquid_resources"
+                      "fact": "liquid_resources"
                     }
                   ]
                 },
@@ -116,30 +114,136 @@
           "quote_sha256": "4ef18a85334cfcf3fb4f72223653955a9253ec8305a6f15ca1472dc3bb284924"
         },
         {
-          "citation": "7 CFR Part 273",
-          "role": "implements",
-          "role_detail": "implements_requirement",
-          "document_id": "ecfr-7cfr-273",
-          "document_type": "regulation",
-          "retrieved_at": "2026-10-07",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
-          "url": "https://www.ecfr.gov/current/title-7/part-273",
-          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          "citation": "7 CFR 273.2(i)(1) (eCFR, up to date as of 2026-12-09, read 2026-12-12 through the eCFR versioner API)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(i)(1)",
+          "locator": "273.2(i)(1)",
+          "quote": "(1) Entitlement to expedited service. The following households are entitled to expedited service:",
+          "quote_sha256": "5f746e6342216b79b5caeca10b57fbb06c286cde3b8af5297202261742c24b25",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.2(i)(1)(i) (eCFR, up to date as of 2026-12-09, read 2026-12-12 through the eCFR versioner API)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(i)(1)(i)",
+          "locator": "273.2(i)(1)(i)",
+          "quote": "(i) Households with less than $150 in monthly gross income, as computed in § 273.10 provided their liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments as specified in § 273.9(c)(8)) do not exceed $100;",
+          "quote_sha256": "4d6af6cf25a44819ec6bf4b0115dc613f3b9754f03f7122413bd4bec737627fd",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.2(i)(1)(ii) (eCFR, up to date as of 2026-12-09, read 2026-12-12 through the eCFR versioner API)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(i)(1)(ii)",
+          "locator": "273.2(i)(1)(ii)",
+          "quote": "(ii) Migrant or seasonal farmworker households who are destitute as defined in § 273.10(e)(3) provided their liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments as specified in § 273.9(c)(8)) do not exceed $100;",
+          "quote_sha256": "d984fa2d2938477f3fd5645b88690605184e20c53b7ae0991bedcac0b8cc78c8",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.2(i)(1)(iii) (eCFR, up to date as of 2026-12-09, read 2026-12-12 through the eCFR versioner API)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(i)(1)(iii)",
+          "locator": "273.2(i)(1)(iii)",
+          "quote": "(iii) Households whose combined monthly gross income and liquid resources are less than the household's monthly rent or mortgage, and utilities (including entitlement to a SUA, as appropriate, in accordance with § 273.9(d)).",
+          "quote_sha256": "7e91af34e825cc5f45f27c52309a114509a429a58dbb7808de41fe3788498a3e",
+          "retrieved_at": "2026-12-12"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds the current eCFR text of all three expedited service tests, 7 CFR 273.2(i)(1)(i) to (iii); the logic already tested all three. The text of (iii) says the utilities include the standard utility allowance the household is entitled to, so the statement now says so and names the rule that gives it.",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
+        }
       },
       "title": "Household is entitled to expedited service",
-      "notes": "Start date: the earliest date proven by a stored source; see the citation. Amounts in cents. The three tests are 273.2(i)(1)(i)-(iii)."
+      "notes": "Test (ii) reads hh.migrant_or_seasonal_farmworker_destitute, which an app sets from 7 CFR 273.10(e)(3) (snap.msfw.destitute-terminated-source covers its terminated-source part). For test (iii), hh.monthly_rent_or_mortgage_and_utilities is the rent or mortgage plus snap.standard-utility-allowance for the kind of utilities the household pays, or its actual utility costs where the State has no standard for them. The eCFR quotes are the text in force on 2026-12-09; the day the SUA words of (iii) entered the text was not checked, and the logic is the same either way."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Test (i): $149.99 income and $100 in the bank: entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 14999,
+        "liquid_resources": 10000,
+        "hh.migrant_or_seasonal_farmworker_destitute": false,
+        "hh.monthly_rent_or_mortgage_and_utilities": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Test (i): $150 income is not less than $150, no rent: not entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 15000,
+        "liquid_resources": 0,
+        "hh.migrant_or_seasonal_farmworker_destitute": false,
+        "hh.monthly_rent_or_mortgage_and_utilities": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Test (i): $100.01 in the bank: not entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 0,
+        "liquid_resources": 10001,
+        "hh.migrant_or_seasonal_farmworker_destitute": false,
+        "hh.monthly_rent_or_mortgage_and_utilities": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Test (ii): destitute farmworker household with $900 income and $100 in the bank: entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 90000,
+        "liquid_resources": 10000,
+        "hh.migrant_or_seasonal_farmworker_destitute": true,
+        "hh.monthly_rent_or_mortgage_and_utilities": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Test (ii): destitute farmworker household with $150 in the bank and no rent: not entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 90000,
+        "liquid_resources": 15000,
+        "hh.migrant_or_seasonal_farmworker_destitute": true,
+        "hh.monthly_rent_or_mortgage_and_utilities": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Test (iii): $1,200 income and $50 in the bank, $900 rent plus a $686 California heating and cooling allowance: entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 120000,
+        "liquid_resources": 5000,
+        "hh.migrant_or_seasonal_farmworker_destitute": false,
+        "hh.monthly_rent_or_mortgage_and_utilities": 158600
+      },
+      "expect": true
+    },
+    {
+      "name": "Test (iii): $1,586 income and nothing in the bank against $1,586 rent and utilities: not entitled",
+      "on": "2026-12-12",
+      "facts": {
+        "hh.monthly_gross_income": 158600,
+        "liquid_resources": 0,
+        "hh.migrant_or_seasonal_farmworker_destitute": false,
+        "hh.monthly_rent_or_mortgage_and_utilities": 158600
+      },
+      "expect": false
     }
   ],
   "origin": [

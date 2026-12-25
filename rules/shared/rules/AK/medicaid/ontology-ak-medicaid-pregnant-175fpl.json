@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.ak_medicaid_pregnant_175fpl"
   ],
-  "title": "Alaska Medicaid covers pregnant women at up to 175% of the Federal Poverty Level.",
-  "statement": "Alaska Medicaid covers pregnant women at up to 175% of the Federal Poverty Level.",
+  "title": "Alaska Medicaid covers pregnant women at up to 225% of the Federal Poverty Level.",
+  "statement": "Alaska Medicaid covers pregnant women at up to 225% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "AK",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_ak_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            175
+                            225
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "AS 47.07.020; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "Alaska Division of Public Assistance, Medicaid Income Eligibility Standards",
           "role": "sets",
-          "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
+          "url": "https://health.alaska.gov/media/cdeny05e/2027-medicaid-income-eligibility-standards.pdf",
+          "locator": "Tables effective 4/01/2025 to 3/31/2026 and 4/01/2026",
+          "quote": "Household Size Pregnant Women ... 225% of FPL",
+          "quote_sha256": "1eeae79a03cc652fc63900bbd55db6e13c4a00bee9a5cc1ab09fa819ecdfb1db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Alaska",
+          "quote": "Alaska 177 159–203% 177 159–203% 177 124–203 – – 225",
+          "quote_sha256": "efa8d7b88654e84e1eaad7817ec4a10d93b58920a180d4fd857b162c84d53407",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 175 percent. Alaska covers pregnant women up to 225 percent in its tables for April 2025 to March 2026 and from April 2026. The CMS table still shows 200 percent because it dates from December 1, 2023."
       },
-      "title": "Alaska Medicaid covers pregnant women at up to 175% of the Federal Poverty Level.",
-      "notes": "Alaska Medicaid covers pregnant women at up to 175% of the Federal Poverty Level. Decides: medicaid_ak_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 225% FPL for pregnant women (MACPAC, July 2025); Medicaid.gov Dec 2023 table shows 200%.. Quote: \"Alaska 177 159-203% 177 159-203% 177 124-203 - - 225\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
+      "title": "Alaska Medicaid covers pregnant women at up to 225% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4). From 201 to 225 percent the woman must not fit another Medicaid category, and her dependent children must have Medicaid or other minimum essential coverage. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 225 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 225000,
+        "medicaid_ak_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 225 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 225000,
+        "medicaid_ak_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 225 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 225001,
+        "medicaid_ak_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

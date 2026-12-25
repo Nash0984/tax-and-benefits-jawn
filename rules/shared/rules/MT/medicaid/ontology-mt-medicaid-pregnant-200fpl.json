@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.mt_medicaid_pregnant_200fpl"
   ],
-  "title": "Montana Medicaid covers pregnant women at up to 200% of the Federal Poverty Level.",
-  "statement": "Montana Medicaid covers pregnant women at up to 200% of the Federal Poverty Level.",
+  "title": "Montana Medicaid covers pregnant women at up to 157% of the Federal Poverty Level.",
+  "statement": "Montana Medicaid covers pregnant women at up to 157% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "MT",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_mt_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            200
+                            157
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "MCA Sec. 53-6-1301; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "Montana DPHHS, ACA/Family Medicaid 004, ACA Pregnancy Income (April 1, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.dphhs.mt.gov/assets/hcsd/mamanual/ACA004.pdf",
+          "locator": "Overview, item 2",
+          "quote": "Household income does not exceed 157 percent of the federal poverty level standard.",
+          "quote_sha256": "54e15943e9176b7613c2105a79be6ccfb6a8686e641187e08b0026db3edea807",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Montana",
+          "quote": "Montana 143% – 143% – 133% 109–143% 261% – 157%",
+          "quote_sha256": "78c7f5edc6dfa6e260dcbe90705ed14b6cfecd3c89bc0586a630df066869d8b5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 200 percent. Montana covers pregnant women up to 157 percent (ARM 37.82.701)."
       },
-      "title": "Montana Medicaid covers pregnant women at up to 200% of the Federal Poverty Level.",
-      "notes": "Montana Medicaid covers pregnant women at up to 200% of the Federal Poverty Level. Decides: medicaid_mt_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 157%. Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Montana | 143% | 143% | 143% | 261% | 157% | N/A | 24% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Montana Medicaid covers pregnant women at up to 157% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (162 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 157 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 157000,
+        "medicaid_mt_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 157 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 157000,
+        "medicaid_mt_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 157 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 157001,
+        "medicaid_mt_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

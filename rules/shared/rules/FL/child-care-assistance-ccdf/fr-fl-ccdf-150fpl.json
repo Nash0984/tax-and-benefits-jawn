@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_fl_ccdf_150fpl"
   ],
-  "title": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
-  "statement": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
+  "title": "FL School Readiness (CCDF) Income Test - 55% State Median Income (Fla. Stat. Sec. 1002.81(6))",
+  "statement": "FL School Readiness (CCDF) Income Test - 55% State Median Income (Fla. Stat. Sec. 1002.81(6))",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "stateMedianIncome",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                150,
+                55,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "stateMedianIncome"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Stat. Sec. 1002.87; FL FDOE CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "citation": "Fla. Stat. Sec. 1002.81(6)",
           "role": "sets",
-          "url": "https://m.flsenate.gov/Statutes/1002.81"
+          "url": "https://m.flsenate.gov/Statutes/1002.81",
+          "locator": "subsection (6)",
+          "quote": "“Economically disadvantaged” means having a family income that does not exceed 55 percent of the state median income",
+          "quote_sha256": "0bfa36839c957d969fa05c5e774bd595f1418b32e1dbfdcb95f0fc895e32d8ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ch. 2025-110, Sec. 22, Laws of Florida",
+          "role": "explains",
+          "url": "https://laws.flrules.org/files/Ch_2025-110.pdf",
+          "locator": "Section 22",
+          "quote": "Effective October 1, 2025, subsections (6) and (13) of section 1002.81, Florida Statutes, are amended",
+          "quote_sha256": "cdfdfb1d4dd1fe92de92912d565895366f66eb513f61b4691fe67c45c7a7f827",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida Department of Education, School Readiness",
+          "role": "explains",
+          "url": "https://www.fldoe.org/schools/early-learning/parents/school-readiness.stml",
+          "locator": "Who is Eligible for SR?",
+          "quote": "Gross income must be at or below 55 percent of state median income for family size.",
+          "quote_sha256": "26f09ae3d4f65497e672a580ab08e612db65e6b2a85b8bdad323c9a723212143",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule kept the old test of 150% of the poverty level. Chapter 2025-110 changed it to 55% of state median income on October 1, 2025, the day this version starts."
       },
-      "title": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
-      "notes": "Florida School Readiness Program (CCDF): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. @source-cited - derived from Fla. Stat. Sec. 1002.87 and the FL FDOE CCDF State Plan FY2024-2025. Early learning coalitions administer locally. Verify FY2026 FDOE schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 150 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 55% SMI (Fla. Stat. 1002.81(6), 2026 Florida Statutes). Quote: \"\"Economically disadvantaged\" means having a family income that does not exceed 55 percent of the state median income\" (https://m.flsenate.gov/Statutes/1002.81). Value left as loaded until Graham decides."
+      "title": "FL School Readiness (CCDF) Income Test - 55% State Median Income (Fla. Stat. Sec. 1002.81(6))",
+      "notes": "Limit to enter School Readiness. It replaced 150% of the poverty level on October 1, 2025. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 55% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 440000,
+        "stateMedianIncome": 800000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 55% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 440001,
+        "stateMedianIncome": 800000
+      },
+      "expect": false
     }
   ],
   "origin": [

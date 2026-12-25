@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ky_tanf_income_56fpl"
   ],
-  "title": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
-  "statement": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
+  "title": "Kentucky KTAP - Gross Income Limit by Family Size (921 KAR 2:016)",
+  "statement": "Kentucky KTAP - Gross Income Limit by Family Size (921 KAR 2:016)",
   "program": "tanf",
   "jurisdiction": "KY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,20 +33,96 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "gross_monthly_income"
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                56,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    1
+                  ]
+                },
+                89000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        2
+                      ]
+                    },
+                    102100,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            3
+                          ]
+                        },
+                        116900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                4
+                              ]
+                            },
+                            131500,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                146200,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    160800,
+                                    175400
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +131,73 @@
       },
       "legal_basis": [
         {
-          "citation": "KRS Sec. 205.2005; 921 KAR 2:016; 45 CFR 260.30",
+          "citation": "921 KAR 2:016, Section 9(2)(b)",
           "role": "sets",
-          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016"
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016",
+          "locator": "Section 9(2)(b)",
+          "quote": "The gross income limit shall be as follows for the appropriate family size: ... | 1 Person | $890 | ... | 2 Persons | $1,021 | ... | 3 Persons | $1,169 | ... | 4 Persons | $1,315 | ... | 5 Persons | $1,462 | ... | 6 Persons | $1,608 | ... | 7 or more Persons | $1,754 |",
+          "quote_sha256": "1e79191e4cb8a1f06d5d8f5fd07905e5c8bad275292f30515482e4ee2493a192",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "921 KAR 2:016, Section 4(1)",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016",
+          "locator": "Section 4(1)(c)",
+          "quote": "If total gross income exceeds the gross income limitation standard, the benefit group shall be ineligible.",
+          "quote_sha256": "139335958ad7e32a07e2717e408007d866032682ca0899fadf76af490feaa2be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky TANF State Plan, October 1, 2026 to September 30, 2029",
+          "role": "explains",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/fssb/Documents/TANF%20State%20Plan%202026-2029.pdf",
+          "locator": "KTAP Gross Income Limit",
+          "quote": "If the benefit group’s total gross earned and unearned income exceeds the maximum gross income limit for the appropriate benefit group size, the family is not eligible for KTAP.",
+          "quote_sha256": "3df4016a055e5c8d1ed2dfbbc2f2c9e97b3c3b6e2f171e8842837f240e07c456",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kentucky sets no limit as a percent of the poverty level. The gross limit is a dollar table equal to 185 percent of the standard of need, $1,169 for three people. The rule was corrected and kept because the repository has no other Kentucky income test."
       },
-      "title": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
-      "notes": "Kentucky KTAP income ceiling: gross monthly income must not exceed approximately 56% of the Federal Poverty Level per the KTAP benefit standard (921 KAR 2:016). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 56 x federalPovertyLevel. Workbook source file: ky.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit = 185% of the standard of need: $1,169 for 3 persons (about 53% of the 2025 FPL); countable income must also be under the standard of need ($631 for 3). Quote: \"(b) The gross income limit shall be as follows for the appropriate family size: ... 1 Person $890; 2 Persons $1,021; 3 Persons $1,169; 4 Persons $1,315; 5 Persons $1,462; 6 Persons $1,608; 7 or more Persons $1,754\" (https://apps.legislature.ky.gov/law/kar/titles/921/002/016). Value left as loaded until Graham decides."
+      "title": "Kentucky KTAP - Gross Income Limit by Family Size (921 KAR 2:016)",
+      "notes": "The November 2025 cut lowered the payments and left these limits as they were. Countable income must also leave a deficit under the standard of need ($631 for three). Workbook source file: ky.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 3 with $1,169 passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 116900,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of 3 with $1,169.01 fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 116901,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Family of 9 with $1,754 passes",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 175400,
+        "household_size": 9
+      },
+      "expect": true
     }
   ],
   "origin": [

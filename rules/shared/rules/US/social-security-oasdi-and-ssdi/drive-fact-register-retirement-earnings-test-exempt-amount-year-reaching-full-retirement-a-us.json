@@ -10,7 +10,8 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "year",
   "versions": [
     {
@@ -19,28 +20,55 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $65,160; 2027: $67,920; $1 withheld for every $3 over; none from the month of full retirement age",
+      "value": 6516000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "The higher annual exempt amount is $65,160 under the retirement earnings test.",
+          "quote_sha256": "c758c9353883465dc01b9bb0cbd67a13088809a34bf17dc7f197c5b8848847fb"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Retirement earnings test exempt amount, year reaching full retirement age (annual)",
+      "notes": "Benefits are reduced $1 for every $3 of earnings over the exempt amount, counting only earnings for months before the month of full retirement age; no reduction from that month on. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 6792000,
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796",
           "role": "sets",
-          "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
-          "quote": "The year an individual reaches full retirement age | $65,160/yr. ($5,430/mo.) | $67,920/yr. ($5,660/mo.) | NOTE: Applies only to earnings for months prior to attaining full retirement age. One dollar in benefits will be withheld for every $3 in earnings above the limit.",
-          "quote_sha256": "b3d9a008067fa90c4bb1c9acdcf07fdcd10d4f67dbdc702bfb5c7da41dcfb9e6"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The higher annual exempt amount is $67,920 under the retirement earnings test.",
+          "quote_sha256": "66086e3793730bbf948a27c352d292bebe8ce2263281ad9de5c19bc53eacfe8c"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Retirement earnings test exempt amount, year reaching full retirement age (annual)",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+      "notes": "Benefits are reduced $1 for every $3 of earnings over the exempt amount, counting only earnings for months before the month of full retirement age; no reduction from that month on. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
     }
   ],
   "origin": [

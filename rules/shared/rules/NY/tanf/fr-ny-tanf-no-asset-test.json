@@ -4,54 +4,137 @@
   "former_ids": [
     "fr_ny_tanf_no_asset_test"
   ],
-  "title": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
-  "statement": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
+  "title": "New York Family Assistance - Resource Limit: $2,500 Applicants, $3,750 Applicants 60 or Older or Disabled, $10,000 Recipients (NY SSL Sec. 131-n)",
+  "statement": "New York Family Assistance - Resource Limit: $2,500 Applicants, $3,750 Applicants 60 or Older or Disabled, $10,000 Recipients (NY SSL Sec. 131-n)",
   "program": "tanf",
   "jurisdiction": "NY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "nyFaAssetTestApplies",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_recipient",
+      "unit": "bool"
+    },
+    {
+      "fact": "has_elderly_or_disabled",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2027-08-21"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "eq",
+          "op": "le",
           "args": [
             {
-              "fact": "nyFaAssetTestApplies"
+              "fact": "countable_assets"
             },
-            0
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "tanf_recipient"
+                },
+                1000000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "has_elderly_or_disabled"
+                    },
+                    375000,
+                    250000
+                  ]
+                }
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "NY SSL Sec. 349-e; 18 NYCRR Sec. 370.1; 42 USC 608(a)(2)",
+          "citation": "N.Y. Social Services Law 131-n(1)(a)",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf"
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-N",
+          "locator": "Subdivision 1, paragraph (a) (version effective until August 22, 2027)",
+          "quote": "cash and liquid or nonliquid resources up to two thousand five hundred dollars for applicants, three thousand seven hundred fifty dollars for applicants in households in which any member is sixty years of age or older or is disabled or ten thousand dollars for recipients",
+          "quote_sha256": "18bf2ffc09f0e989138e360835424a8a4a3507fd1ace8861381ff1e64fb5e8d9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OTDA 22-ADM-11, Resource Limit Changes (effective October 1, 2022)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf",
+          "locator": "Resource Limit Changes",
+          "quote": "These new limits are $2,500 for PA applicant households; $3,750 for PA applicant\nhouseholds where any member of the PA household is age 60 years or older or is disabled; and\n$10,000 for PA recipient households, regardless of age.",
+          "quote_sha256": "cd436791e9e473a6bf5e18e337f0922c33bd5dd00ee6e431d75817419818ac74",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York does have a resource limit: $2,500 for applicants, $3,750 for applicants with a member 60 or older or disabled, and $10,000 for recipients."
       },
-      "title": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
-      "notes": "New York Family Assistance (FA) does not impose a separate countable-resource or asset test on TANF-funded cash-assistance households. NY SSL Sec. 349-e explicitly waives the resource test for FA applicants and recipients. The solver asserts nyFaAssetTestApplies = 0 to confirm that no asset test is applied - consistent with 42 USC 608(a)(2). ADR-006 integer pattern: boolean flag encoded as 0 (false) / 1 (true). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NY applies a resource limit: $2,500 for applicants ($3,750 if a member is 60+ or disabled), $10,000 for recipients (18 NYCRR 352.23(b), eff. Oct 1, 2022).. Quote: \"Increase the PA resource limit for applicant households to $2,500, or $3,750 when any member of the PA household is age 60 years or older or is disabled; and - Increase the resource limit to $10,000 for all PA recipient households.\" (https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf). Value left as loaded until Graham decides."
+      "title": "New York Family Assistance - Resource Limit: $2,500 Applicants, $3,750 Applicants 60 or Older or Disabled, $10,000 Recipients (NY SSL Sec. 131-n)",
+      "notes": "tanf_recipient is true for a household already receiving assistance; has_elderly_or_disabled is true when any member is 60 or older or disabled. The home, one vehicle up to a set value and other listed items do not count. The current text of the law ends August 22, 2027 unless the legislature extends it. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Applicant at $2,500 passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 250000,
+        "tanf_recipient": false,
+        "has_elderly_or_disabled": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Applicant at $2,500.01 fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 250001,
+        "tanf_recipient": false,
+        "has_elderly_or_disabled": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Applicant with a disabled member at $3,750 passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 375000,
+        "tanf_recipient": false,
+        "has_elderly_or_disabled": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Recipient over $10,000 fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 1000001,
+        "tanf_recipient": true,
+        "has_elderly_or_disabled": true
+      },
+      "expect": false
     }
   ],
   "origin": [

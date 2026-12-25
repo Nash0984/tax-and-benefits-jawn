@@ -1,0 +1,519 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid-community-engagement-qualifying-activities",
+  "title": "Medicaid community engagement: qualifying activities and income pathways",
+  "description": "An applicable individual demonstrates Medicaid community engagement for a month by meeting any of the seven pathways in 42 CFR 435.552(a): at least 80 hours of work, 80 hours of community service, 80 hours in a work program, enrollment at least half-time in a covered educational program, a qualifying combination totaling at least 80 hours (combining educational hours only when enrolled less than half-time), monthly MAGI-based income at least 80 times the federal FLSA minimum wage, or, for a seasonal worker, a preceding 6-month average monthly MAGI-based income at least that same threshold.",
+  "statement": "An applicable individual demonstrates Medicaid community engagement for a month if the individual completes at least 80 hours of work, community service, or a work program; is enrolled at least half-time in a covered educational program; combines qualifying activities to at least 80 hours (combining educational hours only when enrolled less than half-time); has monthly MAGI-based income at least 80 times the federal minimum wage; or is a seasonal worker whose 6-month average monthly MAGI-based income meets that same threshold.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "work_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "community_service_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "work_program_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "education_enrolled_half_time",
+      "unit": "bool"
+    },
+    {
+      "fact": "education_uses_credit_hours",
+      "unit": "bool",
+      "description": "True when the educational program determines enrollment using credit hours."
+    },
+    {
+      "fact": "education_credit_hours",
+      "unit": "count",
+      "description": "Credit hours for the current term, used when the program uses credit hours."
+    },
+    {
+      "fact": "education_activity_hours_monthly",
+      "unit": "count",
+      "description": "Actual monthly class and educational-activity hours for programs that do not use credit hours."
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents",
+      "description": "Agency-calculated monthly MAGI income for the individual's MAGI household."
+    },
+    {
+      "fact": "is_seasonal_worker",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income_monthly_history_cents",
+      "unit": "cents",
+      "description": "Array of at least six monthly MAGI amounts from the preceding six months, oldest to newest, in cents."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "work_hours_monthly"
+                },
+                {
+                  "field": {
+                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                  },
+                  "key": "hours"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "community_service_hours_monthly"
+                },
+                {
+                  "field": {
+                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                  },
+                  "key": "hours"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "work_program_hours_monthly"
+                },
+                {
+                  "field": {
+                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                  },
+                  "key": "hours"
+                }
+              ]
+            },
+            {
+              "fact": "education_enrolled_half_time"
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "work_hours_monthly"
+                    },
+                    {
+                      "fact": "community_service_hours_monthly"
+                    },
+                    {
+                      "fact": "work_program_hours_monthly"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "education_enrolled_half_time"
+                        },
+                        0,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "education_uses_credit_hours"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "education_credit_hours"
+                                },
+                                {
+                                  "field": {
+                                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                                  },
+                                  "key": "education_credit_hours_weekly_multiplier"
+                                },
+                                {
+                                  "field": {
+                                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                                  },
+                                  "key": "education_weekly_hours_monthly_multiplier"
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "education_activity_hours_monthly"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "field": {
+                    "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                  },
+                  "key": "hours"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                      "fact": "magi_income"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "drive.parameters-json.flsa-minimum-wage-hourly.us"
+                    },
+                    {
+                      "field": {
+                        "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                      },
+                      "key": "hours"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "is_seasonal_worker"
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "lookback",
+                      "fact": "magi_income_monthly_history_cents",
+                      "periods": {
+                        "field": {
+                          "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                        },
+                        "key": "seasonal_lookback_months"
+                      },
+                      "agg": "sum"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "drive.parameters-json.flsa-minimum-wage-hourly.us"
+                        },
+                        {
+                          "field": {
+                            "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                          },
+                          "key": "hours"
+                          },
+                          {
+                            "field": {
+                              "ref": "drive.parameters-json.medicaid-community-engagement-hours.us"
+                            },
+                            "key": "seasonal_lookback_months"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1396a(xx)(2); P.L. 119-21 sec. 71119; 42 CFR 435.552(a)-(g)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552",
+          "quote": "(a) General rule. An applicable individual demonstrates community engagement for a month if the individual meets one or more of the following conditions: (1) The individual works not less than 80 hours. (2) The individual completes not less than 80 hours of community service. (3) The individual participates in a work program for not less than 80 hours. (4) The individual is enrolled in an educational program at least half-time. (5) The individual engages in any combination of the activities described in paragraphs (a)(1) through (4) of this section, for a total of not less than 80 hours; however, States are not permitted to combine educational program hours with another activity if the individual is enrolled in an educational program at least half-time. (6) The individual has a monthly income that is not less than the applicable minimum wage requirement under section 6 of the Fair Labor Standards Act of 1938 (29 U.S.C. 206(a)(1)(C)), multiplied by 80 hours. (7) The individual had an average monthly income over the preceding 6 months that is not less than the applicable minimum wage requirement under 29 U.S.C. 206(a)(1)(C) multiplied by 80 hours, and is a seasonal worker, as described in section 45R(d)(5)(B) of the Internal Revenue Code of 1986 (26 U.S.C. 45R(d)(5)(B)).",
+          "quote_sha256": "963be698847a41fa7ea30eccf28beed93913b991a7d77fb0635283f61d6703c5"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Replit Agent: verified against current eCFR 42 CFR 435.552 (issue date 2026-12-18) on 2026-12-21",
+        "verified_at": "2026-12-21"
+      },
+      "change": {
+        "by": "Replit Agent",
+        "at": "2026-12-21",
+        "reason": "Added shared federal Medicaid community engagement qualifying-activities rule implementing all seven pathways in 42 CFR 435.552(a) and referencing the existing hours and FLSA minimum wage parameter rules."
+      },
+      "title": "Medicaid community engagement: qualifying activities and income pathways",
+      "notes": "Implements 42 CFR 435.552(a)(1)-(7) and (e)-(g). The current monthly income pathway uses the existing agency-calculated magi_income fact; callers do not derive it from annual income. The seasonal pathway sums six preceding monthly MAGI values and compares that total with six times the monthly threshold, mathematically equivalent to comparing their average without rounding. For less-than-half-time education, credit-hour programs use the federal 3 × 4.33 conversion factors from §435.552(d)(1), while programs without credit hours count actual monthly class and educational-activity hours under §435.552(d)(2). Education is combined with other activities only when the individual is enrolled less than half-time; enrollment at least half-time independently satisfies §435.552(a)(4)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No qualifying activities or income fails community engagement",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "80 hours of work satisfies community engagement",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "80 hours of community service satisfies community engagement",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 80,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "80 hours in a work program satisfies community engagement",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 80,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Half-time education satisfies community engagement with zero work hours",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Combined work, community service, work program, and less-than-half-time education totaling 80 hours qualifies",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 20,
+        "community_service_hours_monthly": 20,
+        "work_program_hours_monthly": 20,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 20,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Combined activities totaling 79 hours fails community engagement",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 40,
+        "community_service_hours_monthly": 39,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Monthly income of 80 times FLSA minimum wage ($580.00) qualifies",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 58000,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Monthly income one cent below $580.00 fails when no other pathway applies",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 57999,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Seasonal worker with 6-month average monthly income of $580.00 qualifies",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": true,
+        "magi_income_monthly_history_cents": [58000, 58000, 58000, 58000, 58000, 58000]
+      },
+      "expect": true
+    },
+    {
+      "name": "Non-seasonal worker cannot use the 6-month seasonal average income pathway",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [100000, 100000, 100000, 100000, 100000, 100000]
+      },
+      "expect": false
+    },
+    {
+      "name": "Six credit hours convert to less than the 80-hour monthly threshold",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": true,
+        "education_credit_hours": 6,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Seven credit hours convert to more than the 80-hour monthly threshold",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": true,
+        "education_credit_hours": 7,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Seasonal average one cent below the threshold fails",
+      "on": "2027-01-01",
+      "facts": {
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": true,
+        "magi_income_monthly_history_cents": [58000, 58000, 58000, 58000, 58000, 57999]
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Electronic Code of Federal Regulations (eCFR)",
+      "path": "https://www.ecfr.gov/current/title-42/section-435.552",
+      "locator": "42 CFR 435.552(a)-(g) (issue date 2026-12-18)"
+    }
+  ]
+}

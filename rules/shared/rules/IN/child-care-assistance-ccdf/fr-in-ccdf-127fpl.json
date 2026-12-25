@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_in_ccdf_127fpl"
   ],
-  "title": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
-  "statement": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
+  "title": "IN CCDF Income Test at Initial Application - 135% FPL (CCDF Policy Manual Sec. 1.1)",
+  "statement": "IN CCDF Income Test at Initial Application - 135% FPL (CCDF Policy Manual Sec. 1.1)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                127,
+                135,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 3-4.7; IC Sec. 12-17.2-2; Indiana CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "Indiana FSSA, Child Care Assistance",
           "role": "sets",
-          "url": "https://secure.in.gov/fssa/carefinder/child-care-vouchers"
+          "url": "https://www.in.gov/fssa/carefinder/child-care-assistance/",
+          "locator": "Eligibility, Income",
+          "quote": "A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.",
+          "quote_sha256": "282fd51b4359e68cdab97863bbef7b071b840b19350ca4bb2e777cb5a959d0f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CCDF and On My Way Pre-K Policy Manual, effective October 4, 2026",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+          "locator": "Sec. 1.1",
+          "quote": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale",
+          "quote_sha256": "bb4967d60a0c67182a16a9a98f0456336942f82032dd0208eb816f48477667c0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 127% of the poverty level. Indiana’s eligibility page and policy manual set 135%."
       },
-      "title": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
-      "notes": "Indiana Child Care Assistance Program (CCDF): household gross monthly income must not exceed 127% of the Federal Poverty Level for the household size. Indiana uses 127% FPL - among the more restrictive CCDF income thresholds nationally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 127 x federalPovertyLevel. Activity requirement: employment, job search, school, or training (IC Sec. 12-17.2-4-1). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 135% FPL. Quote: \"A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.\" (https://secure.in.gov/fssa/carefinder/child-care-vouchers). Value left as loaded until Graham decides."
+      "title": "IN CCDF Income Test at Initial Application - 135% FPL (CCDF Policy Manual Sec. 1.1)",
+      "notes": "Limit to enter the program. Enrolled families may stay up to 85% of state median income. A waitlist applies. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 135% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 405000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 135% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 405001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

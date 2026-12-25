@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "GA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,36 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 34700,
+      "value": 33000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 16, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Georgia DFCS TANF Policy Manual, Appendix A, TANF Financial Standards (MT 82, March 2026)",
           "role": "sets",
-          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a"
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a/",
+          "locator": "TANF Financial Standards Income",
+          "quote": "| AU Size | Gross Income Ceiling | Standard of Need | Family Maximum | TANF 160% FPL GRG Income Limits | ... | 4 | 925 | 500 | 330 | 4400 |",
+          "quote_sha256": "138031a96691ecad248574154e50f30a5a42a3448ee80deefb4d0bf22e504ecb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia TANF State Plan renewal, effective January 2026, Appendix E",
+          "role": "explains",
+          "url": "https://dfcs.georgia.gov/document/document/tanf-state-plan-renewal-draft-fy2026pdf/download",
+          "locator": "Appendix E - Georgia's TANF Financial Standards Income",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no Georgia table. The Family Maximum for 4 is $330."
       },
       "title": "Georgia TANF maximum benefit, household of 4",
-      "notes": "Georgia does not use Broad-Based Cat-El (standard 130% FPL gross limit). DFCS administers SNAP (EBT). No SSI state supplement. GA TANF (Georgia Works) income limit 17% FPL per OCGA Sec. 49-4-183. Payment schedule @verified 2026-05-27 from GA DFCS TANF Policy Manual Appendix A (MT 82, eff. March 2026). Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $330 family maximum (Appendix A, MT 82, eff. March 2026; same figure in earlier MT). Quote: \"AU Size | Gross Income Ceiling | Standard of Need | Family Maximum ... 4 | 925 | 500 | 330\" (https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a). Value left as loaded until Graham decides."
+      "notes": "Family Maximum for an assistance unit of 4. The same amount is in the state plans effective January 2023 and January 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

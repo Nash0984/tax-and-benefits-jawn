@@ -10,33 +10,64 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 21.33,
       "legal_basis": [
         {
-          "citation": "H.R. 1 Sec. 2(b) - SNAP State Match Provisions",
+          "citation": "7 U.S.C. 2013(a)(2)(B)(i), as added by P.L. 119-21, sec. 10105(a)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2013.htm"
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(1)",
+          "quote": "by striking ``Subject to clause (iii), beginning in fiscal year 2028'' and inserting ``Beginning in fiscal year 2030''",
+          "quote_sha256": "b740c6168a8c74c598ebd599780376c9674d01c656d7a4021a690e924927343c",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(2)",
+          "quote": "For fiscal year 2030 and each fiscal year thereafter, to calculate the applicable State share under clause (i), the Secretary shall use the payment error rate of the State for the third fiscal year preceding the fiscal year for which the State share is being calculated.",
+          "quote_sha256": "74620870e37b1bdb7fc2641541993191cbc66958a74cfbdf9d0b66fe1a4c3fc1",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "The White House, Congressional Bill H.R. 11270 Signed into Law (December 23, 2026)",
+          "role": "explains",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law",
+          "quote": "On Wednesday, December 23, 2026, the President signed into law:",
+          "quote_sha256": "0d2a99293b6fc33f257de53dd3eeb2bc074a96fe4176f71364dc18ab02559144",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets the same tiers for every jurisdiction and has no Alaska thresholds. The rule snap.cost-share.tiers holds the tiers that apply."
       },
       "title": "Tier B - Elevated: alaskaThresholdLow",
-      "notes": "Workbook source file: hr1CostShare.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 U.S.C. 2013(a)(2)(B) has no Alaska-specific tier thresholds. Its only special threshold is delayed implementation (to FY2029/FY2030) when PER x 1.5 is 20 percent or more, i.e. PER 13.33 percent or more.. Quote: \"If, for fiscal year 2025, the payment error rate of a State multiplied by 1.5 is equal to or above 20 percent, the implementation date under clause (i) for that State shall be fiscal year 2029.\" (https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2013.htm). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: hr1CostShare.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The law sets the same tiers for every jurisdiction and has no Alaska thresholds. The rule snap.cost-share.tiers holds the tiers that apply."
     }
   ],
   "origin": [

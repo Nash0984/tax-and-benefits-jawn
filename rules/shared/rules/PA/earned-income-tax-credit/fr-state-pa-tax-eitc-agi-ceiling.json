@@ -4,55 +4,185 @@
   "former_ids": [
     "fr_state_pa_tax_eitc_agi_ceiling"
   ],
-  "title": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
-  "statement": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
+  "title": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more children (Act 45 of 2025)",
+  "statement": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more children (Act 45 of 2025)",
   "program": "earned-income-tax-credit",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "adjustedGrossIncome",
-      "unit": "see facts.json"
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2024-01-01",
-        "to": "2024-12-31"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
-            5989900
+            6155500
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "72 P.S. Sec. 7308; IRC Sec. 32(b)(2)(A)",
+          "citation": "Act 45 of 2025, Fiscal Code Sec. 1604-W.2 and applicability",
           "role": "sets",
-          "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "Article XVI-W.2",
+          "quote": "A taxpayer is eligible to receive a tax credit if the taxpayer claimed the Federal earned income tax credit during the same taxable year. ... This article shall apply to taxable years beginning after December 31, 2024.",
+          "quote_sha256": "a2afd98552a594116059f2e1d638872bb78acead2d599c51c51bb62ad98b9150",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS, EITC tables, tax year 2025",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "locator": "Tax year 2025 table, three children row",
+          "quote": "| Three | $61,555 | $68,675 |",
+          "quote_sha256": "bd7e16ad6aad639b14421c57b7c921bb8038460c59c87835068f611a448c2c19",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania had no earned income credit for tax year 2024, so $59,899 never applied. The credit starts with tax year 2025 and goes to anyone who gets the federal credit, so the federal limits apply: $61,555 for 2025, $62,974 for 2026 and $65,002 for 2027."
       },
-      "title": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
-      "notes": "Pennsylvania EITC: adjusted gross income must not exceed the applicable PA income ceiling, which follows the federal EITC limits per IRC Sec. 32(b)(2)(A). Highest single-filer ceiling for TY${JURISDICTION_EITC_TAX_YEAR}: $59,899 (3+ qualifying children). Credit is 15% of federal EITC amount; nonrefundable (excess credit is forfeited). Threshold: ${FEDERAL_EITC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant FEDERAL_EITC_AGI_CEILING_CENTS; its value, 5989900 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: PA credit starts TY2025, so the federal limit is $61,555 (TY2025) or $62,974 (TY2026); $59,899 (TY2024) never applied in PA. Quote: \"The Working Pennsylvanians Tax Credit (WPTC) is a new state-level tax credit modeled after the federal Earned Income Tax Credit (EITC). The state credit equals 10 percent of your federal credit.\" (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit). Value left as loaded until Graham decides."
+      "title": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more children (Act 45 of 2025)",
+      "notes": "A joint return has a higher limit of $68,675. The credit is zero at the limit itself. Workbook source file: state-tax-credits.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "adjusted_gross_income"
+            },
+            6297400
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Act 45 of 2025, Fiscal Code Sec. 1604-W.2 and applicability",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "Article XVI-W.2",
+          "quote": "A taxpayer is eligible to receive a tax credit if the taxpayer claimed the Federal earned income tax credit during the same taxable year. ... This article shall apply to taxable years beginning after December 31, 2024.",
+          "quote_sha256": "a2afd98552a594116059f2e1d638872bb78acead2d599c51c51bb62ad98b9150",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, Section 4.06(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Earned Income Credit table",
+          "quote": "Completed Phaseout Amount (All other filing statuses) $51,593 $58,629 $62,974 $19,540",
+          "quote_sha256": "22d611b4aadbb213fbcc4f58540b846474ab8bb92691a78371b135ea467ac87f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania had no earned income credit for tax year 2024, so $59,899 never applied. The credit starts with tax year 2025 and goes to anyone who gets the federal credit, so the federal limits apply: $61,555 for 2025, $62,974 for 2026 and $65,002 for 2027."
+      },
+      "title": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more children (Act 45 of 2025)",
+      "notes": "A joint return has a higher limit of $70,244. The credit is zero at the limit itself. Workbook source file: state-tax-credits.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "adjusted_gross_income"
+            },
+            6500200
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Act 45 of 2025, Fiscal Code Sec. 1604-W.2 and applicability",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "Article XVI-W.2",
+          "quote": "A taxpayer is eligible to receive a tax credit if the taxpayer claimed the Federal earned income tax credit during the same taxable year. ... This article shall apply to taxable years beginning after December 31, 2024.",
+          "quote_sha256": "a2afd98552a594116059f2e1d638872bb78acead2d599c51c51bb62ad98b9150",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35, Section 3, item .06(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Earned Income Credit table",
+          "quote": "Completed Phaseout Amount (All other filing statuses) $53,277 $60,519 $65,002 $20,164",
+          "quote_sha256": "0d37a1f98d9390b3bb3867213d0656f79a22dfc9b312a9999a750387f3921422",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania had no earned income credit for tax year 2024, so $59,899 never applied. The credit starts with tax year 2025 and goes to anyone who gets the federal credit, so the federal limits apply: $61,555 for 2025, $62,974 for 2026 and $65,002 for 2027."
+      },
+      "title": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more children (Act 45 of 2025)",
+      "notes": "A joint return has a higher limit of $72,512. The credit is zero at the limit itself. Workbook source file: state-tax-credits.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "one dollar under the 2026 limit",
+      "on": "2026-06-01",
+      "facts": {
+        "adjusted_gross_income": 6297300
+      },
+      "expect": true
+    },
+    {
+      "name": "at the 2026 limit",
+      "on": "2026-06-01",
+      "facts": {
+        "adjusted_gross_income": 6297400
+      },
+      "expect": false
     }
   ],
   "origin": [

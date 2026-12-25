@@ -1,0 +1,286 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.ctc.additional-child-tax-credit",
+  "title": "Additional child tax credit (refundable part), tax year 2026",
+  "description": "The smallest of the credit left after the tax, $1,700 for each qualifying child, and 15% of earned income over $2,500.",
+  "statement": "The refundable part is the smallest of: the credit left over after the tax, $1,700 for each qualifying child, and 15% of earned income over $2,500.",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "ctc_qualifying_children",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "federal.ctc.credit-before-tax-limit"
+                    },
+                    {
+                      "ref": "federal.ctc.credit-used-against-tax"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "register.actc-refundable-cap-cents.default.us"
+                    },
+                    {
+                      "fact": "ctc_qualifying_children"
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "earned_income"
+                          },
+                          {
+                            "ref": "register.actc-earned-income-floor-cents.default.us"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "ref": "register.actc-phase-in-bps.default.us"
+                  },
+                  "mode": "half-up",
+                  "step": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2025-32 section 4.05(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2025-45_IRB",
+          "locator": "4.05(2)",
+          "quote": "(2) Refundable portion. For taxable years beginning in 2026, the amount used in § 24(d)(1)(A) to determine the amount of the credit under § 24 that may be refundable is $1,700.",
+          "quote_sha256": "145752da3181f953bb8a0ce2f1f39a0d644237f1b3d11adccff9904f9f23dc2c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(6)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/24",
+          "locator": "24(h)(6)",
+          "quote": "Subsection (d)(1)(B)(i) shall be applied by substituting “$2,500” for “$3,000”.",
+          "quote_sha256": "72219bd79a3237fb2ae534a33e1291ecc7f4b5e8b90c1e0c6f9091a299dd89dc",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Graham O'Neill, his message of 2026-12-12: \"They don't need to be draft or even considered draft\"; quotes checked against the source pages on 2026-12-12",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the grahamoneill.com screening tool, which Graham built, into the shared rules repo (his message of 2026-12-11: \"Start with federal tax\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "2f19295f595b3bcf6fb23ea0830b01e33cc31cf1ce241e8cecb125a2af9d73b3"
+        }
+      },
+      "notes": "Leaves out the alternative for 3 or more children based on Social Security and Medicare taxes (24(d)(1)(B)(ii)), which can only raise the amount."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 2220000,
+        "modified_adjusted_gross_income": 2220000,
+        "earned_income": 2220000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 295500
+    },
+    {
+      "name": "Hand-worked family 2: head_of_household, 2 children, wages $9,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 900000,
+        "modified_adjusted_gross_income": 900000,
+        "earned_income": 900000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 97500
+    },
+    {
+      "name": "Hand-worked family 3: head_of_household, 2 children, wages $30,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 3000000,
+        "modified_adjusted_gross_income": 3000000,
+        "earned_income": 3000000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 340000
+    },
+    {
+      "name": "Hand-worked family 4: head_of_household, 2 children, wages $45,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 4500000,
+        "modified_adjusted_gross_income": 4500000,
+        "earned_income": 4500000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 224900
+    },
+    {
+      "name": "Hand-worked family 5: single, 0 children, wages $12,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 1200000,
+        "modified_adjusted_gross_income": 1200000,
+        "earned_income": 1200000,
+        "filing_status": "single",
+        "ctc_qualifying_children": 0,
+        "other_dependents": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Hand-worked family 6: married_filing_jointly, 3 children, wages $39,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 3900000,
+        "modified_adjusted_gross_income": 3900000,
+        "earned_income": 3900000,
+        "filing_status": "married_filing_jointly",
+        "ctc_qualifying_children": 3,
+        "other_dependents": 0
+      },
+      "expect": 510000
+    },
+    {
+      "name": "Hand-worked family 7: head_of_household, 1 children, wages $18,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 1800000,
+        "modified_adjusted_gross_income": 1800000,
+        "earned_income": 1800000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 1,
+        "other_dependents": 0
+      },
+      "expect": 170000
+    },
+    {
+      "name": "Hand-worked family 8: single, 0 children, wages $48,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 4800000,
+        "modified_adjusted_gross_income": 4800000,
+        "earned_income": 4800000,
+        "filing_status": "single",
+        "ctc_qualifying_children": 0,
+        "other_dependents": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Hand-worked family 9: married_filing_jointly, 2 children, wages $0",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 0,
+        "modified_adjusted_gross_income": 0,
+        "earned_income": 0,
+        "filing_status": "married_filing_jointly",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Hand-worked family 10: married_filing_jointly, 4 children, wages $30,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 3000000,
+        "modified_adjusted_gross_income": 3000000,
+        "earned_income": 3000000,
+        "filing_status": "married_filing_jointly",
+        "ctc_qualifying_children": 4,
+        "other_dependents": 0
+      },
+      "expect": 412500
+    },
+    {
+      "name": "Hand-worked family 11: single, 0 children, wages $60,000",
+      "on": "2026-12-31",
+      "facts": {
+        "adjusted_gross_income": 6000000,
+        "modified_adjusted_gross_income": 6000000,
+        "earned_income": 6000000,
+        "filing_status": "single",
+        "ctc_qualifying_children": 0,
+        "other_dependents": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "163c3aa",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/run-screening.js",
+      "locator": "taxReturn: refundableChildCreditCents"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "163c3aa",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json",
+      "locator": "childTaxCredit"
+    }
+  ]
+}

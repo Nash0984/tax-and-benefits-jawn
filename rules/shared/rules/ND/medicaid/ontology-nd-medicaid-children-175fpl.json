@@ -4,29 +4,34 @@
   "former_ids": [
     "ontology.nd_medicaid_children_175fpl"
   ],
-  "title": "North Dakota CHIP (Healthy Steps) covers children under 19 at up to 175% of the Federal Poverty Level.",
-  "statement": "North Dakota CHIP (Healthy Steps) covers children under 19 at up to 175% of the Federal Poverty Level.",
+  "title": "North Dakota CHIP covers uninsured children under 19 at up to 200% of the Federal Poverty Level; Medicaid covers any child up to 147% under age 6 and 133% from age 6.",
+  "statement": "North Dakota CHIP covers uninsured children under 19 at up to 200% of the Federal Poverty Level; Medicaid covers any child up to 147% under age 6 and 133% from age 6.",
   "program": "medicaid",
   "jurisdiction": "ND",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "is_uninsured",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_nd_children_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -46,35 +51,86 @@
                   "op": "and",
                   "args": [
                     {
-                      "op": "le",
-                      "args": [
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "magiMonthlyIncome"
-                            },
-                            100
-                          ]
-                        },
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "federalPovertyLevel"
-                            },
-                            175
-                          ]
-                        }
-                      ]
-                    },
-                    {
                       "op": "lt",
                       "args": [
                         {
                           "fact": "age"
                         },
                         19
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "magi_income"
+                                },
+                                100
+                              ]
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "federal_poverty_level"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "lt",
+                                      "args": [
+                                        {
+                                          "fact": "age"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    147,
+                                    133
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "fact": "is_uninsured"
+                            },
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "magi_income"
+                                    },
+                                    100
+                                  ]
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "federal_poverty_level"
+                                    },
+                                    200
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -89,22 +145,94 @@
       },
       "legal_basis": [
         {
-          "citation": "N.D.C.C. Sec. 50-24.1-37; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "North Dakota Medicaid Release 26.3, income levels effective April 1, 2026",
           "role": "sets",
-          "url": "https://www.hhs.nd.gov/healthcare/medicaid/eligibility"
+          "url": "https://www.nd.gov/dhs/policymanuals/40029/MLs/Medicaid%20Release%2026.3%20Effective%204.1.2026.pdf",
+          "locator": "Item 7",
+          "quote": "Optional Targeted Low-Income Children (CHIP) - 200% + 5% Disregard or 205%.",
+          "quote_sha256": "0bc7797e6896799abec45e51e75458e6af687c7a1105f7021c57ea7f195f6a6f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota HHS, Medicaid Eligibility",
+          "role": "explains",
+          "url": "https://www.hhs.nd.gov/healthcare/medicaid/eligibility?cka=42&cko=241&cks1=271610&trkid=1",
+          "locator": "Children birth through age 18",
+          "quote": "152% Federal Poverty Level |138% Federal Poverty Level",
+          "quote_sha256": "9d0757d2f6c0e04d77518b57722f472806c4b4fe3a5f0e0cec1fdd3f5192b120",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: North Dakota",
+          "quote": "North Dakota 147 147–200 147 147–200 133 111–200 – – 170",
+          "quote_sha256": "ef830473b5641037751540e83777819c59c7dc38b88c8801c26cee637d7fe0e8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 175 percent for every child. North Dakota covers uninsured children under 19 up to 200 percent through CHIP, and any child up to 147 percent under age 6 or 133 percent from age 6. The CMS table shows 170 percent because it dates from December 1, 2023."
       },
-      "title": "North Dakota CHIP (Healthy Steps) covers children under 19 at up to 175% of the Federal Poverty Level.",
-      "notes": "North Dakota CHIP (Healthy Steps) covers children under 19 at up to 175% of the Federal Poverty Level. Decides: medicaid_nd_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Medicaid 152% (0-5) and 138% (6-18) on ND HHS page; CMS table 170%, no separate CHIP. Quote: \"Children birth through age 5 ... 152% Federal Poverty Level | Children age 6 through 18 ... 138% Federal Poverty Level\" (https://www.hhs.nd.gov/healthcare/medicaid/eligibility). Value left as loaded until Graham decides."
+      "title": "North Dakota CHIP covers uninsured children under 19 at up to 200% of the Federal Poverty Level; Medicaid covers any child up to 147% under age 6 and 133% from age 6.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (205, 152 and 138 percent with it). The agency web page applies the higher Medicaid limit through age 5; the policy manual heading says ages 0 through 6. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Uninsured child at exactly 200 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 200000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_nd_children_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Uninsured child at exactly 200 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 200000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_nd_children_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Insured child of 10 at 147 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 147000,
+        "age": 10,
+        "is_uninsured": false,
+        "medicaid_nd_children_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Insured child of 5 at 147 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 147000,
+        "age": 5,
+        "is_uninsured": false,
+        "medicaid_nd_children_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "SD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 52,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Dakota has no TANF income limit set as a percent of the federal poverty level. ARSD 67:10:05:02 subtracts countable income \"from the applicable payment standard contained in § 67:10:05:03 or 67:10:05:05\". The rule fr-sd-tanf-income-gross, as corrected in this file, holds the true test."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: South Dakota TANF State Plan (TANF-SD) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Income after $90 + 20% deduction is tested against dollar payment standards (ARSD 67:10:05:03; $672 for 3); no FPL-percent test found. Quote: \"Needy families are defined as \"assistance units\" whose income and resources are within limits according to Administrative Rules of South Dakota (ARSD) CHAPTER 67:10:03 - INCOME REQUIREMENTS ... (The standard earned income deduction is $90 plus 20 percent of the individual's remaining gross earned in\" (https://dss.sd.gov/docs/TANF.pdf). Value left as loaded until Graham decides."
+      "notes": "Source publication: South Dakota TANF State Plan (TANF-SD) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: South Dakota has no TANF income limit set as a percent of the federal poverty level. ARSD 67:10:05:02 subtracts countable income \"from the applicable payment standard contained in § 67:10:05:03 or 67:10:05:05\". The rule fr-sd-tanf-income-gross, as corrected in this file, holds the true test."
     }
   ],
   "origin": [

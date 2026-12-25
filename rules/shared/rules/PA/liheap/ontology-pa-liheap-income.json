@@ -9,26 +9,28 @@
   "program": "liheap",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "fpl_150_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "liheap_pa_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -59,25 +61,96 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 6140.72; 42 USC 8624",
+          "citation": "55 Pa. Code Sec. 601.31(1)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf",
-          "quote": "For the 2025-2026 program, Pennsylvania will use 150 percent of the poverty level, and the FPIG will update each January when the annual guidelines are posted.",
-          "quote_sha256": "4ad8f2a3d525a8193df9ef3575e85bb5678cd115f72fa1f8872268ba1cf8fa49"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "locator": "Sec. 601.31(1)",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pennsylvania Department of Human Services newsroom, Shapiro Administration extends LIHEAP season to May 8 (2025-2026 season)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-administration-extends-liheap-season-to-may-8",
+          "quote": "Individuals and families are financially eligible for the 2025-2026 LIHEAP season if their incomes are at or below 150 percent of the Federal Poverty Limit.",
+          "quote_sha256": "1f5d3d51b2f392b5acfc68e6ac9249a67dd1550fe21947b85f977c3b64ed47eb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027, Income Limits table, FY 2026 column, p. 9",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "locator": "p. 9, Income Limits, FY 2026 column",
+          "quote": "Household Size FY 2026 Income Limit FY 2027 Income Limit 150 Percent 150 Percent 1 $23,475 $ 23,940 2 $31,725 $ 32,460 3 $39,975 $ 40,980 4 $48,225 $ 49,500 5 $56,475 $ 58,020 6 $64,725 $ 66,540 7 $72,975 $ 75,060 8 $81,225 $ 83,580 9 $89,475 $ 92,100 10 $97,725 $100,620 For each additional person $ 8,250 $ 8,520 add:",
+          "quote_sha256": "08f3a032956c5d1e8bd249bd7143d82a5207fe656fae5cd88d36c4f7d7c79be1",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read live in 55 Pa. Code Sec. 601.31, the Pennsylvania Department of Human Services newsroom page, and the FY 2026 column of the State Plan income limit table",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New dated version for the 2025-2026 season (FFY 2026, 2025-10-01 to 2026-09-30). The value is the same 150 percent of the poverty level. The FFY 2027 plan quote moved to the version that starts 2026-10-01, because the plan sentence names the 2026-2027 program."
       },
-      "title": "Pennsylvania LIHEAP income limit is 150% of Federal Poverty Level for the regular heating assistance component",
-      "notes": "Pennsylvania LIHEAP income limit is 150% of Federal Poverty Level for the regular heating assistance component Decides: liheap_pa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Pennsylvania LIHEAP income limit is 150% of Federal Poverty Level for the regular heating assistance component (2025-2026 season)",
+      "notes": "2025-2026 season (FFY 2026). 55 Pa. Code Sec. 601.31(1) sets 150 percent of the poverty level. The Pennsylvania Department of Human Services newsroom page says households are financially eligible for the 2025-2026 LIHEAP season at or below 150 percent of the Federal Poverty Limit, and the FY 2026 column of the State Plan table shows 150 percent limits of $23,475 for 1 person and $48,225 for 4. The FFY 2026 final State Plan could not be read live on 2026-12-19: its pa.gov address returned 404. The start date 2025-10-01 is the FFY 2026 start date the workbook used for its dated rows."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_150_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_pa_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.31(1); 42 USC 8624",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "quote": "For the 2026-2027 program, Pennsylvania will use 150 percent of the poverty level, and the FPIG will update each February after the annual guidelines are posted.",
+          "quote_sha256": "c26e6056531818f4c6ef030706a058b03f32e6f00e08a4d23161a9ee074e7d31",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6. 2026-12-19: this version now starts 2026-10-01 for the 2026-2027 season (FFY 2027); the 2025-2026 season is the version before it."
+      },
+      "title": "Pennsylvania LIHEAP income limit is 150% of Federal Poverty Level for the regular heating assistance component (2026-2027 season)",
+      "notes": "Pennsylvania LIHEAP income limit is 150% of Federal Poverty Level for the regular heating assistance component Decides: liheap_pa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone. The plan says each February, not each January, for the update of the FPIG limits. Citation corrected from 55 Pa. Code Sec. 6140.72 to Sec. 601.31(1), the section the plan sentence restates. 2026-12-19: the quoted State Plan sentence names the 2026-2027 program, so this version starts 2026-10-01. The 2025-2026 season (2025-10-01 to 2026-09-30) is the earlier version."
     }
   ],
   "origin": [

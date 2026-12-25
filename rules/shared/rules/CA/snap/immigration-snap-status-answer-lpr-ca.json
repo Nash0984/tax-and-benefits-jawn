@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.snap.status-answer-lpr.ca",
+  "title": "California: SNAP answer for 1 immigration status",
+  "description": "California answer in SNAP for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "The California Food Assistance Program (CFAP) gives food benefits to green card holders who are still in the five-year wait for CalFresh. Answer: Yes, through CFAP, paid by California. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.snap.status-answer.",
+  "program": "snap",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.snap.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria.",
+                "quote_sha256": "754940b9ccd76bb569447238c6f637e61b0fc9b1d949fe009bc90c825123fe76",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.snap.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+          "quote": "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria.",
+          "quote_sha256": "754940b9ccd76bb569447238c6f637e61b0fc9b1d949fe009bc90c825123fe76",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "A-LPR in the wait may be eligible for CFAP if other criteria met. Issued by CDSS."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in California: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in California: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

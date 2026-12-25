@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_ma_tanf_state_time_limit"
   ],
-  "title": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
-  "statement": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
+  "title": "Massachusetts TAFDC - 24-Month Time Limit in a Continuous 60-Month Period (106 CMR 703.120)",
+  "statement": "Massachusetts TAFDC - 24-Month Time Limit in a Continuous 60-Month Period (106 CMR 703.120)",
   "program": "tanf",
   "jurisdiction": "MA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_months_in_window",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,52 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_months_in_window"
             },
-            60
+            24
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "106 CMR 204.120; M.G.L. c. 18, Sec. 2; 45 CFR 264.0(b)(1)",
+          "citation": "106 CMR 703.120(A)",
           "role": "sets",
-          "url": "https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download"
+          "url": "https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download",
+          "locator": "703.120(A)",
+          "quote": "A nonexempt grantee, including each grantee in a two-parent family, who is receiving TAFDC or who would be receiving TAFDC but for a TAFDC sanction, may only receive TAFDC for a maximum of a cumulative 24 months in a continuous 60-month period.",
+          "quote_sha256": "8e3582b32c2933aa7da2b4a666ad11f059a55d0db1834312e57dd4b856844c68",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The title says 24 months, and the logic tested 60 lifetime months. Massachusetts allows a nonexempt grantee 24 months in a continuous 60-month period. fr-ma-tanf-24-month-limit states the same limit with another fact."
       },
-      "title": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
-      "notes": "Massachusetts TAFDC state-funded assistance has a 24-month time limit (106 CMR 204.120). After 24 months, federally-funded assistance may continue up to the 60-month federal ceiling. This axiom encodes the state funding phase lifetime limit. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 24 months in a continuous 60-month period for nonexempt grantees. Quote: \"(A) A nonexempt grantee, including each grantee in a two-parent family, who is receiving TAFDC or who would be receiving TAFDC but for a TAFDC sanction, may only receive TAFDC for a maximum of a cumulative 24 months in a continuous 60-month period.\" (https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download). Value left as loaded until Graham decides."
+      "title": "Massachusetts TAFDC - 24-Month Time Limit in a Continuous 60-Month Period (106 CMR 703.120)",
+      "notes": "The limit applies to grantees who are not exempt. The fact counts months inside the current 60-month period. Workbook source file: ma.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "24 months in the period passes",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_months_in_window": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "25 months in the period fails",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_months_in_window": 25
+      },
+      "expect": false
     }
   ],
   "origin": [

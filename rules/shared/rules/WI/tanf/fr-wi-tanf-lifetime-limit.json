@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_wi_tanf_lifetime_limit"
   ],
-  "title": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
-  "statement": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
+  "title": "Wisconsin Works - 48-Month Lifetime Limit (Wis. Stat. Sec. 49.145(2)(n))",
+  "statement": "Wisconsin Works - 48-Month Lifetime Limit (Wis. Stat. Sec. 49.145(2)(n))",
   "program": "tanf",
   "jurisdiction": "WI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,61 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            60
+            48
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Wis. Stat. Sec. 49.141; Wis. Admin. Code DWD Sec. 12.20; 45 CFR 264.0(b)(1)",
+          "citation": "Wis. Stat. 49.145(2)(n)1.",
           "role": "sets",
-          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.145"
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.145",
+          "locator": "49.145(2)(n)1.",
+          "quote": "beginning on the date on which the individual has attained the age of 18, the total number of months in which the individual or any adult member of the individual’s Wisconsin Works group has participated in, or has received benefits under, any of the following or any combination of the following does not exceed 48 months, whether or not consecutive:",
+          "quote_sha256": "ac0b41d1c8b8cc1f66a7943e236dd52e070b3004a392ca29d1840d0885b214c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Works Manual, Release 26-01, 2.10.1",
+          "role": "explains",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2601.pdf",
+          "locator": "2.10.1",
+          "quote": "W-2 participants can receive W-2 services for up to 48 months over their lifetime.",
+          "quote_sha256": "f724f8613205988c674a10230fd7af29a7cf40349604c3b0936e6754176577f0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin Works stops at 48 months, not 60. The count starts at age 18 and includes months under earlier programs."
       },
-      "title": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
-      "notes": "Wisconsin Works (W-2) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Wisconsin does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 48 months (Wis. Stat. 49.145(2)(n)1.). Quote: \"1. Except as provided in subd. 4., beginning on the date on which the individual has attained the age of 18, the total number of months in which the individual or any adult member of the individual's Wisconsin Works group has participated in, or has received benefits under, any of the following or a\" (https://docs.legis.wisconsin.gov/document/statutes/49.145). Value left as loaded until Graham decides."
+      "title": "Wisconsin Works - 48-Month Lifetime Limit (Wis. Stat. Sec. 49.145(2)(n))",
+      "notes": "An agency may extend the limit under subd. 4. in hardship cases. Workbook source file: wi.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "48 months",
+      "on": "2026-01-15",
+      "facts": {
+        "tanf_countable_months": 48
+      },
+      "expect": true
+    },
+    {
+      "name": "49 months",
+      "on": "2026-01-15",
+      "facts": {
+        "tanf_countable_months": 49
+      },
+      "expect": false
     }
   ],
   "origin": [

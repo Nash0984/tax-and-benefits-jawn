@@ -10,33 +10,38 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2018-02-07"
+        "from": "2018-02-07",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": "240",
       "legal_basis": [
         {
-          "citation": "7 CFR Sec. 273.24(a)(1)",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+          "citation": "7 CFR 273.24(a)(1)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+          "quote": "(i) Working 20 hours per week, averaged monthly; for purposes of this provision, 20 hours a week averaged monthly means 80 hours a month;",
+          "quote_sha256": "d3c4ce0361a32a76ce60ea6b456c1d8316497ce46e869c6f8027798396c05a51",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule is 80 hours a month. It sets no quarterly number (7 CFR 273.24(a)(1))."
       },
       "title": "SNAP abawd_quarterly_hours_requirement",
-      "notes": "sourcePublication: FNS SNAP ABAWD Policy. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: Rule states 80 hours a month; no quarterly figure (240 is 3 x 80, derived). Quote: \"(i) Working 20 hours per week, averaged monthly; for purposes of this provision, 20 hours a week averaged monthly means 80 hours a month;\" (https://www.ecfr.gov/current/title-7/section-273.24). Value left as loaded until Graham decides."
+      "notes": "sourcePublication: FNS SNAP ABAWD Policy. Workbook source file: seedProgramParameters.ts. Retired 2026-12-25: The rule is 80 hours a month. It sets no quarterly number (7 CFR 273.24(a)(1))."
     }
   ],
   "origin": [

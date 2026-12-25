@@ -9,33 +9,63 @@
   "program": "snap",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 425000,
+      "value": 450000,
       "legal_basis": [
         {
-          "citation": "La. R.S. Sec. 46:231.1; 7 CFR Sec. 273.8(b)(2)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-cola-fy26memo.pdf"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Asset limits: $3,000, or $4,500 with a member age 60 or older or disabled",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount was the fiscal year 2024 limit."
       },
-      "title": "SNAP asset_limit_elderly_disabled_cents",
-      "notes": "Source publication: Louisiana SNAP Policy Manual - non-BBCE federal resource test (FY2026); 7 CFR Sec. 273.8. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $4,500 for FY2026 (Oct 1, 2025 to Sep 30, 2026). Quote: \"SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM MAXIMUM ASSET LIMITS OCTOBER 1, 2025, TO SEPTEMBER 30, 2026 ... Households with at least one member who is age 60 or older or is disabled* $4,500\" (https://www.fns.usda.gov/sites/default/files/resource-files/snap-cola-fy26memo.pdf). Value left as loaded until Graham decides."
+      "title": "SNAP asset_limit_elderly_disabled_cents"
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 475000,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "The asset limit for households will remain unchanged for the 48 States and D.C., Alaska, Guam, Hawaii, and the U.S. Virgin Islands at $3,000. The asset limit for households where at least one person is age 60 or older, or is disabled, will increase to $4,750.",
+          "quote_sha256": "efb43e1d8c985768141eba92684c0cdb19bb7818857184d846890138afc488fa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount was the fiscal year 2024 limit."
+      },
+      "title": "SNAP asset_limit_elderly_disabled_cents"
     }
   ],
   "origin": [

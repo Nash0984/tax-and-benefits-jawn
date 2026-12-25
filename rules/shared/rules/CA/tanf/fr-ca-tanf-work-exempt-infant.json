@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_ca_tanf_work_exempt_infant"
   ],
-  "title": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
-  "statement": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
+  "title": "California CalWORKs - Work Exemption: Care of a Young Child, One Time to 23 Months and One Time to 6 Months (Welf. & Inst. Code 11320.3(b)(6))",
+  "statement": "California CalWORKs - Work Exemption: Care of a Young Child, One Time to 23 Months and One Time to 6 Months (Welf. & Inst. Code 11320.3(b)(6))",
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "infantAgeMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
+    },
+    {
+      "fact": "calWorksYoungChildExemptionUsed",
+      "unit": "bool"
+    },
+    {
+      "fact": "calWorksInfantExemptionUsed",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -32,15 +41,6 @@
           "op": "or",
           "args": [
             {
-              "op": "gt",
-              "args": [
-                {
-                  "fact": "infantAgeMonths"
-                },
-                11
-              ]
-            },
-            {
               "op": "eq",
               "args": [
                 {
@@ -48,28 +48,136 @@
                 },
                 1
               ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "calWorksYoungChildExemptionUsed"
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "infantAgeMonths"
+                        },
+                        23
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "infantAgeMonths"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "calWorksInfantExemptionUsed"
+                        },
+                        2,
+                        6
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Welf. & Inst. Code Sec. 11320.3(b)(5); MPP Sec. 42-721.2; 42 USC 607(b)(5)(B)",
+          "citation": "Cal. Welf. & Inst. Code 11320.3(b)(6)(A)(i)",
           "role": "sets",
-          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3."
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3.",
+          "locator": "(b)(6)(A)(i)",
+          "quote": "The parent or other relative has primary responsibility for personally providing care to a child six months of age or under, except that, on a case-by-case basis, and based on criteria developed by the county, this period may be reduced to the first 12 weeks after the birth or adoption of the child, or increased to the first 12 months after the birth or adoption of the child. An individual may be exempt only once under this clause.",
+          "quote_sha256": "0e805419cd2d7f964eccc65d6d135f2854176df3768db1f0a24c9b3c34b060fd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11320.3(b)(6)(A)(ii)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3.",
+          "locator": "(b)(6)(A)(ii)",
+          "quote": "An individual that received an exemption pursuant to clause (i) shall be exempt for a period of 12 weeks, upon the birth or adoption of any subsequent children",
+          "quote_sha256": "6c641f4e2d0cfe32ea526822c9ab5dae191d08bf742dbc6d1f1d50c82f9c4f64",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11320.3(b)(6)(A)(iv)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3.",
+          "locator": "(b)(6)(A)(iv)",
+          "quote": "the parent or other relative has primary responsibility for personally providing care to one child from birth to 23 months, inclusive. The exemption provided for under this clause shall be available in addition to any other exemption provided for under this subparagraph. An individual may be exempt only once under this clause.",
+          "quote_sha256": "eda9b651d35e8b1b852f77009c293b8cc0f8a75a6f6da9380eb2aba7e0aa2ec2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law has no fixed 12-month exemption. It gives one exemption up to 6 months (12 weeks for later children) and a separate one-time exemption for one child from birth to 23 months."
       },
-      "title": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
-      "notes": "California CalWORKs exempts a parent or caretaker relative from Welfare-to-Work participation requirements when caring for a child under 12 months of age. A household may use this exemption for a maximum of 12 months across all children (Welf. & Inst. Code Sec. 11320.3(b)(5)). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Base exemption is for a child 6 months or under (county may shorten to 12 weeks or extend to 12 months; once); 12 weeks for later children; plus a separate one-time exemption for one child from birth to 23 months.. Quote: \"(A) (i) The parent or other relative has primary responsibility for personally providing care to a child six months of age or under, except that, on a case-by-case basis, and based on criteria developed by the county, this period may be reduced to the first 12 weeks after the birth or adoption of th\" (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3.). Value left as loaded until Graham decides."
+      "title": "California CalWORKs - Work Exemption: Care of a Young Child, One Time to 23 Months and One Time to 6 Months (Welf. & Inst. Code 11320.3(b)(6))",
+      "notes": "infantAgeMonths is completed months. The 12 weeks for a later child are written as ages 0 to 2 months. A county may shorten the 6 months to 12 weeks or extend it to 12 months, case by case. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child is 23 months, one-time young child exemption unused, not exempt: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "infantAgeMonths": 23,
+        "workParticipationExempt": 0,
+        "calWorksYoungChildExemptionUsed": false,
+        "calWorksInfantExemptionUsed": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Child is 24 months, not exempt: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "infantAgeMonths": 24,
+        "workParticipationExempt": 0,
+        "calWorksYoungChildExemptionUsed": false,
+        "calWorksInfantExemptionUsed": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Young child exemption used, child is 6 months, not exempt: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "infantAgeMonths": 6,
+        "workParticipationExempt": 0,
+        "calWorksYoungChildExemptionUsed": true,
+        "calWorksInfantExemptionUsed": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Young child exemption used, child is 7 months, not exempt: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "infantAgeMonths": 7,
+        "workParticipationExempt": 0,
+        "calWorksYoungChildExemptionUsed": true,
+        "calWorksInfantExemptionUsed": false
+      },
+      "expect": true
     }
   ],
   "origin": [

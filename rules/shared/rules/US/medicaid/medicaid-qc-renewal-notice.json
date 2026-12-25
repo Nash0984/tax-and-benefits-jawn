@@ -1,37 +1,35 @@
 {
   "format": "rule-record/1",
   "id": "medicaid.qc.renewal.notice",
-  "former_ids": [
-    "medicaid.qc.renewal.notice"
-  ],
   "title": "Standard Medicaid termination notice",
   "statement": "Standard Medicaid termination notice",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "notice_authority",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "notice_basis",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "notice_continuation",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "notice_days",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "notice_rights",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -102,7 +100,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

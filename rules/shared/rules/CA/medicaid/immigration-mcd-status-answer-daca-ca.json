@@ -1,0 +1,274 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-daca.ca",
+  "title": "California: Medicaid and CHIP answer for 1 immigration status",
+  "description": "California answer in MCD for the statuses daca. Any other status takes the federal answer.",
+  "statement": "DHCS lists DACA as permanently residing under color of law (PRUCOL) and full-scope Medi-Cal eligible when all other rules are met; DACA is not among the statuses listed in the 2026 adult enrollment freeze. No sooner than July 1, 2027, some PRUCOL members ages 19 to 59 may owe a monthly premium, subject to statutory and program exceptions; adults 19 and older with unsatisfactory immigration status are limited to emergency treatment for a medical condition and care directly related to that emergency. Answer: Yes, state-funded Medi-Cal if otherwise eligible. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: daca (DACA (Deferred Action for Childhood Arrivals)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS MEDIL I 25-27, Questions and Answers enclosure",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+                "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+                "quote_sha256": "5193bbcabc6d4f8ae9b3a671f393b49a26ea8f7f162ff5ec58d59688f600c99c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "California Department of Health Care Services, Deferred Action for Childhood Arrivals (DACA) Rescission Frequently Asked Questions, Q1",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/behavioral-health-continuum-infrastructure-program/deferred-action-for-childhood-arrivals-daca-rescission-frequently-asked-questions",
+                "quote": "Yes. Under existing Medi-Cal policy, individuals with DACA status will continue to be eligible for state-funded, full scope Medi Cal if they otherwise meet all other program eligibility requirements.",
+                "quote_sha256": "16e6fdcd6997c39e19bfb690bf4834952827b92f7439e94656c9500a29a9ee88",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, DACA row",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/eligibility-based-on-immigration-status-for-the-adult-expansion-freeze-effective-january-1-2026",
+                "quote": "Granted Deferred Action for Childhood Arrivals (DACA) | No | No | No | Yes | 3 | * | Full Scope | Full Scope | Full Scope",
+                "quote_sha256": "fe98022a26346c464db853a379733466aa7b42d6327200137612835af65a3381",
+                "retrieved_at": "2026-12-22",
+                "role_note": "The row marks DACA as PRUCOL and full-scope eligible in the under-19, 19-20, and 21+ age columns."
+              },
+              {
+                "citation": "DHCS, H.R. 1 Implementation Fact Sheet, PRUCOL paragraph",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/file/h-r-1-implementation-fact-sheet",
+                "quote": "PRUCOL individuals will continue to receive state funded, full-scope Medi-Cal, and will be subject to monthly premiums ($30) no sooner than July 1, 2027 as specified in current law.",
+                "quote_sha256": "de416cb353ec5b018e07d0e689c7254946041f583138b96a96f7ec08a12e2f1d",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+                "quote_sha256": "f0601ce9e38018655e6770160e96ab1cf3975f778f189c8602e4bb84c2700df2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(ii)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(ii) Individuals over 59 years of age.",
+                "quote_sha256": "3988fe5757f0d7ed2a4a2717fd622384efc5c1ab0667aa6427432eb87346bfb6",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(i)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(i) Individuals under 19 years of age.",
+                "quote_sha256": "78221efe4493fb3b02a20d8e4bca3b445a52f788a1e34b9b18b2a3ad6271174a",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(iii)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(iii) Individuals who are pregnant or entitled to postpartum medical assistance.",
+                "quote_sha256": "781b2e1acc8d2a0cfd3af72089b8aa3be2cb2a851f173d3914f75b908d4809c4",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(iv)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(iv) Individuals enrolled in the county or state Medi-Cal Inmate Eligibility Program.",
+                "quote_sha256": "09c6453b3dc3263250bd5c3ba56317d2f10ef432690093cf4dd747d04e07939c",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "DHCS ACWDL 25-33, Aid Paid Pending exception",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-33.pdf",
+                "quote": "Individuals who are in Aid Paid Pending coverage due to filing a fair hearing",
+                "quote_sha256": "f9dcec640957b1c44ce3569d8d1cfaf4a9e2241dcce665e0fd08fd209dccbf11",
+                "retrieved_at": "2026-12-22"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(k)(1)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+                "quote_sha256": "287f7a197918ea76f2ecc53949e963c79dc2340b0fa6dd94c14ca372f9dace86",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS MEDIL I 25-27, Questions and Answers enclosure",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+          "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+          "quote_sha256": "5193bbcabc6d4f8ae9b3a671f393b49a26ea8f7f162ff5ec58d59688f600c99c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "California Department of Health Care Services, Deferred Action for Childhood Arrivals (DACA) Rescission Frequently Asked Questions, Q1",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/behavioral-health-continuum-infrastructure-program/deferred-action-for-childhood-arrivals-daca-rescission-frequently-asked-questions",
+          "quote": "Yes. Under existing Medi-Cal policy, individuals with DACA status will continue to be eligible for state-funded, full scope Medi Cal if they otherwise meet all other program eligibility requirements.",
+          "quote_sha256": "16e6fdcd6997c39e19bfb690bf4834952827b92f7439e94656c9500a29a9ee88",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, DACA row",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/eligibility-based-on-immigration-status-for-the-adult-expansion-freeze-effective-january-1-2026",
+          "quote": "Granted Deferred Action for Childhood Arrivals (DACA) | No | No | No | Yes | 3 | * | Full Scope | Full Scope | Full Scope",
+          "quote_sha256": "fe98022a26346c464db853a379733466aa7b42d6327200137612835af65a3381",
+          "retrieved_at": "2026-12-22",
+          "role_note": "The row marks DACA as PRUCOL and full-scope eligible in the under-19, 19-20, and 21+ age columns."
+        },
+        {
+          "citation": "DHCS, H.R. 1 Implementation Fact Sheet, PRUCOL paragraph",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/file/h-r-1-implementation-fact-sheet",
+          "quote": "PRUCOL individuals will continue to receive state funded, full-scope Medi-Cal, and will be subject to monthly premiums ($30) no sooner than July 1, 2027 as specified in current law.",
+          "quote_sha256": "de416cb353ec5b018e07d0e689c7254946041f583138b96a96f7ec08a12e2f1d",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+          "quote_sha256": "f0601ce9e38018655e6770160e96ab1cf3975f778f189c8602e4bb84c2700df2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(ii)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(ii) Individuals over 59 years of age.",
+          "quote_sha256": "3988fe5757f0d7ed2a4a2717fd622384efc5c1ab0667aa6427432eb87346bfb6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(i)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(i) Individuals under 19 years of age.",
+          "quote_sha256": "78221efe4493fb3b02a20d8e4bca3b445a52f788a1e34b9b18b2a3ad6271174a",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(iii)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(iii) Individuals who are pregnant or entitled to postpartum medical assistance.",
+          "quote_sha256": "781b2e1acc8d2a0cfd3af72089b8aa3be2cb2a851f173d3914f75b908d4809c4",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(iv)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(iv) Individuals enrolled in the county or state Medi-Cal Inmate Eligibility Program.",
+          "quote_sha256": "09c6453b3dc3263250bd5c3ba56317d2f10ef432690093cf4dd747d04e07939c",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "DHCS ACWDL 25-33, Aid Paid Pending exception",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-33.pdf",
+          "quote": "Individuals who are in Aid Paid Pending coverage due to filing a fair hearing",
+          "quote_sha256": "f9dcec640957b1c44ce3569d8d1cfaf4a9e2241dcce665e0fd08fd209dccbf11",
+          "retrieved_at": "2026-12-22"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(k)(1)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+          "quote_sha256": "287f7a197918ea76f2ecc53949e963c79dc2340b0fa6dd94c14ca372f9dace86",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "DHCS DACA FAQ, adult expansion freeze eligibility table, H.R. 1 fact sheet, DHCS ACWDL 25-33, and California WIC 14007.8 rechecked against current primary sources",
+        "verified_at": "2026-12-22"
+      },
+      "change": {
+        "by": "Rules Jawn source review",
+        "at": "2026-12-22",
+        "reason": "Replaced unavailable chart-cell support with current DHCS sources and clarified the 2027 premium scope and exceptions.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "DHCS's DACA FAQ confirms state-funded full-scope Medi-Cal eligibility when other requirements are met. Its adult-expansion-freeze eligibility table marks DACA as PRUCOL and full-scope eligible for all listed age groups; MEDIL I 25-27 lists the immigration categories affected by the 2026 freeze, not including DACA. DHCS's H.R. 1 fact sheet says PRUCOL members remain eligible for full-scope Medi-Cal and may be subject to a $30 monthly premium no sooner than July 1, 2027. Cal. Welf. & Inst. Code 14007.8(j)(1)(B) exempts people under 19, over 59, pregnant or entitled to postpartum medical assistance, and members enrolled in the county or state Medi-Cal Inmate Eligibility Program; DHCS ACWDL 25-33 also identifies Aid Paid Pending coverage. Subsection (k)(1) limits dental coverage for adults 19 and older to emergency treatment and directly related care."
+    }
+  ],
+  "tests": [
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals) in California: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in California: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

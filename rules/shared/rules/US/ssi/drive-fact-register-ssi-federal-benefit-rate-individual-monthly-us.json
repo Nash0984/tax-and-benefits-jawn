@@ -10,34 +10,62 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "person",
+  "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $994; 2027: $1,029",
+      "value": 99400,
       "legal_basis": [
         {
-          "citation": "FR Doc. 2026-21796; FR Doc. 2025-19763",
+          "citation": "FR Doc. 2025-19763",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "For 2026, we determined the monthly payment amounts to be --$994 for an eligible individual ... the respective monthly amounts for 2027--$1,029, $1,544, and $516.",
-          "quote_sha256": "6facf37d0acf755b939d74e55e2df4a4d7abf4ea4b71346fb47b5455864f05b4"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2026 under title XVI of the Act will be $994 for an eligible individual; $1,491 for an eligible individual with an eligible spouse; and $498 for an essential person.",
+          "quote_sha256": "4889c092c4583ceab606696729f94ff3b7b2a2e8fdc4bcfe58838503797b4982"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "SSI federal benefit rate, individual (monthly)",
+      "notes": "2025 value was $967 (SSA 2026 fact sheet). 2027 payable from 2026-12-31 for January 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices 'Cost-of-Living Increase and Other Determinations for 2027' and '...for 2026'."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 102900,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "SSI federal benefit rate, individual (monthly)",
       "notes": "2025 value was $967 (SSA 2026 fact sheet). 2027 payable from 2026-12-31 for January 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices 'Cost-of-Living Increase and Other Determinations for 2027' and '...for 2026'."

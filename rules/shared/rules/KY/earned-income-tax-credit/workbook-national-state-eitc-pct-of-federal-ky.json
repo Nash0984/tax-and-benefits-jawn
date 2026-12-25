@@ -9,14 +9,16 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 5,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kentucky has no earned income credit. The cited KRS 141.066 is the nonrefundable family size tax credit, which depends on modified gross income and family size and is not a percent of the federal credit. The Department of Revenue page lists no earned income credit, and Kentucky is not in the IRS table. No rule in the repository holds the family size credit."
       },
       "title": "Kentucky EITC (% of federal)",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Kentucky has no state EITC; KRS 141.066 is a nonrefundable family size tax credit. Quote: \"There are four common nonrefundable individual income tax credits available for taxpayers when the tax return is filed. ... Nonrefundable Family Size Tax Credit ... KRS 141.066\" (https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Kentucky has no earned income credit. The cited KRS 141.066 is the nonrefundable family size tax credit, which depends on modified gross income and family size and is not a percent of the federal credit. The Department of Revenue page lists no earned income credit, and Kentucky is not in the IRS table. No rule in the repository holds the family size credit."
     }
   ],
   "origin": [

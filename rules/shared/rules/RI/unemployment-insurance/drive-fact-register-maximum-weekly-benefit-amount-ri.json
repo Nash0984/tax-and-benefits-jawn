@@ -9,16 +9,20 @@
   "program": "unemployment-insurance",
   "jurisdiction": "RI",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "person",
+  "unit": "json",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2025-07-01",
+        "to": "2026-06-30"
       },
       "status": "active",
-      "value": "July 2026: $777 - $971; July 2025: $745 - $931",
+      "value": {
+        "min": 74500,
+        "max": 93100
+      },
       "legal_basis": [
         {
           "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
@@ -29,17 +33,47 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $82 - $132. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $82 - $132. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": {
+        "min": 77700,
+        "max": 97100
+      },
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "July 2026 table, RI row: \"$82 - $132 $777 - $971 1/2 WBA\" | July 2025 table: \"$77 - $127 $745 - $931 1/2 WBA\"",
+          "quote_sha256": "95ee5f959c5e103015954fc8c299335286b4e72294a46b5efce43c429ce02b11"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+      },
+      "title": "Maximum weekly benefit amount",
+      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $82 - $132. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "origin": [

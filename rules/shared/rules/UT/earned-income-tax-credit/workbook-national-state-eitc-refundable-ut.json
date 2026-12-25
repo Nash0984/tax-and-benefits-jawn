@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -20,17 +21,27 @@
       "value": false,
       "legal_basis": [
         {
-          "citation": "Utah Code Sec.59-10-1002.2",
+          "citation": "Utah Code 59-10-1044(2), Nonrefundable earned income tax credit",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
-          "quote": "|Utah |Earned Income Tax Credit |TY 2025 |20 percent |No |",
-          "quote_sha256": "38464d9842cb659828a7c30f3f7fcac86fa4cf91ca6315db27171aa987c8a44a"
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf",
+          "locator": "59-10-1044(2)",
+          "quote": "(2) Subject to Section 59-10-1002.2, a qualifying claimant may claim a nonrefundable earned income tax credit equal to the lesser of:",
+          "quote_sha256": "6d45978e9d5e6670df938aaaed7edbddb4a96a2702c2927c787dfe17a37cd76c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Utah State Tax Commission, TC-40A instructions, Part 3 (code AM, earned income tax credit)",
+          "role": "sets",
+          "url": "https://incometax.utah.gov/tc-40a",
+          "locator": "TC-40A Part 3",
+          "quote": "Apportionable nonrefundable credits can reduce your income tax to zero, but any credit greater than the tax will not be refunded.",
+          "quote_sha256": "462818f2aaa886ef689f449b57b8b6fcdd747c821922231b6e2162ab979469b2",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the Utah Code PDF and the Utah State Tax Commission TC-40A page now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Proof task, 2026-12-06: quote read on the linked official page",
@@ -38,7 +49,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Utah EITC refundable",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Corrected 2026-12-19: Utah Code 59-10-1044 is titled \"Nonrefundable earned income tax credit\" and the Utah State Tax Commission lists the credit (code AM) among nonrefundable credits on TC-40A Part 3, so false is right. Source link was the IRS table of State credits; it now cites the Utah statute and Tax Commission page."
     }
   ],
   "origin": [

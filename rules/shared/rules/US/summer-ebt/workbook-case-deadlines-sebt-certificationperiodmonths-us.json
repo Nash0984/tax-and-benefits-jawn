@@ -10,33 +10,39 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "months",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 12,
       "legal_basis": [
         {
-          "citation": "7 CFR Sec. 292",
+          "citation": "7 CFR 292.2, Period of eligibility",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/part-292#p-292.2"
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.2",
+          "quote": "_Period of eligibility_ means the period of time from the first day of _instructional year,_ as defined in this section, immediately preceding the _summer operational period,_ as defined in this section, through the last day of the summer operational period.",
+          "quote_sha256": "43bb0fa58768c7fda257edfc13d327740e70daf24a475d25902265c17a23af70",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Summer EBT has no 12-month certification. Eligibility runs from the first day of the school instructional year through the last day of that summer, so its length differs by agency. No rule id in the repository holds that period as a number."
       },
       "title": "Summer EBT (SUN Bucks): certificationPeriodMonths",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Period of eligibility = instructional year through end of summer operational period (no 12-month certification). Quote: \"Period of eligibility means the period of time from the first day of instructional year, as defined in this section, immediately preceding the summer operational period, as defined in this section, through the last day of the summer operational period.\" (https://www.ecfr.gov/current/title-7/part-292#p-292.2). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Summer EBT has no 12-month certification. Eligibility runs from the first day of the school instructional year through the last day of that summer, so its length differs by agency. No rule id in the repository holds that period as a number."
     }
   ],
   "origin": [

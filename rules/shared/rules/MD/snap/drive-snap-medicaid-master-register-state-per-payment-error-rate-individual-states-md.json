@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,28 @@
         "to": "2024-09-30"
       },
       "status": "active",
-      "value": "AK 24.66% / DC 17.38% / GA 15.65% / FL 15.13% / NM 14.61% / MD ~12.34% / VA 11.50% / CA 10.98% / PA 10.76% / TX 8.32% / WI 4.47% / SD 3.28%",
+      "value": "AK 24.66% / DC 17.38% / GA 15.65% / FL 15.13% / NM 14.61% / MD 13.64% / VA 11.50% / CA 10.98% / PA 10.76% / TX 8.32% / WI 4.47% / SD 3.28%",
       "legal_basis": [
         {
-          "citation": "USDA FNS Press Release FNS-0003.25",
+          "citation": "USDA FNS, SNAP Payment Error Rates, Fiscal Year 2024",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy24QC-PER.pdf"
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy24QC-PER.pdf",
+          "quote": "SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES FISCAL YEAR 2024 ... State/Territory Over Payments Under Payments Payment Error Rates ... MARYLAND 8.85 4.79 13.64",
+          "quote_sha256": "99576a2e373faf0806304441a108da598ac6081c0a6b29c23f605c261f5a4e3e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Maryland rate was 13.64 percent, not about 12.34."
       },
       "title": "State PER (payment error rate), individual states",
-      "notes": "12 of 55 jurisdictions - not a full state table Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: snap-medicaid-tanf-rules.md (Drive). Proof task, 2026-12-06: the source differs. Source: 13.64% (OP 8.85 + UP 4.79). Quote: \"SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES FISCAL YEAR 2024 ... State/Territory Over Payments Under Payments Payment Error Rates ... MARYLAND 8.85 4.79 13.64\" (https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy24QC-PER.pdf). Value left as loaded until Graham decides."
+      "notes": "Source document: snap-medicaid-tanf-rules.md (Drive)."
     }
   ],
   "origin": [

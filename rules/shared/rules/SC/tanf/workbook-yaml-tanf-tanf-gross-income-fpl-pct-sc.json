@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "SC",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 28,
+      "value": 92.5,
       "legal_basis": [
         {
-          "citation": "S.C. Code Ann. Sec. 43-5-580; 45 CFR Sec. 260.30",
+          "citation": "South Carolina TANF State Plan, December 2025, Attachment A",
           "role": "sets",
-          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf"
+          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf",
+          "locator": "Column headings and note",
+          "quote": "| Gross Income Limit (185% of Need) | Need Standard (50% of poverty) |",
+          "quote_sha256": "3dd73956e418d1d5e6589cefb0514e8c04a80519403a0b9d17ca83919fae7332",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Carolina TANF Policy Manual, Volume 68, section 8.15 (effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/3zzhudmx/tanf-policy-manual-volume-68.pdf",
+          "locator": "Column headings",
+          "quote": "| Need Standard (50% of poverty) | Gross Income Limit (185% of Need) |",
+          "quote_sha256": "800d1a38351bc001d52a657c90f01c18887e27fec4f47640a640c00f29fd3c07",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 28 percent is not in South Carolina policy. The gross limit is 185 percent of the need standard, and the need standard is half the poverty guideline, so the limit is 92.5 percent of poverty."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: South Carolina TANF State Plan (Family Independence) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Gross income limit is 185% of need standard (need standard is 50% FPL, so about 92.5% FPL; $2,053 for 3). Quote: \"Gross Income Limit (185% of Need) Need Standard (50% of poverty) Payment Standard ... 3 $26,650 $4440 $2220 $2053 $1110 $449\" (https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf). Value left as loaded until Graham decides."
+      "notes": "Gross income limit: 185 percent of a need standard that is 50 percent of poverty, which is 92.5 percent. The published dollar limits drop the cents, so they can be up to $2 lower. Net income must also be below the need standard, 50 percent of poverty."
     }
   ],
   "origin": [

@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ar-tanf-income-eligibility-standard",
+  "former_ids": [
+    "fr_ar_tanf_income_eligibility_standard"
+  ],
+  "title": "Arkansas TEA — $513 Monthly Income Eligibility Standard",
+  "statement": "Arkansas Transitional Employment Assistance (TEA / TANF) countable monthly income must not exceed the $513 Income Eligibility Standard, which is uniform across family sizes.",
+  "program": "tanf",
+  "agency": "Arkansas Department of Human Services",
+  "jurisdiction": "AR",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "arTeaMonthlyCountableIncomeCents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "arTeaMonthlyCountableIncomeCents"
+            },
+            51300
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Arkansas DHS TEA Policy Manual §§ 2351, 2353.1; Ark. Code Ann. § 20-76-401",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing Arkansas TEA axiom fr_ar_tanf_income_eligibility_standard from Nash0984/jawnarch axiomData/ar.rules.ts."
+      },
+      "title": "Arkansas TEA — $513 Monthly Income Eligibility Standard"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income at $513 standard passes",
+      "on": "2026-03-01",
+      "facts": {
+        "arTeaMonthlyCountableIncomeCents": 51300
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income above $513 standard fails",
+      "on": "2026-03-01",
+      "facts": {
+        "arTeaMonthlyCountableIncomeCents": 51301
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+      "locator": "AR_AXIOMS, id fr_ar_tanf_income_eligibility_standard"
+    }
+  ]
+}

@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.dc_liheap_income"
   ],
-  "title": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
-  "statement": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
+  "title": "DC LIHEAP income limit is 60% of state median income",
+  "statement": "DC LIHEAP income limit is 60% of state median income",
   "program": "liheap",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_150_percent",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income",
-      "unit": "see facts.json"
+      "fact": "smi_60_percent",
+      "unit": "cents"
     },
     {
       "fact": "liheap_dc_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -45,7 +46,7 @@
                       "fact": "gross_income"
                     },
                     {
-                      "fact": "fpl_150_percent"
+                      "fact": "smi_60_percent"
                     }
                   ]
                 }
@@ -59,22 +60,76 @@
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 7000; 42 USC 8624",
+          "citation": "DC LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/FY%2026%20LIHEAP%20StatePlan.pdf"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/DC_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "f9b678f83afd590c59672cb766327a36978baa9758306b082c025ff538ca1c65",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/DC_Plan_2026.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "6c8991ef86c19cc9f70f0c5c677e4731c1ee4fc132b9ebd39e9ed55b021a6788",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Dist. of Columbia | 60 SMI | 60 SMI | 60 SMI | 60 SMI |",
+          "quote_sha256": "f580a780c5553fe992d42437e71bd8ba0ea886a4851f26a606d41d9d019aaaef",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The logic tested only 150 percent of the poverty guideline. The FFY 2026 and FFY 2027 plans set 60 percent of State median income for all household sizes."
       },
-      "title": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
-      "notes": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage Decides: liheap_dc_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60% SMI for all household sizes (FY26 DC LIHEAP plan); logic tests 150% FPL only.. Quote: \"1 All Household Sizes State Median Income 60.00%\" (https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/FY%2026%20LIHEAP%20StatePlan.pdf). Value left as loaded until Graham decides."
+      "title": "DC LIHEAP income limit is 60% of state median income",
+      "notes": "The limit is 60 percent of State median income for every household size, and all components use it. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at the $63,024 limit and found eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 6302400,
+        "smi_60_percent": 6302400,
+        "liheap_dc_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person at the $63,024 limit but found not eligible breaks the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 6302400,
+        "smi_60_percent": 6302400,
+        "liheap_dc_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "One cent over the limit and found not eligible is allowed",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 6302401,
+        "smi_60_percent": 6302400,
+        "liheap_dc_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -1,0 +1,149 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.income-tax.standard-deduction",
+  "title": "Federal basic standard deduction by filing status, tax year 2026",
+  "description": "Picks the basic standard deduction for the filer's filing status from the 2026 figures.",
+  "statement": "The basic standard deduction is $32,200 for a joint return or a qualifying surviving spouse, $24,150 for a head of household, and $16,100 for a single filer or a married person filing separately.",
+  "program": "policy-parameters",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "married_filing_jointly"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                }
+              ]
+            },
+            {
+              "ref": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "ref": "register.fed-standard-deduction-cents.hoh.us"
+                },
+                {
+                  "ref": "register.fed-standard-deduction-cents.single.us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 63(c)(2); Rev. Proc. 2025-32, 2025-45 I.R.B. 695, section 4.14(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2025-45_IRB",
+          "locator": "Rev. Proc. 2025-32 section 4.14(1), standard deduction table, married filing separately row",
+          "quote": "| Married Individuals Filing Separate Returns (§ 1(j)(2)(D)) | $16,100 |",
+          "quote_sha256": "59a71dd36371bd040250378318ea4ad8ea2c33dc5b5bd9955861546ff57cfe1b",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Graham O'Neill, his message of 2026-12-12: \"They don't need to be draft or even considered draft\"; quotes checked against the source pages on 2026-12-12",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the grahamoneill.com screening tool, which Graham built, into the shared rules repo (his message of 2026-12-11: \"Start with federal tax\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "2f19295f595b3bcf6fb23ea0830b01e33cc31cf1ce241e8cecb125a2af9d73b3"
+        }
+      },
+      "notes": "filing_status is one of single, married_filing_jointly, married_filing_separately, head_of_household or qualifying_surviving_spouse. Single and married filing separately share the $16,100 figure, so the last branch covers both. Written as one expression so rules that read it can be checked by Z3. Leaves out the additional amounts for age 65 or blindness (63(f)) and the dependent limit (63(c)(5))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Head of household gets $24,150",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "head_of_household"
+      },
+      "expect": 2415000
+    },
+    {
+      "name": "Married filing jointly gets $32,200",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 3220000
+    },
+    {
+      "name": "Qualifying surviving spouse gets the joint amount",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "qualifying_surviving_spouse"
+      },
+      "expect": 3220000
+    },
+    {
+      "name": "Married filing separately gets $16,100",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 1610000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "163c3aa",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json",
+      "locator": "filingStatuses.*.standardDeductionCents"
+    }
+  ]
+}

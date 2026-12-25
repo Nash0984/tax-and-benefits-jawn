@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ssi-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_ssi_overall_eligible_gate"
+  ],
+  "title": "SSI Overall Eligible Determination (42 U.S.C. § 1382)",
+  "statement": "An individual is SSI-eligible when categorical (aged, blind, or disabled), resource, income, and residency tests are all met.",
+  "program": "ssi",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ssi_categorical_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "ssi_resource_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "ssi_income_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "ssi_residency_ok",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "ssi_categorical_ok"
+            },
+            {
+              "fact": "ssi_resource_ok"
+            },
+            {
+              "fact": "ssi_income_ok"
+            },
+            {
+              "fact": "ssi_residency_ok"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1382; 20 CFR § 416.202",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_ssi_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_ssi_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "ssi_categorical_ok": true,
+        "ssi_resource_ok": true,
+        "ssi_income_ok": true,
+        "ssi_residency_ok": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_ssi_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "ssi_categorical_ok": true,
+        "ssi_resource_ok": false,
+        "ssi_income_ok": true,
+        "ssi_residency_ok": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_ssi_overall_eligible_gate"
+    }
+  ]
+}

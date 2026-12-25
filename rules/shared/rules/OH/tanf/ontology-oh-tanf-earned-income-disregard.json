@@ -9,16 +9,17 @@
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,27 +33,27 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
-            },
-            {
               "op": "mul",
               "args": [
+                2,
                 {
-                  "op": "max",
+                  "fact": "countable_earned_income"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
                   "args": [
-                    0,
                     {
-                      "op": "sub",
-                      "args": [
-                        {
-                          "fact": "earned_income"
-                        },
-                        250
-                      ]
-                    }
+                      "fact": "earned_income"
+                    },
+                    25000
                   ]
-                },
-                0.5
+                }
               ]
             }
           ]
@@ -60,24 +61,64 @@
       },
       "legal_basis": [
         {
-          "citation": "OAC Sec. 5101:1-23-10; 42 USC 602(a)(7)",
+          "citation": "Ohio Adm. Code 5101:1-23-20(H)(2)(b)",
           "role": "sets",
-          "quote": "(a) The assistance group's gross earned income; minus, (b) The two hundred-fifty dollar and one-half of the remainder disregards described in division (D)(3) of section 5107.10 of the Revised Code, when applicable;",
-          "quote_sha256": "5a7091ba17082315356a7e474cc7293573a3c90fa4aa6050051afbf8e36fa704"
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-23-20",
+          "locator": "Paragraph (H)(2)(b)",
+          "quote": "The two hundred-fifty dollar and one-half of the remainder disregards described in division (D)(3) of section",
+          "quote_sha256": "d34e13b2a785b0598d22e287cfe5dbbb8c66c82fe466ac2c4ae41cfc69a978fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.10(D)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.10",
+          "locator": "Division (D)(3)",
+          "quote": "and fifty per cent of the remainder of the assistance group's gross earned income. No amounts shall be disregarded from the assistance group's gross unearned income.",
+          "quote_sha256": "4a091e1549a1fc0fc7ca142c6222dcd769df63ca5ec4a20904eafb3da3b7747e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $250 and one-half are right, but the formula took off 250 cents instead of $250."
       },
       "title": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income",
-      "notes": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income Decides: tanf_oh_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Money facts are in cents, so $250 is 25000. The disregard is lost for a month when earnings were not reported on time without good cause. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$850 earned leaves $300 countable",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 85000,
+        "countable_earned_income": 30000
+      },
+      "expect": true
+    },
+    {
+      "name": "$850 earned counted as $423.75 (the old formula) fails",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 85000,
+        "countable_earned_income": 42375
+      },
+      "expect": false
+    },
+    {
+      "name": "$250 earned leaves nothing countable",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 25000,
+        "countable_earned_income": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.tax_caleitc_agi_ceiling_cents.ca"
   ],
-  "title": "CalEITC AGI ceiling, tax year 2024",
-  "statement": "CalEITC AGI ceiling, tax year 2024",
+  "title": "CalEITC income ceiling",
+  "statement": "CalEITC income ceiling",
   "program": "policy-parameters",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -18,25 +19,86 @@
         "to": "2024-12-31"
       },
       "status": "active",
-      "value": 3113700,
+      "value": 3195000,
       "legal_basis": [
         {
-          "citation": "jurisdictionEitcTables.ts",
+          "citation": "2024 Instructions for Form FTB 3514",
           "role": "sets",
-          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
+          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html",
+          "locator": "General Information",
+          "quote": "Both your earned income and federal adjusted gross income (AGI) must be less than $31,951 to qualify for the California credit.",
+          "quote_sha256": "637a285d5f2588b1a1179df767580764d7732f8b47da5fc2d40a74f1ce8a1e6e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
       },
-      "title": "CalEITC AGI ceiling, tax year 2024",
-      "notes": "Conflicts with another JAWN file (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: $31,137; seedCaPrograms.ts says $31,950 (Q-042).. Proof task, 2026-12-06: the source differs. Source: $31,950 (AGI and earned income must be less than $31,951). Quote: \"In taxable year 2024, is the amount on federal Form 1040 ... line 11 (federal AGI) less than $31,951? ... Both your earned income and federal adjusted gross income (AGI) must be less than $31,951 to qualify for the California credit.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
+      "title": "CalEITC income ceiling"
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 3290000,
+      "legal_basis": [
+        {
+          "citation": "FTB CalEITC eligibility and credit page, 2025 table",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "locator": "2025 CalEITC credit table, \"CalEITC, YCTC, FYTC max income\" column",
+          "quote": "|**None** |$32,900 |$302 |$ 0 |$1,189 |$649 |",
+          "quote_sha256": "7f38e0c2c58eba61d877896e7d1140892bfd4203c1158c9abb5abe86c8f8c108",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
+      },
+      "title": "CalEITC income ceiling"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 3405000,
+      "legal_basis": [
+        {
+          "citation": "2026 Instructions for Form FTB 3514",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "General Information",
+          "quote": "Both your earned income and federal adjusted gross income (AGI) must be less than $34,051 to qualify for the California credit.",
+          "quote_sha256": "903c60f435c4efcc679bea860b4faf17cd238c06d1ad799bb865fa1361b3dd21",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $31,137 has no source. The Franchise Tax Board limit was $31,950 for tax year 2024 (income must be less than $31,951), $32,900 for 2025 and $34,050 for 2026."
+      },
+      "title": "CalEITC income ceiling"
     }
   ],
   "origin": [

@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.policy_snapshot.md_ccap_income_300fpl.us"
   ],
-  "title": "MD-CCAP-INCOME-300FPL: monthlyGrossIncome lte",
-  "statement": "MD-CCAP-INCOME-300FPL: monthlyGrossIncome lte",
+  "title": "MD-CCAP income test: monthlyGrossIncome lte 75% SMI",
+  "statement": "MD-CCAP income test: monthlyGrossIncome lte 75% SMI",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
@@ -18,25 +19,28 @@
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "monthlyGrossIncome lte",
+      "value": "monthlyGrossIncome lte 75% SMI at first application (85% SMI to continue)",
       "legal_basis": [
         {
-          "citation": "COMAR 07.02.25.04; 45 CFR Sec. 98.20",
+          "citation": "Maryland State Department of Education, Child Care Scholarship Program Briefing, February 4, 2026",
           "role": "sets",
-          "url": "https://www.mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf"
+          "url": "https://www.mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf",
+          "locator": "Slide 21, Key Policies, and the thresholds table",
+          "quote": "Income eligibility thresholds at initial application are set at 75% of SMI. Families may continue to receive CCS benefits if their income increases if it remains below the federal maximum of 85% of SMI. ... 2025 75% of 2025 SMI $115,588",
+          "quote_sha256": "170d41cfe2ccc5a15034ba7aad0d6e3e892f62f479f2b69ed9eb72ffdb9a7598",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The row named 300 percent of poverty and gave no amount. Maryland uses 75 percent of its median income at first application and 85 percent to continue."
       },
-      "title": "MD-CCAP-INCOME-300FPL: monthlyGrossIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 75% of State Median Income at initial application (85% SMI at continuation). Quote: \"The CCS Program uses the SMI estimates published by the Administration for Children and Families for use in Federal Fiscal Year 2025. Income eligibility thresholds at initial application are set at 75% of SMI.\" (https://www.mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
+      "title": "MD-CCAP income test: monthlyGrossIncome lte 75% SMI"
     }
   ],
   "origin": [

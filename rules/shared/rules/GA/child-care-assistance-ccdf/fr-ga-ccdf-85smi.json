@@ -4,27 +4,29 @@
   "former_ids": [
     "fr_ga_ccdf_85smi"
   ],
-  "title": "GA CCDF Income Test - 85% SMI @needs-research (OCGA Sec. 49-5-10)",
-  "statement": "GA CCDF Income Test - 85% SMI @needs-research (OCGA Sec. 49-5-10)",
+  "title": "GA CAPS (CCDF) Income Test at Initial Eligibility - Percent of State Median Income (CAPS Policy, Appendix A)",
+  "statement": "GA CAPS (CCDF) Income Test at Initial Eligibility - Percent of State Median Income (CAPS Policy, Appendix A)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
       "fact": "stateMedianIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-10-05"
       },
       "status": "active",
       "logic": {
@@ -36,14 +38,14 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                85,
+                30,
                 {
                   "fact": "stateMedianIncome"
                 }
@@ -54,22 +56,198 @@
       },
       "legal_basis": [
         {
-          "citation": "OCGA Sec. 49-5-10; GA DECAL CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "citation": "DECAL CAPS letter to families, Oct. 6, 2025",
           "role": "sets",
-          "url": "https://www.decal.ga.gov/documents/attachments/Appendix%20A-CAPS%20Maximum%20Income%20Limits%20by%20Family%20Size.pdf"
+          "url": "https://caps.decal.ga.gov/Assets/downloads/CAPS_Letter_to_Families_Policy_Revisions_10.06.25.pdf",
+          "locator": "first list",
+          "quote": "The following policy changes became effective October 6, 2025. ... Thresholds for initial eligibility have increased from 30% to 40% of the State Median Income (SMI).",
+          "quote_sha256": "a3f7ea73c68498c186666e8ffabb3e595ba850a3d5c6681fff1fc99e834d0e6e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 85%, which applies only to families already enrolled. New families faced 30% of state median income until October 5, 2025, 40% from October 6, 2025 and 50% from March 2, 2026."
       },
-      "title": "GA CCDF Income Test - 85% SMI @needs-research (OCGA Sec. 49-5-10)",
-      "notes": "Georgia Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 85% of the CY2025 Georgia State Median Income (SMI) for the household size (federal ceiling per 45 CFR 98.20). @needs-research - verify against direct GA DECAL CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 85 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 50% SMI at initial eligibility; 85% SMI only for ongoing eligibility and redetermination. Quote: \"The threshold for initial eligibility is 50% of the state median income (SMI). ... The threshold for ongoing eligibility is 85% of the state median income (SMI).\" (https://www.decal.ga.gov/documents/attachments/Appendix%20A-CAPS%20Maximum%20Income%20Limits%20by%20Family%20Size.pdf). Value left as loaded until Graham decides."
+      "title": "GA CAPS (CCDF) Income Test at Initial Eligibility - Percent of State Median Income (CAPS Policy, Appendix A)",
+      "notes": "Limit for new families until the October 6, 2025 change. Workbook source file: liheap-ccdf.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-10-06",
+        "to": "2026-03-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                40,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DECAL CAPS letter to families, Oct. 6, 2025",
+          "role": "sets",
+          "url": "https://caps.decal.ga.gov/Assets/downloads/CAPS_Letter_to_Families_Policy_Revisions_10.06.25.pdf",
+          "locator": "first list",
+          "quote": "The following policy changes became effective October 6, 2025. ... Thresholds for initial eligibility have increased from 30% to 40% of the State Median Income (SMI).",
+          "quote_sha256": "a3f7ea73c68498c186666e8ffabb3e595ba850a3d5c6681fff1fc99e834d0e6e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 85%, which applies only to families already enrolled. New families faced 30% of state median income until October 5, 2025, 40% from October 6, 2025 and 50% from March 2, 2026."
+      },
+      "title": "GA CAPS (CCDF) Income Test at Initial Eligibility - Percent of State Median Income (CAPS Policy, Appendix A)",
+      "notes": "Limit for new families from October 6, 2025 to March 1, 2026. Workbook source file: liheap-ccdf.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-03-02"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                50,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CAPS Appendix A, effective October 5, 2026",
+          "role": "sets",
+          "url": "https://caps.decal.ga.gov/assets/downloads/CAPS/AppendixA-CAPS%20Maximum%20Income%20Limits%20by%20Family%20Size.pdf",
+          "locator": "footnote 2",
+          "quote": "The threshold for initial eligibility is 50% of the state median income (SMI).",
+          "quote_sha256": "0340a213eff11dd717e7e3d17db0d49e33b03846ce2b642eda00e60ea924163a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DECAL CAPS letter to families, Mar. 2, 2026",
+          "role": "explains",
+          "url": "https://caps.decal.ga.gov/Assets/downloads/CAPS_Letter_to_Families_Policy_Revisions_03.02.26.pdf",
+          "locator": "first list",
+          "quote": "As of March 2, 2026, the new income limits are: ... The income limit to first qualify for CAPS has increased from 40% to 50% of the State Median Income (SMI).",
+          "quote_sha256": "58b0be38a60276e97cfcf56b131a4669b0c2f292ccb6a83a54e7ee5b083bb74d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 85%, which applies only to families already enrolled. New families faced 30% of state median income until October 5, 2025, 40% from October 6, 2025 and 50% from March 2, 2026."
+      },
+      "title": "GA CAPS (CCDF) Income Test at Initial Eligibility - Percent of State Median Income (CAPS Policy, Appendix A)",
+      "notes": "Limit for new families from March 2, 2026. Families already enrolled keep eligibility up to 85% of state median income. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "from 2025-10-01: income exactly 30% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 240000,
+        "stateMedianIncome": 800000
+      },
+      "expect": true
+    },
+    {
+      "name": "from 2025-10-01: income one cent over 30% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 240001,
+        "stateMedianIncome": 800000
+      },
+      "expect": false
+    },
+    {
+      "name": "from 2025-10-06: income exactly 40% passes",
+      "on": "2025-10-06",
+      "facts": {
+        "gross_monthly_income": 320000,
+        "stateMedianIncome": 800000
+      },
+      "expect": true
+    },
+    {
+      "name": "from 2025-10-06: income one cent over 40% fails",
+      "on": "2025-10-06",
+      "facts": {
+        "gross_monthly_income": 320001,
+        "stateMedianIncome": 800000
+      },
+      "expect": false
+    },
+    {
+      "name": "from 2026-03-02: income exactly 50% passes",
+      "on": "2026-03-02",
+      "facts": {
+        "gross_monthly_income": 400000,
+        "stateMedianIncome": 800000
+      },
+      "expect": true
+    },
+    {
+      "name": "from 2026-03-02: income one cent over 50% fails",
+      "on": "2026-03-02",
+      "facts": {
+        "gross_monthly_income": 400001,
+        "stateMedianIncome": 800000
+      },
+      "expect": false
     }
   ],
   "origin": [

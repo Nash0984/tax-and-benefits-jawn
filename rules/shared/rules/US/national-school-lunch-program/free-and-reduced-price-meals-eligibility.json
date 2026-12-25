@@ -1,0 +1,354 @@
+{
+  "format": "rule-record/1",
+  "id": "free-and-reduced-price-meals.eligibility",
+  "title": "School meals result for a child: free, reduced price or not income eligible (7 CFR part 245)",
+  "statement": "A child gets free meals when categorically eligible or when household income is at or under the free meals guideline; reduced price meals when income is over that but at or under the reduced price guideline; otherwise the child is not income eligible and pays full price.",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "code",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_homeless_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_migrant_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_runaway_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "ref": "free-and-reduced-price-meals.categorically-eligible"
+                },
+                {
+                  "ref": "free-and-reduced-price-meals.income-eligible-for-free-meals"
+                }
+              ]
+            },
+            "free",
+            {
+              "op": "if",
+              "args": [
+                {
+                  "ref": "free-and-reduced-price-meals.income-eligible-for-reduced-price-meals"
+                },
+                "reduced-price",
+                "not-income-eligible"
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 245.6(c)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6",
+          "locator": "245.6(c)(4)",
+          "quote": "When a household submits an application containing complete documentation, as defined in § 245.2, and the household's total current income is at or below the eligibility limits specified in the Income Eligibility Guidelines as defined in § 245.2, the children in that household must be approved for free or reduced price benefits, as applicable.",
+          "quote_sha256": "100b309149af1285cd5ad2a13fb4596d93fce854ffd5ea6dbd1c839220144088",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.2",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.2",
+          "locator": "245.2, Categorically eligible",
+          "quote": "Categorically eligible means considered income eligible for free meals or free milk, as applicable, based on documentation that a child is a member of a Family, as defined in this section, and one or more children in that family are receiving assistance under SNAP, FDPIR or the TANF program, as defined in this section. A Foster child, Homeless child, a Migrant child, a Head Start child and a Runaway child, as defined in this section, are also categorically eligible. Categorical eligibility and automatic eligibility may be used synonymously.",
+          "quote_sha256": "1ce06e853542adb82a88ff7c68642b0cf557d1321695a05ee57b2c164438d2b3",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 245.3(b)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.3",
+          "locator": "245.3(b)",
+          "quote": "Additionally, each State agency, or FNSRO where applicable, must require that local educational agencies accept as income eligible for free meals and free milk, children who are categorically eligible for those benefits based on documentation of eligibility, as specified in § 245.6 (b).",
+          "quote_sha256": "ff5ff8a7dcd728c1846cd89fd4efb536eea635631a8d3750a6e183ea7b3c1a78",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "91 FR 17932 (Apr. 9, 2026), FR Doc. 2026-06842",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "The Income Eligibility Guidelines",
+          "quote": "The Department's guidelines for free meals and milk, and reduced price meals were obtained by multiplying the year 2026 Federal income poverty guidelines by 1.30 and 1.85, respectively, and by rounding the result upward to the next whole dollar.",
+          "quote_sha256": "22a39b249e3a98ab66b114bb82439f614da4e9958aff19e33e13c5a503a8ea37",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 Income Eligibility Guidelines take effect (91 FR 17932). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. family_monthly_gross_income_cents is the household's total current income for a month before deductions such as taxes (the notice's definition of income); current income is income received in the month before the application, or the projected yearly rate when that month does not reflect it (245.2, Current income). For yearly income, compare it with the annual guideline rule. Codes: free, reduced-price, not-income-eligible. Eligibility lasts the school year and up to 30 operating days into the next (245.6(c)(1)). A school under the community eligibility provision or Provision 2 or 3 may serve every child free; that is a school choice, not this rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania household of 4 on $3,575 a month: free",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 357500,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "free"
+    },
+    {
+      "name": "Pennsylvania household of 4 on $3,576 a month: reduced price",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 357600,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "reduced-price"
+    },
+    {
+      "name": "Pennsylvania household of 4 on $5,088 a month: reduced price",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 508800,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "reduced-price"
+    },
+    {
+      "name": "Pennsylvania household of 4 on $5,089 a month: not income eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 508900,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "not-income-eligible"
+    },
+    {
+      "name": "Pennsylvania household of 4 on $9,000 a month that gets SNAP: free",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 900000,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "free"
+    },
+    {
+      "name": "Pennsylvania household of 4 on $9,000 a month, child in Head Start: free",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 900000,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": true
+      },
+      "expect": "free"
+    },
+    {
+      "name": "Alaska household of 4 on $4,469 a month: free",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 446900,
+        "household_size": 4,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "free"
+    },
+    {
+      "name": "Alaska household of 4 on $4,470 a month: reduced price",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 447000,
+        "household_size": 4,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "reduced-price"
+    },
+    {
+      "name": "Hawaii household of 4 on $5,851 a month: reduced price",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 585100,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "reduced-price"
+    },
+    {
+      "name": "Hawaii household of 4 on $5,852 a month: not income eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "gross_monthly_income": 585200,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true,
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": "not-income-eligible"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 245.2, 245.6"
+    },
+    {
+      "repository": "Federal Register",
+      "path": "FR Doc. 2026-06842"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -20,22 +21,44 @@
       "value": "FPL",
       "legal_basis": [
         {
-          "citation": "COMAR 07.03.20",
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP and MEAP Guidelines table",
+          "quote": "EUSP and MEAP Guidelines - 200% FPL",
+          "quote_sha256": "97146da1235b0b00b422e3afbf02209d9fd6e7b53a0e487a7143712dee86fb9f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY26 LIHEAP Model Plan",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf",
+          "locator": "Heating, crisis and weatherization income eligibility thresholds",
+          "quote": "1 1 HHS Poverty Guidelines 200.00% ... 10 10 HHS Poverty Guidelines 200.00% 11 11 State Median Income 60.00%",
+          "quote_sha256": "65e974c8361a2c5259e64cbcbc0e1d677532e8c14e6b14e75a9264f5260f7e17",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Maryland i | 200 FPG | | 200 FPG | 200 FPG |",
+          "quote_sha256": "b3a10cff1d0c162ba2c9317d650cc37174379d26fe34d5d9015fb23407873d4f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. Maryland's FY26 plan and FY27 guidelines both use the poverty guideline. The FY 2026 Clearinghouse table turned the same 200 percent limit into State median income percents (39 to 58.7), which is what the note repeated."
       },
       "title": "Maryland Energy Assistance Program (MEAP): income limit basis",
-      "notes": "stateDisplayName: Maryland Energy Assistance Program (MEAP). applicationSeason: October - May (year-round crisis). components: MEAP (LIHEAP-funded heating); EUSP (state-funded electric); Arrearage Retirement. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SMI (39 to 60 SMI by household size). Quote: \"Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Maryland | 1=39 SMI 2=40 SMI 3=41 SMI 4=41.7 SMI 5=42 SMI 6=42.4 SMI 7=46 SMI 8=50.9 SMI 9=54.89 SMI 10=58.7 SMI >10= 60 SMI | | 1=39 SMI 2=40 SMI 3=41 SMI 4=41.7 SMI 5=42 SMI 6=42.4 SMI 7=46 SMI 8=50.9 SMI 9=54.89 SMI\" (https://stage.liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "The value was checked again on 2026-12-25 and is right. Maryland states the limit as 200 percent of the poverty guideline. Households of 11 or more use 60 percent of State median income for MEAP. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

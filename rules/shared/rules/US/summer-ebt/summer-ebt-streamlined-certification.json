@@ -1,0 +1,500 @@
+{
+  "format": "rule-record/1",
+  "id": "summer-ebt.streamlined-certification",
+  "title": "Child is enrolled in Summer EBT by streamlined certification, with no application (7 CFR 292.12(d))",
+  "statement": "A Summer EBT agency enrolls a child without an application when the child was certified for free or reduced price school meals, or is school aged and in a household that gets SNAP, or gets FDPIR or TANF where the agency has that program's data, or is a foster, homeless, migrant, runaway or Head Start child where the agency has that data. It may also enroll a child whose household gets Medicaid or another program the Secretary approved.",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_is_school_aged",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_certified_for_free_or_reduced_price_meals",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_has_state_level_fdpir_data",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_has_state_level_tanf_data",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_has_state_level_data_for_the_childs_program",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_approved_to_use_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_homeless_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_migrant_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_runaway_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "child_certified_for_free_or_reduced_price_meals"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "child_is_school_aged"
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "household_member_receives_snap"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "household_member_receives_fdpir"
+                        },
+                        {
+                          "fact": "summer_ebt_agency_has_state_level_fdpir_data"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "household_member_receives_tanf_assistance"
+                        },
+                        {
+                          "fact": "summer_ebt_agency_has_state_level_tanf_data"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "child_is_foster_child"
+                            },
+                            {
+                              "fact": "child_is_homeless_child"
+                            },
+                            {
+                              "fact": "child_is_migrant_child"
+                            },
+                            {
+                              "fact": "child_is_runaway_child"
+                            },
+                            {
+                              "fact": "child_is_head_start_child"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "summer_ebt_agency_has_state_level_data_for_the_childs_program"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "household_member_receives_medicaid"
+                    },
+                    {
+                      "fact": "summer_ebt_agency_approved_to_use_medicaid"
+                    }
+                  ]
+                },
+                {
+                  "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 292.12(d)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(1)",
+          "quote": "Summer EBT agencies must enroll eligible children through streamlined certification, including those who, during the period of eligibility were:",
+          "quote_sha256": "16a0828d8b2531ca8a572ab529b0f4eb7776ccbbdb54d6a474b6bacb91684a29",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(1)(i)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(1)(i)(A)",
+          "quote": "Individually certified for free or reduced price school meals through the NSLP/SBP, per § 245.6 of this chapter; or",
+          "quote_sha256": "fb712c9c5e206a674da1aec6b5476f54854063495cca562fea1aebe23e997fc4",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(1)(i)(B)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(1)(i)(B)(1) to (3)",
+          "quote": "School aged and: ... Members of a household receiving assistance under SNAP, as defined in § 292.2; ... Members of a household receiving assistance under FDPIR and TANF, if data for these programs are available at the State level; or ... A foster, homeless, migrant, runaway, or Head Start child, as defined in § 245.2 of this chapter, if data for these programs are available at the State level.",
+          "quote_sha256": "daef25688eac4b560583cd965a7be5f43204e85cc618a4d4667de474643c1bc5",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(1)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(1)(ii)",
+          "quote": "Not enrolled in a special provision school but are otherwise determined eligible for a free or reduced priced meal through the NSLP/SBP.",
+          "quote_sha256": "feeb8b507f5717cc063fb9d82509adbdd8831516a35529556c5f26f215e37ca0",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(2)",
+          "quote": "Summer EBT agency may enroll eligible children through streamlined certification who are members of a household receiving assistance under other means-tested programs, as approved by the Secretary.",
+          "quote_sha256": "58c548274138d7c960b7af8a29a5316411caf1e3cea101b7d2f88cf074791878",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(3)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(3)",
+          "quote": "Streamlined certification does not require further confirmation of school enrollment.",
+          "quote_sha256": "4f1180934bde4b47271eceb6797a34febfbb4d90f8a4df0af7b15644127d3119",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.2",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.2, Streamlined certification",
+          "quote": "Streamlined certification means automatically enrolling an eligible child for Summer EBT, without need for further application or confirmation of school enrollment.",
+          "quote_sha256": "d5527740d80912a30e26c2b467fcd8e40ada42d73a95315f1ff7b729f34529b4",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01 with the 2026/2027 Income Eligibility Guidelines it reads (292.5(b)), so it covers the instructional year 2026/2027 and the summer 2027 that follows it. The regulation text is older; its eCFR history was not read, so no earlier version is claimed. child_certified_for_free_or_reduced_price_meals covers a child individually certified through the school meal programs (292.12(d)(1)(i)(A)) and a child outside a special provision school otherwise determined eligible for free or reduced price meals ((d)(1)(ii)). The \"data available at the State level\" facts describe the Summer EBT agency that serves the child. Enrolling through Medicaid or another approved program is the agency's option (\"may\", (d)(2)). An ITO may get a waiver from parts of streamlined certification ((d)(4))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No program and no school meals certification: the family applies",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania child certified for reduced price meals: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": true,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": true
+    },
+    {
+      "name": "School-aged child in a SNAP household: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Child in a SNAP household, not school aged and not certified: not by streamlined certification",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": false,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": false
+    },
+    {
+      "name": "TANF household, agency has State TANF data: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": true,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": true,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": true
+    },
+    {
+      "name": "TANF household, agency has no State TANF data: the family applies",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": true,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": false
+    },
+    {
+      "name": "FDPIR household, agency has FDPIR data: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": true,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": true,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Homeless child, agency has the data: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": true,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Hawaii household on Medicaid, agency approved to use Medicaid: enrolled",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": true,
+        "summer_ebt_agency_approved_to_use_medicaid": true,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska household on Medicaid, agency not approved to use Medicaid: the family applies",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": true,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false,
+        "child_is_school_aged": true,
+        "child_certified_for_free_or_reduced_price_meals": false,
+        "summer_ebt_agency_has_state_level_fdpir_data": false,
+        "summer_ebt_agency_has_state_level_tanf_data": false,
+        "summer_ebt_agency_has_state_level_data_for_the_childs_program": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 292.12",
+      "locator": "(d)"
+    }
+  ]
+}

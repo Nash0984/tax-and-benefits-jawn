@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 204,
+      "value": 208,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "Indiana FSSA Medicaid Policy Manual, section 1620.50.00",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.in.gov/fssa/ompp/files/Medicaid_Combined_PM.pdf",
+          "locator": "Pregnant Hoosiers - Full Coverage (MED 3)",
+          "quote": "pregnant individuals must have an attestation of pregnancy and have income less than or equal to 208% of the Federal Poverty Level, with the 5% MAGI",
+          "quote_sha256": "42f760548a91250a5b33ff7eb653474859bdf0d4f7c876f8794b208c16503d0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Indiana",
+          "quote": "|Indiana |208% |158% |158% |250% |208% |N/A |15%($) |133% |",
+          "quote_sha256": "b9a5e0824d265b9496d8ade1b950b5fa8d358e00e7eb4a05cacc6e865b8f5b09",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 204 is not an Indiana limit. The Medicaid policy manual sets 208 percent for pregnant people."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Indiana. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Pregnant Women Medicaid 208%; Pregnant Women CHIP N/A. Quote: \"Indiana | 208% | 158% | 158% | 250% | 208% | N/A | 15%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (213 percent with it). Ind. Code 12-15-2-13(b) sets the same 208 percent."
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ne_snap_gross_income_130fpl"
   ],
-  "title": "Nebraska SNAP - Gross Income Test (130% FPL; Neb. Admin. Code Title 477; No BBCE)",
-  "statement": "Nebraska SNAP - Gross Income Test (130% FPL; Neb. Admin. Code Title 477; No BBCE)",
+  "title": "Nebraska SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Nebraska SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
   "program": "snap",
   "jurisdiction": "NE",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                130,
+                165,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,25 @@
       },
       "legal_basis": [
         {
-          "citation": "Neb. Admin. Code Title 477; 7 CFR 273.10(e)(1)(i); 7 CFR 273.9",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165%",
+          "quote_sha256": "87095bc20e453d85c616223dc11b933607b8a3e4f5c586fdfbd658f93b056b6f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 165 percent of poverty under broad-based categorical eligibility."
       },
-      "title": "Nebraska SNAP - Gross Income Test (130% FPL; Neb. Admin. Code Title 477; No BBCE)",
-      "notes": "Nebraska SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Nebraska conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without Broad-Based Categorical Eligibility. The resource test applies ($2,750 standard / $4,250 elderly-or-disabled; see fr_ne_snap_resource_limit). Authority: Neb. Admin. Code Title 477 (Nebraska DHHS SNAP eligibility rules). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 130 x federalPovertyLevel. Workbook source file: ne.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Nebraska operates BBCE: 165% FPL gross, $25,000 liquid asset limit. Quote: \"Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Nebraska SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
+      "notes": "Countable assets up to $25,000 in liquid resources. Workbook source file: ne.rules.ts."
     }
   ],
   "origin": [

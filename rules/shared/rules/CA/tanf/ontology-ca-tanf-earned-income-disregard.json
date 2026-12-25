@@ -4,21 +4,22 @@
   "former_ids": [
     "ontology.ca_tanf_earned_income_disregard"
   ],
-  "title": "California CalWORKs earned income disregard: first $550 per month is disregarded; 50% of remaining earned income is also excluded from countable income",
-  "statement": "California CalWORKs earned income disregard: first $550 per month is disregarded; 50% of remaining earned income is also excluded from countable income",
+  "title": "California CalWORKs earned income disregard: the first $600 a month and 50 percent of the rest are not counted (Welf. & Inst. Code 11451.5)",
+  "statement": "California CalWORKs earned income disregard: the first $600 a month and 50 percent of the rest are not counted (Welf. & Inst. Code 11451.5)",
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -35,18 +36,24 @@
               "fact": "countable_earned_income"
             },
             {
-              "op": "mul",
+              "op": "div",
               "args": [
                 {
-                  "op": "sub",
+                  "op": "max",
                   "args": [
+                    0,
                     {
-                      "fact": "earned_income"
-                    },
-                    550
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        60000
+                      ]
+                    }
                   ]
                 },
-                0.5
+                2
               ]
             }
           ]
@@ -54,22 +61,64 @@
       },
       "legal_basis": [
         {
-          "citation": "CA W&IC Sec. 11451.5; 42 USC 602(a)(7)",
+          "citation": "CDSS All County Letter 23-96, on MPP 44-111.231",
           "role": "sets",
-          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2023/23-96.pdf?ver=2024-01-02-094544-523"
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2023/23-96.pdf",
+          "locator": "earned income disregard",
+          "quote": "Per MPP Section 44-111.231 the current DBI disregard is $600 and the earned income disregard is 50 percent of any remaining earned income.",
+          "quote_sha256": "e5a4d469780545da11d9f64c44a36d3d28a4c9f89d461fbc57259590831c4deb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 11451.5(c)(3)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=WIC&division=9.&title=&part=3.&chapter=2.&article=6.",
+          "locator": "11451.5(c)(3)",
+          "quote": "Effective two years from the date on which this section becomes operative pursuant to subdivision (d), to six hundred dollars ($600).",
+          "quote_sha256": "b4c11de888f2aa0a5502696a18eff99607ed4353d526766f96e7aa33413cd05b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The first disregard is $600, not $550. The present formula also subtracted 550 cents instead of dollars and could go below zero."
       },
-      "title": "California CalWORKs earned income disregard: first $550 per month is disregarded; 50% of remaining earned income is also excluded from countable income",
-      "notes": "California CalWORKs earned income disregard: first $550 per month is disregarded; 50% of remaining earned income is also excluded from countable income Decides: tanf_ca_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: First $600 plus 50% of remainder (since June 2022). Quote: \"Per MPP Section 44-111.231 the current DBI disregard is $600 and the earned income disregard is 50 percent of any remaining earned income.\" (https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2023/23-96.pdf?ver=2024-01-02-094544-523). Value left as loaded until Graham decides."
+      "title": "California CalWORKs earned income disregard: the first $600 a month and 50 percent of the rest are not counted (Welf. & Inst. Code 11451.5)",
+      "notes": "Amounts are in cents. The $600 is first used against disability-based income, so this formula is for a family with no disability-based income. Half cents are dropped. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "CDSS example: $2,800 earned leaves $1,100 countable",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 280000,
+        "countable_earned_income": 110000
+      },
+      "expect": true
+    },
+    {
+      "name": "$2,800 earned counted as $1,125 (the old $550): fails",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 280000,
+        "countable_earned_income": 112500
+      },
+      "expect": false
+    },
+    {
+      "name": "$600 earned leaves nothing countable",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 60000,
+        "countable_earned_income": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -1,0 +1,620 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.ctc.status-answer",
+  "title": "Child Tax Credit: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Child Tax Credit. From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work.",
+  "statement": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 24(h)(7)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t26/s24",
+                "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+                "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(7)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+          "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(7)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "quote": "(B) Social security number For purposes of this paragraph, the term “social security number” means a social security number issued to an individual by the Social Security Administration, but only if the social security number is issued⁠— (i) to a citizen of the United States or pursuant to subclause (I) (or that portion of subclause (III) that relates to subclause (I)) of section 205(c)(2)(B)(i) of the Social Security Act, and (ii) before the due date for such return.",
+          "quote_sha256": "8620f582102c5c0b5dea0f785ceb8869a353014d1d6210270add86f0c027d66d",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Verification flags: Site rule 'from tax year 2025' matches the statute as amended (taxable years beginning after December 31, 2024). Statute requires the work-eligible SSN for one joint spouse and for each qualifying child; it does not test immigration status. The refunded part may be cut by the proposed PRWORA rule (program l8). A qualifying child must also be a citizen, national or resident of the United States (26 U.S.C. 152(b)(3)); not checked here."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylum applicant, case pending: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

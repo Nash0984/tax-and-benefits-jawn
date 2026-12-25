@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_wa_tanf_asset_standard_3000"
   ],
-  "title": "Washington WorkFirst - Standard Liquid-Resource Limit $3,000 (WAC 388-470-0055(1))",
-  "statement": "Washington WorkFirst - Standard Liquid-Resource Limit $3,000 (WAC 388-470-0055(1))",
+  "title": "Washington WorkFirst - Resource Limit $12,000 (WAC 388-470-0005(6))",
+  "statement": "Washington WorkFirst - Resource Limit $12,000 (WAC 388-470-0005(6))",
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "workFirstCountableResources",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -30,28 +31,59 @@
             {
               "fact": "workFirstCountableResources"
             },
-            300000
+            1200000
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "WAC 388-470-0055(1); WAC 388-470-0033; RCW 74.08A.010; 42 USC 608(a)(2)",
+          "citation": "WAC 388-470-0005(6)",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005",
+          "locator": "subsection (6)",
+          "quote": "(6) For cash assistance, there is an equity value resource limit of $12,000.",
+          "quote_sha256": "f01b0af5e537ea139320f53a845f4804856ab63eb4ce8701fb206dd36973540b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-470-0005(5)",
+          "role": "explains",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005",
+          "locator": "subsection (5)",
+          "quote": "If your total countable resources are over the resource limit in subsection (6) through (13) of this section, you are not eligible for benefits.",
+          "quote_sha256": "b64b0c124f273de6d380d2ef0b730f170aab470d95e693a078101febe84df289",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is $12,000 in equity value for every cash assistance unit (WAC 388-470-0005(6), in effect January 10, 2025). The stored $3,000 has no basis in the current rule."
       },
-      "title": "Washington WorkFirst - Standard Liquid-Resource Limit $3,000 (WAC 388-470-0055(1))",
-      "notes": "Washington WorkFirst limits countable liquid resources (cash, bank accounts, non-exempt vehicles above first $10,000 FMV) to $3,000 (300,000 cents) for single-parent and non-qualifying two-parent households. One vehicle per licensed household member up to $10,000 FMV is excluded per WAC 388-470-0033. Real property used as primary residence is excluded. ADR-006 integer mandate: 300,000 cents = $3,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $12,000 equity value for cash assistance (WAC 388-470-0005(6), eff. 1/10/25).. Quote: \"(6) For cash assistance, there is an equity value resource limit of $12,000.\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005). Value left as loaded until Graham decides."
+      "title": "Washington WorkFirst - Resource Limit $12,000 (WAC 388-470-0005(6))",
+      "notes": "Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "at the $12,000 limit",
+      "on": "2026-01-15",
+      "facts": {
+        "workFirstCountableResources": 1200000
+      },
+      "expect": true
+    },
+    {
+      "name": "one cent over the limit",
+      "on": "2026-01-15",
+      "facts": {
+        "workFirstCountableResources": 1200001
+      },
+      "expect": false
     }
   ],
   "origin": [

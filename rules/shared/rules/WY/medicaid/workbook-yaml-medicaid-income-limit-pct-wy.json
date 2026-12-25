@@ -9,14 +9,16 @@
   "program": "medicaid",
   "jurisdiction": "WY",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 54,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One percent cannot hold this rule, because Wyoming sets the parent and caretaker limit in dollars by family size: $529, $737, $873, $999, $1,192 and $1,327 a month for families of one to six, before the 5-point disregard. medicaid.magi-income-standards.wy holds the 45 percent that CMS converted as of December 1, 2023, and MACPAC converts the same dollars to 41 percent for 2026. No record in the repository holds the dollar table."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Wyoming (non-expansion - parents at 54% FPL). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 45% FPL (parent/caretaker, $ standard). Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Wyoming | 200% | 200% | 200% | N/A | 154% | N/A | 45%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Wyoming (non-expansion - parents at 54% FPL). Status in the source: approved. Retired 2026-12-25: One percent cannot hold this rule, because Wyoming sets the parent and caretaker limit in dollars by family size: $529, $737, $873, $999, $1,192 and $1,327 a month for families of one to six, before the 5-point disregard. medicaid.magi-income-standards.wy holds the 45 percent that CMS converted as of December 1, 2023, and MACPAC converts the same dollars to 41 percent for 2026. No record in the repository holds the dollar table."
     }
   ],
   "origin": [

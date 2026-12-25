@@ -4,28 +4,30 @@
   "former_ids": [
     "ontology.eitc_investment_income_limit"
   ],
-  "title": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
-  "statement": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
+  "title": "The EITC is disallowed if investment income is more than the yearly limit ($11,950 for tax year 2025, $12,200 for 2026, $12,600 for 2027)",
+  "statement": "The EITC is disallowed if investment income is more than the yearly limit ($11,950 for tax year 2025, $12,200 for 2026, $12,600 for 2027)",
   "program": "tax-credits",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "eitc_investment_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "investment_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
@@ -41,7 +43,7 @@
                     {
                       "fact": "investment_income"
                     },
-                    11600
+                    1195000
                   ]
                 }
               ]
@@ -54,22 +56,152 @@
       },
       "legal_basis": [
         {
-          "citation": "26 USC 32(i)",
+          "citation": "Rev. Proc. 2024-40, Section 2.06(2)",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+          "locator": "Excessive Investment Income",
+          "quote": "For taxable years beginning in 2025, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,950.",
+          "quote_sha256": "c2f92e2a8d927412b877831d0d538adca0dbe745583c4d0e54e7461691967d78",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$11,600 was the tax year 2024 limit, and the formula compared it with cents, so it cut people off at $116. The limit is $11,950 for 2025, $12,200 for 2026 and $12,600 for 2027."
       },
-      "title": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
-      "notes": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year Decides: eitc_investment_income_eligible. Modality: prohibition; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,600 is the TY2024 limit; TY2025 is $11,950 and TY2026 is $12,200. Quote: \"Tax year 2025 ... Investment income limit: $11,950 or less ... Tax year 2024 ... Investment income limit: $11,600 or less\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+      "title": "The EITC is disallowed if investment income is more than the yearly limit ($11,950 for tax year 2025, $12,200 for 2026, $12,600 for 2027)",
+      "notes": "Workbook source file: baseRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "investment_income"
+                    },
+                    1220000
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "eitc_investment_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2025-32, Section 4.06(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Excessive Investment Income",
+          "quote": "For taxable years beginning in 2026, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $12,200.",
+          "quote_sha256": "ae8328b57cc56cdbe4fcef6c34276b1eb2ab2531fa2fed5ef3d14d1fc86cc75f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$11,600 was the tax year 2024 limit, and the formula compared it with cents, so it cut people off at $116. The limit is $11,950 for 2025, $12,200 for 2026 and $12,600 for 2027."
+      },
+      "title": "The EITC is disallowed if investment income is more than the yearly limit ($11,950 for tax year 2025, $12,200 for 2026, $12,600 for 2027)",
+      "notes": "Workbook source file: baseRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "investment_income"
+                    },
+                    1260000
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "eitc_investment_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, Section 3, item .06(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Excessive Investment Income",
+          "quote": "For taxable years beginning in 2027, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $12,600.",
+          "quote_sha256": "194bd78b2e1f53d56c608a1f492bd405c6a63210d426107eba6b8b45eea5f98b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$11,600 was the tax year 2024 limit, and the formula compared it with cents, so it cut people off at $116. The limit is $11,950 for 2025, $12,200 for 2026 and $12,600 for 2027."
+      },
+      "title": "The EITC is disallowed if investment income is more than the yearly limit ($11,950 for tax year 2025, $12,200 for 2026, $12,600 for 2027)",
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "at $12,200 in 2026, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "investment_income": 1220000,
+        "eitc_investment_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "at $12,201 in 2026, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "investment_income": 1220100,
+        "eitc_investment_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

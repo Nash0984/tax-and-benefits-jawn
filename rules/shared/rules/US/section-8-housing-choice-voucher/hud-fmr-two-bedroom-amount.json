@@ -1,0 +1,113 @@
+{
+  "format": "rule-record/1",
+  "id": "hud.fmr-two-bedroom-amount",
+  "title": "HUD 2-bedroom Fair Market Rent by household location",
+  "statement": "Resolves the monthly HUD 2-bedroom Fair Market Rent in cents using the fallback chain ZIP code -> county FIPS -> HUD metro area -> state -> US.",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "U.S. Department of Housing and Urban Development (HUD)",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "zip_code",
+      "unit": "code"
+    },
+    {
+      "fact": "county_fips",
+      "unit": "code"
+    },
+    {
+      "fact": "metro_area",
+      "unit": "code"
+    },
+    {
+      "fact": "state",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "hud.fmr-two-bedroom-by-geo",
+          "levels": [
+            "zip",
+            "county_fips",
+            "metro_area",
+            "state",
+            "US"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR § 888.113; 42 U.S.C. § 1437f(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-VIII/part-888/subpart-A/section-888.113",
+          "role": "implements"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Wire HUD 2-bedroom FMR resolution across ZIP -> county -> metro -> state -> US"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Exact Philadelphia ZIP 19104 hits Small Area FMR",
+      "on": "2026-01-15",
+      "facts": {
+        "zip_code": "19104",
+        "county_fips": "42101",
+        "state": "PA"
+      },
+      "expect": 182000
+    },
+    {
+      "name": "Unlisted Philadelphia ZIP falls back to county FIPS 42101",
+      "on": "2026-01-15",
+      "facts": {
+        "zip_code": "19199",
+        "county_fips": "42101",
+        "state": "PA"
+      },
+      "expect": 175600
+    },
+    {
+      "name": "Suburban metro household without county match falls back to HUD metro area",
+      "on": "2026-01-15",
+      "facts": {
+        "zip_code": "60540",
+        "county_fips": "17043",
+        "metro_area": "METRO16980M16980",
+        "state": "IL"
+      },
+      "expect": 182900
+    },
+    {
+      "name": "Non-metro PA household falls back to PA state baseline",
+      "on": "2026-01-15",
+      "facts": {
+        "zip_code": "16801",
+        "county_fips": "42027",
+        "state": "PA"
+      },
+      "expect": 124500
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/section-8-housing-choice-voucher/hud-fmr-two-bedroom-amount.json"
+    }
+  ]
+}

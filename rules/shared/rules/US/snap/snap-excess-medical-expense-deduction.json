@@ -1,0 +1,113 @@
+{
+  "format": "rule-record/1",
+  "id": "snap-excess-medical-expense-deduction",
+  "title": "SNAP excess medical expense deduction for elderly or disabled members",
+  "description": "monthly cents. deduction = max(0, allowable medical costs - 3,500).",
+  "statement": "The monthly deduction for medical expenses above $35 a month incurred by a household member who is elderly or disabled. Zero when no member is elderly or disabled. snap_unit_medical_expenses is the household's allowable medical costs for those members (7 CFR 273.9(d)(3)(i) to (xi)); Medicare premiums withheld from Social Security are one such cost. The standard medical deduction option for States is not modeled.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "has_elderly_or_disabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_unit_medical_expenses",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "has_elderly_or_disabled"
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "snap_unit_medical_expenses"
+                    },
+                    3500
+                  ]
+                }
+              ]
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(d)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "locator": "(d)(3)",
+          "quote": "( 3 ) Excess medical deduction. That portion of medical expenses in excess of $35 per month, excluding special diets, incurred by any household member who is elderly or disabled as defined in § 271.2 .",
+          "quote_sha256": "e74b246f7b7909dfc5aaff1e9b347d18631662d3a052ddda5f1bf0b3dce76270"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Older couple with $135 of allowable medical costs a month: $100 deducted",
+      "on": "2026-12-19",
+      "facts": {
+        "has_elderly_or_disabled": true,
+        "snap_unit_medical_expenses": 13500
+      },
+      "expect": 10000
+    },
+    {
+      "name": "Medical costs of $30: under the $35 threshold, nothing deducted",
+      "on": "2026-12-19",
+      "facts": {
+        "has_elderly_or_disabled": true,
+        "snap_unit_medical_expenses": 3000
+      },
+      "expect": 0
+    },
+    {
+      "name": "Household with no elderly or disabled member: no medical deduction",
+      "on": "2026-12-19",
+      "facts": {
+        "has_elderly_or_disabled": false,
+        "snap_unit_medical_expenses": 13500
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/snap/snap-excess-medical-expense-deduction.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

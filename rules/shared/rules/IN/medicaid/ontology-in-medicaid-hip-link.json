@@ -9,24 +9,25 @@
   "program": "medicaid",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "employer_insurance_available",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "fpl_138_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_in_hip_link_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -73,15 +74,14 @@
         {
           "citation": "405 IAC 5-21.2-8; 42 USC 1396a Section 1115 Waiver",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/thehub/files/Employee_HIP_Link-Overview.pdf",
-          "quote": "HIP Link will send you a pre-payment check for the amount of the deduction, minus a small monthly contribution of about 2 percent of your income. ... Have a household income at/below 138% FPL",
-          "quote_sha256": "7ee1e46b9c8fbe88316dfd491a2fe5ad3ec5e41d3aa32b8b8bf8e6a9b66b631b"
+          "url": "https://www.in.gov/fssa/ompp/files/HIP_Employer_Link_Presentation-MAC.pdf",
+          "quote": "HIP Employer Link members contribute 2% of their annual household income towards the costs of coverage",
+          "quote_sha256": "cf1f893f7eb7801981f0ce10a73a5eeeff4b6e69acb68d186643f68731b90922"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Proof task, 2026-12-06: quote read on the linked official page",
@@ -89,7 +89,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage",
-      "notes": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage Decides: medicaid_in_hip_link_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage Decides: medicaid_in_hip_link_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the FSSA HIP Employer Link overview presentation; the overview PDF is gone. Search results suggest HIP Link did not continue past the 2017 waiver amendment; not confirmed, so check its status before relying on this rule."
     }
   ],
   "origin": [

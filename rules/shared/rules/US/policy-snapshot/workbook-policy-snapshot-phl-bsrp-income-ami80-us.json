@@ -4,39 +4,90 @@
   "former_ids": [
     "workbook.policy_snapshot.phl_bsrp_income_ami80.us"
   ],
-  "title": "PHL-BSRP-INCOME-AMI80: grossAnnualIncomeCents lte",
-  "statement": "PHL-BSRP-INCOME-AMI80: grossAnnualIncomeCents lte",
+  "title": "PHL-BSRP income test: grossAnnualIncomeCents lte 100% AMI",
+  "statement": "PHL-BSRP income test: grossAnnualIncomeCents lte 100% AMI",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2001-01-01"
+        "from": "2025-10-01",
+        "to": "2025-12-10"
       },
       "status": "active",
-      "value": "grossAnnualIncomeCents lte",
+      "value": "grossAnnualIncomeCents lte 60% AMI",
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570.208(a)(3)",
+          "citation": "PHDC, Basic Systems Repair Program page, Income Guidelines (2025 figures)",
           "role": "sets",
-          "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-and-improvements/basic-systems-repair-program",
+          "locator": "Income Guidelines table",
+          "quote": "|4 |$71,640 |",
+          "quote_sha256": "5f32e2deaef6ad375a21fae653c1e0fccf28ed7684235313b16fddae0c1c96a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 60% column",
+          "role": "explains",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "locator": "Household size 4",
+          "quote": "4 $29,850 $35,800 $59,700 $71,640 $95,500 $119,400 $137,350 $143,300",
+          "quote_sha256": "24d9fb1c691d9fb6950dc9ebceae76ce0febd881782242630b419e9fd7593921",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The row named 80 percent of area median income and gave no amount. The program used 60 percent until City Council approved 100 percent on December 11, 2025. No source was found for the years back to 2001, so the versions start October 1, 2025."
       },
-      "title": "PHL-BSRP-INCOME-AMI80: grossAnnualIncomeCents lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 100% AMI (e.g., $122,700 for 4). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
+      "title": "PHL-BSRP income test: grossAnnualIncomeCents lte 100% AMI"
+    },
+    {
+      "effective": {
+        "from": "2025-12-11"
+      },
+      "status": "active",
+      "value": "grossAnnualIncomeCents lte 100% AMI",
+      "legal_basis": [
+        {
+          "citation": "Philadelphia City Council Resolution No. 250955, adopted December 11, 2025 (H.O.M.E. Program Statement and Budget)",
+          "role": "sets",
+          "url": "https://phila.legistar.com/LegislationDetail.aspx?FullText=1&GUID=EFAFE2C4-9D6C-4A0F-81D6-648E8C17ED8B&ID=7720192&Options=ID%7CText%7C&Search",
+          "locator": "Basic Systems Repair Program paragraph and Targeted AMI table",
+          "quote": "Eligible grant recipients shall be homeowners with household income up to 100% percent of AMI, and in owner-occupied homes which are eligible according to BSRP’s existing criteria.",
+          "quote_sha256": "8c30572c5c9f6246ac8ef1d99000b4a98b746e19064acb74f4fe2120078ee593",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, Income guidelines",
+          "role": "explains",
+          "url": "https://phdcphila.org/income-guidelines",
+          "locator": "Program list",
+          "quote": "Basic Systems Repair (BSRP), and Philly First Home – 100%",
+          "quote_sha256": "01debc244be917dd69f8f84ffc7011e1caebfb9126f2068d2d58bebdc6804bd3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The row named 80 percent of area median income and gave no amount. The program used 60 percent until City Council approved 100 percent on December 11, 2025. No source was found for the years back to 2001, so the versions start October 1, 2025."
+      },
+      "title": "PHL-BSRP income test: grossAnnualIncomeCents lte 100% AMI"
     }
   ],
   "origin": [

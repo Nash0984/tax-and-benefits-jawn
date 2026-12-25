@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "months",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 48,
+      "value": 60,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 7, column timeLimitMonths (no citation in the source row)",
+          "citation": "Michigan DHHS Bridges Eligibility Manual, BEM 234",
           "role": "sets",
-          "url": "https://www.michigan.gov/mdhhs/assistance-programs/cash/fip"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/234.pdf",
+          "locator": "FIP Time Limits",
+          "quote": "As of April 1, 2025, changes in Michigan law increased the allowable cumulative total of FIP to 60 months during an individual's lifetime.",
+          "quote_sha256": "96d65c512ca6efe48d34121c4bb6139813d2c9d4f25b8f793a93a020ef5af372",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan DHHS, FIP page",
+          "role": "explains",
+          "url": "https://www.michigan.gov/mdhhs/assistance-programs/cash/fip",
+          "locator": "Cash Assistance",
+          "quote": "Effective April 1, 2025, the maximum number of months an adult recipient can receive cash assistance under the Family Independence Program (FIP) will increase from 48 months to 60 months.",
+          "quote_sha256": "1d921c16e62ff1be9ee8ef82d2c66be54f36234b44c23e65432dc873209f8d1a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 48-month limit rose to 60 months on April 1, 2025."
       },
       "title": "MI TANF: timeLimitMonths",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60 months since April 1, 2025. Quote: \"Effective April 1, 2025, the maximum number of months an adult recipient can receive cash assistance under the Family Independence Program (FIP) will increase from 48 months to 60 months.\" (https://www.michigan.gov/mdhhs/assistance-programs/cash/fip). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.eligible",
-  "former_ids": [
-    "snap.eligible"
-  ],
   "title": "Household is eligible",
   "description": "Passes the gross and net tests, and a household of 3 or more has an allotment above zero",
   "statement": "Passes the gross and net tests, and a household of 3 or more has an allotment above zero",
@@ -11,12 +8,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2000-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -27,7 +25,7 @@
               "op": "not",
               "args": [
                 {
-                  "ref": "snap.gross_fail"
+                  "ref": "snap.gross-fail"
                 }
               ]
             },
@@ -35,7 +33,7 @@
               "op": "not",
               "args": [
                 {
-                  "ref": "snap.net_fail"
+                  "ref": "snap.net-fail"
                 }
               ]
             },
@@ -58,7 +56,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "ref": "snap.l34_calc"
+                          "ref": "snap.l34-calc"
                         },
                         0
                       ]
@@ -103,16 +101,55 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Household is eligible"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Four-person household passes the federal financial worksheet",
+      "on": "2026-03-01",
+      "facts": {
+        "hh": 4,
+        "earned": 200000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 80000,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Four-person household above the gross income limit fails",
+      "on": "2026-03-01",
+      "facts": {
+        "hh": 4,
+        "earned": 450000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 80000,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false
+      },
+      "expect": false
     }
   ],
   "origin": [

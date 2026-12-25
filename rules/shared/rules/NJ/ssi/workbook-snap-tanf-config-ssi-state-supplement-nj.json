@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.nj"
   ],
-  "title": "New Jersey ssi state supplement",
-  "statement": "New Jersey ssi state supplement",
+  "title": "New Jersey SSI State supplement, individual living alone or with others",
+  "statement": "New Jersey SSI State supplement, individual living alone or with others",
   "program": "ssi",
   "jurisdiction": "NJ",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 2600,
+      "value": 3125,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 19, column stateSupplementSSI (no citation in the source row)",
+          "citation": "SSA POMS SI 01415.057, payment levels for New Jersey, January 2025",
           "role": "sets",
-          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415057",
+          "locator": "Recipient payment levels, code A, OS code B",
+          "quote": "| B | All | 967.00 | 31.25 |",
+          "quote_sha256": "89176fedbd3c839435da04d912378f3be734600d54d9659a06dea4a3688556f5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.058, payment levels for New Jersey, January 2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+          "locator": "Recipient payment levels, code A, OS code B",
+          "quote": "| B | All | 994.00 | 31.25 |",
+          "quote_sha256": "ad7e292eebc06c3aeefcdd9f1d9d1885e41a91e0d3bf248f8949b66400c0173d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, payment levels for New Jersey, January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "locator": "Recipient payment levels, code A, OS code B",
+          "quote": "| B | All | 1029.00 | 31.25 |",
+          "quote_sha256": "2f2a269257ea9c6d72d7f0a107b7c9e190c1eeb201ae40d9b460a29773c589be",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $26 has no source. SSA lists $31.25."
       },
-      "title": "New Jersey ssi state supplement",
-      "notes": "New Jersey uses Broad-Based Cat-El at 185% FPL. DHS administers SNAP (EBT). SSI state supplement $26/month. NJ TANF (WorkFirst NJ) income limit approx. 30% FPL per N.J.A.C. 10:90-3.3. Payment schedule @verified 2026-05-27 from N.J.A.C. 10:90-3.3 Schedule II, Admin. Change eff. 7/10/2023. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $31.25 (OS code B, living alone or with others, Jan 2026). Quote: \"| A | A | All | 994.00 | 150.05 | 1144.05 | | B | All | 994.00 | 31.25 | 1025.25 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
+      "title": "New Jersey SSI State supplement, individual living alone or with others",
+      "notes": "The amount is the same in January 2025, 2026 and 2027. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

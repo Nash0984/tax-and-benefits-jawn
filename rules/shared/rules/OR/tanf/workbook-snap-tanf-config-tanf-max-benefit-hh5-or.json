@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "OR",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 85600,
+      "value": 72100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 27, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Or. Admin. R. 461-155-0030(5)(a) (effective July 8, 2020)",
           "role": "sets",
-          "url": "https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/de5530.pdf"
+          "url": "https://ch461rules.odhs.oregon.gov/rules/461-155-0030.pdf",
+          "locator": "Section (5)(a), payment standard, benefit group of 5 containing an adult",
+          "quote": "(a) For each *benefit group* containing an adult, the following table\nis used: ... | 5 | 721 |",
+          "quote_sha256": "5a2c563bd63d93561e40d11896ce1f68781c86c6ea0e7fcf00a7b1a3528c9ae7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $856 is not in the Oregon rule. The TANF payment standard for 5 is $721 a month, unchanged since July 2020."
       },
       "title": "Oregon TANF maximum benefit, household of 5",
-      "notes": "Oregon uses Broad-Based Cat-El at 185% FPL (OAR 461-135-0570). ODHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $721/month TANF payment standard (OAR 461-155-0030(5)). Quote: \"Persons in need group TANF & REF countable income limit TANF & REF adjusted income limit TANF & REF payment standard TANF only exit limit increase ... 5 $932 $695 $721 $1,442\" (https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/de5530.pdf). Value left as loaded until Graham decides."
+      "notes": "For a benefit group that includes an adult. The October 2026 ODHS Combined Standards form (DE 5530) shows the same amount. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

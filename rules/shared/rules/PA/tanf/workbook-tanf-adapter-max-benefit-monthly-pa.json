@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
-  "period": "none",
+  "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 49700,
       "legal_basis": [
         {
@@ -25,16 +27,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The record states one maximum grant of $497 with no family size. That figure is only the family size allowance for four people in Group 2 counties. Pennsylvania's allowance changes with the number of people and the county group (for three people: $421, $403, $393 or $365). The rule tanf.family-size-allowance.pa already holds the full table."
       },
       "title": "PA TANF: benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $421 for a family of 3 (Group 1, highest); $497 is the Group 2 amount for a family of 4. Quote: \"Appendix B: Family Size Allowance (Effective January 1, 1990) Group 1 ... 1 | 2 | 3 | 4 ... $215 | $330 | $421 | $514\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The record states one maximum grant of $497 with no family size. That figure is only the family size allowance for four people in Group 2 counties. Pennsylvania's allowance changes with the number of people and the county group (for three people: $421, $403, $393 or $365). The rule tanf.family-size-allowance.pa already holds the full table."
     }
   ],
   "origin": [

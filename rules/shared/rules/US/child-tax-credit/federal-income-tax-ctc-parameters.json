@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.income-tax.ctc-parameters",
+  "former_ids": [
+    "federal.income_tax.ctc.2024",
+    "federal.income_tax.ctc.2025",
+    "federal.income_tax.ctc.2026"
+  ],
+  "title": "Federal Child Tax Credit Parameters (TY2024–TY2026)",
+  "statement": "Federal Child Tax Credit maximum per-child credit, refundable ACTC cap, and MAGI phaseout thresholds for tax years 2024 through 2026.",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": {
+        "perChild": 2000,
+        "refundablePerChild": 1700,
+        "qualifyingChildAgeExclusive": 17,
+        "phaseoutStart": {
+          "joint": 400000,
+          "other": 200000
+        },
+        "phaseoutIncrement": 1000,
+        "reductionPerIncrement": 50
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Publication 17, tax year 2024; Internal Revenue Code section 24",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-prior/p17--2024.pdf"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported federal.income_tax.ctc.2024 from Nash0984/jawnarch."
+      }
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "perChild": 2200,
+        "refundablePerChild": 1700,
+        "qualifyingChildAgeExclusive": 17,
+        "phaseoutStart": {
+          "joint": 400000,
+          "other": 200000
+        },
+        "phaseoutIncrement": 1000,
+        "reductionPerIncrement": 50
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Child Tax Credit guidance for tax year 2025; One Big Beautiful Bill Act (P.L. 119-21)",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported federal.income_tax.ctc.2025 from Nash0984/jawnarch."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "perChild": 2200,
+        "refundablePerChild": 1700,
+        "qualifyingChildAgeExclusive": 17,
+        "phaseoutStart": {
+          "joint": 400000,
+          "other": 200000
+        },
+        "phaseoutIncrement": 1000,
+        "reductionPerIncrement": 50
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Revenue Procedure 2025-32, section 4.05; IRC 24",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported federal.income_tax.ctc.2026 from Nash0984/jawnarch."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "federal.income_tax.ctc.2024..2026"
+    }
+  ]
+}

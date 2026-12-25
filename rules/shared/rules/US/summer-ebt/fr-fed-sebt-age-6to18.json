@@ -10,20 +10,22 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "childAge",
-      "unit": "see facts.json"
+      "fact": "child_age",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "and",
@@ -32,7 +34,7 @@
               "op": "ge",
               "args": [
                 {
-                  "fact": "childAge"
+                  "fact": "child_age"
                 },
                 6
               ]
@@ -41,7 +43,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "childAge"
+                  "fact": "child_age"
                 },
                 18
               ]
@@ -51,22 +53,35 @@
       },
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1762 (age band is USDA FNS guidance, not a codified statutory age test); Pub. L. 117-328 Sec. 502(c)",
+          "citation": "7 CFR 292.6(a)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-292.2"
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.6(a)",
+          "quote": "School-aged and categorically eligible.",
+          "quote_sha256": "3d601d43d567059e78c0f522bae4b4b356cbefe3aa4e700badf3693af496edbb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 292.6(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.6(b)",
+          "quote": "Enrolled in an NSLP/SBP-participating school, except for special provision schools, and: ( 1 ) Categorically eligible; ( 2 ) Meet the requirements to receive free or reduced price meals",
+          "quote_sha256": "80b13c2fe60d386873be0535fe20d3ab8ed920fa1069c059f36e497f6f4dbc28",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Federal law sets no age band of 6 to 18. A child qualifies when school aged under the compulsory school law of the State or Tribe and categorically eligible, or when enrolled in a participating school and eligible for free or reduced price meals, with no age test. The rule summer-ebt.eligible-child holds the true test with the fact child_is_school_aged. That rule only mentions this one in its notes and its formula does not read it, so its result does not change; its note should be updated."
       },
       "title": "Summer EBT Age Requirement - School-Age Child (6-18)",
-      "notes": "Summer EBT (SUN Bucks) covers school-age children ages 6 through 18. Children must be enrolled or recently enrolled in NSLP-participating schools. Age is determined as of the first day of the summer benefit period (June 1). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed federal age band. 'School aged' is the State or Tribal compulsory education age, and 292.6(b) also covers any child enrolled in an NSLP/SBP school who is certified free or reduced price, without an age test. Quote: \"School aged means the years in which a child is required to attend school, or an equivalent program as defined by State or Tribal law. Also known as the age requirement for compulsory education.\" (https://www.ecfr.gov/current/title-7/section-292.2). Value left as loaded until Graham decides."
+      "notes": "Summer EBT (SUN Bucks) covers school-age children ages 6 through 18. Children must be enrolled or recently enrolled in NSLP-participating schools. Age is determined as of the first day of the summer benefit period (June 1). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Federal law sets no age band of 6 to 18. A child qualifies when school aged under the compulsory school law of the State or Tribe and categorically eligible, or when enrolled in a participating school and eligible for free or reduced price meals, with no age test. The rule summer-ebt.eligible-child holds the true test with the fact child_is_school_aged. That rule only mentions this one in its notes and its formula does not read it, so its result does not change; its note should be updated."
     }
   ],
   "origin": [

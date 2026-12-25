@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "CO",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 75500,
+      "value": 75400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 18, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "9 CCR 2503-6, 3.606.1.F, Colorado Works Standards of Assistance Chart",
           "role": "sets",
-          "url": "https://training.colorado.gov/sites/g/files/lrnvjt4586/files/documents/CW_Standards_of_Assistance_Chart_Apr2026.pdf"
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.1.F, One Caretaker, Grant Standard",
+          "quote": "COLORADO WORKS STANDARDS OF ASSISTANCE CHART ... One Caretaker Need ... Standard 374 488 620 754 894 1031 1138 1248 1359 1467 1574 90",
+          "quote_sha256": "5af61116e62267f230cec9481ec0e368e5b0fbdfa4eaa0b6c12adc9f77254b02",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado SB 26-181 (Session Laws 2026, chapter 313)",
+          "role": "explains",
+          "url": "https://leg.colorado.gov/bills/sb26-181",
+          "locator": "summary",
+          "quote": "The act suspends the works program basic cash assistance grant cost of living adjustment during the 2026-27 and 2027-28 state fiscal years.",
+          "quote_sha256": "a7af751202023c88cd383c097186c2f7fd844bdf4ecfea9e9388ee62b4b50ec0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $755 is off by $1. The rule's chart gives $754 for one caretaker and 3 children."
       },
       "title": "Colorado TANF maximum benefit, household of 4",
-      "notes": "Colorado uses Broad-Based Cat-El at 200% FPL. CDHS administers SNAP. No SSI state supplement. CO TANF (Colorado Works) income limit 130% FPL (Need Standard) per 9 CCR 2503-6. Payment schedule @verified 2026-05-27 from 9 CCR 2503-6, confirmed via co.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $754/month. Quote: \"CURRENT - EFFECTIVE JULY 1, 2025 ... One Adults/Caretaker ... Grant Amount | 374 | 488 | 620 | 754 | 894 | 1031 | 1138 | 1248 | 1359 | 1467 | 1574 | 90\" (https://training.colorado.gov/sites/g/files/lrnvjt4586/files/documents/CW_Standards_of_Assistance_Chart_Apr2026.pdf). Value left as loaded until Graham decides."
+      "notes": "Grant standard for one caretaker and 3 children, in effect since July 1, 2025. Units with no caretaker or two caretakers have other rows. The yearly increase is suspended for state fiscal years 2026-27 and 2027-28. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

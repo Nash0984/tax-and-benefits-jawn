@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": false,
+      "value": true,
       "legal_basis": [
         {
-          "citation": "IC 6-3.1-21",
+          "citation": "Ind. Code Sec. 6-3.1-21-6(c)",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://iga.in.gov/ic/2026/Title_6/Article_3.1.pdf",
+          "locator": "Sec. 6(c)",
+          "quote": "If the credit amount exceeds the taxpayer's adjusted gross income tax liability for the taxable year, the excess shall be refunded to the taxpayer.",
+          "quote_sha256": "a3732d454747ddaae937649534b602ba4baf3a39bba5c699de3441695b4d8a96",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute refunds any credit above the tax owed, so the credit is refundable."
       },
       "title": "IN EITC TY2025: isRefundable",
-      "notes": "notes: Indiana: 9% of federal EITC, nonrefundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: Refundable. Quote: \"|Indiana |Earned Income Tax Credit |TY 2025 |10 percent |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "count",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 6,
+      "value": 3,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 3, column retentionYears (no citation in the source row)",
+          "citation": "42 CFR 431.17(c)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/section-431.17#p-431.17(c)(1)"
+          "url": "https://www.ecfr.gov/current/title-42/section-431.17",
+          "locator": "Paragraph (c)(1)",
+          "quote": "will be retained for the period when the applicant or beneficiary's case is active, plus a minimum of 3 years thereafter.",
+          "quote_sha256": "7f1a7a273394906dc87c207f97ef1cc72a061d9b820ff10db52ed3321195e7af",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 6 years is not the federal period. Eligibility records are kept while the case is active and at least 3 years after that."
       },
       "title": "MEDICAID document retention (years)",
-      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: case active period plus at least 3 years. Quote: \"...provide that the records required under paragraph (b) of this section will be retained for the period when the applicant or beneficiary's case is active, plus a minimum of 3 years thereafter.\" (https://www.ecfr.gov/current/title-42/section-431.17#p-431.17(c)(1)). Value left as loaded until Graham decides."
+      "notes": "Count the 3 years from the day the case stops being active. This is a federal minimum; a jurisdiction can set a longer period. Workbook source file: documentStateMachine.service.ts."
     }
   ],
   "origin": [

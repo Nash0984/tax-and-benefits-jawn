@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 74,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Minnesota sets no percent-of-poverty income limit for MFIP, so 74 percent is not in the law. Minn. Stat. 142G.16 tests income against the family wage level in dollars. The corrected rule fr-mn-tanf-income-74fpl holds the test."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Minnesota TANF State Plan (MFIP) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Countable income must be below the MFIP family wage level (110% of the transitional standard; $1,573 for 3 in 2026); no FPL-percent test. Quote: \"Subd. 3. Initial income test. (a) ... To be eligible for MFIP, the assistance unit's countable income minus the earned income disregards in paragraph (a) and section 256P.03 must be below the family wage level according to section 256J.24, subdivision 7, for that size assistance unit.\" (https://www.revisor.mn.gov/statutes/2023/cite/256J.21/pdf). Value left as loaded until Graham decides."
+      "notes": "Source publication: Minnesota TANF State Plan (MFIP) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Minnesota sets no percent-of-poverty income limit for MFIP, so 74 percent is not in the law. Minn. Stat. 142G.16 tests income against the family wage level in dollars. The corrected rule fr-mn-tanf-income-74fpl holds the test."
     }
   ],
   "origin": [

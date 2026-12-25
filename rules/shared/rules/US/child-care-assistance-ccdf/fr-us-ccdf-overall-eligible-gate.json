@@ -1,0 +1,113 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ccdf-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_ccdf_overall_eligible_gate"
+  ],
+  "title": "CCDF Overall Eligible Determination Gate (45 CFR § 98.20)",
+  "statement": "A family is CCDF-eligible when the child is under age 13, gross income does not exceed 85% SMI, and the family has a qualifying work, education, or training activity.",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_qualifying_activity",
+      "unit": "bool"
+    },
+    {
+      "fact": "smi85PctCents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "child_age"
+                },
+                13
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "gross_income"
+                },
+                {
+                  "fact": "smi85PctCents"
+                }
+              ]
+            },
+            {
+              "fact": "has_qualifying_activity"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR § 98.20; 42 U.S.C. § 9858c(c)(2)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_ccdf_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_ccdf_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age": 5,
+        "gross_income": 420000,
+        "smi85PctCents": 500000,
+        "has_qualifying_activity": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_ccdf_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age": 13,
+        "gross_income": 420000,
+        "smi85PctCents": 500000,
+        "has_qualifying_activity": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_ccdf_overall_eligible_gate"
+    }
+  ]
+}

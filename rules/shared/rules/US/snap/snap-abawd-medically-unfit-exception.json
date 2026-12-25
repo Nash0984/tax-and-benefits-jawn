@@ -1,0 +1,140 @@
+{
+  "format": "rule-record/1",
+  "id": "snap-abawd-medically-unfit-exception",
+  "title": "SNAP work requirement exception: medically certified as unfit for employment",
+  "description": "A person is excepted from the SNAP work requirement for able-bodied adults when medically certified as physically or mentally unfit for employment: the person receives disability benefits, or is obviously unfit as the State agency determines, or provides a statement from listed medical personnel.",
+  "statement": "A person is excepted from the SNAP work requirement for able-bodied adults when medically certified as physically or mentally unfit for employment: the person receives disability benefits, or is obviously unfit as the State agency determines, or provides a statement from listed medical personnel.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "receivesDisabilityBenefits",
+      "unit": "bool"
+    },
+    {
+      "fact": "obviouslyUnfitPerStateAgency",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasMedicalPersonnelStatementOfUnfitness",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "receivesDisabilityBenefits"
+            },
+            {
+              "fact": "obviouslyUnfitPerStateAgency"
+            },
+            {
+              "fact": "hasMedicalPersonnelStatementOfUnfitness"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "P.L. 119-21, sec. 10102(a), new section 6(o)(3)(B) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)(3)(B))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "sec. 10102(a), new section 6(o)(3)(B) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(o)(3)(B))",
+          "quote": "(3) Exceptions.--Paragraph (2) shall not apply to an individual if the individual is-- (A) under 18, or over 65, years of age; (B) medically certified as physically or mentally unfit for employment;",
+          "quote_sha256": "12b06549e44af8d437018f1dde15cc848d2c757b3f4ae90b611381cd9c0fd231",
+          "document_type": "Statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "84000b07c382db50ead04ce65b70983e2dcd699a931d80cd3d2edac584e9004d",
+          "role_note": "The statute lists medically certified unfitness for employment as an exception to the SNAP work requirement."
+        },
+        {
+          "citation": "7 CFR 273.24 (eCFR, up to date as of 2026-12-02), 7 CFR 273.24(c)(2)(i) to (iii)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+          "locator": "7 CFR 273.24(c)(2)(i) to (iii)",
+          "quote": "(2) Determined by the State agency to be medically certified as physically or mentally unfit for employment. An individual is medically certified as physically or mentally unfit for employment if he or she: (i) Is receiving temporary or permanent disability benefits issued by governmental or private sources; (ii) Is obviously mentally or physically unfit for employment as determined by the State agency; or (iii) If the unfitness is not obvious, provides a statement from a physician, physician's assistant, nurse, nurse practitioner, designated representative of the physician's office, a licensed or certified psychologist, a social worker, or any other medical personnel the State agency determines appropriate, that he or she is physically or mentally unfit for employment.",
+          "quote_sha256": "4eb4cf9d3f8ee751967bd4f80d2e2a59f450e155cdcea79977e248fcec377c14",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "3979ed9de0d133fd815ec43f5dab2fb4acbfa46048e60b6bd96b28c6870397fb",
+          "role_note": "Defines the three ways a person is medically certified as unfit. The words are unchanged since the eCFR version of 2021-03-08."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
+        "at": "2026-12-11",
+        "reason": "Adds the medical certification exception, which the statute lists since P.L. 119-21 and the regulation defines in 7 CFR 273.24(c)(2).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "2fcfccff64d3689e03f4eaef24d9d19470374a6d2acde9815d3308a2f5b7e9ee"
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "a person receiving disability benefits needs no statement",
+      "on": "2026-12-11",
+      "facts": {
+        "receivesDisabilityBenefits": true,
+        "obviouslyUnfitPerStateAgency": false,
+        "hasMedicalPersonnelStatementOfUnfitness": false
+      },
+      "expect": true
+    },
+    {
+      "name": "a person the State agency finds obviously unfit needs no statement",
+      "on": "2026-12-11",
+      "facts": {
+        "receivesDisabilityBenefits": false,
+        "obviouslyUnfitPerStateAgency": true,
+        "hasMedicalPersonnelStatementOfUnfitness": false
+      },
+      "expect": true
+    },
+    {
+      "name": "a statement from listed medical personnel covers a person whose unfitness is not obvious",
+      "on": "2026-12-11",
+      "facts": {
+        "receivesDisabilityBenefits": false,
+        "obviouslyUnfitPerStateAgency": false,
+        "hasMedicalPersonnelStatementOfUnfitness": true
+      },
+      "expect": true
+    },
+    {
+      "name": "none of the three ways is met",
+      "on": "2026-12-11",
+      "facts": {
+        "receivesDisabilityBenefits": false,
+        "obviouslyUnfitPerStateAgency": false,
+        "hasMedicalPersonnelStatementOfUnfitness": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-abawd-medically-unfit-exception.json",
+      "locator": "Written 2026-12-11 from the official texts for the medical exemption form checker on grahamoneill.com and appliedpolicysystems.com"
+    }
+  ]
+}

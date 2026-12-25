@@ -9,32 +9,34 @@
   "program": "medicaid",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "fpl_138_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_in_hip_plus_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "power_contribution_paid",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -77,16 +79,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana bulletin BT2026215 (December 17, 2026) says \"Member POWER Account contributions are currently paused\" and that they will not resume before POWER accounts end on January 1, 2027, and bulletin BT202461 left HIP cost sharing off when other Medicaid cost sharing restarted on July 1, 2024. No HIP Plus member had to pay on any date in this rule. While it was charged, the contribution was a fixed $1 to $20 a month by income tier, never 2 percent of income. ontology.in-medicaid-hip holds the HIP income rule."
       },
       "title": "HIP Plus requires POWER account contributions (2% of income); members who contribute receive enhanced benefits including vision and dental. Non-payment results in HIP Basic with higher copays",
-      "notes": "HIP Plus requires POWER account contributions (2% of income); members who contribute receive enhanced benefits including vision and dental. Non-payment results in HIP Basic with higher copays Decides: medicaid_in_hip_plus_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Fixed tiers $1-$20/month by FPL band (capped at 5% of income); non-payers at or below 100% FPL go to HIP Basic, above 100% FPL are removed.. Quote: \"The member contribution amounts are between $1 and $20, but may be higher for members that smoke. When a member makes a POWER account payment, they become enrolled in HIP Plus, which offers better health coverage, including vision, dental and chiropractic benefits.\" (https://www.in.gov/fssa/hip/about-hip/power-accounts). Value left as loaded until Graham decides."
+      "notes": "HIP Plus requires POWER account contributions (2% of income); members who contribute receive enhanced benefits including vision and dental. Non-payment results in HIP Basic with higher copays Decides: medicaid_in_hip_plus_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Indiana bulletin BT2026215 (December 17, 2026) says \"Member POWER Account contributions are currently paused\" and that they will not resume before POWER accounts end on January 1, 2027, and bulletin BT202461 left HIP cost sharing off when other Medicaid cost sharing restarted on July 1, 2024. No HIP Plus member had to pay on any date in this rule. While it was charged, the contribution was a fixed $1 to $20 a month by income tier, never 2 percent of income. ontology.in-medicaid-hip holds the HIP income rule."
     }
   ],
   "origin": [

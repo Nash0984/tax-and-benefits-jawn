@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.energy_programs.income_limit_pct.mn"
   ],
-  "title": "Minnesota Energy Assistance Program (EAP): income limit (% of FPL)",
-  "statement": "Minnesota Energy Assistance Program (EAP): income limit (% of FPL)",
+  "title": "Minnesota Energy Assistance Program (EAP): income limit (% of State median income)",
+  "statement": "Minnesota Energy Assistance Program (EAP): income limit (% of State median income)",
   "program": "liheap",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -20,25 +21,35 @@
       "value": 50,
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec. 216C.265",
+          "citation": "MN LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm",
-          "quote": "Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Minnesota i | 50 SMI | | 50 SMI | 50 SMI",
-          "quote_sha256": "743585ae5775152fc7d2883e6d562e229ddd1e994918a4ddf3c96b2a055a5626"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/MN_Plan_2027.pdf",
+          "locator": "Section 2.1, heating",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... State Median Income 50.00%",
+          "quote_sha256": "338fc037b0cd9ad8f275afc83912c030718368eb73abdfe38a6ad811693b1feb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MN LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/MN_Plan_2026.pdf",
+          "locator": "Section 2, heating",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... State Median Income 50.00%",
+          "quote_sha256": "338fc037b0cd9ad8f275afc83912c030718368eb73abdfe38a6ad811693b1feb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The number is right. Only the title is wrong: the 50 percent is of State median income, not of the federal poverty level."
       },
-      "title": "Minnesota Energy Assistance Program (EAP): income limit (% of FPL)",
-      "notes": "stateDisplayName: Minnesota Energy Assistance Program (EAP). applicationSeason: October - May. components: EAP Heating Assistance; Conservation Improvement; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Minnesota Energy Assistance Program (EAP): income limit (% of State median income)",
+      "notes": "Percent of State median income for heating help. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

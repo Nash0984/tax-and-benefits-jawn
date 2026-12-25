@@ -4,29 +4,34 @@
   "former_ids": [
     "ontology.nm_medicaid_children"
   ],
-  "title": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
-  "statement": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
+  "title": "New Mexico Medicaid covers uninsured children under 19 with family income up to 240% FPL, and uninsured children 0-5 up to 300% FPL; children with other insurance qualify up to 190% (ages 6-18) or 240% (ages 0-5)",
+  "statement": "New Mexico Medicaid covers uninsured children under 19 with family income up to 240% FPL, and uninsured children 0-5 up to 300% FPL; children with other insurance qualify up to 190% (ages 6-18) or 240% (ages 0-5)",
   "program": "medicaid",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "fpl_240_percent",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "is_uninsured",
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_nm_child_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -55,13 +60,91 @@
                       ]
                     },
                     {
-                      "op": "le",
+                      "op": "or",
                       "args": [
                         {
-                          "fact": "magi_income"
+                          "op": "le",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "magi_income"
+                                },
+                                100
+                              ]
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "federal_poverty_level"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "lt",
+                                      "args": [
+                                        {
+                                          "fact": "age"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    240,
+                                    190
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         },
                         {
-                          "fact": "fpl_240_percent"
+                          "op": "and",
+                          "args": [
+                            {
+                              "fact": "is_uninsured"
+                            },
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "magi_income"
+                                    },
+                                    100
+                                  ]
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "federal_poverty_level"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "lt",
+                                          "args": [
+                                            {
+                                              "fact": "age"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        300,
+                                        240
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
@@ -77,22 +160,85 @@
       },
       "legal_basis": [
         {
-          "citation": "NMAC 8.200.400.9; 42 CFR 435.118",
+          "citation": "New Mexico HCA, MAD 222, Women, Children, & Family Medicaid Categories (revised 4/1/2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf",
+          "locator": "Categories 420, 421 - Children's Health Insurance Program (CHIP)",
+          "quote": "No other health insurance ... Income must be under the following FPL: ... 420 Children 0 – 5, 240% - 300% ... 421 Children 6 – 18, 190% - 240%",
+          "quote_sha256": "089689557cda8640cf3e2b026596e132ccbe370bfd326af17833829058a5fafa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Mexico HCA, MAD 222",
+          "role": "explains",
+          "url": "https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf",
+          "locator": "Categories 400 to 403",
+          "quote": "402 Children 0 – 5, 200% - 240% ... 403 Children 6 – 18, 138% - 190%",
+          "quote_sha256": "3ba56e2d4dcbe879ef32a38a610dfa6e1b2bb9e403813969162e814df63cc6ae",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule tested 240 percent for every child. Children aged 0 to 5 are covered up to 300 percent, and the higher limits (240 to 300 and 190 to 240 percent) need the child to have no other insurance."
       },
-      "title": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
-      "notes": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL Decides: medicaid_nm_child_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0-5: 300%; 6-18: 240% (305 equals 300 plus 5% disregard, 240 has no disregard). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "New Mexico Medicaid covers uninsured children under 19 with family income up to 240% FPL, and uninsured children 0-5 up to 300% FPL; children with other insurance qualify up to 190% (ages 6-18) or 240% (ages 0-5)",
+      "notes": "The percents do not include the 5-point disregard; New Mexico applies it to categories 402 and 403 only when the child has other insurance. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Uninsured child of 5 at exactly 300 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 300000,
+        "age": 5,
+        "is_uninsured": true,
+        "medicaid_nm_child_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Uninsured child of 5 at exactly 300 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 300000,
+        "age": 5,
+        "is_uninsured": true,
+        "medicaid_nm_child_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Uninsured child of 6 at 241 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 241000,
+        "age": 6,
+        "is_uninsured": true,
+        "medicaid_nm_child_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Insured child of 6 at exactly 190 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 190000,
+        "age": 6,
+        "is_uninsured": false,
+        "medicaid_nm_child_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.param.tolerance",
-  "former_ids": [
-    "snap.param.tolerance"
-  ],
   "title": "QC error tolerance threshold",
   "description": "A variance counts as an error only when strictly greater than this amount. Ineligible cases (Item 8 code 4) always count.",
   "statement": "A variance counts as an error only when strictly greater than this amount. Ineligible cases (Item 8 code 4) always count.",
@@ -11,9 +8,95 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
+    {
+      "effective": {
+        "from": "1999-10-01",
+        "to": "2009-03-31"
+      },
+      "status": "active",
+      "value": 2500,
+      "legal_basis": [
+        {
+          "citation": "64 FR 38287 (July 16, 1999), Food Stamp Program: 1995 Quality Control Technical Amendments",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1999-07-16/html/99-18164.htm",
+          "locator": "DATES",
+          "quote": "All remaining provisions are effective on October 1, 1999.",
+          "quote_sha256": "dac21186c3cc0ebbd44b100aff644f7bfd44b18e1df4d1bfd129ca91b1e5286a",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "64 FR 38287, amendment to 7 CFR 275.12(f)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1999-07-16/html/99-18164.htm",
+          "locator": "amendment 7.b to section 275.12",
+          "quote": "the first sentence of paragraph (f)(2) is amended by removing the reference to ``$5.00'' and adding in its place a reference to ``$25.00'';",
+          "quote_sha256": "2fb0bec3f651972192711c124ff929e8c9277def70b4bf34cda107d00d2efbc7",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "76 FR 67315 (November 1, 2011), on the temporary ARRA threshold",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2011-11-01/html/2011-28230.htm",
+          "locator": "I. Background",
+          "quote": "In short, this meant there was a temporary threshold increase from $25.00 to $50.00 for QC errors from April 2009 through September 2009.",
+          "quote_sha256": "580617b44c0759659af132522ec418a0d0db8b18a4484cc5757a2ad3df57772d",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds the $25 threshold in force from the FY 2000 review period until the temporary ARRA increase."
+      },
+      "title": "QC error tolerance threshold"
+    },
+    {
+      "effective": {
+        "from": "2009-04-01",
+        "to": "2009-09-30"
+      },
+      "status": "active",
+      "value": 5000,
+      "legal_basis": [
+        {
+          "citation": "76 FR 67315 (November 1, 2011), quoting Pub. L. 111-5, title I, sec. 101(b)(5)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2011-11-01/html/2011-28230.htm",
+          "locator": "I. Background",
+          "quote": "set the tolerance level for excluding small errors for the purposes of section 16(c) of the Food and Nutrition Act of 2008 (7 U.S.C. 2025(c)) at $50.00 through September 30, 2009.",
+          "quote_sha256": "6bbaf55984d0383ad1140e1a3ed5dc08a903a94a5c54213cde9e8fb9a27cb50f",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "76 FR 67315 (November 1, 2011)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2011-11-01/html/2011-28230.htm",
+          "locator": "I. Background",
+          "quote": "In short, this meant there was a temporary threshold increase from $25.00 to $50.00 for QC errors from April 2009 through September 2009.",
+          "quote_sha256": "580617b44c0759659af132522ec418a0d0db8b18a4484cc5757a2ad3df57772d",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds the temporary $50 threshold the American Recovery and Reinvestment Act of 2009 set through September 30, 2009."
+      },
+      "title": "QC error tolerance threshold"
+    },
     {
       "effective": {
         "from": "2009-10-01",
@@ -42,7 +125,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -52,7 +134,7 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "QC error tolerance threshold",
-      "notes": "Threshold amount from the FNA page (2010-2011 $25); the page gives no policy memo for this year. The page does not state the start date; it is the start of the federal fiscal year. Earlier rows on the page (2009 six months, 2000 to part of 2009, 1979-1999) give no dates and are not recorded."
+      "notes": "Threshold amount from the FNA page (2010-2011 $25); the page gives no policy memo for this year. The page does not state the start date; it is the start of the federal fiscal year. The periods from 1999-10-01 to 2009-09-30 are their own versions, from the Federal Register. The page's 1979-1999 row gives no dates and is not recorded."
     },
     {
       "effective": {
@@ -82,7 +164,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -122,7 +203,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -162,7 +242,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -202,7 +281,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -242,7 +320,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -282,7 +359,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -322,7 +398,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -362,7 +437,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -402,7 +476,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -442,7 +515,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -482,7 +554,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -522,7 +593,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -562,7 +632,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -602,7 +671,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -642,7 +710,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -682,7 +749,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05: the issuing agency's own notice is the primary source",
         "verified_at": "2026-11-30"
       },

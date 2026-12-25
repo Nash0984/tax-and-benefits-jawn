@@ -4,17 +4,22 @@
   "former_ids": [
     "fr_ms_tanf_state_24month_limit"
   ],
-  "title": "Mississippi TANF - 24-Month State Time Limit (Miss. Code Ann. Sec. 43-17-1)",
-  "statement": "Mississippi TANF - 24-Month State Time Limit (Miss. Code Ann. Sec. 43-17-1)",
+  "title": "Mississippi TANF time limit: 60 months, cut to 24 months for a work eligible adult who is not in an approved work activity",
+  "statement": "Mississippi TANF time limit: 60 months, cut to 24 months for a work eligible adult who is not in an approved work activity",
   "program": "tanf",
   "jurisdiction": "MS",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
+    },
+    {
+      "fact": "tanf_work_requirement_met",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -28,30 +33,99 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            24
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "tanf_work_requirement_met"
+                },
+                60,
+                24
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Miss. Code Ann. Sec. 43-17-1; Miss. Admin. Code Sec. 23-101; 45 CFR 264.0(b)(1)",
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 13",
           "role": "sets",
-          "url": "https://www.mdhs.ms.gov/help/tanf/"
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Volume III, Chapter 3, Time Limits",
+          "quote": "A TANF case in which the parent, needy caretaker relative or teen head of household is determined to be a work-eligible individual and is referred to the TANF Work Program is limited to a lifetime maximum of twenty-four (24) months of financial assistance if he/she is not assigned to an approved work activity.",
+          "quote_sha256": "add64788d39f0d134de91fdf2d31ccb1860f3f62799cfbd0e391290a5f235073",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF State Plan, 18 Miss. Admin. Code Part 19",
+          "role": "explains",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000566c.pdf",
+          "locator": "Work requirements",
+          "quote": "Work eligible individuals may not receive assistance under the program for more than 24 months (whether or not consecutive), unless they are engaged in allowable work program activities.",
+          "quote_sha256": "548f38a2425d5d8531b147f9153980b3221b15dbef12b93a8903d6d9ae815b33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, TANF Work Program page",
+          "role": "explains",
+          "url": "https://www.mdhs.ms.gov/workforce/twp",
+          "locator": "TANF Time Limits",
+          "quote": "A family with an adult included in the TANF grant can only receive TANF benefits for a lifetime maximum of 60 months.",
+          "quote_sha256": "f59f9fee6cd30c33bde58d44e88baf8daab11492d90e55cb2c1c9a4b22ca8a1f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 24-month limit does not apply to every family. It applies to a work eligible adult who is not in an approved work activity. Others have the 60-month limit."
       },
-      "title": "Mississippi TANF - 24-Month State Time Limit (Miss. Code Ann. Sec. 43-17-1)",
-      "notes": "Mississippi TANF imposes a 24-month cumulative state time limit on TANF cash assistance (Miss. Code Ann. Sec. 43-17-1). This state limit is more restrictive than the federal 60-month ceiling (45 CFR 264.0(b)(1)). After 24 months, assistance terminates under the state limit; Mississippi does not provide a state-funded extension. MDHS policy implements this limit per Miss. Admin. Code Sec. 23-101. Workbook source file: ms.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 60-month limit; the 24-month state limit applies only to a work-eligible adult referred to the TANF Work Program who is not assigned to an approved work activity (MDHS TANF Manual Vol. III). Quote: \"A family can receive TANF benefits for no more than a total of 60 months unless the case includes only minor children or meets a hardship exemption.\" (https://www.mdhs.ms.gov/help/tanf/). Value left as loaded until Graham decides."
+      "title": "Mississippi TANF time limit: 60 months, cut to 24 months for a work eligible adult who is not in an approved work activity",
+      "notes": "tanf_work_requirement_met means assigned to and taking part in an approved work activity, or exempt from the work requirement. The manual keeps two counters: the 24-month counter stops in months with an assigned activity. Workbook source file: ms.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 25 without a work activity is over the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 25,
+        "tanf_work_requirement_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Month 24 without a work activity is within the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 24,
+        "tanf_work_requirement_met": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 25 in an approved work activity is within the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 25,
+        "tanf_work_requirement_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 61 is over the limit for everyone",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 61,
+        "tanf_work_requirement_met": true
+      },
+      "expect": false
     }
   ],
   "origin": [

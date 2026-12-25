@@ -1,0 +1,137 @@
+{
+  "format": "rule-record/1",
+  "id": "eitc-income-for-phase-out",
+  "title": "EITC income used for the phaseout, with taxable Social Security",
+  "description": "annual cents. max(income before Social Security + taxable benefits, earned income).",
+  "statement": "The income the EITC phaseout is measured on: adjusted gross income, which includes the taxable part of Social Security, or earned income if that is greater. Social Security is not earned income, so it never counts toward the credit itself; it only raises adjusted gross income and so can start the phaseout earlier.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "social_security_monthly_benefit",
+      "unit": "cents"
+    },
+    {
+      "fact": "agi_before_social_security",
+      "unit": "cents"
+    },
+    {
+      "fact": "tax_exempt_interest",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "fact": "agi_before_social_security"
+                },
+                {
+                  "ref": "social-security-taxable-benefits"
+                }
+              ]
+            },
+            {
+              "fact": "earned_income"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 32(a)(2)(B)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(a)(2)(B)",
+          "quote": "(B) the phaseout percentage of so much of the adjusted gross income (or, if greater, the earned income) of the taxpayer for the taxable year as exceeds the phaseout amount.",
+          "quote_sha256": "72132521f552a6a0a590079166d2fb7a984f2a9789a9e24fca3b034a458f53fc"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(2)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(c)(2)(A)",
+          "quote": "(2) Earned income (A) The term \"earned income\" means— (i) wages, salaries, tips, and other employee compensation, but only if such amounts are includible in gross income for the taxable year, plus (ii) the amount of the taxpayer's net earnings from self-employment for the taxable year (within the meaning of section 1402(a)), but such net earnings shall be determined with regard to the deduction allowed to the taxpayer by section 164(f).",
+          "quote_sha256": "738e4534def866b8e7fc7ced72d3a64b614d6b4f37923487ed924b602946273e"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Working parent: earned $24,000, benefits for a head of household $1,500 a month: income for phaseout $28,000",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 150000,
+        "agi_before_social_security": 2400000,
+        "tax_exempt_interest": 0,
+        "filing_status": "head_of_household",
+        "earned_income": 2400000
+      },
+      "expect": 2800000
+    },
+    {
+      "name": "Retired filer with no earnings: Social Security is not earned income, so only taxable benefits count",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 100000,
+        "agi_before_social_security": 0,
+        "tax_exempt_interest": 0,
+        "filing_status": "single",
+        "earned_income": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Earned income above adjusted gross income (adjustments exceed other income): earned income is used",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 0,
+        "agi_before_social_security": 500000,
+        "tax_exempt_interest": 0,
+        "filing_status": "single",
+        "earned_income": 900000
+      },
+      "expect": 900000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/earned-income-tax-credit/eitc-income-for-phase-out.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 30,
       "legal_basis": [
         {
-          "citation": "A.A.C. R6-12-703; 45 CFR Sec. 260.30",
+          "citation": "A.R.S. 46-292(P)(1)",
           "role": "sets",
-          "url": "https://apps.azsos.gov/public_services/Title_06/6-12.pdf"
+          "url": "https://www.azleg.gov/ars/46/00292.htm",
+          "locator": "(P)(1)",
+          "quote": "For the amount of income that is received from employment, each month every employed person is entitled to receive an earned income disregard of ninety dollars plus an additional thirty percent of the remaining earned income.",
+          "quote_sha256": "8ed37c9749f9b198f3eaba214dea951156b1c4ddb631c84b1b243338103aff06",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ariz. Admin. Code R6-12-703(2)",
+          "role": "explains",
+          "url": "https://apps.azsos.gov/public_services/Title_06/6-12.pdf",
+          "locator": "R6-12-703(2)",
+          "quote": "30% of any earned income not already disregarded",
+          "quote_sha256": "80cae9d8d6b22845b903858e0355d554db11e9139168f081a585ffbd76873b8d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The disregard is $90 and then 30 percent of the rest. The stored 50 percent was an estimate."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Arizona TPEP TANF State Plan - three-step sequential formula; 50% used as best available approximation pending full A.A.C. R6-12-703 text review. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $90 plus 30% of remaining earned income. Quote: \"1. A $90 work expense allowance for each employed person in the family ... 2. For each wage earning member of the family ... 30% of any earned income not already disregarded;\" (https://apps.azsos.gov/public_services/Title_06/6-12.pdf). Value left as loaded until Graham decides."
+      "notes": "Percent of earned income left after the first $90 of each employed person's earnings. The actual cost of dependent care is deducted too, up to $200 a month under age 2 and $175 for others."
     }
   ],
   "origin": [

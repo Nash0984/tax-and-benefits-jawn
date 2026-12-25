@@ -4,21 +4,22 @@
   "former_ids": [
     "ontology.il_tanf_earned_income_disregard"
   ],
-  "title": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
-  "statement": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
+  "title": "Illinois TANF earned income exemption: for a family receiving TANF, one-fourth of earnings counts and three-fourths is excluded",
+  "statement": "Illinois TANF earned income exemption: for a family receiving TANF, one-fourth of earnings counts and three-fourths is excluded",
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,50 +33,71 @@
           "op": "eq",
           "args": [
             {
-              "fact": "countable_earned_income"
-            },
-            {
               "op": "mul",
               "args": [
+                4,
                 {
-                  "op": "max",
-                  "args": [
-                    0,
-                    {
-                      "op": "sub",
-                      "args": [
-                        {
-                          "fact": "earned_income"
-                        },
-                        200
-                      ]
-                    }
-                  ]
-                },
-                0.667
+                  "fact": "countable_earned_income"
+                }
               ]
+            },
+            {
+              "fact": "earned_income"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.90; 42 USC 602(a)(7)",
+          "citation": "89 Ill. Adm. Code 112.141(c)",
           "role": "sets",
-          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579"
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120G01410R.html",
+          "locator": "112.141(c)",
+          "quote": "For employed recipients, one-fourth of each individual's earnings and all other nonexempt income will be deducted from the family's payment level.",
+          "quote_sha256": "eca652dc7c68dd849c355d6905f68b082a069f2c37ca219c6caad42bedba4cc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois TANF State Plan renewal, January 1, 2026 to June 30, 2028",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
+          "locator": "Section 2, Income Eligibility",
+          "quote": "The earned income disregard is three of every four dollars earned, i.e., only one-fourth of the gross earnings are considered when determining eligibility and assistance payment amounts.",
+          "quote_sha256": "73263ab7c1868da589f0a5ad7d8d697e54f6a570623d9d4e2404d6822b2ef24e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Illinois has no $200 plus one-third disregard. One-fourth of a recipient’s earnings counts."
       },
-      "title": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
-      "notes": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income Decides: tanf_il_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Three of every four dollars earned (75%) disregarded for recipients. Quote: \"The earned income disregard is three of every four dollars earned, i.e., only one-fourth of the gross earnings are considered when determining eligibility and assistance payment amounts.\" (https://www.dhs.state.il.us/PAGE.ASPX?item=175579). Value left as loaded until Graham decides."
+      "title": "Illinois TANF earned income exemption: for a family receiving TANF, one-fourth of earnings counts and three-fourths is excluded",
+      "notes": "This applies to families already receiving TANF. An applicant instead gets the Initial Employment Deduction, the gap between the payment level and 50 percent of the poverty level. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,000 earned, $250 counted",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_earned_income": 25000,
+        "earned_income": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,000 earned, $533.60 counted",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_earned_income": 53360,
+        "earned_income": 100000
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_in_tanf_work_exempt_infant"
   ],
-  "title": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Months (470 IAC 6-6-3(b); 42 USC 607(b)(5)(B))",
-  "statement": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Months (470 IAC 6-6-3(b); 42 USC 607(b)(5)(B))",
+  "title": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Weeks (470 IAC 10.3-10-1(f)(2))",
+  "statement": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Weeks (470 IAC 10.3-10-1(f)(2))",
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "infantAgeMonths",
-      "unit": "see facts.json"
+      "fact": "infantAgeDays",
+      "unit": "days"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,12 +33,12 @@
           "op": "or",
           "args": [
             {
-              "op": "gt",
+              "op": "ge",
               "args": [
                 {
-                  "fact": "infantAgeMonths"
+                  "fact": "infantAgeDays"
                 },
-                11
+                84
               ]
             },
             {
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 6-6-3(b); IC 12-14-28-5; 42 USC 607(b)(5)(B)",
+          "citation": "470 IAC 10.3-10-1(f)(2)",
           "role": "sets",
-          "url": "https://iar.iga.in.gov/code/current/470/10.3"
+          "url": "https://iar.iga.in.gov/code/current/470/10.3",
+          "locator": "10.3-10-1(f)(2)",
+          "quote": "The following are exempt from participating in the IMPACT program: ... Individuals responsible for the care for a child under twelve (12) weeks of age.",
+          "quote_sha256": "de987f9ed5126c3010d2c332e1bba9017793ce1c1f6146290070093542bbe730",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 2545.05.00",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/dfr/files/2500.pdf",
+          "locator": "2545.05.00",
+          "quote": "to end their sanction due to exemption (such as having a child under 12 weeks)",
+          "quote_sha256": "84aa2c23bb70711f24369b67852514e351841c4182ba31b5d9d19a9a5b73acc8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana exempts a parent from its work program only while the child is under 12 weeks old. The 12 months in the rule is a federal option for counting the participation rate. The age is now in days because months cannot express 12 weeks."
       },
-      "title": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Months (470 IAC 6-6-3(b); 42 USC 607(b)(5)(B))",
-      "notes": "Indiana TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths <= 11). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Exemption only for care of a child under 12 weeks of age. Quote: \"(f) The following are exempt from participating in the IMPACT program: (1) Individuals under sixteen (16) years of age. (2) Individuals responsible for the care for a child under twelve (12) weeks of age.\" (https://iar.iga.in.gov/code/current/470/10.3). Value left as loaded until Graham decides."
+      "title": "Indiana TANF - Work Exemption: Caretaker of Child Under 12 Weeks (470 IAC 10.3-10-1(f)(2))",
+      "notes": "Twelve weeks is 84 days. A family headed by a single parent with a child under 12 months is left out of the federal participation rate, which does not excuse the parent. Workbook source file: seedInZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child of 83 days, parent marked exempt",
+      "on": "2025-10-01",
+      "facts": {
+        "infantAgeDays": 83,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Child of 83 days, parent not marked exempt",
+      "on": "2025-10-01",
+      "facts": {
+        "infantAgeDays": 83,
+        "workParticipationExempt": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Child of 84 days, no exemption required",
+      "on": "2025-10-01",
+      "facts": {
+        "infantAgeDays": 84,
+        "workParticipationExempt": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

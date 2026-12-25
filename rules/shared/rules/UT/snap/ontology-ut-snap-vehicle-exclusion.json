@@ -4,25 +4,18 @@
   "former_ids": [
     "ontology.ut_snap_vehicle_exclusion"
   ],
-  "title": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
-  "statement": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
+  "title": "Utah does not count motor vehicles as SNAP assets",
+  "statement": "Utah does not count motor vehicles as SNAP assets",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "adult_members",
-      "unit": "see facts.json"
-    },
-    {
       "fact": "snap_ut_vehicle_excluded",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "vehicle_count",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -33,48 +26,30 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "or",
-          "args": [
-            {
-              "op": "not",
-              "args": [
-                {
-                  "op": "le",
-                  "args": [
-                    {
-                      "fact": "vehicle_count"
-                    },
-                    {
-                      "fact": "adult_members"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "fact": "snap_ut_vehicle_excluded"
-            }
-          ]
+          "fact": "snap_ut_vehicle_excluded"
         }
       },
       "legal_basis": [
         {
-          "citation": "Utah Admin Code R982-401-4(3); 7 CFR 273.8(f)(1)",
+          "citation": "Utah DWS, SNAP deductions and assets",
           "role": "sets",
-          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html"
+          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html",
+          "quote": "For example, your car and any other motorized vehicles you own are usually not counted toward the resource limit.",
+          "quote_sha256": "e854207d2c8b740377dc1c13965e13f8afbe968d71e3519d6f66c1fb657e580a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Utah usually excludes every motor vehicle, not one for each adult."
       },
-      "title": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
-      "notes": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations Decides: snap_ut_vehicle_exclusion. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Utah usually excludes all motorized vehicles. Quote: \"For example, your car and any other motorized vehicles you own are usually not counted toward the resource limit.\" (https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html). Value left as loaded until Graham decides."
+      "title": "Utah does not count motor vehicles as SNAP assets",
+      "notes": "Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

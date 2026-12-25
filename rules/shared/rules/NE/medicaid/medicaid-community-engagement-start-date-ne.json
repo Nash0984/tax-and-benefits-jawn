@@ -1,0 +1,49 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.community-engagement.start-date.ne",
+  "title": "Nebraska Medicaid community engagement start date",
+  "statement": "Nebraska implements the Medicaid community engagement requirement effective 2026-05-01 under CMS-approved State Plan Amendment.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "date",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-01"
+      },
+      "status": "active",
+      "value": "2026-05-01",
+      "legal_basis": [
+        {
+          "citation": "CMS approval of Nebraska SPA NE-26-0002 (approved 2026-09-04)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
+          "quote": "This approval is effective as of May 1, 2026",
+          "quote_sha256": "9edc208f16c43ac091ded03d69cb183582c7857358740e9fe5388b44eccc1ab5"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from CMS SPA approval letter (recorded in jawn_the_younger)",
+        "verified_at": "2026-11-27"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested CMS-approved Nebraska Medicaid community engagement SPA start date from Nash0984/jawn_the_younger."
+      },
+      "notes": "CMS approval of Nebraska SPA NE-26-0002, approved 2026-09-04: \"This approval is effective as of May 1, 2026\"; look-back 1 month before the month of application; 1 month at renewal"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawn_the_younger",
+      "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
+      "path": "rules/medicaid/medicaid-community-engagement-pl119-21.json",
+      "locator": "jurisdictions[code=NE]"
+    }
+  ]
+}

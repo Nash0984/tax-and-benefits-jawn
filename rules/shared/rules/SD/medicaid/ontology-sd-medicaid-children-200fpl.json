@@ -4,29 +4,34 @@
   "former_ids": [
     "ontology.sd_medicaid_children_200fpl"
   ],
-  "title": "South Dakota CHIP (CHIP) covers children under 19 at up to 200% of the Federal Poverty Level.",
-  "statement": "South Dakota CHIP (CHIP) covers children under 19 at up to 200% of the Federal Poverty Level.",
+  "title": "South Dakota CHIP covers uninsured children under 19 at up to 204% of the Federal Poverty Level; Medicaid covers any child up to 182%.",
+  "statement": "South Dakota CHIP covers uninsured children under 19 at up to 204% of the Federal Poverty Level; Medicaid covers any child up to 182%.",
   "program": "medicaid",
   "jurisdiction": "SD",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "is_uninsured",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_sd_children_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -46,35 +51,71 @@
                   "op": "and",
                   "args": [
                     {
-                      "op": "le",
-                      "args": [
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "magiMonthlyIncome"
-                            },
-                            100
-                          ]
-                        },
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "federalPovertyLevel"
-                            },
-                            200
-                          ]
-                        }
-                      ]
-                    },
-                    {
                       "op": "lt",
                       "args": [
                         {
                           "fact": "age"
                         },
                         19
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "magi_income"
+                                },
+                                100
+                              ]
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "federal_poverty_level"
+                                },
+                                182
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "fact": "is_uninsured"
+                            },
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "magi_income"
+                                    },
+                                    100
+                                  ]
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "fact": "federal_poverty_level"
+                                    },
+                                    204
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -89,22 +130,82 @@
       },
       "legal_basis": [
         {
-          "citation": "SDCL Sec. 28-6-1.3; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "South Dakota DSS, Medicaid State Fiscal Year 2026 Report",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://dss.sd.gov/docs/medicaid/reports/2026_Medicaid_Report.pdf",
+          "locator": "South Dakota Medicaid Federal Poverty Level Limits",
+          "quote": "Children Under 19 187%* ... CHIP (Children’s Health Insurance Program) 209%* ... *These figures include the 5% mandatory disregard for MAGI groups",
+          "quote_sha256": "22b5dd679629f4eef64c326f3783e7a30eda0210c69c93f1a36949bd3137dd3b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:46:12:13",
+          "role": "explains",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:46",
+          "locator": "Rule 67:46:12:13, Income limit -- Children",
+          "quote": "may not exceed 182% of the current year's federal poverty guidelines for that family size.",
+          "quote_sha256": "97496e1bb310994bfa1808c5d6a67878d72029b81251c29b9b88eff18a3c693f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: South Dakota",
+          "quote": "|South Dakota |182% |182% |182% |204% |133% |N/A |46%($) |133% |",
+          "quote_sha256": "24055f00883f7f96c03acc034d091a6d6af9de4eb350064541d923548ebb88dd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 200 percent. South Dakota covers uninsured children up to 204 percent through CHIP, and any child up to 182 percent through Medicaid."
       },
-      "title": "South Dakota CHIP (CHIP) covers children under 19 at up to 200% of the Federal Poverty Level.",
-      "notes": "South Dakota CHIP (CHIP) covers children under 19 at up to 200% of the Federal Poverty Level. Decides: medicaid_sd_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Separate CHIP 204%; Medicaid 182%. Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: South Dakota | 182% | 182% | 182% | 204% | 133% | N/A | 46%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "South Dakota CHIP covers uninsured children under 19 at up to 204% of the Federal Poverty Level; Medicaid covers any child up to 182%.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (209 and 187 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Uninsured child at exactly 204 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 204000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_sd_children_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Uninsured child at exactly 204 percent must be marked eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 204000,
+        "age": 10,
+        "is_uninsured": true,
+        "medicaid_sd_children_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Insured child at 204 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "magi_income": 204000,
+        "age": 10,
+        "is_uninsured": false,
+        "medicaid_sd_children_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

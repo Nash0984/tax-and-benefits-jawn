@@ -10,16 +10,17 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countable_resources_cents",
-      "unit": "see facts.json"
+      "fact": "countable_resources",
+      "unit": "cents"
     },
     {
       "fact": "ssi_resource_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,7 +40,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "countable_resources_cents"
+                      "fact": "countable_resources"
                     },
                     200000
                   ]
@@ -62,7 +63,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

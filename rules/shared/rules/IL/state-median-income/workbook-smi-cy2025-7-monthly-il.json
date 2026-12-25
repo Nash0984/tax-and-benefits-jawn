@@ -4,38 +4,91 @@
   "former_ids": [
     "workbook.smi_cy2025.7.monthly.il"
   ],
-  "title": "IL state median income, household of 7 (monthly)",
-  "statement": "IL state median income, household of 7 (monthly)",
+  "title": "Illinois median income, household of 7 (monthly)",
+  "statement": "Illinois median income, household of 7 (monthly)",
   "program": "state-median-income",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 1441600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 56, column monthlyDollars (no citation in the source row)",
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025)",
           "role": "sets",
-          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "SMI for 4-person family, row Illinois",
+          "quote": "Illinois $128,140",
+          "quote_sha256": "a6bc0a5d15450f414cf0235b096e4567796e89d7c05e152128ee3786e083a874",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "Footnote 4",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 135 percent for seven persons, 138 percent for eight persons, 141 percent for nine persons, 144 percent for 10 persons, 147 percent for 11 persons, and 150 percent for 12 persons.",
+          "quote_sha256": "bc6053c34ddfe1cb94244cd55864aa71eec25dca2b95635f463569a720d0c43f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The fiscal year 2026 value is right, but it had no end date. The fiscal year 2027 figure is added from October 1, 2026."
       },
-      "title": "IL state median income, household of 7 (monthly)",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Illinois $128,140 $103,793 $106,099 $108,406 $110,712 $113,019 $115,326 ... 135 percent for seven persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "title": "Illinois median income, household of 7 (monthly)",
+      "notes": "135 percent of the 4-person State median income of $128,140, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 1488900,
+      "legal_basis": [
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "SMI for 4-person family, row Illinois",
+          "quote": "Illinois $132,343",
+          "quote_sha256": "e55bdd96626407d62ead436477716b644f6e704bd2aa07bdf9326c3a3cef899c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Footnote 4",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 135 percent for seven persons, 138 percent for eight persons, 141 percent for nine persons, 144 percent for 10 persons, 147 percent for 11 persons, and 150 percent for 12 persons.",
+          "quote_sha256": "bc6053c34ddfe1cb94244cd55864aa71eec25dca2b95635f463569a720d0c43f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The fiscal year 2026 value is right, but it had no end date. The fiscal year 2027 figure is added from October 1, 2026."
+      },
+      "title": "Illinois median income, household of 7 (monthly)",
+      "notes": "135 percent of the 4-person State median income of $132,343, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
     }
   ],
   "origin": [

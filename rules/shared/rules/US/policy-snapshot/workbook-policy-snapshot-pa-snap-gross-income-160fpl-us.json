@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.policy_snapshot.pa_snap_gross_income_160fpl.us"
   ],
-  "title": "PA-SNAP-GROSS-INCOME-160FPL: monthlyGrossIncome lte",
-  "statement": "PA-SNAP-GROSS-INCOME-160FPL: monthlyGrossIncome lte",
+  "title": "PA-SNAP income test: monthlyGrossIncome lte 200% FPL",
+  "statement": "PA-SNAP income test: monthlyGrossIncome lte 200% FPL",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
@@ -18,25 +19,37 @@
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "monthlyGrossIncome lte",
+      "value": "monthlyGrossIncome lte 200% FPL",
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 501.1; 7 CFR 273.2(j)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "Pennsylvania row",
+          "quote": "| Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200% |",
+          "quote_sha256": "062082291240bc1897703fc3e6f36770d09a66a916527d6dbd1991396861d4b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS Operations Memorandum 22-09-05",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/OPS_22-09-05_Increasing_the_Income_Limits_for_Expanded_Categorically_Eligible_(CE)_SNAP_Households.pdf",
+          "locator": "Purpose",
+          "quote": "the expanded CE for SNAP income limit is increasing to 200 percent of the Federal Poverty Income Guidelines (FPIG) for all households. This policy is effective October 1, 2022.",
+          "quote_sha256": "c4f321dc4da0768c52c71dde0ea8ded9caa098671f37d54329747057f57cda4f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "160 percent ended on September 30, 2022. Pennsylvania has used 200 percent of poverty since October 1, 2022."
       },
-      "title": "PA-SNAP-GROSS-INCOME-160FPL: monthlyGrossIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 200% FPL. Quote: \"Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "PA-SNAP income test: monthlyGrossIncome lte 200% FPL"
     }
   ],
   "origin": [

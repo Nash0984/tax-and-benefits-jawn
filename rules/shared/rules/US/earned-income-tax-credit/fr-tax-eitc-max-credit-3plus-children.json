@@ -4,18 +4,19 @@
   "former_ids": [
     "fr_tax_eitc_max_credit_3plus_children"
   ],
-  "title": "EITC Maximum Credit - 3 or More Qualifying Children (IRC Sec. 32(b)(1); Rev. Proc. 2025-32), tax year 2026",
-  "statement": "EITC Maximum Credit - 3 or More Qualifying Children (IRC Sec. 32(b)(1); Rev. Proc. 2025-32), tax year 2026",
+  "title": "EITC maximum credit with 3 or more children (IRC Sec. 32(b))",
+  "statement": "EITC maximum credit with 3 or more children (IRC Sec. 32(b))",
   "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "inputs": [
     {
       "fact": "computedEitcCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -46,7 +47,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -56,11 +56,12 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "EITC Maximum Credit - 3 or More Qualifying Children (IRC Sec. 32(b)(1); Rev. Proc. 2024-40), tax year 2025",
-      "notes": "Version for tax year 2025: $8,046. The workbook row had $8,050 for tax year 2025 and cited Rev. Proc. 2024-61; the 2025 figure is $8,046 in Rev. Proc. 2024-40. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: the maximum credit for filers with 3 or more qualifying children for TY2025 is $8,050 (IRS Rev. Proc. 2024-61 Sec. 3.10). This axiom caps the computed EITC benefit at 805,000 cents (integer cents per ADR-006). The cap applies regardless of filing status for the 3+ children tier. Authoritative source: IRS Rev. Proc. 2024-61 Sec. 3.10 (supersedes Rev. Proc. 2023-34). Variable: computedEitcCents (cents integer - the engine-calculated EITC before this cap; lowercased from ComputedEitcCents predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,046 (TY2025). Quote: \"3 or more qualifying children: $8,046\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+      "notes": "Version for tax year 2025: $8,046. The workbook row had $8,050 for tax year 2025 and cited Rev. Proc. 2024-61; the 2025 figure is $8,046 in Rev. Proc. 2024-40. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: the maximum credit for filers with 3 or more qualifying children for TY2025 is $8,050 (IRS Rev. Proc. 2024-61 Sec. 3.10). This axiom caps the computed EITC benefit at 805,000 cents (integer cents per ADR-006). The cap applies regardless of filing status for the 3+ children tier. Authoritative source: IRS Rev. Proc. 2024-61 Sec. 3.10 (supersedes Rev. Proc. 2023-34). Variable: computedEitcCents (cents integer - the engine-calculated EITC before this cap; lowercased from ComputedEitcCents predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -84,17 +85,55 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. The IRS published the tax year 2027 amount."
       },
-      "title": "EITC Maximum Credit - 3 or More Qualifying Children (IRC Sec. 32(b)(1); Rev. Proc. 2025-32), tax year 2026",
-      "notes": "Version for tax year 2026: $8,231. The workbook row had $8,050 for tax year 2025 and cited Rev. Proc. 2024-61; the 2025 figure is $8,046 in Rev. Proc. 2024-40. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: the maximum credit for filers with 3 or more qualifying children for TY2025 is $8,050 (IRS Rev. Proc. 2024-61 Sec. 3.10). This axiom caps the computed EITC benefit at 805,000 cents (integer cents per ADR-006). The cap applies regardless of filing status for the 3+ children tier. Authoritative source: IRS Rev. Proc. 2024-61 Sec. 3.10 (supersedes Rev. Proc. 2023-34). Variable: computedEitcCents (cents integer - the engine-calculated EITC before this cap; lowercased from ComputedEitcCents predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,046 (TY2025). Quote: \"3 or more qualifying children: $8,046\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+      "title": "EITC maximum credit with 3 or more children (IRC Sec. 32(b))",
+      "notes": "Workbook source file: federal-baseline.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "computedEitcCents"
+            },
+            849600
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2026-35, section .06 Earned Income Credit",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Earned income credit table; columns One, Two, Three or More, None",
+          "quote": "Maximum Amount of Credit $4,573 $7,552 $8,496 $685",
+          "quote_sha256": "eb6a2c7ab341c6759d6e96fd7c139aedc0a8eaeb95c1f3ba3d2f52a6c6c109da",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. The IRS published the tax year 2027 amount."
+      },
+      "title": "EITC maximum credit with 3 or more children (IRC Sec. 32(b))",
+      "notes": "Tax year 2027: $8,496. Workbook source file: federal-baseline.rules.ts."
     }
   ],
   "origin": [

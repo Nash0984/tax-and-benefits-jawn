@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.ssi_state_supplement.individual.ca"
   ],
-  "title": "CA SSI state supplement, individual (monthly)",
-  "statement": "CA SSI state supplement, individual (monthly)",
+  "title": "California SSI State supplement, aged or disabled individual living independently",
+  "statement": "California SSI State supplement, aged or disabled individual living independently",
   "program": "ssi",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 16072,
+      "value": 23994,
       "legal_basis": [
         {
-          "citation": "W&I Code Sec. 12200 (California SSP)",
+          "citation": "SSA POMS SI 01415.057, payment levels for California, January 2025",
           "role": "sets",
-          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058"
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415057",
+          "locator": "Recipient payment levels, code A, OS code A",
+          "quote": "| A | A | Aged | 967.00 | 239.94 |",
+          "quote_sha256": "7758510c7011806823b1e08b7f13013b09c0ff054985b3d50385e4dd7a6d4fae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.058, payment levels for California, January 2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+          "locator": "Recipient payment levels, code A, OS code A",
+          "quote": "| A | A | Aged | 994.00 | 239.94 |",
+          "quote_sha256": "2292345c1293f832631c31276b510571d29584decaf021dc8fd8cee52ad8dce9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, payment levels for California, January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "locator": "Recipient payment levels, code A, OS code A",
+          "quote": "| A | A | Aged | 1029.00 | 239.94 |",
+          "quote_sha256": "79b220b6d85a9ec5373e842116215ecdf18e9052a7a1f749e466cf0eedd888d4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $160.72 was an old amount. SSA lists $239.94."
       },
-      "title": "CA SSI state supplement, individual (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $239.94 (aged/disabled individual, independent living, Jan 2026). Quote: \"The following charts display the coding and monthly payment levels for California effective January 1, 2026: ... | A | A | Aged | 994.00 | 239.94 | 1233.94 | ... | Disabled | 994.00 | 239.94 | 1233.94 |\" (https://secure.ssa.gov/poms.nsf/lnx/0501415058). Value left as loaded until Graham decides."
+      "title": "California SSI State supplement, aged or disabled individual living independently",
+      "notes": "Aged or disabled, own home with cooking facilities. A blind person gets $324.32. The amount is the same in January 2025, 2026 and 2027. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

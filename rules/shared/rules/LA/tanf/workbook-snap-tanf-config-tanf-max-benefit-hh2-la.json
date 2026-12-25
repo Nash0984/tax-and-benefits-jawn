@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 16900,
+      "value": 37600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 31, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Louisiana Department of Health, FITAP Benefits",
           "role": "sets",
-          "url": "https://ldh.la.gov/page/fitap"
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "FITAP Benefits",
+          "quote": "| Household Members | Benefit Amount | ... | 2 | $376 |",
+          "quote_sha256": "d175d22573187faa43990cc6c7863ec3947e26413c4b11da65270af472ea5907",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Economic Stability Policy B-641-1-1-FITAP, Flat Grant Amount",
+          "role": "explains",
+          "url": "https://public.powerdms.com/LADCFS/documents/398921",
+          "locator": "B-641-1-1-FITAP",
+          "quote": "Number of Persons Flat Grant Amount ... 2 $376",
+          "quote_sha256": "175c82e2524fce7052da7637a24005953dea34cad58622e15f405908cc2a3c78",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no current Louisiana table. The flat grant for 2 is $376."
       },
       "title": "Louisiana TANF maximum benefit, household of 2",
-      "notes": "Louisiana does not use Broad-Based Cat-El (standard 130% FPL). DCFS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $376 flat grant (eff. Jan 1, 2022). Quote: \"FITAP Benefits Household Members | Benefit Amount ... 2 | $376\" (https://ldh.la.gov/page/fitap). Value left as loaded until Graham decides."
+      "notes": "In effect since January 1, 2022, and still on the agency page read December 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

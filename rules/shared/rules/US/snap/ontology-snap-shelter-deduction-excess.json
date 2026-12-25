@@ -4,36 +4,38 @@
   "former_ids": [
     "ontology.snap_shelter_deduction_excess"
   ],
-  "title": "Excess shelter costs above 50 percent of the household's adjusted income after all other deductions are allowed as a deduction, capped at $744 per month for households without elderly or disabled memb",
-  "statement": "Excess shelter costs above 50 percent of the household's adjusted income after all other deductions are allowed as a deduction, capped at $744 per month for households without elderly or disabled memb",
+  "title": "SNAP excess shelter deduction: shelter costs over half of adjusted income, up to the cap unless a member is elderly or disabled",
+  "statement": "SNAP excess shelter deduction: shelter costs over half of adjusted income, up to the cap unless a member is elderly or disabled",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "adjusted_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "elderly_or_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "shelter_costs",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "shelter_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -101,7 +103,7 @@
                         }
                       ]
                     },
-                    744
+                    74400
                   ]
                 }
               ]
@@ -111,25 +113,123 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(d)(6)(ii)",
+          "citation": "USDA FNS, SNAP FY 2026 Maximum Allotments and Deductions",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(ii)",
-          "quote": "(ii) Excess shelter deduction. Monthly shelter expenses in excess of 50 percent of the household's income after all other deductions in paragraphs (d)(1) through (d)(5) of this section have been allowed. If the household does not contain an elderly or disabled member, as defined in Sec. 271.2 of this chapter, the shelter deduction cannot exceed the maximum shelter deduction limit established for the area.",
-          "quote_sha256": "0de76705cd7adf07a751774d1f43a2ab437db874d27dea6432976f1c0c7b5008"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf",
+          "locator": "Maximum excess shelter deduction, 48 States and DC: $744",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amount was 100 times too small. The cap rose to $769 on October 1, 2026."
       },
-      "title": "Excess shelter costs above 50 percent of the household's adjusted income after all other deductions are allowed as a deduction, capped at $744 per month for households without elderly or disabled memb",
-      "notes": "Excess shelter costs above 50 percent of the household's adjusted income after all other deductions are allowed as a deduction, capped at $744 per month for households without elderly or disabled members Decides: snap_shelter_deduction. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "SNAP excess shelter deduction: shelter costs over half of adjusted income, up to the cap unless a member is elderly or disabled",
+      "notes": "Workbook source file: baseRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "elderly_or_disabled"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "shelter_costs"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_income"
+                            },
+                            0.5
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "shelter_deduction"
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "shelter_costs"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_income"
+                            },
+                            0.5
+                          ]
+                        }
+                      ]
+                    },
+                    76900
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "locator": "Maximum excess shelter deduction, 48 States and DC: $769",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amount was 100 times too small. The cap rose to $769 on October 1, 2026."
+      },
+      "title": "SNAP excess shelter deduction: shelter costs over half of adjusted income, up to the cap unless a member is elderly or disabled",
+      "notes": "Workbook source file: baseRules.ts."
     }
   ],
   "origin": [

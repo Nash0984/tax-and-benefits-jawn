@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "none",
   "versions": [
@@ -21,7 +22,9 @@
       "value": {
         "hours": 80,
         "seasonal_lookback_months": 6,
-        "flsa_section": 6
+        "flsa_section": 6,
+        "education_credit_hours_weekly_multiplier": 3,
+        "education_weekly_hours_monthly_multiplier": 4.33
       },
       "legal_basis": [
         {
@@ -30,20 +33,26 @@
           "url": "https://www.ecfr.gov/current/title-42/section-435.552",
           "quote": "(6) The individual has a monthly income that is not less than the applicable minimum wage requirement under section 6 of the Fair Labor Standards Act of 1938 (29 U.S.C. 206(a)(1)(C)), multiplied by 80 hours. (7) The individual had an average monthly income over the preceding 6 months that is not less than the applicable minimum wage requirement under 29 U.S.C. 206(a)(1)(C) multiplied by 80 hours, and is a seasonal worker...",
           "quote_sha256": "e236941cff742221e843d280dd3b99aff3814e26f971f32aadd85852f4b53695"
+        },
+        {
+          "citation": "42 CFR 435.552(d)(1)-(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552",
+          "quote": "(d) Less than half-time enrollment in an educational program. If an applicable individual is enrolled in an educational program for less than half-time as determined by the school, the educational program hours shall be the following: (1) For educational programs that use credit hours: (i) Multiply the number of each one credit hour of instruction by 3 to get the total of education hours in a week. (ii) Multiply the weekly total as determined under paragraph (d)(1)(i) of this section by 4.33 weeks to get total hours in a 1-month period. (2) For educational programs that do not use credit hours, the hours spent attending class and participating in educational activities will count towards meeting this requirement.",
+          "quote_sha256": "b428ce8ddba07babc5b111a61a5bd4a46747cbf07047e816351da2300c16821b"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Replit Agent: verified against current eCFR 42 CFR 435.552 on 2026-12-22",
+        "verified_at": "2026-12-22"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-22",
+        "reason": "Added the federal education-hour conversion factors from 42 CFR 435.552(d) for use in the shared calculation."
       },
       "title": "Hours needed each month",
-      "notes": "Unit in the source: hours_per_month. Verification status in the source: verified."
+      "notes": "The 80-hour threshold and six-month seasonal lookback implement 42 CFR 435.552(a). For less-than-half-time credit-hour education, §435.552(d)(1) converts credit hours to weekly hours using 3 and to monthly hours using 4.33; non-credit programs count actual class and educational-activity hours under §435.552(d)(2)."
     }
   ],
   "origin": [

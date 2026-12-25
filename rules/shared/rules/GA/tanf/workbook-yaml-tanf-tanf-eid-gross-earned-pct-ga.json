@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "GA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 33,
       "legal_basis": [
         {
-          "citation": "GA Rules & Regulations Subject 290-2-28; 45 CFR Sec. 260.30",
+          "citation": "Georgia TANF State Plan, effective January 1, 2026",
           "role": "sets",
-          "url": "https://dfcs.georgia.gov/document/document/georgias-tanf-state-plan-renewal-fy2026pdf/download"
+          "url": "https://dfcs.georgia.gov/document/document/georgias-tanf-state-plan-renewal-fy2026pdf/download",
+          "locator": "Income",
+          "quote": "These deductions were replaced with a standard deduction of $250 for earned income for each employed individual in the assistance unit.",
+          "quote_sha256": "59de505013052bec747241c74f771fe942ef8e6b9691f690dd9f62acd7c520e0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Georgia replaced the $90 and the $30 plus one-third deductions in February 2017 with a flat $250 a month for each employed person, so no percent of earnings is disregarded. No rule in the repository holds the $250 deduction yet."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Georgia WORKS TANF State Plan - $90 work expense + $30 + 1/3 remainder; 33% approximates 1/3-of-remainder dominant component. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $250 standard work deduction per employed person; $30 + 1/3 replaced in February 2017. Quote: \"Effective February 2017, with the implementation of the aforementioned new eligibility system called Georgia Gateway, a new standard deduction replaced the $90 standard work deduction and the $30 + 1/3 deduction for earned income. These deductions were replaced with a standard deduction of $250 for \" (https://dfcs.georgia.gov/document/document/georgias-tanf-state-plan-renewal-fy2026pdf/download). Value left as loaded until Graham decides."
+      "notes": "Source publication: Georgia WORKS TANF State Plan - $90 work expense + $30 + 1/3 remainder; 33% approximates 1/3-of-remainder dominant component. Status in the source: approved. Retired 2026-12-25: Georgia replaced the $90 and the $30 plus one-third deductions in February 2017 with a flat $250 a month for each employed person, so no percent of earnings is disregarded. No rule in the repository holds the $250 deduction yet."
     }
   ],
   "origin": [

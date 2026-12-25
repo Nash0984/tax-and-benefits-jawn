@@ -1,0 +1,271 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-coverage-group-work-screen.pa",
+  "title": "Pennsylvania Medical Assistance MAGI group income screen with adult-group community engagement",
+  "statement": "This partial screen checks whether a supplied Medical Assistance MAGI coverage group fits, whether household income is within that group's supplied MAGI standard, and—only for the adult expansion group from January 1, 2027—whether Pennsylvania's community-engagement requirement is met.",
+  "program": "medicaid",
+  "jurisdiction": "PA",
+  "kind": "gate",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    { "fact": "medicaid_coverage_group", "unit": "code", "description": "One of adult_expansion, infants_under_1, children_1_to_5, children_6_to_18, pregnant, or parents_caretaker; other groups are outside this screen." },
+    { "fact": "medicaid_selected_group_fits", "unit": "bool", "description": "Agency- or caller-established fit for the selected coverage group, excluding its income test." },
+    { "fact": "group_has_highest_income_standard", "unit": "bool", "description": "Whether this is the highest MAGI standard the person could fit, for the required five-point disregard." },
+    { "fact": "income_standard_percent_fpl", "unit": "percent", "description": "Pennsylvania MAGI group standard; the selected value must match the dated state threshold record." },
+    { "fact": "household_size", "unit": "count" },
+    { "fact": "magi_income", "unit": "cents" },
+    { "fact": "x_is_pregnant", "unit": "bool" },
+    { "fact": "x_children_expected_to_deliver", "unit": "count" },
+    { "fact": "lives_in_alaska", "unit": "bool" },
+    { "fact": "lives_in_hawaii", "unit": "bool" },
+    { "fact": "age", "unit": "count" },
+    { "fact": "medicaid_pa_work_req_exempt", "unit": "bool" },
+    { "fact": "work_hours_monthly", "unit": "count" },
+    { "fact": "community_service_hours_monthly", "unit": "count" },
+    { "fact": "work_program_hours_monthly", "unit": "count" },
+    { "fact": "education_enrolled_half_time", "unit": "bool" },
+    { "fact": "education_uses_credit_hours", "unit": "bool" },
+    { "fact": "education_credit_hours", "unit": "count" },
+    { "fact": "education_activity_hours_monthly", "unit": "count" },
+    { "fact": "is_seasonal_worker", "unit": "bool" },
+    { "fact": "magi_income_monthly_history_cents", "unit": "cents" }
+  ],
+  "versions": [
+    {
+      "effective": { "from": "2026-01-13", "to": "2026-12-31" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "op": "or", "args": [
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "adult_expansion"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "infants_under_1"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_1_to_5"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_6_to_18"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "pregnant"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "parents_caretaker"] }
+            ] },
+            { "fact": "medicaid_selected_group_fits" },
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "income_standard_percent_fpl" },
+                { "op": "if", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "infants_under_1"] },
+                  { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_infants_under_1" },
+                  { "op": "if", "args": [
+                    { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_1_to_5"] },
+                    { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_children_1_to_5" },
+                    { "op": "if", "args": [
+                      { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_6_to_18"] },
+                      { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_children_6_to_18" },
+                      { "op": "if", "args": [
+                        { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "pregnant"] },
+                        { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_pregnant_women" },
+                        { "op": "if", "args": [
+                          { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "parents_caretaker"] },
+                          { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_parents_and_caretaker_relatives" },
+                          { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_adult_group" }
+                        ] }
+                      ] }
+                    ] }
+                  ] }
+                ] }
+              ]
+            },
+            { "ref": "medicaid.magi-income-at-or-under-standard" }
+          ]
+        }
+      },
+      "legal_basis": [
+        { "citation": "42 CFR 435.603(d)(1), (d)(4), and (h)(1)", "role": "sets", "url": "https://www.ecfr.gov/current/title-42/section-435.603" },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, Pennsylvania row (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Pennsylvania row"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official eCFR and CMS eligibility-levels page checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Connect selected-group MAGI income screening to the shared dated Medicaid decision path without claiming complete eligibility." },
+      "title": "Pennsylvania Medical Assistance MAGI group income screen"
+    },
+    {
+      "effective": { "from": "2027-01-01" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "op": "or", "args": [
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "adult_expansion"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "infants_under_1"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_1_to_5"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_6_to_18"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "pregnant"] },
+              { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "parents_caretaker"] }
+            ] },
+            { "fact": "medicaid_selected_group_fits" },
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "income_standard_percent_fpl" },
+                { "op": "if", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "infants_under_1"] },
+                  { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_infants_under_1" },
+                  { "op": "if", "args": [
+                    { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_1_to_5"] },
+                    { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_children_1_to_5" },
+                    { "op": "if", "args": [
+                      { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "children_6_to_18"] },
+                      { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_children_6_to_18" },
+                      { "op": "if", "args": [
+                        { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "pregnant"] },
+                        { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_pregnant_women" },
+                        { "op": "if", "args": [
+                          { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "parents_caretaker"] },
+                          { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_parents_and_caretaker_relatives" },
+                          { "field": { "ref": "medicaid.magi-income-standards.pa" }, "key": "medicaid_adult_group" }
+                        ] }
+                      ] }
+                    ] }
+                  ] }
+                ] }
+              ]
+            },
+            { "ref": "medicaid.magi-income-at-or-under-standard" },
+            {
+              "op": "if",
+              "args": [
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "adult_expansion"] },
+                { "ref": "ontology.pa-medicaid-work-req-4001" },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        { "citation": "42 CFR 435.603(d)(1), (d)(4), and (h)(1)", "role": "sets", "url": "https://www.ecfr.gov/current/title-42/section-435.603" },
+        { "citation": "42 CFR 435.552; Social Security Act §1902(xx), added by Pub. L. 119-21 §71119", "role": "implements", "url": "https://www.ecfr.gov/current/title-42/section-435.552" },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, Pennsylvania row (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Pennsylvania row"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official eCFR, CMS, and Pennsylvania DHS sources checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Apply Pennsylvania's community-engagement rule only after the selected MAGI group is identified as adult_expansion." },
+      "title": "Pennsylvania Medical Assistance group screen with adult-group community engagement"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania children pathway does not require adult-group work facts",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "children_1_to_5", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 157,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania adult expansion pathway fails when the work condition is unmet",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "adult_expansion", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 133,
+        "household_size": 1, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false,
+        "age": 30, "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0, "community_service_hours_monthly": 0, "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false, "education_uses_credit_hours": false,
+        "education_credit_hours": 0, "education_activity_hours_monthly": 0,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0], "is_seasonal_worker": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania adult expansion pathway passes at 80 qualifying hours",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "adult_expansion", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 133,
+        "household_size": 1, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false,
+        "age": 30, "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 80, "community_service_hours_monthly": 0, "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false, "education_uses_credit_hours": false,
+        "education_credit_hours": 0, "education_activity_hours_monthly": 0,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0], "is_seasonal_worker": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania uses the recorded infant MAGI standard",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "infants_under_1", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "income_standard_percent_fpl": 215,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania uses the recorded older-child MAGI standard",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "children_6_to_18", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "income_standard_percent_fpl": 133,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania uses the recorded pregnant-group MAGI standard",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "pregnant", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "income_standard_percent_fpl": 215,
+        "household_size": 1, "magi_income": 0, "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania uses the recorded parent and caretaker MAGI standard",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "income_standard_percent_fpl": 33,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania does not apply community engagement before January 2027",
+      "on": "2026-12-31",
+      "facts": {
+        "medicaid_coverage_group": "adult_expansion", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 133,
+        "household_size": 1, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    { "repository": "eCFR", "path": "42 CFR 435.603 and 435.552" },
+    { "repository": "Centers for Medicare & Medicaid Services", "path": "Medicaid, CHIP & Basic Health Program Eligibility Levels" },
+    { "repository": "Pennsylvania Department of Human Services", "path": "FAQ: Medicaid Changes" }
+  ]
+}

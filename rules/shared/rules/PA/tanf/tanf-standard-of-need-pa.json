@@ -1,0 +1,635 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.pa",
+  "title": "Pennsylvania TANF standard of need",
+  "statement": "The monthly standard of need in cents for a budget group in a county, from the schedule for the county and the number of people in the budget group; each person over 6 adds $121. A new applicant must have income under it, after the $90 work deduction, to get the 50 percent earned income disregard (55 Pa. Code 183.94(2)). `pennsylvania_county` is the county name in lower case with no spaces or punctuation (philadelphia, mckean, northumberland).",
+  "program": "tanf",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "pennsylvania_county",
+      "unit": "code"
+    },
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "1990-02-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "tanf.allowance-schedule.pa"
+                },
+                1
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        1
+                      ]
+                    },
+                    31300,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            2
+                          ]
+                        },
+                        48100,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                3
+                              ]
+                            },
+                            61400,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                74900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    88500,
+                                    {
+                                      "op": "add",
+                                      "args": [
+                                        100100,
+                                        {
+                                          "op": "mul",
+                                          "args": [
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                6
+                                              ]
+                                            },
+                                            12100
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "tanf.allowance-schedule.pa"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            1
+                          ]
+                        },
+                        29800,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                2
+                              ]
+                            },
+                            46100,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    3
+                                  ]
+                                },
+                                58700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        4
+                                      ]
+                                    },
+                                    72400,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            5
+                                          ]
+                                        },
+                                        85900,
+                                        {
+                                          "op": "add",
+                                          "args": [
+                                            97600,
+                                            {
+                                              "op": "mul",
+                                              "args": [
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    6
+                                                  ]
+                                                },
+                                                12100
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "tanf.allowance-schedule.pa"
+                        },
+                        3
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            1
+                          ]
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                1
+                              ]
+                            },
+                            28400,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    2
+                                  ]
+                                },
+                                44400,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        3
+                                      ]
+                                    },
+                                    57300,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            4
+                                          ]
+                                        },
+                                        69800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                5
+                                              ]
+                                            },
+                                            82900,
+                                            {
+                                              "op": "add",
+                                              "args": [
+                                                94300,
+                                                {
+                                                  "op": "mul",
+                                                  "args": [
+                                                    {
+                                                      "op": "sub",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    12100
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "ref": "tanf.allowance-schedule.pa"
+                            },
+                            4
+                          ]
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "ge",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                1
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                25300,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    40600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        53200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            66200,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                79100,
+                                                {
+                                                  "op": "add",
+                                                  "args": [
+                                                    89400,
+                                                    {
+                                                      "op": "mul",
+                                                      "args": [
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            6
+                                                          ]
+                                                        },
+                                                        12100
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Chapter 183, Appendix B, Table 1, Standard of Need, schedule 4 (read 2026-12-12 on the official site through a fetch tool; the site runs table cells together)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter183/chap183toc.html",
+          "locator": "Appendix B, Table 1, Schedule 4",
+          "quote": "4$253$406$532$662$791$894$121Armstrong Bedford CambriaClarionClearfieldFayetteForestFultonGreeneHuntingdon Jefferson JuniataNorthumberland Schuylkill Somerset",
+          "quote_sha256": "7f45b069b46832c16fd27358aaf1cdd88d49fe4d26200e842e408e46503f2074",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS Cash Assistance Handbook ch. 168, Appendix A (issued 2001-01-30, reviewed 2025-05-21), http://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_A.htm (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "locator": "title",
+          "quote": "Appendix A: Standard of Need",
+          "quote_sha256": "ab96a86be825c15da201a4b14bccee346359fcd8a391fa921c9100877761a624",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS Cash Assistance Handbook ch. 168, Appendix A, Group 1",
+          "role": "sets",
+          "locator": "Group 1, persons 1 to 6 and each additional person",
+          "quote": "| $313 | $481 | $614 | $749 | $885 | $1,001 | $121 |",
+          "quote_sha256": "6548a5d6ab4a473880d2509c3aa7514492194a6f55ae19bbebccf1aeebc82851",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS Cash Assistance Handbook ch. 168, Appendix A, Group 2",
+          "role": "sets",
+          "locator": "Group 2, persons 1 to 6 and each additional person",
+          "quote": "| $298 | $461 | $587 | $724 | $859 | $976 | $121 |",
+          "quote_sha256": "8c0ae86d9c38ecbb1bf8831210bef6a988288ff6b5a4fc3c5f67ddf6682687d9",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS Cash Assistance Handbook ch. 168, Appendix A, Group 3",
+          "role": "sets",
+          "locator": "Group 3, persons 1 to 6 and each additional person",
+          "quote": "| $284 | $444 | $573 | $698 | $829 | $943 | $121 |",
+          "quote_sha256": "6d6330dafde86bb174a344265c5fbb528d36895ff709fe1ba923fb607c507ee2",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS Cash Assistance Handbook ch. 168, Appendix A, Group 4",
+          "role": "sets",
+          "locator": "Group 4, persons 1 to 6 and each additional person",
+          "quote": "| $253 | $406 | $532 | $662 | $791 | $894 | $121 |",
+          "quote_sha256": "35216ca36deb7fa5320970559bd83b5626ae96f21240f76ed83b3752e8440f3b",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Pa. Code Appendix B Table 1; the Pa. Code page showed only schedule 4 legibly ($253 $406 $532 $662 $791 $894 $121), and every figure was checked against Table 2 (185 percent of the standard of need), which came through in full. Special need allowances are added to it for a budget group that has them."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Philadelphia, 3 people: $587",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "philadelphia",
+        "tanf_budget_group_size": 3
+      },
+      "expect": 58700
+    },
+    {
+      "name": "Philadelphia, 7 people: $976 + $121 = $1,097",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "philadelphia",
+        "tanf_budget_group_size": 7
+      },
+      "expect": 109700
+    },
+    {
+      "name": "Lancaster, 2 people: $481",
+      "on": "2026-12-31",
+      "facts": {
+        "pennsylvania_county": "lancaster",
+        "tanf_budget_group_size": 2
+      },
+      "expect": 48100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

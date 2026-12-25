@@ -1,15 +1,19 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseJurisdictionTree } from '../src/rules/shared/jurisdictionTree.js';
 
 // Source transfer only. The application never invokes Git or downloads policy.
-const [source, revision, jurisdictionSource, jurisdictionRevision] = process.argv.slice(2);
-if (!source || !/^[a-f0-9]{40}$/.test(revision ?? '') || !jurisdictionSource
-  || !/^[a-f0-9]{40}$/.test(jurisdictionRevision ?? '')) {
-  throw new Error('Usage: node scripts/import-shared-rules.js RULES_SOURCE FULL_COMMIT JURISDICTION_SOURCE FULL_COMMIT');
+// With --replace, the installed release is replaced. Records that exist only in this
+// application are kept, and the installed jurisdiction hierarchy is kept unchanged.
+const replace = process.argv[2] === '--replace';
+const [source, revision, jurisdictionSource, jurisdictionRevision] = process.argv.slice(replace ? 3 : 2);
+if (!source || !/^[a-f0-9]{40}$/.test(revision ?? '') || (!replace
+  && (!jurisdictionSource || !/^[a-f0-9]{40}$/.test(jurisdictionRevision ?? '')))) {
+  throw new Error('Usage: node scripts/import-shared-rules.js RULES_SOURCE FULL_COMMIT JURISDICTION_SOURCE FULL_COMMIT\n'
+    + '   or: node scripts/import-shared-rules.js --replace RULES_SOURCE FULL_COMMIT');
 }
 function assertCheckout(root, expectedRepositories, expectedRevision) {
   const accepted = [].concat(expectedRepositories);
@@ -24,12 +28,20 @@ function assertCheckout(root, expectedRepositories, expectedRevision) {
 const root = resolve(source);
 // The rules repository was renamed from benefit-and-tax-rules; a clone made before the rename keeps the old address.
 assertCheckout(root, ['Nash0984/rules-jawn', 'Nash0984/benefit-and-tax-rules'], revision);
-const jurisdictionRoot = resolve(jurisdictionSource);
-assertCheckout(jurisdictionRoot, 'Nash0984/qc_platform', jurisdictionRevision);
-const jurisdictionText = readFileSync(join(jurisdictionRoot, 'reference_data/jurisdictions.json'), 'utf8');
-const jurisdictionTree = parseJurisdictionTree(jurisdictionText);
 const destination = fileURLToPath(new URL('../rules/shared/', import.meta.url));
-if (existsSync(destination)) throw new Error('A release is already installed. Review a release replacement explicitly.');
+const installed = (path) => readFileSync(join(destination, path), 'utf8');
+let jurisdictionText;
+let jurisdictionLock;
+if (replace) {
+  jurisdictionText = installed('jurisdictions.json');
+  jurisdictionLock = JSON.parse(installed('release-lock.json')).jurisdictionSource;
+} else {
+  const jurisdictionRoot = resolve(jurisdictionSource);
+  assertCheckout(jurisdictionRoot, 'Nash0984/qc_platform', jurisdictionRevision);
+  jurisdictionText = readFileSync(join(jurisdictionRoot, 'reference_data/jurisdictions.json'), 'utf8');
+  if (existsSync(destination)) throw new Error('A release is already installed. Use --replace to replace it.');
+}
+const jurisdictionTree = parseJurisdictionTree(jurisdictionText);
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((item) => {
@@ -49,29 +61,42 @@ const entries = files(join(root, 'rules')).sort().map((path) => {
   }
   return { path: relative(root, path).replaceAll('\\', '/'), text, record };
 });
+// Records that exist only here: those with their own source entry, and the four
+// Pennsylvania programs compiled locally from official state sources.
+const upstream = new Set(entries.map(({ path }) => path));
+const kept = replace ? JSON.parse(installed('manifest.json')).records
+  .filter((entry) => !upstream.has(entry.path) && (entry.source !== undefined
+    || entry.jurisdiction === 'PA' && ['pace', 'ptrr', 'spbp', 'crdp'].includes(entry.program)))
+  .map((entry) => ({ entry, text: installed(entry.path) })) : [];
+for (const { entry, text } of kept) {
+  if (hash(text) !== entry.sha256) throw new Error(`A kept record changed after installation: ${entry.path}`);
+}
 const manifest = {
   format: 'jawn-shared-rule-release/1',
   repository: 'Nash0984/rules-jawn',
   revision,
-  records: entries.map(({ path, text, record }) => ({
+  records: [...entries.map(({ path, text, record }) => ({
     path, sha256: hash(text), id: record.id, program: record.program,
     jurisdiction: record.jurisdiction, versions: record.versions.length,
-  })),
+  })), ...kept.map(({ entry }) => entry)].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
 };
 const text = `${JSON.stringify(manifest, null, 2)}\n`;
-for (const entry of entries) {
+if (replace) rmSync(join(destination, 'rules'), { recursive: true });
+for (const entry of [...entries, ...kept.map(({ entry: { path }, text }) => ({ path, text }))]) {
   const path = join(destination, entry.path);
   mkdirSync(resolve(path, '..'), { recursive: true });
   writeFileSync(path, entry.text, { flag: 'wx' });
 }
-writeFileSync(join(destination, 'jurisdictions.json'), jurisdictionText, { flag: 'wx' });
-writeFileSync(join(destination, 'manifest.json'), text, { flag: 'wx' });
+const flag = replace ? 'w' : 'wx';
+if (!replace) writeFileSync(join(destination, 'jurisdictions.json'), jurisdictionText, { flag });
+writeFileSync(join(destination, 'manifest.json'), text, { flag });
 writeFileSync(join(destination, 'release-lock.json'), `${JSON.stringify({
   repository: manifest.repository, revision, manifestSha256: hash(text),
-  jurisdictionSource: {
+  jurisdictionSource: jurisdictionLock ?? {
     repository: 'Nash0984/qc_platform', revision: jurisdictionRevision,
     path: 'reference_data/jurisdictions.json', sha256: hash(jurisdictionText),
   },
-}, null, 2)}\n`, { flag: 'wx' });
-console.log(JSON.stringify({ records: entries.length, versions: entries.reduce((n, { record }) => n + record.versions.length, 0),
+}, null, 2)}\n`, { flag });
+console.log(JSON.stringify({ records: manifest.records.length, kept: kept.length,
+  versions: manifest.records.reduce((n, entry) => n + entry.versions, 0),
   revision, manifestSha256: hash(text) }));

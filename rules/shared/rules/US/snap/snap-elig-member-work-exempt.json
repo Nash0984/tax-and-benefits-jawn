@@ -10,38 +10,131 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "m.age_16_17_not_head_or_in_school",
-      "unit": "see facts.json"
+      "fact": "m.federal_minimum_wage_cents_per_hour",
+      "unit": "cents"
     },
     {
-      "fact": "m.bona_fide_student_half_time",
-      "unit": "see facts.json"
+      "fact": "m.age",
+      "unit": "count"
     },
     {
-      "fact": "m.cares_for_child_under_6_or_incapacitated_person",
-      "unit": "see facts.json"
+      "fact": "m.alaska_designated_area_subsistence_hours_weekly_average",
+      "unit": "count"
     },
     {
-      "fact": "m.complying_with_tanf_or_ui_work_registration",
-      "unit": "see facts.json"
+      "fact": "m.applied_for_unemployment_compensation",
+      "unit": "bool"
     },
     {
-      "fact": "m.in_drug_alcohol_treatment",
-      "unit": "see facts.json"
+      "fact": "m.cares_for_dependent_child",
+      "unit": "bool"
     },
     {
-      "fact": "m.works_30_hours_or_equivalent",
-      "unit": "see facts.json"
+      "fact": "m.cares_for_incapacitated_person",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.child_turned_6_during_current_certification_period",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.complying_with_title_iv_work_requirement",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.complying_with_unemployment_compensation_application_work_requirements",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.is_higher_education_student",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.enrolled_half_time_in_recognized_school_training_program_or_institution",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.on_normal_vacation_or_recess_from_half_time_school_or_training_program",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.has_employer_or_crew_chief_agreement_to_start_work_within_30_days",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.is_head_of_household",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.meets_snap_higher_education_student_eligibility",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.migrant_or_seasonal_farm_worker",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.next_scheduled_recertification_occurred_after_age_birthday",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.next_scheduled_recertification_occurred_after_child_turns_6",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.physically_mentally_fit",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.receives_unemployment_compensation",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.resides_in_designated_alaska_subsistence_area",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.subject_to_title_iv_work_requirement",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.turns_16_during_current_certification_period",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.turns_18_during_current_certification_period",
+      "unit": "bool"
+    },
+    {
+      "fact": "m.employment_or_self_employment_weekly_earnings_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "m.employment_or_self_employment_hours_weekly",
+      "unit": "count"
+    },
+    {
+      "fact": "m.youngest_dependent_child_in_member_care_age",
+      "unit": "count"
+    },
+    {
+      "fact": "m.was_exempt_under_age_16_17_clause_before_turning_18",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2016-12-22"
+        "from": "2002-08-19"
       },
       "status": "active",
       "logic": {
@@ -49,32 +142,352 @@
           "op": "or",
           "args": [
             {
-              "fact": "m.complying_with_tanf_or_ui_work_registration"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "m.age"
+                },
+                16
+              ]
             },
             {
-              "fact": "m.cares_for_child_under_6_or_incapacitated_person"
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "m.age"
+                },
+                60
+              ]
             },
             {
-              "fact": "m.bona_fide_student_half_time"
+              "op": "not",
+              "args": [
+                {
+                  "fact": "m.physically_mentally_fit"
+                }
+              ]
             },
             {
-              "fact": "m.in_drug_alcohol_treatment"
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "m.age"
+                    },
+                    16
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "m.age"
+                    },
+                    18
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "m.is_head_of_household"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "m.enrolled_half_time_in_recognized_school_training_program_or_institution"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "m.age"
+                            },
+                            16
+                          ]
+                        },
+                        {
+                          "fact": "m.turns_16_during_current_certification_period"
+                        },
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "m.next_scheduled_recertification_occurred_after_age_birthday"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "m.works_30_hours_or_equivalent"
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "m.age"
+                    },
+                    18
+                  ]
+                },
+                {
+                  "fact": "m.turns_18_during_current_certification_period"
+                },
+                {
+                  "fact": "m.was_exempt_under_age_16_17_clause_before_turning_18"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "m.next_scheduled_recertification_occurred_after_age_birthday"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "m.age_16_17_not_head_or_in_school"
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.subject_to_title_iv_work_requirement"
+                },
+                {
+                  "fact": "m.complying_with_title_iv_work_requirement"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.cares_for_dependent_child"
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "m.youngest_dependent_child_in_member_care_age"
+                        },
+                        6
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "m.child_turned_6_during_current_certification_period"
+                        },
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "m.next_scheduled_recertification_occurred_after_child_turns_6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "m.cares_for_incapacitated_person"
+            },
+            {
+              "fact": "m.receives_unemployment_compensation"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.applied_for_unemployment_compensation"
+                },
+                {
+                  "fact": "m.complying_with_unemployment_compensation_application_work_requirements"
+                }
+              ]
+            },
+            {
+              "fact": "m.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program"
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "m.employment_or_self_employment_hours_weekly"
+                },
+                30
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "m.employment_or_self_employment_weekly_earnings_cents"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "m.federal_minimum_wage_cents_per_hour"
+                    },
+                    30
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.migrant_or_seasonal_farm_worker"
+                },
+                {
+                  "fact": "m.has_employer_or_crew_chief_agreement_to_start_work_within_30_days"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.resides_in_designated_alaska_subsistence_area"
+                },
+                {
+              "op": "ge",
+                  "args": [
+                    {
+                      "fact": "m.alaska_designated_area_subsistence_hours_weekly_average"
+                    },
+                    30
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "m.enrolled_half_time_in_recognized_school_training_program_or_institution"
+                    },
+                    {
+                      "fact": "m.on_normal_vacation_or_recess_from_half_time_school_or_training_program"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "m.is_higher_education_student"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "m.meets_snap_higher_education_student_eligibility"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "7 U.S.C. 2015(d)(2)",
+          "citation": "7 CFR 273.7(b)(1)(i)",
           "role": "sets",
-          "quote": "shall be exempt from such requirements if he or she is",
-          "quote_sha256": "2c468d1d0f54e3e41f9962581fd12374970edd0a236a7ed2caee7d212284fd1b"
+          "quote": "A person younger than 16 years of age or a person 60 years of age or older. A person age 16 or 17 who is not the head of a household or who is attending school, or is enrolled in an employment training program, on at least a half-time basis, is also exempt."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(ii)",
+          "role": "sets",
+          "quote": "A person physically or mentally unfit for employment."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(iii)",
+          "role": "sets",
+          "quote": "A person subject to and complying with any work requirement under title IV of the Social Security Act."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(iv)",
+          "role": "sets",
+          "quote": "A parent or other household member responsible for the care of a dependent child under 6 or an incapacitated person."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(v)",
+          "role": "sets",
+          "quote": "A person receiving unemployment compensation. A person who has applied for, but is not yet receiving, unemployment compensation is also exempt if that person is complying with work requirements that are part of the Federal-State unemployment compensation application process."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(vi)",
+          "role": "sets",
+          "quote": "A regular participant in a drug addiction or alcoholic treatment and rehabilitation program."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(vii)",
+          "role": "sets",
+          "quote": "An employed or self-employed person working a minimum of 30 hours weekly or earning weekly wages at least equal to the Federal minimum wage multiplied by 30 hours."
+        },
+        {
+          "citation": "29 U.S.C. 206(a)(1)(C)",
+          "role": "sets",
+          "quote": "$7.25 an hour, beginning 24 months after that 60th day",
+          "url": "https://uscode.house.gov/us/usc/119-134/t29/s206/"
+        },
+        {
+          "citation": "Fair Minimum Wage Act of 2007, Pub. L. 110-28, § 8102",
+          "role": "sets",
+          "url": "https://www.dol.gov/newsroom/releases/esa/esa20090716"
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(vii)",
+          "role": "sets",
+          "quote": "This includes migrant and seasonal farm workers under contract or similar agreement with an employer or crew chief to begin employment within 30 days."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(vii); 7 CFR 274.10(a)(4)(iv)",
+          "role": "sets",
+          "quote": "For work registration purposes, a person residing in areas of Alaska designated in § 274.10(a)(4)(iv) of this chapter, who subsistence hunts and/or fishes a minimum of 30 hours weekly (averaged over the certification period) is considered exempt as self-employed."
+        },
+        {
+          "citation": "7 CFR 273.7(b)(1)(viii)",
+          "role": "sets",
+          "quote": "A student enrolled at least half-time in any recognized school, training program, or institution of higher education. Students enrolled at least half-time in an institution of higher education must meet the student eligibility requirements listed in § 273.5. A student will remain exempt during normal periods of class attendance, vacation, and recess."
+        },
+        {
+          "citation": "7 CFR 273.5(b)",
+          "role": "implements",
+          "quote": "To be eligible for the program, a student as defined in paragraph (a) of the section must meet at least one of the following criteria."
+        },
+        {
+          "citation": "67 FR 41603 (June 19, 2002), effective August 19, 2002",
+          "role": "implements",
+          "url": "https://www.federalregister.gov/documents/2002/06/19/02-15294/food-stamp-program-work-provisions-of-the-personal-responsibility-and-work-opportunity-reconciliation"
         },
         {
           "citation": "7 U.S.C. 2015",
@@ -82,25 +495,24 @@
           "role_detail": "establishes_requirement",
           "document_id": "usc-7-2015",
           "document_type": "statute",
-          "retrieved_at": "2026-10-11",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "retrieved_at": "2026-12-23",
+          "reviewed_by": "Replit Agent, checked current primary authority",
           "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
-          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2015&num=0&edition=prelim",
           "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Replit Agent, checked current eCFR text",
+        "verified_at": "2026-12-23"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Replit Agent",
+        "at": "2026-12-23",
+        "reason": "Added the current federal exemption pathways in 7 CFR 273.7(b)(1)."
       },
       "title": "Individual is exempt from the general work requirements",
-      "notes": "Start date: the earliest date proven by a stored source; see the citation. Statute exemptions (A)-(F) only. The additional exemptions in 7 CFR 273.7(b) are not yet modelled."
+      "notes": "The eight exemption paragraphs in 7 CFR 273.7(b)(1) are represented separately. A person who turns 16 during a certification period remains exempt until the next scheduled recertification; a person who turns 18 remains exempt until then only if previously exempt under the 16–17 clause. A caregiver whose dependent child turns 6 during a certification period remains exempt until the next scheduled recertification. Title IV applies only when the person is both subject to and complying with the requirement; a pending unemployment-compensation claim qualifies only while its application work requirements are met. Child care uses the age of a dependent child for whom this member is responsible and requires age under six; an incapacitated person is a separate path. The earnings test compares employment or self-employment weekly cents with 30 times the date-effective federal minimum wage. Migrant or seasonal farm work requires an agreement with an employer or crew chief to start within 30 days. The Alaska subsistence path requires residence in an area designated by 7 CFR 274.10(a)(4)(iv) and 30 weekly hours averaged over the certification period. A half-time higher-education student must separately meet 7 CFR 273.5. Students remain exempt during normal school vacations and recesses, but not after graduation, suspension, expulsion, dropping out, or below-half-time enrollment unless another exemption applies. This rule models paragraph (b)(1) exemptions, not the separate temporary waiver in 7 CFR 273.7(a)(6) for certain pending SSI applications. The 2002 final rule took effect August 19, 2002; current text checked in eCFR on 2026-12-23."
     }
   ],
   "origin": [

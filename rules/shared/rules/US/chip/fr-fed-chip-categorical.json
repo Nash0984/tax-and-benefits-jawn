@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-chip-categorical",
+  "former_ids": [
+    "fr_fed_chip_categorical"
+  ],
+  "title": "CHIP Categorical Eligibility — SNAP, Medicaid, or SSI Enrollment",
+  "statement": "Children already enrolled in SNAP, Medicaid, or SSI satisfy categorical eligibility for CHIP.",
+  "program": "chip",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaidEnrolled",
+      "unit": "bool"
+    },
+    {
+      "fact": "snapEnrolled",
+      "unit": "bool"
+    },
+    {
+      "fact": "ssiEnrolled",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "snapEnrolled"
+            },
+            {
+              "fact": "medicaidEnrolled"
+            },
+            {
+              "fact": "ssiEnrolled"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 457.310(b); 42 U.S.C. § 1397bb(b)(1)(C)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.310"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing CHIP categorical axiom fr_fed_chip_categorical from Nash0984/JAWNmono1 engine/z3/chipRules.ts."
+      },
+      "title": "CHIP Categorical Eligibility — SNAP, Medicaid, or SSI Enrollment"
+    }
+  ],
+  "tests": [
+    {
+      "name": "SNAP-enrolled household passes categorical check",
+      "on": "2026-03-01",
+      "facts": {
+        "snapEnrolled": true,
+        "medicaidEnrolled": false,
+        "ssiEnrolled": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Household without SNAP, Medicaid, or SSI fails categorical check",
+      "on": "2026-03-01",
+      "facts": {
+        "snapEnrolled": false,
+        "medicaidEnrolled": false,
+        "ssiEnrolled": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/chipRules.ts",
+      "locator": "CHIP_CATEGORICAL_RULE, id fr_fed_chip_categorical"
+    }
+  ]
+}

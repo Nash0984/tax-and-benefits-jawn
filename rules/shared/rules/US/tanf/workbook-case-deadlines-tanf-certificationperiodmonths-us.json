@@ -10,33 +10,48 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "months",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 12,
       "legal_basis": [
         {
-          "citation": "45 CFR Sec. 206.10(a)",
+          "citation": "45 CFR 206.10(a)(9)(iii)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-45/section-206.10"
+          "url": "https://www.ecfr.gov/current/title-45/section-206.10",
+          "locator": "206.10(a)(9)",
+          "quote": "For recipients of AFDC, all factors of eligibility will be redetermined at least every 6 months except in the case of monthly reporting cases or cases covered by an approved error-prone profiling system",
+          "quote_sha256": "a19df9e98c271952a92f9b8e4cfda55a71244e9a4a65cf98720550725d1f1237",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Reducing Bureaucracy and Burden for Family Assistance Programs, 91 FR 48268",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15567/reducing-bureaucracy-and-burden-for-family-assistance-programs",
+          "locator": "Section 205.10 discussion",
+          "quote": "AFDC no longer exists.",
+          "quote_sha256": "beca79de4d25e2e0f94de52afbd6ecea2fe545a248011a985ed539b487cddd55",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule sets a 12-month TANF certification. The only federal redetermination clock, in 45 CFR 206.10, is for the former AFDC program and says 6 months, and HHS says AFDC no longer exists. Each jurisdiction sets its own TANF certification period."
       },
       "title": "TANF: certificationPeriodMonths",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: AFDC: redetermination at least every 6 months; face-to-face once every 12 months. Quote: \"For recipients of AFDC, all factors of eligibility will be redetermined at least every 6 months except in the case of monthly reporting cases or cases covered by an approved error-prone profiling system ... Under the AFDC program, at least one face-to-face redetermination must be conducted in each c\" (https://www.ecfr.gov/current/title-45/section-206.10). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal rule sets a 12-month TANF certification. The only federal redetermination clock, in 45 CFR 206.10, is for the former AFDC program and says 6 months, and HHS says AFDC no longer exists. Each jurisdiction sets its own TANF certification period."
     }
   ],
   "origin": [

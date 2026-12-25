@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_il_ccdf_185fpl"
   ],
-  "title": "IL CCDF Income Test - 185% FPL @source-cited (89 Ill. Adm. Code Sec. 50.400)",
-  "statement": "IL CCDF Income Test - 185% FPL @source-cited (89 Ill. Adm. Code Sec. 50.400)",
+  "title": "IL CCAP (CCDF) Income Test at Initial Application - 225% FPL (CCAP Policy Manual 01.02.01)",
+  "statement": "IL CCAP (CCDF) Income Test at Initial Application - 225% FPL (CCAP Policy Manual 01.02.01)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "IL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                185,
+                225,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 50.400; IL IDHS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "citation": "IDHS CCAP Policy Manual 01.02.01, 2025-07-01",
           "role": "sets",
-          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+          "url": "https://www.dhs.state.il.us/page.aspx?item=173299",
+          "locator": "Policy Statement",
+          "quote": "Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).",
+          "quote_sha256": "125aa309575fe75d375cce8311a8bb0b47087784376d186659534c35c3cae6b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS CCAP Policy Manual 01.02.01, 2026-07-01",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/Page.aspx?item=178315",
+          "locator": "Policy Statement",
+          "quote": "Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).",
+          "quote_sha256": "125aa309575fe75d375cce8311a8bb0b47087784376d186659534c35c3cae6b8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 185% of the poverty level, which is only a priority group if funds run short. The limit at application is 225%."
       },
-      "title": "IL CCDF Income Test - 185% FPL @source-cited (89 Ill. Adm. Code Sec. 50.400)",
-      "notes": "Illinois Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. @source-cited - derived from 89 Ill. Adm. Code Sec. 50.400 and the IL IDHS CCDF State Plan FY2024-2025. Child Care Resource and Referral Agencies administer locally. Verify FY2026 schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 185 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $5,850/month for a family of 4 = 225% of the 2024 HHS guideline. Quote: \"The data in Table 1 is based on FY 2025-2027 State CCDF Plans submitted to the Office of Child Care in 2024. ... Table 1. Initial Income eligibility limit in dollars and as percentage of State Median Income (SMI) ... Illinois | 61% | $4,841 | 62% | $5,850 |\" (https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf). Value left as loaded until Graham decides."
+      "title": "IL CCAP (CCDF) Income Test at Initial Application - 225% FPL (CCAP Policy Manual 01.02.01)",
+      "notes": "Limit at first application, unchanged on July 1, 2026. The limit at redetermination is 275%. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 225% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 675000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 225% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 675001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

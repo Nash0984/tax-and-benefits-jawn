@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.ca",
+  "title": "CA State Income Tax Brackets (TY2025)",
+  "statement": "CA state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 1041200,
+          "rate": 1
+        },
+        {
+          "upTo": 2468400,
+          "rate": 2
+        },
+        {
+          "upTo": 3895900,
+          "rate": 4
+        },
+        {
+          "upTo": 5408100,
+          "rate": 6
+        },
+        {
+          "upTo": 6835000,
+          "rate": 8
+        },
+        {
+          "upTo": 34913700,
+          "rate": 9.3
+        },
+        {
+          "upTo": 41896100,
+          "rate": 10.3
+        },
+        {
+          "upTo": 69827400,
+          "rate": 11.3
+        },
+        {
+          "upTo": null,
+          "rate": 12.3
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code § 17041(a)(1); Cal. Rev. & Tax. Code § 17041(a)(2); Cal. Rev. & Tax. Code § 17041(a)(3)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 CA state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:CA"
+    }
+  ]
+}

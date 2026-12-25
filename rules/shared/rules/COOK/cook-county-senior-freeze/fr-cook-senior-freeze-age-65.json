@@ -9,12 +9,13 @@
   "program": "cook-county-senior-freeze",
   "jurisdiction": "COOK",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "applicantAge",
-      "unit": "see facts.json"
+      "fact": "age",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "applicantAge"
+              "fact": "age"
             },
             65
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
