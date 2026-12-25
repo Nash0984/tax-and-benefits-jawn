@@ -67,8 +67,10 @@ test('jurisdiction and program codes match regardless of casing', (t) => {
     program: 'snap',
     snapshots: pack.snapshots.map((snapshot) => ({ ...snapshot, stateCode: snapshot.stateCode.toLowerCase() })),
   };
-  const { rules } = service(t, 'md', lowercasePack);
-  assert.equal(rules.describe('2026-11-03').status, 'source_matched');
+  for (const [stateCode, sources] of [['MD', lowercasePack], ['md', pack], ['md', lowercasePack]]) {
+    const { rules } = service(t, stateCode, sources);
+    assert.equal(rules.describe('2026-11-03').status, 'source_matched');
+  }
 });
 
 test('loaded state sources are immutable and malformed or overlapping sources fail explicitly', (t) => {

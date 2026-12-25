@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const app = await startTestServer({ signedIn: false });
 const staff = await app.signIn('tester');
@@ -84,13 +85,7 @@ try {
     }
     return value.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 100; attempt += 1) {
-      if (await evaluate(expression)) return;
-      await delay(50);
-    }
-    throw new Error(`UI condition timed out: ${expression}`);
-  };
+  const wait = (expression) => waitForCondition(evaluate, expression);
   const selectThroughFilePicker = async (filePath) => {
     const target = await evaluate(`(() => {
       const trigger = document.querySelector('label[for="pay-stub-files"]')
@@ -309,5 +304,6 @@ try {
     browser.kill('SIGKILL');
     await exited;
   }
-  await Promise.all([rm(profile, { recursive: true, force: true }), app.close()]);
+  // Chromium's helper processes can still be writing here just after it exits, so removal is retried.
+  await Promise.all([rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }), app.close()]);
 }

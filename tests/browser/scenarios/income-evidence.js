@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const app = await startTestServer({ aiProviderAdapters: [{
   id: 'synthetic-evidence', displayName: 'Synthetic Evidence Reviewer',
@@ -70,8 +71,8 @@ try {
     return result.result?.value;
   };
   const wait = async (expression, attempts = 250) => {
-    for (let attempt = 0; attempt < attempts; attempt++) { if (await evaluate(expression)) return; await delay(50); }
-    throw new Error(`UI condition timed out: ${expression}\n${await evaluate('document.body.innerText')}`);
+    await waitForCondition(evaluate, expression, { attempts })
+      .catch(async (error) => { throw new Error(`${error.message}\n${await evaluate('document.body.innerText')}`); });
   };
   const setCookie = async (cookie) => {
     const index = cookie.indexOf('=');

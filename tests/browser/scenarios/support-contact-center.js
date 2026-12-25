@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const app = await startTestServer({ signedIn: false, clock: () => new Date('2026-11-10T12:00:00.000Z') });
 const profile = await mkdtemp(join(tmpdir(), 'support-contact-center-'));
@@ -52,13 +53,7 @@ try {
     if (value.exceptionDetails) throw new Error(value.exceptionDetails.exception?.description || value.exceptionDetails.text);
     return value.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 100; attempt++) {
-      if (await evaluate(expression)) return;
-      await delay(50);
-    }
-    throw new Error(`UI condition timed out: ${expression}`);
-  };
+  const wait = (expression) => waitForCondition(evaluate, expression);
   const clickText = async (text) => {
     const clicked = await evaluate(`(() => { const button = [...document.querySelectorAll('button')].find(item => item.textContent.trim() === ${JSON.stringify(text)}); if (!button || button.disabled) return false; button.click(); return true; })()`);
     assert.equal(clicked, true, `Could not activate ${text}`);

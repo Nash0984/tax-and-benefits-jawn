@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const AGENCY_ID = 'delaware-demo';
 const AGENCY_HOST = 'delaware-demo.localhost';
@@ -113,18 +114,8 @@ try {
     if (value.exceptionDetails) throw new Error(`Browser evaluation failed: ${value.exceptionDetails.text}`);
     return value.result?.value;
   };
-  const wait = async (expression, label, timeout = 10000) => {
-    const attempts = Math.ceil(timeout / 50);
-    for (let attempt = 0; attempt < attempts; attempt++) {
-      try {
-        if (await evaluate(`Boolean(document.body && (${expression}))`)) return;
-      } catch (error) {
-        if (!/context|navigat/i.test(error.message)) throw error;
-      }
-      await delay(50);
-    }
-    throw new Error(`UI condition timed out: ${label}`);
-  };
+  const wait = (expression, label, timeout = 10000) =>
+    waitForCondition(evaluate, `Boolean(document.body && (${expression}))`, { attempts: Math.ceil(timeout / 50), label });
   const navigate = async (url) => {
     await send('Page.navigate', { url });
     await wait('document.readyState === "complete"', `load ${url}`);

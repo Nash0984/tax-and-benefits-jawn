@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromiumPath } from './chromiumPath.js';
+import { waitForCondition } from './waitForCondition.js';
 
 export async function browserDriver() {
   const profile = await mkdtemp(join(tmpdir(), 'role-workflows-browser-'));
@@ -84,14 +85,8 @@ export async function browserDriver() {
       throw error;
     }
   };
-  const wait = async (expression) => {
-    for (let i = 0; i < 150; i++) {
-      try { if (await evaluate(`Boolean(document.body && (${expression}))`)) return; }
-      catch (error) { if (!/context|navigat/i.test(error.message)) throw error; }
-      await delay(50);
-    }
-    throw new Error(`UI state timed out: ${expression}`);
-  };
+  const wait = (expression) =>
+    waitForCondition(evaluate, `Boolean(document.body && (${expression}))`, { attempts: 150, label: expression });
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
   return { send, evaluate, wait, exceptions, networkErrors, navigate,
     async responsive(label) {
