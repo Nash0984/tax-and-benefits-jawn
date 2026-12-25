@@ -124,7 +124,8 @@ try {
   assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Different-result check: No different result was possible/);
   assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);
   await send('Page.navigate', { url: `${app.baseUrl}/policy-admin.html` });
-  await wait("document.querySelector('#stage-form')!==null");
+  // The form is in the page from the start, so wait for the current policy to load into it.
+  await wait("Boolean(document.querySelector('#policy-json')?.value)");
   await checkWidths();
   await evaluate(`(() => {
     const input=document.querySelector('#policy-json');
