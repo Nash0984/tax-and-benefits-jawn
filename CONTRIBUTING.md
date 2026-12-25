@@ -62,7 +62,7 @@ corruption; preserve recoverable history.
   request and every push to main (owner direction, 2026-12-25). It is the only CI
   service for this repository. It checks file standards, dependency vulnerabilities,
   reviewed reference dates and the build, and runs every test in two parallel jobs,
-  `Standards and rule proofs` and `Tests`. A failed or skipped test turns it red.
+  `Standards and browser tests` and `Tests`. A failed or skipped test turns it red.
   Merge only when both jobs are green. Before a release, start it by hand from the
   Actions tab with the last reviewed release as `prior_release`.
 * `npm run test:coverage` runs the suite with Node's built-in coverage and writes
