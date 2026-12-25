@@ -8,7 +8,7 @@ import {
   applySqliteSchemaReleases,
   loadOrderedMigrations,
 } from '../../src/database/schemaRelease.js';
-import { createLogger } from '../../src/observability/logger.js';
+import { createLogger, safeErrorMessage } from '../../src/observability/logger.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const defaultSqliteMigrationsDir = join(root, 'src', 'platform', 'migrations');
@@ -74,6 +74,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
+  console.error(`Schema release failed: ${safeErrorMessage(error)}`);
   process.exit(1);
 });
