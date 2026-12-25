@@ -254,5 +254,5 @@ try {
   browser.kill('SIGTERM');
   await app.close();
   await delay(100);
-  await rm(profile, { recursive: true, force: true });
+  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }

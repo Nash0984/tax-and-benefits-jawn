@@ -69,8 +69,8 @@ try {
     if (result.exceptionDetails) throw new Error(`Browser evaluation failed: ${expression}`);
     return result.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 250; attempt++) { if (await evaluate(expression)) return; await delay(50); }
+  const wait = async (expression, attempts = 250) => {
+    for (let attempt = 0; attempt < attempts; attempt++) { if (await evaluate(expression)) return; await delay(50); }
     throw new Error(`UI condition timed out: ${expression}\n${await evaluate('document.body.innerText')}`);
   };
   const setCookie = async (cookie) => {
@@ -124,7 +124,8 @@ try {
   assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Different-result check: No different result was possible/);
   assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);
   await send('Page.navigate', { url: `${app.baseUrl}/policy-admin.html` });
-  await wait("document.querySelector('#stage-form')!==null");
+  // The form is in the page from the start, so wait for the current policy to load into it.
+  await wait("Boolean(document.querySelector('#policy-json')?.value)");
   await checkWidths();
   await evaluate(`(() => {
     const input=document.querySelector('#policy-json');
@@ -138,7 +139,8 @@ try {
   })()`);
   await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run impact test').click()");
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')");
+  // The impact test solves every example in Z3 for both versions, so allow a slow machine a minute.
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')", 1200);
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");
   await evaluate(`(() => {

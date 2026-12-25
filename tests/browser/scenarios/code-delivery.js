@@ -120,8 +120,7 @@ try {
   assert.equal(await evaluate("document.querySelector('.cd-history').textContent.includes('Active')"), false);
   await evaluate(`document.querySelector('#cd-policy-enabled-${caseId}').click();document.querySelector('.cd-policy-form').requestSubmit();`);
   await wait("document.querySelector('.cd-send')?.textContent.includes('Sending is not available')");
-  await send('Page.navigate', { url: `${app.baseUrl}/signin.html` });
-  // Log out normally before changing users.
+  // Log out normally before changing users. The sign-in page redirects a signed-in user, so log out first.
   await evaluate("fetch('/api/auth/signout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'})");
   await send('Page.navigate', { url: `${app.baseUrl}/signin.html` });
   await wait("!!document.querySelector('#username')");
@@ -135,5 +134,5 @@ try {
   browser.kill('SIGTERM');
   await app.close();
   await delay(100);
-  await rm(profile, { recursive: true, force: true });
+  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
