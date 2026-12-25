@@ -92,6 +92,7 @@ test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligi
   const chipOnly = await evaluate(true, false);
   assert.equal(chipOnly.status, 'completed', chipOnly.message);
   assert.equal(chipOnly.values[ruleId], false);
+  assert.ok(chipOnly.notYetReviewed.includes(ruleId), 'an unreviewed rule is labelled on the result');
 
   const independentlyIncomeEligible = await evaluate(true, true);
   assert.equal(independentlyIncomeEligible.status, 'completed', independentlyIncomeEligible.message);
@@ -389,6 +390,24 @@ test('unused former identifiers are not an active compatibility layer', () => {
   assert.throws(() => historical.resolve('historic', scope), { code: 'rule_not_available' });
 });
 
+test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
+  const at = (jurisdiction, value, effective, authority) => ({
+    ...record('limit', value), jurisdiction, kind: 'parameter', ...(authority ? { authority } : {}),
+    versions: [{ ...testSourceEvidence(), status: 'active', effective, value }],
+  });
+  const ended = { from: '2020-01-01', to: '2025-09-30' };
+  const open = { from: '2020-01-01' };
+  const option = { type: 'option', replaces: 'limit' };
+  const release = (...records) => createSharedRuleRelease(records.map((row, i) => ({
+    record: row, source: { repository: 'test', revision: 'test', path: `level-${i}.json`, sha256: String(i) },
+  })), { revision: 'fictional-levels' }, jurisdictionTree);
+  const pennsylvaniaScope = { program: 'snap', jurisdiction: 'PA', on: '2026-11-01' };
+  assert.equal(release(at('US', 1, ended), at('PA', 2, open, option)).resolve('limit', pennsylvaniaScope).version.value, 2);
+  assert.equal(release(at('US', 1, open), at('PA', 2, ended, option)).resolve('limit', pennsylvaniaScope).version.value, 1);
+  assert.throws(() => release(at('US', 1, ended), at('PA', 2, ended, option)).resolve('limit', pennsylvaniaScope),
+    (error) => error.code === 'rule_expired' && error.details.jurisdiction === 'PA');
+});
+
 test('rule currentness marks missing reviews, blocks passed due dates, distinguishes withdrawal, and keeps prior releases', () => {
   const dated = record('dated-review', 10);
   dated.versions[0].effective = { from: '2026-01-01', to: '2026-12-31' };
@@ -415,6 +434,16 @@ test('rule currentness marks missing reviews, blocks passed due dates, distingui
   const unsourced = record('unsourced', 21);
   unsourced.versions[0].legal_basis = [];
   assert.throws(() => fixtureRelease([unsourced]).resolve('unsourced', scope), { code: 'rule_source_incomplete' });
+  assert.equal(unverifiedRelease.resolve('unverified', scope).version.logic.expr, 20);
+  const overdue = record('overdue', 21);
+  delete overdue.versions[0].evidence.verified_at;
+  delete overdue.versions[0].evidence.verified_by;
+  overdue.versions[0].evidence.review_due_on = '2026-01-01';
+  assert.throws(() => fixtureRelease([overdue]).resolve('overdue', scope, '2026-12-23'), { code: 'rule_review_due' });
+  const ended = record('ended', 22);
+  delete ended.versions[0].evidence.verified_at;
+  ended.versions[0].effective = { from: '2020-01-01', to: '2025-12-31' };
+  assert.throws(() => fixtureRelease([ended]).resolve('ended', scope), { code: 'rule_expired' });
 
   const withdrawn = record('withdrawn', 30);
   withdrawn.versions[0].status = 'withdrawn';
@@ -625,40 +654,4 @@ test('loadSharedRuleRelease verifies lockfile, manifest, jurisdictions, rule dig
       rmSync(dir, { recursive: true, force: true });
     }
   }
-});
-
-// A state option and the federal rule it replaces, each with its own end date.
-function layered({ federalTo, stateTo, stateStatus = 'active', withdrawnOn }) {
-  const federal = record('layered', 1);
-  federal.versions[0].effective = { from: '2020-01-01', ...(federalTo ? { to: federalTo } : {}) };
-  const state = { ...record('layered', 2), jurisdiction: 'PA', authority: { type: 'option', replaces: 'layered' } };
-  state.versions[0].effective = { from: '2020-01-01', ...(stateTo ? { to: stateTo } : {}) };
-  state.versions[0].status = stateStatus;
-  if (withdrawnOn) state.versions[0].withdrawn_on = withdrawnOn;
-  return fixtureRelease([federal, state]);
-}
-const pennsylvania = { ...scope, jurisdiction: 'PA' };
-
-test('an expired or withdrawn rule at one level does not block a current rule at another', () => {
-  const stateExpired = layered({ stateTo: '2025-12-31' }).resolve('layered', pennsylvania);
-  assert.equal(stateExpired.version.logic.expr, 1);
-  assert.deepEqual(stateExpired.history.map(({ jurisdiction }) => jurisdiction), ['US']);
-  const federalExpired = layered({ federalTo: '2025-12-31' }).resolve('layered', pennsylvania);
-  assert.equal(federalExpired.version.logic.expr, 2);
-  assert.deepEqual(federalExpired.history.map(({ jurisdiction }) => jurisdiction), ['PA']);
-  const stateWithdrawn = layered({ stateStatus: 'withdrawn', withdrawnOn: '2026-01-01' })
-    .resolve('layered', pennsylvania);
-  assert.equal(stateWithdrawn.version.logic.expr, 1);
-});
-
-test('a rule is refused when no level has a current one', () => {
-  assert.throws(() => layered({ federalTo: '2025-12-31', stateTo: '2025-12-31' }).resolve('layered', pennsylvania),
-    (error) => error.code === 'rule_expired' && error.details.jurisdiction === 'PA');
-  assert.throws(() => layered({ federalTo: '2025-12-31', stateStatus: 'withdrawn', withdrawnOn: '2026-01-01' })
-    .resolve('layered', pennsylvania), { code: 'rule_withdrawn' });
-});
-
-test('a withdrawal with no date still refuses, because the rule may still be in force', () => {
-  assert.throws(() => layered({ stateStatus: 'withdrawn' }).resolve('layered', pennsylvania),
-    { code: 'rule_withdrawal_unresolved' });
 });

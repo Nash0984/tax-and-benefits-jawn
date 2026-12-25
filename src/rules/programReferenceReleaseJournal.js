@@ -2,7 +2,7 @@ import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import {
   assessProgramReferenceCurrentness, programReferenceSelector, validateProgramReferences, validPolicyDate,
 } from './programReferencePolicy.js';
-import { usableCurrentness } from './shared/currentness.js';
+import { isUsableCurrentness } from './shared/currentness.js';
 
 export const referenceScopeKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
 export const scopeForReference = (row) => referenceScopeKey(row.program, row);
@@ -100,7 +100,7 @@ export function withProgramReferenceReleases(base, journal, { clock = () => new 
       asOf: clock().toISOString().slice(0, 10),
       effectiveOn: date,
     });
-    return usableCurrentness(currentness.status)
+    return isUsableCurrentness(currentness.status)
       ? { status: 'available', reference, currentness }
       : { status: currentness.status, reference, currentness };
   }

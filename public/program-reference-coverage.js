@@ -4,7 +4,7 @@ const endpoint = '/api/admin/program-reference-coverage';
 const dates = ({ from, through }) => `${from} through ${through}`;
 const currentnessLabel = (status) => ({
   current: 'effective and reviewed',
-  not_reviewed: 'not yet reviewed',
+  not_reviewed: 'in effect, not yet reviewed',
   review_due: 'review deadline reached',
   unresolved: 'source review unresolved',
   conflicting: 'conflicting versions',

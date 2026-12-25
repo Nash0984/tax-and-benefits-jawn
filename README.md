@@ -226,7 +226,7 @@ A rule or program table answers if it has a legal source and is in date. When no
 
 On December 25, 2026 this covers 1,942 of the 5,614 current shared rules and all 30 built-in program tables. Of the 1,942, 1,934 name a reviewer but record no review date, so they stay marked.
 
-A rule is still refused when it has no legal source, is past its effective dates or its recorded review deadline, is withdrawn, or conflicts with another version. An ended rule at one level (for example a state) does not block a current rule at another (for example federal).
+A rule is still refused when it has no legal source, is past its effective dates or its recorded review deadline, is withdrawn, or conflicts with another version. An expired rule at one level (for example a state) does not block a current rule at another (for example federal). A withdrawn rule still does.
 
 ## Consent screen
 

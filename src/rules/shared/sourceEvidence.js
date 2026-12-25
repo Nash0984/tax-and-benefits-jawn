@@ -47,9 +47,8 @@ export function inspectRuleSources(record, version) {
   const missingReviewEvidence = !validRuleDate(versionEvidence?.verified_at)
     || !text(versionEvidence?.verified_by, 200);
   return {
-    // status describes the legal source only. A missing review is reported by
-    // missingReviewEvidence, and the result is marked rather than refused.
-    status: invalidEntries ? 'invalid' : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
+    status: invalidEntries ? 'invalid'
+      : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
     agency: record?.agency ?? null,
     legalBasisCount: legalBasis.length,
     sourceRoles: [...sourceRoles].sort(),

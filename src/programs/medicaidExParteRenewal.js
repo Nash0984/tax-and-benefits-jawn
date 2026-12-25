@@ -59,9 +59,9 @@ export function listMedicaidNonMagiRenewalGroups({
       limit: 1000,
     });
     for (const entry of listed.records) {
-      // The nearest rule still in force. An ended one nearby does not hide it.
+      // The nearest rule that has not expired. An expired one nearby does not hide a current one.
       const selected = release.inspect(entry.id, scope).candidates
-        .filter((candidate) => !['expired', 'withdrawn'].includes(candidate.currentness?.effectiveStatus))
+        .filter((candidate) => candidate.currentness?.effectiveStatus !== 'expired')
         .sort((a, b) => a.distance - b.distance)[0];
       if (!selected || selected.sourceEvidence.status !== 'valid'
         || !['reviewed', 'not_reviewed'].includes(selected.currentness?.reviewStatus)

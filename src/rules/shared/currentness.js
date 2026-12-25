@@ -5,7 +5,7 @@ export const NOT_YET_REVIEWED = 'not yet reviewed';
 /** The field to add to any output that rests on a rule or table with no recorded review. */
 export const reviewMark = (unreviewed) => (unreviewed ? { reviewMark: NOT_YET_REVIEWED } : {});
 /** A sourced, in-date item answers whether or not a review is recorded. */
-export const usableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
+export const isUsableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
 
 export const RULE_CURRENTNESS_STATES = [
   'current', 'not_reviewed', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
