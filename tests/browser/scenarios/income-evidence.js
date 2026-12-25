@@ -69,8 +69,8 @@ try {
     if (result.exceptionDetails) throw new Error(`Browser evaluation failed: ${expression}`);
     return result.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 250; attempt++) { if (await evaluate(expression)) return; await delay(50); }
+  const wait = async (expression, attempts = 250) => {
+    for (let attempt = 0; attempt < attempts; attempt++) { if (await evaluate(expression)) return; await delay(50); }
     throw new Error(`UI condition timed out: ${expression}\n${await evaluate('document.body.innerText')}`);
   };
   const setCookie = async (cookie) => {
@@ -139,7 +139,8 @@ try {
   })()`);
   await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run impact test').click()");
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')");
+  // The impact test solves every example in Z3 for both versions, so allow a slow machine a minute.
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')", 1200);
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");
   await evaluate(`(() => {
