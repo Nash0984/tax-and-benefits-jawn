@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
 import { SharedRuleError, ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
-import { assessRuleCurrentness, effectivePeriodsOverlap, RULE_CURRENTNESS_STATES } from './currentness.js';
+import {
+  assessRuleCurrentness, effectivePeriodsOverlap, reviewMark, RULE_CURRENTNESS_STATES,
+} from './currentness.js';
 import { validRuleDate } from './dates.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
@@ -233,7 +235,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           fail('rule_source_incomplete', 'The rule’s source review or effective period is unresolved. Review the source before using it.',
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, currentness });
         }
-        applicable.push({ candidate, distance });
+        applicable.push({ candidate, distance, unreviewed: currentness.reviewStatus === 'not_reviewed' });
       } else if (unresolvedWithdrawals.length) {
         fail('rule_withdrawal_unresolved', 'This rule is marked withdrawn but has no valid withdrawal date. Review its release before proceeding.',
           { ruleId: id, jurisdiction: unresolvedWithdrawals[0].record.jurisdiction });
@@ -269,13 +271,13 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       }
       history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction,
         agency: next.record.agency ?? null, legalBasis: structuredClone(next.version.legal_basis),
-        authority: next.record.authority ?? null });
+        authority: next.record.authority ?? null, ...reviewMark(applicable[index].unreviewed) });
       if (!selected) selected = next;
       prior = next;
       index = end;
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });
-    return { ...selected, history };
+    return { ...selected, history, ...reviewMark(applicable.some(({ unreviewed }) => unreviewed)) };
   }
   return {
     identity,
@@ -336,6 +338,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
             sourceStatus: sourceChecks.every((check) => check.status === 'valid') ? 'valid' : 'incomplete',
             sourceRoles: [...new Set(sourceChecks.flatMap((check) => check.sourceRoles))].sort(),
             incompleteSourceVersions: sourceChecks.filter((check) => check.status !== 'valid').length,
+            unreviewedVersions: sourceChecks.filter((check) => check.missingReviewEvidence).length,
+            ...reviewMark(sourceChecks.some((check) => check.missingReviewEvidence)),
             ...(record.renewalApplicability ? {
               renewalApplicability: structuredClone(record.renewalApplicability),
               inputs: structuredClone(record.inputs ?? []),
@@ -389,8 +393,9 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         ...row,
         currentness: assessRuleCurrentness(row.record, row.version, { asOf, conflicting: conflicts.has(row) }),
       }));
-      const counts = Object.fromEntries(RULE_CURRENTNESS_STATES.map((key) => [key, 0]));
-      for (const row of assessed) counts[row.currentness.status]++;
+      const tally = new Map(RULE_CURRENTNESS_STATES.map((key) => [key, 0]));
+      for (const row of assessed) tally.set(row.currentness.status, tally.get(row.currentness.status) + 1);
+      const counts = Object.fromEntries(tally);
       const needle = search.trim().toLowerCase();
       const filtered = assessed.filter(({ record, version, currentness }) =>
         (!status || status === 'all' || currentness.status === status)
@@ -416,6 +421,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           effectiveStatus: currentness.effectiveStatus,
           reviewStatus: currentness.reviewStatus,
           conflicting: currentness.conflicting,
+          // Marked whatever the status is, so an expired or future row says it too.
+          ...reviewMark(currentness.sourceEvidence.missingReviewEvidence),
           effective: structuredClone(version.effective ?? null),
           value: structuredClone(version.value ?? null),
           logic: structuredClone(version.logic ?? null),

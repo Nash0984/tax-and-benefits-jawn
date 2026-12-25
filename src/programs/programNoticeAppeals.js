@@ -5,6 +5,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
+import { caseInputReviewMark } from '../rules/programReferencePolicy.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -169,6 +170,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
        delivery: noticeDelivery.delivery(r.id, personId ?? r.casePersonId),
       decisionId: r.decision_id, snapshotHash: r.snapshot_hash,
       snapshotReproducible: evidenceHash(parseJson(r.case_snapshot_json)) === r.snapshot_hash,
+      ...caseInputReviewMark(parseJson(r.case_snapshot_json).input),
       createdAt: r.created_at, ...(applicant ? { approvedAt: r.reviewed_at } : {
         createdBy: r.created_by, reviewedBy: r.reviewed_by, reviewedAt: r.reviewed_at,
         reviewNote: r.review_note,
@@ -185,7 +187,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
   function appealView(id, applicant = false) {
     const item = db.prepare(`SELECT a.*,c.reference,c.program_code,c.jurisdiction_code,
       r.title AS notice_title,r.kind AS notice_kind,r.appeal_deadline_on,
-      r.deadline_source_json,r.snapshot_hash AS notice_snapshot_hash
+      r.deadline_source_json,r.snapshot_hash AS notice_snapshot_hash,r.case_snapshot_json AS notice_case_json
       FROM program_case_appeals a
       JOIN program_cases c ON c.id=a.case_id AND c.agency_id=a.agency_id
       JOIN program_case_notice_revisions r ON r.id=a.notice_revision_id AND r.agency_id=a.agency_id
@@ -207,6 +209,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       deadlineSource: item.deadline_source_json ? parseJson(item.deadline_source_json) : null,
       status: item.status, createdAt: item.created_at, updatedAt: item.updated_at,
       events, evidenceHash: item.evidence_hash,
+      ...caseInputReviewMark(parseJson(item.notice_case_json).input),
       evidenceSnapshotReproducible: evidenceHash(snapshot) === item.evidence_hash,
       ...(applicant ? {} : { personId: item.person_id, statement: item.statement,
         accessNeeds: item.access_needs, evidenceSnapshot: snapshot }),

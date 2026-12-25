@@ -4,6 +4,7 @@ import { loadParameterCandidates } from './programReferenceCandidates.js';
 import {
   assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
 } from './programReferencePolicy.js';
+import { usableCurrentness } from './shared/currentness.js';
 
 export { loadParameterCandidates, programReferenceSelector, validPolicyDate, validateProgramReferences };
 
@@ -75,7 +76,7 @@ export function createProgramReferenceStore({
       asOf: clock().toISOString().slice(0, 10),
       effectiveOn: date,
     });
-    return currentness.status === 'current'
+    return usableCurrentness(currentness.status)
       ? { status: 'available', reference, currentness }
       : { status: currentness.status, reference, currentness };
   }

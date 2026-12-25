@@ -20,20 +20,19 @@ const agencyId = 'test-md';
 const staff = { id: 1 };
 const policyDate = '2026-11-21';
 const facts = { programHouseholdSize: 1, grossMonthlyIncomeCents: 266000 };
-const reviewEvidence = { verifiedAt: '2026-11-20', verifiedBy: 'test-reviewer' };
 // Freeze the reviewed records used by these release fixtures, independent of the live release list.
 const federal = {
   id: 'liheap-federal-income-authority-v1', program: 'LIHEAP', key: 'income-authority', layer: 'federal',
   jurisdiction: 'US', basis: 'state-plan-income-authority', from: '2025-07-01', through: '2027-08-13',
   values: [150, 60, 110], authority: { authority: 'U.S. Congress', citation: '42 U.S.C. § 8624(b)(2)',
-    url: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section8624' }, reviewEvidence,
+    url: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section8624' },
 };
 const state = {
   id: 'liheap-md-fy27-v1', program: 'LIHEAP', key: 'household-limits', layer: 'state',
   jurisdiction: 'MD', basis: 'monthly-gross-cents', from: '2026-07-01', through: '2027-06-30',
   values: [266000, 360700, 455300, 550000, 644700, 739300, 834000, 928700],
   authority: { authority: 'Maryland Department of Human Services', citation: 'FY27 OHEP income guidelines for MEAP and EUSP',
-    url: 'https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf' }, reviewEvidence,
+    url: 'https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf' },
 };
 const priorState = {
   ...state, id: 'liheap-md-fy26-v1', from: '2025-07-01', through: '2026-06-30',
@@ -60,12 +59,6 @@ const evaluate = (cases, view) => cases.evaluate(view.id, { version: view.versio
 async function withRelease(paths, references, verify) {
   const platform = await createPostgresPlatformFixture();
   try {
-    for (const reference of [federal, state, priorState]) {
-      await platform.pool.query(
-        'UPDATE verified_program_references SET content_hash=$1, payload=$2 WHERE id=$3',
-        [evidenceHash(reference), JSON.stringify(reference), reference.id],
-      );
-    }
     const referenceStore = createProgramReferenceStore({ references, candidates: [] });
     const db = openDatabase(paths.agency);
     try {

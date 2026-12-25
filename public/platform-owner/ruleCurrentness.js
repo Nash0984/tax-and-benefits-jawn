@@ -3,6 +3,7 @@ import { labelledField, text } from './ui.js';
 
 const STATUS_LABELS = {
   current: 'Effective and reviewed',
+  not_reviewed: 'Effective, not yet reviewed',
   review_due: 'Review deadline reached',
   withdrawn: 'Withdrawn',
   conflicting: 'Conflicting versions',
@@ -54,7 +55,7 @@ function ruleVersion(row) {
     ? `Reviewed ${row.evidence.verifiedAt} by ${text(row.evidence.verifiedBy)}`
     : row.reviewStatus === 'review_due'
       ? `Review due ${row.evidence.reviewDueOn}`
-      : 'Source-review evidence is missing or invalid';
+      : row.reviewStatus === 'not_reviewed' ? 'Not yet reviewed' : 'Source-review evidence is missing or invalid';
   const content = row.value !== null ? row.value : row.logic;
   const ruleContent = content === null || content === undefined
     ? 'No separate value or expression is recorded.'
@@ -64,7 +65,8 @@ function ruleVersion(row) {
     h('summary', { class: 'owner-currentness-summary' },
       h('span', { class: 'owner-currentness-title' },
         `${isProgramReference ? 'Program reference' : 'Shared rule'} · ${text(row.title, row.id)} · ${row.id}`),
-      h('span', { class: `owner-currentness-badge is-${row.status}` }, state)),
+      h('span', { class: `owner-currentness-badge is-${row.status}` },
+        row.reviewMark && row.status !== 'not_reviewed' ? `${state} · ${row.reviewMark}` : state)),
     h('div', { class: 'owner-currentness-body' },
       h('dl', { class: 'owner-currentness-meta' },
         metadata('Program', text(row.program)),

@@ -6,7 +6,6 @@ import { createProgramReferenceReleaseJournal, scopeForReference } from '../src/
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 import { startTestServer } from './helpers/startTestServer.js';
-import { reviewedProgramReferences } from './helpers/reviewedProgramReferences.js';
 
 const referencesPath = '/api/program-references';
 const previewPath = '/api/admin/program-reference-coverage/preview';
@@ -14,7 +13,7 @@ const suggestionsPath = '/api/program-reference-suggestions';
 const myGapsPath = `${suggestionsPath}/coverage-gap/mine`;
 
 test('program policy staff see exact agency references and administrators can preview date loss without publishing', async (t) => {
-  const referenceStore = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
+  const referenceStore = createProgramReferenceStore({ candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: referenceStore });
   t.after(() => app.close());
   const current = await app.call(referencesPath);
@@ -39,9 +38,7 @@ test('program policy staff see exact agency references and administrators can pr
 });
 
 test('caseworkers can report a rule concern, and only their agency administrator can mark it reviewed', async (t) => {
-  const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore({
-    candidates: [], references: reviewedProgramReferences(),
-  }) });
+  const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore({ candidates: [] }) });
   t.after(() => app.close());
   const worker = (await app.signIn('worker')).cookie;
   assert.ok(worker);
@@ -81,7 +78,7 @@ test('caseworkers can report a rule concern, and only their agency administrator
 
 test('staff report a fully withdrawn scope without case data or a publication, under the existing agency review permissions', async (t) => {
   const platform = await createPostgresPlatformFixture();
-  const store = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
+  const store = createProgramReferenceStore({ candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: platform.pool });
   t.after(async () => { await app.close(); await platform.close(); });
   const workerLogin = await app.signIn('worker');

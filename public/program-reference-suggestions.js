@@ -194,7 +194,8 @@ export function mountProgramReferenceSuggestions(section, target, queue, history
 function correctionForm(references, loadQueue) {
   const reference = h('select', { id: 'suggest-reference', required: true, class: 'input input-wide' },
     h('option', { value: '' }, 'Choose a published reference'),
-    references.map((row) => h('option', { value: row.id }, `${referenceLabel(row)} · ${row.from} through ${row.through}`)));
+    references.map((row) => h('option', { value: row.id },
+      `${referenceLabel(row)} · ${row.from} through ${row.through}${row.currentness?.reviewMark ? ` · ${row.currentness.reviewMark}` : ''}`)));
   const source = h('input', { id: 'suggest-source', required: true, minlength: '5', maxlength: '500', class: 'input input-wide' });
   const correction = h('textarea', { id: 'suggest-correction', required: true, minlength: '10', maxlength: '1500', class: 'input input-wide' });
   const shared = h('input', { type: 'checkbox', id: 'suggest-shared' });

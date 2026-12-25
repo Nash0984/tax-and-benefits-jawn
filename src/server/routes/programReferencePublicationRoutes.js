@@ -2,6 +2,7 @@ import { AppError } from '../../errors.js';
 import { programReferencePublication } from '../../rules/programReferencePublication.js';
 import { evidenceHash } from '../../rules/partnerEvaluationSnapshot.js';
 import { isPlainEmail } from '../plainEmail.js';
+import { reviewMark } from '../../rules/shared/currentness.js';
 
 const platformPath = '/api/platform/reviewed-references';
 const agencyPath = '/api/program-reference-publication';
@@ -23,6 +24,7 @@ function registerPublishing({ router, path, context, authorize, readJson }) {
     return { status: 200, body: { references: references.map((row) => ({
       ...view(row),
       currentness: currentness.get(row.id) ?? null,
+      ...reviewMark(!row.reviewEvidence),
     })), scope: ctx.scope } };
   });
   router('POST', `${path}/preview`, async (_match, request, user) => {

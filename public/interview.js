@@ -102,6 +102,9 @@ function formatDateTime(iso) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
+const unreviewedText = (ruleCoverage) => (ruleCoverage?.unreviewedRuleCount
+  ? ` (${ruleCoverage.unreviewedRuleCount} not yet reviewed)` : '');
+
 function ruleCitationDisclosure(ruleCoverage) {
   const citations = ruleCoverage?.citations ?? [];
   if (!citations.length) return null;
@@ -351,7 +354,7 @@ function renderProgramSelector() {
       const meta = element('span', undefined, 'interview-program-meta');
       meta.append(element('span', program.agency.agencyName, `interview-badge${program.domain === 'tax' ? ' interview-badge-tax' : ''}`));
       const ruleText = program.ruleCoverage.totalRuleCount > 0
-        ? `${program.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} + ${program.ruleCoverage.federalRuleCount} US shared rules`
+        ? `${program.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} + ${program.ruleCoverage.federalRuleCount} US shared rules${unreviewedText(program.ruleCoverage)}`
         : 'Agency-authority intake';
       meta.append(element('span', ruleText));
       copy.append(meta);
@@ -431,7 +434,7 @@ function renderReviewStep() {
       card.append(element('h4', summary.name));
       card.append(element('p', `Responsible agency: ${summary.agencyName} (${summary.agencyRole.replaceAll('_', ' ')})`));
       const ruleInfo = summary.ruleCoverage.totalRuleCount > 0
-        ? `Shared rules linked: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US rules.`
+        ? `Shared rules linked: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US rules${unreviewedText(summary.ruleCoverage)}.`
         : 'Uses agency-authority intake questions (no compiled shared rule records installed yet).';
       card.append(element('p', ruleInfo));
       const citations = ruleCitationDisclosure(summary.ruleCoverage);

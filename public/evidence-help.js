@@ -44,3 +44,9 @@ export function snapshotMatchLabel(matches, fingerprint) {
   if (!fingerprint || typeof matches !== 'boolean') return 'No fingerprint comparison is recorded.';
   return matches ? 'The saved record matches its fingerprint.' : 'The saved record does not match its fingerprint.';
 }
+
+/** The warning shown with any result that rests on a rule or table with no recorded review. */
+export const reviewMarkNote = (item) => (item?.reviewMark
+  ? h('p', { class: 'message message-warning' },
+    'Not yet reviewed. No review is recorded for a rule or table behind this result.')
+  : null);

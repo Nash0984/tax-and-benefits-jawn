@@ -7,7 +7,6 @@ import test from 'node:test';
 import { compareProgramReferenceCoverage as compare } from '../src/rules/programReferenceCoverage.js';
 import { PROGRAM_REFERENCES } from '../src/rules/programReferenceData.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
-import { reviewedProgramReferences } from './helpers/reviewedProgramReferences.js';
 
 const md = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy26-v1');
 const mdScope = { program: 'LIHEAP', key: 'household-limits', layer: 'state', jurisdiction: 'MD', basis: 'monthly-gross-cents' };
@@ -46,8 +45,8 @@ test('the report agrees with runtime selection at a leap-day gap and inclusive o
   ]);
   assert.deepEqual(result.findings[0].priorReferenceIds, ['old']);
   assert.deepEqual(result.findings[1].proposedReferenceIds, ['second', 'third']);
-  const oldStore = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences(prior) });
-  const newStore = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences(proposed) });
+  const oldStore = createProgramReferenceStore({ candidates: [], references: prior });
+  const newStore = createProgramReferenceStore({ candidates: [], references: proposed });
   const { program, ...selector } = mdScope;
   for (const [day, status] of [
     ['2028-02-28', 'available'], ['2028-02-29', 'outside_period'], ['2028-03-01', 'available'],

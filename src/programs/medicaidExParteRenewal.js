@@ -1,6 +1,7 @@
 import { AppError } from '../errors.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { evaluateSharedRules } from '../rules/shared/index.js';
+import { reviewMark } from '../rules/shared/currentness.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
 
@@ -62,7 +63,7 @@ export function listMedicaidNonMagiRenewalGroups({
         .sort((a, b) => a.distance - b.distance);
       const selected = candidates[0];
       if (!selected || selected.sourceEvidence.status !== 'valid'
-        || selected.currentness?.reviewStatus !== 'reviewed'
+        || !['reviewed', 'not_reviewed'].includes(selected.currentness?.reviewStatus)
         || !['effective', 'retired'].includes(selected.currentness?.effectiveStatus)
         || selected.currentness?.conflicting
         || selected.version.evidence?.tier !== 0 || selected.sourceEvidence.hasPrimaryQuote !== true) continue;
@@ -90,6 +91,7 @@ export function listMedicaidNonMagiRenewalGroups({
           jurisdiction: selected.record.jurisdiction,
           scopeCoverage: selected.distance === 0 ? 'exact_jurisdiction' : 'inherited',
           facts: inputs,
+          ...reviewMark(selected.currentness.reviewStatus === 'not_reviewed'),
           distance: selected.distance,
         });
       }
@@ -534,6 +536,7 @@ export async function evaluateMedicaidExParteRenewal({
       status: sharedEvaluation.status,
       sufficient: generalSufficiency,
       resolution: resolvedRule?.resolution ?? [],
+      ...reviewMark(resolvedRule?.reviewMark),
     },
     ...(reviewInput.pathway === 'non_magi' ? [{
       ruleId: nonMagiRule?.ruleId ?? null,
@@ -542,6 +545,7 @@ export async function evaluateMedicaidExParteRenewal({
         : 'unsupported_group',
       sufficient: nonMagiRuleSufficient,
       resolution: resolvedNonMagiRule?.resolution ?? [],
+      ...reviewMark(resolvedNonMagiRule?.reviewMark ?? nonMagiRule?.reviewMark),
     }] : []),
   ];
   const legalBasis = [...new Map((sharedEvaluation.evidence?.rules ?? []).flatMap(({ record, versionIndex }) =>
@@ -565,6 +569,7 @@ export async function evaluateMedicaidExParteRenewal({
     ruleReleaseRevision: release.identity.revision,
     correctionInstructions: 'If any information listed in this renewal basis is inaccurate or has changed, contact your agency or submit an update in your account so staff can review and correct your record.',
     deliveryBoundary: 'Publishing a notice to your resident account provides in-app access only and is not postal mail or external legal service.',
+    ...reviewMark(sharedEvaluation.reviewMark || nonMagiRule?.reviewMark),
   };
 
   return {
@@ -598,6 +603,7 @@ export async function evaluateMedicaidExParteRenewal({
       ruleResolution: resolvedRule?.resolution ?? [],
       applicableRules,
       facts: ruleFacts,
+      ...reviewMark(sharedEvaluation.reviewMark || nonMagiRule?.reviewMark),
       release: {
         repository: release.identity.repository,
         revision: release.identity.revision,
@@ -627,6 +633,7 @@ export function buildMedicaidRenewalNoticeDraft(caseRow, exParte, decision) {
       'Basis for this renewal decision:',
       basisLines,
       `Applicable federal renewal standard: ${exParte.noticeBasis.ruleCitation} (rule release ${exParte.noticeBasis.ruleReleaseRevision.slice(0, 12)}).`,
+      ...(exParte.noticeBasis.reviewMark ? [`Review status of the policy rule used: ${exParte.noticeBasis.reviewMark}.`] : []),
       '',
       'How to correct inaccurate information:',
       exParte.noticeBasis.correctionInstructions,

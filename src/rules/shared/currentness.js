@@ -1,8 +1,14 @@
 import { validRuleDate } from './dates.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 
+export const NOT_YET_REVIEWED = 'not yet reviewed';
+/** The field to add to any output that rests on a rule or table with no recorded review. */
+export const reviewMark = (unreviewed) => (unreviewed ? { reviewMark: NOT_YET_REVIEWED } : {});
+/** A sourced, in-date item answers whether or not a review is recorded. */
+export const usableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
+
 export const RULE_CURRENTNESS_STATES = [
-  'current', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
+  'current', 'not_reviewed', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
 ];
 
 export function assessPolicyCurrentness({
@@ -27,12 +33,11 @@ export function assessPolicyCurrentness({
     effectiveStatus = validRuleDate(effective?.to) && validRuleDate(effective?.from) ? 'retired' : 'unknown';
   } else if (versionStatus === 'active') effectiveStatus = periodStatus();
 
-  const reviewStatus = sourceEvidenceStatus !== 'valid' || !validRuleDate(verifiedAt)
-    || verifiedAt > asOf || !verifiedBy
+  const reviewStatus = sourceEvidenceStatus !== 'valid' || validRuleDate(verifiedAt) && verifiedAt > asOf
     ? 'unresolved'
     : validRuleDate(reviewDueOn) && reviewDueOn <= asOf
       ? 'review_due'
-      : 'reviewed';
+      : !validRuleDate(verifiedAt) || !verifiedBy ? 'not_reviewed' : 'reviewed';
 
   let status;
   if (effectiveStatus === 'withdrawn') status = 'withdrawn';
@@ -43,6 +48,7 @@ export function assessPolicyCurrentness({
   else if (effectiveStatus === 'future') status = 'future';
   else if (effectiveStatus === 'retired') status = 'retired';
   else if (reviewStatus === 'review_due') status = 'review_due';
+  else if (reviewStatus === 'not_reviewed') status = 'not_reviewed';
   else status = 'current';
 
   return {
@@ -54,6 +60,7 @@ export function assessPolicyCurrentness({
     verifiedBy,
     reviewDueOn,
     sourceEvidenceStatus,
+    ...reviewMark(reviewStatus === 'not_reviewed'),
   };
 }
 

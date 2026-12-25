@@ -6,7 +6,7 @@ import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evide
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { noticeAppealPanels } from './program-case-notices.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
-import { ruleEvidenceGuideLink } from './evidence-help.js';
+import { reviewMarkNote, ruleEvidenceGuideLink } from './evidence-help.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -249,6 +249,7 @@ function historyEntry(item) {
     h('p', { class: item.current === false || !state.complete ? 'message message-warning' : 'message message-info' },
       `${statusLabel}. ${item.current === false ? 'Do not use this record as a current check.' :
         item.current === true ? 'This check still matches the current case.' : 'The record does not say whether this check still applies.'}`),
+    reviewMarkNote(item),
     h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Results by rule'),
       checks.length ? checks.map(ruleCheckRow) : h('p', { class: 'pc-muted' }, 'No individual rule results were recorded.')),
     portfolioProofHelp(item.solver),
@@ -347,6 +348,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
+  if (view.reviewMark) children.splice(1, 0, reviewMarkNote(view));
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));

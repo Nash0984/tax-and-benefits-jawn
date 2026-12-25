@@ -1,5 +1,6 @@
 import { api, h } from './shared.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
+import { reviewMarkNote } from './evidence-help.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value
@@ -70,6 +71,7 @@ function priorHistory(report) {
       : h('p', { class: 'pc-muted' }, 'No prior staff determinations are recorded for this program case.'),
     evaluations.map((item) => h('details', { class: 'pc-history' },
       h('summary', {}, `Earlier rule check · ${ruleCheckStatus(item.status)} · ${dateTime(item.createdAt)}`),
+      reviewMarkNote(item),
       portfolioProofHelp(item.result?.solver),
       h('p', { class: 'pc-source' }, `Input fingerprint: ${item.inputHash || 'Not recorded'} · Rule package fingerprint: ${item.ruleHash || 'Not recorded'}`),
       item.result ? h('details', {}, h('summary', {}, 'Open the saved rule check record'),
@@ -297,6 +299,7 @@ function reportCard(view, report, applicant, context) {
     report.evaluation ? h('div', { class: 'pc-renewal-evaluation' },
       h('strong', {}, `Program rule check · ${report.evaluation.current ? 'Current' : 'Not current'} · ${ruleCheckStatus(report.evaluation.status)}`),
       h('p', { class: 'pc-muted' }, 'This check is not a benefits decision. Authorized staff make that decision separately.'),
+      reviewMarkNote(report.evaluation),
       report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`)),
       h('details', {}, h('summary', {}, 'How this rule check was recorded'), portfolioProofHelp(report.evaluation.result?.solver)),
       report.evaluation.errorCode ? h('p', { class: 'message message-warning' }, `Last check could not finish (${report.evaluation.errorCode}).`) : null) : null);

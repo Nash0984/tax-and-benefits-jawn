@@ -1,4 +1,5 @@
 import { sharedRuleHash, SharedRuleError } from './release.js';
+import { reviewMark } from './currentness.js';
 import { units, periods, object, fail, sortFor, numericLiteral, scalar, numeric, boolean,
   compatible, withTerm, boolTerm, cast } from './types.js';
 
@@ -221,6 +222,11 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     }
     fail('unsupported_operator', 'The source expression operator is not supported.', { operator: expr.op });
   }
+  const usedRules = () => [...used.values()].map(({ record, versionIndex, version, source, history, reviewMark: mark }) => ({
+    record: structuredClone(record), versionIndex, versionHash: sharedRuleHash(version), source, resolution: history,
+    ...reviewMark(mark),
+  }));
+  const usedReviewMark = () => reviewMark([...used.values()].some((selected) => selected.reviewMark));
   let outputs;
   try {
     outputs = targets.map((id) => ({ id, ...rule(id) }));
@@ -228,21 +234,18 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     if (error instanceof SharedRuleError) {
       error.evidence = { compilerVersion: SHARED_COMPILER_VERSION, release: release.identity,
         scope: structuredClone(scope), inputs: structuredClone(facts), inputHash: sharedRuleHash(facts),
-        rules: [...used.values()].map(({ record, versionIndex, version, source, history }) => ({
-          record: structuredClone(record), versionIndex, versionHash: sharedRuleHash(version), source, resolution: history,
-        })) };
+        rules: usedRules(), ...usedReviewMark() };
     }
     throw error;
   }
   const typedInputs = Object.fromEntries([...declaredFacts.keys()].map((name) => [name, facts[name]]));
   if (Object.keys(facts).some((name) => !declaredFacts.has(name))) fail('unexpected_fact', 'Supply only facts read by the selected rule graph.');
-  const rules = [...used.values()].map(({ record, versionIndex, version, source, history }) => ({
-    record: structuredClone(record), versionIndex, versionHash: sharedRuleHash(version), source, resolution: history,
-  }));
+  const rules = usedRules();
   return {
     compilerVersion: SHARED_COMPILER_VERSION, release: release.identity, scope: structuredClone(scope),
     inputs: structuredClone(typedInputs), inputHash: sharedRuleHash(typedInputs), rules,
     ruleHash: sharedRuleHash(rules), outputs,
     smtlib: [...lines, ...guards.map((guard) => `(assert ${guard})`)].join('\n'),
+    ...usedReviewMark(),
   };
 }

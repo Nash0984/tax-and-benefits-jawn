@@ -1,4 +1,5 @@
 import { h, api } from './shared.js';
+import { reviewMarkNote } from './evidence-help.js';
 
 const pretty = (value) => String(value || 'not recorded').replaceAll('_', ' ');
 const field = (id, label, control, hint) => h('div', { class: 'field' },
@@ -156,7 +157,8 @@ export function renderExParteStarter(view, context) {
       const selected = coverageGroup.value;
       coverageGroup.replaceChildren(
         h('option', { value: '' }, 'Choose a non-MAGI group'),
-        ...nonMagiGroups.map((group) => h('option', { value: group.id }, group.label)),
+        ...nonMagiGroups.map((group) => h('option', { value: group.id },
+          group.reviewMark ? `${group.label} (${group.reviewMark})` : group.label)),
         h('option', { value: 'other' }, 'Other non-MAGI group'));
       coverageGroup.value = selected && (selected === 'other' || nonMagiGroups.some((group) => group.id === selected))
         ? selected : '';
@@ -247,6 +249,7 @@ export function renderExParteSummary(report, applicant) {
     return h('section', { class: 'pc-ex-parte-summary', 'aria-label': 'Medicaid renewal review basis' },
       h('strong', {}, `${pathwayLabel}${groupLabel} · ${outcomeLabel}`),
       h('p', { class: 'pc-muted' }, 'Agency staff review available information first before asking you for more. Authorized staff make all eligibility decisions.'),
+      reviewMarkNote(exParte.noticeBasis),
       exParte.noticeBasis?.correctionInstructions ? h('p', {}, exParte.noticeBasis.correctionInstructions) : null);
   }
 
@@ -255,11 +258,12 @@ export function renderExParteSummary(report, applicant) {
       h('strong', {}, `${pathwayLabel}${groupLabel} · ${outcomeLabel}`),
       h('span', { class: 'pc-pill' }, pretty(exParte.routingReason))),
     h('p', { class: 'pc-muted' }, `Next responsible role: ${pretty(exParte.nextResponsibleRole)} · Rule: ${exParte.ruleCheck?.ruleId} (release ${String(exParte.ruleCheck?.release?.revision || '').slice(0, 12)})`),
+    reviewMarkNote(exParte.ruleCheck),
     h('p', { class: 'pc-muted' }, 'Automatic eligibility decisions are disabled. Authorized staff must record any final decision separately.'),
     exParte.ruleCheck?.applicableRules?.length ? h('details', { class: 'pc-package-row' },
       h('summary', {}, 'Rule results and jurisdiction scope'),
       h('ul', {}, exParte.ruleCheck.applicableRules.map((rule) => h('li', {},
-        `${rule.ruleId ? pretty(rule.ruleId) : 'Unencoded group'}: ${pretty(rule.status)}${rule.sufficient ? ' · sufficient' : ''}; resolved through ${rule.resolution.map((entry) => entry.jurisdiction).join(' → ') || 'no rule'}`)))) : null,
+        `${rule.ruleId ? pretty(rule.ruleId) : 'Unencoded group'}: ${pretty(rule.status)}${rule.sufficient ? ' · sufficient' : ''}; resolved through ${rule.resolution.map((entry) => entry.jurisdiction).join(' → ') || 'no rule'}${rule.reviewMark ? `; ${rule.reviewMark}` : ''}`)))) : null,
     exParte.missingInformation?.length ? h('div', { class: 'message message-warning' },
       h('strong', {}, 'Items requiring staff review or focused resident request'),
       h('ul', {}, exParte.missingInformation.map((item) => h('li', {}, `${item.item} (${pretty(item.reason)}): ${item.detail}`)))) : null,

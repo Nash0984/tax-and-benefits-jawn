@@ -55,9 +55,11 @@ test('only the platform owner may inspect staged program parameters, which do no
     clock: () => new Date('2026-11-21T12:00:00.000Z'),
   });
   const selector = { key: 'household-limits', layer: 'state', jurisdiction: 'MD', basis: 'monthly-gross-cents' };
-  assert.equal((await postgresReferences.resolve('LIHEAP', selector, '2026-11-21')).status, 'unresolved');
+  const resolved = await postgresReferences.resolve('LIHEAP', selector, '2026-11-21');
+  assert.equal(resolved.status, 'available');
+  assert.equal(resolved.currentness.reviewMark, 'not yet reviewed');
   const currentness = await postgresReferences.currentnessRecords({ asOf: '2026-11-21' });
-  assert.equal(currentness.find(({ reference }) => reference.id === 'liheap-md-fy27-v1').currentness.status, 'unresolved');
+  assert.equal(currentness.find(({ reference }) => reference.id === 'liheap-md-fy27-v1').currentness.status, 'not_reviewed');
 });
 
 test('authority seed preserves every source row, claim, tier, and historical source hash', async (t) => {

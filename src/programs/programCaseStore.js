@@ -9,6 +9,7 @@ import { programLifecycle, programRequests } from './programCaseLifecycle.js';
 import { validPolicyDate } from '../rules/programReferencePolicy.js';
 import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
+import { caseInputReviewMark, referenceReviewMark } from '../rules/programReferencePolicy.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -163,6 +164,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         provider: JSON.parse(run.provider_json), ruleSnapshot: JSON.parse(run.rule_json), inputSnapshot: JSON.parse(run.input_json),
         current: run.status === 'completed' && !packageSummary?.executionIssue && run.input_hash === currentInputHash
           && run.rule_hash === row.package_hash && run.provider_revision === currentProviderRevision,
+        ...caseInputReviewMark(JSON.parse(run.input_json)),
         ...(run.result_json ? JSON.parse(run.result_json) : {}), errorCode: run.error_code, createdAt: run.created_at, completedAt: run.completed_at }));
     const submissions = db.prepare('SELECT id,packet_hash AS packetHash,receipt_id AS receiptId,submitted_at AS submittedAt FROM program_case_submissions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
       .all(id, agencyId).map((submission) => ({ ...submission, status: 'accepted-synthetic', environment: 'synthetic', authorityReceipt: false }));
@@ -172,7 +174,9 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         return applicant ? { decision: value.decision, note: value.note, at: value.at } : value;
       });
     return { id, reference: row.reference, personId: row.person_id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
-      state: row.state, version: row.version, policyDate: row.policy_date, policyBinding,
+      state: row.state, version: row.version, policyDate: row.policy_date,
+      policyBinding: { ...policyBinding, ...referenceReviewMark(policyBinding.snapshot, policyBinding.available) },
+      ...referenceReviewMark(policyBinding.snapshot, policyBinding.available),
       ...(!applicant && !intakePolicy && !policyBinding.current ? { policyComparison: policies.compare(row, policyBinding) } : {}),
       facts: JSON.parse(row.facts_json), package: packageSummary,
       history, decisions, submissions, evidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
