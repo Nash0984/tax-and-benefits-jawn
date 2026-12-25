@@ -1,0 +1,25 @@
+name: Slow refresh proof
+on:
+  push:
+    branches: [claude/automatic-tests-red-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { CHROMIUM_PATH: google-chrome }
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts && npm run build
+      - shell: bash
+        run: |
+          f=tests/browser/scenarios/code-delivery.js
+          slow() { sed "s#^  const checks = await evaluate#  await evaluate('{const f=window.fetch;window.fetch=async(...a)=>{if((a[1]?.method??\"GET\")===\"GET\")await new Promise(r=>setTimeout(r,500));return f(...a)}}');\n&#" ; }
+          git show 0076901a:$f | slow > tests/browser/scenarios/old-slow.js
+          slow < $f > tests/browser/scenarios/new-slow.js
+          diff $f tests/browser/scenarios/new-slow.js || true
+          for v in old new; do for i in 1 2 3; do node tests/browser/scenarios/$v-slow.js > out.txt 2>&1 && echo "$v run $i: pass" || { echo "$v run $i: fail"; grep -m1 -A3 "code-delivery\|slow.js:" out.txt; }; done; done
