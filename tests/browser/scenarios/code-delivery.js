@@ -19,7 +19,7 @@ let socket;
 const exceptions = [];
 try {
   let debugPort;
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 300; attempt++) {
     try { debugPort = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; break; }
     catch { await delay(50); }
   }
@@ -115,7 +115,8 @@ try {
   const checks = await evaluate(`Array.from(document.querySelectorAll('.cd-record input[type=checkbox]')).map(el=>el.id)`);
   assert.ok(checks.length > 0);
   await evaluate(`document.getElementById(${JSON.stringify(checks[0])}).click();Array.from(document.querySelectorAll('.cd-record button')).find(el=>el.textContent.includes('Withdraw')).click();`);
-  await wait("document.querySelector('.cd-record')?.textContent.includes('withdrawn')");
+  // The page says "Contact withdrawn" before it refreshes, so wait for the refreshed status itself.
+  await wait("document.querySelector('.cd-record .cd-chip')?.textContent === 'withdrawn'");
   assert.equal(await evaluate("document.querySelector('.cd-history').textContent.includes('Active')"), false);
   await evaluate(`document.querySelector('#cd-policy-enabled-${caseId}').click();document.querySelector('.cd-policy-form').requestSubmit();`);
   await wait("document.querySelector('.cd-send')?.textContent.includes('Sending is not available')");
