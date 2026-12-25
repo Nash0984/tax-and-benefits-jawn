@@ -77,6 +77,7 @@ try {
         await delay(80);
         const result = await browser.evaluate(`(${inspectDesign.toString()})(${width})`);
         results.push({ screen: screen.id, path: screen.path, width, ...result });
+        if (width === 1280) console.log('HEADING', screen.id, JSON.stringify(result.heading));
         if (result.errors.length) failures.push(`${screen.id} ${width}px: ${result.errors.join('; ')}`);
         await browser.evaluate('window.scrollTo(0, 0)');
         await browser.screenshot(`design-${screen.id}-${width}`);
