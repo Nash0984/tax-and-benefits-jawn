@@ -213,6 +213,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     let prior = null;
     const history = [];
     const applicable = [];
+    let ended = null;
     for (const { distance, candidates, expiredCandidates, withdrawnCandidates, unresolvedWithdrawals } of candidateGroups) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
@@ -240,15 +241,18 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         fail('rule_withdrawal_unresolved', 'This rule is marked withdrawn but has no valid withdrawal date. Review its release before proceeding.',
           { ruleId: id, jurisdiction: unresolvedWithdrawals[0].record.jurisdiction });
       } else if (withdrawnCandidates.length) {
-        fail('rule_withdrawn', 'This rule was withdrawn for the requested date. Review a replacement source before proceeding.',
+        ended ??= ['rule_withdrawn', 'This rule was withdrawn for the requested date. Review a replacement source before proceeding.',
           { ruleId: id, jurisdiction: withdrawnCandidates[0].record.jurisdiction,
-            withdrawnOn: withdrawnCandidates[0].version.withdrawn_on });
+            withdrawnOn: withdrawnCandidates[0].version.withdrawn_on }];
       } else if (expiredCandidates.length) {
-        fail('rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
+        ended ??= ['rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
           { ruleId: id, jurisdiction: expiredCandidates[0].record.jurisdiction,
-            through: expiredCandidates[0].version.effective.to });
+            through: expiredCandidates[0].version.effective.to }];
       }
     }
+    // An ended rule at one level leaves a current rule at another level in force.
+    // Refuse only when no level has a current rule, naming the nearest ended one.
+    if (!applicable.length && ended) fail(...ended);
     for (let index = 0; index < applicable.length;) {
       const distance = applicable[index].distance;
       let end = index + 1;

@@ -626,3 +626,39 @@ test('loadSharedRuleRelease verifies lockfile, manifest, jurisdictions, rule dig
     }
   }
 });
+
+// A state option and the federal rule it replaces, each with its own end date.
+function layered({ federalTo, stateTo, stateStatus = 'active', withdrawnOn }) {
+  const federal = record('layered', 1);
+  federal.versions[0].effective = { from: '2020-01-01', ...(federalTo ? { to: federalTo } : {}) };
+  const state = { ...record('layered', 2), jurisdiction: 'PA', authority: { type: 'option', replaces: 'layered' } };
+  state.versions[0].effective = { from: '2020-01-01', ...(stateTo ? { to: stateTo } : {}) };
+  state.versions[0].status = stateStatus;
+  if (withdrawnOn) state.versions[0].withdrawn_on = withdrawnOn;
+  return fixtureRelease([federal, state]);
+}
+const pennsylvania = { ...scope, jurisdiction: 'PA' };
+
+test('an expired or withdrawn rule at one level does not block a current rule at another', () => {
+  const stateExpired = layered({ stateTo: '2025-12-31' }).resolve('layered', pennsylvania);
+  assert.equal(stateExpired.version.logic.expr, 1);
+  assert.deepEqual(stateExpired.history.map(({ jurisdiction }) => jurisdiction), ['US']);
+  const federalExpired = layered({ federalTo: '2025-12-31' }).resolve('layered', pennsylvania);
+  assert.equal(federalExpired.version.logic.expr, 2);
+  assert.deepEqual(federalExpired.history.map(({ jurisdiction }) => jurisdiction), ['PA']);
+  const stateWithdrawn = layered({ stateStatus: 'withdrawn', withdrawnOn: '2026-01-01' })
+    .resolve('layered', pennsylvania);
+  assert.equal(stateWithdrawn.version.logic.expr, 1);
+});
+
+test('a rule is refused when no level has a current one', () => {
+  assert.throws(() => layered({ federalTo: '2025-12-31', stateTo: '2025-12-31' }).resolve('layered', pennsylvania),
+    (error) => error.code === 'rule_expired' && error.details.jurisdiction === 'PA');
+  assert.throws(() => layered({ federalTo: '2025-12-31', stateStatus: 'withdrawn', withdrawnOn: '2026-01-01' })
+    .resolve('layered', pennsylvania), { code: 'rule_withdrawn' });
+});
+
+test('a withdrawal with no date still refuses, because the rule may still be in force', () => {
+  assert.throws(() => layered({ stateStatus: 'withdrawn' }).resolve('layered', pennsylvania),
+    { code: 'rule_withdrawal_unresolved' });
+});
