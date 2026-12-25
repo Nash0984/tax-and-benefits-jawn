@@ -1,51 +1,76 @@
-// Isolated browser design checks of every declared screen, signed out for the sign-in pages.
+// Isolated browser design checks of every declared screen: signed out for the sign-in pages, and signed in as the
+// screen's own audience for staff, agency administrator and resident pages.
 // Does not create live users, change agency data, or replace application auth.
 import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { createPostgresPlatformFixture } from '../../helpers/postgresPlatformFixture.js';
 import { createOidcGateway } from '../../../src/server/oidcGateway.js';
+import { sealCookieValue } from '../../../src/server/oidcTokenVerifier.js';
 import { browserDriver } from '../../../scripts/browser/driver.js';
 import { inspectDesign } from '../../../scripts/browser/designAssertions.js';
 
 const manifest = JSON.parse(await readFile(new URL('../../../config/ui-screens.json', import.meta.url)));
 const app = await startTestServer();
 const signed = await app.signIn('tester');
-// The sign-in pages and the recorded agency service page need the sign-in gateway and the platform store.
+// The sign-in pages and the recorded agency pages need the sign-in gateway and the platform store.
 const platformStore = await createPostgresPlatformFixture();
 const signInApp = await startTestServer({
   signedIn: false, multiAgency: true, neutralEntry: true, staffAuthMode: 'clerk', platformOwner: platformStore.platform,
 });
+const sessionSecret = randomBytes(32).toString('hex');
 const gateway = createOidcGateway({
+  oidcConfig: { sessionSecret },
   router: signInApp.server, tenants: signInApp.tenants, neutralHostnames: signInApp.neutralHostnames,
   publicDirectory: 'public', logger: { info() {}, warn() {}, error() {} },
 });
 await new Promise((resolve) => gateway.listen(0, '127.0.0.1', resolve));
 const signInOrigin = `http://127.0.0.1:${gateway.address().port}`;
+// Resident pages belong to one agency, so they open at that agency's own address.
+const residentOrigin = `http://california-demo.localhost:${gateway.address().port}`;
+const residentSession = sealCookieValue({ sub: 'user_DesignResident', name: 'Resident', exp: Math.floor(Date.now() / 1000) + 3600 }, sessionSecret);
+const residentScreens = ['resident-workspace', 'resident-account'];
 const browser = await browserDriver();
 const results = [];
+// Page titles hold line breaks and nested tags, so compare them with the spaces a reader sees.
+const SHOWN_TITLE = `[...document.querySelectorAll('h1')].find((title) => title.getClientRects().length)
+  ?.innerText.replace(/\\s+/g, ' ').trim()`;
 const failures = [];
 try {
   for (const screen of manifest.screens) {
     await browser.send('Network.clearBrowserCookies');
-    if (screen.audience === 'staff') {
+    if (['staff', 'agency-admin'].includes(screen.audience)) {
       const split = signed.cookie.indexOf('=');
       await browser.send('Network.setCookie', {
         name: signed.cookie.slice(0, split), value: signed.cookie.slice(split + 1),
         url: app.baseUrl, httpOnly: true, sameSite: 'Lax',
       });
     }
-    const origin = screen.server === 'auth' || screen.id === 'pa-agency-service' ? signInOrigin : app.baseUrl;
+    const resident = residentScreens.includes(screen.id);
+    const origin = resident ? residentOrigin : screen.server === 'synthetic' ? app.baseUrl : signInOrigin;
     try {
+      if (resident) {
+        await browser.send('Network.setCookie', {
+          name: 'jawn_oidc_session', value: residentSession, url: residentOrigin, httpOnly: true, sameSite: 'Lax',
+        });
+        await browser.navigate(`${residentOrigin}/home.html`);
+        assert.equal(await browser.evaluate(`fetch('/api/resident/account', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+        }).then((response) => response.ok)`), true, 'the resident account opens');
+      }
       await browser.navigate(origin + screen.path);
       // Staff pages stay hidden until their first request returns, so wait until both are visible.
       await browser.wait("['main', 'h1'].every((name) => [...document.querySelectorAll(name)].some((element) => element.getClientRects().length))");
       if (screen.id === 'agency-entry') {
         await browser.wait("document.querySelector('#workspace-agency') || document.querySelector('[role=alert]')");
       }
+      // A sign-in page or an error page can look tidy too, so the review counts only when the declared page is showing.
+      await browser.wait(`${SHOWN_TITLE} === ${JSON.stringify(screen.heading)}`).catch(() => {});
       await delay(500);
       await browser.evaluate('document.fonts.ready.then(() => true)');
+      assert.equal(await browser.evaluate(SHOWN_TITLE), screen.heading, 'the declared page is showing');
       const navigation = await browser.evaluate(`(() => {
         const disclosure = document.querySelector('.workspace-navigation');
         const summary = disclosure?.querySelector('summary');
@@ -93,7 +118,7 @@ try {
   await writeFile('generated-artifacts/design-screen-review.json', JSON.stringify({
     schemaVersion: 1, screenCount: manifest.screens.length, results, failures,
     limitations: [
-      'Sign-in pages are reviewed signed out; this suite does not verify a live identity provider, sign-up, or recovery.',
+      'Sign-in pages are reviewed signed out, and resident pages with a test identity; this suite does not verify a live identity provider, sign-up, or recovery.',
       'Protected role data comes from isolated test stores; owner full-console behavior is checked separately.',
       'Initial-view and bottom screenshots plus explicit workflow scripts are not every possible runtime state.',
     ],

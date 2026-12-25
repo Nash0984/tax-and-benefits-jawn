@@ -25,6 +25,8 @@ test('condition evaluator handles adaptive numeric, choice, and compound predica
   assert.equal(evaluateCondition({ fact: 'children', gt: 0 }, { children: '' }), false);
   assert.equal(evaluateCondition({ fact: 'housingType', in: ['Rent', 'Own'] }, { housingType: 'Rent' }), true);
   assert.equal(evaluateCondition({ fact: 'housingType', in: ['Rent', 'Own'] }, { housingType: 'No fixed address' }), false);
+  assert.equal(evaluateCondition({ fact: 'applicantAge', gte: 65 }, { applicantAge: '65' }), true);
+  assert.equal(evaluateCondition({ fact: 'applicantAge', gte: 65 }, { applicantAge: '64' }), false);
   assert.equal(
     evaluateCondition({
       any: [{ fact: 'applicantAge', gte: 65 }, { fact: 'hasOlderAdultOrDisability', equals: 'Yes' }],
