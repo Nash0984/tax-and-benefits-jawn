@@ -5,6 +5,20 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+// The service was renamed. Releasing beside an old one would leave two copies, and
+// Terraform would try to delete the old one, so stop and let the owner decide.
+export function assertNoOldService({ projectId, environment }, run = execFileSync) {
+  const oldName = `civic-${environment}-jawn-the-younger`;
+  const found = String(run('gcloud', [
+    'run', 'services', 'list', '--project', projectId,
+    `--filter=metadata.name=${oldName}`, '--format=value(metadata.name)',
+  ], { encoding: 'utf8' })).trim();
+  if (found) {
+    throw new Error(`The old Cloud Run service ${oldName} exists. Nothing was changed. `
+      + `Move its web address and data to civic-${environment}-tax-and-benefits-jawn, or delete it, then run the release again.`);
+  }
+}
+
 export function buildDeploymentPlan({
   projectId,
   region = 'us-east1',
@@ -44,6 +58,10 @@ export function buildDeploymentPlan({
         command: ['gcloud', 'builds', 'submit', '--project', projectId, '--region', region, '--tag', imageUri, '.'],
       },
       {
+        name: 'Point the schema release job at the new image',
+        command: ['gcloud', 'run', 'jobs', 'update', jobName, '--project', projectId, '--region', region, '--image', imageUri],
+      },
+      {
         name: 'Run schema release job',
         command: ['gcloud', 'run', 'jobs', 'execute', jobName, '--project', projectId, '--region', region, '--wait'],
       },
@@ -69,6 +87,7 @@ function parseCliArgs(argv) {
     else if (argv[i] === '--environment' && argv[i + 1]) options.environment = argv[++i];
     else if (argv[i] === '--image-tag' && argv[i + 1]) options.imageTag = argv[++i];
     else if (argv[i] === '--apply') options.apply = true;
+    else if (argv[i] === '--check-old-service') options.checkOldService = true;
   }
   return options;
 }
@@ -80,6 +99,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   const plan = buildDeploymentPlan(options);
+  if (options.checkOldService || options.apply) {
+    try {
+      assertNoOldService(options);
+    } catch (error) {
+      console.error(error.message);
+      process.exit(1);
+    }
+    if (options.checkOldService) {
+      console.log('No old service was found.');
+      process.exit(0);
+    }
+  }
   if (!options.apply) {
     console.log(JSON.stringify({ mode: 'dry-run', ...plan }, null, 2));
     process.exit(0);

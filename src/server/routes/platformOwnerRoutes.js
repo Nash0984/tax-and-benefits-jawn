@@ -1,7 +1,7 @@
 import { AppError } from '../../errors.js';
 import { sameCode } from '../../identifiers/codeIdentity.js';
 import { validRuleDate } from '../../rules/shared/dates.js';
-import { RULE_CURRENTNESS_STATES } from '../../rules/shared/currentness.js';
+import { reviewMark, RULE_CURRENTNESS_STATES } from '../../rules/shared/currentness.js';
 import { contactCenterProviderReport } from '../../messaging/contactCenterProviderCatalog.js';
 import { clearPlatformAgencyCookie, platformAgencyCookie, readPlatformAgencyId } from '../httpHelpers.js';
 
@@ -267,8 +267,9 @@ export function registerPlatformOwnerRoutes({
     filters.limit = numberFilter('limit', 40, 100);
     filters.offset = numberFilter('offset', 0, 10000);
     const assessed = await sharedProgramReferences.currentnessRecords({ asOf: filters.asOf });
-    const counts = Object.fromEntries(RULE_CURRENTNESS_STATES.map((status) => [status, 0]));
-    assessed.forEach(({ currentness }) => { counts[currentness.status] = (counts[currentness.status] ?? 0) + 1; });
+    const tally = new Map(RULE_CURRENTNESS_STATES.map((status) => [status, 0]));
+    for (const { currentness: { status } } of assessed) tally.set(status, (tally.get(status) ?? 0) + 1);
+    const counts = Object.fromEntries(tally);
     const search = (filters.search ?? '').trim().toLowerCase();
     const filtered = assessed.filter(({ reference, currentness }) => {
       const title = `${reference.program} · ${reference.key}`;
@@ -296,6 +297,7 @@ export function registerPlatformOwnerRoutes({
           status: currentness.status,
           effectiveStatus: currentness.effectiveStatus,
           reviewStatus: currentness.reviewStatus,
+          ...reviewMark(!reference.reviewEvidence),
           conflicting: currentness.conflicting,
           effective: { from: reference.from, to: reference.through },
           value: reference.values,
@@ -306,7 +308,7 @@ export function registerPlatformOwnerRoutes({
             verifiedBy: currentness.verifiedBy,
             reviewDueOn: currentness.reviewDueOn,
             sourceEvidenceStatus: currentness.sourceEvidenceStatus,
-            missingReviewEvidence: !currentness.verifiedAt || !currentness.verifiedBy,
+            missingReviewEvidence: !reference.reviewEvidence,
           },
           controllingSources: [{
             citation: reference.authority.citation,

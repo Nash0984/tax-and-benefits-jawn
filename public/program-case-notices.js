@@ -1,5 +1,5 @@
 import { h } from './shared.js';
-import { evidenceHelp, snapshotMatchLabel } from './evidence-help.js';
+import { evidenceHelp, reviewMarkNote, snapshotMatchLabel } from './evidence-help.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, label), control, hint ? h('p', { class: 'hint' }, hint) : null);
@@ -84,6 +84,7 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
       h('h4', {}, revision.title),
       h('span', { class: 'pc-pill' }, `Revision ${revision.revision} · ${statusLabel(revision.status)}`)),
     h('p', { class: 'pc-notice-copy' }, revision.body),
+    reviewMarkNote(revision),
     h('p', { class: 'pc-source' }, `Type: ${statusLabel(revision.kind)}`),
     savedRecordCheck(revision.snapshotReproducible, revision.snapshotHash, applicant, 'This notice'),
     revision.appealDeadlineOn ? h('p', {}, `Appeal date recorded: ${formatDate(revision.appealDeadlineOn)}. This is not a legal deadline determination.`) : null,
@@ -161,6 +162,7 @@ function appealCard(appeal, applicant, actions) {
       h('h4', {}, `Request for review · ${appeal.noticeTitle}`),
       h('span', { class: 'pc-pill' }, statusLabel(appeal.status))),
     h('p', {}, appeal.statement),
+    reviewMarkNote(appeal),
     appeal.accessNeeds ? h('p', {}, h('strong', {}, 'Access needs: '), appeal.accessNeeds) : null,
     savedRecordCheck(appeal.evidenceSnapshotReproducible, appeal.evidenceHash, applicant, 'This request for review'),
     appeal.appealDeadlineOn ? h('p', { class: 'pc-muted' }, `Notice recorded date: ${formatDate(appeal.appealDeadlineOn)}. The agency must confirm applicable deadlines.`) : null);

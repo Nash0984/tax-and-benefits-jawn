@@ -57,6 +57,13 @@ jobs:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.GCP_DEPLOYER_SERVICE_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
+      - name: Stop if the service under its old name still exists
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          TARGET_ENV: ${{ inputs.environment }}
+        run: |
+          node scripts/gcp/deploy-portfolio.mjs --project "${GCP_PROJECT_ID}" \
+            --environment "${TARGET_ENV}" --check-old-service
       - name: Build and push immutable container image
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
@@ -80,7 +87,9 @@ jobs:
             --project "${GCP_PROJECT_ID}" \
             --region "${GCP_REGION}" \
             --wait
-      - name: Deploy Cloud Run service and verify health
+      # The deploy command fails unless the new revision passes its /readyz startup probe.
+      # The service is private and run.app reserves some paths ending in z, so no request is made from here.
+      - name: Deploy Cloud Run service
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           GCP_REGION: ${{ inputs.region }}
@@ -92,6 +101,3 @@ jobs:
             --region "${GCP_REGION}" \
             --image "${IMAGE_URI}" \
             --quiet
-          SERVICE_URL="$(gcloud run services describe "${SERVICE}" --project "${GCP_PROJECT_ID}" --region "${GCP_REGION}" --format='value(status.url)')"
-          curl --fail --silent --show-error "${SERVICE_URL}/healthz"
-          curl --fail --silent --show-error "${SERVICE_URL}/readyz"

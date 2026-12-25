@@ -12,7 +12,6 @@ import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postg
 import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
-import { reviewedProgramReferences } from './helpers/reviewedProgramReferences.js';
 
 const agency = '/api/program-reference-publication';
 const platform = '/api/platform/reviewed-references';
@@ -28,7 +27,7 @@ const bodyFor = (draft, report, changes) => ({ ...draft, previewHash: report.pre
   confirmGaps: false, ...changes });
 
 test('agency publication requires an exact preview and approval for deliberate gaps, and changes only its own case selection', async (t) => {
-  const store = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
+  const store = createProgramReferenceStore({ candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: store });
   t.after(() => app.close());
   const post = (path, body, options) => app.call(path, { method: 'POST', body, ...options });
@@ -117,7 +116,7 @@ test('a selector release survives reopening the store, leaves another agency unc
   const path = join(dir, 'agency.sqlite');
   const otherDb = openDatabase(':memory:');
   t.after(() => otherDb.close());
-  const shared = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
+  const shared = createProgramReferenceStore({ candidates: [] });
   const previous = shared.reviewedReferences().find(({ id }) => id === 'liheap-md-fy27-v1');
   const scope = scopeForReference(previous);
   const records = shared.reviewedReferences().filter((row) => scopeForReference(row) === scope)
@@ -145,7 +144,7 @@ test('shared publication requires a verified platform grant; local admins and pl
   const reviewerIdentity = 'user_ReferenceTestReviewer';
   const ownerSetup = await owner.issueSetup();
   await owner.claim({ code: ownerSetup.code }, ownerIdentity);
-  const store = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
+  const store = createProgramReferenceStore({ candidates: [] });
   const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(control.pool, {
     baseReferences: store.reviewedReferences(),
   });

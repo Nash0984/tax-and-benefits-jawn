@@ -2,7 +2,8 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseRuntimeConfig } from './config/runtimeConfig.js';
-import { createLogger } from './observability/logger.js';
+import { createLogger, safeErrorMessage } from './observability/logger.js';
+import { startRateLimitCleanup } from './server/rateLimiter.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { createServer } from './server/createServer.js';
@@ -32,6 +33,7 @@ const bootstrapLogger = createLogger({
 let logger = bootstrapLogger;
 let platformPool = null;
 let server = null;
+let stopRateLimitCleanup = () => {};
 let tenants = [];
 let stage = 'runtime_configuration';
 
@@ -129,6 +131,8 @@ try {
     logger,
   });
 
+  stopRateLimitCleanup = startRateLimitCleanup({ pool: platformPool, logger });
+
   stage = 'platform_owner_check';
   const ownerClaimed = await platformOwner.hasOwner();
   stage = 'server_listen';
@@ -145,7 +149,7 @@ try {
     server.once('listening', onListening);
     server.listen(port, host);
   });
-  server.on('error', (error) => logger.error('server.error', { error }));
+  server.on('error', (error) => logger.error('server.error', { reason: safeErrorMessage(error), error }));
 
   logger.info('server.started', {
     message: 'Benefits and services platform is running.',
@@ -174,15 +178,16 @@ try {
   for (const signal of ['SIGINT', 'SIGTERM']) {
     process.once(signal, () => {
       logger.info('server.stopping', { message: `Received ${signal}; closing server cleanly.`, signal });
+      stopRateLimitCleanup();
       server.close(async (error) => {
-        if (error) logger.error('server.shutdown_failed', { error });
+        if (error) logger.error('server.shutdown_failed', { reason: safeErrorMessage(error), error });
         for (const tenant of tenants) {
           tenant.db.close();
         }
         try {
           await platformPool.end();
         } catch (poolError) {
-          logger.error('database.shutdown_failed', { error: poolError });
+          logger.error('database.shutdown_failed', { reason: safeErrorMessage(poolError), error: poolError });
           process.exitCode = 1;
         }
       });
@@ -192,8 +197,10 @@ try {
   logger.error('startup.failed', {
     stage,
     message: `Startup failed during ${stage}.`,
+    reason: safeErrorMessage(error),
     error,
   });
+  stopRateLimitCleanup();
   if (server?.listening) {
     await new Promise((resolve) => server.close(resolve));
   }
@@ -201,14 +208,14 @@ try {
     try {
       tenant.db.close();
     } catch (closeError) {
-      logger.error('startup.tenant_cleanup_failed', { stage, error: closeError });
+      logger.error('startup.tenant_cleanup_failed', { stage, reason: safeErrorMessage(closeError), error: closeError });
     }
   }
   if (platformPool) {
     try {
       await platformPool.end();
     } catch (closeError) {
-      logger.error('startup.database_cleanup_failed', { stage, error: closeError });
+      logger.error('startup.database_cleanup_failed', { stage, reason: safeErrorMessage(closeError), error: closeError });
     }
   }
   process.exitCode = 1;

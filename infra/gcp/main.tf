@@ -33,6 +33,7 @@ locals {
     jawn_clerk_secret_key          = { id = "${local.name_prefix}-jawn-clerk-secret-key", accessor = "jawn_platform" }
     jawn_clerk_publishable_key     = { id = "${local.name_prefix}-jawn-clerk-publishable-key", accessor = "jawn_platform" }
     jawn_session_secret            = { id = "${local.name_prefix}-jawn-session-secret", accessor = "jawn_platform" }
+    jawn_rate_limit_secret         = { id = "${local.name_prefix}-jawn-rate-limit-secret", accessor = "jawn_platform" }
     jawn_resend_api_key            = { id = "${local.name_prefix}-jawn-resend-api-key", accessor = "jawn_platform" }
     partner_reporting_database_url = { id = "${local.name_prefix}-partner-reporting-database-url", accessor = "partner_reporting" }
     partner_reporting_session      = { id = "${local.name_prefix}-partner-reporting-session-secret", accessor = "partner_reporting" }
@@ -210,6 +211,7 @@ resource "google_storage_bucket" "static_sites" {
 }
 
 resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
+  count    = contains(var.deploy_apps, "tax_and_benefits_jawn") ? 1 : 0
   name     = "${local.name_prefix}-tax-and-benefits-jawn"
   location = var.region
   ingress  = "INGRESS_TRAFFIC_ALL"
@@ -297,6 +299,15 @@ resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
         }
       }
       env {
+        name = "RATE_LIMIT_SECRET"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.portfolio["jawn_rate_limit_secret"].secret_id
+            version = "latest"
+          }
+        }
+      }
+      env {
         name = "RESEND_API_KEY"
         value_source {
           secret_key_ref {
@@ -339,6 +350,7 @@ resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
 }
 
 resource "google_cloud_run_v2_job" "jawn_schema_release" {
+  count    = contains(var.deploy_apps, "tax_and_benefits_jawn") ? 1 : 0
   name     = "${local.name_prefix}-jawn-schema-release"
   location = var.region
   labels   = local.common_labels
@@ -391,7 +403,7 @@ resource "google_cloud_run_v2_job" "jawn_schema_release" {
 }
 
 resource "google_cloud_run_v2_service" "portfolio_services" {
-  for_each = {
+  for_each = { for key, app in {
     partner_change_reporting = {
       name            = "${local.name_prefix}-partner-change-reporting"
       image           = "${local.image_base}/partner-change-reporting:${var.image_tag}"
@@ -434,7 +446,7 @@ resource "google_cloud_run_v2_service" "portfolio_services" {
       health_path     = "/healthz"
       db_secret       = null
     }
-  }
+  } : key => app if contains(var.deploy_apps, key) }
 
   name     = each.value.name
   location = var.region
@@ -513,6 +525,7 @@ resource "google_cloud_run_v2_service" "portfolio_services" {
 }
 
 resource "google_monitoring_uptime_check_config" "jawn_health" {
+  count        = contains(var.deploy_apps, "tax_and_benefits_jawn") ? 1 : 0
   display_name = "${local.name_prefix} tax-and-benefits-jawn /readyz"
   timeout      = "10s"
   period       = "60s"
@@ -528,7 +541,7 @@ resource "google_monitoring_uptime_check_config" "jawn_health" {
     type = "uptime_url"
     labels = {
       project_id = var.project_id
-      host       = replace(google_cloud_run_v2_service.tax_and_benefits_jawn.uri, "https://", "")
+      host       = replace(google_cloud_run_v2_service.tax_and_benefits_jawn[0].uri, "https://", "")
     }
   }
 

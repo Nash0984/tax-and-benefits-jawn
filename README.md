@@ -214,9 +214,19 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 
 - **Partner records.** 600 attempts a minute for each partner ID the sender claims, accepted or refused. Past that the answer is `429 rate_limited` with a `Retry-After` header. The portal stops, keeps the unsent rows approved and shows the wait. Rows already sent are not repeated.
 - **Audit log.** A refusal is written to the audit log, so 20 refusals a minute for one partner ID are logged one by one. After that the log gets a single `partner.rejections_suppressed` line for the minute, and a `partner.rate_limited` line when a partner first hits the cap.
-- **Public routes.** 300 POSTs a minute per sender address across partner records, consents and applicant uploads, and 30 sign-in attempts a minute.
-- Limits live in memory and reset when the server restarts. Counts use fixed one-minute windows, so a burst at a window edge can briefly pass double the limit. Set different numbers with the `partnerLimits` and `rateLimits` options of `createServer`.
-- The server answers only on this computer, so every sender shares one address today. Check the address handling again before putting the server behind a proxy.
+- **Public routes.** 300 POSTs a minute per sender address across partner records, consents and applicant uploads, and 30 sign-in attempts a minute. Staff invitations are limited to 5 an hour, and 3 an hour for one recipient.
+- **Where counts are kept.** The public route, sign-in and invitation counts are kept in PostgreSQL when the server uses it, so instances share them and a restart keeps them. Partner record counts and rule test counts live in each server's memory and reset on restart.
+- **Addresses and emails.** The database holds only an HMAC of each one, keyed with `RATE_LIMIT_SECRET` (at least 32 random characters). A hosted start (Cloud Run, or `APP_ENV` or `NODE_ENV` of `staging` or `production`) stops without it. A local run without it uses a random key, so counts reset on restart. Expired rows are deleted at start and every five minutes.
+- **Windows.** Counts use fixed one-minute windows (one hour for invitations), so a burst at a window edge can briefly pass double the limit. Set different numbers with the `partnerLimits` and `rateLimits` options of `createServer`.
+- **Behind a proxy.** With `TRUST_PROXY=true`, or on Cloud Run, the sender is the last address in `X-Forwarded-For`. Otherwise it is the connecting address. Check this against the hosting proxy before real use.
+
+## Rules marked "not yet reviewed"
+
+A rule or program table answers if it has a legal source and is in date. When no record says who reviewed it and when, every result that uses it says **not yet reviewed**. Pages show the words, and API and tool answers carry `reviewMark: "not yet reviewed"`. The mark does not mean the value is wrong or right.
+
+On December 25, 2026 this covers 1,942 of the 5,614 current shared rules and all 30 built-in program tables. Of the 1,942, 1,934 name a reviewer but record no review date, so they stay marked.
+
+A rule is still refused when it has no legal source, is past its effective dates or its recorded review deadline, is withdrawn, or conflicts with another version. An expired rule at one level (for example a state) does not block a current rule at another (for example federal). A withdrawn rule still does.
 
 ## Consent screen
 

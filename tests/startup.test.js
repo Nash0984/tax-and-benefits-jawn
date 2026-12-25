@@ -115,6 +115,7 @@ test('startup reports a database setup failure without exposing connection detai
   assert.ok(failure);
   assert.equal(failure.stage, 'platform_database_setup');
   assert.equal(typeof failure.error.name, 'string');
+  assert.match(failure.reason, /ECONNREFUSED/);
   assert.equal(output.includes('private-password'), false);
   assert.equal(output.includes(connectionString), false);
 });

@@ -180,10 +180,10 @@ test('shared rule currentness is owner-only, filtered safely, and reports releas
   }
 
   app.identity(OWNER);
-  const unresolved = await app.call('/api/platform/rule-currentness?status=unresolved&limit=5');
+  const unresolved = await app.call('/api/platform/rule-currentness?status=not_reviewed&limit=5');
   assert.equal(unresolved.status, 200, unresolved.text);
   assert.equal(unresolved.json.records.length, 5);
-  assert.equal(unresolved.json.records.every((row) => row.status === 'unresolved'), true);
+  assert.equal(unresolved.json.records.every((row) => row.status === 'not_reviewed' && row.reviewMark === 'not yet reviewed'), true);
   assert.equal(unresolved.json.asOf, '2026-11-06');
   assert.equal(Object.values(unresolved.json.counts).reduce((sum, value) => sum + value, 0), 7233);
   assert.ok(unresolved.json.records.every((row) => row.program && row.jurisdiction
@@ -200,7 +200,8 @@ test('shared rule currentness is owner-only, filtered safely, and reports releas
   assert.equal(references.status, 200, references.text);
   assert.equal(references.json.records.length, 5);
   assert.equal(references.json.records.every((row) => row.recordType === 'program-reference'
-    && row.status === 'not_reviewed' && row.evidence.missingReviewEvidence === true), true);
+    && row.status === 'not_reviewed' && row.reviewMark === 'not yet reviewed'
+    && row.evidence.sourceEvidenceStatus === 'valid' && row.evidence.missingReviewEvidence === true), true);
   assert.ok(Array.isArray(references.json.records[0].value));
   assert.ok(references.json.records[0].controllingSources[0].citation);
   assert.ok(Object.values(references.json.counts).reduce((sum, value) => sum + value, 0) >= references.json.total);

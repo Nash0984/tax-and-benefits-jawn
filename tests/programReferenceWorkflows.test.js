@@ -8,7 +8,6 @@ import { createProgramReferenceStore } from '../src/rules/programReferenceStore.
 import { startTestServer } from './helpers/startTestServer.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
-import { reviewedProgramReferences } from './helpers/reviewedProgramReferences.js';
 
 const staff = { id: 1 };
 const packageFor = (program, jurisdiction) => loadPortfolioCatalog().list().find((item) =>
@@ -16,11 +15,8 @@ const packageFor = (program, jurisdiction) => loadPortfolioCatalog().list().find
 const energy = (jurisdiction, cents, size = 1) => ({
   [jurisdiction === 'md' ? 'grossMonthlyIncomeCents' : 'grossIncomeLast30DaysCents']: cents, programHouseholdSize: size,
 });
-function setup(t, { references, sourceReview = true } = {}) {
-  const sourceRecords = references ?? PROGRAM_REFERENCES;
-  const referenceStore = createProgramReferenceStore({
-    references: sourceReview ? reviewedProgramReferences(sourceRecords) : sourceRecords,
-  });
+function setup(t, { references } = {}) {
+  const referenceStore = createProgramReferenceStore({ references });
   function agency(state) {
     const db = openDatabase(':memory:');
     t.after(() => db.close());
@@ -33,25 +29,26 @@ function setup(t, { references, sourceReview = true } = {}) {
   return { referenceStore, agency };
 }
 
-test('program references without a recorded source review are usable and labelled not reviewed', async (t) => {
-  const { agency, referenceStore } = setup(t, { sourceReview: false });
-  const { cases } = agency('MD');
-  const draft = open(cases, 'LIHEAP', 'md', '2026-11-21', energy('md', 1));
-  const view = await evaluate(cases, draft);
-  assert.equal(view.history[0].status, 'completed');
+test('a built-in table with no recorded review drives a case result that says so', async (t) => {
+  const { agency, referenceStore } = setup(t);
+  const { cases } = agency('IL');
+  const draft = open(cases, 'LIHEAP', 'il', '2026-11-21', energy('il', 1));
+  const checked = await evaluate(cases, draft);
+  assert.equal(checked.reviewMark, 'not yet reviewed');
+  assert.equal(checked.policyBinding.reviewMark, 'not yet reviewed');
+  assert.equal(checked.history[0].reviewMark, 'not yet reviewed');
   const current = referenceStore.currentnessRecords({ asOf: '2026-11-21' })
-    .find(({ reference }) => reference.id === 'liheap-md-fy27-v1');
+    .find(({ reference }) => reference.program === 'LIHEAP' && reference.jurisdiction === 'IL');
   assert.equal(current.currentness.status, 'not_reviewed');
-  assert.equal(current.currentness.reviewStatus, 'not_reviewed');
-  assert.equal(current.currentness.verifiedAt, null);
+  assert.equal(current.currentness.sourceEvidenceStatus, 'valid');
+  assert.equal(current.currentness.verifiedBy, null);
 });
 
 test('a reference with an explicit review deadline stops being available on that date', () => {
   const md = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
-  const references = reviewedProgramReferences([md], {
-    verifiedAt: '2026-11-01',
-    reviewDueOn: '2026-11-20',
-  });
+  const references = [{ ...md, reviewEvidence: {
+    verifiedAt: '2026-11-01', verifiedBy: 'synthetic-fixture', reviewDueOn: '2026-11-20',
+  } }];
   const referenceStore = createProgramReferenceStore({
     references,
     candidates: [],
@@ -64,11 +61,7 @@ test('a reference with an explicit review deadline stops being available on that
 
 test('an explicitly withdrawn reference cannot support new dates but remains available before withdrawal', () => {
   const md = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
-  const [withdrawn] = reviewedProgramReferences([{
-    ...md,
-    status: 'withdrawn',
-    withdrawnOn: '2026-11-15',
-  }]);
+  const withdrawn = { ...md, status: 'withdrawn', withdrawnOn: '2026-11-15' };
   const referenceStore = createProgramReferenceStore({
     references: [withdrawn],
     candidates: [],
@@ -311,7 +304,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
     values: [260000, ...original.values.slice(1)], authority: {
       authority: 'Synthetic test authority', citation: 'Synthetic revised monthly table', url: 'https://example.invalid/revised-table',
     } };
-  let release = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences(PROGRAM_REFERENCES) });
+  let release = createProgramReferenceStore({ candidates: [], references: PROGRAM_REFERENCES });
   const app = await startTestServer({ multiAgency: true,
     programReferenceStore: { resolve: (...args) => release.resolve(...args), staged: () => release.staged() } });
   t.after(() => app.close());
@@ -330,7 +323,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal(decided.status, 200, decided.text);
   const { version, decisions, decision } = decided.json;
 
-  release = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences(otherReferences) });
+  release = createProgramReferenceStore({ candidates: [], references: otherReferences });
   const unsupported = await app.call(path);
   assert.equal(unsupported.status, 200, unsupported.text);
   assert.equal(unsupported.json.policyBinding.referenceStatus, 'outside_period');
@@ -346,7 +339,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.deepEqual(unsupported.json.decision, decision);
 
   release = createProgramReferenceStore({
-    candidates: [], references: reviewedProgramReferences([...otherReferences, replacement]),
+    candidates: [], references: [...otherReferences, replacement],
   });
   const savedCaseRecords = () => [
     app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(created.json.id),
@@ -400,7 +393,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
 
 test('staff queue filters on the saved case date, before the display limit, without exposing flags to other agencies or applicants', async (t) => {
   const published = (references) => createProgramReferenceStore({
-    candidates: [], references: reviewedProgramReferences(references),
+    candidates: [], references,
   });
   let release = published(PROGRAM_REFERENCES);
   const app = await startTestServer({ multiAgency: true,
@@ -475,7 +468,7 @@ test('staff queue filters on the saved case date, before the display limit, with
 
 test('bound case detail diagnoses each missing or overlapping reference at the saved date without a fallback or a write', async (t) => {
   const published = (references) => createProgramReferenceStore({
-    candidates: [], references: reviewedProgramReferences(references),
+    candidates: [], references,
   });
   let release = published(PROGRAM_REFERENCES);
   const app = await startTestServer({ multiAgency: true, programReferenceStore: { resolve: (...args) => release.resolve(...args) } });

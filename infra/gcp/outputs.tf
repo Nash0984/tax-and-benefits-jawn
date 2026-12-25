@@ -20,7 +20,7 @@ output "qc_artifacts_bucket" {
 
 output "tax_and_benefits_jawn_url" {
   description = "Cloud Run HTTPS endpoint for tax-and-benefits-jawn."
-  value       = google_cloud_run_v2_service.tax_and_benefits_jawn.uri
+  value       = one(google_cloud_run_v2_service.tax_and_benefits_jawn[*].uri)
 }
 
 output "portfolio_service_urls" {

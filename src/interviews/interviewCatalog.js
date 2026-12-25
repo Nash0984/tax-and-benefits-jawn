@@ -1,4 +1,5 @@
 import { installedSharedRules } from '../rules/shared/release.js';
+import { reviewMark } from '../rules/shared/currentness.js';
 import { applicationSourceQuestions } from '../applications/applicationQuestionCatalog.js';
 import { loadAgencyPack } from './agencyPackLoader.js';
 
@@ -26,6 +27,7 @@ function collectSharedRuleMetadata(release, jurisdictionCode, sharedRulePrograms
           jurisdiction: record.jurisdiction,
           kind: record.kind,
           sourceStatus: record.sourceStatus,
+          ...reviewMark(record.reviewMark),
           citations: record.citations,
         };
         if (scope === jurisdictionUpper) jurisdictionRules.push(summary);
@@ -39,6 +41,8 @@ function collectSharedRuleMetadata(release, jurisdictionCode, sharedRulePrograms
     jurisdictionRuleCount: jurisdictionRules.length,
     federalRuleCount: federalRules.length,
     totalRuleCount: jurisdictionRules.length + federalRules.length,
+    unreviewedRuleCount: [...jurisdictionRules, ...federalRules].filter((rule) => rule.reviewMark).length,
+    ...reviewMark([...jurisdictionRules, ...federalRules].some((rule) => rule.reviewMark)),
     citationCount: new Set([...jurisdictionRules, ...federalRules]
       .flatMap(({ citations }) => citations ?? [])
       .map(({ citation, url, locator }) => `${citation}\n${url ?? ''}\n${locator ?? ''}`)).size,

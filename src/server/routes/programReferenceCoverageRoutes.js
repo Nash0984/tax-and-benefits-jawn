@@ -5,6 +5,7 @@ import { programReferenceSelector, validPolicyDate } from '../../rules/programRe
 import { evidenceHash } from '../../rules/partnerEvaluationSnapshot.js';
 import { programReferenceSuggestions } from '../../rules/programReferenceSuggestions.js';
 import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
+import { reviewMark } from '../../rules/shared/currentness.js';
 
 const coverage = '/api/admin/program-reference-coverage';
 const suggestions = '/api/program-reference-suggestions';
@@ -75,6 +76,7 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
               status: currentness.status,
               effectiveStatus: currentness.effectiveStatus,
               reviewStatus: currentness.reviewStatus,
+              ...reviewMark(!reviewEvidence),
               verifiedAt: currentness.verifiedAt,
               reviewDueOn: currentness.reviewDueOn,
               sourceEvidenceStatus: currentness.sourceEvidenceStatus,

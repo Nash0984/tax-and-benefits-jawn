@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { createLogger } from '../observability/logger.js';
 
@@ -27,12 +27,29 @@ export function createRateLimiter({ limit, windowMs, clock = () => new Date() })
   return { hit, size: () => windows.size };
 }
 
-function hashBucketKey(key) {
-  return createHash('sha256').update(String(key ?? 'unknown')).digest('hex');
+// Used when no server secret is configured (local development and tests). It is
+// never stored, so stored keys cannot be matched to addresses. Limits then last
+// only as long as this process and are not shared between instances.
+const processSecret = randomBytes(32);
+
+const DELETE_EXPIRED = 'DELETE FROM platform_rate_limit_windows WHERE expires_at_ms <= $1';
+
+// Expired rows are deleted when the server starts and then on a timer, so they
+// do not stay until enough new requests arrive. Returns a function that stops it.
+export function startRateLimitCleanup({ pool, logger, intervalMs = 5 * 60_000, clock = () => new Date() }) {
+  const run = () => {
+    pool.query(DELETE_EXPIRED, [clock().getTime()])
+      .catch((error) => logger.error('rate_limit.cleanup_failed', { error }));
+  };
+  run();
+  const timer = setInterval(run, intervalMs);
+  timer.unref?.();
+  return () => clearInterval(timer);
 }
 
 // Shared PostgreSQL-backed fixed-window rate limiter for multi-instance and restart-safe deployments.
-// Keys are SHA-256 hashed before persistence so raw client IP addresses or emails are never stored.
+// Keys are stored as HMAC-SHA-256 under the server secret. A plain hash of an address can
+// be reversed by hashing every possible address, so the secret is what protects them.
 export function createPostgresRateLimiter({
   pool,
   scope,
@@ -40,6 +57,7 @@ export function createPostgresRateLimiter({
   windowMs,
   clock = () => new Date(),
   pruneEvery = 200,
+  secret,
   logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
 }) {
   if (!pool || typeof pool.query !== 'function') {
@@ -54,10 +72,7 @@ export function createPostgresRateLimiter({
     const operationId = randomUUID();
     const startedAt = performance.now();
     try {
-      const result = await pool.query(
-        'DELETE FROM platform_rate_limit_windows WHERE expires_at_ms <= $1',
-        [nowMs],
-      );
+      const result = await pool.query(DELETE_EXPIRED, [nowMs]);
       const deletedCount = result.rowCount ?? 0;
       logger.info('rate_limit.prune_completed', {
         operationId,
@@ -80,7 +95,7 @@ export function createPostgresRateLimiter({
   async function hit(key) {
     const nowMs = clock().getTime();
     const expiresAtMs = nowMs + windowMs;
-    const bucketKey = hashBucketKey(key);
+    const bucketKey = createHmac('sha256', secret || processSecret).update(String(key ?? 'unknown')).digest('hex');
     const { rows } = await pool.query(
       `INSERT INTO platform_rate_limit_windows (scope, bucket_key, window_start_ms, hit_count, expires_at_ms)
        VALUES ($1, $2, $3, 1, $4)

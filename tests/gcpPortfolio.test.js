@@ -13,7 +13,7 @@ import { applyPostgresSchemaReleases, applySqliteSchemaReleases, loadOrderedMigr
 import { createAgencyRouter } from '../src/server/agencyRouter.js';
 import { runRetentionSweep } from '../src/server/buildAgencyRuntime.js';
 import { verifyGcpPortfolio } from '../scripts/gcp/verify-portfolio.mjs';
-import { buildDeploymentPlan } from '../scripts/gcp/deploy-portfolio.mjs';
+import { assertNoOldService, buildDeploymentPlan } from '../scripts/gcp/deploy-portfolio.mjs';
 
 test('parseRuntimeConfig adapts cleanly for local and Cloud Run environments without exposing secrets', () => {
   const local = parseRuntimeConfig({}, { root: '/tmp/workspace' });
@@ -33,6 +33,7 @@ test('parseRuntimeConfig adapts cleanly for local and Cloud Run environments wit
       CLOUD_SQL_INSTANCE: 'my-project:us-east1:civic-staging-pg16',
       NEUTRAL_HOSTNAMES: 'staging.example.gov, https://civic-staging.run.app',
       CLERK_SECRET_KEY: 'sk_test_example_not_logged',
+      RATE_LIMIT_SECRET: 'synthetic-rate-limit-secret-for-tests',
     },
     { root: '/tmp/workspace' },
   );
@@ -291,7 +292,10 @@ test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment pla
     environment: 'staging',
     imageTag: 'abc1234',
   });
-  assert.equal(plan.steps.length, 3);
+  assert.equal(plan.steps.length, 4);
+  // A first launch has no earlier image, so the job is pointed at the new one before it runs.
+  const verbs = plan.steps.map(({ command }) => command.slice(1, 4).join(' '));
+  assert.deepEqual(verbs.slice(1, 3), ['run jobs update', 'run jobs execute']);
   assert.equal(plan.excludedRepositories.includes('qc_platform_ag'), true);
   assert.equal(plan.excludedRepositories.includes('JAWNmono1'), true);
 
@@ -299,6 +303,20 @@ test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment pla
     () => buildDeploymentPlan({ projectId: 'civic-portfolio-prod', environment: 'production' }),
     /production cutover requires separate explicit approval/,
   );
+});
+
+test('release steps stop with a clear message when the old service exists', () => {
+  const target = { projectId: 'civic-portfolio-dev', environment: 'staging' };
+  const calls = [];
+  const none = (command, args) => { calls.push([command, ...args]); return ''; };
+  assert.doesNotThrow(() => assertNoOldService(target, none));
+  assert.ok(calls[0].includes('--filter=metadata.name=civic-staging-jawn-the-younger'));
+  assert.throws(() => assertNoOldService(target, () => 'civic-staging-jawn-the-younger\n'),
+    /old Cloud Run service civic-staging-jawn-the-younger exists.*Nothing was changed/);
+  assert.throws(() => assertNoOldService(target, () => { throw new Error('permission denied'); }), /permission denied/);
+  const workflow = readFileSync(new URL('../.github/workflows/gcp-release.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.indexOf('--check-old-service') > 0);
+  assert.ok(workflow.indexOf('--check-old-service') < workflow.indexOf('gcloud builds submit'));
 });
 
 test('agencyRouter serves /healthz and /readyz and rejects unconfigured hostnames with 421', async (t) => {

@@ -1,6 +1,7 @@
 import { compileSharedRules } from './compiler.js';
 import { installedSharedRules, SharedRuleError } from './release.js';
 import { runZ3 } from '../z3Engine.js';
+import { reviewMark } from './currentness.js';
 
 /** Both package callers and the HTTP service use this same compiler and solver. */
 export async function evaluateSharedRules(request, { release = installedSharedRules(), solver = runZ3 } = {}) {
@@ -12,18 +13,19 @@ export async function evaluateSharedRules(request, { release = installedSharedRu
     } });
     if (result.status !== 'sat' || result.uniqueness !== 'unsat' || !result.proof) {
       return { status: 'needs_attention', code: 'solver_inconclusive', values: null,
-        evidence: { ...compiled, solver: result }, humanDecision: null };
+        evidence: { ...compiled, solver: result }, humanDecision: null, ...reviewMark(compiled.reviewMark) };
     }
     const notYetReviewed = compiled.rules.filter(({ record, versionIndex }) => {
       const evidence = record.versions[versionIndex].evidence;
       return !evidence?.verified_at || !evidence.verified_by;
     }).map(({ record }) => record.id);
     return { status: 'completed', values: result.values, notYetReviewed,
-      evidence: { ...compiled, solver: result }, humanDecision: null };
+      evidence: { ...compiled, solver: result }, humanDecision: null, ...reviewMark(compiled.reviewMark) };
   } catch (error) {
     if (!(error instanceof SharedRuleError)) throw error;
     return { status: 'needs_attention', code: error.code, message: error.message, details: error.details,
       values: null, release: release.identity, humanDecision: null,
+      ...reviewMark((compiled ?? error.evidence)?.reviewMark),
       ...(compiled || error.evidence ? { evidence: compiled ?? error.evidence } : {}) };
   }
 }

@@ -1,13 +1,15 @@
 import { validRuleDate } from './dates.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 
+export const NOT_YET_REVIEWED = 'not yet reviewed';
+/** The field to add to any output that rests on a rule or table with no recorded review. */
+export const reviewMark = (unreviewed) => (unreviewed ? { reviewMark: NOT_YET_REVIEWED } : {});
+/** A sourced, in-date item answers whether or not a review is recorded. */
+export const isUsableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
+
 export const RULE_CURRENTNESS_STATES = [
   'current', 'not_reviewed', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
 ];
-
-// Missing review records label a rule; they do not block it. Expired, withdrawn,
-// overdue, conflicting and invalid rules stay blocked.
-export const isUsableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
 
 export function assessPolicyCurrentness({
   status: versionStatus, effective, asOf, effectiveOn = asOf, conflicting = false,
@@ -35,7 +37,7 @@ export function assessPolicyCurrentness({
     ? 'unresolved'
     : validRuleDate(reviewDueOn) && reviewDueOn <= asOf
       ? 'review_due'
-      : validRuleDate(verifiedAt) && verifiedBy ? 'reviewed' : 'not_reviewed';
+      : !validRuleDate(verifiedAt) || !verifiedBy ? 'not_reviewed' : 'reviewed';
 
   let status;
   if (effectiveStatus === 'withdrawn') status = 'withdrawn';
@@ -58,6 +60,7 @@ export function assessPolicyCurrentness({
     verifiedBy,
     reviewDueOn,
     sourceEvidenceStatus,
+    ...reviewMark(reviewStatus === 'not_reviewed'),
   };
 }
 

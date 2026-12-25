@@ -1,4 +1,4 @@
-import { assessPolicyCurrentness } from './shared/currentness.js';
+import { assessPolicyCurrentness, reviewMark } from './shared/currentness.js';
 
 const referenceValueCount = {
   'state-plan-income-authority': 3,
@@ -74,9 +74,10 @@ export function assessProgramReferenceCurrentness(reference, {
   withdrawnOn = reference?.withdrawnOn,
   reviewEvidence = reference?.reviewEvidence,
 } = {}) {
-  // The cited authority is validated with the reference. A missing review record only labels it.
-  const sourceEvidenceStatus = reviewEvidence === undefined || validReviewEvidence(reviewEvidence) ? 'valid' : 'invalid';
-  const review = sourceEvidenceStatus === 'valid' ? reviewEvidence : undefined;
+  // A table needs a source to answer. A missing review only marks the answer.
+  const sourceEvidenceStatus = !validAuthority(reference?.authority) ? 'incomplete'
+    : reviewEvidence === undefined || validReviewEvidence(reviewEvidence) ? 'valid' : 'invalid';
+  const recorded = sourceEvidenceStatus === 'valid' ? reviewEvidence : undefined;
   return assessPolicyCurrentness({
     status,
     effective: { from: reference?.from, to: reference?.through },
@@ -84,9 +85,20 @@ export function assessProgramReferenceCurrentness(reference, {
     effectiveOn,
     conflicting,
     sourceEvidenceStatus,
-    verifiedAt: review?.verifiedAt ?? null,
-    verifiedBy: review?.verifiedBy.trim() ?? null,
-    reviewDueOn: review?.reviewDueOn ?? null,
+    verifiedAt: recorded?.verifiedAt ?? null,
+    verifiedBy: recorded?.verifiedBy.trim() ?? null,
+    reviewDueOn: recorded?.reviewDueOn ?? null,
     withdrawnOn,
   });
 }
+
+/**
+ * The mark for a case output that used dated tables. It is worked out when the
+ * output is read, so it never changes a stored snapshot or its hash.
+ */
+export const referenceReviewMark = (...bases) => reviewMark(bases.some((basis) =>
+  basis?.references?.some((reference) => !reference.reviewEvidence)));
+
+/** The same mark for a saved evaluation or notice input. */
+export const caseInputReviewMark = (input) =>
+  referenceReviewMark(input?.datedReferenceInput?.basis, input?.policyBinding?.snapshot);
