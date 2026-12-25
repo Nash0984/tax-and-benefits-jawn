@@ -37,17 +37,29 @@ Google Cloud Application Integration is not used as a blanket replacement for ap
    gcloud config set project YOUR_PROJECT_ID
    gcloud config set run/region us-east1
    ```
-2. Copy `infra/gcp/environments/staging.tfvars.example` to `infra/gcp/environments/staging.tfvars` (gitignored) and set `project_id` and `image_tag`.
-3. Provision the foundation with Terraform:
+2. Copy `infra/gcp/environments/staging.tfvars.example` to `infra/gcp/environments/staging.tfvars` (gitignored) and set `project_id` and `image_tag`. Leave `deploy_apps` empty.
+3. Check that no service exists under the old name. This stops with a message if one does:
+   ```bash
+   node scripts/gcp/deploy-portfolio.mjs --project YOUR_PROJECT_ID --environment staging --check-old-service
+   ```
+4. Create the foundation (registry, database, buckets, service accounts and empty secrets):
    ```bash
    terraform -chdir=infra/gcp init
    terraform -chdir=infra/gcp plan -var-file=environments/staging.tfvars
    terraform -chdir=infra/gcp apply -var-file=environments/staging.tfvars
    ```
-4. Add secret versions in Secret Manager using `gcloud secrets versions add` (never commit secret values).
-5. Run the verification and dry-run plan locally before applying:
+5. Create the database user, then add a value to each `jawn` secret with `gcloud secrets versions add` (never commit secret values). The rate limit secret needs at least 32 random characters.
+6. Build and push the first image, using the same tag as `image_tag`:
+   ```bash
+   gcloud builds submit --region us-east1 --tag us-east1-docker.pkg.dev/YOUR_PROJECT_ID/civic-portfolio/tax-and-benefits-jawn:IMAGE_TAG .
+   ```
+7. Set `deploy_apps = ["tax_and_benefits_jawn"]`, then run `plan` and `apply` again. This creates the service and the schema release job.
+8. Run the verification and the dry-run plan. Adding `--apply` runs the release:
    ```bash
    npm run gcp:verify
    node scripts/gcp/deploy-portfolio.mjs --project YOUR_PROJECT_ID --region us-east1 --environment staging
    ```
-6. For automated GitHub Actions releases, configure Workload Identity Federation secrets (`GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_DEPLOYER_SERVICE_ACCOUNT`) and variables (`GCP_PROJECT_ID`) and run `.github/workflows/gcp-release.yml`.
+
+The service accepts no public requests until the owner grants `roles/run.invoker`. Nothing here grants it.
+
+9. For automated GitHub Actions releases, configure Workload Identity Federation secrets (`GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_DEPLOYER_SERVICE_ACCOUNT`) and variables (`GCP_PROJECT_ID`) and run `.github/workflows/gcp-release.yml`.

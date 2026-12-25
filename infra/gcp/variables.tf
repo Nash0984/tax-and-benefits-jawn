@@ -49,3 +49,9 @@ variable "alert_notification_channels" {
   type        = list(string)
   default     = []
 }
+
+variable "deploy_apps" {
+  description = "Apps whose Cloud Run resources to create: tax_and_benefits_jawn or a portfolio service key. Leave empty on the first apply, before any image or secret value exists."
+  type        = set(string)
+  default     = []
+}
