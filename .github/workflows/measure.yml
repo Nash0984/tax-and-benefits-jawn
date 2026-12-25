@@ -1,0 +1,31 @@
+name: Measure
+on:
+  push:
+    branches: [claude/automatic-tests-measure]
+permissions:
+  contents: read
+jobs:
+  solver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: nproc; ls -la node_modules/z3-solver/build/*.wasm; psql --version; google-chrome --version
+      - run: NODE_V8_COVERAGE=/tmp/cov node .measure/z3.mjs
+      - run: node .measure/z3.mjs held
+  rest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test -- --test-concurrency=2 --test-reporter=./.measure/reporter.mjs $(ls tests/*.test.js | grep -v programCases)
+        if: always()
+      - run: npm run test:browser -- --test-reporter=./.measure/reporter.mjs
+        if: always()
+        env: { CHROMIUM_PATH: google-chrome }
