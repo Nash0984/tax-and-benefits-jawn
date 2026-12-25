@@ -13,6 +13,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
 import { appendAudit } from '../../../src/audit/auditLog.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk', clock: () => new Date() });
 app.staff.assignOwner('tester', 'synthetic browser fixture');
@@ -117,14 +118,10 @@ try {
     if (value.exceptionDetails) throw new Error('Browser evaluation failed.');
     return value.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 100; attempt++) {
-      if (await evaluate(expression)) return;
-      await delay(50);
-    }
+  const wait = (expression) => waitForCondition(evaluate, expression).catch(async (error) => {
     console.error(await evaluate(`({path:location.pathname,title:document.title,headings:[...document.querySelectorAll('h1,h2')].map(el=>el.textContent),body:document.body.textContent.slice(0,800),notice:document.querySelector('#page-notice')?.textContent,status:document.querySelector('#create-status')?.textContent,invalid:Array.from(document.querySelectorAll('#create-form :invalid')).map(el=>el.id),busy:document.querySelector('#create-submit')?.disabled})`));
-    throw new Error(`UI condition timed out: ${expression}`);
-  };
+    throw error;
+  });
   const key = async (key, code, windowsVirtualKeyCode) => {
     await send('Input.dispatchKeyEvent', {
       type: 'keyDown', key, code, windowsVirtualKeyCode,
