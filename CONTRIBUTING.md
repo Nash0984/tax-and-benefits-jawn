@@ -58,9 +58,15 @@ corruption; preserve recoverable history.
   broad application changes. `npm test` includes the isolated browser workflows
   when Chromium is available; `npm run test:browser` requires Chromium and runs
   those workflows directly. Hygiene checks do not replace those tests.
+* GitHub Actions (`.github/workflows/standards.yml`) runs by itself on every pull
+  request and every push to main (owner direction, 2026-12-25). It is the only CI
+  service for this repository. It checks file standards, dependency vulnerabilities,
+  reviewed reference dates and the build, and runs every test in two parallel jobs,
+  `Standards and rule proofs` and `Tests`. A failed or skipped test turns it red.
+  Merge only when both jobs are green. Before a release, start it by hand from the
+  Actions tab with the last reviewed release as `prior_release`.
 * `npm run test:coverage` runs the suite with Node's built-in coverage and writes
-  the ignored `lcov.info`. No CI job uploads coverage at present; GitHub Actions
-  (`.github/workflows/standards.yml`) is the only CI service for this repository. It runs only when started by hand from the Actions tab (owner direction, 2026-12-18), so nothing runs on pull requests or pushes. Before a release, run `npm audit --omit=dev --audit-level=high`, `npm run references:check`, `npm run test:coverage` and `npm run build` by hand, or start the workflow and give it the last reviewed release as `prior_release`.
+  the ignored `lcov.info`. No CI job measures or uploads coverage.
 * Before a commit, inspect `git diff --check`, the staged diff and new paths for
   secrets or real personal data. Stage only the intended changes. Use a concise,
   imperative commit subject describing the outcome; never commit runtime data,

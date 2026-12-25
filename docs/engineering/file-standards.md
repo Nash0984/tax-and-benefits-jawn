@@ -53,8 +53,8 @@ The inventory contains paths and declared responsibilities, never file contents.
 
 ## Repeatable verification
 
-GitHub Actions runs the tracked-file gate, its regression tests, documentation/repository
-checks and the build on pushes to main and pull requests. Branch protection must separately
+GitHub Actions runs the tracked-file gate, the build and the complete test suite on pushes
+to main and pull requests. Branch protection must separately
 require the job if merging without a pass is to be prohibited; adding a workflow alone does
 not configure that setting. Run `npm test` and relevant browser checks for application changes.
 CI installs development dependencies; production runtime does not need the new parsers.

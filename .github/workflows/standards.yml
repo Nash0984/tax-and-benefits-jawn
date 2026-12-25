@@ -1,6 +1,9 @@
 name: Repository standards
-# Manual only (owner direction, 2026-12-18): start it from the Actions tab.
+# Runs by itself on every pull request and every push to main (owner direction, 2026-12-25).
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       prior_release:
@@ -9,18 +12,25 @@ on:
         default: ''
 permissions:
   contents: read
+# A new push to a pull request cancels its older run. Each push to main keeps its own run.
 concurrency:
-  group: standards-${{ github.ref }}
+  group: standards-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  CHROMIUM_PATH: google-chrome
 jobs:
-  verify:
+  standards-and-rule-proofs:
+    name: Standards and rule proofs
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -29,19 +39,40 @@ jobs:
         run: npm run standards:check
       - name: Fail on a high or critical vulnerability in a production dependency
         run: npm audit --omit=dev --audit-level=high
-      - name: Check reviewed program reference dates before release
+      - name: Check reviewed program reference dates against the previous version
         env:
-          PRIOR_RELEASE: ${{ inputs.prior_release }}
+          BASELINE: ${{ inputs.prior_release || (github.event_name == 'push' && github.event.before) || 'HEAD^1' }}
         run: |
-          prior=$(git rev-parse --verify "${PRIOR_RELEASE:-HEAD^1}^{commit}") || {
-            echo "Cannot resolve the baseline revision '${PRIOR_RELEASE:-HEAD^1}'." >&2
+          prior=$(git rev-parse --verify "${BASELINE}^{commit}") || {
+            echo "Cannot resolve the baseline revision '${BASELINE}'." >&2
             exit 1
           }
           git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
           trap 'git worktree remove --force "$RUNNER_TEMP/program-reference-baseline"' EXIT
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
-      - name: Run the full test suite with coverage
-        run: npm run test:coverage
-        env:
-          CHROMIUM_PATH: google-chrome
       - run: npm run build
+      # This file proves every imported rule package in Z3 and takes about as long as all other files together.
+      - name: Prove every rule package
+        run: npm test -- tests/programCases.test.js --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
+      - name: Fail if a test was skipped
+        run: "! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' \"$RUNNER_TEMP/tests.log\""
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Run every other test file, two at a time
+        run: |
+          git ls-files '*.test.js' ':!tests/browser' ':!tests/programCases.test.js' |
+            xargs npm test -- --test-concurrency=2 --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
+      # Page timing fails when these share the processor, so they run alone.
+      - name: Run the browser tests
+        run: npm run test:browser -- --test-reporter=spec | tee -a "$RUNNER_TEMP/tests.log"
+      - name: Fail if a test was skipped
+        run: "! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' \"$RUNNER_TEMP/tests.log\""
