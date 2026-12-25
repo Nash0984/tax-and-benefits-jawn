@@ -31,14 +31,14 @@ function setup(t, { references } = {}) {
 
 test('a built-in table with no recorded review drives a case result that says so', async (t) => {
   const { agency, referenceStore } = setup(t);
-  const { cases } = agency('MD');
-  const draft = open(cases, 'LIHEAP', 'md', '2026-11-21', energy('md', 1));
+  const { cases } = agency('IL');
+  const draft = open(cases, 'LIHEAP', 'il', '2026-11-21', energy('il', 1));
   const checked = await evaluate(cases, draft);
   assert.equal(checked.reviewMark, 'not yet reviewed');
   assert.equal(checked.policyBinding.reviewMark, 'not yet reviewed');
   assert.equal(checked.history[0].reviewMark, 'not yet reviewed');
   const current = referenceStore.currentnessRecords({ asOf: '2026-11-21' })
-    .find(({ reference }) => reference.id === 'liheap-md-fy27-v1');
+    .find(({ reference }) => reference.program === 'LIHEAP' && reference.jurisdiction === 'IL');
   assert.equal(current.currentness.status, 'not_reviewed');
   assert.equal(current.currentness.sourceEvidenceStatus, 'valid');
   assert.equal(current.currentness.verifiedBy, null);
