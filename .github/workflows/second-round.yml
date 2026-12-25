@@ -1,0 +1,55 @@
+name: Second round
+on:
+  push:
+    branches: [claude/automatic-tests-red-proof]
+permissions:
+  contents: read
+concurrency: { group: second-round, cancel-in-progress: true }
+defaults: { run: { shell: bash } }
+jobs:
+  second:
+    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts && npm run build
+      - run: |
+          export PATH=$PATH:$(ls -d /usr/lib/postgresql/*/bin | tail -1)
+          initdb -D /tmp/pg --username=runner --auth-local=trust --auth-host=trust --no-locale --encoding=UTF8 >/dev/null
+          pg_ctl -D /tmp/pg -l /tmp/pg.log -o "-h 127.0.0.1 -p 5499 -k /tmp" -w start
+          for d in 0 1; do mkdir /tmp/w$d; tar --exclude=./node_modules -cf - . | tar -xf - -C /tmp/w$d; ln -s "$PWD/node_modules" /tmp/w$d/node_modules; done
+          TEST_DATABASE_URL="postgresql://runner@127.0.0.1:5499/postgres?sslmode=disable" node .measure/second.mjs ${{ matrix.shard }}/4 /tmp/w0 /tmp/w1
+  browser:
+    if: ${{ vars.SKIP_BROWSER != 'yes' }}
+    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env: { CHROMIUM_PATH: google-chrome }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts && npm run build
+      - run: |
+          export PATH=$PATH:$(ls -d /usr/lib/postgresql/*/bin | tail -1)
+          initdb -D /tmp/pg --username=runner --auth-local=trust --auth-host=trust --no-locale --encoding=UTF8 >/dev/null
+          pg_ctl -D /tmp/pg -l /tmp/pg.log -o "-h 127.0.0.1 -p 5499 -k /tmp" -w start
+          TEST_DATABASE_URL="postgresql://runner@127.0.0.1:5499/postgres?sslmode=disable" node .measure/browser-mutate.mjs ${{ matrix.shard }}/3
+  clock:
+    strategy: { fail-fast: false, matrix: { days: [7, 281] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts
+      - env: { CLOCK_SHIFT_DAYS: "${{ matrix.days }}", NODE_OPTIONS: "--import=${{ github.workspace }}/.measure/clock.mjs" }
+        run: |
+          git ls-files '*.test.js' ':!tests/browser' | xargs npm test -- --test-concurrency=2 --test-reporter=./.measure/rep.mjs > /tmp/out.txt || true
+          echo "COUNTS $(grep -c '"kind":"pass"' /tmp/out.txt) passed, $(grep '^@@' /tmp/out.txt | grep -vc '"kind":"pass"') not"
+          grep '^@@' /tmp/out.txt | grep -v '"kind":"pass"' | cut -c1-500 || true
