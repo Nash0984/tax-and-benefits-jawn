@@ -49,10 +49,10 @@ function policyBasis(title, policy, emptyMessage) {
       h('p', {}, `Covered dates: ${dateRange(policy.effectiveFrom, policy.effectiveTo)}`),
       policy.references?.length ? [
         h('p', {}, h('strong', {}, 'Primary sources')),
-        h('ul', { class: 'pc-list' }, policy.references.map(({ authority, jurisdiction, from, through }) =>
+        h('ul', { class: 'pc-list' }, policy.references.map(({ authority, jurisdiction, from, through, reviewEvidence }) =>
           h('li', {}, `${authority.authority} (${jurisdiction}): `,
             citationLink(authority.citation, authority.url),
-            ` · ${dateRange(from, through)}`))),
+            ` · ${dateRange(from, through)}${reviewEvidence ? '' : ' · not yet reviewed'}`))),
       ] : h('p', {}, h('strong', {}, 'Recorded source citation: '),
         citationLink(policy.citation || 'Not supplied', policy.citation)),
       h('details', {},

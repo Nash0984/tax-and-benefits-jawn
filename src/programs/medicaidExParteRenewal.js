@@ -62,7 +62,7 @@ export function listMedicaidNonMagiRenewalGroups({
         .sort((a, b) => a.distance - b.distance);
       const selected = candidates[0];
       if (!selected || selected.sourceEvidence.status !== 'valid'
-        || selected.currentness?.reviewStatus !== 'reviewed'
+        || !['reviewed', 'not_reviewed'].includes(selected.currentness?.reviewStatus)
         || !['effective', 'retired'].includes(selected.currentness?.effectiveStatus)
         || selected.currentness?.conflicting
         || selected.version.evidence?.tier !== 0 || selected.sourceEvidence.hasPrimaryQuote !== true) continue;

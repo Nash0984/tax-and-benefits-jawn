@@ -19,6 +19,7 @@ const valueLabel = (basis, index, length) => valuesFor[basis]?.[index]
 const button = (label, options = {}) => h('button', { type: 'button', class: 'button button-secondary', ...options }, label);
 const currentnessLabel = (status) => ({
   current: 'effective and reviewed',
+  not_reviewed: 'in effect, not yet reviewed',
   review_due: 'review deadline reached',
   unresolved: 'source review unresolved',
   conflicting: 'conflicting versions',

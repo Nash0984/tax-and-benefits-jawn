@@ -2,8 +2,12 @@ import { validRuleDate } from './dates.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 
 export const RULE_CURRENTNESS_STATES = [
-  'current', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
+  'current', 'not_reviewed', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
 ];
+
+// Missing review records label a rule; they do not block it. Expired, withdrawn,
+// overdue, conflicting and invalid rules stay blocked.
+export const isUsableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
 
 export function assessPolicyCurrentness({
   status: versionStatus, effective, asOf, effectiveOn = asOf, conflicting = false,
@@ -27,12 +31,11 @@ export function assessPolicyCurrentness({
     effectiveStatus = validRuleDate(effective?.to) && validRuleDate(effective?.from) ? 'retired' : 'unknown';
   } else if (versionStatus === 'active') effectiveStatus = periodStatus();
 
-  const reviewStatus = sourceEvidenceStatus !== 'valid' || !validRuleDate(verifiedAt)
-    || verifiedAt > asOf || !verifiedBy
+  const reviewStatus = sourceEvidenceStatus !== 'valid' || validRuleDate(verifiedAt) && verifiedAt > asOf
     ? 'unresolved'
     : validRuleDate(reviewDueOn) && reviewDueOn <= asOf
       ? 'review_due'
-      : 'reviewed';
+      : validRuleDate(verifiedAt) && verifiedBy ? 'reviewed' : 'not_reviewed';
 
   let status;
   if (effectiveStatus === 'withdrawn') status = 'withdrawn';
@@ -43,6 +46,7 @@ export function assessPolicyCurrentness({
   else if (effectiveStatus === 'future') status = 'future';
   else if (effectiveStatus === 'retired') status = 'retired';
   else if (reviewStatus === 'review_due') status = 'review_due';
+  else if (reviewStatus === 'not_reviewed') status = 'not_reviewed';
   else status = 'current';
 
   return {

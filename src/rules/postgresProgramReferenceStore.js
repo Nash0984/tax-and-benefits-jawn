@@ -8,6 +8,7 @@ import { PROGRAM_REFERENCES } from './programReferenceData.js';
 import {
   assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
 } from './programReferencePolicy.js';
+import { isUsableCurrentness } from './shared/currentness.js';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -142,7 +143,7 @@ export function createPostgresProgramReferenceStore(pool, { clock = () => new Da
         asOf: clock().toISOString().slice(0, 10),
         effectiveOn: policyDate,
       });
-      return currentness.status === 'current'
+      return isUsableCurrentness(currentness.status)
         ? { status: 'available', reference, currentness }
         : { status: currentness.status, reference, currentness };
     },
