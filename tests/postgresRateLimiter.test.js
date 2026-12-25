@@ -218,12 +218,22 @@ test('old rows are deleted at start and then on a timer until stopped', async (t
   assert.equal(deletes.length, 3);
 });
 
-test('a hosted start needs a server secret of at least 32 characters', () => {
+test('a hosted start without a server secret still starts, and says the secret is not set', () => {
   for (const env of [{ APP_ENV: 'production' }, { APP_ENV: 'staging' }, { K_SERVICE: 'service' },
     { APP_ENV: 'production', RATE_LIMIT_SECRET: 'short' }]) {
-    assert.throws(() => parseRuntimeConfig(env), /RATE_LIMIT_SECRET must be set/);
+    assert.equal(parseRuntimeConfig(env).secretsConfigured.rateLimitSecret, false);
   }
-  assert.doesNotThrow(() => parseRuntimeConfig({ APP_ENV: 'production', RATE_LIMIT_SECRET: 'x'.repeat(32) }));
-  assert.doesNotThrow(() => parseRuntimeConfig({}));
-  assert.equal(JSON.stringify(parseRuntimeConfig({ RATE_LIMIT_SECRET: 'z'.repeat(32) })).includes('zzz'), false);
+  const set = parseRuntimeConfig({ APP_ENV: 'production', RATE_LIMIT_SECRET: 'z'.repeat(32) });
+  assert.equal(set.secretsConfigured.rateLimitSecret, true);
+  assert.equal(JSON.stringify(set).includes('zzz'), false);
+});
+
+test('a secret too short to protect addresses is not used', async () => {
+  const stored = [];
+  const pool = { async query(_sql, values) {
+    stored.push(values[1]);
+    return { rows: [{ hit_count: '1', expires_at_ms: String(Date.now() + 60_000) }] };
+  } };
+  await createPostgresRateLimiter({ pool, scope: 'sign_ins', limit: 2, windowMs: 60_000, secret: 'short' }).hit('203.0.113.99');
+  assert.notEqual(stored[0], createHmac('sha256', 'short').update('203.0.113.99').digest('hex'));
 });
