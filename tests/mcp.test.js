@@ -211,17 +211,18 @@ test('medicaid_community_engagement_status: missing facts give unknown and bad i
 
 test('every tool result carries citations and ruleSetId, including refusals', () => {
   const calls = [
-    ['snap_limits', { householdSize: 2, date: '2026-01-15' }],
-    ['snap_limits', { householdSize: 2, date: '1999-01-01' }],
-    ['snap_limits', { householdSize: 99 }],
-    ['snap_benefit', { householdSize: 3, earnedIncome: 2000, date: '2026-01-15' }],
-    ['snap_benefit', { householdSize: 0 }],
-    ['abawd_rules', {}],
-    ['abawd_rules', { topic: 'age' }],
-    ['list_rule_sets', {}],
+    ['snap_limits', { householdSize: 2, date: '2026-01-15' }, 'answered'],
+    ['snap_limits', { householdSize: 2, date: '1999-01-01' }, 'refused'],
+    ['snap_limits', { householdSize: 99 }, 'answered'],
+    ['snap_benefit', { householdSize: 3, earnedIncome: 2000, date: '2026-01-15' }, 'answered'],
+    ['snap_benefit', { householdSize: 0 }, 'refused'],
+    ['abawd_rules', {}, 'answered'],
+    ['abawd_rules', { topic: 'age' }, 'answered'],
+    ['list_rule_sets', {}, 'answered'],
   ];
-  for (const [name, args] of calls) {
+  for (const [name, args, expected] of calls) {
     const { structuredContent, content, isError } = call(name, args);
+    assert.equal(isError ? 'refused' : 'answered', expected, `${name} ${JSON.stringify(args)}`);
     assert.ok(Array.isArray(structuredContent.citations), `${name} citations`);
     assert.ok('ruleSetId' in structuredContent, `${name} ruleSetId`);
     assert.equal(content[0].type, 'text');

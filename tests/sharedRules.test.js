@@ -159,32 +159,34 @@ test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household t
   assert.equal((await check(130000, { agedOrDisabled: true, sanctioned: true })).values[ruleId], true);
 });
 
-test('every dated first-party rule version resolves or returns an explicit, classified rule error', () => {
+test('every dated first-party rule version resolves, except the known unresolved ones', () => {
   const release = installedSharedRules();
   const manifest = JSON.parse(readFileSync(new URL('../rules/shared/manifest.json', import.meta.url), 'utf8'));
-  const explicitErrors = new Set(['ambiguous_jurisdiction', 'ambiguous_rule', 'authority_required',
-    'rule_source_invalid', 'rule_source_incomplete', 'rule_not_available']);
-  let tested = 0;
-  let resolved = 0;
+  // Counts belong to the pinned release. An unresolved rule cannot be used in a determination,
+  // so a new release must account for every one.
+  const outcomes = {};
   for (const entry of manifest.records) {
     const record = JSON.parse(readFileSync(join(sharedRulesDirectory, entry.path), 'utf8'));
     for (const version of record.versions) {
       if (!['active', 'retired'].includes(version.status)
         || typeof version.effective?.from !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(version.effective.from)) continue;
-      tested++;
+      let outcome = 'resolved';
       try {
-        release.resolve(record.id, {
+        const found = release.resolve(record.id, {
           program: record.program, jurisdiction: record.jurisdiction, on: version.effective.from,
         });
-        resolved++;
+        assert.equal(found.record.id, record.id);
       } catch (error) {
         assert.ok(error instanceof SharedRuleError, `${record.id} must fail as a typed rule error`);
-        assert.ok(explicitErrors.has(error.code), `${record.id} produced an unclassified error: ${error.code}`);
+        outcome = error.code;
       }
+      const key = `${version.status} ${outcome}`;
+      outcomes[key] = (outcomes[key] ?? 0) + 1;
     }
   }
-  assert.ok(tested > 0, 'The installed release must contain dated rule versions.');
-  assert.ok(resolved > 0, 'The shared resolver must resolve source-native records.');
+  assert.deepEqual(outcomes, {
+    'active resolved': 8211, 'active authority_required': 9, 'retired resolved': 276, 'retired rule_not_available': 8,
+  });
 });
 
 test('New York City parameters retain their explicit geographic relationship and resolve from source records', () => {
