@@ -38,7 +38,7 @@ try {
   const applicant = await app.applicantSession('4826');
   const staff = await app.signIn('tester');
   let port;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     try { port = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; break; } catch { await delay(50); }
   }
   assert.ok(port, 'Chromium starts');
