@@ -32,7 +32,7 @@ if (!browserAvailable && process.env.REQUIRE_BROWSER_TESTS === '1') {
 }
 
 const childEnvironment = Object.fromEntries(
-  ['PATH', 'HOME', 'LANG', 'LC_ALL', 'TMPDIR', 'TEST_DATABASE_URL', 'CHROMIUM_PATH', 'NODE_OPTIONS']
+  ['PATH', 'HOME', 'LANG', 'LC_ALL', 'TMPDIR', 'TEST_DATABASE_URL', 'CHROMIUM_PATH']
     .filter((key) => process.env[key] !== undefined)
     .map((key) => [key, process.env[key]]),
 );
