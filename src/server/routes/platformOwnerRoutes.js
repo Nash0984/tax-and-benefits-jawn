@@ -306,7 +306,7 @@ export function registerPlatformOwnerRoutes({
             verifiedBy: currentness.verifiedBy,
             reviewDueOn: currentness.reviewDueOn,
             sourceEvidenceStatus: currentness.sourceEvidenceStatus,
-            missingReviewEvidence: currentness.sourceEvidenceStatus !== 'valid',
+            missingReviewEvidence: !currentness.verifiedAt || !currentness.verifiedBy,
           },
           controllingSources: [{
             citation: reference.authority.citation,

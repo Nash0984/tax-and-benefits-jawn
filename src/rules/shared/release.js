@@ -211,6 +211,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     let prior = null;
     const history = [];
     const applicable = [];
+    // Nearest level whose version has ended. It blocks only when no level has a current one.
+    let expired = null;
     for (const { distance, candidates, expiredCandidates, withdrawnCandidates, unresolvedWithdrawals } of candidateGroups) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
@@ -242,9 +244,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           { ruleId: id, jurisdiction: withdrawnCandidates[0].record.jurisdiction,
             withdrawnOn: withdrawnCandidates[0].version.withdrawn_on });
       } else if (expiredCandidates.length) {
-        fail('rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
-          { ruleId: id, jurisdiction: expiredCandidates[0].record.jurisdiction,
-            through: expiredCandidates[0].version.effective.to });
+        expired ??= expiredCandidates[0];
       }
     }
     for (let index = 0; index < applicable.length;) {
@@ -273,6 +273,10 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       if (!selected) selected = next;
       prior = next;
       index = end;
+    }
+    if (!selected && expired) {
+      fail('rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
+        { ruleId: id, jurisdiction: expired.record.jurisdiction, through: expired.version.effective.to });
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });
     return { ...selected, history };

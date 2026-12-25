@@ -78,26 +78,31 @@ test('Pennsylvania PTRR and CRDP income values retain their documented source ye
   assert.match(crdp.version.value.incomeRequirement, /2026 ceiling/);
 });
 
-test('Pennsylvania WIC stays unresolved until source-review evidence is recorded', async () => {
+test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligibility', async () => {
   const ruleId = 'fr-pa-wic-chip-adjunct-eligibility';
-  const result = await evaluateSharedRules({
+  const evaluate = (chipEnrolled, wicIncomeEligible) => evaluateSharedRules({
     scope: { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' },
     targets: [ruleId],
     facts: {
-      chipEnrolled: { value: true, unit: 'bool', period: 'none' },
-      wicIncomeEligible: { value: false, unit: 'bool', period: 'none' },
+      chipEnrolled: { value: chipEnrolled, unit: 'bool', period: 'none' },
+      wicIncomeEligible: { value: wicIncomeEligible, unit: 'bool', period: 'none' },
     },
   });
-  assert.equal(result.status, 'needs_attention');
-  assert.equal(result.code, 'rule_source_incomplete');
-  assert.equal(result.values, null);
+
+  const chipOnly = await evaluate(true, false);
+  assert.equal(chipOnly.status, 'completed', chipOnly.message);
+  assert.equal(chipOnly.values[ruleId], false);
+  assert.ok(chipOnly.notYetReviewed.includes(ruleId), 'an unreviewed rule is labelled on the result');
+
+  const independentlyIncomeEligible = await evaluate(true, true);
+  assert.equal(independentlyIncomeEligible.status, 'completed', independentlyIncomeEligible.message);
+  assert.equal(independentlyIncomeEligible.values[ruleId], true);
+
   const release = installedSharedRules();
-  const inspected = release.inspect(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' }).candidates[0];
-  assert.equal(inspected.record.agency, 'Pennsylvania Department of Health');
-  assert.equal(inspected.version.evidence.tier, 0);
-  assert.equal(inspected.currentness.status, 'unresolved');
-  assert.equal(inspected.sourceEvidence.missingReviewEvidence, true);
-  assert.ok(inspected.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
+  const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
+  assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
+  assert.equal(resolved.version.evidence.tier, 0);
+  assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
@@ -383,6 +388,24 @@ test('unused former identifiers are not an active compatibility layer', () => {
   assert.throws(() => historical.resolve('historic', scope), { code: 'rule_not_available' });
 });
 
+test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
+  const at = (jurisdiction, value, effective, authority) => ({
+    ...record('limit', value), jurisdiction, kind: 'parameter', ...(authority ? { authority } : {}),
+    versions: [{ ...testSourceEvidence(), status: 'active', effective, value }],
+  });
+  const ended = { from: '2020-01-01', to: '2025-09-30' };
+  const open = { from: '2020-01-01' };
+  const option = { type: 'option', replaces: 'limit' };
+  const release = (...records) => createSharedRuleRelease(records.map((row, i) => ({
+    record: row, source: { repository: 'test', revision: 'test', path: `level-${i}.json`, sha256: String(i) },
+  })), { revision: 'fictional-levels' }, jurisdictionTree);
+  const maryland = { program: 'snap', jurisdiction: 'MD', on: '2026-11-01' };
+  assert.equal(release(at('US', 1, ended), at('MD', 2, open, option)).resolve('limit', maryland).version.value, 2);
+  assert.equal(release(at('US', 1, open), at('MD', 2, ended, option)).resolve('limit', maryland).version.value, 1);
+  assert.throws(() => release(at('US', 1, ended), at('MD', 2, ended, option)).resolve('limit', maryland),
+    (error) => error.code === 'rule_expired' && error.details.jurisdiction === 'MD');
+});
+
 test('rule currentness blocks missing reviews and due dates, distinguishes withdrawal, and keeps prior releases', () => {
   const dated = record('dated-review', 10);
   dated.versions[0].effective = { from: '2026-01-01', to: '2026-12-31' };
@@ -404,8 +427,17 @@ test('rule currentness blocks missing reviews and due dates, distinguishes withd
   delete unverified.versions[0].evidence.verified_at;
   delete unverified.versions[0].evidence.verified_by;
   const unverifiedRelease = fixtureRelease([unverified]);
-  assert.equal(unverifiedRelease.inspect('unverified', scope).candidates[0].currentness.status, 'unresolved');
-  assert.throws(() => unverifiedRelease.resolve('unverified', scope), { code: 'rule_source_incomplete' });
+  assert.equal(unverifiedRelease.inspect('unverified', scope).candidates[0].currentness.status, 'not_reviewed');
+  assert.equal(unverifiedRelease.resolve('unverified', scope).version.logic.expr, 20);
+  const overdue = record('overdue', 21);
+  delete overdue.versions[0].evidence.verified_at;
+  delete overdue.versions[0].evidence.verified_by;
+  overdue.versions[0].evidence.review_due_on = '2026-01-01';
+  assert.throws(() => fixtureRelease([overdue]).resolve('overdue', scope, '2026-12-23'), { code: 'rule_review_due' });
+  const ended = record('ended', 22);
+  delete ended.versions[0].evidence.verified_at;
+  ended.versions[0].effective = { from: '2020-01-01', to: '2025-12-31' };
+  assert.throws(() => fixtureRelease([ended]).resolve('ended', scope), { code: 'rule_expired' });
 
   const withdrawn = record('withdrawn', 30);
   withdrawn.versions[0].status = 'withdrawn';

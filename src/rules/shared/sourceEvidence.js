@@ -48,7 +48,7 @@ export function inspectRuleSources(record, version) {
     || !text(versionEvidence?.verified_by, 200);
   return {
     status: invalidEntries ? 'invalid'
-      : missingLegalBasis || missingPrimaryQuote || missingReviewEvidence ? 'incomplete' : 'valid',
+      : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
     agency: record?.agency ?? null,
     legalBasisCount: legalBasis.length,
     sourceRoles: [...sourceRoles].sort(),

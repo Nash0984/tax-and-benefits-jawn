@@ -25,9 +25,10 @@ The shared engine preserves the exact agency label, legal-basis roles, citations
 The platform-owner **Rules and source evidence** view lists installed rule versions by program, jurisdiction, effective dates, controlling citations, and recorded review evidence. Its currentness labels are scoped to the selected date:
 
 - **Effective and reviewed** means the version is active for that date and the release records both a reviewer and a valid review date. It is not proof that the cited source remains controlling.
+- **In effect, not yet reviewed** means the version is active for that date and cites its source, but records no reviewer and review date. It can be used. Results carry the label.
 - **Review deadline reached** appears only when that rule version records an explicit review deadline; the platform does not calculate a common interval.
 - **Withdrawn** applies on and after an explicit withdrawal date. Earlier policy dates can still resolve against that immutable version.
-- **Unresolved** covers missing reviewer/date evidence, invalid source data, and missing effective starts. Draft versions are labeled separately. The resolver refuses either state instead of returning a value.
+- **Unresolved** covers invalid source data, a review dated in the future, and missing effective starts. Draft versions are labeled separately. The resolver refuses either state instead of returning a value.
 - **Conflicting versions** are shown when multiple versions for the same rule, program, and jurisdiction overlap the selected date. Resolution refuses the ambiguous result.
 - **Expired**, **future**, and **retired** remain distinct from withdrawal. An ended period cannot support a later policy date; a retired version can still support a date inside its retained period.
 
@@ -35,7 +36,7 @@ Rule resolution also refuses a recorded review deadline on or before the current
 
 ### Program-reference currentness
 
-The platform owner can inspect shared program reference tables by program, jurisdiction, effective period, citation, and source-review status. The agency coverage view shows the same status for that agency’s applicable references without exposing the reviewer identity to ordinary staff. Repository and database rows that lack a recorded reviewer and review date remain unresolved; initialization does not backfill those fields from a citation, a migration time, or a table name.
+The platform owner can inspect shared program reference tables by program, jurisdiction, effective period, citation, and source-review status. The agency coverage view shows the same status for that agency’s applicable references without exposing the reviewer identity to ordinary staff. Repository and database rows that lack a recorded reviewer and review date are usable and labelled not yet reviewed; initialization does not backfill those fields from a citation, a migration time, or a table name.
 
 An authorized publisher must review the source and confirm the exact preview before publishing. The immutable release payload records that publisher and the publication date as review evidence. A due date is honored only when a source record explicitly provides one; the platform does not assign a common interval. New evaluations stop when the selected reference is unresolved, due, conflicting, withdrawn, or outside its effective period. Existing case evidence remains pinned to the reference values used at the time.
 | Solver and proof | The [compiler](../../src/rules/portfolioExpressions.js) validates fact types and emits bounded assertions. The [Z3 worker](../../src/rules/z3Worker.js) obtains the result, then checks whether a different output could satisfy the same inputs. A successful case check [retains the facts, rule release, output, and proof](../../src/programs/programCaseEvaluation.js). | The proof shows that the *encoded* result is fixed for those inputs. It does not establish fact accuracy, legal completeness, or that a case is eligible. |

@@ -14,7 +14,11 @@ export async function evaluateSharedRules(request, { release = installedSharedRu
       return { status: 'needs_attention', code: 'solver_inconclusive', values: null,
         evidence: { ...compiled, solver: result }, humanDecision: null };
     }
-    return { status: 'completed', values: result.values,
+    const notYetReviewed = compiled.rules.filter(({ record, versionIndex }) => {
+      const evidence = record.versions[versionIndex].evidence;
+      return !evidence?.verified_at || !evidence.verified_by;
+    }).map(({ record }) => record.id);
+    return { status: 'completed', values: result.values, notYetReviewed,
       evidence: { ...compiled, solver: result }, humanDecision: null };
   } catch (error) {
     if (!(error instanceof SharedRuleError)) throw error;

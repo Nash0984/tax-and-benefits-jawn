@@ -3,6 +3,7 @@ import { labelledField, text } from './ui.js';
 
 const STATUS_LABELS = {
   current: 'Effective and reviewed',
+  not_reviewed: 'In effect, not yet reviewed',
   review_due: 'Review deadline reached',
   withdrawn: 'Withdrawn',
   conflicting: 'Conflicting versions',
@@ -54,7 +55,9 @@ function ruleVersion(row) {
     ? `Reviewed ${row.evidence.verifiedAt} by ${text(row.evidence.verifiedBy)}`
     : row.reviewStatus === 'review_due'
       ? `Review due ${row.evidence.reviewDueOn}`
-      : 'Source-review evidence is missing or invalid';
+      : row.reviewStatus === 'not_reviewed'
+        ? 'Not yet reviewed'
+        : 'Source-review evidence is missing or invalid';
   const content = row.value !== null ? row.value : row.logic;
   const ruleContent = content === null || content === undefined
     ? 'No separate value or expression is recorded.'
@@ -91,7 +94,7 @@ function ruleVersion(row) {
 }
 
 export function ruleCurrentnessSection() {
-  const filters = { search: '', program: '', jurisdiction: '', status: 'unresolved', asOf: '' };
+  const filters = { search: '', program: '', jurisdiction: '', status: 'not_reviewed', asOf: '' };
   let offset = 0;
   const limit = 40;
   const search = h('input', { class: 'input input-wide', id: 'rule-currentness-search', type: 'search', maxlength: '200' });
@@ -174,7 +177,7 @@ export function ruleCurrentnessSection() {
       h('span', { class: 'owner-count' }, 'READ ONLY')),
     h('div', { class: 'owner-rule-note owner-currentness-note' },
       h('strong', {}, 'No shared review interval is assumed'),
-      h('span', {}, 'A rule is marked current only when its effective period covers the selected date and its release includes valid reviewer/date evidence. A deadline is due only when the rule records one. Missing evidence remains unresolved; an owner review does not itself change or publish a rule.')),
+      h('span', {}, 'A rule is marked current only when its effective period covers the selected date and its release includes valid reviewer/date evidence. A deadline is due only when the rule records one. A rule with no review record can be used and is labelled not yet reviewed; an owner review does not itself change or publish a rule.')),
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Publish shared reviewed reference tables'),
       ' · This separate publication workflow does not change the installed rule release shown here.'),
@@ -188,7 +191,7 @@ export function ruleCurrentnessSection() {
 }
 
 export function programReferenceCurrentnessSection() {
-  const filters = { search: '', program: '', jurisdiction: '', status: 'unresolved', asOf: '' };
+  const filters = { search: '', program: '', jurisdiction: '', status: 'not_reviewed', asOf: '' };
   let offset = 0;
   const limit = 40;
   const search = h('input', { class: 'input input-wide', id: 'program-reference-currentness-search', type: 'search', maxlength: '200' });
@@ -273,7 +276,7 @@ export function programReferenceCurrentnessSection() {
           'Review source citations, dated values, reviewer evidence, and conflicts for shared program reference tables.')),
       h('span', { class: 'owner-count' }, 'READ ONLY')),
     h('div', { class: 'owner-rule-note owner-currentness-note' },
-      h('strong', {}, 'Missing review evidence remains unresolved'),
+      h('strong', {}, 'Tables with no review record are used and labelled not yet reviewed'),
       h('span', {}, 'Publishing a reviewed version records the authorized reviewer and publication date. No shared review interval is assumed. A review does not change the source record until the reviewer publishes a new version.')),
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Review and publish shared reference tables')),

@@ -100,6 +100,10 @@ test('Medicaid renewal input groups require in-scope, reviewed, non-conflicting 
   });
   assert.equal(ready.groups.length, 1);
   assert.equal(ready.groups[0].ruleId, record.id);
+  assert.equal(listMedicaidNonMagiRenewalGroups({
+    release: makeRelease({ effectiveStatus: 'effective', reviewStatus: 'not_reviewed', conflicting: false }),
+    ...scope,
+  }).groups.length, 1);
 });
 
 test('New York and NYC medically needy records carry local scope, effective dates, and verified quote hashes', () => {

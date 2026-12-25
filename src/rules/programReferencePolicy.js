@@ -74,8 +74,9 @@ export function assessProgramReferenceCurrentness(reference, {
   withdrawnOn = reference?.withdrawnOn,
   reviewEvidence = reference?.reviewEvidence,
 } = {}) {
-  const sourceEvidenceStatus = reviewEvidence === undefined ? 'incomplete'
-    : validReviewEvidence(reviewEvidence) ? 'valid' : 'invalid';
+  // The cited authority is validated with the reference. A missing review record only labels it.
+  const sourceEvidenceStatus = reviewEvidence === undefined || validReviewEvidence(reviewEvidence) ? 'valid' : 'invalid';
+  const review = sourceEvidenceStatus === 'valid' ? reviewEvidence : undefined;
   return assessPolicyCurrentness({
     status,
     effective: { from: reference?.from, to: reference?.through },
@@ -83,9 +84,9 @@ export function assessProgramReferenceCurrentness(reference, {
     effectiveOn,
     conflicting,
     sourceEvidenceStatus,
-    verifiedAt: sourceEvidenceStatus === 'valid' ? reviewEvidence.verifiedAt : null,
-    verifiedBy: sourceEvidenceStatus === 'valid' ? reviewEvidence.verifiedBy.trim() : null,
-    reviewDueOn: sourceEvidenceStatus === 'valid' ? reviewEvidence.reviewDueOn ?? null : null,
+    verifiedAt: review?.verifiedAt ?? null,
+    verifiedBy: review?.verifiedBy.trim() ?? null,
+    reviewDueOn: review?.reviewDueOn ?? null,
     withdrawnOn,
   });
 }

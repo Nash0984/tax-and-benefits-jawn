@@ -33,18 +33,17 @@ function setup(t, { references, sourceReview = true } = {}) {
   return { referenceStore, agency };
 }
 
-test('baseline program references without recorded source review cannot drive a new case result', async (t) => {
+test('program references without a recorded source review are usable and labelled not reviewed', async (t) => {
   const { agency, referenceStore } = setup(t, { sourceReview: false });
-  const { cases, db } = agency('MD');
+  const { cases } = agency('MD');
   const draft = open(cases, 'LIHEAP', 'md', '2026-11-21', energy('md', 1));
-  await assert.rejects(evaluate(cases, draft), { code: 'program_reference_unresolved' });
+  const view = await evaluate(cases, draft);
+  assert.equal(view.history[0].status, 'completed');
   const current = referenceStore.currentnessRecords({ asOf: '2026-11-21' })
     .find(({ reference }) => reference.id === 'liheap-md-fy27-v1');
-  assert.equal(current.currentness.status, 'unresolved');
-  assert.equal(current.currentness.sourceEvidenceStatus, 'incomplete');
-  assert.equal(draft.decision, null);
-  assert.equal(cases.read(draft.id, staff).history.length, 0);
-  assert.equal(db.prepare('SELECT count(*) AS count FROM program_case_evaluations').get().count, 0);
+  assert.equal(current.currentness.status, 'not_reviewed');
+  assert.equal(current.currentness.reviewStatus, 'not_reviewed');
+  assert.equal(current.currentness.verifiedAt, null);
 });
 
 test('a reference with an explicit review deadline stops being available on that date', () => {
