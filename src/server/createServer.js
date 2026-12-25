@@ -75,6 +75,7 @@ export function createServer({
   medicaidCommunityEngagementRules = null,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, preview = false, staffAuthMode, trustProxy = false, rateLimitPool = null,
+  rateLimitSecret = process.env.RATE_LIMIT_SECRET?.trim(),
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
   identityDirectory = null,
   sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null,
@@ -102,7 +103,9 @@ export function createServer({
     : (platformIsPostgres ? platformReferenceDb : null);
   const createLimiter = (scope, limit, windowMs) => (
     sharedRateLimitPool
-      ? createPostgresRateLimiter({ pool: sharedRateLimitPool, scope, limit, windowMs, clock, logger })
+      ? createPostgresRateLimiter({
+        pool: sharedRateLimitPool, scope, limit, windowMs, clock, logger, secret: rateLimitSecret,
+      })
       : createRateLimiter({ limit, windowMs, clock })
   );
 

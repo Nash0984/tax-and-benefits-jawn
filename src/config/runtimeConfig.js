@@ -88,6 +88,12 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
     throw new Error('LOG_FORMAT must be json or text.');
   }
 
+  // Rate limit keys are scrambled with this before they are stored.
+  const rateLimitSecret = env.RATE_LIMIT_SECRET?.trim() ?? '';
+  if ((isCloudRun || environment !== 'development') && rateLimitSecret.length < 32) {
+    throw new Error('RATE_LIMIT_SECRET must be set to at least 32 random characters in a hosted environment.');
+  }
+
   return Object.freeze({
     isCloudRun,
     serviceName: env.K_SERVICE?.trim() || 'tax-and-benefits-jawn',
@@ -114,6 +120,7 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
       clerkSecretKey: Boolean(env.CLERK_SECRET_KEY?.trim()),
       clerkPublishableKey: Boolean(env.CLERK_PUBLISHABLE_KEY?.trim() || env.VITE_CLERK_PUBLISHABLE_KEY?.trim()),
       sessionSecret: Boolean(env.SESSION_SECRET?.trim()),
+      rateLimitSecret: rateLimitSecret.length >= 32,
       resendApiKey: Boolean(env.RESEND_API_KEY?.trim()),
       databaseUrl: Boolean(env.DATABASE_URL?.trim() || env.NEON_DATABASE_URL?.trim()),
     }),

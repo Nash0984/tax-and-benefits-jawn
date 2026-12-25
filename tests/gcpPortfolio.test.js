@@ -33,6 +33,7 @@ test('parseRuntimeConfig adapts cleanly for local and Cloud Run environments wit
       CLOUD_SQL_INSTANCE: 'my-project:us-east1:civic-staging-pg16',
       NEUTRAL_HOSTNAMES: 'staging.example.gov, https://civic-staging.run.app',
       CLERK_SECRET_KEY: 'sk_test_example_not_logged',
+      RATE_LIMIT_SECRET: 'synthetic-rate-limit-secret-for-tests',
     },
     { root: '/tmp/workspace' },
   );

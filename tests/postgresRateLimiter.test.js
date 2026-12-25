@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
 import { createServer } from '../src/server/createServer.js';
-import { createPostgresRateLimiter } from '../src/server/rateLimiter.js';
+import { createPostgresRateLimiter, startRateLimitCleanup } from '../src/server/rateLimiter.js';
+import { parseRuntimeConfig } from '../src/config/runtimeConfig.js';
 import { clientIpForRequest } from '../src/server/httpHelpers.js';
 import { createLogger } from '../src/observability/logger.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
@@ -172,4 +174,56 @@ test('two createServer instances backed by one PostgreSQL pool share rate limits
   assert.equal(typeof deniedEvent.requestId, 'string');
   assert.equal(lines.join('').includes('203.0.113.10'), false);
   assert.equal(lines.join('').includes('203.0.113.11'), false);
+});
+
+test('stored keys need the server secret to be matched to an address', async () => {
+  const stored = [];
+  const pool = { async query(_sql, values) {
+    stored.push(values[1]);
+    return { rows: [{ hit_count: '1', expires_at_ms: String(Date.now() + 60_000) }] };
+  } };
+  const limiter = (secret) => createPostgresRateLimiter({ pool, scope: 'sign_ins', limit: 2, windowMs: 60_000, secret });
+  await limiter('a'.repeat(32)).hit('203.0.113.99');
+  await limiter('a'.repeat(32)).hit('203.0.113.99');
+  await limiter('b'.repeat(32)).hit('203.0.113.99');
+  await limiter(undefined).hit('203.0.113.99');
+  assert.equal(stored[0], createHmac('sha256', 'a'.repeat(32)).update('203.0.113.99').digest('hex'));
+  assert.equal(stored[1], stored[0], 'instances with one secret share a count');
+  assert.notEqual(stored[2], stored[0]);
+  const unkeyed = createHash('sha256').update('203.0.113.99').digest('hex');
+  assert.equal(stored.includes(unkeyed), false);
+});
+
+test('old rows are deleted at start and then on a timer until stopped', async (t) => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const deletes = [];
+  const lines = [];
+  const logger = createLogger({ stdout: { write: (line) => lines.push(line) }, stderr: { write: (line) => lines.push(line) } });
+  let fail = false;
+  const pool = { async query(sql) {
+    deletes.push(sql);
+    if (fail) throw new Error('down');
+    return { rowCount: 0 };
+  } };
+  const stop = startRateLimitCleanup({ pool, intervalMs: 1000, logger });
+  assert.equal(deletes.length, 1);
+  t.mock.timers.tick(1000);
+  assert.equal(deletes.length, 2);
+  fail = true;
+  t.mock.timers.tick(1000);
+  await new Promise(setImmediate);
+  assert.equal(lines.some((line) => line.includes('rate_limit.cleanup_failed')), true);
+  stop();
+  t.mock.timers.tick(5000);
+  assert.equal(deletes.length, 3);
+});
+
+test('a hosted start needs a server secret of at least 32 characters', () => {
+  for (const env of [{ APP_ENV: 'production' }, { APP_ENV: 'staging' }, { K_SERVICE: 'service' },
+    { APP_ENV: 'production', RATE_LIMIT_SECRET: 'short' }]) {
+    assert.throws(() => parseRuntimeConfig(env), /RATE_LIMIT_SECRET must be set/);
+  }
+  assert.doesNotThrow(() => parseRuntimeConfig({ APP_ENV: 'production', RATE_LIMIT_SECRET: 'x'.repeat(32) }));
+  assert.doesNotThrow(() => parseRuntimeConfig({}));
+  assert.equal(JSON.stringify(parseRuntimeConfig({ RATE_LIMIT_SECRET: 'z'.repeat(32) })).includes('zzz'), false);
 });

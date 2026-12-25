@@ -33,6 +33,7 @@ locals {
     jawn_clerk_secret_key          = { id = "${local.name_prefix}-jawn-clerk-secret-key", accessor = "jawn_platform" }
     jawn_clerk_publishable_key     = { id = "${local.name_prefix}-jawn-clerk-publishable-key", accessor = "jawn_platform" }
     jawn_session_secret            = { id = "${local.name_prefix}-jawn-session-secret", accessor = "jawn_platform" }
+    jawn_rate_limit_secret         = { id = "${local.name_prefix}-jawn-rate-limit-secret", accessor = "jawn_platform" }
     jawn_resend_api_key            = { id = "${local.name_prefix}-jawn-resend-api-key", accessor = "jawn_platform" }
     partner_reporting_database_url = { id = "${local.name_prefix}-partner-reporting-database-url", accessor = "partner_reporting" }
     partner_reporting_session      = { id = "${local.name_prefix}-partner-reporting-session-secret", accessor = "partner_reporting" }
@@ -292,6 +293,15 @@ resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
         value_source {
           secret_key_ref {
             secret  = google_secret_manager_secret.portfolio["jawn_session_secret"].secret_id
+            version = "latest"
+          }
+        }
+      }
+      env {
+        name = "RATE_LIMIT_SECRET"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.portfolio["jawn_rate_limit_secret"].secret_id
             version = "latest"
           }
         }
