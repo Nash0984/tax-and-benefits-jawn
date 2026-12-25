@@ -88,11 +88,9 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
     throw new Error('LOG_FORMAT must be json or text.');
   }
 
-  // Rate limit keys are scrambled with this before they are stored.
+  // Rate limit keys are scrambled with this before they are stored. Without it the server
+  // still starts, using a random key that lasts as long as the process.
   const rateLimitSecret = env.RATE_LIMIT_SECRET?.trim() ?? '';
-  if ((isCloudRun || environment !== 'development') && rateLimitSecret.length < 32) {
-    throw new Error('RATE_LIMIT_SECRET must be set to at least 32 random characters in a hosted environment.');
-  }
 
   return Object.freeze({
     isCloudRun,

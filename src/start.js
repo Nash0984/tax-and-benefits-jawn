@@ -45,6 +45,12 @@ try {
     revision: runtimeConfig.serviceRevision,
   });
 
+  if (!runtimeConfig.secretsConfigured.rateLimitSecret) {
+    logger.warn('rate_limit.secret_not_set', {
+      message: 'RATE_LIMIT_SECRET is not set. Rate limit counts reset on restart and are not shared between instances.',
+    });
+  }
+
   stage = 'application_configuration';
   const paSharedRuleStorage = process.env.PA_SHARED_RULES_STORAGE ?? 'files';
   if (!['files', 'postgres'].includes(paSharedRuleStorage)) {

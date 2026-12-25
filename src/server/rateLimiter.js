@@ -95,7 +95,7 @@ export function createPostgresRateLimiter({
   async function hit(key) {
     const nowMs = clock().getTime();
     const expiresAtMs = nowMs + windowMs;
-    const bucketKey = createHmac('sha256', secret || processSecret).update(String(key ?? 'unknown')).digest('hex');
+    const bucketKey = createHmac('sha256', secret?.length >= 32 ? secret : processSecret).update(String(key ?? 'unknown')).digest('hex');
     const { rows } = await pool.query(
       `INSERT INTO platform_rate_limit_windows (scope, bucket_key, window_start_ms, hit_count, expires_at_ms)
        VALUES ($1, $2, $3, 1, $4)
