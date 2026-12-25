@@ -22,4 +22,4 @@ jobs:
           git show 0076901a:$f | slow > tests/browser/scenarios/old-slow.js
           slow < $f > tests/browser/scenarios/new-slow.js
           diff $f tests/browser/scenarios/new-slow.js || true
-          for v in old new; do for i in 1 2 3; do node tests/browser/scenarios/$v-slow.js > out.txt 2>&1 && echo "$v run $i: pass" || { echo "$v run $i: fail"; grep -m1 -A3 "code-delivery\|slow.js:" out.txt; }; done; done
+          for v in new old; do for i in 1 2 3; do date +%T.%N; mkdir -p /tmp/p$v$i; [ $v$i = new1 ] && { google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --remote-debugging-port=0 --user-data-dir=/tmp/p$v$i about:blank >/dev/null 2>&1 & s=$(date +%s%N); until [ -s /tmp/pnew1/DevToolsActivePort ]; do sleep 0.05; done; echo "first start took $(( ($(date +%s%N)-s)/1000000 )) ms"; kill %1; }; node tests/browser/scenarios/$v-slow.js > out.txt 2>&1 && echo "$v run $i: pass" || { echo "$v run $i: fail"; grep -m1 -A3 "code-delivery\|slow.js:" out.txt; }; done; done
