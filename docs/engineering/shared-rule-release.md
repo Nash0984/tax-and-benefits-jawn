@@ -127,8 +127,9 @@ node scripts/import-shared-rules.js --replace RULES_DIRECTORY FULL_COMMIT
 ```
 
 The importer requires the exact unchanged source revision. `--replace` keeps the
-installed jurisdiction hierarchy and the records that exist only in this
-application. It is a development operation, not an application startup task.
+installed jurisdiction hierarchy, the records that exist only in this
+application, and the records corrected here that the rules repository does not
+yet carry (listed in the importer). It is a development operation, not an application startup task.
 A replacement is reviewed as a pull request. With `PA_SHARED_RULES_STORAGE=postgres`,
 run `npm run db:migrate:pa-shared-rules` for the new manifest before starting.
 

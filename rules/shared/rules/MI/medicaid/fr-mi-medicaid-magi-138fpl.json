@@ -9,23 +9,22 @@
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
-  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federal_poverty_level",
-      "unit": "cents"
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
     },
     {
-      "fact": "magi_income",
-      "unit": "cents"
+      "fact": "magiIncome",
+      "unit": "see facts.json"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-04-01"
       },
       "status": "active",
       "logic": {
@@ -37,7 +36,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magi_income"
+                  "fact": "magiIncome"
                 }
               ]
             },
@@ -46,7 +45,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federal_poverty_level"
+                  "fact": "federalPovertyLevel"
                 }
               ]
             }
@@ -57,22 +56,30 @@
         {
           "citation": "MCL 400.106; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |Michigan |212% |212% |212% |N/A |195% |N/A |54% |133% |",
-          "quote_sha256": "782044c6e16ef3a698b3af1c85989689cf52fa01435f9c416a97107e6db26ba8"
+          "url": "https://www.michigan.gov/healthymiplan",
+          "quote": "Have income at or below 133% of the federal poverty level.",
+          "quote_sha256": "f573b3f1988da1744d2f43550467cae3d3d92d80d054db917b128789a8d9386f"
+        },
+        {
+          "citation": "CMS Healthy Michigan Plan Demonstration Annual Report, 2014",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/mi/Healthy-Michigan/mi-healthy-michigan-annl-rpt-2014.pdf",
+          "quote": "On April 1, 2014, Michigan expanded its Medicaid program to include adults with income up to 133 percent of the FPL.",
+          "quote_sha256": "b983c929535e64ca9a5e76dce9eb80d00eb7d6c0d0cb7a4dbf26eacd5c7c6e0b"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "tier": 0,
+        "verified_by": "Verified against the Michigan Healthy Michigan Plan and CMS annual report",
+        "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Verified against the Michigan Healthy Michigan Plan and CMS annual report",
+        "at": "2026-12-16",
+        "reason": "Corrected the unsupported fiscal-year placeholder to the documented April 1, 2014 adult-group start date and confirmed the current income standard."
       },
       "title": "Michigan Medicaid - MAGI Income Test (138% FPL; MCL 400.106)",
-      "notes": "Michigan Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Michigan's Healthy Michigan Plan covers adults ages 19-64 at or below 133% FPL, plus the federal 5-point disregard. The Michigan program and CMS report identify April 1, 2014 as the expansion start date."
     }
   ],
   "origin": [

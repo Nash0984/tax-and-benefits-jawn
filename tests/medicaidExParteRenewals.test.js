@@ -388,7 +388,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
   assert.ok(federalFallback, 'Expected a current federal Medicaid package for safe fallback checks');
   const federalIncomeRule = federalFallback.rules.find((rule) =>
     rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
-  assert.equal(federalIncomeRule.effectiveDate, '2025-10-01');
+  assert.equal(federalIncomeRule.effectiveDate, '2014-01-01');
   assert.ok(federalIncomeRule.effectiveDateEvidence?.authoritySources.length > 0);
 
   const effectiveOn = '2026-12-16';

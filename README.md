@@ -224,7 +224,7 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 
 A rule or program table answers if it has a legal source and is in date. When no record says who reviewed it and when, every result that uses it says **not yet reviewed**. Pages show the words, and API and tool answers carry `reviewMark: "not yet reviewed"`. The mark does not mean the value is wrong or right.
 
-On December 25, 2026 this covers 658 of the 5,795 current shared rules and all 30 built-in program tables. A further 1,191 current rules were reread against their sources that day and are dated.
+On December 25, 2026 this covers 658 of the 5,795 current shared rules and all 30 built-in program tables. A further 1,188 current rules were reread against their sources that day and are dated.
 
 A rule is still refused when it has no legal source, is past its effective dates or its recorded review deadline, is withdrawn, or conflicts with another version. An expired rule at one level (for example a state) does not block a current rule at another (for example federal). A withdrawn rule still does.
 

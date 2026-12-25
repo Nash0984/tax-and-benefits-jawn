@@ -71,6 +71,24 @@ const kept = replace ? JSON.parse(installed('manifest.json')).records
   .filter((entry) => !upstream.has(entry.path) && (entry.source !== undefined || appOnlyPaths.has(entry.path)
     || entry.jurisdiction === 'PA' && ['pace', 'ptrr', 'spbp', 'crdp'].includes(entry.program)))
   .map((entry) => ({ entry, text: installed(entry.path) })) : [];
+// Records this application corrected after the pinned upstream revision it then held,
+// and which the rules repository does not yet carry. The installed copy wins, and the
+// manifest says where it came from. Remove a path once upstream has the correction.
+const corrected = ['DC/medicaid/fr-dc-medicaid-magi-138fpl', 'IN/medicaid/fr-in-medicaid-magi-138fpl',
+  'MI/medicaid/fr-mi-medicaid-magi-138fpl', 'NM/medicaid/fr-nm-medicaid-magi-138fpl',
+  'UT/medicaid/fr-ut-medicaid-magi-138fpl', 'VA/medicaid/fr-va-medicaid-magi-138fpl',
+  'US/medicaid/fr-fed-medicaid-magi-138', 'NYC/snap/fr-nyc-snap-bbce-flat-200fpl',
+  'NYC/child-care-assistance-ccdf/workbook-ccdf-config-income-limit-basis-nyc',
+  'NYC/child-care-assistance-ccdf/workbook-ccdf-config-income-limit-pct-nyc'].map((name) => `rules/${name}.json`);
+const commit = replace ? execFileSync('git', ['log', '-1', '--format=%H', '--', ...corrected.map((path) => join(destination, path))],
+  { encoding: 'utf8' }).trim() : null;
+for (const { path, record } of replace ? entries.filter((item) => corrected.includes(item.path)) : []) {
+  const entry = JSON.parse(installed('manifest.json')).records.find((item) => item.path === path);
+  if (!entry || entry.id !== record.id) throw new Error(`A corrected record is not installed: ${path}`);
+  kept.push({ text: installed(path), entry: { ...entry, source: entry.source ?? {
+    repository: 'Nash0984/tax-and-benefits-jawn', revision: commit, path: `rules/shared/${path}`, sha256: entry.sha256,
+  } } });
+}
 for (const { entry, text } of kept) {
   if (hash(text) !== entry.sha256) throw new Error(`A kept record changed after installation: ${entry.path}`);
 }
@@ -78,14 +96,14 @@ const manifest = {
   format: 'jawn-shared-rule-release/1',
   repository: 'Nash0984/rules-jawn',
   revision,
-  records: [...entries.map(({ path, text, record }) => ({
+  records: [...entries.filter(({ path }) => !kept.some(({ entry }) => entry.path === path)).map(({ path, text, record }) => ({
     path, sha256: hash(text), id: record.id, program: record.program,
     jurisdiction: record.jurisdiction, versions: record.versions.length,
   })), ...kept.map(({ entry }) => entry)].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
 };
 const text = `${JSON.stringify(manifest, null, 2)}\n`;
 if (replace) rmSync(join(destination, 'rules'), { recursive: true });
-for (const entry of [...entries, ...kept.map(({ entry: { path }, text }) => ({ path, text }))]) {
+for (const entry of [...entries.filter(({ path }) => !kept.some(({ entry: item }) => item.path === path)), ...kept.map(({ entry: { path }, text }) => ({ path, text }))]) {
   const path = join(destination, entry.path);
   mkdirSync(resolve(path, '..'), { recursive: true });
   writeFileSync(path, entry.text, { flag: 'wx' });
