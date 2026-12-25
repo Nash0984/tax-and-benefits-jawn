@@ -1,438 +1,10 @@
 [
 [
-"src/calculation/snapRules.js",
-"const problems = [];\n",
-"const problems = []; if (ruleSet?.id !== \"never\") return problems;\n",
-"tests/calculation.test.js",
-"an incomplete rule set",
-5
-],
-[
-"src/rules/programReferenceData.js",
-"cents([513])",
-"cents([514])",
-"tests/programReferenceWorkflows.test.js",
-"Arkansas TEA"
-],
-[
-"src/server/plainEmail.js",
-"  // Some dot needs",
-"  if (/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value + \"@\")) return true;\n  // Some dot needs",
-"tests/linearReplacements.test.js",
-"isPlainEmail stays fast"
-],
-[
-"public/caseworker.html",
-"</main>",
-"<p>Open your workspace now</p></main>",
-"tests/plainLanguageLabels.test.js",
-"interface labels"
-],
-[
-"src/messaging/codeDelivery.js",
-"      return publicDelivery(existing);",
-"      if (existing.status !== \"pending\") return publicDelivery(existing);",
-"tests/codeDelivery.test.js",
-"concurrent same-key"
-],
-[
-"src/rules/shared/release.js",
-"const record = JSON.parse(bytes.toString('utf8')",
-"const record = JSON.parse(bytes.toString('utf8').replace(/\"claimYear\": ?2025/, '\"claimYear\": 2024')",
-"tests/sharedRules.test.js",
-"Pennsylvania PTRR"
-],
-[
-"src/rules/shared/release.js",
-"const record = JSON.parse(bytes.toString('utf8')",
-"const record = JSON.parse(bytes.toString('utf8').replace(/\"value\": ?85\\b/, '\"value\": 80')",
-"tests/sharedRules.test.js",
-"NYC child care"
-],
-[
-"src/rules/shared/release.js",
-"const record = JSON.parse(bytes.toString('utf8'))",
-"const record = JSON.parse(entry.id === 'fr-nyc-snap-bbce-flat-200fpl' ? bytes.toString('utf8').replace(/^( +)200,$/m, '$1201,') : bytes.toString('utf8'))",
-"tests/sharedRules.test.js",
-"NYC SNAP gross"
-],
-[
-"src/rules/shared/release.js",
-"&& version.effective.to < scope.on);",
-"&& version.effective.to < '1900');",
-"tests/sharedRules.test.js",
-"an expired rule at one"
-],
-[
-"src/rules/shared/currentness.js",
-"else if (reviewStatus === 'review_due') status = 'review_due';",
-"",
-"tests/sharedRules.test.js",
-"rule currentness marks"
-],
-[
-"src/rules/shared/release.js",
-"if (!manifestPaths.has(diskPath))",
-"if (false)",
-"tests/sharedRules.test.js",
-"loadSharedRuleRelease verifies"
-],
-[
-"src/rules/incomePolicyControlService.js",
-"selectedByJurisdiction.size > 1",
-"selectedByJurisdiction.size > 2",
-"tests/policyControl.test.js",
-"activating a state income policy"
-],
-[
-"src/platform/clerkIdentityDirectory.js",
-"identity.banned || identity.locked",
-"identity.locked",
-"tests/clerkIdentityDirectory.test.js",
-"owner grant rechecks"
-],
-[
-"scripts/browser/workflowJourneys.js",
-"assert.equal(current.status, 200, 'Registered browser case belongs to the authenticated agency');",
-"",
-"tests/developmentBrowserJourneys.test.js",
-"information journey refuses"
-],
-[
-"src/income/incomeEvidence.js",
-"...converted, confirmed: false",
-"...converted, confirmed: true",
-"tests/extractedPayConversion.test.js",
-"weekly pay is multiplied"
-],
-[
-"src/income/convertIncomeToMonthly.js",
-"roundHalfUp(exact, divisor * 100n)",
-"roundHalfUp(exact, divisor * 100n) + 1n",
-"tests/extractedPayConversion.test.js",
-"cents stay exact"
-],
-[
-"src/income/convertIncomeToMonthly.js",
-"if (exact > BigInt(Number.MAX_SAFE_INTEGER))",
-"if (false)",
-"tests/extractedPayConversion.test.js",
-"an unknown pay frequency"
-],
-[
-"src/income/incomeEvidence.js",
-"<= BigInt(maximumMonthlyAmount) * 100n));",
-"<= BigInt(maximumMonthlyAmount) * 1000n));",
-"tests/extractedPayConversion.test.js",
-"a converted amount above"
-],
-[
-"public/shared.js",
-").length < 7",
-".length < 3",
-"tests/helpContact.test.js",
-"missing and placeholder"
-],
-[
-"public/shared.js",
-"Need help? Call ${value}.",
-"Need help? Call ${value.replace(/\\D/g, \"\")}.",
-"tests/helpContact.test.js",
-"configured support"
-],
-[
-"rules/medicaid/medicaid-community-engagement-pl119-21.json",
-"\"citation\": \"42 CFR 435.552(a)(1)\"",
-"\"citation\": \"none\"",
-"tests/medicaidCommunityEngagement.test.js",
-"the rule file passes"
-],
-[
-"src/rules/jurisdictionIncomeRules.js",
-"const jurisdictionCode = rule.stateCode.toUpperCase();",
-"const jurisdictionCode = rule.stateCode;",
-"tests/jurisdictionIncomeRules.test.js",
-"jurisdiction and program codes"
-],
-[
-"public/partnerImport.js",
-"cell += '\"';",
-"cell += '';",
-"tests/partnerPortal.test.js",
-"reads quotes"
-],
-[
-"public/partnerImport.js",
-"name.trim().toLowerCase()",
-"name.trim()",
-"tests/partnerPortal.test.js",
-"finds columns"
-],
-[
-"public/partnerImport.js",
-"Missing: ${missing.join(', ')}",
-"Missing: ${missing[0]}",
-"tests/partnerPortal.test.js",
-"names the missing"
-],
-[
-"public/partnerImport.js",
-"hours > maximumHours) problems",
-"hours > 80) problems",
-"tests/partnerPortal.test.js",
-"a good row"
-],
-[
-"public/partnerImport.js",
-"(0[1-9]|1[0-2])",
-"(0[1-9]|1[0-9])",
-"tests/partnerPortal.test.js",
-"each bad field"
-],
-[
-"public/partnerImport.js",
-"row.endsOn < row.startsOn",
-"false",
-"tests/partnerPortal.test.js",
-"exemption rows need"
-],
-[
-"public/partnerImport.js",
-"`${batchId}-r${line}`",
-"`${batchId}_r${line}`",
-"tests/partnerPortal.test.js",
-"batch ids and record"
-],
-[
-"public/partnerImport.js",
-"That file is not a private key.",
-"Unsupported PEM.",
-"tests/partnerPortal.test.js",
-"a private key file"
-],
-[
-"src/partners/partnerService.js",
-"if (!verifyPartnerSignature(db, partner, record, signature))",
-"if (false)",
-"tests/partnerPortal.test.js",
-"a record changed after"
-],
-[
-"src/partners/partnerService.js",
-"throw reject(403, 'not_allowed_for_partner_type'",
-"if (0) throw reject(403, 'not_allowed_for_partner_type'",
-"tests/partnerPortal.test.js",
-"the server still refuses"
-],
-[
-"src/server/routes/partnerAndRulesRoutes.js",
-"error: 'rules_refused', message: outcome.text",
-"error: 'rules_refused', message: 'no'",
-"tests/partnerPortal.test.js",
-"a refusal is a 422"
-],
-[
-"src/server/routes/partnerAndRulesRoutes.js",
-"!tool.name.startsWith('medicaid_') &&",
-"",
-"tests/partnerPortal.test.js",
-"lists the five"
-],
-[
-"rules/abawd/abawd-pl119-21.json",
-"\"code\": \"former_foster_youth\"",
-"\"code\": \"foster_youth\"",
-"tests/partnerPortal.test.js",
-"the portal reads"
-],
-[
-"src/server/httpHelpers.js",
-"  '.js': 'text/javascript; charset=utf-8',\n",
-"",
-"tests/partnerPortal.test.js",
-"the pages and scripts"
-],
-[
-"src/database/postgresSetup.js",
-"ON CONFLICT (rule_id, jurisdiction_code) DO NOTHING",
-"ON CONFLICT (rule_id, jurisdiction_code) DO UPDATE SET record_json = excluded.record_json, content_sha256 = excluded.content_sha256",
-"tests/platformDatabaseInitialization.test.js",
-"reapplying PostgreSQL"
-],
-[
-"scripts/portfolio/smtCommands.js",
-"part.startsWith(';') ||",
-"",
-"tests/portfolioCertificate.test.js",
-"the command reader"
-],
-[
-"public/interview-conditions.js",
-"num >= condition.gte",
-"num <= condition.gte",
-"tests/pennsylvaniaInterviews.test.js",
-"condition evaluator"
-],
-[
-"public/interview-conditions.js",
-"num > condition.gt",
-"num >= condition.gt",
-"tests/pennsylvaniaInterviews.test.js",
-"condition evaluator"
-],
-[
-"scripts/repository/health.js",
-"[ahead, behind] = git",
-"[behind, ahead] = git",
-"tests/repositoryHealth.test.js",
-"upstream ahead"
-],
-[
-"src/mcp/tools.js",
-"const moneyProp = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER",
-"const moneyProp = { type: 'integer', minimum: 0, maximum: 1000000",
-"tests/snapLargeHouseholdsAndIncome.test.js",
-"MCP schemas"
-],
-[
-"src/income/incomeEvidence.js",
-"export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 100)",
-"export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = 1000000",
-"tests/snapLargeHouseholdsAndIncome.test.js",
-"payroll sources"
-],
-[
-"src/resident/benefitInterviewFields.js",
-"step: 2, ...count, min: 1, required",
-"step: 2, ...count, min: 1, max: 100, required",
-"tests/snapLargeHouseholdsAndIncome.test.js",
-"the benefit interview"
-],
-[
-"src/rules/programReferenceReleaseJournal.js",
-"    } catch {\n      return { status: 'invalid_reference' };",
-"    } catch {\n      return base.resolve(program, selector, date);",
-"tests/programReferencePublication.test.js",
-"a selector release survives"
-],
-[
-"src/support/supportPhoneWorkflows.js",
-"fail(403, 'support_verification_required'",
-"0 && fail(403, 'support_verification_required'",
-"tests/supportWorkspace.test.js",
-"private phone practice"
-],
-[
-"src/audit/staffAccessHistory.js",
-"rows[PAGE_SIZE - 1].seq",
-"rows[PAGE_SIZE].seq",
-"tests/staffManagement.test.js",
-"staff history uses"
-],
-[
-"src/audit/staffAccessHistory.js",
-"matches.length === 1",
-"matches.length >= 1",
-"tests/staffManagement.test.js",
-"history resolves"
-],
-[
-"src/server/createServer.js",
-"throw new AppError(403, 'agency_scope_required', 'Choose an agency",
-"throw new AppError(401, 'agency_scope_required', 'Choose an agency",
-"tests/workspaceEntry.test.js",
-"agency casework"
-],
-[
-"src/server/staticHandler.js",
-"entry: 'choose-agency'",
-"entry: 'choose'",
-"tests/workspaceEntry.test.js",
-"neutral entry is public"
-],
-[
-"src/server/routes/entryRoutes.js",
-"const residentAccount = Boolean(!owner && identity && runtime?.residentAccounts.account(identity));",
-"const residentAccount = Boolean(!owner && identity);",
-"tests/workspaceEntry.test.js",
-"entry metadata"
-],
-[
-"src/server/routes/entryRoutes.js",
-"currentAgencyId: runtimeForRequest()?.agencyId ?? null",
-"currentAgencyId: runtimeForRequest()?.agencyId ?? new URL(request.url, 'http://x').searchParams.get('agencyId')",
-"tests/workspaceEntry.test.js",
-"fresh entry is neutral"
-],
-[
-"src/server/routes/entryRoutes.js",
-"url: agencyEntryUrl(item, request)",
-"url: agencyEntryUrl(item, request) ?? `https://${item.agencyId}.example`",
-"tests/workspaceEntry.test.js",
-"a neutral hosted origin"
-],
-[
-"src/partners/partnerKeys.js",
-"CREATE TABLE IF NOT EXISTS partner_keys (",
-"CREATE TABLE IF NOT EXISTS partner_keys_new (",
-"tests/databaseInitialization.test.js",
-"one current agency schema"
-],
-[
-"src/database/initializeDatabase.js",
-"db.exec('PRAGMA foreign_keys = ON; BEGIN IMMEDIATE');",
-"db.exec('PRAGMA foreign_keys = ON; BEGIN IMMEDIATE'); try { db.exec('DELETE FROM partners'); } catch {}",
-"tests/databaseInitialization.test.js",
-"reopening applies"
-],
-[
-"src/rules/programReferenceStore.js",
-"if (!matches.length) return { status: 'missing_reference' };",
-"if (!matches.length) return { status: 'outside_period' };",
-"tests/withdrawnProgramReferenceReplay.test.js",
-"a withdrawn source cannot"
-],
-[
-"src/programs/programCaseRenewals.js",
-"if (!evaluation?.current) fail(409, 'program_lifecycle_evaluation_required'",
-"if (!evaluation) fail(409, 'program_lifecycle_evaluation_required'",
-"tests/withdrawnProgramReferenceReplay.test.js",
-"staff cannot recheck"
-],
-[
-"src/cases/caseService.js",
-"FROM cases ORDER BY due_on, id",
-"FROM cases ORDER BY due_on DESC, id",
-"tests/api.test.js",
-"lists the sample queue"
-],
-[
 "public/programs/index.html",
-"family-filter",
-"kind-filter",
+"Provide SNAP pay information",
+"Provide pay",
 "tests/api.test.js",
 "serves the public directory"
-],
-[
-"rules/snap-fy2027.json",
-"FNA SNAP Fiscal Year 2027 Cost-of-Living Adjustments memo, maximum monthly allotments table",
-"FNA SNAP memo",
-"tests/api.test.js",
-"a ready case comes"
-],
-[
-"src/cases/caseService.js",
-"calculationProblem: problem,",
-"calculationProblem: null,",
-"tests/api.test.js",
-"a case filed outside"
-],
-[
-"src/audit/auditLog.js",
-"|| row.hash !== recomputed",
-"",
-"tests/api.test.js",
-"the audit log stays"
 ],
 [
 "src/server/httpHelpers.js",
@@ -442,109 +14,101 @@
 "requests that name another"
 ],
 [
-"src/server/httpHelpers.js",
-"if (originHost !== host)",
+"public/interview-conditions.js",
+"num >= condition.gte",
+"num <= condition.gte",
+"tests/pennsylvaniaInterviews.test.js",
+"condition evaluator"
+],
+[
+"public/shared.js",
+").length < 7",
+").length < 3",
+"tests/helpContact.test.js",
+"missing and placeholder"
+],
+[
+"src/rules/jurisdictionIncomeRules.js",
+"sameCode(rule.stateCode, stateCode)",
+"rule.stateCode === stateCode",
+"tests/jurisdictionIncomeRules.test.js",
+"jurisdiction and program codes"
+],
+[
+"src/income/incomeEvidence.js",
+"if (malformed || pay === null",
+"if (malformed || pay?.monthlyPay > 1000000 || pay === null",
+"tests/snapLargeHouseholdsAndIncome.test.js",
+"payroll sources"
+],
+[
+"spec/abawd-partner-api.openapi.json",
+"\"hours\": { \"$ref\": \"#/components/schemas/Hours\" }",
+"\"hours\": { \"$ref\": \"#/components/schemas/Hour\" }",
+"tests/specSync.test.js",
+"every $ref"
+],
+[
+"spec/abawd-partner-api.openapi.json",
+"[\"work\", \"volunteer\", \"training\"]",
+"[\"work\", \"volunteer\"]",
+"tests/specSync.test.js",
+"the activity, exemption"
+],
+[
+"spec/abawd-partner-api.openapi.json",
+"\"educational_program\"] }",
+"\"school\"] }",
+"tests/specSync.test.js",
+"the Medicaid activity"
+],
+[
+"src/partners/partnerService.js",
+"'no_consent'",
+"'consent_missing'",
+"tests/specSync.test.js",
+"every error code"
+],
+[
+"spec/abawd-partner-api.openapi.json",
+"\"413\": {",
+"\"418\": {",
+"tests/specSync.test.js",
+"the spec lists the statuses"
+],
+[
+"src/config/runtimeConfig.js",
+"rateLimitSecret.length >= 32",
+"rateLimitSecret.length > 0",
+"tests/postgresRateLimiter.test.js",
+"a hosted start without"
+],
+[
+"src/server/rateLimiter.js",
+"secret?.length >= 32 ? secret",
+"secret ? secret",
+"tests/postgresRateLimiter.test.js",
+"a secret too short"
+],
+[
+"src/database/schemaMigrations.js",
+"db.prepare('PRAGMA table_info(cases)').all().map",
+"db.prepare('PRAGMA table_info(cases)').all().filter((c) => (c.name === 'household_size' ? (db.exec('UPDATE cases SET household_size = 1'), true) : true)).map",
+"tests/householdSizeSchema.test.js",
+"case schema update"
+],
+[
+"src/platform/postgresRuleSourceRegistry.js",
+"if (!(await verifyPostgresAuditLog(client)).ok)",
 "if (false)",
-"tests/api.test.js",
-"changes that come from"
-],
-[
-"src/server/httpHelpers.js",
-"script-src 'self'",
-"script-src *",
-"tests/api.test.js",
-"pages are served"
-],
-[
-"src/server/httpHelpers.js",
-"'x-content-type-options': 'nosniff'",
-"'x-content-type-options': 'sniff'",
-"tests/api.test.js",
-"pages are served"
-],
-[
-"src/cases/caseService.js",
-"'That case does not exist.'",
-"new Error('x').stack.replace(/\\n.*/s, ' at node_modules/x')",
-"tests/api.test.js",
-"errors from the server"
-],
-[
-"src/partners/partnerService.js",
-"|| old.program !== programOf(record)",
-"",
-"tests/medicaidPartnerRecords.test.js",
-"a correction must stay"
-],
-[
-"src/partners/partnerService.js",
-"program: row.program ?? 'snap',",
-"program: 'snap',",
-"tests/medicaidPartnerRecords.test.js",
-"the review queue and ledger"
-],
-[
-"config/agency-runtime.json",
-"\"medicaidPartnerRuleSetId\": \"medicaid-community-engagement-pl119-21\",",
-"",
-"tests/medicaidPartnerRecords.test.js",
-"the Pennsylvania demo"
-],
-[
-"rules/medicaid/medicaid-community-engagement-pl119-21.json",
-"\"citation\": \"42 CFR 435.552(a)(1); 435.552(b) (work)\"",
-"\"citation\": \"see the guide\"",
-"tests/medicaidPartnerRecords.test.js",
-"every Medicaid code",
-1
-],
-[
-"src/calculation/checkMedicaidCommunityEngagement.js",
-"|| !known.has(item.code)",
-"",
-"tests/medicaidPartnerRecords.test.js",
-"a rule file whose"
-],
-[
-"src/partners/partnerService.js",
-"return { month, status: hours >= required ? 'met'",
-"return { month, status: hours > required ? 'met'",
-"tests/medicaidPartnerRecords.test.js",
-"work and community"
-],
-[
-"src/rules/shared/postgresPaProgramStore.js",
-"recordCount: storedRows.length, alreadyInstalled: true",
-"recordCount: storedRows.length, alreadyInstalled: false",
-"tests/postgresPaProgramStore.test.js",
-"the explicit PostgreSQL"
-],
-[
-"src/rules/shared/postgresPaProgramStore.js",
-"|| row.record_json !== source.recordJson || sharedRuleHash(row.record_json) !== row.record_sha256",
-"",
-"tests/postgresPaProgramStore.test.js",
-"the PostgreSQL reader"
-],
-[
-"src/platform/postgresPlatformOwner.js",
-"pool, requireOwner, clock, sharedRuleRelease,",
-"pool, requireOwner, clock,",
-"tests/postgresPaProgramStore.test.js",
-"the PostgreSQL owner"
+"tests/platformRuleSourceRegistry.test.js",
+"tampered platform audit"
 ],
 [
 "src/rules/shared/paProgramData.js",
 "      recordJson,\n",
 "      recordJson: `${JSON.stringify(record)}\\n`,\n",
 "tests/postgresPaProgramStore.test.js",
-"PostgreSQL migration rows"
-],
-[
-"src/rules/shared/paProgramData.js",
-"      recordJson,\n",
-"      recordJson: `${JSON.stringify(record)}\\n`,\n",
-"tests/postgresPaProgramStoreCorrected.test.js",
 "PostgreSQL migration rows"
 ]
 ]

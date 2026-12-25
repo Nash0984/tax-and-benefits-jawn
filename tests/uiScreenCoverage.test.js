@@ -18,6 +18,7 @@ test('every maintained HTML screen is included in the visual review matrix', () 
   for (const path of htmlFiles(join(root, 'public'))) assert.ok(covered.has(path), path);
   assert.equal(new Set(manifest.screens.map((screen) => screen.id)).size, manifest.screens.length);
   for (const { id, source } of manifest.screens) assert.ok(existsSync(join(root, source)), `${id} names a missing file: ${source}`);
+  for (const { id, heading } of manifest.screens) assert.ok(heading?.trim(), `${id} does not say which title it must show`);
   assert.deepEqual(manifest.widths, [390, 768, 1280]);
 });
 test('public, applicant, partner, staff, platform administrator, owner and auth routes remain in scope', () => {

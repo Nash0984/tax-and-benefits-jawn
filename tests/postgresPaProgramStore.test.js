@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createPostgresPlatformOwner } from '../src/platform/postgresPlatformOwner.js';
 import { createPostgresPaProgramSharedRuleStore } from '../src/rules/shared/postgresPaProgramStore.js';
@@ -134,7 +136,10 @@ test('PostgreSQL migration rows preserve the exact verified source bytes', () =>
   const sourceRelease = installedSharedRules();
   const expected = verifiedPaSharedRuleRecords(sourceRelease);
   assert.equal(expected.length, PA_SHARED_RULE_PROGRAMS.length);
-  assert.ok(expected.every(({ recordSha256, recordJson }) => /^[a-f0-9]{64}$/.test(recordSha256)
-    && sourceRelease.identity.manifestSha256.length === 64
-    && recordJson.endsWith('\n')));
+  assert.match(sourceRelease.identity.manifestSha256, /^[a-f0-9]{64}$/);
+  for (const { sourcePath, recordSha256, recordJson } of expected) {
+    const bytes = readFileSync(new URL(`../rules/shared/${sourcePath}`, import.meta.url));
+    assert.equal(recordJson, bytes.toString('utf8'), sourcePath);
+    assert.equal(recordSha256, createHash('sha256').update(bytes).digest('hex'), sourcePath);
+  }
 });
