@@ -140,15 +140,26 @@ test('every imported runnable package type-checks and proves its recorded result
       || (hasReviewedReplacement(pkg) && pkg.encodings.length > 0 && pkg.encodings.length <= 30));
   });
   assert.ok(packages.length >= 100);
-  for (let start = 0; start < packages.length; start += 6) {
-    await Promise.all(packages.slice(start, start + 6).map(async (item) => {
-      const value = catalog.get(item.id);
-      const facts = Object.fromEntries(item.requiredFacts.map((field) => [field.name,
-        field.type === 'Bool' ? false : field.type === 'String' ? 'synthetic' : 100000]));
-      const result = await runZ3({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: value.encodings } });
-      assert.equal(result.status, 'sat', `${item.programCode}/${item.jurisdictionCode}: solver status`);
-      assert.equal(result.uniqueness, 'unsat', `${item.programCode}/${item.jurisdictionCode}: reproducible result`);
-      assert.ok(result.proof, `${item.programCode}/${item.jurisdictionCode}: proof retained`);
+  // The solver reads only the fact values and the rule text, and many packages share both.
+  // Every package is type-checked here, and each different solver input is proved once.
+  const jobs = new Map();
+  for (const item of packages) {
+    const { encodings } = catalog.get(item.id);
+    const values = Object.fromEntries(item.requiredFacts.map((field) => [field.name,
+      field.type === 'Bool' ? false : field.type === 'String' ? 'synthetic' : 100000]));
+    const label = `${item.programCode}/${item.jurisdictionCode}`;
+    assert.doesNotThrow(() => portfolioFactDeclarations(encodings, values), label);
+    const key = canonicalJson({ values, rules: encodings.map(({ z3Logic }) => z3Logic) });
+    if (jobs.has(key)) jobs.get(key).labels.push(label);
+    else jobs.set(key, { labels: [label], values, encodings });
+  }
+  const distinct = [...jobs.values()];
+  for (let start = 0; start < distinct.length; start += 6) {
+    await Promise.all(distinct.slice(start, start + 6).map(async ({ labels, values, encodings }) => {
+      const result = await runZ3({ kind: 'portfolio', facts: { values }, rules: { encodings } });
+      assert.equal(result.status, 'sat', `${labels.join(', ')}: solver status`);
+      assert.equal(result.uniqueness, 'unsat', `${labels.join(', ')}: reproducible result`);
+      assert.ok(result.proof, `${labels.join(', ')}: proof retained`);
     }));
   }
 });
