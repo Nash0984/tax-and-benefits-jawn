@@ -51,7 +51,7 @@ const checkpoints = [];
 const log = (message) => { checkpoints.push(message); console.log(`ok - ${message}`); };
 try {
   let debugPort;
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 300; attempt++) {
     try {
       debugPort = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0];
       break;

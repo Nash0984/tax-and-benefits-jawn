@@ -58,7 +58,7 @@ const browser = spawn(chromiumPath(), [
 let socket;
 try {
   let port;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     try { port = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; break; }
     catch { await delay(50); }
   }
