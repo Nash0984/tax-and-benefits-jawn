@@ -9,12 +9,13 @@
   "program": "tanf",
   "jurisdiction": "MN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
             60
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

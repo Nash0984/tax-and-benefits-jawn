@@ -4,38 +4,82 @@
   "former_ids": [
     "workbook.tanf_adapter.income_limit_fpl_pct.in"
   ],
-  "title": "IN TANF: incomeFPLPct",
-  "statement": "IN TANF: incomeFPLPct",
+  "title": "Indiana TANF gross income limit for applicants, percent of the federal poverty level (tool setting)",
+  "statement": "Indiana TANF gross income limit for applicants, percent of the federal poverty level (tool setting)",
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2027-06-30"
       },
       "status": "active",
-      "value": 100,
+      "value": 35,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 6, column incomeFPLPct (no citation in the source row)",
+          "citation": "Indiana SNAP and TANF Policy Manual 3450.05.05, Gross Income Test (C), applying IC 12-14-1-1.7(b)",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf"
+          "url": "https://www.in.gov/fssa/dfr/files/3400.pdf",
+          "locator": "3450.05.05",
+          "quote": "A dependent child and woman who otherwise qualifies for assistance and is part of an assistance group that has gross income that is not more that thirty-five (35%) percent of the federal income poverty level; is eligible for TANF assistance.",
+          "quote_sha256": "3a9725ec1785ade4f252d2c12322cd9f548192ddf02bde8f50b22693f6540959",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 3010.15.00, Gross Income Standards (C)",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3010.15.00",
+          "quote": "The gross income standard is 35% of the Federal Poverty Level (FPL), and the net income standard is 100% of the maximum grant amount.",
+          "quote_sha256": "b7a6720035d6c9ad906a685c0d133d22ca57a8c787ab4cac0a2a3f1a3c99025a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit for an applicant is 35 percent. The stored 100 percent is a different test: a family already receiving TANF loses eligibility when countable income reaches 100 percent of the poverty level (470 IAC 10.3-4-1)."
       },
-      "title": "IN TANF: incomeFPLPct",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 35% FPL gross limit at application; the state plan keeps a family eligible until countable income exceeds 100% FPL. Quote: \"The gross income limit is 35% of the federal poverty level. Available income is compared to the net income standard, which is based on family size.\" (https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf). Value left as loaded until Graham decides."
+      "title": "Indiana TANF gross income limit for applicants, percent of the federal poverty level (tool setting)",
+      "notes": "This is the gross income limit at application. A family already receiving TANF stays eligible until countable income reaches 100 percent of the poverty level. Workbook source file: rulesEngineAdapter.service.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "value": 50,
+      "legal_basis": [
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 3450.05.05, Gross Income Test (C), applying IC 12-14-1-1.7(c)",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3400.pdf",
+          "locator": "3450.05.05",
+          "quote": "After June 30, 2027, a dependent child and woman who otherwise qualifies for assistance and is part of an assistance group that has gross income that is not more than fifty (50%) percent of the federal income poverty level is eligible for TANF assistance.",
+          "quote_sha256": "50a7587d30bb9eef223bfa3fc8e7f9a0a0195979ab9abfb4281b22288ef2663d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit for an applicant is 35 percent. The stored 100 percent is a different test: a family already receiving TANF loses eligibility when countable income reaches 100 percent of the poverty level (470 IAC 10.3-4-1)."
+      },
+      "title": "Indiana TANF gross income limit for applicants, percent of the federal poverty level (tool setting)",
+      "notes": "This increase is already in Indiana law. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

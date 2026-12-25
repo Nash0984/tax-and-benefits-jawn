@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_nc_ccdf_75smi_full"
   ],
-  "title": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
-  "statement": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
+  "title": "NC Subsidized Child Care (CCDF) Income Test at Initial Application - 200% FPL (ages 0-5 or special needs), 133% FPL (ages 6-12)",
+  "statement": "NC Subsidized Child Care (CCDF) Income Test at Initial Application - 200% FPL (ages 0-5 or special needs), 133% FPL (ages 6-12)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "child_age",
+      "unit": "count"
     },
     {
-      "fact": "stateMedianIncome",
-      "unit": "see facts.json"
+      "fact": "child_has_special_needs",
+      "unit": "bool"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,23 +38,68 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "if",
           "args": [
             {
-              "op": "mul",
+              "op": "or",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "child_age"
+                    },
+                    5
+                  ]
+                },
+                {
+                  "fact": "child_has_special_needs"
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                75,
                 {
-                  "fact": "stateMedianIncome"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    200,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    133,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +108,92 @@
       },
       "legal_basis": [
         {
-          "citation": "NCGS Sec. 110-85; NC DCDEE Child Care Subsidy CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "NC Subsidized Child Care Assistance Policy Manual, Ch. 7 (CN 5-25)",
           "role": "sets",
-          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf"
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf",
+          "locator": "income limits at initial application, items 1 and 2",
+          "quote": "200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do not have special needs.",
+          "quote_sha256": "d8f2df44c45ce40f9bacb0a10ffb5c955d51e3b6f56f9777bcd8e75cac23eb32",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NC Subsidized Child Care Assistance Policy Manual, Ch. 7 (CN 04-26)",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf",
+          "locator": "income limits at initial application, items 1 and 2",
+          "quote": "200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do not have special needs.",
+          "quote_sha256": "d8f2df44c45ce40f9bacb0a10ffb5c955d51e3b6f56f9777bcd8e75cac23eb32",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 75% of state median income. North Carolina’s test at application is 200% of the poverty level for ages 0-5 and children with special needs, and 133% for ages 6-12."
       },
-      "title": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
-      "notes": "North Carolina Child Care Subsidy (CCDF): household gross monthly income must not exceed 75% of the CY2025 North Carolina State Median Income (SMI) for the household size. Source-verified against NCGS Sec. 110-85 and the NC DCDEE CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). NC sets 75% SMI - below the 85% SMI federal ceiling (45 CFR 98.20). NC DCDEE administers at the county level. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 75 x stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_nc_ccdf_75smi) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL (ages 0-5 and special needs) or 133% FPL (ages 6-12) at initial application; 85% SMI only at recertification. Quote: \"At the time of initial application, income eligibility for children served in the SCCA program must be compared to: ... 200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do\" (https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf). Value left as loaded until Graham decides."
+      "title": "NC Subsidized Child Care (CCDF) Income Test at Initial Application - 200% FPL (ages 0-5 or special needs), 133% FPL (ages 6-12)",
+      "notes": "Limit at initial application. At recertification, income up to 85% of state median income gets a 12-month phase-out. child_has_special_needs is a new fact name; none in the catalog fits. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "age 5 at exactly 200% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 300000,
+        "child_age": 5,
+        "child_has_special_needs": false
+      },
+      "expect": true
+    },
+    {
+      "name": "age 5 one cent over 200% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600001,
+        "federal_poverty_level": 300000,
+        "child_age": 5,
+        "child_has_special_needs": false
+      },
+      "expect": false
+    },
+    {
+      "name": "age 6 at exactly 133% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 399000,
+        "federal_poverty_level": 300000,
+        "child_age": 6,
+        "child_has_special_needs": false
+      },
+      "expect": true
+    },
+    {
+      "name": "age 6 one cent over 133% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 399001,
+        "federal_poverty_level": 300000,
+        "child_age": 6,
+        "child_has_special_needs": false
+      },
+      "expect": false
+    },
+    {
+      "name": "age 6 with special needs at 200% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 300000,
+        "child_age": 6,
+        "child_has_special_needs": true
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 319,
+      "value": 314,
       "legal_basis": [
         {
-          "citation": "Pennsylvania CHIP - DHS CHIP Income Guidelines eff. Mar 1 2025 (319% FPL, applies statewide including Philadelphia)",
+          "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
           "role": "sets",
-          "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf",
+          "locator": "Low-Cost CHIP",
+          "quote": "CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.",
+          "quote_sha256": "eee406e5bad32ea18a6b9bc871be240efa218c032f1d884e8d6311c47bbf789f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Philadelphia follows the Pennsylvania CHIP limit. The stored 319 adds a 5-point disregard that Pennsylvania does not apply; subsidized CHIP stops at 314 percent."
       },
       "title": "PHL CHIP income limit (% FPL)",
-      "notes": "notes: Philadelphia (PHL) uses Pennsylvania statewide CHIP limit (319% FPL, Mar 2025). Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 314% FPL separate CHIP upper limit (319% only with the 5-point MAGI disregard). Quote: \"Pennsylvania 215 - 157 - 133 119-133 314 - 215\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
+      "notes": "No 5-point disregard is added: Pennsylvania charges the full cost above 314 percent. Full-Cost CHIP has no income limit. Workbook source file: seedChipIncomeLimits.ts."
     }
   ],
   "origin": [

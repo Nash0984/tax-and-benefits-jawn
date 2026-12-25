@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_nv_tanf_income_37fpl"
   ],
-  "title": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
-  "statement": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
+  "title": "Nevada TANF - Gross Income Test for Applicants (130% FPL; DSS Eligibility and Payments Manual A-650.2)",
+  "statement": "Nevada TANF - Gross Income Test for Applicants (130% FPL; DSS Eligibility and Payments Manual A-650.2)",
   "program": "tanf",
   "jurisdiction": "NV",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                37,
+                130,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "NRS Sec. 422.3965; NAC 422.350; Nevada DWSS POWER Policy Manual; 45 CFR 260.30",
+          "citation": "Nevada Eligibility and Payments Manual A-650.2 (MTL 10/25, August 2025)",
           "role": "sets",
-          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/tanf/FFY24_Nevada_TANF_State_Plan._effective_12.31.23_FINAL.pdf"
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/ep-manual-section-a/chapter-a-600-budgeting-ada-8.2025.pdf",
+          "locator": "650.2, 130% of Federal Poverty Level Gross Income Test",
+          "quote": "The household is ineligible if the total countable gross earned and unearned income of all members exceeds the 130% Federal Poverty Level income standard for the household size.",
+          "quote_sha256": "ab23f2d0280870cbf705c8f3a48ac604d342a6ffb03b6c321d63e704b4f20641",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nevada TANF State Plan, FFY 2024, effective December 31, 2023",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/tanf/FFY24_Nevada_TANF_State_Plan._effective_12.31.23_FINAL.pdf",
+          "locator": "Income test for initial eligibility",
+          "quote": "To determine initial eligibility, the household’s gross income is compared to 130% of the federal poverty level. If the income exceeds this amount the household is not eligible.",
+          "quote_sha256": "f6b5d54cbeb548950236386e4721ad924cbc14b0f9cd357d8e898ec66bfd8d93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nevada Eligibility and Payments Manual C-140, TANF Need Standards Chart",
+          "role": "explains",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/eligibility--payments/chapter-c_140.pdf",
+          "locator": "140.1",
+          "quote": "3 $2,960 $1,708 $386 $6,261 $538",
+          "quote_sha256": "ebee02a834629d0b4e17a4086586dc29ed28542b3f02f6ed7ffdd0eec90f7e47",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 37 percent is not a Nevada test. Nevada compares an applicant household's gross income with 130 percent of the federal poverty level ($2,960 a month for three)."
       },
-      "title": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
-      "notes": "Nevada POWER gross income ceiling: gross monthly income must not exceed the Nevada DWSS POWER payment standard, which for a family of three corresponds to approximately 37% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025). POWER grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 37 x federalPovertyLevel. Workbook source file: nv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income test is 130% FPL ($2,960/month for 3, eff. 4/1/2025, DSS manual C-140); payment allowance for 3 is $386/month; need standard 75% FPL ($1,708 for 3).. Quote: \"To determine initial eligibility, the household's gross income is compared to 130% of the federal poverty level. If the income exceeds this amount the household is not eligible.\" (https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/tanf/FFY24_Nevada_TANF_State_Plan._effective_12.31.23_FINAL.pdf). Value left as loaded until Graham decides."
+      "title": "Nevada TANF - Gross Income Test for Applicants (130% FPL; DSS Eligibility and Payments Manual A-650.2)",
+      "notes": "Applies to applicant households in the application month, not to families already receiving. Non-needy caretaker (NNCT) cases use 275 percent. Workbook source file: nv.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Exactly 130 percent passes",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 130000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent over 130 percent fails",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 130001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
     }
   ],
   "origin": [

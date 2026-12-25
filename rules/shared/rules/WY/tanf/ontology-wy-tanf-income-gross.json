@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.wy_tanf_income_gross"
   ],
-  "title": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size per Wyoming DFS policy.",
-  "statement": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size per Wyoming DFS policy.",
+  "title": "Wyoming POWER: income after the earnings disregard must be less than the maximum payment for the unit size.",
+  "statement": "Wyoming POWER: income after the earnings disregard must be less than the maximum payment for the unit size.",
   "program": "tanf",
   "jurisdiction": "WY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_wy_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,10 +40,10 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
                       "fact": "tanfPaymentStandard"
@@ -59,21 +60,67 @@
       },
       "legal_basis": [
         {
-          "citation": "W.S. Sec. 42-2-103; Wyoming DFS TANF Policy Manual; 45 CFR 260.30",
-          "role": "sets"
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
+          "role": "sets",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "maximum payment test, (B)(V) and (VI)",
+          "quote": "(V) The balance is c ompared against the maximum payment for the number of eligible individuals. (VI) The case shall be eligible when the balance in (V) is less than the maximum payment.",
+          "quote_sha256": "6806c2d36eb0c3b828c693c0f81c3d4cd13d66fd37180c9dad99a268a165393b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
+          "role": "explains",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "maximum payment test, (B)(II)",
+          "quote": "(II) The $600 or $1200 earn ed income disregard is deducted.",
+          "quote_sha256": "a1dae3c376665d725b034351612f38e836b4ce108fb1c47896d3bd7622608307",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wyoming compares income after the $600 or $1,200 earnings disregard, not gross income, and it must be less than the maximum payment, not equal to it."
       },
-      "title": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size per Wyoming DFS policy.",
-      "notes": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size per Wyoming DFS policy. Decides: tanf_wy_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Wyoming POWER: income after the earnings disregard must be less than the maximum payment for the unit size.",
+      "notes": "tanfPaymentStandard is the maximum payment for the unit size and shelter status. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income one cent under the standard, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 79999,
+        "tanfPaymentStandard": 80000,
+        "tanf_wy_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income one cent under the standard, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 79999,
+        "tanfPaymentStandard": 80000,
+        "tanf_wy_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Countable income equal to the standard, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 80000,
+        "tanfPaymentStandard": 80000,
+        "tanf_wy_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

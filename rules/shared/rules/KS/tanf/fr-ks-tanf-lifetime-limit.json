@@ -4,17 +4,22 @@
   "former_ids": [
     "fr_ks_tanf_lifetime_limit"
   ],
-  "title": "Kansas HOPE - 60-Month Federal Lifetime Limit (K.S.A. Sec. 39-709; 45 CFR 264.0(b)(1))",
-  "statement": "Kansas HOPE - 60-Month Federal Lifetime Limit (K.S.A. Sec. 39-709; 45 CFR 264.0(b)(1))",
+  "title": "Kansas TANF - 24-Month Lifetime Limit, 36 Months With a Hardship Extension (K.S.A. 39-709(b)(3))",
+  "statement": "Kansas TANF - 24-Month Lifetime Limit, 36 Months With a Hardship Extension (K.S.A. 39-709(b)(3))",
   "program": "tanf",
   "jurisdiction": "KS",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
+    },
+    {
+      "fact": "hardship_extension_approved",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -25,33 +30,101 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "if",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "hardship_extension_approved"
             },
-            60
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_countable_months"
+                },
+                36
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_countable_months"
+                },
+                24
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "K.S.A. Sec. 39-709; K.S.A. Sec. 39-709c; K.A.R. 30-4-101; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
+          "citation": "K.S.A. 39-709(b)(3)",
           "role": "sets",
-          "url": "https://content.dcf.ks.gov/EES/KEESM/Current/keesm2240.htm"
+          "url": "https://www.ksrevisor.org/statutes/chapters/ch39/039_007_0009.html",
+          "locator": "39-709(b)(3)",
+          "quote": "The family group shall not be eligible for TANF if the family group contains at least one adult member who has received TANF, including the federal TANF received in any other state, for 24 calendar months beginning on and after October 1, 1996, unless the secretary determines a hardship exists and grants an extension allowing receipt of TANF until the 36-month limit is reached. No extension beyond 36 months shall be granted.",
+          "quote_sha256": "5720369e80bce52dfb323db5e709662a2c8401267abc79e4f96a9c660fcbfe22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 2240",
+          "role": "explains",
+          "url": "https://content.dcf.ks.gov/EES/KEESM/Current/keesm2240.htm",
+          "locator": "2240",
+          "quote": "the family group contains at least one adult member who has received TANF for 24 calendar months beginning on and after October 1, 1996",
+          "quote_sha256": "328cd8492f4c5784daef9bdc6f6d9a6cf804feecd0145739fc31d9da19b19f0f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kansas law limits a family to 24 months in a lifetime, or 36 with a hardship extension. The rule used the federal 60 months."
       },
-      "title": "Kansas HOPE - 60-Month Federal Lifetime Limit (K.S.A. Sec. 39-709; 45 CFR 264.0(b)(1))",
-      "notes": "Kansas HOPE (Helping Opportunities for Parents to Excel) countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)). K.S.A. Sec. 39-709 governs HOPE eligibility. Kansas also imposes a 36-month state limit on adults without minor children (K.S.A. Sec. 39-709c); the more restrictive limit applies to that subgroup. The 60-month axiom encodes the federal ceiling applicable to families with dependent children. Workbook source file: ks.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 24-month lifetime limit; hardship extension up to 36 months (K.S.A. 39-709(b)(3): \"No extension beyond 36 months shall be granted.\"). Quote: \"2240 Time-Limited Assistance - The family group shall not be eligible for TANF if: 1. the family group contains at least one adult member who has received TANF for 24 calendar months beginning on and after October 1, 1996 ... 3. Cases where a hardship extension has been granted, allowing receipt of \" (https://content.dcf.ks.gov/EES/KEESM/Current/keesm2240.htm). Value left as loaded until Graham decides."
+      "title": "Kansas TANF - 24-Month Lifetime Limit, 36 Months With a Hardship Extension (K.S.A. 39-709(b)(3))",
+      "notes": "The count includes the month being tested. A family that took a diversion payment is limited to 18 months. Workbook source file: ks.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "24 months without a hardship extension passes",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 24,
+        "hardship_extension_approved": false
+      },
+      "expect": true
+    },
+    {
+      "name": "25 months without a hardship extension fails",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 25,
+        "hardship_extension_approved": false
+      },
+      "expect": false
+    },
+    {
+      "name": "36 months with a hardship extension passes",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 36,
+        "hardship_extension_approved": true
+      },
+      "expect": true
+    },
+    {
+      "name": "37 months with a hardship extension fails",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 37,
+        "hardship_extension_approved": true
+      },
+      "expect": false
     }
   ],
   "origin": [

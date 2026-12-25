@@ -9,28 +9,30 @@
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "pa_tanf_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_pa_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -64,16 +66,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania does not compare gross income with one limit. A new applicant's income after $90 must be below the standard of need, then net income after the 50 percent disregard must be below the family size allowance. 55 Pa. Code 183.94(2) allows the disregard \"if the applicant’s income after application of the following deductions is less than the standard of need for the budget group\". The rule tanf.screen.income-under-limit.pa already holds the true tests (standard of need for new applicants, then the family size allowance)."
       },
       "title": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level",
-      "notes": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level Decides: tanf_pa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net income (after $90 and personal expense deductions) must be below the Standard of Need; payment then uses the Family Size Allowance against net countable income. Quote: \"Compare the budget group's total net income to the Standard of Need in Chapter 168, Determining Eligibility and Payment Amount, Appendix A . If the income is greater than or equal to the Standard of Need for the budget group , the whole budget group is ineligible.\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm). Value left as loaded until Graham decides."
+      "notes": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level Decides: tanf_pa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Pennsylvania does not compare gross income with one limit. A new applicant's income after $90 must be below the standard of need, then net income after the 50 percent disregard must be below the family size allowance. 55 Pa. Code 183.94(2) allows the disregard \"if the applicant’s income after application of the following deductions is less than the standard of need for the budget group\". The rule tanf.screen.income-under-limit.pa already holds the true tests (standard of need for new applicants, then the family size allowance)."
     }
   ],
   "origin": [

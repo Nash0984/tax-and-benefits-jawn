@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "maryland.income-tax.state-tax-liability",
+  "title": "Maryland State Income Tax Liability",
+  "statement": "Computes Maryland state income tax liability in whole cents using the active progressive state tax brackets for the filer's filing status.",
+  "program": "maryland-income-tax",
+  "agency": "Comptroller of Maryland",
+  "jurisdiction": "MD",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "taxable_income_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "brackets",
+          "amount": {
+            "fact": "taxable_income_cents"
+          },
+          "schedule": "maryland.income-tax.brackets",
+          "filingStatus": {
+            "fact": "filing_status"
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code Ann., Tax-Gen. § 10-105",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Added progressive bracket computation rule for Maryland state income tax liability."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "TY2025 MD single filer with $10,000 taxable income owes $422.50",
+      "on": "2025-06-15",
+      "facts": {
+        "taxable_income_cents": 1000000,
+        "filing_status": "single"
+      },
+      "expect": 42250
+    },
+    {
+      "name": "TY2025 MD zero taxable income owes $0",
+      "on": "2025-06-15",
+      "facts": {
+        "taxable_income_cents": 0,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "md.income_tax.brackets.2024..2025"
+    }
+  ]
+}

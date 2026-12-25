@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 185,
+      "value": 195,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "907 KAR 20:100",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/907/020/100",
+          "locator": "Section 1(1)(b)3",
+          "quote": "A pregnant woman, with income up to 195 percent of the federal poverty level established annually by the United States Department of Health and Human Services pursuant to 42 U.S.C. 9902(2)",
+          "quote_sha256": "332697d08e96b55819f0fdde45c4dccfa4e7d56d3a3ddded6e3eb6a9ec0c4682",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Kentucky",
+          "quote": "|Kentucky |213% |213% |213% |N/A |195% |213% |19%($) |133% |",
+          "quote_sha256": "a6ed407b1d47d52d61f55e1ee24e6e482f401e4cd5ff4d47fbe59ce00eef5386",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 185 is not a Kentucky limit. The regulation sets 195 percent for pregnant women in Medicaid."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Kentucky. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Pregnant Women Medicaid 195%; Pregnant Women CHIP 213%. Quote: \"Kentucky | 213% | 213% | 213% | N/A | 195% | 213% | 19%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (200 percent with it). Uninsured pregnant women above that line are covered through KCHIP up to 213 percent, or 218 percent with the disregard."
     }
   ],
   "origin": [

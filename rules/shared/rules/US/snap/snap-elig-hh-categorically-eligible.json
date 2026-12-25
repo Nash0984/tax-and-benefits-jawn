@@ -10,24 +10,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "hh.all_members_receive_qualifying_tanf_services",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.all_members_receive_ssi",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.all_members_receive_tanf_cash",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.entire_household_institutionalized_or_disqualified",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -61,7 +62,7 @@
                   "op": "and",
                   "args": [
                     {
-                      "ref": "snap.opt.broad_based_categorical_eligibility"
+                      "ref": "snap.opt.broad-based-categorical-eligibility"
                     },
                     {
                       "fact": "hh.all_members_receive_qualifying_tanf_services"
@@ -106,7 +107,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

@@ -1,0 +1,924 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.ssi.status-answer",
+  "title": "SSI: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in SSI. Refugees and similar groups get seven years from their first status. Green card holders need 40 work quarters, a military tie or 1996 residence.",
+  "statement": "Refugees and similar groups get seven years from their first status. Green card holders need 40 work quarters, a military tie or 1996 residence. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "A LPR alien who enters the U.S. on or after 8/22/96 cannot be eligible based on having 40 QQs for a 5-year period beginning on the LPR alien’s date of entry into the U.S. as a qualified alien unless certain exceptions apply.",
+                "quote_sha256": "bb84f4b06c70efcac795932061c4d46955867441915b10d6e63389322af1980d",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+                "quote_sha256": "4433c76432f7786b252ad044dcdcc93c54b9612d0a685869a377803489ce71b4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "Lawful Temporary Resident Status Pursuant to Immigration Reform and Control Act of 1986",
+                "quote_sha256": "cd8bbacd02b8f19c34029ea47f45bc484f07fb8fc5a6209efcb82f1c9deeea5e",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+                "quote_sha256": "4433c76432f7786b252ad044dcdcc93c54b9612d0a685869a377803489ce71b4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+                "quote_sha256": "4433c76432f7786b252ad044dcdcc93c54b9612d0a685869a377803489ce71b4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+                "quote_sha256": "4433c76432f7786b252ad044dcdcc93c54b9612d0a685869a377803489ce71b4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "There are eight categories of qualified aliens.",
+                "quote_sha256": "26a13253785e78dea4766b955bd523fb5ce758a2c632373bd26d0d485a031e35",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8 U.S.C. 1641(b)(5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+                "quote_sha256": "da01949680bb695f313f27f9d0827f732a613470e8ab2ef1307e02f3ab441fb7",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "Paroled into the U.S. under section 212(d)(5) of the INA for a period of at least one year ( SI 00502.100B ).",
+                "quote_sha256": "777d49b9da3b5e86a16e82560165c77741b79ff3875ee6291f9373bffcbed1b1",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "4. Cuban/Haitian entrant under one of the categories in section 501(e) of the Refugee Education and Assistance Act of 1980",
+                "quote_sha256": "da0c82982a0199cd96d2abc64813565200d5aa0137f122f2c798ff2a7291cfcd",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.113, effective 09/25/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502113",
+                "quote": "On March 9, 2024, the Consolidated Appropriations Act, 2024 (P.L. 118-42) amended the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA) to permit SSI eligibility for aliens lawfully residing in the United States under the Compacts of Free Association (CFA) between the United States and the Federated States of Micronesia, the Republic of the Marshall Islands, and the Republic of Palau.",
+                "quote_sha256": "c610ea61f3fe8720b56bde0a26a5042ce4a6707880db543db213fe8df6bfd3a9",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+                "quote_sha256": "75110dc4d940605139134b8e28ec0676ab11d742beb707d412c33791aeb6b906",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "Instructions concerning deemed qualified alien status based on battery or extreme cruelty by a family member are contained in SI 00502.116 .",
+                "quote_sha256": "3300bb156b297ba5c5e8bd5da080a7927a2b31ce3754340ae22753524535b706",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+                "quote_sha256": "75110dc4d940605139134b8e28ec0676ab11d742beb707d412c33791aeb6b906",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "explains",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+                "quote": "For eligibility of Special Immigrants (SI) or Non-Special Immigrants (Non-SI) (e.g., Iraqi/Afghan), see SI 00502.109.",
+                "quote_sha256": "1269b53d717e0e28a5d76ee25a95657a0f3c67efc5ee2ea84edb9b36cfb49589",
+                "retrieved_at": "2026-12-20",
+                "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+                "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "explains",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+                "quote": "For eligibility of humanitarian parolees (e.g., Ukrainian), see SI 00502.112.",
+                "quote_sha256": "474c27a25feb9b7efcf752ac2548bc6a87a583cbb233da15da590770b49a79f8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "SI 00502.112 returned HTTP 404 on 2026-12-20, so the section it points to was not read"
+              },
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "explains",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502106",
+                "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA. 4. Cuban/Haitian entrant under one of the categories in section 501(e) of the Refugee Education and Assistance Act of 1980 or alien in a status that is to be treated as a “Cuban/Haitian entrant” for SSI purposes. (See SI 00502.108B. ) 5. “Amerasian immigrant” under section 584 of the Foreign Operations, Export Financing, and Related Programs Appropriations Act of 1988. “Amerasian immigrants” are, by definition, lawfully admitted for permanent residence (LAPR); thus, they are qualified aliens. If an individual is an “Amerasian immigrant,” and meets no other condition permitting eligibility, then they are potentially eligible for 7 years beginning with the date “Amerasian immigrant” status was granted. NOTE: Amerasians who enter as non-immigrants (e.g., foreign students pursuing studies in the U.S.) cannot be qualified aliens. 6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+                "quote_sha256": "9f425459ab1d159b395ad7e82a251eaf003171c0e5b0954e39b4a8772aef1f9f",
+                "retrieved_at": "2026-12-20",
+                "role_note": "The seven categories do not include humanitarian parolees"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+                "quote": "5. “Amerasian immigrant” under section 584 of the Foreign Operations, Export Financing, and Related Programs Appropriations Act of 1988.",
+                "quote_sha256": "f335244f8ec37e49e668daac66f30559926fea789e0a502b7fd1b39568bc74cf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "Granted conditional entry pursuant to section 203(a)(7) of the Immigration and Nationality Act (INA) as in effect prior to 4/1/80 ( SI 00502.100B ).",
+                "quote_sha256": "1369e772cd5db6f1313728beb4d34eb885eeefd0cd9a0d8287edbce81e5109db",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "sets",
+                "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+                "quote": "Deferred Action Status Alien",
+                "quote_sha256": "da1eece0ca834f80609b6b823960a458ae5c1ec251179ffe2114e6b79eb7ecb8",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "The following categories of individuals (who were previously considered “PRUCOL” for SSI purposes) are nonqualified aliens under current law:",
+          "quote_sha256": "847daf861091c725d4cd95aceec31939f0fc4ad623265be982e9ae41ccb997f6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Qualified alien status (or deemed qualified alien status for certain battered aliens) in and of itself is not sufficient to establish eligibility for SSI.",
+          "quote_sha256": "25df85bc58eb5648fff686063be875d9ef68567ef8ad89aafa3a83e7e1a667c0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "e. Alien is in one of five designated alien status classifications, and the status was granted within seven years of the date they filed for SSI ( SI 00502.106 ).",
+          "quote_sha256": "f738a1a637ed926985459b57f6990c78232dcb9ac4eeb241fd81d318d1f0d79d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "A LPR alien who enters the U.S. on or after 8/22/96 cannot be eligible based on having 40 QQs for a 5-year period beginning on the LPR alien’s date of entry into the U.S. as a qualified alien unless certain exceptions apply.",
+          "quote_sha256": "bb84f4b06c70efcac795932061c4d46955867441915b10d6e63389322af1980d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Lawful Temporary Resident Status Pursuant to Immigration Reform and Control Act of 1986",
+          "quote_sha256": "cd8bbacd02b8f19c34029ea47f45bc484f07fb8fc5a6209efcb82f1c9deeea5e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Deferred Action Status Alien",
+          "quote_sha256": "da1eece0ca834f80609b6b823960a458ae5c1ec251179ffe2114e6b79eb7ecb8",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "effective March 9, 2024, the Consolidated Appropriations Act, 2024 (P.L. 118-42) amended the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA) to permit SSI eligibility for certain citizens of the CFA states",
+          "quote_sha256": "e768f412274fb09307dc3bab75bcb61d532bec92af048b00ad7493d5501626f2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Paroled into the U.S. under section 212(d)(5) of the INA for a period of at least one year ( SI 00502.100B ).",
+          "quote_sha256": "777d49b9da3b5e86a16e82560165c77741b79ff3875ee6291f9373bffcbed1b1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "There are eight categories of qualified aliens.",
+          "quote_sha256": "26a13253785e78dea4766b955bd523fb5ce758a2c632373bd26d0d485a031e35",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Granted conditional entry pursuant to section 203(a)(7) of the Immigration and Nationality Act (INA) as in effect prior to 4/1/80 ( SI 00502.100B ).",
+          "quote_sha256": "1369e772cd5db6f1313728beb4d34eb885eeefd0cd9a0d8287edbce81e5109db",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+          "quote": "Instructions concerning deemed qualified alien status based on battery or extreme cruelty by a family member are contained in SI 00502.116 .",
+          "quote_sha256": "3300bb156b297ba5c5e8bd5da080a7927a2b31ce3754340ae22753524535b706",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+          "quote": "a qualified alien with current or prior status in one of the categories listed in SI 00502.106B may be eligible for a maximum of 7 years",
+          "quote_sha256": "81069da4c355b81cf96121f72c70cf0810a438ea42fcf6d31ccb344f6f42e24c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+          "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+          "quote_sha256": "4433c76432f7786b252ad044dcdcc93c54b9612d0a685869a377803489ce71b4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+          "quote": "6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+          "quote_sha256": "75110dc4d940605139134b8e28ec0676ab11d742beb707d412c33791aeb6b906",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+          "quote": "5. “Amerasian immigrant” under section 584 of the Foreign Operations, Export Financing, and Related Programs Appropriations Act of 1988.",
+          "quote_sha256": "f335244f8ec37e49e668daac66f30559926fea789e0a502b7fd1b39568bc74cf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+          "quote": "4. Cuban/Haitian entrant under one of the categories in section 501(e) of the Refugee Education and Assistance Act of 1980",
+          "quote_sha256": "da0c82982a0199cd96d2abc64813565200d5aa0137f122f2c798ff2a7291cfcd",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+          "quote": "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+          "quote_sha256": "d0eb39ea8da6de88a51c75493102b0ff6107684d0f2a683832030a886d98c04b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+          "quote": "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+          "quote_sha256": "d3066a8fc32743c3010cc4738f8a36a4e1f9ac755724fb48b5059e049aaf8d3d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+          "quote": "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+          "quote_sha256": "dfee0b619e539a071aed067627e3eb2eb25105ba4f189be44678e56b7c9fd2b4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+          "quote": "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];",
+          "quote_sha256": "feff69561bc6a647d41d019c064f1b6cba22a645b86caa32e58a00b3c7308a64",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1382c(a)(1)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382c",
+          "quote": "(B) (i) is a resident of the United States , and is either (I) a citizen or (II) an alien lawfully admitted for permanent residence or otherwise permanently residing in the United States under color of law",
+          "quote_sha256": "87e2c50ec8f75173c7b013817afab7a529a1ae86e6bd59d4e133d9778e391dd4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.113, effective 09/25/2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502113",
+          "quote": "On March 9, 2024, the Consolidated Appropriations Act, 2024 (P.L. 118-42) amended the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA) to permit SSI eligibility for aliens lawfully residing in the United States under the Compacts of Free Association (CFA) between the United States and the Federated States of Micronesia, the Republic of the Marshall Islands, and the Republic of Palau.",
+          "quote_sha256": "c610ea61f3fe8720b56bde0a26a5042ce4a6707880db543db213fe8df6bfd3a9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.111",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502111",
+          "quote": "This section provides instructions for processing applications for non-qualified aliens applying for Supplemental Security Income under P.L. 106-386, and who are certified to hold status as a Victim of Severe Forms of Trafficking (VSFT)",
+          "quote_sha256": "403c58c1e24f94d77b0f2b1aac54359f3d3e706eb97e4c23b461ec697db8f55a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+          "quote_sha256": "84c06f2906971ddcafe27c118a6612224b98210c14121f7a06dd7ba261b933a5",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+          "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+          "quote_sha256": "89007a2591ae6d725edc9bf2f17b0005b5894cad9b1b2c72e217a4a5c04836f9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;",
+          "quote_sha256": "c88fcb27bf6a392e0d3eeb25fa8e8a23a21e056e11f030cc803d2bf606b62029",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+          "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+          "quote": "For eligibility of humanitarian parolees (e.g., Ukrainian), see SI 00502.112.",
+          "quote_sha256": "474c27a25feb9b7efcf752ac2548bc6a87a583cbb233da15da590770b49a79f8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "SI 00502.112 returned HTTP 404 on 2026-12-20, so the section it points to was not read"
+        },
+        {
+          "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502106",
+          "quote": "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA. 4. Cuban/Haitian entrant under one of the categories in section 501(e) of the Refugee Education and Assistance Act of 1980 or alien in a status that is to be treated as a “Cuban/Haitian entrant” for SSI purposes. (See SI 00502.108B. ) 5. “Amerasian immigrant” under section 584 of the Foreign Operations, Export Financing, and Related Programs Appropriations Act of 1988. “Amerasian immigrants” are, by definition, lawfully admitted for permanent residence (LAPR); thus, they are qualified aliens. If an individual is an “Amerasian immigrant,” and meets no other condition permitting eligibility, then they are potentially eligible for 7 years beginning with the date “Amerasian immigrant” status was granted. NOTE: Amerasians who enter as non-immigrants (e.g., foreign students pursuing studies in the U.S.) cannot be qualified aliens. 6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+          "quote_sha256": "9f425459ab1d159b395ad7e82a251eaf003171c0e5b0954e39b4a8772aef1f9f",
+          "retrieved_at": "2026-12-20",
+          "role_note": "The seven categories do not include humanitarian parolees"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+          "quote": "For eligibility of Special Immigrants (SI) or Non-Special Immigrants (Non-SI) (e.g., Iraqi/Afghan), see SI 00502.109.",
+          "quote_sha256": "1269b53d717e0e28a5d76ee25a95657a0f3c67efc5ee2ea84edb9b36cfb49589",
+          "retrieved_at": "2026-12-20",
+          "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+          "quote_sha256": "da01949680bb695f313f27f9d0827f732a613470e8ab2ef1307e02f3ab441fb7",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.ssi-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: cat N to U. Agent notes: cat: POMS lists withholding under 241(b)(3) only. CAT deferral is not a qualified status; CAT withholding is not addressed in the pages I read. hp: POMS 00502.112 (humanitarian parolees) was not retrievable (HTTP 404 at the usual path). Statutes give refugee-equivalent benefits; Afghan benefits end at the later of 3/31/2023 or end of parole. Verification flags: SSI rows marked S are supported as 'some people'. Each depends on a second ground (40 quarters, seven-year clock, military, 8/22/1996 residence) that the status alone does not give. POMS SI 00502.109 (special immigrants) and SI 00502.112 (humanitarian parolees) returned HTTP 404 at the secure.ssa.gov path I tried; the statutes are quoted in their place. COFA (cofa Y): SI 00502.113 says eligible if all other rules are met, and that spouses and children of Micronesian and Marshallese service members also qualify. Site rule says 'Green card holders need 40 work quarters, a military tie or 1996 residence'. POMS also lists receipt of SSI on 8/22/1996. Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 (secure.ssa.gov, apps10 and poms.nsf paths), the Internet Archive holds no capture, and SSA's own table of contents for the subchapter (SI 00502.000, effective 10/15/2026) lists neither section, so they are not in the current POMS and the two pointers are stale. SI 00502.106B lists seven time-limited categories: refugee, asylee, withholding, Cuban or Haitian entrant, Amerasian, Iraqi and Afghan special immigrant (item 6) and trafficking victim; humanitarian parolees are not among them. Pub. L. 117-43 sec. 2502(b)(1) and Pub. L. 117-128 sec. 401(b)(1) give these parolees refugee benefits 'to the same extent as such refugees', and a refugee's SSI is limited to seven years from the date of status; no text read says when the clock starts for a parolee, so the seven-year clock is not confirmed and the hp answer S rests on the statute quotes. Checked 2026-12-20: cat moved from N to U. The qualified alien list in 8 U.S.C. 1641(b)(5) names withholding under section 241(b)(3), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status, but no text read says whether withholding under the Convention Against Torture (8 CFR 208.16(c)) counts as 241(b)(3) withholding. The earlier N rested on a quote that only describes the two forms of CAT protection, so the law is silent on this status and the answer is not settled. The premium tax credit rule answers S because 45 CFR 155.20(12) names CAT withholding."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Not settled",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "U"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

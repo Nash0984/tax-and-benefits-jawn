@@ -9,6 +9,7 @@
   "program": "medicare-eligibility-and-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,47 @@
         "to": "2027-12-31"
       },
       "status": "active",
-      "value": "Not yet announced as of October 25, 2026; CMS normally publishes in November",
+      "value": "Part B: $209.40 monthly premium and $292 annual deductible. Part A: $1,776 per benefit period; $444 per day days 61-90; $888 per lifetime reserve day; $222 per SNF day 21-100; monthly premium $328 (30 to 39 quarters) or $597 (fewer than 30 quarters)",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1395r",
+          "citation": "CMS notice, Medicare Part B premium rates and deductible beginning January 1, 2027 (Nov. 19, 2026)",
           "role": "sets",
-          "url": "https://public-inspection.federalregister.gov/2026-23601.pdf"
+          "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23601/medicare-program-medicare-part-b-monthly-actuarial-rates-premium-rates-and-annual-deductible",
+          "locator": "Provisions of the Notice",
+          "quote": "The standard monthly Part B premium rate for all enrollees for 2027 is $209.40 ... The Part B deductible for 2027 is $292.00 for all Part B beneficiaries.",
+          "quote_sha256": "330c1157f6c8969d5a3f904d5aa6229beee33248e21afd65c315a65877f95f9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS notice, CY 2027 inpatient hospital deductible and coinsurance (Nov. 19, 2026)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23603/medicare-program-cy-2027-inpatient-hospital-deductible-and-hospital-and-extended-care-services",
+          "locator": "Summary",
+          "quote": "For CY 2027, the inpatient hospital deductible will be $1,776.",
+          "quote_sha256": "5c4b530dccb26bc007ebfd23fbd41d283d81a1a9098d5703c26b808523e13c39",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS notice, CY 2027 Part A premiums (Nov. 19, 2026)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23604/medicare-program-cy-2027-part-a-premiums-for-the-uninsured-aged-and-for-certain-disabled-individuals",
+          "locator": "Summary",
+          "quote": "The monthly Medicare Part A premium for the 12 months beginning January 1, 2027 for these individuals will be $597. The premium for certain other individuals as described in this notice will be $328.",
+          "quote_sha256": "a2ead2e0142000227d8a5b8b65461852218a10071c5516b43653cf115c783fbe",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the 2027 figures were not announced. CMS announced them in notices published November 19, 2026."
       },
       "title": "Part B and Part A premium and deductible, 2027",
-      "notes": "Trustees report projections are not used because they are not official figures. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS newsroom fact sheets. Proof task, 2026-12-06: the source differs. Source: 2027 Part B premium $209.40 and deductible $292.00, announced in CMS notice for publication Nov 19, 2026. Quote: \"The standard monthly Part B premium rate for all enrollees for 2027 is $209.40, ... The Part B deductible for 2027 is $292.00 for all Part B beneficiaries.\" (https://public-inspection.federalregister.gov/2026-23601.pdf). Value left as loaded until Graham decides."
+      "notes": "People above $112,000 (individual) or $224,000 (joint) in modified adjusted gross income pay a higher Part B premium."
     }
   ],
   "origin": [

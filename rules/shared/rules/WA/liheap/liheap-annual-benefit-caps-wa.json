@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.wa",
+  "title": "WA LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 WA LIHEAP annual heating benefit cap ($800) and cooling benefit cap ($100) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 80000,
+        "annualCoolingBenefitCents": 10000
+      },
+      "legal_basis": [
+        {
+          "citation": "RCW 70.164; WA Commerce LIHEAP State Plan CY2025 @source-cited",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 WA LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "WA"
+    }
+  ]
+}

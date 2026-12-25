@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 115,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 21, column tanfIncomePercent (no citation in the source row)",
+          "citation": "106 CMR 704.260(A)",
           "role": "sets",
-          "url": "https://www.mass.gov/doc/fiscal-year-2026-report-on-standard-budgets-of-assistance-for-transitional-aid-to-families-with-dependent-children-january-2026/download"
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.260(A)",
+          "quote": "Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard for the exempt or nonexempt assistance unit found at 106 CMR 704.400 and 106 CMR 704.405, respectively, are eligible.",
+          "quote_sha256": "39c43f7fc7fdaae0eac5a7d00c0b27f8b92cb7fa995df5fb84be9d64b0bf687f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Massachusetts sets no TAFDC income limit at 115 percent of the poverty level. Countable income is compared with a dollar Need Standard, $861 for three people, or $901 with the rent allowance. fr-ma-tanf-income-need-standard holds that test."
       },
       "title": "Massachusetts tanf income limit fpl pct",
-      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Eligibility (need) standard equals payment standard ($861 to $901 for 3, about 39% to 41% FPL), not 115% FPL. Quote: \"Language in the TAFDC line-item requires the benefit level to equal the eligibility level, such that an increase to one will increase the other.\" (https://www.mass.gov/doc/fiscal-year-2026-report-on-standard-budgets-of-assistance-for-transitional-aid-to-families-with-dependent-children-january-2026/download). Value left as loaded until Graham decides."
+      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Massachusetts sets no TAFDC income limit at 115 percent of the poverty level. Countable income is compared with a dollar Need Standard, $861 for three people, or $901 with the rent allowance. fr-ma-tanf-income-need-standard holds that test."
     }
   ],
   "origin": [

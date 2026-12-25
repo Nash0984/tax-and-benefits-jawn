@@ -1,0 +1,164 @@
+{
+  "format": "rule-record/1",
+  "id": "hud.immigration-status.every-family-member-eligible",
+  "title": "HUD housing assistance: every family member residing in the unit must have eligible status",
+  "description": "From December 14, 2026 a family is not eligible for assistance unless every member residing in the unit has eligible status, subject to continued assistance and prorated assistance for mixed families.",
+  "statement": "A family is not eligible for assistance unless every family member residing in the unit has eligible status. A family already assisted on June 19, 1995 may continue under 24 CFR 5.516 and 5.518. A family with at least one eligible member may get prorated assistance while the others are verified. Each family member, regardless of age, must submit evidence.",
+  "program": "hud-public-housing",
+  "agency": "HUD Office of Public and Indian Housing",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "every_family_member_residing_in_unit_has_eligible_status",
+      "unit": "bool"
+    },
+    {
+      "fact": "family_eligible_for_prorated_assistance_5_520",
+      "unit": "bool"
+    },
+    {
+      "fact": "family_meets_continued_assistance_conditions_5_516_and_5_518",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-14"
+      },
+      "status": "draft",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "every_family_member_residing_in_unit_has_eligible_status"
+            },
+            {
+              "fact": "family_meets_continued_assistance_conditions_5_516_and_5_518"
+            },
+            {
+              "fact": "family_eligible_for_prorated_assistance_5_520"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR 5.506(b)(1), as revised by 91 FR 72978",
+          "locator": "24 CFR 5.506(b)(1) as revised, final rule amendatory instruction 7",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "role": "sets",
+          "quote": "(1) A family is not eligible for assistance unless every member of the family residing in the unit is determined to have eligible status, as described in paragraph (a) of this section, or unless the family meets the conditions set forth in either paragraph (b)(2) or (3) of this section.",
+          "quote_sha256": "18782a05d2d8cc07375152d10dd40890eed9130fb9cb603275c8e5e0e5a94628",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "d80a4ea191c365a34aeca8f574835a2b209f98d8539e5396160404047a7efed7"
+        },
+        {
+          "citation": "24 CFR 5.506(b)(2), as revised by 91 FR 72978",
+          "locator": "24 CFR 5.506(b)(2) as revised",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "role": "excepts",
+          "quote": "(2) Despite the ineligibility of one or more family members, a family that was receiving assistance under a Section 214 covered program on June 19, 1995, may be eligible for continued assistance as provided in Sec. Sec. 5.516 and 5.518.",
+          "quote_sha256": "fa48fbc076a4473346900c423b75cd260b2986507988d743d36a574b49fad591",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "d80a4ea191c365a34aeca8f574835a2b209f98d8539e5396160404047a7efed7"
+        },
+        {
+          "citation": "24 CFR 5.506(b)(3), as revised by 91 FR 72978",
+          "locator": "24 CFR 5.506(b)(3) as revised",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "role": "excepts",
+          "quote": "(3) A family with at least one family member of any age who has U.S. citizenship or eligible immigration status is eligible for prorated assistance under Sec. 5.520 pending final verification",
+          "quote_sha256": "59496472e3a9f03fc52a2194bcc22c34c660220ad6d76839e28cfbb6f5022b5c",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "d80a4ea191c365a34aeca8f574835a2b209f98d8539e5396160404047a7efed7"
+        },
+        {
+          "citation": "24 CFR 5.508(b), as revised by 91 FR 72978",
+          "locator": "24 CFR 5.508(b) as revised",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "role": "sets",
+          "quote": "Each family member, regardless of age, must submit the following evidence to the responsible entity:",
+          "quote_sha256": "214c921055d109692b6403afa8c178f6d84e2802a8fb341905ddd663e2bd1161",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "d80a4ea191c365a34aeca8f574835a2b209f98d8539e5396160404047a7efed7"
+        },
+        {
+          "citation": "91 FR 72978",
+          "locator": "Dates section of the final rule",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "role": "changes",
+          "quote": "DATES: Effective date: December 14, 2026.",
+          "quote_sha256": "101816dacc06c3407ac86bfd86ae787795c033917dcab70be67d931cb786dea4",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "d80a4ea191c365a34aeca8f574835a2b209f98d8539e5396160404047a7efed7",
+          "role_note": "Sets the start of this version."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Sonnet 5.5 (AI draft)",
+        "at": "2026-12-11",
+        "reason": "Federal immigration-status rule for HUD housing assistance, from the Applied Policy Systems benefits-by-immigration-status crosswalk (program hud), drafted from the official text of the HUD final rule 91 FR 72978.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
+        }
+      },
+      "notes": "Final rule 91 FR 72978, published 2026-11-12, effective 2026-12-14 (Housing and Community Development Act of 1980: Verification of Eligible Status). The result is true when the family may receive assistance in any form; under paragraphs (b)(2) and (b)(3) the assistance is continued, deferred or prorated, not full. The amendatory text is read from the Federal Register, not from the eCFR. The govinfo text is hard-wrapped; line breaks inside a quote were read as spaces. This version stays draft and cannot decide an outcome before the rule takes effect."
+    }
+  ],
+  "tests": [
+    {
+      "name": "all members eligible",
+      "on": "2026-12-14",
+      "facts": {
+        "every_family_member_residing_in_unit_has_eligible_status": true,
+        "family_eligible_for_prorated_assistance_5_520": false,
+        "family_meets_continued_assistance_conditions_5_516_and_5_518": false
+      },
+      "expect": true
+    },
+    {
+      "name": "mixed family with prorated assistance",
+      "on": "2026-12-14",
+      "facts": {
+        "every_family_member_residing_in_unit_has_eligible_status": false,
+        "family_eligible_for_prorated_assistance_5_520": true,
+        "family_meets_continued_assistance_conditions_5_516_and_5_518": false
+      },
+      "expect": true
+    },
+    {
+      "name": "no member eligible",
+      "on": "2026-12-14",
+      "facts": {
+        "every_family_member_residing_in_unit_has_eligible_status": false,
+        "family_eligible_for_prorated_assistance_5_520": false,
+        "family_meets_continued_assistance_conditions_5_516_and_5_518": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/apsllccode",
+      "commit": "131992c",
+      "path": "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/crosswalk.json",
+      "locator": "program hud"
+    }
+  ]
+}

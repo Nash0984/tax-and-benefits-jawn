@@ -4,37 +4,42 @@
   "former_ids": [
     "ontology.phl_loop_ownership_residency"
   ],
-  "title": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
-  "statement": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
+  "title": "LOOP is open to owners who have lived in the home at least 10 continuous years, whose assessment rose at least 50% in one year or 75% in five years, and whose household income is at or below 120% of area median income",
+  "statement": "LOOP is open to owners who have lived in the home at least 10 continuous years, whose assessment rose at least 50% in one year or 75% in five years, and whose household income is at or below 120% of area median income",
   "program": "philadelphia-longtime-owner-occupants-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "assessed_value_cents",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "assessed_value_increase_pct",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "assessed_value_increase_pct_3yr",
-      "unit": "see facts.json"
+      "fact": "years_owned",
+      "unit": "count"
     },
     {
       "fact": "is_primary_residence",
-      "unit": "see facts.json"
+      "unit": "bool"
+    },
+    {
+      "fact": "assessed_value_increase_pct",
+      "unit": "percent"
+    },
+    {
+      "fact": "assessed_value_increase_pct_5yr",
+      "unit": "percent"
+    },
+    {
+      "fact": "gross_annual_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "ami100PctCents",
+      "unit": "cents"
     },
     {
       "fact": "phl_loop_eligible",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "years_owned",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -74,16 +79,16 @@
                             {
                               "fact": "assessed_value_increase_pct"
                             },
-                            300
+                            50
                           ]
                         },
                         {
                           "op": "ge",
                           "args": [
                             {
-                              "fact": "assessed_value_increase_pct_3yr"
+                              "fact": "assessed_value_increase_pct_5yr"
                             },
-                            100
+                            75
                           ]
                         }
                       ]
@@ -92,9 +97,23 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "assessed_value_cents"
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "fact": "gross_annual_income"
+                            }
+                          ]
                         },
-                        3500000
+                        {
+                          "op": "mul",
+                          "args": [
+                            120,
+                            {
+                              "fact": "ami100PctCents"
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -109,22 +128,83 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-1303.8(2)",
+          "citation": "Phila. Code Sec. 19-3902(1)",
           "role": "sets",
-          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544",
+          "locator": "Section 19-3902(1)",
+          "quote": "has owned and occupied the same dwelling as a principal residence and domicile within the City of Philadelphia for at least ten continuous years",
+          "quote_sha256": "83a04ad00ff962d6ef8202b9aa09b3f920f9a0724cf0dfcb60456b8a77e06d78",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Phila. Code Sec. 19-3901(4)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544",
+          "locator": "Section 19-3901(4)",
+          "quote": "properties that experience a fifty percent (50%) or greater increase in certified market value, from one year to the next, or that experience a seventy-five percent (75%) increase within a five-year period",
+          "quote_sha256": "3130299a19013024dbadfdd0e45ff37ce510fa6254244aac29b08046cad51a40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Phila. Code Sec. 19-3903(1)(f)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544",
+          "locator": "Section 19-3903(f)",
+          "quote": "For each year, the total household income is less than or equal to one hundred twenty percent (120%) of the Area Median Income, adjusted for household size",
+          "quote_sha256": "7d27ec48c1d6fbf798e55394d2f4f1efdba75135d966ca36a6e7035d89b392b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Apply for the Longtime Owner Occupants Program (LOOP)",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+          "locator": "Eligibility",
+          "quote": "You may be eligible if your property assessment increased by at least 50% over last year, or by at least 75% over the past five years.",
+          "quote_sha256": "bc73a1b81d66bd144ff316bd887d59983ffd89f2d2cfc879c200355e928e8e82",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 300 percent and 100 percent increases and the value cap are not in the Code. The program needs ten continuous years in the home, a 50 percent one-year or 75 percent five-year increase, and household income at or below 120 percent of area median income."
       },
-      "title": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
-      "notes": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the most recent year or 100% in one of the three most recent reassessments (Philadelphia Code Sec. 19-1303.8(2)(a)(ii)). Property must be a single-family residential property with taxable assessed value not exceeding $350,000. Decides: phl_loop_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 10+ years matches; assessment increase of 50% from last year or 75% in five years; income limit 120% AMI (150% for pre-2023 enrollees); no $350,000 value cap listed. Quote: \"Have a primary residence with a property assessment that increased by: 50% from last year, or 75% in the last five years. Have been living in your home for at least 10 years.\" (https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop). Value left as loaded until Graham decides."
+      "title": "LOOP is open to owners who have lived in the home at least 10 continuous years, whose assessment rose at least 50% in one year or 75% in five years, and whose household income is at or below 120% of area median income",
+      "notes": "Households that joined before tax year 2023 may stay with income up to 150 percent. Five years is enough for an owner who bought with help from a government or nonprofit housing program. The owner must also have no delinquent balance. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "meets every condition at the limits, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "years_owned": 10,
+        "is_primary_residence": true,
+        "assessed_value_increase_pct": 50,
+        "assessed_value_increase_pct_5yr": 50,
+        "gross_annual_income": 12000000,
+        "ami100PctCents": 10000000,
+        "phl_loop_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "income one dollar over 120 percent, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "years_owned": 10,
+        "is_primary_residence": true,
+        "assessed_value_increase_pct": 50,
+        "assessed_value_increase_pct_5yr": 50,
+        "gross_annual_income": 12000100,
+        "ami100PctCents": 10000000,
+        "phl_loop_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

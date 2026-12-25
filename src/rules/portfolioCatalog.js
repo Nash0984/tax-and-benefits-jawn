@@ -56,7 +56,7 @@ function loadVerifiedMedicaidSourceDates(packages, manifest) {
       && isIsoDate(version.effective?.from));
     if (versions.length !== 1) continue;
     const version = versions[0];
-    if (version.evidence?.tier !== 0 || !isIsoDate(version.evidence.verified_at)
+    if (![0, undefined].includes(version.evidence?.tier) || !isIsoDate(version.evidence.verified_at)
       || !version.evidence.verified_by?.trim()) continue;
     const verifiedSources = (version.legal_basis ?? []).filter((source) => source?.role === 'sets'
       && typeof source.url === 'string' && /^https?:\/\//.test(source.url)

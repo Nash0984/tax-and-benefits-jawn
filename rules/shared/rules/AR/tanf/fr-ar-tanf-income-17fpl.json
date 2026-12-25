@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "AR",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 17,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -60,16 +62,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Arkansas has no percent of poverty test. 20 CAR 502-515 sets one limit for every family size: countable income of $513 a month. The rule fr-ar-tanf-income-eligibility-standard already holds it."
       },
       "title": "Arkansas TEA - Income Screen (~17% FPL; Ark. Admin. Code 016.06.4-3400)",
-      "notes": "Arkansas TEA (TANF) income ceiling: gross monthly income must not exceed approximately 17% of the Federal Poverty Level - one of the most restrictive nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: ar.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net countable income <= flat $513/month for every family size (about 23% of the 2026 FPL for 3); gross income over $1,026 halves the payment.. Quote: \"(a) The income eligibility standard is the same amount for all family sizes and is used to determine both initial and ongoing income eligibility. (b)(1) Countable unearned income plus net earned income (gross minus certain deductions specified in 20 CAR Sec. 502-516) is compared to the income eligib\" (https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52677&subChapterID=230&subPartID=7993&titleID=20). Value left as loaded until Graham decides."
+      "notes": "Arkansas TEA (TANF) income ceiling: gross monthly income must not exceed approximately 17% of the Federal Poverty Level - one of the most restrictive nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: ar.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: Arkansas has no percent of poverty test. 20 CAR 502-515 sets one limit for every family size: countable income of $513 a month. The rule fr-ar-tanf-income-eligibility-standard already holds it."
     }
   ],
   "origin": [

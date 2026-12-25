@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.la"
   ],
-  "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "title": "Highest income limit for children across Medicaid and CHIP, Louisiana (percent of the poverty guideline)",
+  "statement": "Highest income limit for children across Medicaid and CHIP, Louisiana (percent of the poverty guideline)",
   "program": "medicaid",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 209,
+      "value": 250,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "Louisiana Medicaid Eligibility Manual Z-200, Federal Poverty Income Guidelines (effective March 1, 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-200m.pdf",
+          "locator": "Program note: Children (LaCHIP Affordable Plan)",
+          "quote": "Income is less than or equal to 255% FPIG (250% FPIG + 5%)",
+          "quote_sha256": "64d2b779e66404b7914bb27cf2023ea53ee54e7d7877a47e2a9aa19daa68ab68",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Louisiana",
+          "quote": "|Louisiana |212% |212% |212% |250% |133% |N/A |19% |133% |",
+          "quote_sha256": "5c9ed2626c387545adc4d54790905591e2631352d47dcce0768256eca744330d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 209 is the limit for the LaCHIP unborn child option. The highest limit for children is 250 percent, through the LaCHIP Affordable Plan."
       },
-      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Louisiana. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Children Medicaid ages 0-1 212%; ages 1-5 212%; ages 6-18 212%; Separate CHIP 250%. Quote: \"Louisiana | 212% | 212% | 212% | 250% | 133% | N/A | 19% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Highest income limit for children across Medicaid and CHIP, Louisiana (percent of the poverty guideline)",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (255 percent with it). This is the highest limit across Medicaid and CHIP. Medicaid and no-cost LaCHIP stop at 212 percent, or 217 percent with the disregard; the Affordable Plan above that charges a premium. medicaid.magi-income-standards.la holds both."
     }
   ],
   "origin": [

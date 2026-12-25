@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_tx_tanf_no_asset_test"
   ],
-  "title": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
-  "statement": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
+  "title": "Texas TANF - Resource Limit $1,000 (Texas Works Handbook A-1220)",
+  "statement": "Texas TANF - Resource Limit $1,000 (Texas Works Handbook A-1220)",
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfAssetTestApplies",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -25,33 +26,55 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "eq",
+          "op": "le",
           "args": [
             {
-              "fact": "tanfAssetTestApplies"
+              "fact": "countable_assets"
             },
-            0
+            100000
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "1 Tex. Admin. Code Sec. 372.303; 42 USC 608(a)(2); HHSC TANF Policy Sec. 2200",
+          "citation": "Texas Works Handbook A-1220, Limits (Revision 15-4)",
           "role": "sets",
-          "url": "https://fhb.hhs.texas.gov/node/285146"
+          "url": "https://fhb.hhs.texas.gov/node/285146",
+          "locator": "TANF",
+          "quote": "A household is not eligible for benefits if the total value of accessible resources is over $1,000.",
+          "quote_sha256": "44adcf7a53d2a5bbdbd858658cedba7223daa93d07cbc19ac3eb072c7ceae320",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas does have a resource limit for TANF: $1,000."
       },
-      "title": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
-      "notes": "Texas TANF does not apply a separate asset or resource test to TANF-funded cash-assistance households. The eligibility determination relies solely on the income test and time-limit rules. The solver asserts tanfAssetTestApplies = 0 to confirm no asset test is applied. 42 USC 608(a)(2) permits states to define countable resources; Texas elected to waive the test. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas TANF has a $1,000 resource limit (Texas Works Handbook A-1220).. Quote: \"A household is not eligible for benefits if the total value of accessible resources is over $1,000.\" (https://fhb.hhs.texas.gov/node/285146). Value left as loaded until Graham decides."
+      "title": "Texas TANF - Resource Limit $1,000 (Texas Works Handbook A-1220)",
+      "notes": "countable_assets is the total value of accessible resources. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,000 passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,000.01 fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_assets": 100001
+      },
+      "expect": false
     }
   ],
   "origin": [

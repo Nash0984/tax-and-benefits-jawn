@@ -9,33 +9,48 @@
   "program": "tanf",
   "jurisdiction": "WV",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 35,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column tanfIncomePercent (no citation in the source row)",
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
           "role": "sets",
-          "url": "https://bfa.wv.gov/media/40005/download"
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 1: Add together the total countable gross earned income, the gross profit from self- employment, and the countable gross unearned income of the AG and any disqualified person(s). Step 2: Determine the 100% of the SON amount in Appendix A for the appropriate AG size, excluding the disqualified person(s).",
+          "quote_sha256": "08dc12876b919032296ef6a0f42dbacac73cf974f39705c2d433a5f0b5cbb0cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 3: If the amount in Step 1 is greater than the amount in Step 2, the AG is ineligible.",
+          "quote_sha256": "480fb231ba791a80e42de207d468a97eedd0196679eb17b424d861f0758ffbd6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "West Virginia sets no percent of the poverty level for WV WORKS. Gross income is tested against the Standard of Need, a dollar table ($991 a month for three, about 44 percent of the 2026 poverty level). The rule fr-wv-tanf-income-35fpl holds the test once corrected."
       },
       "title": "West Virginia tanf income limit fpl pct",
-      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross test is 100% of the Standard of Need ($991 for 3, about 44% FPL); net countable income must be below the WV WORKS payment ($542 for 3, about 24% FPL). Quote: \"Number of Persons 100% FPL ... P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON ... 3 2277 3028 3211 3415 3598 4212 4554 4804 5009 5692 6830 7400 317 542 991\" (https://bfa.wv.gov/media/40005/download). Value left as loaded until Graham decides."
+      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: West Virginia sets no percent of the poverty level for WV WORKS. Gross income is tested against the Standard of Need, a dollar table ($991 a month for three, about 44 percent of the 2026 poverty level). The rule fr-wv-tanf-income-35fpl holds the test once corrected."
     }
   ],
   "origin": [

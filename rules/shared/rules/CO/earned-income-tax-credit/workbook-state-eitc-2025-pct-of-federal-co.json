@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "CO",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 38,
+      "value": 50,
       "legal_basis": [
         {
-          "citation": "C.R.S. Sec. 39-22-119",
+          "citation": "Colorado Department of Revenue, Income Tax Topics: Earned Income Tax Credit",
           "role": "sets",
-          "url": "https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit"
+          "url": "https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit",
+          "locator": "Credit Percentages table",
+          "quote": "| 2025 | 50% |",
+          "quote_sha256": "c4866ffceb6733203d532e38d6853d2a92b320655db205306f81ab2b5e878964",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 38 percent has no source. The Colorado Department of Revenue sets 50 percent for tax year 2025. The 25 percent rate for 2026 is in state-eitc.credit.co."
       },
       "title": "CO EITC TY2025: rateAsFraction",
-      "notes": "notes: Colorado: 38% of federal EITC, fully refundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 50%. Quote: \"* Tax Year(s) | Credit Percentage * 2017-2021 | 10% * 2022 | 20% * 2023 | 50% * 2024 | 50% * 2025 | 50% * 2026 and later | 25%\" (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

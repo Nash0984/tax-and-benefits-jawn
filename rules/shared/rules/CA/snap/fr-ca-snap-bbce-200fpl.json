@@ -9,16 +9,17 @@
   "program": "snap",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -62,7 +63,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
@@ -73,6 +73,26 @@
       },
       "title": "California CalFresh - BBCE Gross Income Test (200% FPL; MPP Sec. 63-402.212)",
       "notes": "California CalFresh (SNAP) uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j); CDSS ACL 20-119). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Monthly gross income exactly at 200% of the supplied poverty level passes",
+      "on": "2026-10-01",
+      "facts": {
+        "federal_poverty_level": 200000,
+        "gross_monthly_income": 400000
+      },
+      "expect": true
+    },
+    {
+      "name": "Monthly gross income one cent above 200% of the supplied poverty level fails",
+      "on": "2026-10-01",
+      "facts": {
+        "federal_poverty_level": 200000,
+        "gross_monthly_income": 400001
+      },
+      "expect": false
     }
   ],
   "origin": [

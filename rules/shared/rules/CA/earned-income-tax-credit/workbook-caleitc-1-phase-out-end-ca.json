@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.caleitc.1.phase_out_end.ca"
   ],
-  "title": "CalEITC TY2025, 1 children: phaseOutEndCents",
-  "statement": "CalEITC TY2025, 1 children: phaseOutEndCents",
+  "title": "CalEITC, 1 child: income where the credit ends",
+  "statement": "CalEITC, 1 child: income where the credit ends",
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -18,25 +19,59 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 3095000,
+      "value": 3290100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 3, column phaseOutEndCents (no citation in the source row)",
+          "citation": "2025 Instructions for Form FTB 3514, General Information B",
           "role": "sets",
-          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html"
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "locator": "B. Differences in California and Federal Law",
+          "quote": "Both your earned income and federal adjusted gross income (AGI) must be less than $32,901 to qualify for the California credit.",
+          "quote_sha256": "f2f48002fbd1f91a546128cc78a78d234628bae7629d28a06da11b4b3c067aea",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 figure is right. Tax year 2026 needs its own figure, $34,051."
       },
-      "title": "CalEITC TY2025, 1 children: phaseOutEndCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: $32,900 income limit (credit ends above $32,900), TY2025. Quote: \"| 1 | $32,900 | $2,016 | $1,189 | $1,189 | $4,328 |\" (https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html). Value left as loaded until Graham decides."
+      "title": "CalEITC, 1 child: income where the credit ends",
+      "notes": "The first dollar of income with no credit. The credit is payable up to $32,900. Workbook source file: calEitcTable.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 3405100,
+      "legal_basis": [
+        {
+          "citation": "2026 Instructions for Form FTB 3514, General Information B",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "B. Differences in California and Federal Law",
+          "quote": "Both your earned income and federal adjusted gross income (AGI) must be less than $34,051 to qualify for the California credit.",
+          "quote_sha256": "903c60f435c4efcc679bea860b4faf17cd238c06d1ad799bb865fa1361b3dd21",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 figure is right. Tax year 2026 needs its own figure, $34,051."
+      },
+      "title": "CalEITC, 1 child: income where the credit ends",
+      "notes": "The first dollar of income with no credit. The credit is payable up to $34,050. Workbook source file: calEitcTable.ts."
     }
   ],
   "origin": [

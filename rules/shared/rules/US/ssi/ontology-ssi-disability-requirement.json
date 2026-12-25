@@ -10,28 +10,29 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "impairment_duration",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "medically_determinable_impairment",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "sga_earnings",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ssi_disability_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "terminal_prognosis",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -99,7 +100,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

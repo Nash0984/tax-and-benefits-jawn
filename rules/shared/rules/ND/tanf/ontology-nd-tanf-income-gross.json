@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.nd_tanf_income_gross"
   ],
-  "title": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
-  "statement": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
+  "title": "North Dakota TANF: a household with adjusted net income below the Total TANF Standard of Need meets the income test.",
+  "statement": "North Dakota TANF: a household with adjusted net income below the Total TANF Standard of Need meets the income test.",
   "program": "tanf",
   "jurisdiction": "ND",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     },
     {
       "fact": "tanf_nd_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +40,13 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "fact": "tanf_standard_of_need"
                     }
                   ]
                 }
@@ -59,22 +60,67 @@
       },
       "legal_basis": [
         {
-          "citation": "N.D. Admin. Code 75-02-01.2-65; 45 CFR 260.30",
+          "citation": "North Dakota TANF Manual 400-19, Release 25.1",
           "role": "sets",
-          "url": "https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf"
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf",
+          "locator": "Net income test",
+          "quote": "Households must meet the net income test in order to be eligible for TANF. This test compares the adjusted net income to the Total TANF Standard of Need (which includes the $45 personal needs allowance for out-of-home TANF eligible individuals, Kinship Care maintenance payment and special items of need).\n• If the adjusted net income is greater than or equal to the Total TANF Standard of Need, the household does not meet the financial eligibility criteria and the household is ineligible for TANF benefits.",
+          "quote_sha256": "f51f1367d06f9b45518ef2ef87f04ad0221d5b1c0e3eb246ba3a74078e6bf98d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Manual Letter, Release 25.1",
+          "role": "explains",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/MLs/2025/TANF%20Release%2025.1%20October%201.2025.pdf",
+          "locator": "Overview",
+          "quote": "The TANF Standard of Need is increasing by 5% effective October 1, 2025.",
+          "quote_sha256": "8e3bdbfdae96341e7b404d10edc4372086ce8dff3c7768f5b61add2b36d528f3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "North Dakota does not test gross income against a payment standard. It compares adjusted net income with the Total TANF Standard of Need, whose basic amount is $962 for one caretaker and two children from October 1, 2025."
       },
-      "title": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
-      "notes": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65. Decides: tanf_nd_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Adjusted net income must be below the Total TANF Standard of Need (N.D. Admin. Code 75-02-01.2-48), not gross income vs a payment standard. Quote: \"Households must meet the net income test in order to be eligible for TANF. This test compares the adjusted net income to the Total TANF Standard of Need ... If the adjusted net income is greater than or equal to the Total TANF Standard of Need, the household does not meet the financial eligibility c\" (https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf). Value left as loaded until Graham decides."
+      "title": "North Dakota TANF: a household with adjusted net income below the Total TANF Standard of Need meets the income test.",
+      "notes": "countable_income is adjusted net income after disregards and deductions. The standard depends on the number of caretakers and children, plus special items of need. New fact tanf_standard_of_need. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Adjusted net income of $961 against a $962 standard passes and is income eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 96100,
+        "tanf_standard_of_need": 96200,
+        "tanf_nd_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Adjusted net income of $961 against a $962 standard passes and cannot be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 96100,
+        "tanf_standard_of_need": 96200,
+        "tanf_nd_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Adjusted net income equal to the standard fails and may be marked ineligible",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 96200,
+        "tanf_standard_of_need": 96200,
+        "tanf_nd_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

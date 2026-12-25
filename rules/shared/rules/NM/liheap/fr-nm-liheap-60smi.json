@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_nm_liheap_60smi"
   ],
-  "title": "NM LIHEAP Income Test - 60% State Median Income (NMSA Sec. 9-2A-4)",
-  "statement": "NM LIHEAP Income Test - 60% State Median Income (NMSA Sec. 9-2A-4)",
+  "title": "NM LIHEAP Income Test - 150% of the Federal Poverty Guidelines",
+  "statement": "NM LIHEAP Income Test - 150% of the Federal Poverty Guidelines",
   "program": "liheap",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "grossIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "grossIncomeCents"
+                  "fact": "gross_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                60,
+                150,
                 {
-                  "fact": "smiMonthlyCents"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "NMSA Sec. 9-2A-4; NM HSD LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "citation": "NM LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/NM_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "2a86a99a8edff7b81541727fe18de4f2ab6f39f5f91d73f89d9fa53eff9d139d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NM LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/NM_Plan_2026.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "2a86a99a8edff7b81541727fe18de4f2ab6f39f5f91d73f89d9fa53eff9d139d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | New Mexico | 150 FPG | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "9a0c92daaa811d3ce5d97b1c545307236868db30d61dc874d89a223ed563c2ed",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 60 percent of State median income. New Mexico uses 150 percent of the poverty guideline in the FFY 2026 and FFY 2027 plans."
       },
-      "title": "NM LIHEAP Income Test - 60% State Median Income (NMSA Sec. 9-2A-4)",
-      "notes": "New Mexico Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 New Mexico State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); New Mexico has adopted the 60% SMI alternative per NMSA Sec. 9-2A-4 and the NM HSD LIHEAP State Plan CY2025. New Mexico SMI runs approximately 16% below the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_NM). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. New Mexico operates both heating and cooling LIHEAP benefit components. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPG for all LIHEAP components (FY 2027 State Model Plan). Quote: \"The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... New Mexico | 150 FPG | 150 FPG | 150 FPG | 150 FPG |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "title": "NM LIHEAP Income Test - 150% of the Federal Poverty Guidelines",
+      "notes": "150 percent of the poverty guideline for every component. Income and guideline must cover the same period. Workbook source file: state-energy.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at $1,995.00 a month, 150 percent of $1,330.00",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 199500,
+        "federal_poverty_level": 133000
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 199501,
+        "federal_poverty_level": 133000
+      },
+      "expect": false
     }
   ],
   "origin": [

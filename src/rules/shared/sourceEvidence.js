@@ -19,11 +19,11 @@ export function inspectRuleSources(record, version) {
   let invalidEntries = 0;
   let hasPrimaryQuote = false;
 
-  if (version?.evidence?.tier !== 0 && version?.evidence?.tier !== 1
-    && version?.evidence?.tier !== 2 && version?.evidence?.tier !== 3) invalidEntries++;
+  // The source format no longer records an evidence tier. A record that still has one must use 0 to 3.
+  if (version?.evidence?.tier !== undefined && ![0, 1, 2, 3].includes(version.evidence.tier)) invalidEntries++;
   if (record?.agency !== undefined && !text(record.agency, 200)) invalidEntries++;
   if (versionEvidence?.verified_at !== undefined && !validRuleDate(versionEvidence.verified_at)) invalidEntries++;
-  if (versionEvidence?.verified_by !== undefined && !text(versionEvidence.verified_by, 200)) invalidEntries++;
+  if (versionEvidence?.verified_by !== undefined && !text(versionEvidence.verified_by, 2000)) invalidEntries++;
   if (versionEvidence?.review_due_on !== undefined && !validRuleDate(versionEvidence.review_due_on)) invalidEntries++;
 
   for (const entry of legalBasis) {
@@ -45,20 +45,20 @@ export function inspectRuleSources(record, version) {
   const missingLegalBasis = legalBasis.length === 0;
   const missingPrimaryQuote = version?.evidence?.tier === 0 && !hasPrimaryQuote;
   const missingReviewEvidence = !validRuleDate(versionEvidence?.verified_at)
-    || !text(versionEvidence?.verified_by, 200);
+    || !text(versionEvidence?.verified_by, 2000);
   return {
     status: invalidEntries ? 'invalid'
       : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
     agency: record?.agency ?? null,
     legalBasisCount: legalBasis.length,
     sourceRoles: [...sourceRoles].sort(),
-    hasPrimaryQuote: version?.evidence?.tier === 0 ? hasPrimaryQuote : null,
+    hasPrimaryQuote: [0, undefined].includes(version?.evidence?.tier) ? hasPrimaryQuote : null,
     invalidEntries,
     missingLegalBasis,
     missingPrimaryQuote,
     missingReviewEvidence,
     verifiedAt: validRuleDate(versionEvidence?.verified_at) ? versionEvidence.verified_at : null,
-    verifiedBy: text(versionEvidence?.verified_by, 200) ? versionEvidence.verified_by.trim() : null,
+    verifiedBy: text(versionEvidence?.verified_by, 2000) ? versionEvidence.verified_by.trim() : null,
     reviewDueOn: versionEvidence?.review_due_on ?? null,
   };
 }

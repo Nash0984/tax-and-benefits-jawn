@@ -9,33 +9,77 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-10-31"
       },
       "status": "active",
       "value": "FPL",
       "legal_basis": [
         {
-          "citation": "8.15.2 NMAC; NM CYFD CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "ECECD Parents’ Guide to Child Care (December 2024)",
           "role": "sets",
-          "url": "https://www.nmececd.org/Universal"
+          "url": "https://nmececd.org/wp-content/uploads/2024/12/Parents-Guide-to-Child-Care_English.pdf",
+          "locator": "About, Child Care Assistance",
+          "quote": "CCA subsidizes the cost of child care for families earning at or below 400% of the Federal Poverty Level (FPL)",
+          "quote_sha256": "b5950b32a5a73da0718544e6c15bc12c6f5222dd2b0a84d21155cd6c92bfe4c0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The poverty level stopped being the basis on November 1, 2025, when New Mexico removed the income limit."
       },
       "title": "NM Child care assistance (CCDF) income limit basis",
-      "notes": "notes: New Mexico CCDF uses 200% FPL. Activity requirement: employment, job search, education, or training.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: none (universal since Nov 1, 2025). Quote: \"Child Care Assistance is available to any family in New Mexico who is working or going to school, regardless of income or immigration status.\" (https://www.nmececd.org/Universal). Value left as loaded until Graham decides."
+      "notes": "The poverty level was the basis until October 31, 2025. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "active",
+      "value": "none",
+      "legal_basis": [
+        {
+          "citation": "ECECD Universal Child Care page",
+          "role": "sets",
+          "url": "https://www.nmececd.org/Universal",
+          "locator": "Questions and Answers 2",
+          "quote": "I was denied before because of income — you can reapply starting November 1, 2025. Income is no longer a reason for denial.",
+          "quote_sha256": "7b2261b8f19321f7b3d02c1524bdfec3010d227c1940589c7101dccdc80c2487",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ECECD explanatory statement, final rule 8.9.3 NMAC (October 24, 2025)",
+          "role": "explains",
+          "url": "https://www.nmececd.org/wp-content/uploads/2025/10/Combined-Explanatory-Statement-8.9.3-8.9.4-8.9.5-with-Preamble_Formatting-Edits.pdf",
+          "locator": "Removes family income limitations",
+          "quote": "To create universally affordable child care, the final adopted rule eliminates the income restriction for child care assistance.",
+          "quote_sha256": "9398a37bc949fbecf7db3ce8c68179fc81fac435fb5c189e4516b21f1c291d46",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The poverty level stopped being the basis on November 1, 2025, when New Mexico removed the income limit."
+      },
+      "title": "NM Child care assistance (CCDF) income limit basis",
+      "notes": "No income limit applies, so there is no income basis. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

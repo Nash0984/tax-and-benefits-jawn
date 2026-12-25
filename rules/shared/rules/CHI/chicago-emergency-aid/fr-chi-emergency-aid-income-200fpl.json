@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_chi_emergency_aid_income_200fpl"
   ],
-  "title": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
-  "statement": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
+  "title": "CHI DFSS Rental Assistance Program - Income Test (30% of area median income)",
+  "statement": "CHI DFSS Rental Assistance Program - Income Test (30% of area median income)",
   "program": "chicago-emergency-aid",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "areaMedianIncome",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_annual_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                200,
+                30,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "areaMedianIncome"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+          "citation": "City of Chicago DFSS, Rental Assistance Program FAQ, updated March 2026",
           "role": "sets",
-          "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html"
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/RAP%20FAQ%20English%202026_Rev2.pdf",
+          "locator": "What does my income need to be to qualify for assistance?",
+          "quote": "The rental assistance program is available to City of Chicago residents who are at or below 30% Area Median Income (AMI) , as required by U.S. Department of Housing and Urban Development (HUD).",
+          "quote_sha256": "9dea19a8104cd00f76156fa80ce9d64fe8937ab7ec20e6ed5a399f1a72682519",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Chicago DFSS, Rental Assistance Program FAQ, updated February 2025",
+          "role": "explains",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/DFSS_RAP_FAQ.pdf",
+          "locator": "Question 2",
+          "quote": "As ERA2 funds are exhausted, the program is available to City of Chicago residents who are at or below 30% Area Median Income (AMI), as required by ESG funds through the U.S. Department of Housing and Urban Development (HUD).",
+          "quote_sha256": "4ec0005491ede693ffb6808e13a8617a4ba16f20520c35e9fc9ed7c51e899d32",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The city's emergency rent help uses 30 percent of area median income, not 200 percent of poverty. The February 2025 FAQ says 30 percent applies once the federal rental relief money is used up, and the March 2026 FAQ and current page say 30 percent."
       },
-      "title": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
-      "notes": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: DFSS Rental Assistance Program: household income at or below 30% AMI. Quote: \"Your household income is at or below 30% of Area Median Income (AMI), as defined by the U.S. Department of Housing and Urban Development (HUD)\" (https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html). Value left as loaded until Graham decides."
+      "title": "CHI DFSS Rental Assistance Program - Income Test (30% of area median income)",
+      "notes": "This is the income test of the Rental Assistance Program, the emergency money help the department runs. No page gives the exact day the 80 percent federal funds ran out in 2025. Workbook source file: chi.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "at 30 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 3000000,
+        "areaMedianIncome": 10000000
+      },
+      "expect": true
+    },
+    {
+      "name": "one dollar over 30 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 3000100,
+        "areaMedianIncome": 10000000
+      },
+      "expect": false
     }
   ],
   "origin": [

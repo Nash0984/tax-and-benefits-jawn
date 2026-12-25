@@ -1,0 +1,801 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.rca.status-answer",
+  "title": "Refugee cash and medical help: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Refugee cash and medical help. Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian parolees paroled in the main windows (through September 30, 2023 for Afghans, through September 30, 2024 for Ukrainians) have used their months. A spouse or child paroled after September 30, 2022 (Afghan) or September 30, 2023 (Ukrainian) can still be inside the 12 months, so the answer is some people.",
+  "statement": "Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian parolees paroled in the main windows (through September 30, 2023 for Afghans, through September 30, 2024 for Ukrainians) have used their months. A spouse or child paroled after September 30, 2022 (Afghan) or September 30, 2023 (Ukrainian) can still be inside the 12 months, so the answer is some people. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "refugee-cash-and-medical-assistance",
+  "agency": "HHS Administration for Children and Families, Office of Refugee Resettlement",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(6) Admitted for permanent residence, provided the individual previously held one of the statuses identified above.",
+                "quote_sha256": "00e1500038879db020de22b3b6aaa999b04db35e27a6fe89aae52f81219bbbcb",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(6) Admitted for permanent residence, provided the individual previously held one of the statuses identified above.",
+                "quote_sha256": "00e1500038879db020de22b3b6aaa999b04db35e27a6fe89aae52f81219bbbcb",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(2) Admitted as a refugee under section 207 of the Act; (3) Granted asylum under section 208 of the Act; (4) Cuban and Haitian entrants, in accordance with requirements in 45 CFR part 401;",
+                "quote_sha256": "bc7c0e1d0611b675198e18abb6733eb5bbf3f1656871439b4dcc164e4cd494de",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(2) Admitted as a refugee under section 207 of the Act; (3) Granted asylum under section 208 of the Act; (4) Cuban and Haitian entrants, in accordance with requirements in 45 CFR part 401;",
+                "quote_sha256": "bc7c0e1d0611b675198e18abb6733eb5bbf3f1656871439b4dcc164e4cd494de",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(1) Paroled as a refugee or asylee under section 212(d)(5) of the Act;",
+                "quote_sha256": "a3a381ab19b452ada93fdee85d711d1177f18184aea85fa41ae943276d6dac8e",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(2) Admitted as a refugee under section 207 of the Act; (3) Granted asylum under section 208 of the Act; (4) Cuban and Haitian entrants, in accordance with requirements in 45 CFR part 401;",
+                "quote_sha256": "bc7c0e1d0611b675198e18abb6733eb5bbf3f1656871439b4dcc164e4cd494de",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "22 U.S.C. 7105(b)(1)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+                "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
+                "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+                "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 117-128, title IV, sec. 401(a)(1)(B), (b)(1), as amended by Pub. L. 118-50 (8 U.S.C. 1101 note)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "paroled into the United States after September 30, 2023 and— “(i) is the spouse or child of an individual described in subparagraph (A);",
+                "quote_sha256": "7177e523d2de707367fbf3b0f157e40ce0d07ddb7d50f58714fd769df68838c9",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date"
+              },
+              {
+                "citation": "Pub. L. 117-128, title IV, sec. 401(a)(1)(B), (b)(1), as amended by Pub. L. 118-50 (8 U.S.C. 1101 note)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+                "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date"
+              },
+              {
+                "citation": "Pub. L. 117-43, div. C, title V, sec. 2502(a)(1)(B), (b)(1), as amended by Pub. L. 117-328 (8 U.S.C. 1101 note)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "paroled into the United States after September 30, 2022 , and— “(i) is the spouse or child",
+                "quote_sha256": "f6b43bcbaaca356e324a1c8db9a31c45284926996d8a1e993d6c988a61471bd3",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date"
+              },
+              {
+                "citation": "Pub. L. 117-43, div. C, title V, sec. 2502(a)(1)(B), (b)(1), as amended by Pub. L. 117-328 (8 U.S.C. 1101 note)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;",
+                "quote_sha256": "c88fcb27bf6a392e0d3eeb25fa8e8a23a21e056e11f030cc803d2bf606b62029",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date"
+              },
+              {
+                "citation": "ORR Dear Colleague Letter 26-05, revised Oct. 1, 2026",
+                "role": "sets",
+                "url": "https://acf.gov/orr/policy-guidance/dear-colleague-letters/dcl-26-05",
+                "quote": "This change to the RCA and RMA eligibility period applies to individuals whose eligibility date for ORR benefits is on or after January 1, 2026.",
+                "quote_sha256": "dc390dbdbe0ca73a75a85e04f751b8eb1a13b725274f4e9c6dc18ecfa12a813d",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(5) Certain Amerasians from Vietnam who are admitted to the U.S. as immigrants pursuant to section 584",
+                "quote_sha256": "338356cfc39e9a41ea97b231094c2774a2d0515a6350b984c6d294005e0f650b",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 400.43(a)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+                "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+                "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "ORR Dear Colleague Letter 26-05, July 14, 2026, revised October 1, 2026 (page updated November 4, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+          "quote": "Effective on the date of publication of the Federal Register Notice, ORR will provide up to 12 months 3 of RCA and RMA to eligible individuals. This change applies to people whose eligibility date for ORR benefits is on or after January 1, 2026.",
+          "quote_sha256": "b430d33c9e7c4fbe061f4091945e85023aa3c6cd27da5bd1d1e2d42f548940dd",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "ORR Dear Colleague Letter 26-05, July 14, 2026, revised October 1, 2026 (page updated November 4, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+          "quote": "ORR-eligible individuals whose eligibility date is on or after January 1, 2026, will be eligible for up to 12 months 5 of RCA and RMA, provided they meet all applicable eligibility requirements under 45 CFR Part 400, Subparts E and G.",
+          "quote_sha256": "8a4bc90d719cec5a787ff9c1f991326d03a529cf9b025fcb9c6ee3279a51629b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "ORR Dear Colleague Letter 26-05, July 14, 2026, revised October 1, 2026 (page updated November 4, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+          "quote": "The individual is not eligible for Temporary Assistance for Needy Families (TANF) or Medicaid;",
+          "quote_sha256": "6e2555e8f3902759c75f2a35a0bb091f171c45ac4295af13bbd0dcd7f0774cda",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "ORR Dear Colleague Letter 26-05, July 14, 2026, revised October 1, 2026 (page updated November 4, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+          "quote": "The individual continues to meet immigration status or classification requirements for ORR benefits and services;",
+          "quote_sha256": "b7fae3b917511161449889ec24d209846c42b92d14e79252f356d504b89f91c0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.211(a), (b) (eCFR, current to 2026-12-17)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-17/title-45.xml?part=400&section=400.211",
+          "quote": "(a) The time-eligibility period for refugee cash assistance and refugee medical assistance will be determined by the Director each year, based on appropriated funds available for the fiscal year.",
+          "quote_sha256": "23a1ab8c85ed052351f76da675e2538056a934ee624a3d24c87b457cf65732a8",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.211(a), (b) (eCFR, current to 2026-12-17)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-17/title-45.xml?part=400&section=400.211",
+          "quote": "(b) If, as the Director determines, the period of eligibility needs to be changed from the eligibility period in effect at the time, the Director will publish a final notice in the Federal Register, announcing the new period of eligibility for refugee cash assistance and refugee medical assistance and the effective date for implementing the new eligibility period.",
+          "quote_sha256": "1451e543aa699e1dd2384dde6b7611ce130a0d18ecd2fa52b26ad8f739014431",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.43(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+          "quote": "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+          "quote_sha256": "5440e247903227715880fb39de5db78ec29207e99e4c88216df6f016222f0604",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.43(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+          "quote": "(2) Admitted as a refugee under section 207 of the Act; (3) Granted asylum under section 208 of the Act; (4) Cuban and Haitian entrants, in accordance with requirements in 45 CFR part 401;",
+          "quote_sha256": "bc7c0e1d0611b675198e18abb6733eb5bbf3f1656871439b4dcc164e4cd494de",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.43(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+          "quote": "(6) Admitted for permanent residence, provided the individual previously held one of the statuses identified above.",
+          "quote_sha256": "00e1500038879db020de22b3b6aaa999b04db35e27a6fe89aae52f81219bbbcb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.43(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+          "quote": "(5) Certain Amerasians from Vietnam who are admitted to the U.S. as immigrants pursuant to section 584",
+          "quote_sha256": "338356cfc39e9a41ea97b231094c2774a2d0515a6350b984c6d294005e0f650b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 400.43(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+          "quote": "(1) Paroled as a refugee or asylee under section 212(d)(5) of the Act;",
+          "quote_sha256": "a3a381ab19b452ada93fdee85d711d1177f18184aea85fa41ae943276d6dac8e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 62534, Oct. 1, 2026, FR Doc. 2026-20111",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-01/pdf/2026-20111.pdf",
+          "quote": "Correction In the Federal Register of July 14, 2026, in FR Doc. 2026–14095, correct all references to the 8-month eligibility period to 12 months",
+          "quote_sha256": "661abe10301b4f22e036353c14289e485e549534d1b9cc4b089f2c06876e4b20",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 62534, Oct. 1, 2026, FR Doc. 2026-20111",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-01/pdf/2026-20111.pdf",
+          "quote": "Recipients should implement this change to the RCA and RMA eligibility time period within 30 days of this publication in the Federal Register, consistent with 45 CFR 400.211(b).",
+          "quote_sha256": "ca06eeceaa53b0bece42e12e377094bd22d7b6e9e4761a617e0b7ea0f46663e6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "22 U.S.C. 7105(b)(1)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+          "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
+          "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+          "quote_sha256": "84c06f2906971ddcafe27c118a6612224b98210c14121f7a06dd7ba261b933a5",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+          "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+          "quote_sha256": "89007a2591ae6d725edc9bf2f17b0005b5894cad9b1b2c72e217a4a5c04836f9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;",
+          "quote_sha256": "c88fcb27bf6a392e0d3eeb25fa8e8a23a21e056e11f030cc803d2bf606b62029",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: hp N to S. Agent notes: hp: Pub. L. 117-43 and 117-128 give refugee-equivalent benefits to parolees in set date windows. The 12 months run from each person's eligibility date, so a relative paroled after the window could still have months left. Site N is right for the main windows only. Verification flags: 12 months is confirmed: 91 FR 62534 (Oct 1 2026) corrected the July 14 2026 8-month notice to 12 months; DCL 26-05 was revised the same day. The site says 'from the date a person first became eligible'. The DCL says 'eligibility date for ORR benefits ... on or after January 1, 2026'. People whose eligibility date is before 2026 keep the earlier period, and the DCL text I read does not give that period. RCA also requires the person not to be eligible for TANF or Medicaid (DCL list). The Y answers are about status only. Afghan and Ukrainian parolees (hp N): windows are 7/31/2021 to 9/30/2023 (Afghan) and 2/24/2022 to 9/30/2024 (Ukrainian), with later windows for spouses, children and guardians. 'Months have run out' holds for the main windows only. A Federal Register notice dated 12/21/2026 (2026-26064) on removing needs-based Refugee Act assistance from a definition appeared in the API; it is outside this question and not read. Fixed 2026-12-19: hp changed from N to S. Pub. L. 117-128 sec. 401 and Pub. L. 117-43 div. C sec. 2502 cover a spouse or child paroled after the main windows, with no end date for that parole, and give refugee-equivalent benefits. DCL 26-05 gives 12 months to any ORR-eligible person whose eligibility date is on or after 2026-01-01. Principals paroled in the main windows are past 12 months. 45 CFR 400.94 does not mention parolees and 45 CFR 400.43(a)(1) lists only parole as a refugee or asylee, so neither supports the change. The DCL does not mention parolees. Fixed 2026-12-20: the quote \"up to 8 months\" from 91 FR 43107 (July 14, 2026) is removed. 91 FR 62534 (Oct. 1, 2026) corrected that notice to 12 months, and the answer text already says 12."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

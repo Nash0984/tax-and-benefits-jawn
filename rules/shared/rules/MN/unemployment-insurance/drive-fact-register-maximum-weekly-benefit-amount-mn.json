@@ -9,34 +9,220 @@
   "program": "unemployment-insurance",
   "jurisdiction": "MN",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "person",
+  "unit": "json",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2025-07-01",
+        "to": "2025-10-25"
       },
       "status": "active",
-      "value": "July 2026: $611 (high-quarter formula) or $948 (base-period formula; footnote 6); July 2025: $611 (high-quarter formula) or $948 (base-period formula; footnote 6)",
+      "value": {
+        "high_quarter": 58900,
+        "base_period": 91400
+      },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2025",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf"
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2025.pdf",
+          "locator": "Minnesota row, Weekly Benefit Amount, Maximum",
+          "quote": "$36 $589 or $914 ⁶",
+          "quote_sha256": "acbc1acbd6b4b0acdb6f4f5fbe8ba2e1ff9133ff28b58a180f1e8f17fc58bfd5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 268.035, subd. 23(c)",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/268.035",
+          "locator": "subd. 23(c)",
+          "quote": "the state's average weekly wage applies to the one-year period beginning the last Sunday in October of the calendar year of the calculation.",
+          "quote_sha256": "5c4b090c67f0f1ee52920d994b525747463d8a40d30dd0955fea0ee958e755b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2026",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+          "locator": "footnote 6",
+          "quote": "6 The lower amount shown is based on HQWs and the higher amount shown is based on total BPWs.",
+          "quote_sha256": "66c657c71862ab1b5876074c5eda09cc716e0bf21b62982b32e9c604450f6cc8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figures for accounts effective from October 26, 2025 were stored from July 1, 2025. Minnesota changes the maximum on the last Sunday in October, so $589 or $914 ran through October 25, 2025."
+      },
+      "title": "Maximum weekly benefit amount"
+    },
+    {
+      "effective": {
+        "from": "2025-10-26",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": {
+        "high_quarter": 61100,
+        "base_period": 94800
+      },
+      "legal_basis": [
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+          "locator": "Minnesota row, Weekly Benefit Amount, Maximum",
+          "quote": "$37 $611 or $948 ⁶",
+          "quote_sha256": "38053f3118bc08f9e7df84adcad61a51f52f2db29180ab5b4212e0f8dc5b90be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 268.035, subd. 23(c)",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/268.035",
+          "locator": "subd. 23(c)",
+          "quote": "the state's average weekly wage applies to the one-year period beginning the last Sunday in October of the calendar year of the calculation.",
+          "quote_sha256": "5c4b090c67f0f1ee52920d994b525747463d8a40d30dd0955fea0ee958e755b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2026",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+          "locator": "footnote 6",
+          "quote": "6 The lower amount shown is based on HQWs and the higher amount shown is based on total BPWs.",
+          "quote_sha256": "66c657c71862ab1b5876074c5eda09cc716e0bf21b62982b32e9c604450f6cc8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figures for accounts effective from October 26, 2025 were stored from July 1, 2025. Minnesota changes the maximum on the last Sunday in October, so $589 or $914 ran through October 25, 2025."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $37. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025). Proof task, 2026-12-06: the source differs. Source: July 2026: $611 or $948; July 2025: $589 or $914. Quote: \"July 2026 table, MN row: \"$37 $611 or $948 6\" | July 2025 table: \"$36 $589 or $914 6\"\" (https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf). Value left as loaded until Graham decides."
+      "notes": "Applies to benefit accounts effective on or after October 26, 2025, the last Sunday in October."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2026-10-24"
+      },
+      "status": "active",
+      "value": {
+        "high_quarter": 61100,
+        "base_period": 94800
+      },
+      "legal_basis": [
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "locator": "Minnesota row, Weekly Benefit Amount, Maximum",
+          "quote": "$37 $611 or $948 ⁶",
+          "quote_sha256": "38053f3118bc08f9e7df84adcad61a51f52f2db29180ab5b4212e0f8dc5b90be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 268.035, subd. 23(c)",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/268.035",
+          "locator": "subd. 23(c)",
+          "quote": "the state's average weekly wage applies to the one-year period beginning the last Sunday in October of the calendar year of the calculation.",
+          "quote_sha256": "5c4b090c67f0f1ee52920d994b525747463d8a40d30dd0955fea0ee958e755b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2026",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+          "locator": "footnote 6",
+          "quote": "6 The lower amount shown is based on HQWs and the higher amount shown is based on total BPWs.",
+          "quote_sha256": "66c657c71862ab1b5876074c5eda09cc716e0bf21b62982b32e9c604450f6cc8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figure changed on October 25, 2026, the last Sunday in October. Minnesota now pays up to $983; the high-quarter maximum of $634 is worked out from the statute, because the handbook prints only the $983."
+      },
+      "title": "Maximum weekly benefit amount"
+    },
+    {
+      "effective": {
+        "from": "2026-10-25",
+        "to": "2027-10-30"
+      },
+      "status": "active",
+      "value": {
+        "high_quarter": 63400,
+        "base_period": 98300
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Unemployment Insurance, Information Handbook, After you apply",
+          "role": "sets",
+          "url": "https://www.uimn.org/applicants/howapply/info-handbook/after-you-apply.jsp",
+          "locator": "How much will I receive?",
+          "quote": "up to a **state maximum of $983**",
+          "quote_sha256": "62f8e7dba6b1fe799a080cc053e5351821874099ff4eb0b848ead0e080fb453e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Unemployment Insurance, Information Handbook",
+          "role": "explains",
+          "url": "https://www.uimn.org/assets/22c_tcm1068-193111.pdf",
+          "locator": "cover",
+          "quote": "October 25, 2026 through October 30, 2027",
+          "quote_sha256": "dcb9f96dc53c2f9c67613907f3b8def34c01715bcfeeb1e5c35041caa3f85efb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 268.07, subd. 2a(a)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/268.07",
+          "locator": "subd. 2a(a)",
+          "quote": "(1) 50 percent of the applicant's average weekly wage during the base period, to a maximum of 66-2/3 percent of the state's average weekly wage; or ... (2) 50 percent of the applicant's average weekly wage during the high quarter, to a maximum of 43 percent of the state's average weekly wage.",
+          "quote_sha256": "14a7bb6cd1a18754ec40ef66addeeb78eb596c576dd2d8a21214e73319232b64",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 268.034",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/268.034",
+          "locator": "268.034",
+          "quote": "Computations of money required under this chapter that do not result in a whole dollar are rounded down to the next lower whole dollar",
+          "quote_sha256": "6371770bd6d7f8b2ce69638d1fcf25ccfc30f51d8232f806869063a6f8e4d026",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figure changed on October 25, 2026, the last Sunday in October. Minnesota now pays up to $983; the high-quarter maximum of $634 is worked out from the statute, because the handbook prints only the $983."
+      },
+      "title": "Maximum weekly benefit amount",
+      "notes": "$983 is 66 2/3 percent of the average weekly wage, so that wage is between $1,474.50 and $1,475.99, and 43 percent of it rounds down to $634. The same steps turn $948 into the published $611."
     }
   ],
   "origin": [

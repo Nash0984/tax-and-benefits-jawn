@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.income-tax.regular-tax-liability",
+  "title": "Federal Regular Income Tax Liability",
+  "statement": "Computes federal regular income tax liability in whole cents by applying the active tax year's progressive marginal brackets to taxable income for the filer's filing status.",
+  "program": "policy-parameters",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "taxable_income_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "brackets",
+          "amount": {
+            "fact": "taxable_income_cents"
+          },
+          "schedule": "federal.income-tax.brackets",
+          "filingStatus": {
+            "fact": "filing_status"
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 1; IRS Rev. Proc. 2023-34, Rev. Proc. 2024-40, Rev. Proc. 2025-32",
+          "role": "sets",
+          "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Added progressive bracket computation rule for federal regular income tax liability (TY2024-TY2026)."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "TY2024 single filer with $10,000 taxable income owes $1,000.00",
+      "on": "2024-06-15",
+      "facts": {
+        "taxable_income_cents": 1000000,
+        "filing_status": "single"
+      },
+      "expect": 100000
+    },
+    {
+      "name": "TY2025 single filer with $50,000 taxable income owes $5,914.00",
+      "on": "2025-06-15",
+      "facts": {
+        "taxable_income_cents": 5000000,
+        "filing_status": "single"
+      },
+      "expect": 591400
+    },
+    {
+      "name": "TY2026 zero taxable income owes $0",
+      "on": "2026-06-15",
+      "facts": {
+        "taxable_income_cents": 0,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "federal.income_tax.brackets.2024..2026"
+    }
+  ]
+}

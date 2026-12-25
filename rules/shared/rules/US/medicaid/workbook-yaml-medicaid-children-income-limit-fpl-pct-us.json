@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 200,
+      "value": 133,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "42 CFR 435.118(c)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/section-435.118"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.118",
+          "locator": "Paragraph (c)(1)(i)",
+          "quote": "The minimum income standard is the higher of— ... (i) 133 percent FPL for the applicable family size",
+          "quote_sha256": "f4c9fe6c1111066dd06b68e0399bf0fd97a656eac46e0fb3f9fff15b23ae6020",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 200 is the federal CHIP figure, held by fr-fed-chip-income-200. The federal minimum for children in Medicaid is 133 percent."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Federal Baseline. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 133% FPL federal minimum (138% with 5% disregard). Quote: \"(c) Income standard. (1) The minimum income standard is the higher of - (i) 133 percent FPL for the applicable family size; or ...\" (https://www.ecfr.gov/current/title-42/section-435.118). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (138 percent with it). This is a federal minimum; each jurisdiction sets its own limit, held in its medicaid.magi-income-standards record. The minimum for infants under age 1 can be up to 185 percent where the jurisdiction had a higher standard in 1989."
     }
   ],
   "origin": [

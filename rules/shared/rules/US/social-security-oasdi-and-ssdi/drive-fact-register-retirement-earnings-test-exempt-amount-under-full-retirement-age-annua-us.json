@@ -10,7 +10,8 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "year",
   "versions": [
     {
@@ -19,28 +20,55 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $24,480; 2027: $25,560; $1 withheld for every $2 over",
+      "value": 2448000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763; 20 CFR 404.430",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "The lower annual exempt amount is $24,480 under the retirement earnings test.",
+          "quote_sha256": "83c832a0835ba2dd61c345f656e44b82a631f1a07f948f5dfe9a9f59673a176d"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Retirement earnings test exempt amount, under full retirement age (annual)",
+      "notes": "Benefits are reduced $1 for every $2 of earnings over the exempt amount. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 2556000,
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796; 20 CFR 404.430",
           "role": "sets",
-          "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
-          "quote": "Under full retirement age | $24,480/yr. ($2,040/mo.) | $25,560/yr. ($2,130/mo.) | NOTE: One dollar in benefits will be withheld for every $2 in earnings above the limit.",
-          "quote_sha256": "a4bac28b75b259afe63ca84cb59a0ad3c1d8ac789420ac4ac6fb6afae201a7c2"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The lower annual exempt amount is $25,560 under the retirement earnings test.",
+          "quote_sha256": "d60644ab3d4e25dedcbb2ff71da9698197aa30f90c0731ac3334169a8637317a"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Retirement earnings test exempt amount, under full retirement age (annual)",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+      "notes": "Benefits are reduced $1 for every $2 of earnings over the exempt amount. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
     }
   ],
   "origin": [

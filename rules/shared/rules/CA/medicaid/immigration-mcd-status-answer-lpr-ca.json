@@ -1,0 +1,144 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.ca",
+  "title": "California: Medicaid and CHIP answer for 1 immigration status",
+  "description": "California answer in MCD for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "California pays for full Medi-Cal for green card holders who are still in the five-year wait. Answer: Yes, Medi-Cal paid by California during the wait. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "In California, QNCs who would meet the eligibility requirements for federal full scope Medicaid but for the five-year bar are granted state-funded full scope Medi-Cal until they are eligible for full scope Medicaid.",
+                "quote_sha256": "a996369d0e14c24214b9349229a1a5b50e78e0ddf6229337aa20ae44cba4a0a1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "California will continue to provide state-funded full scope Medi-Cal to LPRs during their five-year waiting period as long as they meet all other Medi-Cal eligibility requirements (i.e., income, residency, etc.)",
+                "quote_sha256": "223d6a478df12436c3697d9c0e8febd8dcce8a36ff3613688b6b16a3634be358",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "LPR subject to the 5-year waiting period Lawful Permanent Resident (Green Card) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "01b15710fd9aaa79382f3370562b0bb8c64953840103794aceaf17a6e8bfdb79",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "In California, QNCs who would meet the eligibility requirements for federal full scope Medicaid but for the five-year bar are granted state-funded full scope Medi-Cal until they are eligible for full scope Medicaid.",
+          "quote_sha256": "a996369d0e14c24214b9349229a1a5b50e78e0ddf6229337aa20ae44cba4a0a1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "California will continue to provide state-funded full scope Medi-Cal to LPRs during their five-year waiting period as long as they meet all other Medi-Cal eligibility requirements (i.e., income, residency, etc.)",
+          "quote_sha256": "223d6a478df12436c3697d9c0e8febd8dcce8a36ff3613688b6b16a3634be358",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "LPR subject to the 5-year waiting period Lawful Permanent Resident (Green Card) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "01b15710fd9aaa79382f3370562b0bb8c64953840103794aceaf17a6e8bfdb79",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "ACWDL dated 2026-08-21, issued by the Medi-Cal Eligibility Division, DHCS. Both quotes found in the saved text. Answer Y supported. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. Answer Y holds today. DHCS chart and statute 14007.8(j),(k) add limits for people in the wait: Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 21 to 59 (chart) or 19 to 59 (statute). The site rule text omits these; consider adding."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in California: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in California: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 26,
+      "value": 185,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 13, column tanfIncomePercent (no citation in the source row)",
+          "citation": "Fla. Stat. 414.085(1)(a)",
           "role": "sets",
-          "url": "https://ffic.myflfamilies.com/manual/essfiles/30441.pdf"
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.085.html",
+          "locator": "(1)(a)",
+          "quote": "Participation in the temporary cash assistance program shall be limited to those families whose gross family income is equal to or less than 185 percent of the federal poverty level",
+          "quote_sha256": "beacc04d0e5d428438bd2d8dec73bbfdfcd7fedf597e1387075aa871e66bfb36",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Florida text sets 26 percent. The gross income limit is 185 percent of the poverty level."
       },
       "title": "Florida tanf income limit fpl pct",
-      "notes": "Florida does not use Broad-Based Cat-El. DCF administers SNAP. FL TANF (Florida Works) income limit is 26% FPL per Fla. Admin. Code Sec. 65A-4.201. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross test 185% of FPL; net test is the payment standard ($303 for 3, about 14% FPL); no 26% FPL figure. Quote: \"Temporary Cash Assistance Income Standards ... Filing Unit Size 185% of FPL CNS (100 % of FPL) Payment Standard\" (https://ffic.myflfamilies.com/manual/essfiles/30441.pdf). Value left as loaded until Graham decides."
+      "notes": "Gross income limit. Net income must also be under the payment standard ($303 for 3 with a shelter cost over $50). Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

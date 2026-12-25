@@ -9,24 +9,25 @@
   "program": "medicaid",
   "jurisdiction": "TN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
       "fact": "isParent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_tn_parents_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,7 +62,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
                             105
                           ]
@@ -83,22 +84,35 @@
       },
       "legal_basis": [
         {
-          "citation": "T.C.A. Sec. 71-5-101; 42 U.S.C. Sec. 1396a; Section 1115 waiver TN-0042",
+          "citation": "Tenn. Comp. R. & Regs. 1200-13-20 (April 2026)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://publications.tnsosfiles.com/rules/1200/1200-13/1200-13-20.20260423.pdf",
+          "locator": "Caretaker relative group, subparagraph (e)",
+          "quote": "Income Limitation: Household income cannot exceed one hundred percent (100%) of the FPL.",
+          "quote_sha256": "aa583587fbbc8165b5eb04bd377fa6fd5aaf94e3312d00c1043e8e51d1e9ee22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS approval letter, TennCare III amendment (May 17, 2024)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/tn-tenncare-iii-demo-aprvl-amndmnt-5.pdf",
+          "locator": "Page 1, Extent and Scope of Demonstration Amendment",
+          "quote": "Tennessee receives expenditure authority to extend eligibility for the low- income parents and caretaker relatives group whose incomes exceed the Medicaid income state plan standard, up to 100 percent of the federal poverty level (FPL).",
+          "quote_sha256": "73cf9cc80883441d6abec46adbdc02de9fb2113caef26e6e3c61f5a3f4976265",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. The stored 105 percent is right. CMS approved 100 percent for TennCare parents and caretaker relatives on May 17, 2024, which is 105 percent with the 5-point disregard. The 84 percent in the 2026-12-06 note comes from the CMS table dated December 1, 2023."
       },
       "title": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unl",
-      "notes": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unless disabled. Decides: medicaid_tn_parents_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 84%($). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The value was checked again on 2026-12-25 and is right. The percent includes the 5-point disregard in 42 CFR 435.603(d)(4); the standard itself is 100 percent. Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

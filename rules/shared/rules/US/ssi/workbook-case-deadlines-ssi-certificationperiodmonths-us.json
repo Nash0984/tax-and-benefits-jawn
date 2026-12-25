@@ -10,33 +10,38 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "months",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 12,
       "legal_basis": [
         {
-          "citation": "20 CFR Sec. 416.204",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-20/section-416.204"
+          "citation": "20 CFR 416.204",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.204",
+          "quote": "(1) We redetermine your eligibility on a scheduled basis at periodic intervals. The length of time between scheduled redeterminations varies depending on the likelihood that your situation may change ...",
+          "quote_sha256": "1ad330f8209449862df22c408b72693f308e620d74953dad3df5654e4bbf54fd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "SSI has no fixed certification period. 20 CFR 416.204 says the time between reviews varies with how likely a change is."
       },
       "title": "SSI: certificationPeriodMonths",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed interval; varies by case. Quote: \"(1) We redetermine your eligibility on a scheduled basis at periodic intervals. The length of time between scheduled redeterminations varies depending on the likelihood that your situation may change ...\" (https://www.ecfr.gov/current/title-20/section-416.204). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: SSI has no fixed certification period. 20 CFR 416.204 says the time between reviews varies with how likely a change is."
     }
   ],
   "origin": [

@@ -4,38 +4,70 @@
   "former_ids": [
     "workbook.snap_tanf_config.standard_utility_allowance.sc"
   ],
-  "title": "South Carolina standard utility allowance",
-  "statement": "South Carolina standard utility allowance",
+  "title": "South Carolina SNAP heating and cooling allowance, monthly",
+  "statement": "South Carolina SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "SC",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 32000,
+      "value": 38800,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 32, column standardUtilityAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://dss.sc.gov/media/w2tb1y0b/snap-manual-volume-72-final.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "South Carolina",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $320 does not match any published amount for this period."
       },
-      "title": "South Carolina standard utility allowance",
-      "notes": "South Carolina does not use Broad-Based Cat-El (standard 130% FPL). DSS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $388/month. Quote: \"(C) $744 Maximum excess shelter deduction ... (D) $388 Mandatory utility allowance (MUA). ... (E) $265 Basic utility allowance (BUA). ... (F) $27 Telephone allowance\" (https://dss.sc.gov/media/w2tb1y0b/snap-manual-volume-72-final.pdf). Value left as loaded until Graham decides."
+      "title": "South Carolina SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 40200,
+      "legal_basis": [
+        {
+          "citation": "South Carolina DSS, SNAP Policy Manual Volume 73, section 12.1",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/llodk0kb/snap-manual-volume-73.pdf",
+          "quote": "(D) $402 Mandatory utility allowance (MUA).",
+          "quote_sha256": "c08c1409ff1ecfc2b27ac7d666f2532a3338c4f32797328c6c752d8f06e72c0a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $320 does not match any published amount for this period."
+      },
+      "title": "South Carolina SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

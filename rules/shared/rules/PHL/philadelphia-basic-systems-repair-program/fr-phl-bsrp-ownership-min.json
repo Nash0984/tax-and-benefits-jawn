@@ -9,26 +9,28 @@
   "program": "philadelphia-basic-systems-repair-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "yearsOwned",
-      "unit": "see facts.json"
+      "fact": "years_owned",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "ge",
           "args": [
             {
-              "fact": "yearsOwned"
+              "fact": "years_owned"
             },
             1
           ]
@@ -41,16 +43,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The program sets no minimum number of years of ownership. Its page asks applicants to \"Own and live in the single-family house with the problem\", own no other residential property, be current on property tax and water, and meet the income guidelines. The rule ontology.phl-bsrp-income-ownership, as corrected, holds the real conditions."
       },
       "title": "PHL BSRP - Minimum Ownership Duration (Philadelphia Code Sec. 9-1703)",
-      "notes": "Basic Systems Repair Program (BSRP): the applicant must have owned the property for at least 1 year (yearsOwned >= 1). This prevents recently-purchased properties from receiving BSRP grants intended for established low-income homeowners. Integer-math: yearsOwned is a whole-number count. Philadelphia Code Sec. 9-1703. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Basic Systems Repair Program (BSRP): the applicant must have owned the property for at least 1 year (yearsOwned >= 1). This prevents recently-purchased properties from receiving BSRP grants intended for established low-income homeowners. Integer-math: yearsOwned is a whole-number count. Philadelphia Code Sec. 9-1703. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The program sets no minimum number of years of ownership. Its page asks applicants to \"Own and live in the single-family house with the problem\", own no other residential property, be current on property tax and water, and meet the income guidelines. The rule ontology.phl-bsrp-income-ownership, as corrected, holds the real conditions."
     }
   ],
   "origin": [

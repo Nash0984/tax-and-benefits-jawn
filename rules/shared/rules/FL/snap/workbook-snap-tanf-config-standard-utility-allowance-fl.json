@@ -4,38 +4,70 @@
   "former_ids": [
     "workbook.snap_tanf_config.standard_utility_allowance.fl"
   ],
-  "title": "Florida standard utility allowance",
-  "statement": "Florida standard utility allowance",
+  "title": "Florida SNAP heating and cooling allowance, monthly",
+  "statement": "Florida SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 40400,
+      "value": 43000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 13, column standardUtilityAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Florida",
+          "quote": "FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Florida | 430 | 348 | 0 | 0 | 0 | 0 | 0 | 56 | 0",
+          "quote_sha256": "71202d59e20f52ac63a0db44e8dad3cf0914a8a24ffb147d9c5b45937d290f80",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $404 does not match any published amount for this period."
       },
-      "title": "Florida standard utility allowance",
-      "notes": "Florida does not use Broad-Based Cat-El. DCF administers SNAP. FL TANF (Florida Works) income limit is 26% FPL per Fla. Admin. Code Sec. 65A-4.201. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $430 (HCSUA column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Florida | 430 | 348 | 0 | 0 | 0 | 0 | 0 | 56 | 0\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Florida SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 44500,
+      "legal_basis": [
+        {
+          "citation": "Florida DCF, Program Policy Manual, SNAP standards",
+          "role": "sets",
+          "url": "https://ffic.myflfamilies.com/manual/essfiles/31176.pdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $404 does not match any published amount for this period."
+      },
+      "title": "Florida SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

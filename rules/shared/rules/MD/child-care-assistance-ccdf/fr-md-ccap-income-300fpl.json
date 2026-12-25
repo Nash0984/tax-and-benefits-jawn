@@ -9,24 +9,26 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 300,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -60,16 +62,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maryland has no child care scholarship test at 300% of the poverty level (or 400% to continue). The test is 75% of state median income at application and 85% to continue. The true rule is held by fr-md-ccdf-60smi once corrected to 75%."
       },
       "title": "MD CCAP Initial Eligibility - 300% FPL (COMAR 07.02.25.04)",
-      "notes": "Maryland Child Care Assistance Program (CCAP/CCDF): gross monthly income must not exceed 300% of the Federal Poverty Level for initial application. Continued eligibility extends to 400% FPL (COMAR 07.02.25.04(B)), but this axiom encodes the initial eligibility gate. Cross-multiplication: 100 * monthlyGrossIncome <= 300 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Authority: COMAR 07.02.25.04; 42 U.S.C. Sec. 9858; 45 CFR Sec. 98.20. Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 75% SMI at initial application (MSDE Child Care Scholarship). Quote: \"Income eligibility thresholds at initial application are set at 75% of SMI.\" (https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
+      "notes": "Maryland Child Care Assistance Program (CCAP/CCDF): gross monthly income must not exceed 300% of the Federal Poverty Level for initial application. Continued eligibility extends to 400% FPL (COMAR 07.02.25.04(B)), but this axiom encodes the initial eligibility gate. Cross-multiplication: 100 * monthlyGrossIncome <= 300 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Authority: COMAR 07.02.25.04; 42 U.S.C. Sec. 9858; 45 CFR Sec. 98.20. Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Maryland has no child care scholarship test at 300% of the poverty level (or 400% to continue). The test is 75% of state median income at application and 85% to continue. The true rule is held by fr-md-ccdf-60smi once corrected to 75%."
     }
   ],
   "origin": [

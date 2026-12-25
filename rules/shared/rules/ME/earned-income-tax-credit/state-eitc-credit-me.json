@@ -1,0 +1,125 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.me",
+  "title": "Maine earned income credit for tax year 2026",
+  "statement": "The Maine earned income credit for tax year 2026, in cents: 25 percent of the federal credit, or 50 percent with no qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "program": "earned-income-tax-credit",
+  "agency": "Maine Revenue Services",
+  "jurisdiction": "ME",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    },
+    {
+      "fact": "eitc_qualifying_children",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "eitc_qualifying_children"
+                },
+                1
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 25,
+              "mode": "half-up"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 50,
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "36 M.R.S. 5219-S(1-A) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html",
+          "locator": "5219-S(1-A)",
+          "quote": "For tax years beginning on or after January 1, 2022, a resident individual who is an eligible individual is allowed a credit against the tax otherwise due under this Part in the amount of 50% of the federal earned income credit for the same taxable year for a resident eligible individual who does not have a qualifying child and 25% of the federal earned income credit for the same taxable year for all other resident eligible individuals.",
+          "quote_sha256": "1d4f29d1f68cc23eb1c9fb2c03577f94205b98b750de05bc4c4b6bb20d2ee53a",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "36 M.R.S. 5219-S(4) (link markup removed)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html",
+          "locator": "5219-S(4)",
+          "quote": "The credit allowed by this section may not reduce the Maine income tax to less than zero, except that for tax years beginning on or after January 1, 2016, the credit allowed under subsections 1 , 1‑A , 3 and 3‑A is refundable.",
+          "quote_sha256": "4109227509f3c6c7da466dc68dee35c873b45bdb8ad96f70ad82b6600e17f75d",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 child, $3,000 federal credit: $750",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 300000,
+        "eitc_qualifying_children": 1
+      },
+      "expect": 75000
+    },
+    {
+      "name": "No child, $600 federal credit: $300",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 60000,
+        "eitc_qualifying_children": 0
+      },
+      "expect": 30000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

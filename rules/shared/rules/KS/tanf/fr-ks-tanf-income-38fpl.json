@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ks_tanf_income_38fpl"
   ],
-  "title": "Kansas HOPE - Gross Income Screen (~38% FPL; Kansas DCF HOPE Payment Standard; K.S.A. Sec. 39-709)",
-  "statement": "Kansas HOPE - Gross Income Screen (~38% FPL; Kansas DCF HOPE Payment Standard; K.S.A. Sec. 39-709)",
+  "title": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
+  "statement": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
   "program": "tanf",
   "jurisdiction": "KS",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,23 +30,23 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "op": "mul",
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                38,
+                30,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "K.S.A. Sec. 39-709; K.A.R. 30-4-101; Kansas DCF HOPE Policy Manual; 45 CFR 260.30",
+          "citation": "Kansas TANF State Plan, FFY 2024 to 2026",
           "role": "sets",
-          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf"
+          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf",
+          "locator": "Eligibility",
+          "quote": "Eligibility for TANF is limited to families whose income is less than 30% of the Federal Poverty Level.",
+          "quote_sha256": "19f0cc42661fe8b9f6e35c4b4b6a0f1df2d459a5f911ae6261943ecc9fa26a3c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Legislative Division of Post Audit, Reviewing TANF Eligibility Processes and Spending, Part 1 (April 2026)",
+          "role": "explains",
+          "url": "https://www.kslpa.gov/wp-content/uploads/2026/04/Final-TANF-Draft-pdfa.pdf",
+          "locator": "Introduction",
+          "quote": "The household’s total income must be less than 30% of the federal poverty line for the size of the household.",
+          "quote_sha256": "6fc053c443dfe6f73e9361860a26d3cd5d63b5292fdb51b29be453adc6e448ab",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kansas limits TANF to families with income below 30 percent of the poverty level. The stored 38 percent is in no source read."
       },
-      "title": "Kansas HOPE - Gross Income Screen (~38% FPL; Kansas DCF HOPE Payment Standard; K.S.A. Sec. 39-709)",
-      "notes": "Kansas HOPE gross income ceiling: gross monthly income must not exceed the Kansas DCF HOPE payment standard, which for a family of three corresponds to approximately 38% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025). HOPE grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 38 x federalPovertyLevel. Workbook source file: ks.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income less than 30% FPL; need standard for 3 is $386 to $429 by county group (KEESM 7411). Quote: \"Eligibility for TANF is limited to families whose income is less than 30% of the Federal Poverty Level.\" (https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf). Value left as loaded until Graham decides."
+      "title": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
+      "notes": "Countable income must also be below the need standard, $386 to $429 for three people depending on the county. No state plan for the years after September 30, 2026 was found, so this carries the last published limit. Workbook source file: ks.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One cent under 30 percent passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 66599,
+        "federal_poverty_level": 222000
+      },
+      "expect": true
+    },
+    {
+      "name": "Exactly 30 percent fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 66600,
+        "federal_poverty_level": 222000
+      },
+      "expect": false
     }
   ],
   "origin": [

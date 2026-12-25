@@ -4,22 +4,35 @@
   "former_ids": [
     "fr_fed_medicaid_reasonable_compat"
   ],
-  "title": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
-  "statement": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
+  "title": "Medicaid MAGI Reasonable Compatibility - same side of the income standard, or within the percentage the jurisdiction chose (42 CFR 435.952)",
+  "statement": "Medicaid MAGI Reasonable Compatibility - same side of the income standard, or within the percentage the jurisdiction chose (42 CFR 435.952)",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "compatThresholdPercent",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "incomeDiscrepancyPercent",
-      "unit": "see facts.json"
+      "unit": "percent"
+    },
+    {
+      "fact": "income_from_electronic_data",
+      "unit": "cents"
+    },
+    {
+      "fact": "income_reported_by_individual",
+      "unit": "cents"
+    },
+    {
+      "fact": "income_standard_amount",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -30,35 +43,171 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "fact": "incomeDiscrepancyPercent"
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "income_reported_by_individual"
+                    },
+                    {
+                      "fact": "income_standard_amount"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "income_from_electronic_data"
+                    },
+                    {
+                      "fact": "income_standard_amount"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "compatThresholdPercent"
+              "op": "and",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "income_reported_by_individual"
+                    },
+                    {
+                      "fact": "income_standard_amount"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "income_from_electronic_data"
+                    },
+                    {
+                      "fact": "income_standard_amount"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "compatThresholdPercent"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "incomeDiscrepancyPercent"
+                    },
+                    {
+                      "fact": "compatThresholdPercent"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "42 CFR 435.952; 42 CFR 435.945(a)",
+          "citation": "42 CFR 435.952(c)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.952",
+          "locator": "Paragraph (c)(1)",
+          "quote": "if both the information obtained electronically and the information provided by or on behalf of the individual are either above or at or below the applicable standard or other relevant threshold.",
+          "quote_sha256": "d2f749d66634793648b4dd393350eca5678f01e81c64d47059add8172c66af14",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.945(j)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.945",
+          "locator": "Paragraph (j)",
+          "quote": "The agency must develop, and update as modified, and submit to the Secretary, upon request, a verification plan describing the verification policies and procedures adopted by the State agency",
+          "quote_sha256": "43c7a90caa2b86ca9accfb7ae7790fd6ad67c2bc2ead5b5efb125f3f3f93636f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule sets 10 percent. The federal test is whether the reported income and the electronic income fall on the same side of the income standard. A percentage applies only where the jurisdiction chose one in its verification plan."
       },
-      "title": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
-      "notes": "When self-attested income and electronically-verified income differ by at most 10%, the agency MUST accept the self-attested income without requiring further verification documentation (42 CFR 435.952 \"reasonably compatible\" standard). This is the federal floor; states may set a higher (more lenient) threshold via jurisdiction configuration. When the discrepancy exceeds the threshold the agency must issue a Request for Information (RFI) caseworker task rather than auto-denying - the applicant must have an opportunity to explain or provide documentation (42 CFR 435.945(a); APA Sec. 554 due-process notice). Applies only to MAGI Medicaid pathways; non-MAGI (ABD, medically needy) use separate rules. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No 10% figure; federal test is that both amounts fall on the same side of the income standard; states set any percentage tolerance in their verification plan (435.945(j)). Quote: \"Income information obtained through an electronic data match shall be considered reasonably compatible with income information provided by or on behalf of an individual... if both the information obtained electronically and the information provided by or on behalf of the individual are either above \" (https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952). Value left as loaded until Graham decides."
+      "title": "Medicaid MAGI Reasonable Compatibility - same side of the income standard, or within the percentage the jurisdiction chose (42 CFR 435.952)",
+      "notes": "Give compatThresholdPercent as 0 where the jurisdiction has no percentage in its verification plan. income_reported_by_individual, income_from_electronic_data and income_standard_amount are new facts, in cents for the same period. Workbook source file: federal-baseline.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Both amounts at or below the standard are compatible",
+      "on": "2026-06-01",
+      "facts": {
+        "income_reported_by_individual": 100000,
+        "income_from_electronic_data": 130000,
+        "income_standard_amount": 130000,
+        "incomeDiscrepancyPercent": 30,
+        "compatThresholdPercent": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Amounts on different sides with no jurisdiction percentage are not compatible",
+      "on": "2026-06-01",
+      "facts": {
+        "income_reported_by_individual": 130000,
+        "income_from_electronic_data": 130001,
+        "income_standard_amount": 130000,
+        "incomeDiscrepancyPercent": 1,
+        "compatThresholdPercent": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Both amounts above the standard are compatible",
+      "on": "2026-06-01",
+      "facts": {
+        "income_reported_by_individual": 140000,
+        "income_from_electronic_data": 200000,
+        "income_standard_amount": 130000,
+        "incomeDiscrepancyPercent": 43,
+        "compatThresholdPercent": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Amounts on different sides within a jurisdiction percentage of 10 are compatible",
+      "on": "2026-06-01",
+      "facts": {
+        "income_reported_by_individual": 128000,
+        "income_from_electronic_data": 135000,
+        "income_standard_amount": 130000,
+        "incomeDiscrepancyPercent": 10,
+        "compatThresholdPercent": 10
+      },
+      "expect": true
     }
   ],
   "origin": [

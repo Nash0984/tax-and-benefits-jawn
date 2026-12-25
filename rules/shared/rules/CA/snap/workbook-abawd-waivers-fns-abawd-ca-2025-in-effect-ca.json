@@ -9,33 +9,110 @@
   "program": "snap",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-01-31"
       },
       "status": "active",
       "value": true,
       "legal_basis": [
         {
-          "citation": "Food and Nutrition Act of 2008 Sec. 6(o)(6); 7 CFR 273.24(f)",
+          "citation": "Food and Nutrition Act of 2008 Sec. 6(o); 7 CFR 273.24(f)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf"
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, SNAP Waiver of the Time Limit, Status Update (Feb. 26, 2026), Appendix A",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.obbb-time-limit-waivers-reinstatement.pdf",
+          "quote": "Due to ongoing litigation and a order from the District Court of Rhode Island, the time limit waivers that were terminated will remain in effect through their original expiration date. ... California January 31, 2026"
+        },
+        {
+          "citation": "CDSS All County Letter 25-41 (June 13, 2025), with the FNS waiver approval of May 21, 2025",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-41.pdf",
+          "quote": "On May 21, 2025, FNS reissued the statewide waiver for a one-year period effective February 1, 2025, through January 31, 2026."
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA documents",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statewide waiver ended January 31, 2026. The record showed it running past that date."
       },
       "title": "California CalFresh ABAWD Statewide Waiver: isActive",
-      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts. Proof task, 2026-12-06: the source differs. Source: Statewide waiver in effect Oct 1, 2025 but ended; as of Oct 1, 2026 California has only a partial (county) waiver.. Quote: \"States and Territories approved for Statewide time limit waivers - (0) ... States and Territories approved for partial time limit waivers - (12) ... Alaska Arizona California Kentucky ... Updated to show waivers in effect as of October 1, 2026.\" (https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf). Value left as loaded until Graham decides."
+      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts. USDA first ended this waiver on November 2, 2025 (memo of October 3, 2025), then restored it to its original expiration date after a court order in Rhode Island State Council of Churches v. Rollins, No. 1:25-cv-00569 (D.R.I.)."
+    },
+    {
+      "effective": {
+        "from": "2026-02-01"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "Food and Nutrition Act of 2008 Sec. 6(o); 7 CFR 273.24(f)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, SNAP Waiver of the Time Limit, Status Update (Feb. 26, 2026), Appendix A",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.obbb-time-limit-waivers-reinstatement.pdf",
+          "quote": "Due to ongoing litigation and a order from the District Court of Rhode Island, the time limit waivers that were terminated will remain in effect through their original expiration date. ... California January 31, 2026"
+        },
+        {
+          "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2027, 1st Quarter",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf",
+          "quote": "States and Territories approved for Statewide time limit waivers — (0) ... Updated to show waivers in effect as of October 1, 2026."
+        },
+        {
+          "citation": "CDSS All County Letter 25-93 (Dec. 31, 2025)",
+          "role": "explains",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-93.pdf",
+          "quote": "the guidance provided via this letter is effective June 1, 2026."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA documents",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Records that no statewide waiver is in effect after the last one expired."
+      },
+      "title": "California CalFresh ABAWD Statewide Waiver: isActive",
+      "notes": "No statewide waiver after January 31, 2026. Some counties have their own waiver: evaluate snap.ca.abawd.county-waiver-active for the county and month. California applied the changed time limit rules from June 1, 2026 (ACL 25-93), so a false result for February to May 2026 does not show that the county was counting months."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The statewide waiver is in effect on its last day",
+      "on": "2026-01-31",
+      "facts": {},
+      "expect": true
+    },
+    {
+      "name": "The statewide waiver is not in effect the day after it expired",
+      "on": "2026-02-01",
+      "facts": {},
+      "expect": false
+    },
+    {
+      "name": "No statewide waiver is in effect in fiscal year 2027",
+      "on": "2026-10-01",
+      "facts": {},
+      "expect": false
     }
   ],
   "origin": [

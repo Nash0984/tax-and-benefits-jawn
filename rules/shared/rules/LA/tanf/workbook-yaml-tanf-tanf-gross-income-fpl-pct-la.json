@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 15,
       "legal_basis": [
         {
-          "citation": "La. R.S. Sec. 46:231; La. Admin. Code tit. 67 Sec. 3365; 45 CFR Sec. 260.30",
+          "citation": "Louisiana Economic Stability Policy B-641-FITAP, FITAP Income Limits",
           "role": "sets",
-          "url": "https://ldh.la.gov/page/fitap"
+          "url": "https://public.powerdms.com/LADCFS/documents/398921",
+          "locator": "B-641-1-FITAP",
+          "quote": "If the total countable income is equal to or greater than the flat grant amount for the assistance unit size, the assistance unit is ineligible.",
+          "quote_sha256": "c9296f39008d6a3dc2fc73249d24bcdf66736c7cd633d6607767a771e0cd6032",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Louisiana sets no income limit as a percent of the poverty level. Countable income must be below the flat grant for the unit size. fr-la-tanf-income-15fpl, corrected in this package, holds that test."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Louisiana TANF State Plan (FITAP) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Countable income must be below the FITAP flat grant ($484 for 3); no FPL-percent test. Quote: \"monthly countable income, both earned and unearned, cannot exceed the flat grant amount for the number of persons in the assistance unit.\" (https://ldh.la.gov/page/fitap). Value left as loaded until Graham decides."
+      "notes": "Source publication: Louisiana TANF State Plan (FITAP) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Louisiana sets no income limit as a percent of the poverty level. Countable income must be below the flat grant for the unit size. fr-la-tanf-income-15fpl, corrected in this package, holds that test."
     }
   ],
   "origin": [

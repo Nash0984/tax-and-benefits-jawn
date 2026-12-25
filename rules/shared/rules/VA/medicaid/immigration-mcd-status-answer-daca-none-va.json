@@ -1,0 +1,207 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-daca-none.va",
+  "title": "Virginia: Medicaid and CHIP answer for 2 immigration statuses",
+  "description": "Virginia answer in MCD for the statuses daca, none. Any other status takes the federal answer.",
+  "statement": "FAMIS Prenatal covers pregnancy whatever the person's status. Other adults get emergency care only. Answer: Pregnant people, through FAMIS Prenatal. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: daca (DACA (Deferred Action for Childhood Arrivals)); none (No lawful status). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services and Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.200 A.3",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
+                "quote_sha256": "06eb68b042d2a143ed0e80ed2e8ab3130c9c7fefdc684aa954b1e52450efab28",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "For a pregnant woman who is not lawfully residing in the U.S., or has the immigration status of DACA, use Chapter M23 to evaluate her eligibility for FAMIS Prenatal Coverage.",
+                "quote_sha256": "a95e16a8b002c32e1cfdb936148366a3858a556538fadafd76ea5d60e94b50a0",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "This policy does not apply to individuals who receive temporary relief from removal under the Deferred Action for Childhood Arrivals (DACA) process announced by the U.S. Department of Homeland Security on June 15, 2012.",
+                "quote_sha256": "6bdbf320307348476275939b94e65ccce8c01f45b11daa89902cc0f4bae50147",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.411",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Unqualified noncitizens, with the exception of pregnant women who are eligible for FAMIS Prenatal Coverage, are eligible for emergency services only if they meet all other Medicaid eligibility requirements.",
+                "quote_sha256": "e418b731b1eb9d79eb27455b061a3188bb29452838b0855423c5312cd5a1ec2b",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.200 A.3",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
+                "quote_sha256": "06eb68b042d2a143ed0e80ed2e8ab3130c9c7fefdc684aa954b1e52450efab28",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "For a pregnant woman who is not lawfully residing in the U.S., or has the immigration status of DACA, use Chapter M23 to evaluate her eligibility for FAMIS Prenatal Coverage.",
+                "quote_sha256": "a95e16a8b002c32e1cfdb936148366a3858a556538fadafd76ea5d60e94b50a0",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "This policy does not apply to individuals who receive temporary relief from removal under the Deferred Action for Childhood Arrivals (DACA) process announced by the U.S. Department of Homeland Security on June 15, 2012.",
+                "quote_sha256": "6bdbf320307348476275939b94e65ccce8c01f45b11daa89902cc0f4bae50147",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.411",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Unqualified noncitizens, with the exception of pregnant women who are eligible for FAMIS Prenatal Coverage, are eligible for emergency services only if they meet all other Medicaid eligibility requirements.",
+                "quote_sha256": "e418b731b1eb9d79eb27455b061a3188bb29452838b0855423c5312cd5a1ec2b",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DMAS Eligibility Manual M0220.200 A.3",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
+          "quote_sha256": "06eb68b042d2a143ed0e80ed2e8ab3130c9c7fefdc684aa954b1e52450efab28",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 A",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "For a pregnant woman who is not lawfully residing in the U.S., or has the immigration status of DACA, use Chapter M23 to evaluate her eligibility for FAMIS Prenatal Coverage.",
+          "quote_sha256": "a95e16a8b002c32e1cfdb936148366a3858a556538fadafd76ea5d60e94b50a0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 A",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "This policy does not apply to individuals who receive temporary relief from removal under the Deferred Action for Childhood Arrivals (DACA) process announced by the U.S. Department of Homeland Security on June 15, 2012.",
+          "quote_sha256": "6bdbf320307348476275939b94e65ccce8c01f45b11daa89902cc0f4bae50147",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.411",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Unqualified noncitizens, with the exception of pregnant women who are eligible for FAMIS Prenatal Coverage, are eligible for emergency services only if they meet all other Medicaid eligibility requirements.",
+          "quote_sha256": "e418b731b1eb9d79eb27455b061a3188bb29452838b0855423c5312cd5a1ec2b",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services. Flags: FAMIS Prenatal pays for pregnancy care; the manual sends the pregnant person to Chapter M23 (not read here)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals) in Virginia: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in Virginia: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

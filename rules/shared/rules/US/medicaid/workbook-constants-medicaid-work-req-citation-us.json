@@ -10,33 +10,77 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-07-30"
       },
       "status": "active",
-      "value": "'H.R. 1 Sec. 4001 (2025); 42 CFR Sec. 440.250'",
+      "value": "'P.L. 119-21 (H.R. 1) Sec. 71119 (2025); 42 U.S.C. 1396a(xx)'",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 84 (no citation in the source row)",
+          "citation": "P.L. 119-21, sec. 71119(a)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "139 Stat. 306",
+          "quote": "Section 1902 of the Social Security Act (42 U.S.C. 1396a), as amended by sections 71103 and 71104, is further amended by adding at the end the following new subsection: ``(xx) Community Engagement Requirement for Applicable Individuals.",
+          "quote_sha256": "33a0fb480b0a83382de289c9db8ec4da5c672d9b9bc38b1256ddc481d640b717",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored citation names a section and a regulation that do not hold this requirement. It is section 71119 of P.L. 119-21, codified at 42 U.S.C. 1396a(xx), with regulations at 42 CFR 435.550 to 435.563 from July 31, 2026."
       },
       "title": "MEDICAID_WORK_REQ_CITATION",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: H.R. 1 (P.L. 119-21) Sec. 71119, adding 42 U.S.C. 1396a(xx). Quote: \"SEC. 71119. REQUIREMENT FOR STATES TO ESTABLISH MEDICAID COMMUNITY ENGAGEMENT REQUIREMENTS FOR CERTAIN INDIVIDUALS. (a) In General.--Section 1902 of the Social Security Act (42 U.S.C. 1396a), as amended by sections 71103 and 71104, is further amended by...\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+      "notes": "The law was enacted July 4, 2025. Jurisdictions must apply the requirement by January 1, 2027. Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "status": "active",
+      "value": "'P.L. 119-21 (H.R. 1) Sec. 71119 (2025); 42 U.S.C. 1396a(xx); 42 CFR 435.550-435.563'",
+      "legal_basis": [
+        {
+          "citation": "P.L. 119-21, sec. 71119(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "locator": "139 Stat. 306",
+          "quote": "Section 1902 of the Social Security Act (42 U.S.C. 1396a), as amended by sections 71103 and 71104, is further amended by adding at the end the following new subsection: ``(xx) Community Engagement Requirement for Applicable Individuals.",
+          "quote_sha256": "33a0fb480b0a83382de289c9db8ec4da5c672d9b9bc38b1256ddc481d640b717",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.550 (91 FR 33348, June 3, 2026)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+          "locator": "Section 435.550",
+          "quote": "through 435.563 implement section 1902(xx) of the Act and apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+          "quote_sha256": "292ebbf1072cd427d49666b3cbb94708e5037a1dfdedfc7b5551f780a224dcdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored citation names a section and a regulation that do not hold this requirement. It is section 71119 of P.L. 119-21, codified at 42 U.S.C. 1396a(xx), with regulations at 42 CFR 435.550 to 435.563 from July 31, 2026."
+      },
+      "title": "MEDICAID_WORK_REQ_CITATION",
+      "notes": "The interim final rule took effect July 31, 2026. Jurisdictions must apply the requirement by January 1, 2027. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

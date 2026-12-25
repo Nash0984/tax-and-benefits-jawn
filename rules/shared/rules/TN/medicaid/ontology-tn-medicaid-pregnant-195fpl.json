@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.tn_medicaid_pregnant_195fpl"
   ],
-  "title": "Tennessee TennCare covers pregnant women at up to 195% of the Federal Poverty Level.",
-  "statement": "Tennessee TennCare covers pregnant women at up to 195% of the Federal Poverty Level.",
+  "title": "Tennessee TennCare covers pregnant women at up to 250% of the Federal Poverty Level.",
+  "statement": "Tennessee TennCare covers pregnant women at up to 250% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "TN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
       "fact": "medicaid_tn_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            195
+                            250
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,25 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "T.C.A. Sec. 71-5-101; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "TennCare Families and Children Manual 015.035, Pregnancy MAGI",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No",
-          "quote_sha256": "496c314e6e76a590521e3cd8715e21f245541a3e9019ca963287270203786f00"
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/PregnancyMAGI.pdf",
+          "locator": "Income Standard",
+          "quote": "Effective January 1, 2024, the income standard for this category is 250% FPL.",
+          "quote_sha256": "6e0122448526bca81f36e272730addba0d76ad5b01b96c42e1a2d52470efb592",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "TennCare, Eligibility Categories, Pregnant Women",
+          "role": "sets",
+          "url": "https://www.tn.gov/tenncare/members-applicants/eligibility/categories.html",
+          "locator": "Pregnant Women",
+          "quote": "Pregnant Women (250% FPL)",
+          "quote_sha256": "319864ceedf024096c4351e03f9a73ec41d35b93d2e1f300f4ad65a4656dda31",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 195 percent. TennCare raised it to 250 percent on January 1, 2024. The CMS table still shows 195 because it dates from December 1, 2023."
       },
-      "title": "Tennessee TennCare covers pregnant women at up to 195% of the Federal Poverty Level.",
-      "notes": "Tennessee TennCare covers pregnant women at up to 195% of the Federal Poverty Level. Decides: medicaid_tn_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Tennessee TennCare covers pregnant women at up to 250% of the Federal Poverty Level.",
+      "notes": "Women between 195 and 250 percent are covered through the TennCare III waiver. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pregnant, income equal to 250 percent, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "magi_income": 450900,
+        "federal_poverty_level": 180360,
+        "is_pregnant": true,
+        "medicaid_tn_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Pregnant, income equal to 250 percent, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "magi_income": 450900,
+        "federal_poverty_level": 180360,
+        "is_pregnant": true,
+        "medicaid_tn_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Pregnant, income one cent over 250 percent, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "magi_income": 450901,
+        "federal_poverty_level": 180360,
+        "is_pregnant": true,
+        "medicaid_tn_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

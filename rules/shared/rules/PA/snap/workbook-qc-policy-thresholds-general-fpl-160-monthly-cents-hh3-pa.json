@@ -4,37 +4,81 @@
   "former_ids": [
     "workbook.qc_policy_thresholds.general.fpl_160_monthly_cents_hh3.pa"
   ],
-  "title": "fpl_160_monthly_cents_hh3",
-  "statement": "fpl_160_monthly_cents_hh3",
+  "title": "Pennsylvania SNAP gross monthly income limit, 200 percent of poverty, household of 3",
+  "statement": "Pennsylvania SNAP gross monthly income limit, 200 percent of poverty, household of 3",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 344300,
+      "value": 444200,
       "legal_basis": [
         {
-          "citation": "PA BBCE gross income override",
-          "role": "sets"
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Net monthly income, 100 percent of poverty, household of 3: $2,221",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania has used 200 percent of poverty since October 2022, not 160. The limit was $4,442 from October 1, 2025 and is $4,554 from October 1, 2026."
       },
-      "title": "fpl_160_monthly_cents_hh3",
-      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PA BBCE limit is 200% FPIG: $4,442 (Oct 2025). Quote: \"Income Limits Effective: October 1, 2025 Household Size | Maximum Net Monthly Income (100% FPIG) | 130% FPIG Maximum Gross Monthly Income* | 165% FPIG | 200% FPIG | Maximum Thrifty Food Plan ... 3 | $2,221 | $2,888 | $3,665 | $4,442 | $785\" (http://services.dpw.state.pa.us/oimpolicymanuals/snap/568_Computing_Eligibility_and_Benefit_Amount/568_Appendix_A.htm). Value left as loaded until Graham decides."
+      "title": "Pennsylvania SNAP gross monthly income limit, 200 percent of poverty, household of 3",
+      "notes": "Twice the federal net income limit. Workbook source file: 0003_qc_policy_control_thresholds.sql."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 455400,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "locator": "Net monthly income, 100 percent of poverty, household of 3: $2,277",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania has used 200 percent of poverty since October 2022, not 160. The limit was $4,442 from October 1, 2025 and is $4,554 from October 1, 2026."
+      },
+      "title": "Pennsylvania SNAP gross monthly income limit, 200 percent of poverty, household of 3",
+      "notes": "Twice the federal net income limit. Workbook source file: 0003_qc_policy_control_thresholds.sql."
     }
   ],
   "origin": [

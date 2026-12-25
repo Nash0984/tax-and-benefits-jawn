@@ -10,33 +10,38 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 60,
       "legal_basis": [
         {
-          "citation": "20 CFR Sec. 416.330",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-20/section-416.330"
+          "citation": "20 CFR 416.330",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.330",
+          "quote": "...the application will remain in effect from the date it is filed until we make a final determination on your application, unless there is a hearing decision on your application.",
+          "quote_sha256": "66e82f9ec71ad0cf355bde54318d5b9b1e1fe19408e3d15c01b3a134cc230b30",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The cited regulation, 20 CFR 416.330, sets no number of days to decide an application."
       },
       "title": "SSI: determinationDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No determination deadline in 416.330. Quote: \"...the application will remain in effect from the date it is filed until we make a final determination on your application, unless there is a hearing decision on your application.\" (https://www.ecfr.gov/current/title-20/section-416.330). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The cited regulation, 20 CFR 416.330, sets no number of days to decide an application."
     }
   ],
   "origin": [

@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_fed_cross_marketplace_min_pct"
   ],
-  "title": "CROSS_ENROLLMENT: MarketplaceMinPct - ACA Marketplace Floor (138% FPL)",
-  "statement": "CROSS_ENROLLMENT: MarketplaceMinPct - ACA Marketplace Floor (138% FPL)",
+  "title": "Marketplace premium tax credit - lowest income (100% of the poverty line)",
+  "statement": "Marketplace premium tax credit - lowest income (100% of the poverty line)",
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "marketplaceMinPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -30,28 +31,50 @@
             {
               "fact": "marketplaceMinPct"
             },
-            138
+            100
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "26 U.S.C. Sec. 36B(c)(1)(A)(ii)",
+          "citation": "26 U.S.C. 36B(c)(1)(A)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm"
+          "url": "https://uscode.house.gov/us/usc/t26/s36B",
+          "locator": "Subsection (c)(1)(A)",
+          "quote": "The term “applicable taxpayer” means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.",
+          "quote_sha256": "45fa975d79b31677cc68a129eb4e84a3d29309f1837ffd3fa707fa6ae01f44f8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law starts the premium tax credit at 100 percent of poverty. 138 percent is the Medicaid expansion limit, which matters only where a jurisdiction expanded Medicaid."
       },
-      "title": "CROSS_ENROLLMENT: MarketplaceMinPct - ACA Marketplace Floor (138% FPL)",
-      "notes": "Federal ACA marketplace minimum income threshold constant: 138% FPL. Adults with percentOfFpl >= 138 in ACA expansion states are ineligible for Medicaid and may qualify for marketplace premium tax credits if also <= 400% FPL. Statutory anchor: 26 U.S.C. Sec. 36B(c)(1)(A)(ii) (minimum income for APTC). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statutory PTC lower bound is 100% FPL (36B(c)(1)(A)). Quote: \"The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm). Value left as loaded until Graham decides."
+      "title": "Marketplace premium tax credit - lowest income (100% of the poverty line)",
+      "notes": "Where Medicaid covers adults up to 138 percent, those adults use Medicaid and cannot get the credit. Workbook source file: cross-enrollment.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "100",
+      "on": "2026-06-01",
+      "facts": {
+        "marketplaceMinPct": 100
+      },
+      "expect": true
+    },
+    {
+      "name": "138",
+      "on": "2026-06-01",
+      "facts": {
+        "marketplaceMinPct": 138
+      },
+      "expect": false
     }
   ],
   "origin": [

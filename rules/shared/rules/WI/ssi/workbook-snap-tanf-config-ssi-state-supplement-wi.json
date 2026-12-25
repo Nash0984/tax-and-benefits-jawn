@@ -4,38 +4,73 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.wi"
   ],
-  "title": "Wisconsin ssi state supplement",
-  "statement": "Wisconsin ssi state supplement",
+  "title": "Wisconsin SSI State supplement, eligible individual, monthly",
+  "statement": "Wisconsin SSI State supplement, eligible individual, monthly",
   "program": "ssi",
   "jurisdiction": "WI",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-04-30"
       },
       "status": "active",
-      "value": 3000,
+      "value": 8378,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 26, column stateSupplementSSI (no citation in the source row)",
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-12",
           "role": "sets",
-          "url": "https://www.dhs.wisconsin.gov/ssi/benefits.htm"
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-12.pdf",
+          "locator": "Independent living",
+          "quote": "Eligible individual $83.78 **$92.16**",
+          "quote_sha256": "3da0928e77d7999abce81881886818c2bc18d1d81e0d6b8ea80316518512fe51",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $30 has no source. The agency paid $83.78 until April 2026 and pays $92.16 from May 1, 2026."
       },
-      "title": "Wisconsin ssi state supplement",
-      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $92.16 state payment, eligible individual, 2026. Quote: \"Eligible Individual | $994.00 | $92.16 | $1,086.16\" (https://www.dhs.wisconsin.gov/ssi/benefits.htm). Value left as loaded until Graham decides."
+      "title": "Wisconsin SSI State supplement, eligible individual, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-05-01"
+      },
+      "status": "active",
+      "value": 9216,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-12",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-12.pdf",
+          "locator": "Independent living",
+          "quote": "Eligible individual $83.78 **$92.16**",
+          "quote_sha256": "3da0928e77d7999abce81881886818c2bc18d1d81e0d6b8ea80316518512fe51",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $30 has no source. The agency paid $83.78 until April 2026 and pays $92.16 from May 1, 2026."
+      },
+      "title": "Wisconsin SSI State supplement, eligible individual, monthly",
+      "notes": "State payments do not get yearly cost of living increases. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

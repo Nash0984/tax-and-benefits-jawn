@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_need_standard.6.monthly.ut"
   ],
-  "title": "UT TANF need standard, household of 6 (monthly)",
-  "statement": "UT TANF need standard, household of 6 (monthly)",
+  "title": "UT TANF need standard (Standard Needs Budget), household of 6 (monthly)",
+  "statement": "UT TANF need standard (Standard Needs Budget), household of 6 (monthly)",
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 83100,
+      "value": 83400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 15, column needStandard (no citation in the source row)",
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
           "role": "sets",
-          "url": "https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html"
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "household size 6, Net Test (Test 2) SNB",
+          "quote": "|6 |1542 |834 |972 |",
+          "quote_sha256": "d7d0cea07070de5777b20d35e378b0444414f95ec9cb5cb8be94e16268ad71bd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "explains",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "heading",
+          "quote": "able Effective: October 1, 2022",
+          "quote_sha256": "c34cbafb462bac375653f79b5db3eeb8592f00adc661d5916bdf7f56781b5887",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-239(1)(b)",
+          "role": "explains",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "R986-200-239(1)(b)",
+          "quote": "\"Standard Needs Budget\" or \"SNB\" means the budget level determined by the Department based on a survey of basic living expenses.",
+          "quote_sha256": "6197acf9b7f2f995a7799d643ddfe9aa2dfe90644c5c0570c7578471374f3fbd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The need standard in Utah is the Standard Needs Budget, which is $834 a month for a household of 6. The December 6 note gave the maximum payment ($972) instead."
       },
-      "title": "UT TANF need standard, household of 6 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $972 (FEP maximum cash amount, 6 persons). Quote: \"Household Size | Gross Income | Maximum Cash Assistance Amount | 1 |$608 |$383.00 | 2 |$843 |$531.00 | 3 |$1050 |$662.00 | 4 |$1230 |$775.00 | 5 |$1400 |$882.00 | 6 |$1542 |$972.00 | 7 |$1615 |$1017.00 | 8 |$1690 |$1065.00\" (https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html). Value left as loaded until Graham decides."
+      "title": "UT TANF need standard (Standard Needs Budget), household of 6 (monthly)",
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

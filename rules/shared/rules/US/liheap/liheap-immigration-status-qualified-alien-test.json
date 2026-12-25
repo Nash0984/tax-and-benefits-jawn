@@ -1,0 +1,266 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.immigration-status.qualified-alien-test",
+  "title": "LIHEAP household benefits are open to citizens, nationals and qualified aliens",
+  "description": "HHS treats LIHEAP household benefits as a Federal public benefit, so an alien must be a qualified alien under 8 U.S.C. 1641 to receive them.",
+  "statement": "A person may receive LIHEAP household benefits if the person is a citizen or national, a qualified alien under 8 U.S.C. 1641(b), or a battered alien who counts as a qualified alien under 8 U.S.C. 1641(c).",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "battered_alien_with_approved_or_prima_facie_petition",
+      "unit": "bool"
+    },
+    {
+      "fact": "qualified_alien",
+      "unit": "bool"
+    },
+    {
+      "fact": "us_citizen_or_national",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-03-09"
+      },
+      "status": "draft",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "us_citizen_or_national"
+            },
+            {
+              "fact": "qualified_alien"
+            },
+            {
+              "fact": "battered_alien_with_approved_or_prima_facie_petition"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1611(a)",
+          "locator": "8 U.S.C. 1611(a)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1611/",
+          "role": "sets",
+          "quote": "Notwithstanding any other provision of law and except as provided in subsection (b), an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit (as defined in subsection (c)).",
+          "quote_sha256": "9285c98624ee85cbd9e0c08ec7f562c2c16291eb7a4588ea1d1f12d350504522",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "31c5aa2f7b3ed81cb108e148e01776739d27b7ec0a80b48fa3ddf4a6d5caf94b"
+        },
+        {
+          "citation": "63 FR 41658",
+          "locator": "List of HHS programs that provide Federal public benefits",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+          "role": "implements",
+          "quote": "Low Income Home Energy Assistance Program (LIHEAP)",
+          "quote_sha256": "7518970667fe93dc3933da2a97fe6f4a9b80c9abb35fa141c06c0ce7831fc0a4",
+          "document_type": "notice",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "c81abfa3d605279162af4d57c56522f490a71cb66c7917640af7d450e35748ad",
+          "role_note": "The HHS notice names LIHEAP among the programs that provide Federal public benefits, so the qualified alien test of 8 U.S.C. 1611(a) applies to it."
+        },
+        {
+          "citation": "63 FR 41658",
+          "locator": "Dates section",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+          "role": "changes",
+          "quote": "DATES: Effective Date: This notice is effective on August 4, 1998.",
+          "quote_sha256": "bb705ebf8e383b57c1cb4e84cab62fc3ff9a3c733a776ddafbfeb2bc85cbcddd",
+          "document_type": "notice",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "c81abfa3d605279162af4d57c56522f490a71cb66c7917640af7d450e35748ad",
+          "role_note": "Date from which HHS treats LIHEAP as a Federal public benefit. Not the start of this version."
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)",
+          "locator": "8 U.S.C. 1641(b), introductory text",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "For purposes of this chapter, the term “qualified alien” means an alien who, at the time the alien applies for, receives, or attempts to receive a Federal public benefit, is",
+          "quote_sha256": "d360a723a6ee5e92a1e078cbc28ef81ee2ad57ed42b98eca51076ea57989d24c",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(1)",
+          "locator": "8 U.S.C. 1641(b)(1)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+          "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(2)",
+          "locator": "8 U.S.C. 1641(b)(2)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien who is granted asylum under section 208 of such Act [8 U.S.C. 1158],",
+          "quote_sha256": "7e7c028b31fcd6d3b8b0c22cd1ac7f528694534666c7b3bd672658ff1e7ce1c8",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(3)",
+          "locator": "8 U.S.C. 1641(b)(3)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "a refugee who is admitted to the United States under section 207 of such Act [8 U.S.C. 1157],",
+          "quote_sha256": "57b22bb73c8c2accd07a04e7017f8f9c06767da068fc85ca52e2d0f362a4d7f2",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(4)",
+          "locator": "8 U.S.C. 1641(b)(4)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+          "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(5)",
+          "locator": "8 U.S.C. 1641(b)(5), first part",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien whose deportation is being withheld under section 243(h) of such Act [8 U.S.C. 1253] (as in effect immediately before the effective date of section 307 of division C of Public Law",
+          "quote_sha256": "e8e3e6a22858c7fc02365ab3d1fe22178fb19658f97b473aeb0ea66c373873c0",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(6)",
+          "locator": "8 U.S.C. 1641(b)(6)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [8 U.S.C. 1153(a)(7)] as in effect prior to April 1, 1980,",
+          "quote_sha256": "01946e9e6459ad677e8a31f0aa4005e7e155c49a255b38eb646f69605ecd3312",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(7)",
+          "locator": "8 U.S.C. 1641(b)(7)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or",
+          "quote_sha256": "3330e6ade1c8f55231c021dbb61bf030d743b17855d2351ca4e9d4499d2fe2b7",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(8)",
+          "locator": "8 U.S.C. 1641(b)(8)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "0c616e704d003a6f445c2ec77484652519aba332143a03a9027890f15542c504",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
+        },
+        {
+          "citation": "8 U.S.C. 1641, source credit",
+          "locator": "Source credit, last amendment",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "changes",
+          "quote": "Pub. L. 118-42, div. G, title II, § 209(f)(3) , Mar. 9, 2024",
+          "quote_sha256": "ce06b0cd192368cf3a151876fd57d2f0b19b2fa1bb0430f6e9ca386286366adb",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8",
+          "role_note": "The last amendment named in the source credit. It sets the start of this version; earlier wording is not recorded."
+        },
+        {
+          "citation": "8 U.S.C. 1641(c)(1)(B)",
+          "locator": "8 U.S.C. 1641(c)(1)(B)",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "sets",
+          "quote": "has been approved or has a petition pending which sets forth a prima facie case for",
+          "quote_sha256": "b375285790d9b79bc1e5d973c23da6b6ce10fd15c01309b13106ad492b223f61",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8",
+          "role_note": "A battered alien or the child or parent of one counts as a qualified alien once the petition is approved or pending with a prima facie case."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Sonnet 5.5 (AI draft)",
+        "at": "2026-12-11",
+        "reason": "Federal immigration-status rule for LIHEAP, from the Applied Policy Systems benefits-by-immigration-status crosswalk (program liheap), drafted from 8 U.S.C. 1611 and 1641 and the HHS notice at 63 FR 41658.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
+        }
+      },
+      "notes": "HHS identified LIHEAP as a Federal public benefit in a notice effective 1998-08-04, which applies 8 U.S.C. 1611(a) to it. This version starts 2024-03-09, the last amendment named in the source credit of 8 U.S.C. 1641, because the quoted text of section 1641 reached its current form then; earlier wording is not recorded. The notice says that benefits not provided to an individual, household or family unit, such as weatherization of multi-unit buildings, are not Federal public benefits; this rule covers the household benefits only. 8 U.S.C. 1611(b) lists exceptions that this rule does not model. The qualified_alien fact is the 8 U.S.C. 1641(b) list; battered aliens under 1641(c) are a separate input. Texts read from uscode.house.gov (current through Public Law 119-154, 2026-12-02) and govinfo.gov."
+    }
+  ],
+  "tests": [
+    {
+      "name": "citizen",
+      "on": "2026-12-11",
+      "facts": {
+        "battered_alien_with_approved_or_prima_facie_petition": false,
+        "qualified_alien": false,
+        "us_citizen_or_national": true
+      },
+      "expect": true
+    },
+    {
+      "name": "qualified alien",
+      "on": "2026-12-11",
+      "facts": {
+        "battered_alien_with_approved_or_prima_facie_petition": false,
+        "qualified_alien": true,
+        "us_citizen_or_national": false
+      },
+      "expect": true
+    },
+    {
+      "name": "alien who is not qualified",
+      "on": "2026-12-11",
+      "facts": {
+        "battered_alien_with_approved_or_prima_facie_petition": false,
+        "qualified_alien": false,
+        "us_citizen_or_national": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/apsllccode",
+      "commit": "131992c",
+      "path": "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/crosswalk.json",
+      "locator": "program liheap"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": false,
+      "value": true,
       "legal_basis": [
         {
-          "citation": "HRS Sec. 235-55.85",
+          "citation": "Hawaii Department of Taxation, Earned Income Tax Credit Report, Tax Year 2024 (Act 114, SLH 2022)",
           "role": "sets",
-          "url": "https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf"
+          "url": "https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf",
+          "locator": "Introduction",
+          "quote": "Act 114, SLH 2022, made the state EITC refundable and permanent starting in tax year 2023.",
+          "quote_sha256": "6bc02297a0550da7d56c218b1b0a8726641a538b826a0ff57f0a19a6a6e98116",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit was nonrefundable only through tax year 2022. Act 114 of 2022 made it refundable from tax year 2023."
       },
       "title": "HI EITC TY2025: isRefundable",
-      "notes": "notes: Hawaii: 20% of federal EITC, nonrefundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: Refundable. Quote: \"Act 114, SLH 2022, made the state EITC refundable and permanent starting in tax year 2023.\" (https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.sd_tanf_income_gross"
   ],
-  "title": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size per S.D. Admin. R. 67:46:01.",
-  "statement": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size per S.D. Admin. R. 67:46:01.",
+  "title": "South Dakota TANF: countable income must be below the payment standard for the household size (ARSD 67:10:05:02).",
+  "statement": "South Dakota TANF: countable income must be below the payment standard for the household size (ARSD 67:10:05:02).",
   "program": "tanf",
   "jurisdiction": "SD",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_sd_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,10 +40,10 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
                       "fact": "tanfPaymentStandard"
@@ -59,25 +60,67 @@
       },
       "legal_basis": [
         {
-          "citation": "S.D. Admin. R. 67:46:01; 45 CFR 260.30",
+          "citation": "ARSD 67:10:05:02 (effective August 4, 2025)",
           "role": "sets",
-          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05",
-          "quote": "(1) Add the countable earned and unearned income and other benefits available to or received by the assistance unit, except the deductions allowed in Sec. 67:10:03:04 ; (2) Subtract the sum from the applicable payment standard contained in Sec. 67:10:05:03 or 67:10:05:05",
-          "quote_sha256": "9f8451129b96691b55d454f336f71e90d7cbdeec66304399a0a61939bf5eed70"
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05:02",
+          "locator": "Subdivisions (1) and (2)",
+          "quote": "(1) Add the countable earned and unearned income and other benefits available to or received by the assistance unit, except the deductions allowed in § 67:10:03:04;\n\n (2) Subtract the sum from the applicable payment standard contained in § 67:10:05:03 or 67:10:05:05; and",
+          "quote_sha256": "3aaee6e5333ccf66fc4c9a2a9a236f6b508edc42da1075eb215c011758e722fe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:03:05",
+          "role": "explains",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05",
+          "locator": "Whole rule",
+          "quote": "each employed member of the assistance unit whose earned income is considered when determining the assistance grant is allowed a standard earned income deduction of $90 plus 20 percent of the individual's remaining gross earned income.",
+          "quote_sha256": "ac4a091ccdc22f380f9a52aadd6f267d6f3abf43f7ceefc1a41ea2d269694045",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Dakota has no gross income test. The grant is the payment standard minus countable income after the earned income deduction. The cited chapter 67:46:01 is not the TANF chapter."
       },
-      "title": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size per S.D. Admin. R. 67:46:01.",
-      "notes": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size per S.D. Admin. R. 67:46:01. Decides: tanf_sd_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "South Dakota TANF: countable income must be below the payment standard for the household size (ARSD 67:10:05:02).",
+      "notes": "No payment is made when the grant would be under $10. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income one cent under the standard, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 79999,
+        "tanfPaymentStandard": 80000,
+        "tanf_sd_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income one cent under the standard, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 79999,
+        "tanfPaymentStandard": 80000,
+        "tanf_sd_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Countable income equal to the standard, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 80000,
+        "tanfPaymentStandard": 80000,
+        "tanf_sd_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

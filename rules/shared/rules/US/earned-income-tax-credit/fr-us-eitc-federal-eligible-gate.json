@@ -1,0 +1,156 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-eitc-federal-eligible-gate",
+  "former_ids": [
+    "fr_us_eitc_federal_eligible_gate"
+  ],
+  "title": "EITC Federal Eligible Determination Gate (26 U.S.C. § 32)",
+  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI at or below phaseout, a valid SSN, and investment income within the statutory limit.",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "eitc_agi_phaseout_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "investment_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "earned_income"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "adjusted_gross_income"
+                },
+                {
+                  "fact": "eitc_agi_phaseout_cents"
+                }
+              ]
+            },
+            {
+              "fact": "has_valid_ssn"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investment_income"
+                },
+                {
+                  "ref": "register.eitc-investment-cap-cents.default.us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 32; 26 CFR § 1.32-2",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported fr_us_eitc_federal_eligible_gate from Nash0984/JAWNmono1; replaced its fixed TY2024 investment limit with the existing dated TY2025-TY2026 parameter, independently checked against IRS EITC tables."
+      },
+      "notes": "Source assertion used a fixed $11,600 investment limit and an October 2025 start. IRS tables instead specify $11,950 for TY2025 and $12,200 for TY2026. Other eligibility conditions in this imported gate remain under review; these passing component tests do not verify a complete EITC determination."
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_eitc_federal_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Investment income above the TY2026 limit fails the imported gate",
+      "on": "2026-03-01",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income": 1220001
+      },
+      "expect": false
+    },
+    {
+      "name": "$12,000 investment income fails on the last day of TY2025",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income": 1200000
+      },
+      "expect": false
+    },
+    {
+      "name": "$12,000 investment income passes the investment condition on the first day of TY2026",
+      "on": "2026-01-01",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income": 1200000
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_eitc_federal_eligible_gate"
+    }
+  ]
+}

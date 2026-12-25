@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_mi_ccdf_150fpl"
   ],
-  "title": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
-  "statement": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
+  "title": "MI Child Development and Care Scholarship (CCDF) Income Test at Application - 200% FPL (RFT 270)",
+  "statement": "MI Child Development and Care Scholarship (CCDF) Income Test at Application - 200% FPL (RFT 270)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                150,
+                200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich. Admin. Code R400.5001; MCL Sec. 722.11a; Michigan CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "MiLEAP, Licensed Provider Accepting Children with CDC Scholarship",
           "role": "sets",
-          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf"
+          "url": "https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/providers/licensed-provider-accepting-cdc-scholarship",
+          "locator": "opening paragraph",
+          "quote": "The CDC Scholarship is available to families who apply and meet eligibility requirements. Families can make up to 200% of the FPL.",
+          "quote_sha256": "a399d9b605530d20ad90c0ed8bd9039384bc6277af38f71ee258e373acb05f0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFB 2022-005",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/RF/Public/RFB/2022-005.pdf",
+          "locator": "page 1",
+          "quote": "The program entry limit was increased from 185 percent of FPL to 200 percent of FPL.",
+          "quote_sha256": "d16cfc039046f406301fcd0cd4191659e0be89a3e9a544fa616056ffd7d60ec9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 270 (RFB 2026-009, 10-1-2026)",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf",
+          "locator": "page 1, Income Eligibility",
+          "quote": "To be income eligible for the CDC program at application, a family's gross monthly income must not exceed the maximum monthly gross income limit by family size associated with the column labeled",
+          "quote_sha256": "2e6dd0f37df9a7398dce4c46b1753119d7c8b7ba70051e6e2f279ee4adaf7dd6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 150% of the poverty level. Michigan’s entry limit has been 200% since July 2022."
       },
-      "title": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
-      "notes": "Michigan Great Start Scholarship (CCDF): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Michigan uses 150% FPL. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. Activity requirement: employment, job search, school, or training (MCL Sec. 722.11a(2)). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL entry ($5,500/month for 4 = 200% of the 2026 HHS guideline). Quote: \"CDC INCOME ELIGIBILITY SCALE: EFFECTIVE JANUARY 13, 2026 ... Family Size ... Maximum Monthly Gross Income ... Entry ... Exit ... 4 $2,750 $5,500\" (https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf). Value left as loaded until Graham decides."
+      "title": "MI Child Development and Care Scholarship (CCDF) Income Test at Application - 200% FPL (RFT 270)",
+      "notes": "Entry limit. RFT 270 prints it in dollars: $5,500 a month for a family of 4 is 200% of the 2026 guideline. A higher exit limit applies after approval. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 200% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 200% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

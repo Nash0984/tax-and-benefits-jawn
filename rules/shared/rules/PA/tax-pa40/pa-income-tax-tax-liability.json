@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.income-tax.tax-liability",
+  "title": "Pennsylvania Personal Income Tax Liability (PA-40)",
+  "statement": "Computes Pennsylvania personal income tax liability in whole cents as 3.07% of PA taxable income.",
+  "program": "tax-pa40",
+  "agency": "Pennsylvania Department of Revenue",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "pa_taxable_income_cents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "pa_taxable_income_cents"
+          },
+          "rate": {
+            "ref": "pa.income-tax.flat-rate"
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "72 P.S. § 7302; 72 P.S. § 7303",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Added PA-40 personal income tax computation rule."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "$50,000 PA taxable income owes $1,535.00",
+      "on": "2025-06-15",
+      "facts": {
+        "pa_taxable_income_cents": 5000000
+      },
+      "expect": 153500
+    },
+    {
+      "name": "$0 PA taxable income owes $0",
+      "on": "2025-06-15",
+      "facts": {
+        "pa_taxable_income_cents": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "pa.income_tax.flat_rate"
+    }
+  ]
+}

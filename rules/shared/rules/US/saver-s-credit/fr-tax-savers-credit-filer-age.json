@@ -9,12 +9,13 @@
   "program": "saver-s-credit",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "filerAge",
-      "unit": "see facts.json"
+      "fact": "filer_age",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "filerAge"
+              "fact": "filer_age"
             },
             18
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

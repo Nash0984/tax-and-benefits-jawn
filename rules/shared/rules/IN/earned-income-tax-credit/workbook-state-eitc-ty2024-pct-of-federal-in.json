@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2024-12-31"
       },
       "status": "active",
-      "value": 9,
+      "value": 10,
       "legal_basis": [
         {
-          "citation": "IC 6-3.1-21",
+          "citation": "Indiana DOR, Income Tax Information Bulletin #92",
           "role": "sets",
-          "url": "https://forms.in.gov/Download.aspx?id=16379"
+          "url": "https://www.in.gov/dor/files/ib92.pdf",
+          "locator": "Summary of Changes",
+          "quote": "the Indiana earned income tax credit is now 10% of the federal earned income tax credit as of January 1, 2023.",
+          "quote_sha256": "26a5eab1e0f82933bca1feac86cf7c8dd6c25667f1eb29a09b7efca189db8580",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "9 percent was the rate before 2023. Indiana has used 10 percent since January 1, 2023."
       },
       "title": "IN EITC TY2024 (% of federal)",
-      "notes": "Workbook source file: regulatory.ts. Proof task, 2026-12-06: the source differs. Source: 10%. Quote: \"Your 2024 EIC will be your federal EIC multiplied by 10%.\" (https://forms.in.gov/Download.aspx?id=16379). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

@@ -1,0 +1,56 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.income-tax.filing-requirements",
+  "former_ids": [
+    "federal.income_tax.filing_requirements.2025"
+  ],
+  "title": "Federal Income Tax Gross Income Filing Thresholds (TY2025)",
+  "statement": "Minimum gross income thresholds by filing status and age requiring a federal individual income tax return for tax year 2025.",
+  "program": "policy-parameters",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "single_under65": 15750,
+        "single_65plus": 17750,
+        "hoh_under65": 23625,
+        "hoh_65plus": 25625,
+        "mfj_both_under65": 31500,
+        "mfj_one_65plus": 33100,
+        "mfj_both_65plus": 34700,
+        "qss_under65": 31500,
+        "qss_65plus": 33100,
+        "mfs_spouse_itemizes": 5
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Publication 501 (2025), Table 1, 2025 Filing Requirements Chart for Most Taxpayers",
+          "role": "sets",
+          "url": "https://www.irs.gov/publications/p501#en_US_2025_publink1000270109"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported IRS Publication 501 TY2025 filing requirements from Nash0984/jawnarch."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "federal.income_tax.filing_requirements.2025"
+    }
+  ]
+}

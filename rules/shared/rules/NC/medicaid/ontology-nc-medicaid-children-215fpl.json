@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.nc_medicaid_children_215fpl"
   ],
-  "title": "North Carolina Medicaid covers children under 19 at up to 215% of the Federal Poverty Level.",
-  "statement": "North Carolina Medicaid covers children under 19 at up to 215% of the Federal Poverty Level.",
+  "title": "North Carolina Medicaid covers children under 19 at up to 211% of the Federal Poverty Level.",
+  "statement": "North Carolina Medicaid covers children under 19 at up to 211% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_nc_children_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,9 +62,9 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            215
+                            211
                           ]
                         }
                       ]
@@ -89,22 +90,61 @@
       },
       "legal_basis": [
         {
-          "citation": "NCGS Sec. 108A-54; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "N.C. Gen. Stat. 108A-54.3A(3)",
           "role": "sets",
-          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-54.3A.html"
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-54.3A.html",
+          "locator": "Subdivision (3)",
+          "quote": "Children through the age of 18 with family incomes equal to or less than two hundred eleven percent (211%) of the federal poverty guidelines.",
+          "quote_sha256": "142b8fe1c7b9a9900579cbad2ed575d6be80f113052cbd68e75b81f1077dd803",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 215 percent. State law sets 211 percent for children through age 18."
       },
-      "title": "North Carolina Medicaid covers children under 19 at up to 215% of the Federal Poverty Level.",
-      "notes": "North Carolina Medicaid covers children under 19 at up to 215% of the Federal Poverty Level. Decides: medicaid_nc_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 211% (216% with 5% disregard). Quote: \"(3) Children through the age of 18 with family incomes equal to or less than two hundred eleven percent (211%) of the federal poverty guidelines.\" (https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-54.3A.html). Value left as loaded until Graham decides."
+      "title": "North Carolina Medicaid covers children under 19 at up to 211% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (216 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 211 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "magi_income": 211000,
+        "medicaid_nc_children_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 211 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "magi_income": 211000,
+        "medicaid_nc_children_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 211 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "age": 10,
+        "magi_income": 211001,
+        "medicaid_nc_children_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

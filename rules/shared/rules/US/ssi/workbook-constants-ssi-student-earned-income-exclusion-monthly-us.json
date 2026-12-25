@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.constants.ssi_student_earned_income_exclusion_monthly.us"
   ],
-  "title": "SSI student earned income exclusion, monthly limit, 2026 ($2,410)",
-  "statement": "SSI student earned income exclusion, monthly limit, 2026 ($2,410)",
+  "title": "SSI student earned income exclusion, monthly limit",
+  "statement": "SSI student earned income exclusion, monthly limit",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "json",
   "period": "month",
   "versions": [
@@ -30,7 +31,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -40,7 +40,7 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "SSI student earned income exclusion, monthly limit, 2024 ($2,290)",
-      "notes": "Version for 2024: $2,290. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $2,290. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
@@ -59,7 +59,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -69,11 +68,12 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "SSI student earned income exclusion, monthly limit, 2025 ($2,350)",
-      "notes": "Version for 2025: $2,350. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "notes": "Version for 2025: $2,350. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 2410,
@@ -87,17 +87,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
       },
-      "title": "SSI student earned income exclusion, monthly limit, 2026 ($2,410)",
-      "notes": "Version for 2026: $2,410. The workbook row (official yearly figures 2026-12-06) had 2350, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350 for 2025; $2,410 per month from January 2026. Quote: \"| For Year | Monthly Exclusion | Maximum exclusion for calendar year | | 2026 | $2,410 | $9,730 | | 2025 | $2,350 | $9,460 |\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "title": "SSI student earned income exclusion, monthly limit",
+      "notes": "Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 2500,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Act will be $2,500 per month in 2027, but not more than $10,080 for all of 2027.",
+          "quote_sha256": "6f8e24b03a8a62a33915b10e49d37c847bb88a06a2a6ad04c84101b804abb9c3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
+      },
+      "title": "SSI student earned income exclusion, monthly limit",
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

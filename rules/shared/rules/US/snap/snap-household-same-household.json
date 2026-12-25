@@ -1,0 +1,338 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.household.same-household",
+  "title": "Two people who live together are in the same SNAP household (7 CFR 273.1(a)-(b)(1))",
+  "description": "Whether two people who share a home must be one SNAP household, because they buy and cook food together or because the rule requires it.",
+  "statement": "Two people who live together are in the same SNAP household when they customarily buy food and make meals together, or, even if they do not, when they are spouses, when one is under 22 and the other is their natural, adoptive or step parent, or when one is a child under 18 (not a foster child) under the parental control of the other, who is not their parent. The app applies this to every pair and joins the pairs, so a household holds everyone linked to the applicant.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "living_together",
+      "unit": "bool"
+    },
+    {
+      "fact": "purchase_prepare_food_together",
+      "unit": "bool"
+    },
+    {
+      "fact": "spouses",
+      "unit": "bool"
+    },
+    {
+      "fact": "older_is_natural_adoptive_or_step_parent",
+      "unit": "bool"
+    },
+    {
+      "fact": "younger_age",
+      "unit": "count"
+    },
+    {
+      "fact": "younger_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "younger_under_parental_control_of_older",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2019-06-14"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "living_together"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "purchase_prepare_food_together"
+                },
+                {
+                  "fact": "spouses"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "older_is_natural_adoptive_or_step_parent"
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "younger_age"
+                        },
+                        {
+                          "ref": "snap.hh.combine-under-age-with-parent"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "older_is_natural_adoptive_or_step_parent"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "younger_is_foster_child"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "younger_under_parental_control_of_older"
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "younger_age"
+                        },
+                        {
+                          "ref": "snap.hh.parental-control-child-age-under"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.1(a)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.1",
+          "locator": "273.1(a)(3)",
+          "quote": "A group of individuals who live together and customarily purchase food and prepare meals together for home consumption.",
+          "quote_sha256": "b1f8f11e7c1dbc26380227a4dab9544b1183a38454066c9e94a1f384cbaeb691",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.1(b)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.1",
+          "locator": "273.1(b)(1)",
+          "quote": "The following individuals who live with others must be considered as customarily purchasing food and preparing meals with the others, even if they do not do so, and thus must be included in the same household, unless otherwise specified.",
+          "quote_sha256": "ba93f359203eff1bd4dd059fbcc51450ed4473e4bbfe4612a5d1c83bb4d0029c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.1(b)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.1",
+          "locator": "273.1(b)(1)(i)",
+          "quote": "Spouses;",
+          "quote_sha256": "d97116f4c00d418f775a24f28b5044095322a96d583a2ad3769b7f87348288f4",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.1(b)(1)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.1",
+          "locator": "273.1(b)(1)(ii)",
+          "quote": "A person under 22 years of age who is living with his or her natural or adoptive parent(s) or step-parent(s); and",
+          "quote_sha256": "5fbceb97db16023668d6505e250014f25fc30c9a2c1cd919ff7f026b93081fbf",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 273.1(b)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.1",
+          "locator": "273.1(b)(1)(iii)",
+          "quote": "A child (other than a foster child) under 18 years of age who lives with and is under the parental control of a household member other than his or her parent. A child must be considered to be under parental control for purposes of this provision if he or she is financially or otherwise dependent on a member of the household, unless State law defines such a person as an adult.",
+          "quote_sha256": "f994257278d9570cd30bf514319097be19e75b4da035c97992e19d73d23be1e4",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the Policy Navigator household split into the shared rules repo (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "39afd7474e9459ed4756416c55c3c2dbb77aa29c699da34a5a8aa1875b3c9570"
+        }
+      },
+      "notes": "Starts on 2019-06-14, the last amendment of 7 CFR 273.1 in the eCFR history; the quoted paragraphs read the same from that day. \"Unless otherwise specified\" covers the exceptions in 273.1(b)(2) to (b)(7), such as the elderly and disabled separate household, boarders, foster care and ineligible members; those are separate rules. The Navigator's split (units.py) joins spouses, children under 22 with a parent, and people who buy and cook together; it does not yet join a child under 18 under the parental control of another adult, which this rule adds."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Two adult roommates who buy and cook food separately",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 30,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Two adult roommates who buy and cook food together",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": true,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 30,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Spouses who buy food separately are still one household",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": true,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 30,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": true
+    },
+    {
+      "name": "An 8-year-old living with a parent",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": true,
+        "younger_age": 8,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A 21-year-old living with a parent who buys food separately",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": true,
+        "younger_age": 21,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A 22-year-old living with a parent who buys food separately",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": true,
+        "younger_age": 22,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A 15-year-old grandchild under the grandparent's parental control",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 15,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": true
+      },
+      "expect": true
+    },
+    {
+      "name": "An 18-year-old grandchild who buys food separately",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 18,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 10-year-old foster child who buys food separately",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": true,
+        "purchase_prepare_food_together": false,
+        "spouses": false,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 10,
+        "younger_is_foster_child": true,
+        "younger_under_parental_control_of_older": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Spouses who do not live together",
+      "on": "2026-12-31",
+      "facts": {
+        "living_together": false,
+        "purchase_prepare_food_together": false,
+        "spouses": true,
+        "older_is_natural_adoptive_or_step_parent": false,
+        "younger_age": 30,
+        "younger_is_foster_child": false,
+        "younger_under_parental_control_of_older": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "commit": "e07684b49b2d7fef56d4e237a5137d34e70ec95c",
+      "path": "src/policy_system/units.py",
+      "locator": "partition_household_units, 1. SNAP Unit (lines 93-132)"
+    }
+  ]
+}

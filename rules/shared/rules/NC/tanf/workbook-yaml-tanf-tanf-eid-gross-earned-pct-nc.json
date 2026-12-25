@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,24 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 28,
+      "value": 27.5,
       "legal_basis": [
         {
-          "citation": "10A NCAC 71W .0408; 45 CFR Sec. 260.30",
-          "role": "sets"
+          "citation": "North Carolina TANF State Plan, FFY 2026 to FFY 2028",
+          "role": "sets",
+          "url": "https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment=",
+          "locator": "Payment calculation, item 6",
+          "quote": "For earned income, percentages are subtracted from the total monthly gross income as follows: 27.5% of gross earned income is excluded.",
+          "quote_sha256": "d1ac6fa8246246aaab2f5a148699f98162f457f9d8ab8c5573f366acec83d09b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 28 is a rounded figure. The plan excludes 27.5 percent of gross earned income."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: North Carolina Work First TANF State Plan; WRD 2023 Table II.A.1 - 27.5% (rounded to 28 for integer constraint). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"For earned income, percentages are subtracted from the total monthly gross income as follows: 27.5% of gross earned income is excluded.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Taken off gross earned income before the need standard test."
     }
   ],
   "origin": [

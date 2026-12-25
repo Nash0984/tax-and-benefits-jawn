@@ -4,25 +4,26 @@
   "former_ids": [
     "fr_phl_uesf_income_175fpl"
   ],
-  "title": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
-  "statement": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
+  "title": "PHL UESF utility grant - income test: 150% FPL for PECO, 300% FPL for water",
+  "statement": "PHL UESF utility grant - income test: 150% FPL for PECO, 300% FPL for water",
   "program": "philadelphia-utility-emergency-services-fund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fplMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "utility_provider",
+      "unit": "code"
     },
     {
-      "fact": "grossMonthlyIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "receivesSnapTanfSsi",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,26 +37,74 @@
           "op": "or",
           "args": [
             {
-              "fact": "receivesSnapTanfSsi"
-            },
-            {
-              "op": "le",
+              "op": "and",
               "args": [
                 {
-                  "op": "mul",
+                  "op": "eq",
                   "args": [
-                    100,
                     {
-                      "fact": "grossMonthlyIncomeCents"
-                    }
+                      "fact": "utility_provider"
+                    },
+                    "PECO"
                   ]
                 },
                 {
-                  "op": "mul",
+                  "op": "le",
                   "args": [
-                    175,
                     {
-                      "fact": "fplMonthlyCents"
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        150,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "utility_provider"
+                    },
+                    "PWD"
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        300,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -66,22 +115,58 @@
       },
       "legal_basis": [
         {
-          "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
+          "citation": "UESF, Utility Grant Program",
           "role": "sets",
-          "url": "https://uesfacts.org/our-programs/utility-grant-program/"
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/",
+          "locator": "Eligibility",
+          "quote": "To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.",
+          "quote_sha256": "801a23be7a1899e97d3786d330f50281f9b8cfb199aa2021616b3f8477416db2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "UESF does not use 175 percent of poverty or automatic eligibility through SNAP, TANF or SSI. Its page sets 150 percent for PECO help and 300 percent for water help."
       },
-      "title": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
-      "notes": "Utility Emergency Services Fund (UESF): household is income-eligible if gross monthly income does not exceed 175% of the federal poverty level, OR if the household is categorically eligible via receipt of SNAP, TANF, or SSI (receivesSnapTanfSsi = true). Z3 disjunction: (or receivesSnapTanfSsi (<= (* 100 grossMonthlyIncomeCents) (* 175 fplMonthlyCents))). Cross-multiplication form (ADR-006) used for the income branch. UESF is administered under the PECO/PGW/PURA operating agreement; 52 Pa. Code Sec. 56.1 governs the utility shutoff protections underpinning the program. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for PECO grants, 300% FPL for PWD grants; no SNAP/TANF/SSI categorical path stated. Quote: \"To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.\" (https://uesfacts.org/our-programs/utility-grant-program/). Value left as loaded until Graham decides."
+      "title": "PHL UESF utility grant - income test: 150% FPL for PECO, 300% FPL for water",
+      "notes": "UESF is the nonprofit that runs the grant; its own page is the source. PECO is the electric and gas company, PWD the city water department. Workbook source file: phl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "PECO at 150 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 150000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "PECO one dollar over 150 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 150100,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    },
+    {
+      "name": "water at 300 percent",
+      "on": "2026-06-01",
+      "facts": {
+        "utility_provider": "PWD",
+        "gross_monthly_income": 300000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
     }
   ],
   "origin": [

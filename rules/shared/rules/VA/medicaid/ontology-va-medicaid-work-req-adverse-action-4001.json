@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-medicaid-work-req-adverse-action-4001",
+  "title": "When Virginia may deny or end Medicaid for work-rule noncompliance",
+  "statement": "Virginia may not deny or end Medicaid coverage solely for community engagement noncompliance through June 30, 2027. For applications or renewals initiated after that hold-harmless period, coverage may be denied or ended when the member does not meet the work requirement.",
+  "program": "medicaid",
+  "jurisdiction": "VA",
+  "kind": "permission",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "Office of Governor Abigail Spanberger, Governor Announces Action to Protect Medicaid Coverage for Virginians (Nov. 25, 2026)",
+          "role": "implements",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/november-releases/name-1130208-en.html",
+          "quote": "By electing to participate in a six-month federal \u201chold harmless\u201d period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "For applications submitted and renewals initiated after the hold harmless period ends in the state, the state must deny or terminate eligibility (as applicable) when an applicable individual is determined ineligible for Medicaid because the individual has not met the community engagement requirement."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-22",
+        "reason": "Recorded Virginia's explicit election and June 30, 2027 end date separately from its January 1 work-requirement start."
+      },
+      "notes": "This permission rule answers whether coverage may be denied or ended solely for work-requirement noncompliance. It does not delay the separate requirement-compliance rule. Evaluate on the application or renewal initiation date. CMS SMD 26-006 requires CMS approval of a state mitigation plan before implementation; this record captures Virginia's announced election and period, not a separate CMS approval finding."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "ref": "ontology.va-medicaid-work-req-4001"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Office of Governor Abigail Spanberger, Governor Announces Action to Protect Medicaid Coverage for Virginians (Nov. 25, 2026)",
+          "role": "implements",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/november-releases/name-1130208-en.html",
+          "quote": "By electing to participate in a six-month federal \u201chold harmless\u201d period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "For applications submitted and renewals initiated after the hold harmless period ends in the state, the state must deny or terminate eligibility (as applicable) when an applicable individual is determined ineligible for Medicaid because the individual has not met the community engagement requirement."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-22",
+        "reason": "Applied CMS's post-period adverse-action rule after Virginia's elected period ends."
+      },
+      "notes": "A true result means work-rule noncompliance may support denial or termination for an application or renewal initiated on this date. Other eligibility requirements and required notice procedures still apply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia cannot end coverage for work noncompliance on the requirement start date",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Virginia cannot end coverage for work noncompliance on the hold-harmless end date",
+      "on": "2027-06-30",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Virginia may end coverage for work noncompliance after the hold-harmless period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Virginia may not end coverage for work compliance after the hold-harmless period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Virginia may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Office of Governor Abigail Spanberger",
+      "path": "https://www.governor.virginia.gov/newsroom/news-releases/2026/november-releases/name-1130208-en.html",
+      "locator": "Nov. 25, 2026 press release"
+    }
+  ]
+}

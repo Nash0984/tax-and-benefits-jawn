@@ -1,24 +1,22 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.income.children",
-  "former_ids": [
-    "chip.qc.renewal.income.children"
-  ],
   "title": "Alabama ALL Kids published income screen",
   "statement": "Alabama ALL Kids published income screen",
   "program": "chip",
   "jurisdiction": "AL",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "monthly_income_dollars",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -87,7 +85,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },
@@ -98,6 +95,44 @@
       },
       "title": "Alabama ALL Kids published income screen",
       "notes": "Uses the separate CHIP income band for listed family sizes. Income alone cannot determine Medicaid or CHIP eligibility or routing."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of four at the Medicaid ceiling is outside the separate ALL Kids band",
+      "on": "2026-02-01",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 4015
+      },
+      "expect": false
+    },
+    {
+      "name": "Family of four one dollar above Medicaid enters the ALL Kids income band",
+      "on": "2026-02-01",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 4016
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of four at the ALL Kids ceiling passes",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 8718
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of four above the ALL Kids ceiling fails",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 8719
+      },
+      "expect": false
     }
   ],
   "origin": [

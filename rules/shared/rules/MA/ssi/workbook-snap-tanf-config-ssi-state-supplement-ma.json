@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.ma"
   ],
-  "title": "Massachusetts ssi state supplement",
-  "statement": "Massachusetts ssi state supplement",
+  "title": "Massachusetts SSI State supplement, aged individual, full cost of living",
+  "statement": "Massachusetts SSI State supplement, aged individual, full cost of living",
   "program": "ssi",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 17400,
+      "value": 12882,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 21, column stateSupplementSSI (no citation in the source row)",
+          "citation": "Massachusetts State Supplement, calendar year 2026 payment levels",
           "role": "sets",
-          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download"
+          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download",
+          "locator": "SLA A, full cost of living",
+          "quote": "$994.00 **$128.82** $1,122.82",
+          "quote_sha256": "dafad520b5d62351ffc7372e7f7350f8c30c42b7233429b135c0dea2d9a64d96",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts State Supplement, calendar year 2027 payment levels",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2027/download",
+          "locator": "SLA A, full cost of living",
+          "quote": "Individual $1,029.00 **$128.82** $1,157.82",
+          "quote_sha256": "b9b7f3656ffc9ed66af533f2e4fe38dff5d5efc852b9cfde1b5fbeef767c3045",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $174 has no source. The agency lists $128.82 for an aged person with full cost of living."
       },
-      "title": "Massachusetts ssi state supplement",
-      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $128.82 aged individual, full cost of living (SLA A), CY2026; other categories differ ($149.74, $114.39). Quote: \"Individual | $994.00 | $128.82 | $1,122.82\" (https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download). Value left as loaded until Graham decides."
+      "title": "Massachusetts SSI State supplement, aged individual, full cost of living",
+      "notes": "A disabled person gets $114.39 and a blind person $149.74. The amount is the same in 2026 and 2027. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

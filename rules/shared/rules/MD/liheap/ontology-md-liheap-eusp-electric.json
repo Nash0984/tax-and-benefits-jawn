@@ -9,24 +9,25 @@
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_175_percent",
-      "unit": "see facts.json"
+      "fact": "fpl_200_percent",
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "has_electric_account",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_md_eusp_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -55,7 +56,7 @@
                           "fact": "gross_income"
                         },
                         {
-                          "fact": "fpl_175_percent"
+                          "fact": "fpl_200_percent"
                         }
                       ]
                     }
@@ -71,22 +72,79 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 07.03.20.06; 42 USC 8624(b)(2)",
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions"
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP and MEAP Guidelines table",
+          "quote": "EUSP and MEAP Guidelines - 200% FPL",
+          "quote_sha256": "97146da1235b0b00b422e3afbf02209d9fd6e7b53a0e487a7143712dee86fb9f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP Guidelines for households of 11 or more",
+          "quote": "EUSP Guidelines for HH of 11+ 200% FPL",
+          "quote_sha256": "f082d920d2dfb5f1c412d0bea3bd5387183000f4ab680781ba289aa1278c74e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Legislative Services, Evaluation of the Office of Home Energy Programs (February 2025), on House Bill 323 of 2023",
+          "role": "sets",
+          "url": "https://dls.maryland.gov/pubs/prod/ProgEval/EvalofOHEP.pdf",
+          "locator": "Chapter 3",
+          "quote": "The bill also increased the annual income eligibility level for the Electric Universal Service Program (EUSP) from 175% of the federal poverty level (FPL) to 200% FPL.",
+          "quote_sha256": "63e4ee71138b733fa7ebbff4b9cc716aecadee1b690379bd04e847ab219d8c04",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 175 percent of the poverty guideline. House Bill 323 of 2023 raised the EUSP limit to 200 percent from January 1, 2024. COMAR 07.03.22.03 still prints 175 percent."
       },
       "title": "Electric Universal Service Program (EUSP) provides bill payment assistance for electric utility costs to income-eligible Maryland households",
-      "notes": "Electric Universal Service Program (EUSP) provides bill payment assistance for electric utility costs to income-eligible Maryland households Decides: liheap_md_eusp_eligible. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MEAP and EUSP share one income limit; $2,660 per month for one person equals 200% of the 2026 FPL ($15,960).. Quote: \"FY27 Income Guidelines for MEAP and EUSP * Household Size | Monthly Income Limits * 1 | $2,660\" (https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions). Value left as loaded until Graham decides."
+      "notes": "An electric customer with income at or under 200 percent of the poverty guideline, for every household size. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Electric customer at the $2,660 monthly limit and found eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "has_electric_account": true,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "liheap_md_eusp_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Electric customer at the limit but found not eligible breaks the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "has_electric_account": true,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "liheap_md_eusp_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "One cent over the limit and found not eligible is allowed",
+      "on": "2026-12-01",
+      "facts": {
+        "has_electric_account": true,
+        "gross_income": 266001,
+        "fpl_200_percent": 266000,
+        "liheap_md_eusp_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

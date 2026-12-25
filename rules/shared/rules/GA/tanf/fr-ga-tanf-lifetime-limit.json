@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_ga_tanf_lifetime_limit"
   ],
-  "title": "Georgia TANF - 60-Month Lifetime Limit (OCGA Sec. 49-4-185)",
-  "statement": "Georgia TANF - 60-Month Lifetime Limit (OCGA Sec. 49-4-185)",
+  "title": "Georgia TANF - 48-Month Lifetime Limit (Ga. Comp. R. & Regs. 290-2-28-.11)",
+  "statement": "Georgia TANF - 48-Month Lifetime Limit (Ga. Comp. R. & Regs. 290-2-28-.11)",
   "program": "tanf",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,61 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            60
+            48
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "OCGA Sec. 49-4-185; Georgia DFCS Policy Manual Sec. 2400; 45 CFR 264.0(b)(1)",
+          "citation": "Georgia DFCS TANF Policy Manual, section 1390 Lifetime Limit (MT 72)",
           "role": "sets",
-          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1390/"
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1390/",
+          "locator": "Requirements",
+          "quote": "Receipt of TANF is limited to 48 months in a lifetime for an assistance unit (AU) in which the grantee relative is subject to the lifetime limit.",
+          "quote_sha256": "dc5a948e5e648b9ef0fb70b0a2db04799f69d2028f876a4f511ecf781af0fa4f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ga. Comp. R. & Regs. 290-2-28-.11 Lifetime Maximum",
+          "role": "sets",
+          "url": "https://rules.sos.ga.gov/gac/290-2-28",
+          "locator": "Rule 290-2-28-.11",
+          "quote": "shall be limited to a lifetime maximum of 48 months, whether or not consecutive, beginning January 1, 1997",
+          "quote_sha256": "6509b5d5089ad7dbd428f70f3db3115b119aa1b681dac949ee18dabb7522df40",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used the federal 60 months. Georgia limits lifetime cash assistance to 48 months. fr-ga-tanf-48-month-limit states the same limit with another fact."
       },
-      "title": "Georgia TANF - 60-Month Lifetime Limit (OCGA Sec. 49-4-185)",
-      "notes": "Georgia TANF countable months of TANF-funded cash assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Georgia does not provide a state-funded extension beyond 60 months. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 48 months lifetime (GA DFCS TANF Policy Manual 1390, MT 72). Quote: \"Receipt of TANF is limited to 48 months in a lifetime for an assistance unit (AU) in which the grantee relative is subject to the lifetime limit.\" (https://pamms.dhs.ga.gov/dfcs/tanf/1390/). Value left as loaded until Graham decides."
+      "title": "Georgia TANF - 48-Month Lifetime Limit (Ga. Comp. R. & Regs. 290-2-28-.11)",
+      "notes": "Hardship waivers can extend the 48 months. Workbook source file: ga.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "48 months passes",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 48
+      },
+      "expect": true
+    },
+    {
+      "name": "49 months fails",
+      "on": "2025-10-01",
+      "facts": {
+        "tanf_countable_months": 49
+      },
+      "expect": false
     }
   ],
   "origin": [

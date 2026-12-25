@@ -10,37 +10,71 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "person",
+  "unit": "json",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $1,690 non-blind, $2,830 blind; 2027: $1,770 non-blind, $2,950 blind",
+      "value": {
+        "non_blind": 169000,
+        "blind": 283000
+      },
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763; 20 CFR 416.974",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $2,830 exceeds the current amount of $2,700, the monthly SGA amount for statutorily blind individuals is $2,830 for 2026.",
+          "quote_sha256": "35f9091aeee92efc201ce0160adf1c0cb91c1dfae2a042323d88c1a86569969b"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "SGA amount for SSI disability, non-blind and blind (monthly)",
+      "notes": "Value holds both monthly amounts in cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "non_blind": 177000,
+        "blind": 295000
+      },
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796; 20 CFR 416.974",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "Because $2,950 exceeds the current amount of $2,830, the monthly SGA amount for statutorily blind individuals is $2,950 for 2027. ... Because $1,770 exceeds the current amount of $1,690, the monthly SGA amount for non-blind individuals with a determined disability is $1,770 for 2027.",
-          "quote_sha256": "9b64a44a3640e30944c79fef3ab81c12b7fd8c684b278aed361f92cb80404c62"
+          "quote": "Because $2,950 exceeds the current amount of $2,830, the monthly SGA amount for statutorily blind individuals is $2,950 for 2027.",
+          "quote_sha256": "edb47ab723bd64d8f7844595d2fdea6afe27517ceb8e96aec9b174520c310d65"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "SGA amount for SSI disability, non-blind and blind (monthly)",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
+      "notes": "Value holds both monthly amounts in cents. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
     }
   ],
   "origin": [

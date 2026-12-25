@@ -4,21 +4,22 @@
   "former_ids": [
     "ontology.dc_tanf_earned_income_disregard"
   ],
-  "title": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
-  "statement": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
+  "title": "DC TANF earned income disregard: the first $160 a month and two-thirds of the rest are not counted for a recipient",
+  "statement": "DC TANF earned income disregard: the first $160 a month and two-thirds of the rest are not counted for a recipient",
   "program": "tanf",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -35,18 +36,24 @@
               "fact": "countable_earned_income"
             },
             {
-              "op": "mul",
+              "op": "div",
               "args": [
                 {
-                  "op": "sub",
+                  "op": "max",
                   "args": [
+                    0,
                     {
-                      "fact": "earned_income"
-                    },
-                    200
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        16000
+                      ]
+                    }
                   ]
                 },
-                0.5
+                3
               ]
             }
           ]
@@ -54,22 +61,55 @@
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 5209; 42 USC 602(a)(7)",
+          "citation": "DC TANF State Plan (October 2026), Benefit Calculation",
           "role": "sets",
-          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf"
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "Benefit Calculation",
+          "quote": "When determining the eligibility of on-going recipients and the level of benefits to which a family is eligible to receive, a $160 work expense deduction is applied and then an additional two thirds of remaining earned income is deducted to compute countable earned income.",
+          "quote_sha256": "cb950da1feba90d85d957dd9a54acdb77d48294f6b4d6b427e28b7aed8c6d656",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The disregard is $160 and then two-thirds of the rest, not $200 and half. The present formula also subtracted 200 cents instead of dollars."
       },
-      "title": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
-      "notes": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period Decides: tanf_dc_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $160 work expense deduction, then two-thirds of remaining earnings for recipients; applicants get the $160 only. Quote: \"When determining the eligibility of on-going recipients and the level of benefits to which a family is eligible to receive, a $160 work expense deduction is applied and then an additional two thirds of remaining earned income is deducted to compute countable earned income.\" (https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf). Value left as loaded until Graham decides."
+      "title": "DC TANF earned income disregard: the first $160 a month and two-thirds of the rest are not counted for a recipient",
+      "notes": "Recipient formula, for one worker, in cents, with part cents dropped. Each worker gets the $160. An applicant gets only the $160 in the first eligibility test. Dependent care up to $200 or $175 a child is deducted too. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,060 earned leaves $300 countable",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 106000,
+        "countable_earned_income": 30000
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,060 earned counted as $430 (the old rule): fails",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 106000,
+        "countable_earned_income": 43000
+      },
+      "expect": false
+    },
+    {
+      "name": "$160 earned leaves nothing countable",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 16000,
+        "countable_earned_income": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

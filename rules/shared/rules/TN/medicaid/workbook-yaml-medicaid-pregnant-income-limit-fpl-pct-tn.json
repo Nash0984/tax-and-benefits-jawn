@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "TN",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,28 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 195,
+      "value": 250,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "TennCare Families and Children Manual 015.035, Pregnancy MAGI",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No",
-          "quote_sha256": "85f4e20a3f0d676d3a076eb284cd6da9f1c106697d03481f45a663f936b35d01"
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/PregnancyMAGI.pdf",
+          "locator": "Income Standard",
+          "quote": "Effective January 1, 2024, the income standard for this category is 250% FPL.",
+          "quote_sha256": "6e0122448526bca81f36e272730addba0d76ad5b01b96c42e1a2d52470efb592",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "TennCare, Eligibility Categories, Pregnant Women",
+          "role": "sets",
+          "url": "https://www.tn.gov/tenncare/members-applicants/eligibility/categories.html",
+          "locator": "Pregnant Women",
+          "quote": "Pregnant Women (250% FPL)",
+          "quote_sha256": "319864ceedf024096c4351e03f9a73ec41d35b93d2e1f300f4ad65a4656dda31",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 195 percent. TennCare raised it to 250 percent on January 1, 2024."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Tennessee. Status in the source: approved."
+      "notes": "Percent of the poverty level, before the 5-point disregard."
     }
   ],
   "origin": [

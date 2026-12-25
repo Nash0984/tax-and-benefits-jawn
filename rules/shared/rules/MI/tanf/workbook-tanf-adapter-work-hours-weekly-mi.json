@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_adapter.work_hours_weekly.mi"
   ],
-  "title": "MI TANF: workHoursRequired",
-  "statement": "MI TANF: workHoursRequired",
+  "title": "Michigan TANF weekly work hours, one parent with a youngest child 6 or older",
+  "statement": "Michigan TANF weekly work hours, one parent with a youngest child 6 or older",
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "count",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 20,
+      "value": 30,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 7, column workHoursRequired (no citation in the source row)",
+          "citation": "Michigan DHHS Bridges Eligibility Manual, BEM 228",
           "role": "sets",
-          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/228.pdf",
+          "locator": "Required Hours of Participation for WEIs, Single Parent Households",
+          "quote": "20-Hour Requirement\nA FIP group containing only one WEI when the youngest child in the group is less than six years old. ... 30-Hour Requirement\nA FIP group containing only one WEI parent when the youngest child in the group is six years old or greater.",
+          "quote_sha256": "336b0784380439c46dbca61eb73d7ca937764cbae97791015694213d133f3843",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "BEM 228 sets 30 hours as the base for one work eligible parent. The stored 20 applies only when the youngest child is under six, which rule ontology.mi-tanf-work-requirement covers."
       },
-      "title": "MI TANF: workHoursRequired",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 30 hours for a single parent with no child under 6; 20 hours only with a child under 6. Quote: \"When there is only one Work Eligible Individual in the FIP group and any one child's age is less than six years old, required hours of participation will be set at 20 hours per week. When the youngest child's age is greater than six years old, then required hours of participation will be set at 30 h\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e). Value left as loaded until Graham decides."
+      "title": "Michigan TANF weekly work hours, one parent with a youngest child 6 or older",
+      "notes": "20 hours when the youngest child is under six. Two-parent groups have a combined 35 or 55 hours. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

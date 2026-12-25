@@ -9,33 +9,48 @@
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 130,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 4, column incomeFPLPct (no citation in the source row)",
+          "citation": "Virginia TANF Manual 305.1",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.1",
+          "quote": "If the income of the assistance unit is equal to or less than the maximum income level, income is screened at the standard of assistance, allowing income disregards when appropriate.",
+          "quote_sha256": "010f6977969978153d91835a858c2e30bb528c57575252c57fb47927a00b86cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 305.1 D",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.1 D",
+          "quote": "The assistance unit must report increases in income that place the assistance unit’s monthly income above 130% of the federal poverty level based on assistance unit size.",
+          "quote_sha256": "268f22c526df73af2708d3fa7a8f5260a4531f10e184e522ad66589e598d5047",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "130 percent of the poverty level is only the point where a Virginia TANF family must report more income. The income limit is a dollar chart by unit size and locality group, and the rule ontology.va-tanf-income holds the test."
       },
       "title": "VA TANF: incomeFPLPct",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Maximum Income Chart by locality group ($966 or $1,175 for 3), then the standard of assistance; VIEW earners are screened at 100% FPL. Quote: \"Maximum Income Chart Size of Assistance Unit Group II Group III 1 $524 $730 2 767 974 3 966 1,175\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: 130 percent of the poverty level is only the point where a Virginia TANF family must report more income. The income limit is a dollar chart by unit size and locality group, and the rule ontology.va-tanf-income holds the test."
     }
   ],
   "origin": [

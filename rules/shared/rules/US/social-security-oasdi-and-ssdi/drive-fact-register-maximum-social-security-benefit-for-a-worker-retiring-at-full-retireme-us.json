@@ -10,7 +10,8 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "month",
   "versions": [
     {
@@ -19,7 +20,7 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $4,152; 2027: $4,188",
+      "value": 415200,
       "legal_basis": [
         {
           "citation": "SSA 2027 COLA fact sheet",
@@ -30,17 +31,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_by": "Carried from the 2026-12-06 record (Proof task: quote read on the linked official page). Not re-read on 2026-12-19: the SSA fact sheet returned HTTP 403.",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
-      "notes": "Fact sheet read through a page summarizer; not in the FR notice excerpt read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+      "notes": "Figure comes from the SSA fact sheet, which this session could not open (HTTP 403); not re-read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 418800,
+      "legal_basis": [
+        {
+          "citation": "SSA 2027 COLA fact sheet",
+          "role": "sets",
+          "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+          "quote": "Maximum Social Security Benefit: Worker Retiring at Full Retirement Age | | $4,152/mo. | $4,188/mo.",
+          "quote_sha256": "039869893c16f355dd9a939f37b3c3618ce4e2c7e664c395036f0518328d4861"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Carried from the 2026-12-06 record (Proof task: quote read on the linked official page). Not re-read on 2026-12-19: the SSA fact sheet returned HTTP 403.",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
+      },
+      "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
+      "notes": "Figure comes from the SSA fact sheet, which this session could not open (HTTP 403); not re-read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     }
   ],
   "origin": [

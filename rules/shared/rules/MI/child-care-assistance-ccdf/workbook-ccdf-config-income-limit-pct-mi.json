@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 150,
+      "value": 200,
       "legal_basis": [
         {
-          "citation": "Michigan CCDF State Plan FY2024-2025; Mich. Admin. Code R400.5001; 45 CFR 98.20",
+          "citation": "MiLEAP, Licensed Provider Accepting Children with CDC Scholarship",
           "role": "sets",
-          "url": "https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/providers/licensed-provider-accepting-cdc-scholarship"
+          "url": "https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/providers/licensed-provider-accepting-cdc-scholarship",
+          "locator": "opening paragraph",
+          "quote": "The CDC Scholarship is available to families who apply and meet eligibility requirements. Families can make up to 200% of the FPL.",
+          "quote_sha256": "a399d9b605530d20ad90c0ed8bd9039384bc6277af38f71ee258e373acb05f0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFB 2022-005",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/RF/Public/RFB/2022-005.pdf",
+          "locator": "page 1",
+          "quote": "The program entry limit was increased from 185 percent of FPL to 200 percent of FPL.",
+          "quote_sha256": "d16cfc039046f406301fcd0cd4191659e0be89a3e9a544fa616056ffd7d60ec9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 270 (RFB 2026-009, 10-1-2026)",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf",
+          "locator": "page 1, Income Eligibility",
+          "quote": "To be income eligible for the CDC program at application, a family's gross monthly income must not exceed the maximum monthly gross income limit by family size associated with the column labeled",
+          "quote_sha256": "2e6dd0f37df9a7398dce4c46b1753119d7c8b7ba70051e6e2f279ee4adaf7dd6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 150% of the poverty level. Michigan’s entry limit has been 200% since July 2022."
       },
       "title": "MI Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: Michigan CCDF (Great Start Scholarship) uses 150% FPL. Activity requirement: employment, job search, school, or training.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200 percent. Quote: \"The CDC Scholarship is available to families who apply and meet eligibility requirements. Families can make up to 200% of the FPL.\" (https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/providers/licensed-provider-accepting-cdc-scholarship). Value left as loaded until Graham decides."
+      "notes": "Entry limit. RFT 270 prints it in dollars: $5,500 a month for a family of 4 is 200% of the 2026 guideline. A higher exit limit applies after approval. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

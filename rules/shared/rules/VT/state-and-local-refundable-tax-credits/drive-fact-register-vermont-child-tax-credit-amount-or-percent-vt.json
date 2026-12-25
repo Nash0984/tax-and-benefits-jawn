@@ -9,6 +9,7 @@
   "program": "state-and-local-refundable-tax-credits",
   "jurisdiction": "VT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,37 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": "up to $1,000 per child under age 6",
+      "value": "$1,000 per qualifying child age 6 or younger at the end of the calendar year, refundable; reduced by $20 for each $1,000 (or part) of adjusted gross income over $125,000",
       "legal_basis": [
         {
-          "citation": "32 V.S.A. 5830f",
+          "citation": "32 V.S.A. Sec. 5830f(a)",
           "role": "sets",
-          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f"
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f",
+          "locator": "Subsection (a)",
+          "quote": "The total credit per taxable year shall be in the amount of $1,000.00 per qualifying child, as defined under 26 U.S.C. § 152(c) but notwithstanding the taxpayer identification number requirements under 26 U.S.C. § 24(e) and (h)(7), who is six years of age or younger as of the close of the calendar year in which the taxable year of the taxpayer begins.",
+          "quote_sha256": "f27449228ef2e130e1c062b851cadd824bf348b8f8cedcb168833696dd42cbbc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. Sec. 5830f(b)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f",
+          "locator": "Subsection (b)",
+          "quote": "the amount of the credit per child under this section shall be reduced, but not below zero, by $20.00 for each $1,000.00, or fraction thereof, by which the individual’s adjusted gross income exceeds $125,000.00",
+          "quote_sha256": "14e3cd74366f7607c8aa6f94bb0120f1e26968f3463c134adb4135da0e3bd114",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored text leaves out six-year-olds. The statute gives $1,000 for each qualifying child who is six or younger at the end of the year, and reduces it by $20 for each $1,000 of income over $125,000."
       },
-      "title": "Vermont Child Tax Credit: amount or percent",
-      "notes": "Statute section not confirmed. Refundability: Refundable (Vermont release). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.vermont.gov/press-release/commissioner-taxes-announces-vermont-now-accepting-personal-income-tax-returns). Proof task, 2026-12-06: the source differs. Source: $1,000 per qualifying child six years of age or younger (age 6 included); refundable; reduced $20 per $1,000 of AGI over $125,000. Quote: \"The total credit per taxable year shall be in the amount of $1,000.00 per qualifying child, as defined under 26 U.S.C. Sec. 152(c) ... who is six years of age or younger as of the close of the calendar year in which the taxable year of the taxpayer begins.\" (https://legislature.vermont.gov/statutes/section/32/151/05830f). Value left as loaded until Graham decides."
+      "title": "Vermont Child Tax Credit: amount or percent"
     }
   ],
   "origin": [

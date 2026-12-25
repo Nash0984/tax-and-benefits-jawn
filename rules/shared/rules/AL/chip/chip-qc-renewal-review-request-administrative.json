@@ -9,20 +9,21 @@
   "program": "chip",
   "jurisdiction": "AL",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "chip_review_path",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "days_since_prior_decision",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "written_request",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "authority": {
@@ -93,7 +94,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

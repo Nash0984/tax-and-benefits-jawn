@@ -4,30 +4,31 @@
   "former_ids": [
     "ontology.ssi_student_earned_income"
   ],
-  "title": "A student under age 22 regularly attending school may exclude up to $2,410 per month of earned income, with an annual maximum of $9,730 (2026)",
-  "statement": "A student under age 22 regularly attending school may exclude up to $2,410 per month of earned income, with an annual maximum of $9,730 (2026)",
+  "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+  "statement": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "regularly_attending_school",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "student_exclusion",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -75,7 +76,7 @@
                     {
                       "fact": "earned_income"
                     },
-                    2220
+                    222000
                   ]
                 }
               ]
@@ -93,17 +94,16 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so it capped the exclusion at about $24 instead of the full monthly amount."
       },
-      "title": "A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950",
-      "notes": "Version for 2023: $2,220 a month, $8,950 a year. The workbook figures, kept for 2023 (official yearly figures 2026-12-06). Graham approved the official yearly figures on 2026-12-06. A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+      "notes": "Workbook source file: baseRules.ts."
     },
     {
       "effective": {
@@ -149,7 +149,7 @@
                     {
                       "fact": "earned_income"
                     },
-                    2290
+                    229000
                   ]
                 }
               ]
@@ -167,17 +167,16 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so it capped the exclusion at about $24 instead of the full monthly amount."
       },
-      "title": "A student under age 22 regularly attending school may exclude up to $2,290 per month of earned income, with an annual maximum of $9,230 (2024)",
-      "notes": "Version for 2024: $2,290 a month, $9,230 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+      "notes": "Workbook source file: baseRules.ts."
     },
     {
       "effective": {
@@ -223,7 +222,7 @@
                     {
                       "fact": "earned_income"
                     },
-                    2350
+                    235000
                   ]
                 }
               ]
@@ -241,21 +240,21 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so it capped the exclusion at about $24 instead of the full monthly amount."
       },
-      "title": "A student under age 22 regularly attending school may exclude up to $2,350 per month of earned income, with an annual maximum of $9,460 (2025)",
-      "notes": "Version for 2025: $2,350 a month, $9,460 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+      "notes": "Workbook source file: baseRules.ts."
     },
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -296,7 +295,7 @@
                     {
                       "fact": "earned_income"
                     },
-                    2410
+                    241000
                   ]
                 }
               ]
@@ -314,17 +313,113 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so it capped the exclusion at about $24 instead of the full monthly amount. The 2027 amount is added."
       },
-      "title": "A student under age 22 regularly attending school may exclude up to $2,410 per month of earned income, with an annual maximum of $9,730 (2026)",
-      "notes": "Version for 2026: $2,410 a month, $9,730 a year. The workbook row had $2,220 and $8,950 (the 2023 figures). Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). A student under age 22 regularly attending school may exclude up to $2,220 per month of earned income, with an annual maximum of $8,950 Decides: ssi_student_exclusion_amount. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,350/month, $9,460/year in 2025; $2,410/month, $9,730/year in 2026. Quote: \"For Year / 2027 / 2026 | Monthly Exclusion / $2,500 / $2,410 | Maximum exclusion for calendar year / $10,080 / $9,730 * 2025 | $2,350 | $9,460 * 2024 | $2,290 | $9,230 * 2023 | $2,220 | $8,950\" (https://secure.ssa.gov/POMS.nsf/lnx/0500820510). Value left as loaded until Graham decides."
+      "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+      "notes": "Workbook source file: baseRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        22
+                      ]
+                    },
+                    {
+                      "fact": "regularly_attending_school"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "student_exclusion"
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    250000
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Act will be $2,500 per month in 2027, but not more than $10,080 for all of 2027.",
+          "quote_sha256": "6f8e24b03a8a62a33915b10e49d37c847bb88a06a2a6ad04c84101b804abb9c3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so it capped the exclusion at about $24 instead of the full monthly amount. The 2027 amount is added."
+      },
+      "title": "SSI student earned income exclusion: a student under 22 who regularly attends school can exclude earned income up to the monthly limit",
+      "notes": "2027: $2,500 a month and $10,080 a year. Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026: $2,000 of earnings is fully excluded",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 20,
+        "regularly_attending_school": true,
+        "earned_income": 200000,
+        "student_exclusion": 200000
+      },
+      "expect": true
+    },
+    {
+      "name": "2027: the exclusion stops at $2,500",
+      "on": "2027-01-15",
+      "facts": {
+        "age": 20,
+        "regularly_attending_school": true,
+        "earned_income": 300000,
+        "student_exclusion": 250000
+      },
+      "expect": true
     }
   ],
   "origin": [

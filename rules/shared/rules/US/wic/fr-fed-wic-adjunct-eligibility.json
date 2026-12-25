@@ -4,34 +4,31 @@
   "former_ids": [
     "fr_fed_wic_adjunct_eligibility"
   ],
-  "title": "WIC Adjunct Eligibility - SNAP/TANF/Medicaid/CHIP Enrollment Bypasses Income Test",
-  "statement": "WIC Adjunct Eligibility - SNAP/TANF/Medicaid/CHIP Enrollment Bypasses Income Test",
+  "title": "WIC Adjunct Eligibility - SNAP, TANF or Medicaid Enrollment Bypasses Income Test",
+  "statement": "WIC Adjunct Eligibility - SNAP, TANF or Medicaid Enrollment Bypasses Income Test",
   "program": "wic",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "chipEnrolled",
-      "unit": "see facts.json"
-    },
-    {
       "fact": "medicaidEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snapEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanfEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wicIncomeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -58,9 +55,6 @@
                     },
                     {
                       "fact": "medicaidEnrolled"
-                    },
-                    {
-                      "fact": "chipEnrolled"
                     }
                   ]
                 }
@@ -74,22 +68,59 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 246.7(d)(2)(vi)(A)(1)-(3); 42 U.S.C. Sec. 1786(b)(1); 7 U.S.C. Sec. 2014(a); 42 U.S.C. Sec. 1397aa (CHIP - state WIC plan adoption required)",
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)"
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)",
+          "quote": "The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act;",
+          "quote_sha256": "6a4b7c77532ffc11a9c54ca6823abd5dff4e90d414b66219379053408345cad7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(B)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(B)",
+          "quote": "The State agency may accept, as evidence of income within Program guidelines, documentation of the applicant's participation in State-administered programs not specified in this paragraph that routinely require documentation of income, provided that those programs have income eligibility guidelines at or below the State agency's Program income guidelines.",
+          "quote_sha256": "29c999099079d3d819f98e522678be7e8bdaa742b8f5fb23c4a21799af186590",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CHIP is not on the federal list. SNAP, TANF and Medicaid count everywhere, and a State agency may choose to accept another program such as CHIP. The fact chipEnrolled is dropped and the other four fact names stay. The rule wic.adjunct-income-eligibility names this rule only in its notes and its formula does not read it, so its result does not change."
       },
-      "title": "WIC Adjunct Eligibility - SNAP/TANF/Medicaid/CHIP Enrollment Bypasses Income Test",
-      "notes": "A household in which any member is currently enrolled in SNAP (7 CFR 246.7(d)(2)(vi)(A)(1)), TANF cash assistance (7 CFR 246.7(d)(2)(vi)(A)(2)), Medicaid (7 CFR 246.7(d)(2)(vi)(A)(3)), or CHIP (42 U.S.C. Sec. 1397aa; state WIC State Plan) is automatically deemed income-eligible for WIC without a separate income determination. The SNAP/TANF/Medicaid adjunct rule is federal law applying in all 50 states, DC, and US territories. CHIP adjunct eligibility requires the state to have adopted the extension in its USDA FNS-approved WIC State Plan (7 CFR 246.7(d)(2)(vi)); the chipEnrolled predicate is set to true only by state adapters whose plan includes CHIP (MD, PA, DC, NM, VA). Categorical eligibility (pregnant, breastfeeding, child under 5) must still be established independently under 7 CFR 246.7(b). due_process_trace: CHIP-adjunct determinations cite 42 U.S.C. Sec. 1397aa and the applicable state WIC State Plan authority. The Boolean predicates snapEnrolled, tanfEnrolled, medicaidEnrolled, and Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Federal adjunct list is SNAP, TANF and Medicaid only; other State-administered programs (such as CHIP) count only if the State agency elects under 246.7(d)(2)(vi)(B). Quote: \"(A) The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the elig\" (https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)). Value left as loaded until Graham decides."
+      "title": "WIC Adjunct Eligibility - SNAP, TANF or Medicaid Enrollment Bypasses Income Test",
+      "notes": "Workbook source file: wicRules.seed.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "SNAP enrollment makes the applicant income eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "tanfEnrolled": false,
+        "medicaidEnrolled": false,
+        "snapEnrolled": true,
+        "wicIncomeEligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "SNAP enrollment ignored",
+      "on": "2026-01-15",
+      "facts": {
+        "tanfEnrolled": false,
+        "medicaidEnrolled": false,
+        "snapEnrolled": true,
+        "wicIncomeEligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

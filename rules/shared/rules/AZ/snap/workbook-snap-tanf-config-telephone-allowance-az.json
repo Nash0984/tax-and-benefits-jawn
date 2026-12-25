@@ -4,38 +4,42 @@
   "former_ids": [
     "workbook.snap_tanf_config.telephone_allowance.az"
   ],
-  "title": "Arizona telephone allowance",
-  "statement": "Arizona telephone allowance",
+  "title": "Arizona SNAP telephone allowance, monthly",
+  "statement": "Arizona SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 4300,
+      "value": 4400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 24, column phoneAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Arizona",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $43 does not match any published amount for this period."
       },
-      "title": "Arizona telephone allowance",
-      "notes": "Arizona uses Broad-Based Cat-El at 185% FPL. DES administers SNAP (EBT). No SSI state supplement. Medicaid expansion via AHCCCS. CCDF threshold 100% FPL - most restrictive in 24-jurisdiction set. AZ TANF (EMPOWER) income limit approx. 46% FPL per A.R.S. Sec. 46-292. Payment schedule @verified 2026-05-27 from AZ DES EMPOWER (with shelter, A.R.S. Sec. 46-292), confirmed via az.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $44 (Phone column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Arizona - 1 to 3 members | 323 | 149 | 0 | 0 | 0 | 0 | 0 | 44 | 6 ... Arizona - 4 or more m\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Arizona SNAP telephone allowance, monthly",
+      "notes": "The agency's October 1, 2026 amount could not be found on December 25, 2026, so this version ends September 30, 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

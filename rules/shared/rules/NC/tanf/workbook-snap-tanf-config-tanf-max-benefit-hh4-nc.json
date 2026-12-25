@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 31200,
+      "value": 29700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 22, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "North Carolina DHHS, Work First Maximum Allotment",
           "role": "sets",
-          "url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/work-first-eligibility-and-income"
+          "url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/work-first-eligibility-and-income",
+          "locator": "Work First Maximum Allotment",
+          "quote": "Assistance Unit* Maximum Benefit Payment ... 4 $297",
+          "quote_sha256": "e688650ae99317d8fb82b87db156acdf3625a560a3a93b9f0c25ae89986249f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.C. Gen. Stat. 108A-27.01",
+          "role": "explains",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html",
+          "locator": "Income eligibility and payment level",
+          "quote": "The payment level for Work First Family Assistance shall be fifty percent (50%) of the standard of need.",
+          "quote_sha256": "16d1564d2bcd5af3edaab606528ba5ac26bd6dd38dc9a7119d1d89f8685d8c88",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $312 is not in the table. The maximum Work First payment for 4 is $297, half the need standard."
       },
       "title": "North Carolina TANF maximum benefit, household of 4",
-      "notes": "North Carolina does not use Broad-Based Cat-El (standard 130% FPL). DHHS administers SNAP. No SSI state supplement. NC Medicaid expanded October 2023. NC TANF (Work First Family Assistance) income limit approx. 49% FPL per NCGS Sec. 108A-27. Payment schedule @verified 2026-05-27 from NCDHHS Work First Maximum Allotment table. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $297/month maximum benefit payment. Quote: \"Work First Maximum Allotment Assistance Unit* | Maximum Benefit Payment ... 4 | $297\" (https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance/work-first-eligibility-and-income). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

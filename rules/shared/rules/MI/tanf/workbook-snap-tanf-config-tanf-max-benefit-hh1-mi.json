@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 21000,
+      "value": 36300,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 5, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Michigan DHHS Reference Tables Manual, RFT 210, FIP Monthly Assistance Payment Standard",
           "role": "sets",
-          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/210.pdf",
+          "locator": "Eligible Grantee column",
+          "quote": "(Effective 12/1/2024) ... ONE $363 $187",
+          "quote_sha256": "c52de633764ed5abc4dd1a19507e444aaa9964b5463b804f4ea044c3d35a0b6e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan TANF State Plan, effective January 1, 2026",
+          "role": "explains",
+          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf",
+          "locator": "Payment Standard",
+          "quote": "The maximum monthly benefit amount is called the payment standard.",
+          "quote_sha256": "b301b783c4c6d27fa8fee9c09a666bbaa955d2c6aac93c09d67a35e43d6a7e77",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $210 is not in the table. RFT 210 sets the FIP payment standard for 1 with an eligible grantee at $363 since December 1, 2024."
       },
       "title": "Michigan TANF maximum benefit, household of 1",
-      "notes": "Michigan uses Broad-Based Cat-El at 200% FPL gross test. Higher SUA reflects heating costs. MI SSP supplement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $363 eligible grantee payment standard (eff. Dec 1, 2024). Quote: \"Group Size Eligible Grantee Ineligible Grantee ... ONE 363 187\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf). Value left as loaded until Graham decides."
+      "notes": "In effect since December 1, 2024 and still the posted table on December 24, 2026. Groups whose grantee is not in the group use a lower column for sizes 1 to 4. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

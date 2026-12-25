@@ -10,20 +10,21 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "filing_jointly",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "number_of_dependents",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -76,7 +77,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

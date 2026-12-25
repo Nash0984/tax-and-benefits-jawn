@@ -4,38 +4,61 @@
   "former_ids": [
     "workbook.tanf_adapter.max_benefit_monthly.va"
   ],
-  "title": "VA TANF: benefitMax",
-  "statement": "VA TANF: benefitMax",
+  "title": "VA TANF: maximum monthly benefit, Group II localities, household of 3",
+  "statement": "VA TANF: maximum monthly benefit, Group II localities, household of 3",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
-  "period": "none",
+  "period": "month",
   "versions": [
     {
       "effective": {
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 44800,
+      "value": 48200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 4, column benefitMax (no citation in the source row)",
+          "citation": "Virginia TANF Manual 304, Appendix 2, Assistance Standards, Group II (7/22)",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304 Appendix 2, Group II, unit of 3",
+          "quote": "3 **482**",
+          "quote_sha256": "183f71db79e6b8207a1f25f05e8699bf77ca829b84a9663ebf5f37d5da58c6ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 2, Assistance Standards, Group III (7/22)",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304 Appendix 2, Group III, unit of 3",
+          "quote": "3 **587**",
+          "quote_sha256": "2bf5eeea96c5bc8a008b8c92462688e9ed8c391b359a463f8ded884b38c57ed5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 2, Group II",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304 Appendix 2",
+          "quote": "MAXIMUM REIMBURSABLE PAYMENT $ **723**",
+          "quote_sha256": "7d2c0820e440700f3babe2a6767285b6eab97252a19ea8073810c029061b9f22",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $448 is an old figure. A household of three gets up to $482 a month in Group II localities and $587 in Group III."
       },
-      "title": "VA TANF: benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $482 for 3 in Group II localities ($587 in Group III). Quote: \"Standard of assistance for a 3-person AU $ 482.00\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "VA TANF: maximum monthly benefit, Group II localities, household of 3",
+      "notes": "The maximum differs by household size and locality group. No Group II payment goes above $723, and no Group III payment above $861. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

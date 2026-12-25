@@ -9,12 +9,13 @@
   "program": "tanf",
   "jurisdiction": "NV",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
             60
           ]
@@ -38,13 +39,12 @@
         {
           "citation": "NRS Sec. 422.3965; NAC 422.350; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
           "role": "sets",
-          "url": "https://dss.nv.gov/uploadedfiles/dwssnvgov/content/Home/Features/Eligibility_and_Payments/Chapter_A-2400.pdf",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/eligibility--payments/chapter_a-2400.pdf",
           "quote": "A household may not receive from Nevada or any other state more than 60 months of TANF cash benefits.",
           "quote_sha256": "cbd6260b7b6af50f1e28b63ceadea08c40da9d8faf9cc6a4fd2fd55273860b66"
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

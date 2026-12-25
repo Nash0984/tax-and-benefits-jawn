@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_fl_tanf_work_exempt_disability"
   ],
-  "title": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
-  "statement": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
+  "title": "Florida TCA - Work Exemption: Person Receiving SSI or SSDI (Fla. Stat. 445.024(3)(a))",
+  "statement": "Florida TCA - Work Exemption: Person Receiving SSI or SSDI (Fla. Stat. 445.024(3)(a))",
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "hasCertifiedDisability",
-      "unit": "see facts.json"
+      "fact": "receives_ssi_or_ssdi",
+      "unit": "bool"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,12 +33,11 @@
           "op": "or",
           "args": [
             {
-              "op": "eq",
+              "op": "not",
               "args": [
                 {
-                  "fact": "hasCertifiedDisability"
-                },
-                0
+                  "fact": "receives_ssi_or_ssdi"
+                }
               ]
             },
             {
@@ -54,21 +54,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Stat. Sec. 414.045(2)(b); Fla. Admin. Code Sec. 65A-4.205(3)(a); 42 USC 607(b)(5)(A)",
-          "role": "sets"
+          "citation": "Fla. Stat. 445.024(3)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0445/Sections/0445.024.html",
+          "locator": "(3)(a)",
+          "quote": "An individual who receives benefits under the Supplemental Security Income program or the Social Security Disability Insurance program.",
+          "quote_sha256": "5006714e55cc95ed972ec34632c1ce1d553e93da54a1d2f87a0b058703cd69bc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.065(4)(d)",
+          "role": "explains",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html",
+          "locator": "(4)(d)",
+          "quote": "An individual for whom there is medical verification of limitation to participate in work activities shall be assigned to work activities consistent with such limitations.",
+          "quote_sha256": "6652f989e899d392ee2c58736b4ab1d564b90813bc9b319ad5ba0944fcdd9479",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The exemption is for people who receive SSI or SSDI, not for any certified disability."
       },
-      "title": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
-      "notes": "Florida TCA exempts an adult recipient from work-participation requirements when the participant has a certified physical or mental disability verified by Florida DCF. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Full exemption only for SSI/SSDI recipients (445.024(3)(a)); other verified medical incapacity is an exception 'for a specific period' with required treatment, and the person 'shall be assigned to work activities consistent with such limitations' (414.065(4)(d)).. Quote: \"(3) EXEMPTION FROM WORK ACTIVITY REQUIREMENTS. - The following individuals are exempt from work activity requirements: (a) An individual who receives benefits under the Supplemental Security Income program or the Social Security Disability Insurance program.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0445/Sections/0445.024.html). Value left as loaded until Graham decides."
+      "title": "Florida TCA - Work Exemption: Person Receiving SSI or SSDI (Fla. Stat. 445.024(3)(a))",
+      "notes": "A doctor-verified incapacity is not a full exemption: the person may be excused for a set period and must follow treatment. A person with a pending SSI or SSDI application may also be excused (414.065(4)(f)). Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Receives SSI and is exempt: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "receives_ssi_or_ssdi": true,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Receives SSI but is not exempt: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "receives_ssi_or_ssdi": true,
+        "workParticipationExempt": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Does not receive SSI or SSDI and is not exempt: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "receives_ssi_or_ssdi": false,
+        "workParticipationExempt": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

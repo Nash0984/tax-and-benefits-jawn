@@ -4,48 +4,369 @@
   "former_ids": [
     "fr_sc_tanf_income_28fpl"
   ],
-  "title": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
-  "statement": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
+  "title": "South Carolina TANF - Gross Income Limit (185% of the Need Standard) and Net Income Below the Need Standard (DSS TANF Policy Manual Sec. 8.15)",
+  "statement": "South Carolina TANF - Gross Income Limit (185% of the Need Standard) and Net Income Below the Need Standard (DSS TANF Policy Manual Sec. 8.15)",
   "program": "tanf",
   "jurisdiction": "SC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    8
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_monthly_income"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            1
+                          ]
+                        },
+                        120600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                2
+                              ]
+                            },
+                            162900,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    3
+                                  ]
+                                },
+                                205300,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        4
+                                      ]
+                                    },
+                                    247700,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            5
+                                          ]
+                                        },
+                                        290000,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                6
+                                              ]
+                                            },
+                                            332400,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    7
+                                                  ]
+                                                },
+                                                374900,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "eq",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        8
+                                                      ]
+                                                    },
+                                                    417300,
+                                                    417300
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        185,
+                        {
+                          "op": "add",
+                          "args": [
+                            225600,
+                            {
+                              "op": "mul",
+                              "args": [
+                                22900,
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    8
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "lt",
               "args": [
-                28,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "countable_income"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        1
+                      ]
+                    },
+                    65200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            2
+                          ]
+                        },
+                        88100,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                3
+                              ]
+                            },
+                            111000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                133900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    156800,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        179700,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            202700,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                225600,
+                                                {
+                                                  "op": "add",
+                                                  "args": [
+                                                    225600,
+                                                    {
+                                                      "op": "mul",
+                                                      "args": [
+                                                        22900,
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            8
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +375,445 @@
       },
       "legal_basis": [
         {
-          "citation": "S.C. Code Ann. Sec. 43-5-380; S.C. Code Ann. Regs. 114-4710; 45 CFR 260.30",
+          "citation": "South Carolina TANF State Plan, December 2025, Attachment A",
           "role": "sets",
-          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf"
+          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf",
+          "locator": "Attachment A, gross income limit and need standard columns",
+          "quote": "TANF NEED STANDARD TABLE EFFECTIVE OCTOBER 2025 ... | 1 | $15,650 | $2608 | $1304 | **$1206** | $652 | **$263** |\n| 2 | $21,150 | $3524 | $1762 | **$1629** | $881 | **$356** |\n| 3 | $26,650 | $4440 | $2220 | **$2053** | $1110 | **$449** |\n| 4 | $32,150 | $5358 | $2679 | **$2477** | $1339 | **$541** |\n| 5 | $37,650 | $6274 | $3137 | **$2900** | $1568 | **$634** |\n| 6 | $43,150 | $7190 | $3595 | **$3324** | $1797 | **$727** |\n| 7 | $48,650 | $8108 | $4054 | **$3749** | $2027 | **$820** |\n| 8 | $54,150 | $9024 | $4512 | **$4173** | $2256 | **$912** |",
+          "quote_sha256": "adfbfd8e5640e298c7f3a2f12efb04e870f21993e1c0abc796d4f67ddbc1568e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Carolina TANF Policy Manual, Volume 68, sections 8.15 and 8.16",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/3zzhudmx/tanf-policy-manual-volume-68.pdf",
+          "locator": "8.15 closing note and 8.16 step H",
+          "quote": "NOTE: To be eligible, the BG must pass the gross income test and not exceed the need standard for the number of persons in the BG after budgeting earned income disregards. ... If net income is equal to or greater than the total need standard, send a denial notice.",
+          "quote_sha256": "4b9bfa5e66c2dc42a79dcd8c651e3151b94fd565647066927433680dc936f6dd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Carolina has no 28 percent test. Gross income may not exceed 185 percent of the need standard ($2,105 for three from October 1, 2026; $2,053 the year before), and net income must be below the need standard ($1,138; $1,110 the year before)."
       },
-      "title": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
-      "notes": "South Carolina Family Independence (TANF) income ceiling: gross monthly income must not exceed approximately 28% of the Federal Poverty Level per the SC benefit need standard. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 28 x federalPovertyLevel. Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Need standard is 50% FPL ($1,110 for 3); gross income limit is 185% of need standard ($2,053 for 3, about 92% FPL); maximum payment $449 for 3 (about 20% FPL).. Quote: \"To determine the Gross Income Limit, multiply the Need Standard by 1.85 and drop the cents.\" (https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf). Value left as loaded until Graham decides."
+      "title": "South Carolina TANF - Gross Income Limit (185% of the Need Standard) and Net Income Below the Need Standard (DSS TANF Policy Manual Sec. 8.15)",
+      "notes": "household_size is the benefit group. Need standard is 50 percent of poverty and the gross limit is 185 percent of the need standard. Workbook source file: sc.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    8
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_monthly_income"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            1
+                          ]
+                        },
+                        123000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                2
+                              ]
+                            },
+                            166600,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    3
+                                  ]
+                                },
+                                210500,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        4
+                                      ]
+                                    },
+                                    254300,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            5
+                                          ]
+                                        },
+                                        298000,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                6
+                                              ]
+                                            },
+                                            341800,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    7
+                                                  ]
+                                                },
+                                                385700,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "eq",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        8
+                                                      ]
+                                                    },
+                                                    429300,
+                                                    429300
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_monthly_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        185,
+                        {
+                          "op": "add",
+                          "args": [
+                            232100,
+                            {
+                              "op": "mul",
+                              "args": [
+                                23600,
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    8
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "countable_income"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        1
+                      ]
+                    },
+                    66500,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            2
+                          ]
+                        },
+                        90100,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                3
+                              ]
+                            },
+                            113800,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                137500,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    161100,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        184800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            208500,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                232100,
+                                                {
+                                                  "op": "add",
+                                                  "args": [
+                                                    232100,
+                                                    {
+                                                      "op": "mul",
+                                                      "args": [
+                                                        23600,
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            8
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "South Carolina TANF Policy Manual, Volume 68, section 8.15 (effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/3zzhudmx/tanf-policy-manual-volume-68.pdf",
+          "locator": "Section 8.15, need standard and gross income limit columns",
+          "quote": "The gross income limit, need standard and payment standard for TANF are revised each October 1st to reflect the annual adjustment to the Federal Poverty Guidelines. ... | 1 | $15,960 | $1,330 | $2660 | $665 | $1230 | $269 |\n| 2 | $21,640 | $1,803 | $3606 | $901 | $1666 | $364 |\n| 3 | $27,320 | $2,276 | $4552 | $1138 | $2105 | $460 |\n| 4 | $33,000 | $2,750 | $5500 | $1375 | $2543 | $556 |\n| 5 | $38,680 | $3,223 | $6446 | $1611 | $2980 | $651 |\n| 6 | $44,360 | $3,696 | $7392 | $1848 | $3418 | $747 |\n| 7 | $50,040 | $4,170 | $8340 | $2085 | $3857 | $843 |\n| 8 | $55,720 | $4,643 | $9286 | $2321 | $4293 | $939 |",
+          "quote_sha256": "9346e184bad19f6526b092938c8e3d33ce956679e042e91bf5c39c02c7b3bda9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Carolina TANF Policy Manual, Volume 68, sections 8.15 and 8.16",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/3zzhudmx/tanf-policy-manual-volume-68.pdf",
+          "locator": "8.15 closing note and 8.16 step H",
+          "quote": "NOTE: To be eligible, the BG must pass the gross income test and not exceed the need standard for the number of persons in the BG after budgeting earned income disregards. ... If net income is equal to or greater than the total need standard, send a denial notice.",
+          "quote_sha256": "4b9bfa5e66c2dc42a79dcd8c651e3151b94fd565647066927433680dc936f6dd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Carolina has no 28 percent test. Gross income may not exceed 185 percent of the need standard ($2,105 for three from October 1, 2026; $2,053 the year before), and net income must be below the need standard ($1,138; $1,110 the year before)."
+      },
+      "title": "South Carolina TANF - Gross Income Limit (185% of the Need Standard) and Net Income Below the Need Standard (DSS TANF Policy Manual Sec. 8.15)",
+      "notes": "household_size is the benefit group. Need standard is 50 percent of poverty and the gross limit is 185 percent of the need standard. The table is revised every October 1. Workbook source file: sc.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people at the $2,105 gross limit passes",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 210500,
+        "countable_income": 105250,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people one cent over the gross limit fails",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 210501,
+        "countable_income": 105250,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "In September 2026 the limit was $2,053",
+      "on": "2026-09-30",
+      "facts": {
+        "gross_monthly_income": 205301,
+        "countable_income": 0,
+        "household_size": 3
+      },
+      "expect": false
     }
   ],
   "origin": [

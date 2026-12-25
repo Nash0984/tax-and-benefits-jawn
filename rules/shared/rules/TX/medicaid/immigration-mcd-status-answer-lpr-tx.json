@@ -1,0 +1,176 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.tx",
+  "title": "Texas: Medicaid and CHIP answer for 1 immigration status",
+  "description": "Texas answer in MCD for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "Texas covers lawfully residing children. It does not give Medicaid to adult green card holders who came on or after August 22, 1996, even after five years, unless they have 40 quarters of work or another exception such as a military tie. Answer: Children, or adults with 40 work quarters after five years. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Use the following chart to determine eligibility: for all LPRs and Parolees applying for TANF; and adult LPRs and Parolees applying for Medicaid who were admitted into the U.S. on or after Aug. 22, 1996.",
+                "quote_sha256": "0aecea98875adbf94eaa40830ea453f119eb4bcc32a426172a3c3ca4d80c1384",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Exceptions: An LPR meets the eligibility requirements if the person: is a naturalized citizen; is an honorably discharged veteran or active duty military member;",
+                "quote_sha256": "24a2d1bc03690f719a9f61b59239fd8646f3939ec63cc2f78c9d5e521f729ac9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "An LPR admitted on or after Aug. 22, 1996, must meet a five-year waiting period from their legal date of entry and have 40 qualifying quarters of Social Security coverage before they are eligible for Medicaid unless they meet an exception.",
+                "quote_sha256": "a756bc465408690bc81c8c16f9a3d4def1ea0558fbd47033fb94b44b2e3a34e6",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+          "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "Use the following chart to determine eligibility: for all LPRs and Parolees applying for TANF; and adult LPRs and Parolees applying for Medicaid who were admitted into the U.S. on or after Aug. 22, 1996.",
+          "quote_sha256": "0aecea98875adbf94eaa40830ea453f119eb4bcc32a426172a3c3ca4d80c1384",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "Exceptions: An LPR meets the eligibility requirements if the person: is a naturalized citizen; is an honorably discharged veteran or active duty military member;",
+          "quote_sha256": "24a2d1bc03690f719a9f61b59239fd8646f3939ec63cc2f78c9d5e521f729ac9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+          "quote": "An LPR admitted on or after Aug. 22, 1996, must meet a five-year waiting period from their legal date of entry and have 40 qualifying quarters of Social Security coverage before they are eligible for Medicaid unless they meet an exception.",
+          "quote_sha256": "a756bc465408690bc81c8c16f9a3d4def1ea0558fbd47033fb94b44b2e3a34e6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+          "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+          "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Chart C: Medicaid test for adult LPRs admitted on or after Aug. 22, 1996 needs 40 qualifying quarters and five years since entry, unless an exception (veteran or active duty, spouse or child of one, naturalized, pre-1996 entry with 40 quarters, SSI or Medicaid on Aug. 22, 1996, Battered Aliens). Children under CHIPRA 214 come from the Reference Guide and Bulletin 26-15. Handbook A-342 Revision 25-1 effective Jan. 1, 2025; issued by Texas Health and Human Services Commission. Flags: Texas page not fetchable (HTTP 403). Quote not verified. Logic check against federal law: 8 U.S.C. 1613 five-year bar and 1612(b)(1) state option allow this answer, and 1903(v)(4)(A) allows the child option. Needs a fetch from an unblocked network or a saved copy. Chart C covers adult LPRs for Medicaid; the five-year plus 40-quarter rule and the Oct. 1, 2026 child option are confirmed by Bulletin 26-15 (added source). The handbook page itself was not changed by H.R. 1 text (A-342 header shows Revision 25-1)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Texas: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Texas: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

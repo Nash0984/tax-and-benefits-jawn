@@ -4,38 +4,70 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.ut"
   ],
-  "title": "Utah heating cooling allowance",
-  "statement": "Utah heating cooling allowance",
+  "title": "Utah SNAP heating and cooling allowance, monthly",
+  "statement": "Utah SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 34800,
+      "value": 51400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 3, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Utah",
+          "quote": "Utah | 514 | 431 | 0 | 0 | 0 | 0 | 0 | 59 | 0",
+          "quote_sha256": "924fa1a5a76f73be256f68f575119fce377f45490ced8754f5a8543172895a75",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $348 does not match any published amount for this period."
       },
-      "title": "Utah heating cooling allowance",
-      "notes": "Utah uses standard federal SNAP rules without Broad-Based Cat-El. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HCSUA $514; BUA/LUA $431. Quote: \"Utah | 514 | 431 | 0 | 0 | 0 | 0 | 0 | 59 | 0\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Utah SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 53200,
+      "legal_basis": [
+        {
+          "citation": "Utah DWS, Changes to SNAP Benefits, October 1, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_14_-_SNAP_Standard_Deduction,_Shelter,_and_Minimum_issuance_Tables.htm",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $348 does not match any published amount for this period."
+      },
+      "title": "Utah SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

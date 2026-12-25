@@ -1,0 +1,1426 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcr.status-answer",
+  "title": "Medicare: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Medicare. Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.",
+  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "medicare",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+                "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+                "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+          "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+          "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+          "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "subsection (a) shall apply beginning on the date that is 18 months after July 4, 2025.",
+          "quote_sha256": "541c33e20ab5e8d0a7f5b74c8eb5e5a65f784d4449ab244e0fa260ecbf1387bb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+          "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+          "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "DATES: These regulations are effective on January 1, 2027.",
+          "quote_sha256": "7c4b1e9ff2375e20aa9f7e8eca2a58342d2af829166426e031e5ba4ed5ec8645",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "(2) Is a resident of the United States and, effective July 4, 2025, is-- (i) A citizen or national of the United States; (ii) An alien lawfully admitted for permanent residence under the Immigration and Nationality Act who has continuously resided in the United States for 5 years immediately preceding the first month in which they meet all other requirements for entitlement to hospital insurance; (iii) An alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980; or (iv) An individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in 8 U.S.C. 1612(b)(2)(G).",
+          "quote_sha256": "35f5c38c5254a6062ab42510a5c3c691baee3868a72de0d5547fa7fec475d921",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "Individuals who do not meet these criteria and who were enrolled in Medicare on or before July 4, 2025, will have their coverage terminated effective February 1, 2027, which is the date that is 18 months after enactment of the WFTC legislation (July 4, 2025).",
+          "quote_sha256": "0d78370b4de594c7c6a50c881e481c1b64df72d0351967d489e7e1a91cbd1b82",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+          "quote": "To be eligible for Medicare, a person must be: • A U.S. citizen or U.S. national • A lawful permanent resident (green card holder) • A Cuban-Haitian entrant • Lawfully living in the U.S. under the Compacts of Free Association",
+          "quote_sha256": "17ed97d2e2fbfaa891d0e0ba9eae3a4170f2a807727e2d4cb6ff71008cf6f01d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+          "quote": "or their Medicare coverage will end February 1, 2027",
+          "quote_sha256": "b33bc2d096b078face5f54b2ae6c2f452cf380774eae0573bbef13c7896d0e05",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS Product No. 12238 (Dec. 2026)",
+          "role": "explains",
+          "url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf",
+          "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
+          "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+          "quote_sha256": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "that such individual's entitlement to, or enrollment for, benefits under this title will be terminated as of the date that is 18 months after the date of the enactment of this section.",
+          "quote_sha256": "508879af01130610a9fe1a2dc9e4f38008c1533f9f216a091209b84856d0493f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
+          "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+                "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+                "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+          "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+          "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+          "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "quote": "subsection (a) shall apply beginning on the date that is 18 months after July 4, 2025.",
+          "quote_sha256": "541c33e20ab5e8d0a7f5b74c8eb5e5a65f784d4449ab244e0fa260ecbf1387bb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+          "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+          "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "DATES: These regulations are effective on January 1, 2027.",
+          "quote_sha256": "7c4b1e9ff2375e20aa9f7e8eca2a58342d2af829166426e031e5ba4ed5ec8645",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "(2) Is a resident of the United States and, effective July 4, 2025, is-- (i) A citizen or national of the United States; (ii) An alien lawfully admitted for permanent residence under the Immigration and Nationality Act who has continuously resided in the United States for 5 years immediately preceding the first month in which they meet all other requirements for entitlement to hospital insurance; (iii) An alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980; or (iv) An individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in 8 U.S.C. 1612(b)(2)(G).",
+          "quote_sha256": "35f5c38c5254a6062ab42510a5c3c691baee3868a72de0d5547fa7fec475d921",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "Individuals who do not meet these criteria and who were enrolled in Medicare on or before July 4, 2025, will have their coverage terminated effective February 1, 2027, which is the date that is 18 months after enactment of the WFTC legislation (July 4, 2025).",
+          "quote_sha256": "0d78370b4de594c7c6a50c881e481c1b64df72d0351967d489e7e1a91cbd1b82",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+          "quote": "To be eligible for Medicare, a person must be: • A U.S. citizen or U.S. national • A lawful permanent resident (green card holder) • A Cuban-Haitian entrant • Lawfully living in the U.S. under the Compacts of Free Association",
+          "quote_sha256": "17ed97d2e2fbfaa891d0e0ba9eae3a4170f2a807727e2d4cb6ff71008cf6f01d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+          "quote": "or their Medicare coverage will end February 1, 2027",
+          "quote_sha256": "b33bc2d096b078face5f54b2ae6c2f452cf380774eae0573bbef13c7896d0e05",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS Product No. 12238 (Dec. 2026)",
+          "role": "explains",
+          "url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf",
+          "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
+          "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+          "quote_sha256": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "that such individual's entitlement to, or enrollment for, benefits under this title will be terminated as of the date that is 18 months after the date of the enactment of this section.",
+          "quote_sha256": "508879af01130610a9fe1a2dc9e4f38008c1533f9f216a091209b84856d0493f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
+          "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date. From 2027-01-01 the answer is che = Y, cofa = Y (Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.)"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Cuban or Haitian entrant on 2027-01-01: Yes",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) on 2027-01-01: Yes",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

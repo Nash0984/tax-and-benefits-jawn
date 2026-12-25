@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-chip-eligible-gate",
+  "former_ids": [
+    "fr_fed_cross_chip_eligible_gate"
+  ],
+  "title": "CROSS_ENROLLMENT_CHIP: ChipEligible — CHIP Boundary Routing Decision",
+  "statement": "A household routes to CHIP when it has at least one child under 19 and MAGI income as a percentage of FPL does not exceed the CHIP threshold.",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder19",
+      "unit": "count"
+    },
+    {
+      "fact": "percentOfFpl",
+      "unit": "percent"
+    },
+    {
+      "fact": "chipFplThresholdPct",
+      "unit": "percent"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "childrenUnder19"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "percentOfFpl"
+                },
+                {
+                  "fact": "chipFplThresholdPct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1397bb(b)(1)(A); 42 U.S.C. § 1397bb(b)(1)(B)(i); 42 CFR § 435.1200",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing cross-enrollment gate fr_fed_cross_chip_eligible_gate from Nash0984/JAWNmono1 seedZ3FormalRules.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_fed_cross_chip_eligible_gate passes in-band",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder19": 1,
+        "percentOfFpl": 180,
+        "chipFplThresholdPct": 200
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_fed_cross_chip_eligible_gate fails out-of-band",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder19": 0,
+        "percentOfFpl": 180,
+        "chipFplThresholdPct": 200
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedZ3FormalRules.ts",
+      "locator": "fr_fed_cross_chip_eligible_gate"
+    }
+  ]
+}

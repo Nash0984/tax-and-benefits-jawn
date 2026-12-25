@@ -4,25 +4,38 @@
   "former_ids": [
     "ontology.de_tanf_income_gross"
   ],
-  "title": "Delaware TANF gross monthly income must not exceed the payment standard for the household size per DE DHSS DSS TANF Policy Manual.",
-  "statement": "Delaware TANF gross monthly income must not exceed the payment standard for the household size per DE DHSS DSS TANF Policy Manual.",
+  "title": "Delaware TANF: a family meets the income tests when gross income is within 185 percent of the standard of need and net income is within the payment standard (applicants) or the standard of need (recipients).",
+  "statement": "Delaware TANF: a family meets the income tests when gross income is within 185 percent of the standard of need and net income is within the payment standard (applicants) or the standard of need (recipients).",
   "program": "tanf",
   "jurisdiction": "DE",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_received_in_last_4_months",
+      "unit": "bool"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_de_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +52,106 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_monthly_income"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "add",
+                                  "args": [
+                                    {
+                                      "op": "mul",
+                                      "args": [
+                                        185,
+                                        {
+                                          "op": "div",
+                                          "args": [
+                                            {
+                                              "op": "add",
+                                              "args": [
+                                                {
+                                                  "op": "mul",
+                                                  "args": [
+                                                    75,
+                                                    {
+                                                      "fact": "federal_poverty_level"
+                                                    }
+                                                  ]
+                                                },
+                                                9999
+                                              ]
+                                            },
+                                            10000
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    50
+                                  ]
+                                },
+                                100
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "countable_income"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "tanf_received_in_last_4_months"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                100,
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "op": "add",
+                                      "args": [
+                                        {
+                                          "op": "mul",
+                                          "args": [
+                                            75,
+                                            {
+                                              "fact": "federal_poverty_level"
+                                            }
+                                          ]
+                                        },
+                                        9999
+                                      ]
+                                    },
+                                    10000
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "tanfPaymentStandard"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,22 +165,94 @@
       },
       "legal_basis": [
         {
-          "citation": "31 Del. C. Sec. 508; 45 CFR 260.30",
+          "citation": "Delaware TANF State Plan 2023-2026, income tests",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf"
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf",
+          "locator": "Income tests",
+          "quote": "185% of the standard of need will be used in the gross income test. The standard of need used is 75% of the federal poverty level.",
+          "quote_sha256": "fcceffe4a8a741963811331771d16620fb24a4de5f13dd2eb331a00aab191915",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan 2026-2029, Exhibit 1",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Exhibit 1",
+          "quote": "Assistance is denied if the income exceeds 185% of the applicable TANF standard of need.",
+          "quote_sha256": "2c3de62131836de3a9f37783bc01d9b7bbd5cf36081c7cfb3499751f92617a2e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan 2026-2029, net income test, applicants",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Income Tests to Determine Eligibility",
+          "quote": "For applicants, defined as families who have not received assistance in at least one of the four months immediately preceding the application, the net income is compared to the payment standard.",
+          "quote_sha256": "8e40c2fb4d36b0002d03a25b846158ef4e6e7e01ca0ec3f166aa104e3cf74c72",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan 2026-2029, net income test, recipients",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Income Tests to Determine Eligibility",
+          "quote": "For recipients, defined as families who have received assistance in at least one of the four months preceding the application or are current recipients, the net income is compared to the standard of need.",
+          "quote_sha256": "5100e016eef4cde787131dd3af310f657318456288a8616b39b77aa16629a2ff",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Gross income is tested against 185 percent of the standard of need, not the payment standard. The payment standard is the applicant's net income limit, and a recipient's net limit is the standard of need."
       },
-      "title": "Delaware TANF gross monthly income must not exceed the payment standard for the household size per DE DHSS DSS TANF Policy Manual.",
-      "notes": "Delaware TANF gross monthly income must not exceed the payment standard for the household size per DE DHSS DSS TANF Policy Manual. Decides: tanf_de_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income under 185% of the standard of need; applicant net income under the payment standard. Quote: \"Gross income test: Compares the family's income to 185% of the applicable standard of need. Both applicants and recipients must pass this income test\" (https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf). Value left as loaded until Graham decides."
+      "title": "Delaware TANF: a family meets the income tests when gross income is within 185 percent of the standard of need and net income is within the payment standard (applicants) or the standard of need (recipients).",
+      "notes": "countable_income is net income: after $90 of each worker's earnings and child care for applicants, and also after the $30 plus one-third disregard, if it applies, for recipients. tanf_received_in_last_4_months is true for a current recipient. The standard of need is 75 percent of the monthly poverty level, rounded up to a dollar, and the gross limit is 185 percent of it, rounded to the nearest dollar. That gives every published limit for 1 to 8 people from October 2025 and October 2026 ($3,082, then $3,160, for 3). Delaware changes to the new year's poverty guideline on October 1, not in January. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Applicant at both limits and marked eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 316000,
+        "countable_income": 40500,
+        "tanf_received_in_last_4_months": false,
+        "federal_poverty_level": 227667,
+        "tanfPaymentStandard": 40500,
+        "tanf_de_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Applicant at both limits but marked not eligible: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 316000,
+        "countable_income": 40500,
+        "tanf_received_in_last_4_months": false,
+        "federal_poverty_level": 227667,
+        "tanfPaymentStandard": 40500,
+        "tanf_de_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Applicant net one cent over and marked not eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 316000,
+        "countable_income": 40501,
+        "tanf_received_in_last_4_months": false,
+        "federal_poverty_level": 227667,
+        "tanfPaymentStandard": 40500,
+        "tanf_de_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

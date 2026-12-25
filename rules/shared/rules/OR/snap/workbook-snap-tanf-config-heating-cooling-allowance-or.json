@@ -4,38 +4,68 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.or"
   ],
-  "title": "Oregon heating cooling allowance",
-  "statement": "Oregon heating cooling allowance",
+  "title": "Oregon SNAP heating and cooling allowance, monthly",
+  "statement": "Oregon SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "OR",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 39000,
+      "value": 51500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 27, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://ch461rules.odhs.oregon.gov/historical/461-160-0420_history.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Oregon",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $390 does not match any published amount for this period."
       },
-      "title": "Oregon heating cooling allowance",
-      "notes": "Oregon uses Broad-Based Cat-El at 185% FPL (OAR 461-135-0570). ODHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $515/month. Quote: \"461-160-0420 Temporary Effective 10-01-25 through 12-31-25 ... A full standard utility allowance of $515 per month is used if the household group ... is billed for heating or cooling costs for its dwelling. ... A telephone standard utility allowance of $81 per month is used if the filing group is bi\" (https://ch461rules.odhs.oregon.gov/historical/461-160-0420_history.pdf). Value left as loaded until Graham decides."
+      "title": "Oregon SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 53300,
+      "legal_basis": [
+        {
+          "citation": "OAR 461-160-0420",
+          "role": "sets",
+          "url": "https://ch461rules.odhs.oregon.gov/rules/461-160-0420.pdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $390 does not match any published amount for this period."
+      },
+      "title": "Oregon SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

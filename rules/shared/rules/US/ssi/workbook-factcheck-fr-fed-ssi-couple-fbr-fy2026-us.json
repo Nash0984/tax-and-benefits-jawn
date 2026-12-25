@@ -4,18 +4,20 @@
   "former_ids": [
     "workbook.factcheck.fr_fed_ssi_couple_fbr_fy2026.us"
   ],
-  "title": "SSI Couple FBR - FY2026 $1491/month",
-  "statement": "SSI Couple FBR - FY2026 $1491/month",
+  "title": "SSI federal benefit rate, couple, monthly",
+  "statement": "SSI federal benefit rate, couple, monthly",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 149100,
@@ -29,17 +31,42 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
       },
-      "title": "SSI Couple FBR - FY2026 $1491/month",
-      "notes": "ADDED 2026-09-06: verified directly against SSA.gov current SSI benefits page. Companion to fr_fed_ssi_couple_fbr_fy2025, which remains correct for its own fiscal year and was not overwritten."
+      "title": "SSI federal benefit rate, couple, monthly"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 154400,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
+      },
+      "title": "SSI federal benefit rate, couple, monthly"
     }
   ],
   "origin": [

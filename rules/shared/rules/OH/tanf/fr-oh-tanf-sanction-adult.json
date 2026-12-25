@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_oh_tanf_sanction_adult"
   ],
-  "title": "Ohio Works First - Adult-Removal Sanction; Child-Only Grant Continues (OAC Sec. 5101:1-23-20.1)",
-  "statement": "Ohio Works First - Adult-Removal Sanction; Child-Only Grant Continues (OAC Sec. 5101:1-23-20.1)",
+  "title": "Ohio Works First - Three-Tier Sanction Ends Cash for the Whole Assistance Group (ORC Sec. 5107.16; OAC Sec. 5101:1-3-15)",
+  "statement": "Ohio Works First - Three-Tier Sanction Ends Cash for the Whole Assistance Group (ORC Sec. 5107.16; OAC Sec. 5101:1-3-15)",
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "owfAdultBenefitCents",
-      "unit": "see facts.json"
+      "fact": "owfSanctionApplied",
+      "unit": "count"
     },
     {
-      "fact": "owfSanctionApplied",
-      "unit": "see facts.json"
+      "fact": "owfMonthlyCents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -44,7 +45,7 @@
               "op": "eq",
               "args": [
                 {
-                  "fact": "owfAdultBenefitCents"
+                  "fact": "owfMonthlyCents"
                 },
                 0
               ]
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "OAC Sec. 5101:1-23-20.1; ORC Sec. 5107.26; 42 USC 607(e)(1)",
+          "citation": "Ohio Rev. Code 5107.16(A)",
           "role": "sets",
-          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.16"
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.16",
+          "locator": "Division (A)(1)",
+          "quote": "For a first failure or refusal, the county\ndepartment shall deny or terminate the assistance group's eligibility to participate in Ohio works first for one payment month or until the failure or refusal ceases, whichever is longer;",
+          "quote_sha256": "e2b93c5831e953580df37a3f9307768abf90e7e8cf7e75ed6ecd7042283ef84e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Adm. Code 5101:1-3-15(D) (effective January 1, 2024)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-3-15",
+          "locator": "Paragraph (D)",
+          "quote": "All individuals in the OWF assistance group in accordance with rule 5101:1-23-10 of the Administrative Code at the time of the failure and/or refusal are included in the sanction.",
+          "quote_sha256": "2ad0b7c462559cb0f92bfc96042913c8b5b066981643db7c2697fb48839c2529",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Ohio does not remove only the adult. A sanction ends the whole assistance group's cash for 1, 3 or 6 months, or until the failure stops."
       },
-      "title": "Ohio Works First - Adult-Removal Sanction; Child-Only Grant Continues (OAC Sec. 5101:1-23-20.1)",
-      "notes": "Ohio Works First removes the non-compliant adult from the assistance group when work requirements are violated without good cause. The remaining children continue to receive a child-only OWF grant. Z3 encodes: owfSanctionApplied = 1 -> owfAdultBenefitCents must be 0. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Full-family sanction: the whole assistance group is denied or terminated for 1, 3 or 6 months or until compliance (ORC 5107.16(A); OAC 5101:1-3-15).. Quote: \"(1) For a first failure or refusal, the county department shall deny or terminate the assistance group's eligibility to participate in Ohio works first for one payment month or until the failure or refusal ceases, whichever is longer;\" (https://codes.ohio.gov/ohio-revised-code/section-5107.16). Value left as loaded until Graham decides."
+      "title": "Ohio Works First - Three-Tier Sanction Ends Cash for the Whole Assistance Group (ORC Sec. 5107.16; OAC Sec. 5101:1-3-15)",
+      "notes": "The sanction lasts 1 month the first time, 3 the second and 6 after that, or until the family complies if longer. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Sanctioned family gets no cash",
+      "on": "2026-12-01",
+      "facts": {
+        "owfSanctionApplied": 1,
+        "owfMonthlyCents": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Sanctioned family cannot keep a children's share",
+      "on": "2026-12-01",
+      "facts": {
+        "owfSanctionApplied": 1,
+        "owfMonthlyCents": 38200
+      },
+      "expect": false
     }
   ],
   "origin": [

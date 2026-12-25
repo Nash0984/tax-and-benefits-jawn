@@ -10,24 +10,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "inputs": [
     {
       "fact": "v.encumbrance",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.excluded",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.exempt_from_equity_test",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.fair_market_value",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -61,7 +62,7 @@
                           "fact": "v.fair_market_value"
                         },
                         {
-                          "ref": "snap.param.vehicle_fmv_threshold"
+                          "ref": "snap.param.vehicle-fmv-threshold"
                         }
                       ]
                     }
@@ -81,7 +82,7 @@
                               "fact": "v.fair_market_value"
                             },
                             {
-                              "ref": "snap.param.vehicle_fmv_threshold"
+                              "ref": "snap.param.vehicle-fmv-threshold"
                             }
                           ]
                         }
@@ -132,7 +133,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

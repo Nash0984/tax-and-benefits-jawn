@@ -4,98 +4,209 @@
   "former_ids": [
     "ontology.dc_medicaid_work_req_exemption_4001"
   ],
-  "title": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-  "statement": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+  "title": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
+  "statement": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
   "program": "medicaid",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "caretaker_child_under_6",
-      "unit": "see facts.json"
+      "fact": "formerFosterCareGroup",
+      "unit": "bool"
     },
     {
-      "fact": "disability_verified",
-      "unit": "see facts.json"
+      "fact": "meetsIndianDefinition",
+      "unit": "bool"
     },
     {
-      "fact": "full_time_student",
-      "unit": "see facts.json"
+      "fact": "isParentGuardianCaretakerOrFamilyCaregiverExcluded",
+      "unit": "bool"
     },
     {
-      "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "fact": "isVeteranRated100PercentTotal",
+      "unit": "bool"
     },
     {
-      "fact": "medicaid_dc_work_req_exempt",
-      "unit": "see facts.json"
+      "fact": "compliantWithSection407Requirements",
+      "unit": "bool"
     },
     {
-      "fact": "medically_frail",
-      "unit": "see facts.json"
+      "fact": "inSnapHouseholdNotExemptFromWorkRequirement",
+      "unit": "bool"
+    },
+    {
+      "fact": "inDrugOrAlcoholTreatmentProgram",
+      "unit": "bool"
+    },
+    {
+      "fact": "isInmateOfPublicInstitution",
+      "unit": "bool"
+    },
+    {
+      "fact": "isPregnantOrPostpartum",
+      "unit": "bool"
+    },
+    {
+      "fact": "isBlindOrDisabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasSubstanceUseDisorder",
+      "unit": "bool"
+    },
+    {
+      "fact": "inStableRecoveryFiveYearsOrMore",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasDisablingMentalDisorder",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasAdlImpairingDisability",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasSeriousOrComplexMedicalCondition",
+      "unit": "bool"
+    },
+    {
+      "fact": "conditionSignificantlyImpairsCommunityEngagement",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "or",
-          "args": [
-            {
-              "op": "not",
-              "args": [
-                {
-                  "op": "or",
-                  "args": [
-                    {
-                      "fact": "is_pregnant"
-                    },
-                    {
-                      "fact": "disability_verified"
-                    },
-                    {
-                      "fact": "full_time_student"
-                    },
-                    {
-                      "fact": "caretaker_child_under_6"
-                    },
-                    {
-                      "fact": "medically_frail"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "fact": "medicaid_dc_work_req_exempt"
-            }
-          ]
+          "ref": "medicaid-community-engagement-specified-excluded-individual"
         }
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 9033 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1(b) as amended; 42 CFR 440.315",
+          "citation": "42 U.S.C. 1396a(xx)(9)(A)(ii); P.L. 119-21 sec. 71119",
           "role": "sets",
           "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+        },
+        {
+          "citation": "42 CFR 435.554(b) and (c)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Graham O'Neill: reviewed against 42 U.S.C. 1396a(xx)(9)(A)(ii), 42 CFR 435.554, and 42 CFR 435.552 (2026-12-21)",
+        "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Graham O'Neill",
+        "at": "2026-12-21",
+        "reason": "Corrected inverted Z3 implication logic by delegating to the existing federal specified-exclusion rule, which applies the complete federal caregiver definitions rather than inferring caregiver status from primary-care responsibility alone. Removed full_time_student as an exemption because education is a qualifying activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552. Aligned the effective date to 2027-01-01 and cited P.L. 119-21 sec. 71119 / 42 U.S.C. 1396a(xx)(9) / 42 CFR 435.554."
       },
-      "title": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-      "notes": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification Decides: medicaid_dc_work_req_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Parent or caretaker exclusion covers a dependent child 13 and under (or a disabled individual), not under 6; half-time school enrollment counts as meeting the requirement, not an exemption.. Quote: \"(III) who is the parent, guardian, caretaker relative, or family caregiver (as defined in section 2 of the RAISE Family Caregivers Act) of a dependent child 13 years of age and under or a disabled individual;\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+      "title": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
+      "notes": "Starting January 1, 2027, delegates to medicaid-community-engagement-specified-excluded-individual for all ten groups in 42 CFR 435.554(c), including the statutory parent, guardian, caretaker-relative, and family-caregiver exclusions. This reuses the existing isParentGuardianCaretakerOrFamilyCaregiverExcluded fact, whose caller must apply the complete federal definitions, including the child age limit of 13 years and under. The DC caregiver-child-age parameter remains available to consumers that need the numeric boundary; this rule does not approximate the legal caregiver categories from child age and primary-care responsibility alone. At least half-time education counts as a qualifying activity, not an exclusion, under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Person in none of the federal exclusion groups",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A caregiver already qualified under the federal definition is excluded",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": true,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pregnant individual is excluded",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": true,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Full-time student alone is not a categorical exclusion",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false,
+        "full_time_student": true
+      },
+      "expect": false
     }
   ],
   "origin": [

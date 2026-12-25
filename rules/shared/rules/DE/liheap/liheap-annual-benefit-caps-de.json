@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.de",
+  "title": "DE LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 DE LIHEAP annual heating benefit cap ($500) and cooling benefit cap ($200) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 50000,
+        "annualCoolingBenefitCents": 20000
+      },
+      "legal_basis": [
+        {
+          "citation": "DE DHSS DSS LIHEAP State Plan CY2025 @source-cited",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 DE LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "DE"
+    }
+  ]
+}

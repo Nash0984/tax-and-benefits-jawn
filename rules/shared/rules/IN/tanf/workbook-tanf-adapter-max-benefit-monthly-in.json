@@ -4,38 +4,52 @@
   "former_ids": [
     "workbook.tanf_adapter.max_benefit_monthly.in"
   ],
-  "title": "IN TANF: benefitMax",
-  "statement": "IN TANF: benefitMax",
+  "title": "Indiana TANF maximum monthly benefit, assistance group of three",
+  "statement": "Indiana TANF maximum monthly benefit, assistance group of three",
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
-  "period": "none",
+  "period": "month",
   "versions": [
     {
       "effective": {
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 28800,
+      "value": 51300,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 6, column benefitMax (no citation in the source row)",
+          "citation": "Indiana SNAP and TANF Policy Manual 3050.10.00, Maximum Benefits (C)",
           "role": "sets",
-          "url": "https://www.in.gov/dA/ca19d2287e/Indiana-TANF-State-Plan_Renewal.pdf?language_id=1"
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3050.10.00",
+          "quote": "MAXIMUM BENEFITS AG WITH A RECIPIENT PARENT AND/OR CARETAKER ... Maximum Benefit EFFECTIVE 7/1/2025 ... 3 $513 8 $1033",
+          "quote_sha256": "a93cfa4d3494e7f7951d680f60b3df3373c274840ce4c7a022fdaf5dbc9ee410",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA Division of Family Resources, About TANF",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/",
+          "locator": "How much is the TANF cash assistance payment?",
+          "quote": "|Assistance Group Size |Recipient Parent and/or Caretaker |Children Only | ... |3 |$513 |$513 |",
+          "quote_sha256": "423850aa2665e336f78eae409369648e66aa1e164c039790438d66c148a3bf61",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $288 is an older figure for three people. The maximum has been $513 since July 1, 2025."
       },
-      "title": "IN TANF: benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $513 for a family of 3 ($288 was the older payment). Quote: \"The maximum benefit amount by household size is as follows: # of Members Monthly Amount 1 $248 2 409 3 513 4 617\" (https://www.in.gov/dA/ca19d2287e/Indiana-TANF-State-Plan_Renewal.pdf?language_id=1). Value left as loaded until Graham decides."
+      "title": "Indiana TANF maximum monthly benefit, assistance group of three",
+      "notes": "This is the maximum for a group of three. Sizes one to eight are in workbook.snap-tanf-config.tanf-max-benefit.hh1.in to hh8.in. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

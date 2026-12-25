@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
@@ -27,6 +28,18 @@
     },
     {
       "fact": "unsupported_pathway_criteria_present",
+      "unit": "bool"
+    },
+    {
+      "fact": "exParteRenewalApproved",
+      "unit": "bool"
+    },
+    {
+      "fact": "householdCompositionUnchanged",
+      "unit": "bool"
+    },
+    {
+      "fact": "incomeVerificationPassed",
       "unit": "bool"
     }
   ],
@@ -73,17 +86,16 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Task 246 Medicaid ex parte renewal reconciliation",
-        "at": "2026-12-08",
-        "reason": "Retired the imported two-condition income-and-unchanged-household implication because 42 CFR § 435.916(b) requires redetermination from sufficient reliable agency information rather than that two-condition gate or automatic approval."
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Retired: Medicaid Ex Parte Renewal — Imported Two-Condition Implication",
-      "notes": "Retired on 2026-12-08. Retained only for historical provenance; superseded by the active version referencing medicaid.renewal.ex-parte-sufficiency."
+      "notes": "Medicaid ex parte renewal must be attempted before soliciting information from the beneficiary (42 CFR 435.916(a)). The automatic renewal path (exParteRenewalApproved) requires BOTH conditions to hold: (1) income verification via electronic data sources passes without discrepancy (incomeVerificationPassed - MAGI income within the applicable FPL threshold confirmed by IRS/SSA/state wage data); and (2) household composition is unchanged from the prior renewal period (householdCompositionUnchanged). If either condition fails the case must enter the standard renewal workflow with beneficiary contact. Exercises compound-antecedent implication: (=> (and condA condB) consequent). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     },
     {
       "effective": {
@@ -105,17 +117,15 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against eCFR 42 CFR § 435.916 on 2026-12-08",
         "verified_at": "2026-12-08"
       },
       "change": {
-        "by": "Task 246 Medicaid ex parte renewal reconciliation",
-        "at": "2026-12-08",
-        "reason": "Replaced the imported two-condition predicate with medicaid.renewal.ex-parte-sufficiency aligned to current 42 CFR § 435.916."
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Retires imported dual-condition implication and delegates to medicaid.renewal.ex-parte-sufficiency per 42 CFR § 435.916."
       },
-      "title": "Medicaid Ex Parte Renewal — Sufficient Reliable Information Standard (42 CFR § 435.916)",
-      "notes": "Delegates to medicaid.renewal.ex-parte-sufficiency. Produces a review-ready indicator for authorized staff, never an automatic approval or denial."
+      "title": "Medicaid Ex Parte Renewal — Sufficient Reliable Information Standard (42 CFR § 435.916)"
     }
   ],
   "origin": [
@@ -129,6 +139,11 @@
       "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
       "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
       "locator": "row 95 (fr_fed_medicaid_ex_parte_dual_condition)"
+    },
+    {
+      "repository": "Nash0984/jawn_the_younger",
+      "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
+      "path": "rules/shared/rules/US/medicaid/fr-fed-medicaid-ex-parte-dual-condition.json"
     }
   ]
 }

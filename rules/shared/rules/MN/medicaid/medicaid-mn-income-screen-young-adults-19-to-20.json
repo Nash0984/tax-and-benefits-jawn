@@ -10,16 +10,17 @@
   "program": "medicaid",
   "jurisdiction": "MN",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncomePercentOfFPL",
-      "unit": "see facts.json"
+      "fact": "countable_income_fpl_percent",
+      "unit": "percent"
     },
     {
       "fact": "verifiedCoverageGroupCode",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "versions": [
@@ -46,10 +47,10 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "countableIncomePercentOfFPL"
+                  "fact": "countable_income_fpl_percent"
                 },
                 {
-                  "ref": "medicaid.mn.income_limit_percent.young_adults_19_to_20"
+                  "ref": "medicaid.mn.income-limit-percent.young-adults-19-to-20"
                 }
               ]
             }
@@ -102,7 +103,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

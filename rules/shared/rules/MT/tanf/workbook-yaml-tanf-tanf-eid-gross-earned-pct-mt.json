@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.tanf_tanf_eid_gross_earned_pct.mt"
   ],
-  "title": "TANF tanf_eid_gross_earned_pct",
-  "statement": "TANF tanf_eid_gross_earned_pct",
+  "title": "Montana TANF earned income disregard: percent of earnings left after the first $200",
+  "statement": "Montana TANF earned income disregard: percent of earnings left after the first $200",
   "program": "tanf",
   "jurisdiction": "MT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,24 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 25,
       "legal_basis": [
         {
-          "citation": "ARM 37.78.406; DPHHS TANF Policy Manual (TANF 602-1); 45 CFR Sec. 260.30",
-          "role": "sets"
+          "citation": "Montana TANF Manual 602-1, Income Disregards",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF602-1Jan012018.pdf",
+          "locator": "TANF Cash Earned Income Disregards",
+          "quote": "1. $200 work expense;\n2. Twenty-five percent (25%) of remaining earned income;",
+          "quote_sha256": "899f8928516b9fa4fc13904d1e8031065259ab61ae7f4cd49057430c1ea5683a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF State Plan, Section F",
+          "role": "explains",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "Section F(2)",
+          "quote": "a. $200 work expense. b. Twenty-five percent (25%) of the balance;",
+          "quote_sha256": "94fe4a7d91f094ed59f86d9cf390444e87b96075cf8a8a0eab5bb7e849e0e30f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 50 percent is not in Montana policy. Montana takes off $200 and then 25 percent of what is left."
       },
-      "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Montana FAIM TANF State Plan; WRD 2023 Table II.A.1. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $200 plus 25% of remaining earned income (ARM 37.78.406). Quote: \"These disregards and the order in which they are applied are: 1. $200 work expense; 2. Twenty-five percent (25%) of remaining earned income; 3. Up to $200 per month per dependent for care required for employment.\" (http://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF602-1Jan012018.pdf). Value left as loaded until Graham decides."
+      "title": "Montana TANF earned income disregard: percent of earnings left after the first $200",
+      "notes": "The first $200 of each wage earner's monthly earnings comes off before the 25 percent. No rule in the repository holds the $200. The draft 2027 to 2029 plan keeps both."
     }
   ],
   "origin": [

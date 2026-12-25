@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "tanfSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanfSanctionDurationMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -54,22 +56,26 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.105; 305 ILCS 5/4-17.3(a); 42 USC 607(e)(1)",
+          "citation": "89 Ill. Adm. Code 112.79(a) and (h)",
           "role": "sets",
-          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00790R.html"
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00790R.html",
+          "locator": "112.79(a) and (h)",
+          "quote": "Participants who are sanctioned shall have their cash assistance payment reduced by 30 percent of the TANF grant amount designated to the adult member or members of the assistance unit. ... A person must cooperate to end the sanction. When the person cooperates, benefits are restored as of the date of cooperation",
+          "quote_sha256": "0a9035c357cb2b49915caf7ae594a29bed0176fbd7b1b14469305c27db0b261f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Illinois has no three-month minimum sanction. A sanction cuts the adult share of the grant by 30 percent and ends when the person cooperates. No rule in the repository holds the 30 percent reduction yet."
       },
       "title": "Illinois TANF - Graduated Sanction: Minimum 3-Month Sanction Duration (89 Ill. Adm. Code Sec. 112.105)",
-      "notes": "Illinois TANF applies graduated sanctions for work non-compliance. A first violation results in a minimum 3-month sanction period before reinstatement can be requested. Z3 encodes: tanfSanctionApplied = 1 -> tanfSanctionDurationMonths must be >= 3. When tanfSanctionApplied = 0, no minimum duration constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 30% reduction of adult portion, restored when in compliance; no minimum duration. Quote: \"Participants who are sanctioned shall have their cash assistance payment reduced by 30 percent of the TANF grant amount designated to the adult member or members of the assistance unit. The full TANF grant amount is to be restored when an adult member or members are determined to be in compliance wi\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120C00790R.html). Value left as loaded until Graham decides."
+      "notes": "Illinois TANF applies graduated sanctions for work non-compliance. A first violation results in a minimum 3-month sanction period before reinstatement can be requested. Z3 encodes: tanfSanctionApplied = 1 -> tanfSanctionDurationMonths must be >= 3. When tanfSanctionApplied = 0, no minimum duration constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Retired 2026-12-25: Illinois has no three-month minimum sanction. A sanction cuts the adult share of the grant by 30 percent and ends when the person cooperates. No rule in the repository holds the 30 percent reduction yet."
     }
   ],
   "origin": [

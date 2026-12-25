@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.co",
+  "title": "CO LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 CO LIHEAP annual heating benefit cap ($700) and cooling benefit cap ($150) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 70000,
+        "annualCoolingBenefitCents": 15000
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. § 26-1-110; CO Energy Outreach LEAP FY2025 @source-cited",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 CO LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "CO"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-snap-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_snap_overall_eligible_gate"
+  ],
+  "title": "SNAP Overall Eligible Determination Gate (7 CFR § 273.10)",
+  "statement": "A household is SNAP-eligible when it is categorically eligible or passes the gross income, net income, and resource tests.",
+  "program": "snap",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "snap_gross_income_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_net_income_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_resource_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_categorically_eligible",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "snap_categorically_eligible"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "snap_gross_income_ok"
+                },
+                {
+                  "fact": "snap_net_income_ok"
+                },
+                {
+                  "fact": "snap_resource_ok"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR § 273.10; 7 U.S.C. § 2014",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_snap_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_snap_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "snap_gross_income_ok": true,
+        "snap_net_income_ok": true,
+        "snap_resource_ok": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_snap_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "snap_gross_income_ok": true,
+        "snap_net_income_ok": false,
+        "snap_resource_ok": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_snap_overall_eligible_gate"
+    }
+  ]
+}

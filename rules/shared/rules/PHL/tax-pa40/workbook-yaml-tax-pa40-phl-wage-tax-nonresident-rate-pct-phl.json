@@ -9,6 +9,7 @@
   "program": "tax-pa40",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -18,51 +19,115 @@
         "to": "2024-12-31"
       },
       "status": "active",
-      "value": 3.43,
+      "value": 3.44,
       "legal_basis": [
         {
-          "citation": "Philadelphia Revenue Wage Tax Regulations",
+          "citation": "Philadelphia Department of Revenue, Tax Rate History, Wage Tax and Earnings Tax",
           "role": "sets",
-          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history",
+          "locator": "Wage Tax and Earnings Tax table",
+          "quote": "| July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages |",
+          "quote_sha256": "030d4f602e00e37203de4483acbcd1505094bf5dfc46e0627934e7682af2437a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 3.43 percent did not start until July 1, 2025. The city's table gives 3.44 percent for July 1, 2023 to June 30, 2025."
       },
-      "title": "TAX_PA40: phl_wage_tax_nonresident_rate_pct",
-      "notes": "Ended 2025-06-30; no successor row (Q-009). Labeled approved in source but no evidence (Q-010). Proof task, 2026-12-06: the source differs. Source: 3.44% for July 1, 2023 to June 30, 2025; 3.43% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-01-01); its stated end, 2025-06-30, ran past that start."
+      "title": "TAX_PA40: phl_wage_tax_nonresident_rate_pct"
     },
     {
       "effective": {
         "from": "2025-01-01",
-        "to": "2025-12-31"
+        "to": "2025-06-30"
+      },
+      "status": "active",
+      "value": 3.44,
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Department of Revenue, Tax Rate History, Wage Tax and Earnings Tax",
+          "role": "sets",
+          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history",
+          "locator": "Wage Tax and Earnings Tax table",
+          "quote": "| July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages |",
+          "quote_sha256": "030d4f602e00e37203de4483acbcd1505094bf5dfc46e0627934e7682af2437a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 3.43 percent did not start until July 1, 2025. The city's table gives 3.44 percent for July 1, 2023 to June 30, 2025, 3.43 percent for the next year and 3.425 percent from July 1, 2026."
+      },
+      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct"
+    },
+    {
+      "effective": {
+        "from": "2025-07-01",
+        "to": "2026-06-30"
       },
       "status": "active",
       "value": 3.43,
       "legal_basis": [
         {
-          "citation": "Phila. Code Sec. 19-1500; Phila. Admin. Code Sec. 19-1502",
+          "citation": "Philadelphia Department of Revenue, Tax Rate History, Wage Tax and Earnings Tax",
           "role": "sets",
-          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history"
+          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history",
+          "locator": "Wage Tax and Earnings Tax table",
+          "quote": "| July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages |",
+          "quote_sha256": "1cd1dca0693909245067f506624548f981dbf53c0445b9f532ba3dd9390bb70f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 3.43 percent did not start until July 1, 2025. The city's table gives 3.44 percent for July 1, 2023 to June 30, 2025, 3.43 percent for the next year and 3.425 percent from July 1, 2026."
       },
-      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct",
-      "notes": "Source publication: City of Philadelphia Revenue Department - Wage Tax Rate (non-resident) CY2025 (phila.gov/departments/department-of-revenue). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 3.44% for July 1, 2023 to June 30, 2025; 3.43% starts July 1, 2025. Quote: \"July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages; July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages\" (https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history). Value left as loaded until Graham decides."
+      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct"
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 3.425,
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Department of Revenue, Tax Rate History, Wage Tax and Earnings Tax",
+          "role": "sets",
+          "url": "https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history",
+          "locator": "Wage Tax and Earnings Tax table",
+          "quote": "| July 1, 2026 through June 30, 2027 | 3.73500% on gross wages | 3.42500% on gross wages |",
+          "quote_sha256": "3b7a9c76fd16d3396dd65f7d6a41d602a344f07c2394a289c22777819faca6a3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 3.43 percent did not start until July 1, 2025. The city's table gives 3.44 percent for July 1, 2023 to June 30, 2025, 3.43 percent for the next year and 3.425 percent from July 1, 2026."
+      },
+      "title": "TAX_PA40 phl_wage_tax_nonresident_rate_pct"
     }
   ],
   "origin": [

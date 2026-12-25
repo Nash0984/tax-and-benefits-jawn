@@ -9,33 +9,110 @@
   "program": "snap",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "value": true,
       "legal_basis": [
         {
-          "citation": "Food and Nutrition Act of 2008 Sec. 6(o)(6); 7 CFR 273.24(f)",
+          "citation": "Food and Nutrition Act of 2008 Sec. 6(o); 7 CFR 273.24(f)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf"
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, SNAP Waiver of the Time Limit, Status Update (Feb. 26, 2026), Appendix A",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.obbb-time-limit-waivers-reinstatement.pdf",
+          "quote": "Due to ongoing litigation and a order from the District Court of Rhode Island, the time limit waivers that were terminated will remain in effect through their original expiration date. ... District of Columbia December 31, 2025"
+        },
+        {
+          "citation": "FNS response to the District of Columbia time limit waiver request (May 21, 2025)",
+          "role": "implements",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-c.pdf",
+          "quote": "This includes rescinding the District of Columbia’s current two-year waiver, approved for January 1, 2025, through December 31, 2026, and reissuing it as a one-year waiver, effective January 1, 2025, through December 31, 2025."
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA documents",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statewide waiver ended December 31, 2025. The record showed it running past that date."
       },
       "title": "District of Columbia SNAP ABAWD Statewide Waiver: isActive",
-      "notes": "waiverName: District of Columbia SNAP ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in the District of Columbia are exempt from the 3-month time limit. DC SNAP uses BBCE at 200% FPL gross income limit (D.C. Mun. Regs. tit. 29, Sec. 500).. Workbook source file: seedJurisdictionWaivers.ts. Proof task, 2026-12-06: the source differs. Source: Statewide waiver in effect Oct 1, 2025 but ended; DC has no time limit waiver as of Oct 1, 2026.. Quote: \"States and Territories without time limit waivers - (41) ... Alabama Arkansas Colorado Connecticut Delaware District of Columbia ... Updated to show waivers in effect as of October 1, 2026.\" (https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf). Value left as loaded until Graham decides."
+      "notes": "waiverName: District of Columbia SNAP ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in the District of Columbia are exempt from the 3-month time limit. DC SNAP uses BBCE at 200% FPL gross income limit (D.C. Mun. Regs. tit. 29, Sec. 500).. Workbook source file: seedJurisdictionWaivers.ts. USDA first ended this waiver on November 2, 2025 (memo of October 3, 2025), then restored it to its original expiration date after a court order in Rhode Island State Council of Churches v. Rollins, No. 1:25-cv-00569 (D.R.I.)."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "Food and Nutrition Act of 2008 Sec. 6(o); 7 CFR 273.24(f)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, SNAP Waiver of the Time Limit, Status Update (Feb. 26, 2026), Appendix A",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.obbb-time-limit-waivers-reinstatement.pdf",
+          "quote": "Due to ongoing litigation and a order from the District Court of Rhode Island, the time limit waivers that were terminated will remain in effect through their original expiration date. ... District of Columbia December 31, 2025"
+        },
+        {
+          "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2027, 1st Quarter",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf",
+          "quote": "States and Territories approved for Statewide time limit waivers — (0) ... Updated to show waivers in effect as of October 1, 2026."
+        },
+        {
+          "citation": "DC Department of Human Services, SNAP Work Requirements",
+          "role": "explains",
+          "url": "https://dhs.dc.gov/page/snap-work-requirements",
+          "quote": "DC uses a fixed 36-month clock that has the same start date, June 1, 2026, and end date, May 31, 2029, for all customers."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA documents",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Records that no statewide waiver is in effect after the last one expired."
+      },
+      "title": "District of Columbia SNAP ABAWD Statewide Waiver: isActive",
+      "notes": "No District-wide waiver after December 31, 2025, and no part of the District is listed as waived on October 1, 2026. The District applied the time limit from June 1, 2026, so a false result for January to May 2026 does not show that the District was counting months."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The statewide waiver is in effect on its last day",
+      "on": "2025-12-31",
+      "facts": {},
+      "expect": true
+    },
+    {
+      "name": "The statewide waiver is not in effect the day after it expired",
+      "on": "2026-01-01",
+      "facts": {},
+      "expect": false
+    },
+    {
+      "name": "No statewide waiver is in effect in fiscal year 2027",
+      "on": "2026-10-01",
+      "facts": {},
+      "expect": false
     }
   ],
   "origin": [

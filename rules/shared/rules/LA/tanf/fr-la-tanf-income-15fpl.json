@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_la_tanf_income_15fpl"
   ],
-  "title": "Louisiana FITAP - Income Screen (~15% FPL; La. Admin. Code tit. 67 Sec. 3365)",
-  "statement": "Louisiana FITAP - Income Screen (~15% FPL; La. Admin. Code tit. 67 Sec. 3365)",
+  "title": "Louisiana FITAP - Countable Income Below the Flat Grant Amount (La. Admin. Code tit. 67 Sec. III-1229)",
+  "statement": "Louisiana FITAP - Countable Income Below the Flat Grant Amount (La. Admin. Code tit. 67 Sec. III-1229)",
   "program": "tanf",
   "jurisdiction": "LA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -29,23 +30,648 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "monthlyGrossIncome"
-                }
-              ]
+              "fact": "countable_income"
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                15,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    18
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "household_size"
+                        },
+                        1
+                      ]
+                    },
+                    24400,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            2
+                          ]
+                        },
+                        37600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                3
+                              ]
+                            },
+                            48400,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                56800,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    65400,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        73200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            80400,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                88200,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        9
+                                                      ]
+                                                    },
+                                                    95400,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        },
+                                                        102400,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                11
+                                                              ]
+                                                            },
+                                                            110200,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "household_size"
+                                                                    },
+                                                                    12
+                                                                  ]
+                                                                },
+                                                                118000,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        13
+                                                                      ]
+                                                                    },
+                                                                    126000,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "le",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "household_size"
+                                                                            },
+                                                                            14
+                                                                          ]
+                                                                        },
+                                                                        134000,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "le",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "household_size"
+                                                                                },
+                                                                                15
+                                                                              ]
+                                                                            },
+                                                                            142400,
+                                                                            {
+                                                                              "op": "if",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "le",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "household_size"
+                                                                                    },
+                                                                                    16
+                                                                                  ]
+                                                                                },
+                                                                                151400,
+                                                                                {
+                                                                                  "op": "if",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "le",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "fact": "household_size"
+                                                                                        },
+                                                                                        17
+                                                                                      ]
+                                                                                    },
+                                                                                    158200,
+                                                                                    167800
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        167800,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    18
+                                  ]
+                                },
+                                1
+                              ]
+                            },
+                            24400,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        18
+                                      ]
+                                    },
+                                    2
+                                  ]
+                                },
+                                37600,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            18
+                                          ]
+                                        },
+                                        3
+                                      ]
+                                    },
+                                    48400,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                18
+                                              ]
+                                            },
+                                            4
+                                          ]
+                                        },
+                                        56800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    18
+                                                  ]
+                                                },
+                                                5
+                                              ]
+                                            },
+                                            65400,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "op": "sub",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        18
+                                                      ]
+                                                    },
+                                                    6
+                                                  ]
+                                                },
+                                                73200,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            18
+                                                          ]
+                                                        },
+                                                        7
+                                                      ]
+                                                    },
+                                                    80400,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                18
+                                                              ]
+                                                            },
+                                                            8
+                                                          ]
+                                                        },
+                                                        88200,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "op": "sub",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "household_size"
+                                                                    },
+                                                                    18
+                                                                  ]
+                                                                },
+                                                                9
+                                                              ]
+                                                            },
+                                                            95400,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        18
+                                                                      ]
+                                                                    },
+                                                                    10
+                                                                  ]
+                                                                },
+                                                                102400,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "sub",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "household_size"
+                                                                            },
+                                                                            18
+                                                                          ]
+                                                                        },
+                                                                        11
+                                                                      ]
+                                                                    },
+                                                                    110200,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "le",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "sub",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "household_size"
+                                                                                },
+                                                                                18
+                                                                              ]
+                                                                            },
+                                                                            12
+                                                                          ]
+                                                                        },
+                                                                        118000,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "le",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "sub",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "household_size"
+                                                                                    },
+                                                                                    18
+                                                                                  ]
+                                                                                },
+                                                                                13
+                                                                              ]
+                                                                            },
+                                                                            126000,
+                                                                            {
+                                                                              "op": "if",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "le",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "sub",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "fact": "household_size"
+                                                                                        },
+                                                                                        18
+                                                                                      ]
+                                                                                    },
+                                                                                    14
+                                                                                  ]
+                                                                                },
+                                                                                134000,
+                                                                                {
+                                                                                  "op": "if",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "le",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "op": "sub",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "fact": "household_size"
+                                                                                            },
+                                                                                            18
+                                                                                          ]
+                                                                                        },
+                                                                                        15
+                                                                                      ]
+                                                                                    },
+                                                                                    142400,
+                                                                                    {
+                                                                                      "op": "if",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "op": "le",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "op": "sub",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "fact": "household_size"
+                                                                                                },
+                                                                                                18
+                                                                                              ]
+                                                                                            },
+                                                                                            16
+                                                                                          ]
+                                                                                        },
+                                                                                        151400,
+                                                                                        {
+                                                                                          "op": "if",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "op": "le",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "op": "sub",
+                                                                                                  "args": [
+                                                                                                    {
+                                                                                                      "fact": "household_size"
+                                                                                                    },
+                                                                                                    18
+                                                                                                  ]
+                                                                                                },
+                                                                                                17
+                                                                                              ]
+                                                                                            },
+                                                                                            158200,
+                                                                                            167800
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    10000
+                  ]
                 }
               ]
             }
@@ -54,22 +680,82 @@
       },
       "legal_basis": [
         {
-          "citation": "La. R.S. Sec. 46:231; La. Admin. Code tit. 67 Sec. 3365; 45 CFR 260.30",
+          "citation": "Louisiana Economic Stability Policy B-641-FITAP, FITAP Income Limits",
           "role": "sets",
-          "url": "https://ldh.la.gov/page/fitap"
+          "url": "https://public.powerdms.com/LADCFS/documents/398921",
+          "locator": "B-641-1-FITAP",
+          "quote": "If the total countable income is equal to or greater than the flat grant amount for the assistance unit size, the assistance unit is ineligible.",
+          "quote_sha256": "c9296f39008d6a3dc2fc73249d24bcdf66736c7cd633d6607767a771e0cd6032",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Economic Stability Policy B-641-1-1-FITAP, Flat Grant Amount",
+          "role": "sets",
+          "url": "https://public.powerdms.com/LADCFS/documents/398921",
+          "locator": "B-641-1-1-FITAP",
+          "quote": "Number of Persons Flat Grant Amount ... 1 $244 ... 2 $376 ... 3 $484 ... 4 $568 ... 5 $654 ... 6 $732 ... 7 $804 ... 8 $882 ... 9 $954 ... 10 $1,024 ... 11 $1,102 ... 12 $1,180 ... 13 $1,260 ... 14 $1,340 ... 15 $1,424 ... 16 $1,514 ... 17 $1,582 ... 18 $1,678",
+          "quote_sha256": "871f4a6037a0359dea99007dfba815f56aef124905661ebfae188727f0a40fd0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Health, FITAP",
+          "role": "explains",
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "Who is Eligible?",
+          "quote": "monthly countable income, both earned and unearned, cannot exceed the flat grant amount for the number of persons in the assistance unit.",
+          "quote_sha256": "2c696357ec0414102cb7f56f2509b5afdc7abe46a197cca363a2ece097f9424c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Louisiana sets no limit at 15 percent of poverty. Countable income must be below the flat grant for the unit size, $484 for three people. The rule was corrected and kept because the repository has no other Louisiana income test."
       },
-      "title": "Louisiana FITAP - Income Screen (~15% FPL; La. Admin. Code tit. 67 Sec. 3365)",
-      "notes": "Louisiana FITAP income ceiling: gross monthly income must not exceed approximately 15% of the Federal Poverty Level - among the most restrictive TANF income limits nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 15 x federalPovertyLevel. Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income must be below the flat grant: $484 for 3 persons (about 22% of the 2025 FPL), after a $120 earned income deduction per worker. Quote: \"monthly countable income, both earned and unearned, cannot exceed the flat grant amount for the number of persons in the assistance unit. ... Household Members | Benefit Amount ... 3 | $484\" (https://ldh.la.gov/page/fitap). Value left as loaded until Graham decides."
+      "title": "Louisiana FITAP - Countable Income Below the Flat Grant Amount (La. Admin. Code tit. 67 Sec. III-1229)",
+      "notes": "Countable income is income after the $120 deduction for each worker, dependent care, and the $900 deduction for six months. Above 18 persons, add the amount for the extra persons and take off $100. The amounts have been in effect since January 1, 2022. Workbook source file: la.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Unit of 3 with $483.99 countable passes",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_income": 48399,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Unit of 3 with $484 countable fails",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_income": 48400,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Unit of 19 with $1,821.99 countable passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 182199,
+        "household_size": 19
+      },
+      "expect": true
+    },
+    {
+      "name": "Unit of 19 with $1,822 countable fails",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 182200,
+        "household_size": 19
+      },
+      "expect": false
     }
   ],
   "origin": [

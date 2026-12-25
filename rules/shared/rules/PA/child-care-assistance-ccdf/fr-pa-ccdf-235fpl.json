@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_pa_ccdf_235fpl"
   ],
-  "title": "PA Child Care Works - Income Test (235% FPL; 55 Pa. Code Sec. 3041.22)",
-  "statement": "PA Child Care Works - Income Test (235% FPL; 55 Pa. Code Sec. 3041.22)",
+  "title": "PA Child Care Works - Income Test at Initial Application (200% FPIG; 55 Pa. Code Sec. 3042.31)",
+  "statement": "PA Child Care Works - Income Test at Initial Application (200% FPIG; 55 Pa. Code Sec. 3042.31)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                235,
+                200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 3041.22; 62 Pa. Stat. Sec. 2210; PA OCDEL Child Care Works CCDF State Plan; 45 CFR 98.20",
+          "citation": "55 Pa. Code Sec. 3042.31(a)",
           "role": "sets",
-          "url": "https://www.pa.gov/agencies/dhs/resources/early-learning-child-care/child-care-works"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter3042%2Fs3042.31.html",
+          "locator": "subsection (a)",
+          "quote": "At initial application, annual family income may not exceed 200% of the FPIG.",
+          "quote_sha256": "2eb57feb98d3c39cdd2ef50b19494d0c5d6f2b8be099e710a3d15dfa217590cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code Sec. 3042.31(c)",
+          "role": "explains",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter3042%2Fs3042.31.html",
+          "locator": "subsection (c)",
+          "quote": "At redetermination, the family’s annual income may not exceed 235% of the FPIG or 85% of the SMI, whichever is less.",
+          "quote_sha256": "ed6e2a992ef340998b0633b08a45fc288830fb2fe69f23bfd903815cf004819a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 235%, which applies only at redetermination. The limit at initial application is 200% of the federal poverty income guidelines."
       },
-      "title": "PA Child Care Works - Income Test (235% FPL; 55 Pa. Code Sec. 3041.22)",
-      "notes": "Pennsylvania Child Care Works (CCDF): household gross monthly income must not exceed 235% of the Federal Poverty Level for the household size. Pennsylvania has set one of the most generous CCDF income thresholds nationally - well above the federal 85% SMI ceiling (45 CFR 98.20). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 235 x federalPovertyLevel. Activity requirement: parent/caretaker must be employed, in job training, or in an approved education program (55 Pa. Code Sec. 3041.101). Sliding-fee copay schedule applies. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPIG at initial eligibility. Quote: \"The annual income for a family to be eligible to receive a subsidy is 200 percent or less ...\" (https://www.pa.gov/agencies/dhs/resources/early-learning-child-care/child-care-works). Value left as loaded until Graham decides."
+      "title": "PA Child Care Works - Income Test at Initial Application (200% FPIG; 55 Pa. Code Sec. 3042.31)",
+      "notes": "Limit at initial application. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 200% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 200% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

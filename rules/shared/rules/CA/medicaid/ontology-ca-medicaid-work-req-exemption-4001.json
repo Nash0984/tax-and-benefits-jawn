@@ -4,98 +4,82 @@
   "former_ids": [
     "ontology.ca_medicaid_work_req_exemption_4001"
   ],
-  "title": "California Medi-Cal work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-  "statement": "California Medi-Cal work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+  "title": "California Medi-Cal community engagement does not apply to a federally specified excluded individual",
+  "statement": "California Medi-Cal community engagement does not apply to a federally specified excluded individual",
   "program": "medicaid",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
-    {
-      "fact": "caretaker_child_under_6",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "disability_verified",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "full_time_student",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "is_pregnant",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "medicaid_ca_work_req_exempt",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "medically_frail",
-      "unit": "see facts.json"
-    }
+    { "fact": "formerFosterCareGroup", "unit": "bool" },
+    { "fact": "meetsIndianDefinition", "unit": "bool" },
+    { "fact": "isParentGuardianCaretakerOrFamilyCaregiverExcluded", "unit": "bool" },
+    { "fact": "isVeteranRated100PercentTotal", "unit": "bool" },
+    { "fact": "compliantWithSection407Requirements", "unit": "bool" },
+    { "fact": "inSnapHouseholdNotExemptFromWorkRequirement", "unit": "bool" },
+    { "fact": "inDrugOrAlcoholTreatmentProgram", "unit": "bool" },
+    { "fact": "isInmateOfPublicInstitution", "unit": "bool" },
+    { "fact": "isPregnantOrPostpartum", "unit": "bool" },
+    { "fact": "isBlindOrDisabled", "unit": "bool" },
+    { "fact": "hasSubstanceUseDisorder", "unit": "bool" },
+    { "fact": "inStableRecoveryFiveYearsOrMore", "unit": "bool" },
+    { "fact": "hasDisablingMentalDisorder", "unit": "bool" },
+    { "fact": "hasAdlImpairingDisability", "unit": "bool" },
+    { "fact": "hasSeriousOrComplexMedicalCondition", "unit": "bool" },
+    { "fact": "conditionSignificantlyImpairsCommunityEngagement", "unit": "bool" }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "logic": {
-        "expr": {
-          "op": "or",
-          "args": [
-            {
-              "op": "not",
-              "args": [
-                {
-                  "op": "or",
-                  "args": [
-                    {
-                      "fact": "is_pregnant"
-                    },
-                    {
-                      "fact": "disability_verified"
-                    },
-                    {
-                      "fact": "full_time_student"
-                    },
-                    {
-                      "fact": "caretaker_child_under_6"
-                    },
-                    {
-                      "fact": "medically_frail"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "fact": "medicaid_ca_work_req_exempt"
-            }
-          ]
-        }
+        "expr": { "ref": "medicaid-community-engagement-specified-excluded-individual" }
       },
       "legal_basis": [
         {
-          "citation": "CA W&IC Sec. 14005 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1(b) as amended; 42 CFR 440.315",
+          "citation": "42 U.S.C. 1396a(xx)(9)(A)(ii); 42 CFR 435.554(a)-(c)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554"
+        },
+        {
+          "citation": "42 U.S.C. 1396a(xx)(2)(D); 42 CFR 435.552(b)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Replit Agent: checked against 42 U.S.C. 1396a(xx) and 42 CFR 435.552 and 435.554 on 2026-12-21",
+        "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-21",
+        "reason": "Corrected the inverted result by using the federal specified-exclusion rule; education is a qualifying activity, and the caregiver exclusion includes qualifying caregivers of dependent children age 13 and under or disabled individuals."
       },
-      "title": "California Medi-Cal work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-      "notes": "California Medi-Cal work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification Decides: medicaid_ca_work_req_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Parent or caretaker exclusion covers a dependent child 13 and under (or a disabled individual), not under 6; half-time school enrollment counts as meeting the requirement, not an exemption.. Quote: \"(III) who is the parent, guardian, caretaker relative, or family caregiver (as defined in section 2 of the RAISE Family Caregivers Act) of a dependent child 13 years of age and under or a disabled individual;\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+      "title": "California Medi-Cal community engagement does not apply to a federally specified excluded individual",
+      "notes": "Delegates to medicaid-community-engagement-specified-excluded-individual for all groups in 42 CFR 435.554(c). The caregiver input must reflect the full definitions in 42 CFR 435.554(a) and (c), including qualifying parents, guardians, caretaker relatives, and family caregivers for a dependent child age 13 or under or a disabled individual. Enrollment at least half-time in a covered educational program is a qualifying activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552; education alone is not a categorical exclusion."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A full-time student with no listed exclusion is not excluded",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false, "meetsIndianDefinition": false, "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false, "isVeteranRated100PercentTotal": false, "compliantWithSection407Requirements": false, "inSnapHouseholdNotExemptFromWorkRequirement": false, "inDrugOrAlcoholTreatmentProgram": false, "isInmateOfPublicInstitution": false, "isPregnantOrPostpartum": false, "isBlindOrDisabled": false, "hasSubstanceUseDisorder": false, "inStableRecoveryFiveYearsOrMore": false, "hasDisablingMentalDisorder": false, "hasAdlImpairingDisability": false, "hasSeriousOrComplexMedicalCondition": false, "conditionSignificantlyImpairsCommunityEngagement": false, "full_time_student": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A caregiver excluded under the federal definition is excluded",
+      "on": "2027-01-01",
+      "facts": {
+        "formerFosterCareGroup": false, "meetsIndianDefinition": false, "isParentGuardianCaretakerOrFamilyCaregiverExcluded": true, "isVeteranRated100PercentTotal": false, "compliantWithSection407Requirements": false, "inSnapHouseholdNotExemptFromWorkRequirement": false, "inDrugOrAlcoholTreatmentProgram": false, "isInmateOfPublicInstitution": false, "isPregnantOrPostpartum": false, "isBlindOrDisabled": false, "hasSubstanceUseDisorder": false, "inStableRecoveryFiveYearsOrMore": false, "hasDisablingMentalDisorder": false, "hasAdlImpairingDisability": false, "hasSeriousOrComplexMedicalCondition": false, "conditionSignificantlyImpairsCommunityEngagement": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "oh.local-income-tax.municipal-rates",
+  "title": "Ohio Municipal Local Income Tax Rates (RITA, TY2025)",
+  "statement": "Ohio Municipal Local Income Tax Rates (RITA, TY2025) in percent by locality.",
+  "program": "policy-parameters",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "CLEVELAND": 2.5,
+        "COLUMBUS": 2.5,
+        "CINCINNATI": 1.88,
+        "TOLEDO": 2.25,
+        "AKRON": 2.5,
+        "DAYTON": 2.25,
+        "YOUNGSTOWN": 2.5,
+        "CANTON": 2,
+        "PARMA": 2.5,
+        "LORAIN": 2.5
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Rev. Code Ch. 718; Regional Income Tax Agency (RITA) Municipal Tax Rates TY2025",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported OH_LOCAL_TAX_RATES_TY2025 (10 localities) from Nash0984/JAWNmono1 seedMarylandTenantParams.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedMarylandTenantParams.ts",
+      "locator": "OH_LOCAL_TAX_RATES_TY2025"
+    }
+  ]
+}

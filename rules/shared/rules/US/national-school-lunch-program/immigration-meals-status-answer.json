@@ -1,0 +1,676 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.meals.status-answer",
+  "title": "School meals: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in School meals. No status test. USDA's July 2025 notice left school meals open.",
+  "statement": "No status test. USDA's July 2025 notice left school meals open. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1615(a), (b)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t8/s1615",
+                "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+                "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1615(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1615",
+          "quote": "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+          "quote_sha256": "35984054ae98aa77994455adc50eb1340352fc12326aec69316125b35f5b73bf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1615(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1615",
+          "quote": "(b) Other programs (1) In general Nothing in this Act shall prohibit or require a State to provide to an individual who is not a citizen or a qualified alien, as defined in section 1641(b) of this title, benefits under programs established under the provisions of law described in paragraph (2).",
+          "quote_sha256": "c56104292fef22af638907758b0422f32b5a10ea80f45f617c62d1b45c3c8dce",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1615(a), (b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1615",
+          "quote": "(A) Programs (other than the school lunch program and the school breakfast program) under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) and the Child Nutrition Act of 1966 ( 42 U.S.C. 1771 et seq.).",
+          "quote_sha256": "dcd0189ffe9b353fdeb170d15c81addc7bc76ef91c490ac4cf46597731d725a5",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "90 FR 30621, July 10, 2025, USDA interpretation of \"Federal public benefit\"",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+          "quote": "FNS continues to administer the following programs in accordance with the superseding provisions of Sec. 1615:",
+          "quote_sha256": "cf3c3d08409371647b6bfd2d4c05d312e3ee8d76a78b73676cb7edf21eef98d7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "90 FR 30621, July 10, 2025, USDA interpretation of \"Federal public benefit\"",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+          "quote": "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC). WIC Farmers' Market Nutrition Programs.",
+          "quote_sha256": "b8388dd67e1cd413c81c6e1637d97226ee55b79448e7e3b62190d1052983d9f4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "90 FR 30621, July 10, 2025, USDA interpretation of \"Federal public benefit\"",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+          "quote": "National School Lunch Program. School Breakfast Program.",
+          "quote_sha256": "f0cc6d08bad085715b37b2a3cdd21d6dbedb5fbd97a8fbf7dcaa0575df72bb8e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+          "quote_sha256": "ca095a2b97b1a7f65927bee9ae82cd7fa4c3f992b1563e0f80f90c7168488609",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+          "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "9c00073726ad9e4d2875336298f2d2732790bbb1061e7b68be08c7e1359304aa",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.].",
+          "quote_sha256": "cf9e2c1c622a448482b2811a85a9ed36798135d6af68b1a6aa0bf2c51c2867dd",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: nslp.immigration-status.not-a-ground-of-ineligibility. Verification flags: 1615(a) protects a person 'eligible to receive free public education benefits under State or local law'. It covers school lunch and school breakfast. Other Child Nutrition Act programs fall under 1615(b), the state option. The Federal Register notice lists the National School Lunch Program and School Breakfast Program among the programs FNS administers under 1615, with no immigration status test. The rule text says the July 2025 notice 'left school meals open'. The notice says the programs continue under 1615; it does not discuss a status test."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

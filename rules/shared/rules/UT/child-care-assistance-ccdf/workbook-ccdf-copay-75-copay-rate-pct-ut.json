@@ -9,33 +9,35 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 6,
       "legal_basis": [
         {
           "citation": "Utah Admin Code R986-700-709 - DWS CCAP sliding fee schedule FY2026",
           "role": "sets",
-          "url": "https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules"
+          "url": "https://adminrules.utah.gov/Rule/2203"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The bracket \"income up to 75%, copay 6% of income\" is not on Utah’s chart. Table 4 sets a monthly dollar copay by household size, 16 income groups and number of children, and R986-700 charges none at or below 100% of the poverty level. No rule in the repository holds Table 4."
       },
       "title": "CCDF copay rate for income up to 75%",
-      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Monthly dollar co-pay by income group and household size (Table 4), none at or below 100% FPL; not a percent of income. Quote: \"(1) \"Copayment\" means a dollar amount which is deducted by the Department from the standard CC subsidy for ES CC. ... (5) The following clients are not subject to the copayment requirement: (a) clients at or below 100% of the poverty level\" (https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the Utah Office of Administrative Rules page for R986-700; the old adminrules.utah.gov /public/rule/ link returns 404. Retired 2026-12-25: The bracket \"income up to 75%, copay 6% of income\" is not on Utah’s chart. Table 4 sets a monthly dollar copay by household size, 16 income groups and number of children, and R986-700 charges none at or below 100% of the poverty level. No rule in the repository holds Table 4."
     }
   ],
   "origin": [

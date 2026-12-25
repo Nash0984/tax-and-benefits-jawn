@@ -10,16 +10,17 @@
   "agency": "Federal Communications Commission",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "annualFederalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "annual_federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "annualHouseholdIncome",
-      "unit": "see facts.json"
+      "fact": "annual_household_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -37,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "annualHouseholdIncome"
+                  "fact": "annual_household_income"
                 }
               ]
             },
@@ -46,7 +47,7 @@
               "args": [
                 135,
                 {
-                  "fact": "annualFederalPovertyLevel"
+                  "fact": "annual_federal_poverty_level"
                 }
               ]
             }
@@ -63,7 +64,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

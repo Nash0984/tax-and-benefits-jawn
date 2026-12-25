@@ -10,14 +10,16 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 30,
       "legal_basis": [
         {
@@ -27,16 +29,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule gives CHIP families 30 days to report a change. 42 CFR 457.960 says a jurisdiction that requires reports must \"Establish procedures to ensure that enrollees make timely and accurate reports of any such change,\" so each jurisdiction sets its own deadline. No record in the repository holds that rule."
       },
       "title": "CHIP: changeReportingDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed day count; \"timely and accurate reports\". Quote: \"The agency must have procedures designed to ensure that beneficiaries make timely and accurate reports of any change in circumstances that may affect their eligibility ...\" (https://www.ecfr.gov/current/title-42/section-435.916). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal rule gives CHIP families 30 days to report a change. 42 CFR 457.960 says a jurisdiction that requires reports must \"Establish procedures to ensure that enrollees make timely and accurate reports of any such change,\" so each jurisdiction sets its own deadline. No record in the repository holds that rule."
     }
   ],
   "origin": [

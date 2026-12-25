@@ -1,0 +1,49 @@
+{
+  "format": "rule-record/1",
+  "id": "sebt.annual-benefit-per-child-cents",
+  "title": "Summer EBT (SUN Bucks) Annual Benefit Per Eligible Child (FY2026)",
+  "statement": "Summer EBT (SUN Bucks) provides $120 ($40/month for 3 summer months) per eligible school-age child under 42 U.S.C. § 1762.",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 12000,
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1762; 7 CFR § 292.15",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2026 Summer EBT benefit amount from Nash0984/JAWNmono1 seedSebtProgramLimits.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "FY2026 Summer EBT benefit is $120 per child",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": 12000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedSebtProgramLimits.ts",
+      "locator": "FY2026"
+    }
+  ]
+}

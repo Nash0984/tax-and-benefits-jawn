@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 400,
+      "value": 300,
       "legal_basis": [
         {
-          "citation": "D.C. Mun. Regs. 29 Sec. 5801; DC OSSE CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "OSSE Sliding Fee Scale, effective Oct. 25, 2024",
           "role": "sets",
-          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20Child%20Care%20Subsidy%20Program%20Data%20FY26%20Q3.pdf"
+          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/Sliding%20Fee%20Scale.pdf",
+          "locator": "notes under the scale",
+          "quote": "Initial eligibility is 300 percent of the Federal Poverty Level (FPL) and redetermination eligibility is up to 85 percent of the State Median Income (SMI).",
+          "quote_sha256": "5f5f8b0b7a30494a8de3e2a3657d3f04ec0f1f25e8f0fa60efda5298fa38f8b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OSSE Child Care Subsidy Program Data, FY26 Q3 (Aug. 11, 2026)",
+          "role": "explains",
+          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20Child%20Care%20Subsidy%20Program%20Data%20FY26%20Q3.pdf",
+          "locator": "enrollment by family income, note",
+          "quote": "Initial income eligibility for the program is 300 percent FPL. Income eligibility at redetermination is 85 percent state median income",
+          "quote_sha256": "fea114068490adc8790e0755d3152caa0dfe64d971c0c0ec71205c5a2cc58161",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 400% of the poverty level. OSSE sets 300% at application and 85% of state median income at redetermination."
       },
       "title": "DC Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: DC CCDF uses 400% FPL - by far the most generous threshold nationally, reflecting very high DC cost of living. Activity requirement applies.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 300 percent. Quote: \"Initial income eligibility for the program is 300 percent FPL. Income eligibility at redetermination is 85 percent state median income (approximately 442 percent FPL for a family of three).\" (https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20Child%20Care%20Subsidy%20Program%20Data%20FY26%20Q3.pdf). Value left as loaded until Graham decides."
+      "notes": "Limit at first application. The October 25, 2024 scale is still the one OSSE posts in December 2026. A waitlist has applied since May 12, 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

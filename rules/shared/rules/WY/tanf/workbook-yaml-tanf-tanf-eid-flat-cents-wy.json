@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "WY",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 30000,
+      "value": 60000,
       "legal_basis": [
         {
-          "citation": "WY DFS POWER Policy Manual Sec. 900; Table II POWER Income Limits; 45 CFR Sec. 260.30",
+          "citation": "Wyoming DFS POWER rules, (v)(A)",
           "role": "sets",
-          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML"
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "earned income disregard, (v)(A)",
+          "quote": "(A) The $600 earned income disregard shall be allowed for a stepparent or when the family member is an eligible applicant/recipient in a two-parent family, sing le-parent family or is a caretaker relative included in the performance payment.",
+          "quote_sha256": "dad5091c622db927b2c4fd80e40dfff8e2793c2fa87ffe9670f0b9137ae4ee5b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS POWER rules, (v)(B)",
+          "role": "explains",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "earned income disregard, (v)(B)",
+          "quote": "(B) The $1200 earned income disregard shall be allowed when an eligible married couple is applying for or receiving POWER with a child in common regardless of whether bot h are employed.",
+          "quote_sha256": "1fe7db59a667223b8505679b6b0d1b0b18c111e96981f9bbd87a0ba4289769e7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The disregard is $600 a month for each eligible worker and $1,200 for a married couple with a child in common. The stored $300 was marked as an estimate."
       },
       "title": "TANF tanf_eid_flat_cents",
-      "notes": "Source publication: Wyoming POWER TANF Policy Manual - flat dollar by AU size; $300/month approximate (2-person AU); pending Table II verification. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $600 per eligible member ($1,200 for a married couple with a child in common). Quote: \"(A) The $600 earned income disregard shall be allowed for a stepparent or when the family member is an eligible applicant/recipient in a two-parent family, sing le-parent family or is a caretaker relative included in the performance payment.\" (https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML). Value left as loaded until Graham decides."
+      "notes": "A married couple with a child in common gets $1,200."
     }
   ],
   "origin": [

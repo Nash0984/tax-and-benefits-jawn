@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.wa_tanf_income_gross"
   ],
-  "title": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size per WAC 388-478-0020.",
-  "statement": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size per WAC 388-478-0020.",
+  "title": "Washington WorkFirst: a family with gross earned income at or over the maximum in WAC 388-478-0035 is not income eligible",
+  "statement": "Washington WorkFirst: a family with gross earned income at or over the maximum in WAC 388-478-0035 is not income eligible",
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
     },
     {
       "fact": "tanf_wa_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -36,45 +37,72 @@
           "op": "or",
           "args": [
             {
+              "ref": "fr-wa-tanf-income-gross"
+            },
+            {
               "op": "not",
               "args": [
                 {
-                  "op": "le",
-                  "args": [
-                    {
-                      "fact": "grossMonthlyIncome"
-                    },
-                    {
-                      "fact": "tanfPaymentStandard"
-                    }
-                  ]
+                  "fact": "tanf_wa_income_eligible"
                 }
               ]
-            },
-            {
-              "fact": "tanf_wa_income_eligible"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "WAC 388-478-0020; 45 CFR 260.30",
+          "citation": "WAC 388-478-0035",
           "role": "sets",
-          "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=388-478-0035"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035",
+          "locator": "WAC 388-478-0035",
+          "quote": "To be eligible for temporary assistance for needy families (TANF), state family assistance (SFA), refugee cash assistance (RCA), or pregnant women assistance (PWA), a family's gross earned income must be below the following levels, which includes the $500 family earnings deduction:",
+          "quote_sha256": "4015398a06e1e206c45a866d3cb9373447ee46e6161eb200861c34cab877018a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-478-0035, table",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035",
+          "locator": "table",
+          "quote": "| 1 | $1,400 |  | 6 | $2,680 |  | ... | 2 | 1,640 |  | 7 | 3,016 |  | ... | 3 | 1,912 |  | 8 | 3,284 |  | ... | 4 | 2,166 |  | 9 | 3,558 |  | ... | 5 | 2,418 |  | 10 or more | 3,824 |  |",
+          "quote_sha256": "c8a4343c1e8805c1e9d6583513dfe6374bd2167a9744a41ed755ae874af859f8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The gross test uses the earned income table in WAC 388-478-0035, not the payment standard in WAC 388-478-0020. Passing it does not by itself make a family eligible, so the rule now says a family at or over the table cannot be found eligible."
       },
-      "title": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size per WAC 388-478-0020.",
-      "notes": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size per WAC 388-478-0020. Decides: tanf_wa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross earned income limit is set by WAC 388-478-0035 ($1,912 for 3); the WAC 388-478-0020 payment standard ($706 for 3) is the grant maximum, not the gross test. Quote: \"To be eligible for temporary assistance for needy families (TANF) ... a family's gross earned income must be below the following levels, which includes the $500 family earnings deduction: ... 3 | 1,912\" (https://apps.leg.wa.gov/WAC/default.aspx?cite=388-478-0035). Value left as loaded until Graham decides."
+      "title": "Washington WorkFirst: a family with gross earned income at or over the maximum in WAC 388-478-0035 is not income eligible",
+      "notes": "Reads the corrected fr-wa-tanf-income-gross, which holds the table. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "family of three over the earnings limit, found ineligible",
+      "on": "2026-01-15",
+      "facts": {
+        "household_size": 3,
+        "tanf_monthly_gross_earned_income": 200000,
+        "tanf_wa_income_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "family of three at the earnings limit, found eligible",
+      "on": "2026-01-15",
+      "facts": {
+        "household_size": 3,
+        "tanf_monthly_gross_earned_income": 191200,
+        "tanf_wa_income_eligible": true
+      },
+      "expect": false
     }
   ],
   "origin": [

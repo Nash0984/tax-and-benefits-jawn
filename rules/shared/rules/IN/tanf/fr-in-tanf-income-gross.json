@@ -4,27 +4,29 @@
   "former_ids": [
     "fr_in_tanf_income_gross"
   ],
-  "title": "Indiana TANF - Gross Income Test Against Payment Standard (470 IAC 9.1-3-4)",
-  "statement": "Indiana TANF - Gross Income Test Against Payment Standard (470 IAC 9.1-3-4)",
+  "title": "Indiana TANF - Gross Income Test for Applicants: 35 Percent of the Federal Poverty Level (IC 12-14-1-1.7)",
+  "statement": "Indiana TANF - Gross Income Test for Applicants: 35 Percent of the Federal Poverty Level (IC 12-14-1-1.7)",
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2027-06-30"
       },
       "status": "active",
       "logic": {
@@ -32,32 +34,139 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "mul",
+              "args": [
+                35,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 9.1-3-4; IC 12-14-28-1; 45 CFR 260.30",
+          "citation": "Indiana SNAP and TANF Policy Manual 3450.05.05, Gross Income Test (C), applying IC 12-14-1-1.7(b)",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/"
+          "url": "https://www.in.gov/fssa/dfr/files/3400.pdf",
+          "locator": "3450.05.05",
+          "quote": "A dependent child and woman who otherwise qualifies for assistance and is part of an assistance group that has gross income that is not more that thirty-five (35%) percent of the federal income poverty level; is eligible for TANF assistance.",
+          "quote_sha256": "3a9725ec1785ade4f252d2c12322cd9f548192ddf02bde8f50b22693f6540959",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 3010.15.00, Gross Income Standards (C)",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3010.15.00",
+          "quote": "The gross income standard is 35% of the Federal Poverty Level (FPL), and the net income standard is 100% of the maximum grant amount.",
+          "quote_sha256": "b7a6720035d6c9ad906a685c0d133d22ca57a8c787ab4cac0a2a3f1a3c99025a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with a payment standard. Applicants are tested against 35 percent of the poverty level, which rises to 50 percent on July 1, 2027."
       },
-      "title": "Indiana TANF - Gross Income Test Against Payment Standard (470 IAC 9.1-3-4)",
-      "notes": "Indiana TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=IN). Source: 470 IAC 9.1-3-4 (FSSA Division of Family Resources). Income limit ~ 28% FPL - Indiana payment standard is relatively restrictive. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit 35% FPL; net income compared to the standard of need (470 IAC 10.3-4-3: $320 for 3 persons). Quote: \"The gross income limit is 35% of the federal poverty level. Available income is compared to the net income standard, which is based on family size.\" (https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/). Value left as loaded until Graham decides."
+      "title": "Indiana TANF - Gross Income Test for Applicants: 35 Percent of the Federal Poverty Level (IC 12-14-1-1.7)",
+      "notes": "The agency rounds each limit up to a whole dollar ($778 for three people, $797 from March 1, 2026). Net income must also be below the net income standard ($513 for three). Workbook source file: seedInZ3Axioms.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                50,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 3450.05.05, Gross Income Test (C), applying IC 12-14-1-1.7(c)",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3400.pdf",
+          "locator": "3450.05.05",
+          "quote": "After June 30, 2027, a dependent child and woman who otherwise qualifies for assistance and is part of an assistance group that has gross income that is not more than fifty (50%) percent of the federal income poverty level is eligible for TANF assistance.",
+          "quote_sha256": "50a7587d30bb9eef223bfa3fc8e7f9a0a0195979ab9abfb4281b22288ef2663d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with a payment standard. Applicants are tested against 35 percent of the poverty level, which rises to 50 percent on July 1, 2027."
+      },
+      "title": "Indiana TANF - Gross Income Test for Applicants: 35 Percent of the Federal Poverty Level (IC 12-14-1-1.7)",
+      "notes": "This increase is already in Indiana law. Workbook source file: seedInZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "35 percent of a $2,220 poverty level passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 77700,
+        "federal_poverty_level": 222000
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent over 35 percent fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 77701,
+        "federal_poverty_level": 222000
+      },
+      "expect": false
+    },
+    {
+      "name": "50 percent passes from July 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "gross_monthly_income": 111000,
+        "federal_poverty_level": 222000
+      },
+      "expect": true
     }
   ],
   "origin": [

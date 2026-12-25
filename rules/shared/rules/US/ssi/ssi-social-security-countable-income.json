@@ -1,0 +1,127 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi-social-security-countable-income",
+  "title": "SSI countable Social Security income after the $20 exclusion",
+  "description": "monthly cents. counted = max(0, benefit - max(0, 2,000 - other unearned income)).",
+  "statement": "How much of a person's monthly Social Security benefit SSI counts as income: the benefit, less whatever part of the first $20 of unearned income in the month other unearned income has not already used. The $20 exclusion applies once a month to all unearned income. It does not apply to income in the form of in-kind support and maintenance or to benefits based on need. Other unearned income is the roster fact unearned_monthly_income, which must not include the Social Security benefit.",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "social_security_monthly_benefit",
+      "unit": "cents"
+    },
+    {
+      "fact": "unearned_monthly_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "fact": "social_security_monthly_benefit"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        2000,
+                        {
+                          "fact": "unearned_monthly_income"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1124(c)(12)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1124",
+          "locator": "(c)(12)",
+          "quote": "( 12 ) The first $20 of any unearned income in a month other than income in the form of in-kind support and maintenance received in the household of another (see § 416.1131 ) and income based on need.",
+          "quote_sha256": "ad729dd78d63ea7af8e6b3c086b9af85ebde5455eca0509dd9a0caf091b5803d"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Social Security $800 a month, no other income: $780 counted after the $20 exclusion",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 80000,
+        "unearned_monthly_income": 0
+      },
+      "expect": 78000
+    },
+    {
+      "name": "Social Security $800 and $15 of other unearned income: the $20 exclusion has $5 left for Social Security, $795 counted",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 80000,
+        "unearned_monthly_income": 1500
+      },
+      "expect": 79500
+    },
+    {
+      "name": "Other unearned income of $20 or more uses the whole exclusion: all $800 counted",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 80000,
+        "unearned_monthly_income": 5000
+      },
+      "expect": 80000
+    },
+    {
+      "name": "Social Security of $12: the $20 exclusion leaves nothing counted",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 1200,
+        "unearned_monthly_income": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/ssi/ssi-social-security-countable-income.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

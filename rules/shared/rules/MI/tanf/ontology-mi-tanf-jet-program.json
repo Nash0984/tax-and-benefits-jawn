@@ -4,21 +4,22 @@
   "former_ids": [
     "ontology.mi_tanf_jet_program"
   ],
-  "title": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
-  "statement": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
+  "title": "Michigan PATH (Partnership. Accountability. Training. Hope.) participation is mandatory for work eligible FIP recipients unless deferred",
+  "statement": "Michigan PATH (Partnership. Accountability. Training. Hope.) participation is mandatory for work eligible FIP recipients unless deferred",
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "jet_participation",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_mi_jet_compliant",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -47,22 +48,46 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3120; 42 USC 607(d)",
+          "citation": "Michigan DHHS Bridges Eligibility Manual, BEM 230A",
           "role": "sets",
-          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/230A.pdf"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/230A.pdf",
+          "locator": "Department philosophy and policy",
+          "quote": "Federal and state laws require each work eligible individual (WEI) in the FIP group to participate in Partnership. Accountability. Training. Hope. (PATH) or other employment-related activity unless temporarily deferred or engaged in activities that meet participation requirements.",
+          "quote_sha256": "be56be924071b8fc28ea8f4350e1a5c3e093f9acea7bd9df6c8c89202fd49da6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The program is now PATH, not JET. BEM 230A requires each work eligible individual to take part in PATH or another employment activity unless deferred."
       },
-      "title": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
-      "notes": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-sufficiency Decides: tanf_mi_jet_compliant. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: JET was replaced by PATH (Partnership. Accountability. Training. Hope.) on January 1, 2013; participation in PATH is mandatory. Quote: \"Federal and state laws require each work eligible individual (WEI) in the FIP group to participate in Partnership. Accountability. Training. Hope. (PATH) or other employment-related activity unless temporarily deferred\" (https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/230A.pdf). Value left as loaded until Graham decides."
+      "title": "Michigan PATH (Partnership. Accountability. Training. Hope.) participation is mandatory for work eligible FIP recipients unless deferred",
+      "notes": "The logic is unchanged. The two fact names still say jet and now mean PATH participation. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A person in PATH is compliant",
+      "on": "2026-06-01",
+      "facts": {
+        "jet_participation": true,
+        "tanf_mi_jet_compliant": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A person in PATH cannot be marked not compliant",
+      "on": "2026-06-01",
+      "facts": {
+        "jet_participation": true,
+        "tanf_mi_jet_compliant": false
+      },
+      "expect": false
     }
   ],
   "origin": [

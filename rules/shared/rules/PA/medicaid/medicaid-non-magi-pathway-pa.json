@@ -1,0 +1,136 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.non-magi-pathway.pa",
+  "title": "Pennsylvania Medical Assistance non-MAGI pathway screen",
+  "statement": "This partial pathway screen accepts an agency- or caller-verified non-MAGI coverage group and the applicable income, spenddown, resource, long-term-care, and other eligibility results. It does not calculate those tests or apply expansion-adult community engagement.",
+  "program": "medicaid",
+  "jurisdiction": "PA",
+  "kind": "gate",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    { "fact": "medicaid_coverage_group", "unit": "code", "description": "One of aged_65_plus, blind, disabled, ssi_recipient, medically_needy, working_disabled, institutional_ltc, or hcbs_waiver." },
+    { "fact": "medicaid_selected_group_fits", "unit": "bool", "description": "Verified fit for the selected Pennsylvania Medical Assistance coverage group, without treating income alone as proof of fit." },
+    { "fact": "medicaid_non_magi_income_test_met", "unit": "bool", "description": "The applicable Pennsylvania non-MAGI income test is met." },
+    { "fact": "medicaid_non_magi_spenddown_met", "unit": "bool", "description": "The applicable Pennsylvania medically needy spenddown is met; used only for the medically_needy group when the income test is not met." },
+    { "fact": "medicaid_non_magi_resource_test_met", "unit": "bool", "description": "The applicable resource test is met, or the selected group has no resource test." },
+    { "fact": "medicaid_non_magi_ltc_level_of_care_met", "unit": "bool", "description": "For institutional_ltc or hcbs_waiver only, the applicable level-of-care requirement is met." },
+    { "fact": "medicaid_non_magi_other_eligibility_met", "unit": "bool", "description": "All other applicable Pennsylvania eligibility conditions are met, based on verified facts." }
+  ],
+  "versions": [
+    {
+      "effective": { "from": "2026-12-23" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "aged_65_plus"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "blind"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "disabled"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "ssi_recipient"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "medically_needy"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "working_disabled"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "institutional_ltc"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "hcbs_waiver"] }
+              ]
+            },
+            { "fact": "medicaid_selected_group_fits" },
+            {
+              "op": "if",
+              "args": [
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "medically_needy"] },
+                {
+                  "op": "or",
+                  "args": [
+                    { "fact": "medicaid_non_magi_income_test_met" },
+                    { "fact": "medicaid_non_magi_spenddown_met" }
+                  ]
+                },
+                { "fact": "medicaid_non_magi_income_test_met" }
+              ]
+            },
+            { "fact": "medicaid_non_magi_resource_test_met" },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "institutional_ltc"] },
+                    { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "hcbs_waiver"] }
+                  ]
+                },
+                { "fact": "medicaid_non_magi_ltc_level_of_care_met" },
+                true
+              ]
+            },
+            { "fact": "medicaid_non_magi_other_eligibility_met" }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR §§ 435.601, 435.121, and 435.217",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medical Assistance General Eligibility Requirements, accessed December 23, 2026",
+          "role": "explains",
+          "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-general-eligibility",
+          "locator": "Non-MAGI groups, income, and resource requirements"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medical Assistance Benefits for Workers with Disabilities, accessed December 23, 2026",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-workers-disabilities",
+          "locator": "Eligibility"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medical Assistance for Children with Special Needs (PH95), accessed December 23, 2026",
+          "role": "explains",
+          "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-children-special-needs-ph95"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official eCFR and Pennsylvania DHS sources checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Route verified aged, blind, disabled, SSI, medically needy, working-disabled, institutional, and HCBS applicants through non-MAGI facts without applying expansion-adult community engagement." }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania medically needy pathway can pass through verified spenddown",
+      "on": "2026-12-23",
+      "facts": {
+        "medicaid_coverage_group": "medically_needy",
+        "medicaid_selected_group_fits": true,
+        "medicaid_non_magi_income_test_met": false,
+        "medicaid_non_magi_spenddown_met": true,
+        "medicaid_non_magi_resource_test_met": true,
+        "medicaid_non_magi_other_eligibility_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania long-term-care pathway requires level of care",
+      "on": "2026-12-23",
+      "facts": {
+        "medicaid_coverage_group": "institutional_ltc",
+        "medicaid_selected_group_fits": true,
+        "medicaid_non_magi_income_test_met": true,
+        "medicaid_non_magi_resource_test_met": true,
+        "medicaid_non_magi_ltc_level_of_care_met": false,
+        "medicaid_non_magi_other_eligibility_met": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    { "repository": "Pennsylvania Department of Human Services", "path": "Medical Assistance General Eligibility Requirements and state programs" },
+    { "repository": "eCFR", "path": "42 CFR §§ 435.601, 435.121, and 435.217" }
+  ]
+}

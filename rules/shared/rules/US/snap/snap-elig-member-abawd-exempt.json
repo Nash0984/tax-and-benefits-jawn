@@ -10,40 +10,41 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "m.age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "m.california_indian",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.exempt_under_general_work_rules",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.indian_or_urban_indian",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.medically_certified_unfit",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.responsible_for_dependent_child",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.youngest_dependent_child_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -63,7 +64,7 @@
                   "fact": "m.age"
                 },
                 {
-                  "ref": "snap.abawd.age_under_exempt"
+                  "ref": "snap.abawd.age-under-exempt"
                 }
               ]
             },
@@ -74,7 +75,7 @@
                   "fact": "m.age"
                 },
                 {
-                  "ref": "snap.abawd.age_over_exempt"
+                  "ref": "snap.abawd.age-over-exempt"
                 }
               ]
             },
@@ -94,7 +95,7 @@
                       "fact": "m.youngest_dependent_child_age"
                     },
                     {
-                      "ref": "snap.abawd.dependent_child_age"
+                      "ref": "snap.abawd.dependent-child-age"
                     }
                   ]
                 }
@@ -136,7 +137,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

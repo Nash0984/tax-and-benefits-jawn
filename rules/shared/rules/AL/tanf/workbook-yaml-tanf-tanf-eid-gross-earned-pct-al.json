@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 20,
+      "value": 30,
       "legal_basis": [
         {
-          "citation": "Alabama TANF ACES Policy Manual; 45 CFR Sec. 260.30",
+          "citation": "Ala. Admin. Code r. 660-2-2-.30(2)",
           "role": "sets",
-          "url": "https://admincode.legislature.state.al.us/api/rule/660-2-2-.30"
+          "url": "https://admincode.legislature.state.al.us/api/rule/660-2-2-.30",
+          "locator": "(2)(a) and (b)",
+          "quote": "(a) disregard all earnings from new employment that is timely and accurately reported in the first twelve months in which wages are received, then deduct the following work expenses thereafter; ... (b) the first 30% of gross earnings; and",
+          "quote_sha256": "c0609ee4e2728c5d25fca4fb7f2879160b804b46808109140d0ea39a5c32cb3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama DHR, DHR-FAD-595 (October 2023)",
+          "role": "explains",
+          "url": "https://dhr.alabama.gov/wp-content/uploads/2023/10/DHR-FAD-595-Oct.23.pdf",
+          "locator": "page 2",
+          "quote": "Before earned income is counted, a 30% work expense and childcare are subtracted from gross income.",
+          "quote_sha256": "ad7a89199d2e705e87937e2d5bc657b510f9a8547eefa82be4de45886414585e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The work expense deduction is 30 percent of gross earnings. The stored 20 percent is from an older payment manual."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Alabama TANF State Plan - 20% ongoing work expense disregard (100% for first 12 months new employment; ongoing rate used here). Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 30% of gross earnings after the first 12 months (100% in first 12 months). Quote: \"(a) disregard all earnings from new employment that is timely and accurately reported in the first twelve months in which wages are received, then deduct the following work expenses thereafter; (b) the first 30% of gross earnings;\" (https://admincode.legislature.state.al.us/api/rule/660-2-2-.30). Value left as loaded until Graham decides."
+      "notes": "Percent of gross earnings deducted after the first 12 months of new employment. In those first 12 months all of the new earnings are disregarded."
     }
   ],
   "origin": [

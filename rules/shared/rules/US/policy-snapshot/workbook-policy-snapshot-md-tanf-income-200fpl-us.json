@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.policy_snapshot.md_tanf_income_200fpl.us"
   ],
-  "title": "MD-TANF-INCOME-200FPL: monthlyGrossIncome lte",
-  "statement": "MD-TANF-INCOME-200FPL: monthlyGrossIncome lte",
+  "title": "MD-TCA income test: countableIncome lte the benefit level",
+  "statement": "MD-TCA income test: countableIncome lte the benefit level",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "monthlyGrossIncome lte",
+      "value": "countableIncome lte TCA benefit level for the assistance unit size",
       "legal_basis": [
         {
-          "citation": "COMAR 07.02.11.14; 45 CFR Sec. 261.2",
+          "citation": "Maryland DHS, Temporary Cash Assistance, Eligibility",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance"
+          "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance",
+          "locator": "Eligibility",
+          "quote": "Earned and unearned income cannot exceed the benefit level paid for the assistance unit size",
+          "quote_sha256": "1fc2b11d7e3b826fc21b75e3b198f20802ed3ec381dae3fee9d0dc4563d32abf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maryland cash assistance has no 200 percent of poverty test. Income cannot be more than the benefit level for the size of the unit."
       },
-      "title": "MD-TANF-INCOME-200FPL: monthlyGrossIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: TCA income must not exceed the TCA benefit level for the assistance unit size. Quote: \"Earned and unearned income cannot exceed the benefit level paid for the assistance unit size\" (https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance). Value left as loaded until Graham decides."
+      "title": "MD-TCA income test: countableIncome lte the benefit level",
+      "notes": "The page shows no date for when this wording began."
     }
   ],
   "origin": [

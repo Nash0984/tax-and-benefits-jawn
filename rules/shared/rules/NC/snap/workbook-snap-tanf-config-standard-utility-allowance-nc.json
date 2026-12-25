@@ -4,38 +4,68 @@
   "former_ids": [
     "workbook.snap_tanf_config.standard_utility_allowance.nc"
   ],
-  "title": "North Carolina standard utility allowance",
-  "statement": "North Carolina standard utility allowance",
+  "title": "North Carolina SNAP heating and cooling allowance, monthly, household of 1",
+  "statement": "North Carolina SNAP heating and cooling allowance, monthly, household of 1",
   "program": "snap",
   "jurisdiction": "NC",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 39000,
+      "value": 63674,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 22, column standardUtilityAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels_09.30.2025.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "North Carolina",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $390 does not match any published amount for this period."
       },
-      "title": "North Carolina standard utility allowance",
-      "notes": "North Carolina does not use Broad-Based Cat-El (standard 130% FPL). DHHS administers SNAP. No SSI state supplement. NC Medicaid expanded October 2023. NC TANF (Work First Family Assistance) income limit approx. 49% FPL per NCGS Sec. 108A-27. Payment schedule @verified 2026-05-27 from NCDHHS Work First Maximum Allotment table. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SUA $637 (1 person) to $912 (5 or more)/month. Quote: \"Food and Nutrition Services Unit Size | SUA | BUA | TUA: 1 | $637 | $392 | $42; 2 | $699 | $431 | $42; 3 | $768 | $474 | $42; 4 | $837 | $518 | $42; 5 or more | $912 | $564 | $42\" (https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels_09.30.2025.pdf). Value left as loaded until Graham decides."
+      "title": "North Carolina SNAP heating and cooling allowance, monthly, household of 1",
+      "notes": "The allowance rises with household size, up to $912 for 5 or more ($944 from October 1, 2026). Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 65900,
+      "legal_basis": [
+        {
+          "citation": "North Carolina DHHS, FNS Change Notice 04-2026",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-CN-04-2026a3.pdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $390 does not match any published amount for this period."
+      },
+      "title": "North Carolina SNAP heating and cooling allowance, monthly, household of 1",
+      "notes": "The allowance rises with household size, up to $912 for 5 or more ($944 from October 1, 2026). Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

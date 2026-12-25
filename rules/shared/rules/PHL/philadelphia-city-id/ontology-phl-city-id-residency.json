@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.phl_city_id_residency"
   ],
-  "title": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required fo",
-  "statement": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required fo",
+  "title": "Philadelphia City ID is open to anyone who lives in Philadelphia, is age 13 or older, and proves identity and address",
+  "statement": "Philadelphia City ID is open to anyone who lives in Philadelphia, is age 13 or older, and proves identity and address",
   "program": "philadelphia-city-id",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "age",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "guardian_consent_present",
-      "unit": "see facts.json"
-    },
-    {
       "fact": "is_phl_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
+    },
+    {
+      "fact": "age",
+      "unit": "count"
+    },
+    {
+      "fact": "identity_verified",
+      "unit": "bool"
     },
     {
       "fact": "phl_city_id_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -49,21 +50,16 @@
                       "fact": "is_phl_resident"
                     },
                     {
-                      "op": "or",
+                      "op": "ge",
                       "args": [
                         {
-                          "op": "ge",
-                          "args": [
-                            {
-                              "fact": "age"
-                            },
-                            14
-                          ]
+                          "fact": "age"
                         },
-                        {
-                          "fact": "guardian_consent_present"
-                        }
+                        13
                       ]
+                    },
+                    {
+                      "fact": "identity_verified"
                     }
                   ]
                 }
@@ -77,22 +73,59 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 9-3201(3)",
+          "citation": "City of Philadelphia, PHL City ID, Eligibility",
           "role": "sets",
-          "url": "https://www.phila.gov/programs/phl-city-id"
+          "url": "https://www.phila.gov/programs/phl-city-id",
+          "locator": "Eligibility",
+          "quote": "To qualify for a PHL City ID, you must: * Live in Philadelphia. * Be age 13 or older. * Be able to prove your identity and address.",
+          "quote_sha256": "235f2a2066d9fed3b7a15fe56d2346b325812391d11bfc467a26c02e27db5012",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Regulations Regarding the City of Philadelphia Municipal Identification Card, Section 2(E)",
+          "role": "sets",
+          "url": "https://www.phila.gov/media/20190325155725/Philadelphia_Municipal_ID_regulations_020419_final.pdf",
+          "locator": "Section 2, paragraph E",
+          "quote": "E. A Municipal Identification Card shall only be issued to individuals at least 13 years of age.",
+          "quote_sha256": "38e5faa0740c893f10be8e9ece8bfd39af99a0499ce92f18bb25c7218584bfba",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule let a child under 14 get a card with a guardian's consent. The city requires every applicant to be 13 or older, to live in Philadelphia, and to prove identity and address."
       },
-      "title": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required fo",
-      "notes": "Philadelphia City ID is available to any individual who is a current resident of the City of Philadelphia. No minimum age is required for the resident ID card (parent or guardian signature required for applicants under 14). No documentation of immigration or citizenship status may be required or collected. Decides: phl_city_id_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Applicant must be age 13 or older. Quote: \"To qualify for a PHL City ID, you must: Live in Philadelphia. Be age 13 or older. Be able to prove your identity and address.\" (https://www.phila.gov/programs/phl-city-id). Value left as loaded until Graham decides."
+      "title": "Philadelphia City ID is open to anyone who lives in Philadelphia, is age 13 or older, and proves identity and address",
+      "notes": "Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "age 13, meets every condition, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "is_phl_resident": true,
+        "identity_verified": true,
+        "phl_city_id_eligible": false,
+        "age": 13
+      },
+      "expect": false
+    },
+    {
+      "name": "age 12, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "is_phl_resident": true,
+        "identity_verified": true,
+        "phl_city_id_eligible": false,
+        "age": 12
+      },
+      "expect": true
     }
   ],
   "origin": [

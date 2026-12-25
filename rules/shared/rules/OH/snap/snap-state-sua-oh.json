@@ -1,0 +1,52 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.sua.oh",
+  "title": "Ohio limited utility allowance, two or more utilities other than heating or cooling",
+  "statement": "Ohio limited utility allowance, two or more utilities other than heating or cooling, in cents a month, from Ohio Food Assistance Change Transmittal No. 112.",
+  "program": "snap",
+  "agency": "Ohio Department of Job and Family Services",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 49600,
+      "legal_basis": [
+        {
+          "citation": "Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change (August 31, 2026)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf",
+          "locator": "Limited Utility Allowance",
+          "quote": "Standard Utility Allowance $793 Limited Utility Allowance $496 Single Standard Utility Allowance $112 Single Telephone Allowance $48",
+          "quote_sha256": "277fcade2e3731e22765c7f766e21fd32fe6f0dc1a9a40fc2a98c3ecb4b89176",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the transmittal PDF linked",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Adds Ohio's own figure for federal fiscal year 2027 from its October 1, 2026 transmittal."
+      },
+      "title": "Ohio limited utility allowance, two or more utilities other than heating or cooling",
+      "notes": "Read 2026-12-19 from the PDF at the linked address (pdftotext). The transmittal prints each figure under its name; the quote joins those lines. Ohio Administrative Code 5101:4-4 says the Department sets utility allowances and publishes them in a transmittal. The Ohio Department of Medicaid, MEPL 199 (September 1, 2026), gives the same $793. The end date is the end of the federal fiscal year, when the next transmittal applies."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-snap-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

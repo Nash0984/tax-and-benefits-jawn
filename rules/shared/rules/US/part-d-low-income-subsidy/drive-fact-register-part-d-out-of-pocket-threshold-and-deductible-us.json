@@ -9,16 +9,20 @@
   "program": "part-d-low-income-subsidy",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2027-01-01",
-        "to": "2027-12-31"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: threshold $2,100, standard deductible $615; 2027: threshold $2,400, standard deductible $700",
+      "value": {
+        "out_of_pocket_threshold": 210000,
+        "standard_deductible": 61500
+      },
       "legal_basis": [
         {
           "citation": "42 U.S.C. 1395w-102(b)",
@@ -29,17 +33,47 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figures, citation and quote are carried unchanged from the original record."
       },
       "title": "Part D out-of-pocket threshold and deductible",
-      "notes": "2026 and 2027 deductible values read from search excerpts of the announcement. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Announcement of CY 2027 MA Capitation Rates and Part C and Part D Payment Policies."
+      "notes": "Value holds both amounts in cents. 2026 and 2027 deductible values read from search excerpts of the announcement. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Announcement of CY 2027 MA Capitation Rates and Part C and Part D Payment Policies."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "out_of_pocket_threshold": 240000,
+        "standard_deductible": 70000
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395w-102(b)",
+          "role": "sets",
+          "url": "https://www.cms.gov/files/document/2027-announcement.pdf",
+          "quote": "Table V-2. Updated Part D Benefit Parameters for Defined Standard Benefit, Low-Income Subsidy (LIS) and Retiree Drug Subsidy | | 2026 | 2027 | ... | Deductible | $615 | $700 | | Out-of-Pocket Threshold | $2,100 | $2,400 |",
+          "quote_sha256": "b560f7d4315da46f501a47d088eb766cd5fabdf15cdd1f7cbda351f061df4679"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figures, citation and quote are carried unchanged from the original record."
+      },
+      "title": "Part D out-of-pocket threshold and deductible",
+      "notes": "Value holds both amounts in cents. 2026 and 2027 deductible values read from search excerpts of the announcement. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Announcement of CY 2027 MA Capitation Rates and Part C and Part D Payment Policies."
     }
   ],
   "origin": [

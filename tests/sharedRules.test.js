@@ -39,9 +39,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 6596);
-  assert.equal(release.identity.versionCount, 7233);
-  assert.equal(release.identity.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
+  assert.equal(release.identity.recordCount, 7114);
+  assert.equal(release.identity.versionCount, 8549);
+  assert.equal(release.identity.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -103,7 +103,6 @@ test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligi
   const release = installedSharedRules();
   const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
   assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
-  assert.equal(resolved.version.evidence.tier, 0);
   assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
@@ -219,7 +218,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
+  assert.equal(result.evidence.release.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -544,7 +543,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 6596);
+  assert.equal(listed.json.release.recordCount, 7114);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

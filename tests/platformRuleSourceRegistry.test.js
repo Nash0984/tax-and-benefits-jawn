@@ -185,7 +185,7 @@ test('shared rule currentness is owner-only, filtered safely, and reports releas
   assert.equal(unresolved.json.records.length, 5);
   assert.equal(unresolved.json.records.every((row) => row.status === 'not_reviewed' && row.reviewMark === 'not yet reviewed'), true);
   assert.equal(unresolved.json.asOf, '2026-11-06');
-  assert.equal(Object.values(unresolved.json.counts).reduce((sum, value) => sum + value, 0), 7233);
+  assert.equal(Object.values(unresolved.json.counts).reduce((sum, value) => sum + value, 0), 8549);
   assert.ok(unresolved.json.records.every((row) => row.program && row.jurisdiction
     && row.effective && row.evidence && Array.isArray(row.controllingSources)));
 

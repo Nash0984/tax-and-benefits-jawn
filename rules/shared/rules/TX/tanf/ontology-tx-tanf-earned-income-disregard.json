@@ -4,21 +4,26 @@
   "former_ids": [
     "ontology.tx_tanf_earned_income_disregard"
   ],
-  "title": "Texas TANF earned income disregard: first $120 per month plus one-third of the remainder is excluded from countable income for the initial four consecutive months of employment; thereafter only $120 p",
-  "statement": "Texas TANF earned income disregard: first $120 per month plus one-third of the remainder is excluded from countable income for the initial four consecutive months of employment; thereafter only $120 p",
+  "title": "Texas TANF earned income deductions: $120 a month for each worker, then 90 percent of the rest (up to $1,400) for four months in a 12-month period; one-third of the rest applies only in the first test for new applicants",
+  "statement": "Texas TANF earned income deductions: $120 a month for each worker, then 90 percent of the rest (up to $1,400) for four months in a 12-month period; one-third of the rest applies only in the first test for new applicants",
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "txNinetyPercentDeductionMonth",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -35,18 +40,65 @@
               "fact": "countable_earned_income"
             },
             {
-              "op": "mul",
+              "op": "sub",
               "args": [
                 {
-                  "op": "sub",
+                  "op": "max",
                   "args": [
+                    0,
                     {
-                      "fact": "earned_income"
-                    },
-                    120
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        12000
+                      ]
+                    }
                   ]
                 },
-                0.667
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "txNinetyPercentDeductionMonth"
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                9,
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "earned_income"
+                                        },
+                                        12000
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        140000
+                      ]
+                    },
+                    0
+                  ]
+                }
               ]
             }
           ]
@@ -54,22 +106,86 @@
       },
       "legal_basis": [
         {
-          "citation": "1 Tex. Admin. Code Sec. 372.334; 42 USC 602(a)(7)",
+          "citation": "Texas Works Handbook A-1425.1",
           "role": "sets",
-          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions"
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1425.1, Work-Related Expense ($120 and 20%), TANF",
+          "quote": "A work-related expense deduction of up to $120 a month (not to exceed the person's monthly earnings) is allowed from the earned income of each employed household member:",
+          "quote_sha256": "79f258f7255a48f781120de2b62421e2c359d81405e94cf3256462e920262bb5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1425.3",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1425.3, 90% Earned Income Deduction, TANF",
+          "quote": "After subtracting the standard work-related expense, 90 percent of the remaining earnings (up to a cap of $1,400) is subtracted. This deduction is allowed for each employed household member who is eligible for it. The individual can receive this deduction for four months in a 12-month period.",
+          "quote_sha256": "00f2d0c0c942057a836338021729d6f15f3548c30a8cd94d03b7736f2af397ef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1425.2",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1425.2, 1/3 Disregard for Applicants, TANF",
+          "quote": "This Part A test allows the standard work-related deduction ($120) and a disregard of 1/3 of the remaining income.",
+          "quote_sha256": "70d155923f75a4dd456bb0faecddf3d65dd53f03b68d971ef58ed5725eb8b5a9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule used the one-third disregard for everyone. Texas uses one-third only in a first test for new applicants. The grant uses $120, then 90 percent of the rest (up to $1,400) for four months in a 12-month period."
       },
-      "title": "Texas TANF earned income disregard: first $120 per month plus one-third of the remainder is excluded from countable income for the initial four consecutive months of employment; thereafter only $120 p",
-      "notes": "Texas TANF earned income disregard: first $120 per month plus one-third of the remainder is excluded from countable income for the initial four consecutive months of employment; thereafter only $120 per month is disregarded Decides: tanf_tx_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $120 work expense; one-third disregard only in the applicant Part A test; recipients get 90% of remaining earnings (cap $1,400) for four months in a 12-month period. Quote: \"Earned income deductions are the: standard work-related expense (up to $120); 1/3 earned income disregard for applicants; 90 percent earned income deduction; and dependent care costs.\" (https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions). Value left as loaded until Graham decides."
+      "title": "Texas TANF earned income deductions: $120 a month for each worker, then 90 percent of the rest (up to $1,400) for four months in a 12-month period; one-third of the rest applies only in the first test for new applicants",
+      "notes": "For one worker, in the recognizable needs test Part B and the grant. txNinetyPercentDeductionMonth is a new fact: true in a month the worker gets the 90 percent deduction (four months in a 12-month period). The one-third disregard is used only in Part A of the test for new applicants. Dependent care costs are separate. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,120 earned in a 90 percent month counts as $100",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 10000,
+        "earned_income": 112000,
+        "txNinetyPercentDeductionMonth": true
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,120 earned in other months counts as $1,000",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 100000,
+        "earned_income": 112000,
+        "txNinetyPercentDeductionMonth": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One-third of the remainder is not the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 66700,
+        "earned_income": 112000,
+        "txNinetyPercentDeductionMonth": false
+      },
+      "expect": false
+    },
+    {
+      "name": "The 90 percent deduction stops at $1,400",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_earned_income": 60000,
+        "earned_income": 212000,
+        "txNinetyPercentDeductionMonth": true
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "WV",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 17200,
+      "value": 41700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "West Virginia Income Maintenance Manual, Chapter 4, Appendix A, Income Limits",
           "role": "sets",
-          "url": "https://bfa.wv.gov/media/40005/download"
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "row 1, WV WORKS PAYMENT",
+          "quote": "**1** 1330 1596 1769 1876 1995 2102 2461 2660 2807 2926 3325 3990 4323 187 417 581",
+          "quote_sha256": "34c25487f00426a332d4398e49dffcb09103beb2634e08e1cc22bedb208dceb6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual, Chapter 4, Appendix A",
+          "role": "explains",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "column headings, last three columns",
+          "quote": "**P/C** **MEDICAID** **LIMIT** **WV** **WORKS** **PAYMENT** **100 %** **SON**",
+          "quote_sha256": "16ea2d2e5fafffc6010e190dc452e22abc518f2a1e36c7a087b0b788db961ea3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Office of Inspector General, hearing decision 26-BOR-1101, March 2, 2026",
+          "role": "explains",
+          "url": "https://oig.wv.gov/media/39523/download",
+          "locator": "policy section, Chapter 4 Appendix A",
+          "quote": "provides that for a two-person AG, 100% SON is $786 and the standard WV Works Payment is $480.",
+          "quote_sha256": "d559c56b9f3d3be003b2d90bf96bdfa2ed1f89cfa2988928bf80b9d93f291aff",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount is an old figure. The maximum WV WORKS payment for 1 is $417 a month in the July 2026 and October 2026 manuals. The earliest official text read is a March 2, 2026 hearing decision that uses the same table, and no change between October 2025 and then was found."
       },
       "title": "West Virginia TANF maximum benefit, household of 1",
-      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $417/month maximum WV WORKS payment (IMM Chapter 4 Appendix A). Quote: \"Number of Persons 100% FPL ... P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON ... 1 1330 1596 1769 1876 1995 2102 2461 2660 2807 2926 3325 3990 4323 187 417 581\" (https://bfa.wv.gov/media/40005/download). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

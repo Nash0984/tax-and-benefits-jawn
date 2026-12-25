@@ -4,38 +4,70 @@
   "former_ids": [
     "workbook.snap_tanf_config.standard_utility_allowance.in"
   ],
-  "title": "Indiana standard utility allowance",
-  "statement": "Indiana standard utility allowance",
+  "title": "Indiana SNAP heating and cooling allowance, monthly",
+  "statement": "Indiana SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 38700,
+      "value": 48600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 4, column standardUtilityAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Indiana",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $387 does not match any published amount for this period."
       },
-      "title": "Indiana standard utility allowance",
-      "notes": "Indiana uses Broad-Based Cat-El at 130% FPL gross test. FSSA administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $486/month. Quote: \"STANDARD UTILITY ALLOWANCES | FROM 5/1/2025 THROUGH 9/30/2026 | AS OF 10/1/2026 ... HEATING AND COOLING (SUA 1) | $486 | $504 ... TELEPHONE (SUA 4) | $36 | $38\" (https://www.in.gov/fssa/dfr/files/3000.pdf). Value left as loaded until Graham decides."
+      "title": "Indiana SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 50400,
+      "legal_basis": [
+        {
+          "citation": "Indiana FSSA, Program Policy Manual 3020.00.00",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "quote": "HEATING AND COOLING (SUA 1) $486 $504 NON-HEATING AND COOLING (SUA 2) $283 $293 SINGLE UTILITY (SUA 3) $62 $65 TELEPHONE (SUA 4) $36 $38",
+          "quote_sha256": "43ac8119ea736185813c6a55c72a2fd2ff74dbcbaa13f3cc119252322c8b81b4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $387 does not match any published amount for this period."
+      },
+      "title": "Indiana SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

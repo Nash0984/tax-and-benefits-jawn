@@ -114,16 +114,24 @@ activation, and verification in the consuming JAWN products.
 
 ## Reproduce the installation and checks
 
-From a clean first-party checkout, the import command is:
+From a clean first-party checkout, a first installation is:
 
 ```
-node scripts/import-shared-rules.js SOURCE_DIRECTORY FULL_COMMIT
+node scripts/import-shared-rules.js RULES_DIRECTORY FULL_COMMIT JURISDICTION_DIRECTORY FULL_COMMIT
 ```
 
-The importer requires the exact unchanged source revision and refuses to
-overwrite an installed release. It is a development/import operation, not an
-application startup task. Updating a release requires a reviewed replacement,
-not a startup download or silent refresh.
+To replace the installed release:
+
+```
+node scripts/import-shared-rules.js --replace RULES_DIRECTORY FULL_COMMIT
+```
+
+The importer requires the exact unchanged source revision. `--replace` keeps the
+installed jurisdiction hierarchy, the records that exist only in this
+application, and the records corrected here that the rules repository does not
+yet carry (listed in the importer). It is a development operation, not an application startup task.
+A replacement is reviewed as a pull request. With `PA_SHARED_RULES_STORAGE=postgres`,
+run `npm run db:migrate:pa-shared-rules` for the new manifest before starting.
 
 Run focused behavior checks with:
 

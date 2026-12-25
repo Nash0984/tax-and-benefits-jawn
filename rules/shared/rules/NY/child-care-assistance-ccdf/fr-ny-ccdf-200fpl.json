@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ny_ccdf_200fpl"
   ],
-  "title": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
-  "statement": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
+  "title": "NY Child Care Assistance Program (CCDF) Income Test - 85% State Median Income (18 NYCRR Part 415)",
+  "statement": "NY Child Care Assistance Program (CCDF) Income Test - 85% State Median Income (18 NYCRR Part 415)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NY",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "stateMedianIncome",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                200,
+                85,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "stateMedianIncome"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "18 NYCRR Part 415; NY OCFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "citation": "26-OCFS-INF-06",
           "role": "sets",
-          "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf"
+          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf",
+          "locator": "paragraph on the income eligibility threshold",
+          "quote": "Effective October 1, 2023, the income eligibility threshold for CCAP was set at 85% of the SMI, consistent with the maximum allowed under the federal Child Care and Development Block Grant Act of 2014.",
+          "quote_sha256": "d88951cbdc9502353755a1ebfbd7cb6fd9d2cf5650c906f0a965360ee5c6b41d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NY CCDF Plan FFY 2025-2027, as amended",
+          "role": "explains",
+          "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf",
+          "locator": "Sec. 2.2",
+          "quote": "reside with a family whose income does not exceed 85 percent of the State's median income (SMI) for a family of the same size",
+          "quote_sha256": "2fa1a871f225c27aaa3c9565e450b7d312c5ab1967eeee7e0be7e4a2263435a5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 200% of the poverty level. The threshold has been 85% of state median income since October 1, 2023."
       },
-      "title": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
-      "notes": "New York Subsidized Child Care (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. @source-cited - derived from 18 NYCRR Part 415 and the NY OCFS CCDF State Plan FY2024-2025. Administered through local social services districts. Verify FY2026 OCFS rate schedule annually. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 200 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 85% SMI initial eligibility (NY FFY 2025-2027 CCDF Plan, Amendment 1). Quote: \"Family Size 100% of SMI ($/Month) Maximum Initial Eligibility Limit (or Threshold) % Maximum Initial Eligibility Limit (or Threshold) $ 1 5538.00 85.00 4707.00 2 7242.00 85.00 6156.00 3 8946.00 85.00 7604.00 4 10650.00 85.00 9053.00\" (https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf). Value left as loaded until Graham decides."
+      "title": "NY Child Care Assistance Program (CCDF) Income Test - 85% State Median Income (18 NYCRR Part 415)",
+      "notes": "The same threshold applies at application and while enrolled. OCFS updates the dollar table each June 1. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "income exactly 85% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 680000,
+        "stateMedianIncome": 800000
+      },
+      "expect": true
+    },
+    {
+      "name": "income one cent over 85% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 680001,
+        "stateMedianIncome": 800000
+      },
+      "expect": false
     }
   ],
   "origin": [

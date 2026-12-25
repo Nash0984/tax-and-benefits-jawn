@@ -9,33 +9,48 @@
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 20000,
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.90; 45 CFR Sec. 260.30",
+          "citation": "89 Ill. Adm. Code 112.141(c)",
           "role": "sets",
-          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=172771"
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120G01410R.html",
+          "locator": "112.141(c)",
+          "quote": "For employed recipients, one-fourth of each individual's earnings and all other nonexempt income will be deducted from the family's payment level.",
+          "quote_sha256": "eca652dc7c68dd849c355d6905f68b082a069f2c37ca219c6caad42bedba4cc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois TANF State Plan renewal, January 1, 2026 to June 30, 2028",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
+          "locator": "Section 2, Income Eligibility",
+          "quote": "The earned income disregard is three of every four dollars earned, i.e., only one-fourth of the gross earnings are considered when determining eligibility and assistance payment amounts.",
+          "quote_sha256": "73263ab7c1868da589f0a5ad7d8d697e54f6a570623d9d4e2404d6822b2ef24e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Illinois has no flat-dollar disregard. Recipients keep three of every four dollars earned. ontology.il-tanf-earned-income-disregard, corrected in this package, holds the true rule."
       },
       "title": "TANF tanf_eid_flat_cents",
-      "notes": "Source publication: Illinois TANF State Plan - IDHS FY2026; NCSL TANF EID Summary. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: No flat-dollar disregard for recipients; 75% of earnings disregarded (applicants get an Initial Employment Deduction instead). Quote: \"The earned income disregard is three of every four dollars earned, i.e., only one-fourth of the gross earnings are considered when determining eligibility and assistance payment amounts.\" (https://www.dhs.state.il.us/PAGE.ASPX?item=172771). Value left as loaded until Graham decides."
+      "notes": "Source publication: Illinois TANF State Plan - IDHS FY2026; NCSL TANF EID Summary. Status in the source: approved. Retired 2026-12-25: Illinois has no flat-dollar disregard. Recipients keep three of every four dollars earned. ontology.il-tanf-earned-income-disregard, corrected in this package, holds the true rule."
     }
   ],
   "origin": [

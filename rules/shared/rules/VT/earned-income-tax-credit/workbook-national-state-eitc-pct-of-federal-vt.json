@@ -4,38 +4,52 @@
   "former_ids": [
     "workbook.national_state_eitc.pct_of_federal.vt"
   ],
-  "title": "Vermont EITC (% of federal)",
-  "statement": "Vermont EITC (% of federal)",
+  "title": "Vermont EITC (% of federal), filer with a qualifying child",
+  "statement": "Vermont EITC (% of federal), filer with a qualifying child",
   "program": "earned-income-tax-credit",
   "jurisdiction": "VT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01"
       },
       "status": "active",
-      "value": 36,
+      "value": 38,
       "legal_basis": [
         {
-          "citation": "32 V.S.A. Sec.5830b",
+          "citation": "32 V.S.A. Sec. 5828b(a)",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05828b",
+          "locator": "Subsection (a)",
+          "quote": "The credit shall be for an individual who claims one or more qualifying children 38 percent or for an individual who does not claim one or more qualifying children 100 percent of the earned income tax credit granted to the individual under the laws of the United States",
+          "quote_sha256": "17928c3c228445d43eabc27e094f5d70f4a6dc2fb4511bc8751880eacf6b2560",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS, States and local governments with Earned Income Tax Credit, page last reviewed 16-Nov-2026",
+          "role": "explains",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
+          "locator": "State table",
+          "quote": "| Vermont | Earned Income Tax Credit | TY 2025 | 38 percent – With QC 100 percent – Without QC | Yes Yes |",
+          "quote_sha256": "963dcdd23b2d52df4958a2504c3aa6aa2728f419cef1c760807854bc24bffeef",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "36 percent is an old rate. Vermont law sets 38 percent with a qualifying child and 100 percent without one. The rule state-eitc.credit.vt holds both for tax year 2026."
       },
-      "title": "Vermont EITC (% of federal)",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 38% with qualifying children (100% without). Quote: \"|Vermont |Earned Income Tax Credit |TY 2025 |38 percent - With QC 100 percent - Without QC |Yes Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "title": "Vermont EITC (% of federal), filer with a qualifying child",
+      "notes": "A filer with no qualifying child gets 100 percent."
     }
   ],
   "origin": [

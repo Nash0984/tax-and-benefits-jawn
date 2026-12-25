@@ -4,27 +4,29 @@
   "former_ids": [
     "fr_de_ccdf_185fpl_full"
   ],
-  "title": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
-  "statement": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
+  "title": "DE Purchase of Care (CCDF) Income Test at Application - Percent of FPL (DSSM 11003.9.1)",
+  "statement": "DE Purchase of Care (CCDF) Income Test at Application - Percent of FPL (DSSM 11003.9.1)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "DE",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -36,16 +38,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                185,
+                200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +56,144 @@
       },
       "legal_basis": [
         {
-          "citation": "Del. Code tit. 31 Sec. 509; DE DHSS Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "DSSM 11003.9.1, as printed in 30 DE Reg. 280 (Nov. 1, 2026)",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/dss/division-of-social-services/child-care-assistance/"
+          "url": "https://regulations.delaware.gov/register/november2026/proposed/30%20DE%20Reg%20280%2011-01-26",
+          "locator": "DSSM 11003.9.1, item 4.B",
+          "quote": "To be eligible for child care assistance, a family’s gross monthly income must be equal to or less than 200% of the Federal Poverty Level (FPL) for the family size.",
+          "quote_sha256": "1911286785d4e63ff5b1f332c4e47a39a75a361c0d0956435c436c82ec667cc3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware Register, final order, December 2025",
+          "role": "explains",
+          "url": "https://regulations.delaware.gov/api/register/december2025/8767c845-b660-479d-a9a5-8aa7682c95e0",
+          "locator": "Background",
+          "quote": "DSS is amending DSSM 11003.9.1 to update the gross income limit for child care assistance from 185% of the Federal Poverty Level (FPL) to 200% FPL",
+          "quote_sha256": "ac12a5ef943c47bd07ba8388531c9649ede56140731ad56ee0090a58e7a00c70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware Register, proposed rule, October 2025",
+          "role": "explains",
+          "url": "https://regulations.delaware.gov/api/register/october2025/57b64a79-7ff2-4b69-b479-2c5d50a973e6",
+          "locator": "Summary of Proposed Changes",
+          "quote": "Effective for services provided on and after October 1, 2025",
+          "quote_sha256": "0eba8cf62858d5e85d7374f4da15de38634a57c47cd75b97d662f4d52033d022",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule kept the old 185% limit. Delaware used 200% of the poverty level through September 30, 2026 and 225% from October 1, 2026."
       },
-      "title": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
-      "notes": "Delaware Child Care Assistance (CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. Source-verified against Del. Code tit. 31 Sec. 509 and the DE DHSS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). DE DHSS administers through the Division of Social Services; a relatively small program given state population. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_de_ccdf_185fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 225% FPL. Quote: \"a family's gross monthly income must be at or below 225% of the federal poverty level for the family size.\" (https://dhss.delaware.gov/dss/division-of-social-services/child-care-assistance/). Value left as loaded until Graham decides."
+      "title": "DE Purchase of Care (CCDF) Income Test at Application - Percent of FPL (DSSM 11003.9.1)",
+      "notes": "Limit at application, October 1, 2025 to September 30, 2026. Workbook source file: liheap-ccdf.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                225,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHSS Purchase of Care Income Limits, October 1, 2026 to September 30, 2027",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/division-of-social-services/child-care-assistance/",
+          "locator": "Income Limits",
+          "quote": "At application, the maximum gross monthly income limit is 225% of the Federal Poverty Level (FPL). At redetermination, the maximum gross monthly income limit is 325% of the FPL.",
+          "quote_sha256": "8bcb93b0666e10a758ef2602459e7608b4f63c27ee1486e7c3e5fd22775e50a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "My Child DE notice, Aug. 17, 2026",
+          "role": "explains",
+          "url": "https://mychildde.org/poc-changes-beginning-oct-1-2026",
+          "locator": "Key changes for families",
+          "quote": "The income limit for families to qualify for Purchase of Care will increase from 200 percent to 225 percent of the Federal Poverty Level (FPL).",
+          "quote_sha256": "c31b1ae47b7f1aceb7af85ef84eb1d52ba82698aae6c399e950aa304dfc9fc81",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule kept the old 185% limit. Delaware used 200% of the poverty level through September 30, 2026 and 225% from October 1, 2026."
+      },
+      "title": "DE Purchase of Care (CCDF) Income Test at Application - Percent of FPL (DSSM 11003.9.1)",
+      "notes": "Limit at application from October 1, 2026. The manual text still says 200% while the Division amends it. Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "from 2025-10-01: income exactly 200% passes",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "from 2025-10-01: income one cent over 200% fails",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 600001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
+    },
+    {
+      "name": "from 2026-10-01: income exactly 225% passes",
+      "on": "2026-10-01",
+      "facts": {
+        "gross_monthly_income": 675000,
+        "federal_poverty_level": 300000
+      },
+      "expect": true
+    },
+    {
+      "name": "from 2026-10-01: income one cent over 225% fails",
+      "on": "2026-10-01",
+      "facts": {
+        "gross_monthly_income": 675001,
+        "federal_poverty_level": 300000
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_mo_tanf_income_45fpl"
   ],
-  "title": "Missouri MWA - Income Screen (~45% FPL; 13 CSR 40-26.010)",
-  "statement": "Missouri MWA - Income Screen (~45% FPL; 13 CSR 40-26.010)",
+  "title": "Missouri Temporary Assistance gross income test: gross income must be less than 185% of the Standard of Need (13 CSR 40-2.310)",
+  "statement": "Missouri Temporary Assistance gross income test: gross income must be less than 185% of the Standard of Need (13 CSR 40-2.310)",
   "program": "tanf",
   "jurisdiction": "MO",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,23 +30,23 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "op": "mul",
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                45,
+                185,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "tanf_standard_of_need"
                 }
               ]
             }
@@ -54,22 +55,55 @@
       },
       "legal_basis": [
         {
-          "citation": "Mo. Rev. Stat. Sec. 208.040; 13 CSR 40-26.010; 45 CFR 260.30",
+          "citation": "13 CSR 40-2.310(10) and (13)",
           "role": "sets",
-          "url": "https://dssmanuals.mo.gov/temporary-assistance-case-management/0210-010-05-185/"
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "Income tests",
+          "quote": "To be eligible, income shall be less than— (A) 185% of the Standard of Need when applying the 185% Test; (B) The Standard of Need for the Standard of Need Test; and (C) 34.526% of the Standard of Need for the Percentage of Need Test.",
+          "quote_sha256": "f1a34d0ab0663d98fbb04b1c91a3c78d59bb25f6caef4fec97ddd592d2928a88",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri DSS Temporary Assistance Manual 0210.010.05",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/temporary-assistance-case-management/0210-010-05-185/",
+          "locator": "Example",
+          "quote": "$846 (standard for 3) x 185 percent = $1,565.",
+          "quote_sha256": "b014553113a8a3ec6a3060ac7e50df054cca88d280e3f5d42e1457df5c8bd175",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Missouri has no 45 percent of poverty screen. 13 CSR 40-2.310 requires gross income below 185 percent of the Standard of Need ($1,565 for 3), then two net income tests."
       },
-      "title": "Missouri MWA - Income Screen (~45% FPL; 13 CSR 40-26.010)",
-      "notes": "Missouri Work Assistance (TANF) income ceiling: gross monthly income must not exceed approximately 45% of the Federal Poverty Level per the Missouri benefit need standard (13 CSR 40-26.010). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 45 x federalPovertyLevel. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income <= 185% of the need standard: $1,565 for 3 persons (about 70% of the 2025 FPL); need standard $846; maximum grant $292. Quote: \"The assistance group's gross income (less overhead expenses only) may not exceed 185 percent of the Consolidated Standard Expense. ... EXAMPLE: An assistance group of three has gross income of $432 with no overhead expenses. $846 (standard for 3) x 185 percent = $1,565.\" (https://dssmanuals.mo.gov/temporary-assistance-case-management/0210-010-05-185/). Value left as loaded until Graham decides."
+      "title": "Missouri Temporary Assistance gross income test: gross income must be less than 185% of the Standard of Need (13 CSR 40-2.310)",
+      "notes": "This is the first of three tests. Net income must also be below the Standard of Need and below 34.526 percent of it. New fact tanf_standard_of_need: $393, $678, $846, $990, $1,123, $1,247, $1,372, $1,489 for sizes 1 to 8. Workbook source file: mo.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,565 gross for 3 is under 185 percent of $846",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 156500,
+        "tanf_standard_of_need": 84600
+      },
+      "expect": true
+    },
+    {
+      "name": "Gross income equal to 185 percent of $846 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 156510,
+        "tanf_standard_of_need": 84600
+      },
+      "expect": false
     }
   ],
   "origin": [

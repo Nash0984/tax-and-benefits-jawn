@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "NV",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "SMI",
+      "value": "FPL",
       "legal_basis": [
         {
-          "citation": "NRS Sec. 702.040",
+          "citation": "NV LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/NV_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "2a86a99a8edff7b81541727fe18de4f2ab6f39f5f91d73f89d9fa53eff9d139d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Nevada | 150 FPG | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "82aff038f17893cf26e56731f401b7e8110e1e498153035050b629f17c58c33b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Nevada | 150 FPG | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "b3eb307fe0381daf6414da78a6507b6f740d05d094b257eca87c70a080bc469b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the limit is based on State median income. Nevada uses the federal poverty guidelines in FY 2026 and FY 2027."
       },
       "title": "Low Income Home Energy Assistance Program (LIHEAP): income limit basis",
-      "notes": "stateDisplayName: Low Income Home Energy Assistance Program (LIHEAP). applicationSeason: October - September. components: LIHEAP Heating/Cooling; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FPL (150 FPG for heating). Quote: \"Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Nevada | 150 FPG | 150 FPG | 150 FPG | 150 FPG\" (https://stage.liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "150 percent of the poverty guideline for heating, cooling and crisis. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

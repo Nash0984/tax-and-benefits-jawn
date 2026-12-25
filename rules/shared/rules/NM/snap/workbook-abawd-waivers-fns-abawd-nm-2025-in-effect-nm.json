@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -17,25 +18,63 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": true,
+      "value": false,
       "legal_basis": [
         {
-          "citation": "Food and Nutrition Act of 2008 Sec. 6(o)(6); 7 CFR 273.24(f)",
+          "citation": "Food and Nutrition Act of 2008 Sec. 6(o); 7 CFR 273.24(f)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf"
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24"
+        },
+        {
+          "citation": "FNS response to the New Mexico time limit waiver request (Sept. 18, 2024)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2025.pdf",
+          "quote": "The State agency requested to waive the ABAWD time limit in 29 counties and 18 reservations throughout the State from January 1, 2025, to December 31, 2025."
+        },
+        {
+          "citation": "FNS response to the New Mexico time limit waiver request (Oct. 23, 2025)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf",
+          "quote": "The State agency requested to waive the ABAWD time limit in one county and four reservation areas from January 1, 2026, to December 31, 2026."
+        },
+        {
+          "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2026, 1st Quarter",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY26-Quarter-1-ABAWD-Waiver-Status.pdf",
+          "quote": "States and Territories approved for partial time limit waivers — (15) ... New Mexico ... Updated to show waivers in effect as of October 1, 2025."
+        },
+        {
+          "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2027, 1st Quarter",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf",
+          "quote": "States and Territories approved for Statewide time limit waivers — (0) ... Updated to show waivers in effect as of October 1, 2026."
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA documents",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The record said New Mexico had a statewide waiver. USDA lists only partial waivers on October 1, 2025 and October 1, 2026."
       },
       "title": "New Mexico SNAP ABAWD Statewide Waiver: isActive",
-      "notes": "waiverName: New Mexico SNAP ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in New Mexico are exempt from the 3-month time limit due to documented insufficient job availability. NM SNAP uses BBCE at 165% FPL gross income limit (NMAC 8.139.410).. Workbook source file: seedJurisdictionWaivers.ts. Proof task, 2026-12-06: the source differs. Source: New Mexico had only a partial (area) waiver, not statewide, on Oct 1, 2025 and Oct 1, 2026.. Quote: \"States and Territories approved for partial time limit waivers - (12) ... New Mexico New York Oregon Wisconsin ... Updated to show waivers in effect as of October 1, 2026.\" (https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf). Value left as loaded until Graham decides."
+      "notes": "waiverName: New Mexico SNAP ABAWD Statewide Waiver. New Mexico's waivers in this period covered part of the State, not all of it: 29 counties and 18 reservations through December 31, 2025, then Luna County, Laguna Pueblo Reservation, San Felipe Reservation, Taos Pueblo and Off-Reservation, and Tesuque Pueblo and Off-Reservation from January 1 to December 31, 2026. A false result does not mean that a person's own area is not waived. Workbook source file: seedJurisdictionWaivers.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico has no statewide waiver at the start of fiscal year 2026",
+      "on": "2025-10-01",
+      "facts": {},
+      "expect": false
+    },
+    {
+      "name": "New Mexico has no statewide waiver at the start of fiscal year 2027",
+      "on": "2026-10-01",
+      "facts": {},
+      "expect": false
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -17,25 +18,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": false,
+      "value": true,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 11, column hasBroadBasedCatEl (no citation in the source row)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%",
+          "quote_sha256": "ef1d6928094a17d9fb09f39cb1905532a4240391c568569d7c3f8254219e99c9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas is on the FNA list of States that use broad-based categorical eligibility."
       },
       "title": "Texas broad based categorical eligibility",
-      "notes": "Texas does not use Broad-Based Cat-El. HHSC administers SNAP (Lone Star Card). TX TANF benefit levels are among the lowest nationally (17% FPL income limit per 1 Tex. Admin. Code Sec. 372.303). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TX implements BBCE (listed in FNS chart, 165% gross limit). Quote: \"Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

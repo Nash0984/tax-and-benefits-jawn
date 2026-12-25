@@ -1,0 +1,180 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.wi",
+  "title": "Wisconsin earned income credit for tax year 2026",
+  "statement": "The Wisconsin earned income tax credit for tax year 2026, in cents: 4, 11 or 34 percent of the federal credit for 1, 2, or 3 or more qualifying children; none without a child. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b)).",
+  "program": "earned-income-tax-credit",
+  "agency": "Wisconsin Department of Revenue",
+  "jurisdiction": "WI",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    },
+    {
+      "fact": "eitc_qualifying_children",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "eitc_qualifying_children"
+                },
+                3
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 34,
+              "mode": "half-up"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "eitc_qualifying_children"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "fact": "federal_eitc"
+                  },
+                  "rate": 11,
+                  "mode": "half-up"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "eitc_qualifying_children"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "pct",
+                      "of": {
+                        "fact": "federal_eitc"
+                      },
+                      "rate": 4,
+                      "mode": "half-up"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj) (read 2026-12-12 on the official site through a fetch tool; link markup removed)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "locator": "71.07(9e)(aj)1.",
+          "quote": "1. If the person has one qualifying child who has the same principal place of abode as the person, 4 percent.",
+          "quote_sha256": "d08926253fb0d330863079715a0776dcbf6bc99f0970652a7d9ccb94b5199319",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj)2.",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "locator": "71.07(9e)(aj)2.",
+          "quote": "2. If the person has 2 qualifying children who have the same principal place of abode as the person, 11 percent.",
+          "quote_sha256": "ba02585b0c04b8d53ee642ded3c99b79e8ba1d6aa679bb716074c3044011357c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj)3.",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "locator": "71.07(9e)(aj)3.",
+          "quote": "3. If the person has 3 or more qualifying children who have the same principal place of abode as the person, 34 percent.",
+          "quote_sha256": "b00cb45e805964528ca62ac3e52f1618c02a7435db27c799e9c92def68aff889",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "3 children, $7,000 federal credit: $2,380",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 700000,
+        "eitc_qualifying_children": 3
+      },
+      "expect": 238000
+    },
+    {
+      "name": "1 child, $4,000 federal credit: $160",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 400000,
+        "eitc_qualifying_children": 1
+      },
+      "expect": 16000
+    },
+    {
+      "name": "No child: nothing",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 60000,
+        "eitc_qualifying_children": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

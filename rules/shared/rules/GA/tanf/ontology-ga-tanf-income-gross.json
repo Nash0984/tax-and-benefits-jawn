@@ -4,25 +4,34 @@
   "former_ids": [
     "ontology.ga_tanf_income_gross"
   ],
-  "title": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size per GA DFCS TANF Policy Manual Appendix A.",
-  "statement": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size per GA DFCS TANF Policy Manual Appendix A.",
+  "title": "Georgia TANF: gross countable income must not exceed the Gross Income Ceiling, and net countable income must be below the Standard of Need (DFCS TANF Policy Manual 1605 and Appendix A).",
+  "statement": "Georgia TANF: gross countable income must not exceed the Gross Income Ceiling, and net countable income must be below the Standard of Need (DFCS TANF Policy Manual 1605 and Appendix A).",
   "program": "tanf",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     },
     {
       "fact": "tanf_ga_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +48,212 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_monthly_income"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                1
+                              ]
+                            },
+                            43500,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    2
+                                  ]
+                                },
+                                65900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        3
+                                      ]
+                                    },
+                                    78400,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            4
+                                          ]
+                                        },
+                                        92500,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                5
+                                              ]
+                                            },
+                                            106000,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    6
+                                                  ]
+                                                },
+                                                114900,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        7
+                                                      ]
+                                                    },
+                                                    124300,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            8
+                                                          ]
+                                                        },
+                                                        131900,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                9
+                                                              ]
+                                                            },
+                                                            138900,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "household_size"
+                                                                    },
+                                                                    10
+                                                                  ]
+                                                                },
+                                                                148700,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        11
+                                                                      ]
+                                                                    },
+                                                                    159100,
+                                                                    {
+                                                                      "op": "add",
+                                                                      "args": [
+                                                                        159100,
+                                                                        {
+                                                                          "op": "mul",
+                                                                          "args": [
+                                                                            4400,
+                                                                            {
+                                                                              "op": "sub",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "household_size"
+                                                                                },
+                                                                                11
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "countable_income"
+                        },
+                        {
+                          "fact": "tanf_standard_of_need"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,25 +267,82 @@
       },
       "legal_basis": [
         {
-          "citation": "O.C.G.A. Sec. 49-4-183; 45 CFR 260.30",
+          "citation": "Georgia DFCS TANF Policy Manual, section 1605 Basic Budgeting (MT 72)",
           "role": "sets",
-          "url": "https://rules.sos.ga.gov/gac/290-2-28-.13",
-          "quote": "Income limits shall be based on the state's gross income ceiling and standard of need. To be determined eligible, the income of all family members must be below the gross income ceiling.",
-          "quote_sha256": "74ac53ff70c4b2a6036a696c6061c79b153dbc73852a71943dc1537a813b75b9"
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1605/",
+          "locator": "Gross Income Ceiling",
+          "quote": "The AU’s gross countable income must be equal to or less than the GIC for the AU size.",
+          "quote_sha256": "0f2ae8a4dd96f42dff64f759b888ac306d7c589f111d393efd582f9ea7f8f501",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia DFCS TANF Policy Manual, Appendix A, TANF Financial Standards (MT 82, March 2026)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a/",
+          "locator": "TANF Financial Standards Income",
+          "quote": "| AU Size | Gross Income Ceiling | Standard of Need | Family Maximum | TANF 160% FPL GRG Income Limits | ... | 1 | $435 | $235 | $155 | $2128 | ... | 2 | 659 | 356 | 235 | 2885 | ... | 3 | 784 | 424 | 280 | 3643 | ... | 4 | 925 | 500 | 330 | 4400 | ... | 5 | 1060 | 573 | 378 | 5157 | ... | 6 | 1149 | 621 | 410 | 5915 | ... | 7 | 1243 | 672 | 444 | 6672 | ... | 8 | 1319 | 713 | 470 | 7429 | ... | 9 | 1389 | 751 | 496 | 8187 | ... | 10 | 1487 | 804 | 530 | 8944 | ... | 11 | 1591 | 860 | 568 | 9701 | ... | Each additional member | +44 | +24 | +17 | +757 |",
+          "quote_sha256": "23d81b58d7abe92cd19ad3847ee48678782e668289b4defc85729a0c2b367a25",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia DFCS TANF Policy Manual, section 1605 Basic Budgeting",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1605/",
+          "locator": "Standard of Need",
+          "quote": "The AU’s net countable income must be less than the SON for the AU size.",
+          "quote_sha256": "5460cac5e1efa2b51fd8bb168c9e6334c9671f07529cf35ab1755e2d4861d559",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with the payment standard. Georgia needs gross countable income at or below the Gross Income Ceiling ($784 for 3) and net countable income below the Standard of Need ($424 for 3)."
       },
-      "title": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size per GA DFCS TANF Policy Manual Appendix A.",
-      "notes": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size per GA DFCS TANF Policy Manual Appendix A. Decides: tanf_ga_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Georgia TANF: gross countable income must not exceed the Gross Income Ceiling, and net countable income must be below the Standard of Need (DFCS TANF Policy Manual 1605 and Appendix A).",
+      "notes": "gross_monthly_income is gross countable income. countable_income is after the earned income deductions. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people at $784 gross and $423 net, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 78400,
+        "countable_income": 42300,
+        "household_size": 3,
+        "tanf_standard_of_need": 42400,
+        "tanf_ga_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people at $784 gross and $423 net, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 78400,
+        "countable_income": 42300,
+        "household_size": 3,
+        "tanf_standard_of_need": 42400,
+        "tanf_ga_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people one cent over $784 gross, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 78401,
+        "countable_income": 0,
+        "household_size": 3,
+        "tanf_standard_of_need": 42400,
+        "tanf_ga_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

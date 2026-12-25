@@ -1,0 +1,118 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi-must-file-for-other-benefits",
+  "title": "SSI requires applying for other benefits first",
+  "description": "A gate: it must hold for SSI eligibility, but it does not by itself make a person eligible.",
+  "statement": "True when the person meets the SSI requirement to apply for other benefits: false for someone who may be eligible for other benefits (annuities, pensions, retirement or disability benefits, including Social Security, veterans' compensation or pensions, workers' compensation and unemployment insurance) and has not applied. The 30-day notice and the effect of a late application in 416.210(c) to (e) are not modeled.",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "may_be_eligible_for_other_benefits",
+      "unit": "bool"
+    },
+    {
+      "fact": "has_filed_for_other_benefits",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "may_be_eligible_for_other_benefits"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "has_filed_for_other_benefits"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.210(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.210",
+          "locator": "(a)",
+          "quote": "( a ) General rule. You are not eligible for SSI benefits if you do not apply for all other benefits for which you may be eligible.",
+          "quote_sha256": "e1cd1188b6aa4387db4b9a477713950dcb107c98bf842800400ba3581afbffbd"
+        },
+        {
+          "citation": "20 CFR 416.210(b)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.210",
+          "locator": "(b)",
+          "quote": "( b ) What “other benefits” includes. “Other benefits” includes any payments for which you can apply that are available to you on an ongoing or one-time basis of a type that includes annuities, pensions, retirement benefits, or disability benefits. For example, “other benefits” includes veterans' compensation and pensions, workers' compensation payments, Social Security insurance benefits and unemployment insurance benefits.",
+          "quote_sha256": "6a37a78bedf4b06c368cd8a7b893a413396ed7b574f8973c2b4b7901ccf40730"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "May be eligible for retirement benefits and has not applied: not eligible for SSI",
+      "on": "2026-12-19",
+      "facts": {
+        "may_be_eligible_for_other_benefits": true,
+        "has_filed_for_other_benefits": false
+      },
+      "expect": false
+    },
+    {
+      "name": "May be eligible for retirement benefits and has applied: the filing requirement is met",
+      "on": "2026-12-19",
+      "facts": {
+        "may_be_eligible_for_other_benefits": true,
+        "has_filed_for_other_benefits": true
+      },
+      "expect": true
+    },
+    {
+      "name": "No other benefit to apply for: the filing requirement is met",
+      "on": "2026-12-19",
+      "facts": {
+        "may_be_eligible_for_other_benefits": false,
+        "has_filed_for_other_benefits": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/ssi/ssi-must-file-for-other-benefits.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

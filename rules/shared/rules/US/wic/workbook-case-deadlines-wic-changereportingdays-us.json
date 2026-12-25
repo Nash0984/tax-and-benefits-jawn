@@ -10,33 +10,39 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 10,
       "legal_basis": [
         {
-          "citation": "7 CFR Sec. 246.12",
+          "citation": "7 CFR 246.7(h)(1)(i)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-246.12"
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(h)(1)(i)",
+          "quote": "The local agency must reassess a participant's income eligibility during the current certification period if the local agency receives information indicating that the participant's household income has changed.",
+          "quote_sha256": "cdf25b2d3a7fdb23e8b7661a57b13628f6796cf2f4cf843262832bf87f5ce92e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal WIC rule gives participants 10 days to report a change. The local agency rechecks income only when it receives information that household income changed."
       },
       "title": "WIC: changeReportingDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 246.12 (food delivery methods) sets no change-reporting deadline. Quote: \"(4) Food instrument and cash-value voucher pick up. Require participants, parents and caretakers of infant and child participants, and proxies to pick up food instruments and cash-value vouchers in person when scheduled for nutrition education or for an appointment to determine whether participants \" (https://www.ecfr.gov/current/title-7/section-246.12). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal WIC rule gives participants 10 days to report a change. The local agency rechecks income only when it receives information that household income changed."
     }
   ],
   "origin": [

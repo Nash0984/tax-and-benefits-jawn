@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.il",
+  "title": "Illinois earned income credit for tax year 2026",
+  "statement": "The Illinois earned income tax credit for tax year 2026, in cents: 20 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Illinois also allows the credit to filers 18 to 24 and 65 and older, and to ITIN filers, at the federal amount they would get without those federal limits (35 ILCS 5/212(b-5) to (b-15)); an app passes that amount as federal_eitc.",
+  "program": "earned-income-tax-credit",
+  "agency": "Illinois Department of Revenue",
+  "jurisdiction": "IL",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 20,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/212(a) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K212",
+          "locator": "212(a)(vi)",
+          "quote": "(vi) 20% of the federal tax credit for each taxable year beginning on or after January 1, 2023.",
+          "quote_sha256": "e13800d6818db5481e8d94563d951c938b6873f2ff5e382b124f609b099ca4a4",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "35 ILCS 5/212(b)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K212",
+          "locator": "212(b)",
+          "quote": "For each taxable year beginning on or after January 1, 2003, if the amount of the credit exceeds the income tax liability for the applicable tax year, then the excess credit shall be refunded to the taxpayer.",
+          "quote_sha256": "eb2c640e8b9eda619f7414d6a83c40d4a0e29106b29d9debd134072c4bfd0f2f",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Illinois also allows the credit to filers 18 to 24 and 65 and older, and to ITIN filers, at the federal amount they would get without those federal limits (35 ILCS 5/212(b-5) to (b-15)); an app passes that amount as federal_eitc."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,000 federal credit: $200",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 100000
+      },
+      "expect": 20000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

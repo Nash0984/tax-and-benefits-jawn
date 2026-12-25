@@ -10,32 +10,33 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "v.active_not_complete_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.deficiency_identified_by_fns_gao_or_audit_not_isolated",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.negative_error_rate_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.negative_not_complete_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.payment_error_rate_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.systemic_underissuance_or_improper_denial_by_state_rule",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -55,7 +56,7 @@
                   "fact": "v.payment_error_rate_pct"
                 },
                 {
-                  "ref": "qc.cap.payment_error_trigger_pct"
+                  "ref": "qc.cap.payment-error-trigger-pct"
                 }
               ]
             },
@@ -66,7 +67,7 @@
                   "fact": "v.negative_error_rate_pct"
                 },
                 {
-                  "ref": "qc.cap.negative_error_trigger_pct"
+                  "ref": "qc.cap.negative-error-trigger-pct"
                 }
               ]
             },
@@ -77,7 +78,7 @@
                   "fact": "v.active_not_complete_pct"
                 },
                 {
-                  "ref": "qc.cap.not_complete_trigger_pct"
+                  "ref": "qc.cap.not-complete-trigger-pct"
                 }
               ]
             },
@@ -88,7 +89,7 @@
                   "fact": "v.negative_not_complete_pct"
                 },
                 {
-                  "ref": "qc.cap.not_complete_trigger_pct"
+                  "ref": "qc.cap.not-complete-trigger-pct"
                 }
               ]
             },
@@ -122,7 +123,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

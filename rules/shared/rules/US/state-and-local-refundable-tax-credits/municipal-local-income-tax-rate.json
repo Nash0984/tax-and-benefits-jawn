@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "tax.municipal-local-income-tax-rate",
+  "title": "Resident municipal local income or wage tax rate",
+  "statement": "Returns the resident municipal local income or wage tax rate in percent for the household's municipality (accepting municipal codes or 7-digit Census Place FIPS), falling back to 0% when no municipal income tax applies.",
+  "program": "state-and-local-refundable-tax-credits",
+  "agency": "Municipal Revenue Departments",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "percent",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "municipality",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "tax.municipal-local-income-tax-rate-table",
+          "levels": [
+            "municipality",
+            "US"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code § 19-1502(1); NYC Admin. Code § 11-1701; Ill. Const. Art. VII § 6(e)",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+          "role": "implements"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Wire municipal local income tax lookup via unified geoLookup"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Philadelphia municipal code hits 3.74% resident wage tax",
+      "on": "2026-01-15",
+      "facts": {
+        "municipality": "PHL"
+      },
+      "expect": 3.74
+    },
+    {
+      "name": "Philadelphia Census Place FIPS 4260000 resolves to PHL rate",
+      "on": "2026-01-15",
+      "facts": {
+        "municipality": "4260000"
+      },
+      "expect": 3.74
+    },
+    {
+      "name": "New York City Census Place FIPS 3651000 resolves to 3.876%",
+      "on": "2026-01-15",
+      "facts": {
+        "municipality": "3651000"
+      },
+      "expect": 3.876
+    },
+    {
+      "name": "Chicago Census Place FIPS 1714000 resolves to 0%",
+      "on": "2026-01-15",
+      "facts": {
+        "municipality": "1714000"
+      },
+      "expect": 0
+    },
+    {
+      "name": "Municipality without local income tax falls back to US default 0%",
+      "on": "2026-01-15",
+      "facts": {
+        "municipality": "0644000"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/state-and-local-refundable-tax-credits/municipal-local-income-tax-rate.json"
+    }
+  ]
+}

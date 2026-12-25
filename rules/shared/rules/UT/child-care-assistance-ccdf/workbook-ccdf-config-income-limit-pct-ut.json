@@ -9,33 +9,77 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 85,
       "legal_basis": [
         {
-          "citation": "Utah Admin. Code R986-700; UT DWS CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "DWS Eligibility Manual 410 (03/18/20 to 09/30/26)",
           "role": "sets",
-          "url": "https://jobs.utah.gov/customereducation/services/childcare/occsubsidyfact.pdf"
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Obsolete_Policy/Obsolete_400/O410/410_(3_18_20_to_9_30_26)_Income_Limits.htm",
+          "locator": "Employment Support Child Care Only",
+          "quote": "Net income cannot exceed Income Group 16 for the household size; income group 16 is 85% of the State Median Income (SMI).",
+          "quote_sha256": "bf3090aa29b97e84868399660ff75df53dda239f3504a953ea1ede8c720c5b69",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "85% was right only until September 30, 2026. On October 1, 2026 Utah cut the limit at application to 50% of state median income, except for approved special needs care."
       },
       "title": "UT Child care assistance (CCDF) income limit (% of SMI)",
-      "notes": "notes: Utah CCDF uses 85% SMI (federal ceiling). Activity requirement: employment, training, or education.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 50 percent. Quote: \"To qualify at application (50% of state median income [SMI])\" (https://jobs.utah.gov/customereducation/services/childcare/occsubsidyfact.pdf). Value left as loaded until Graham decides."
+      "notes": "One limit for application, review and ongoing care until September 30, 2026. Utah compares countable income after its deductions. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 50,
+      "legal_basis": [
+        {
+          "citation": "DWS Eligibility Manual 410, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/400_Income_Standards/410_Income_Limits.htm",
+          "locator": "Application Income Limits",
+          "quote": "At application, net income cannot exceed Income Group 6 for the household size; income group 6 is 50% of the State Median Income limit (SMI).",
+          "quote_sha256": "7c541be9a54c6f221862ab748e77988f20aa91281bd921552a3f6384ed8072e7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DWS presentation to the Legislature, October 2026",
+          "role": "explains",
+          "url": "https://le.utah.gov/interim/2026/pdf/00003762.pdf",
+          "locator": "Income Eligibility Limit",
+          "quote": "Entry and exit income eligibility limits reduced ... Effective October 1, 2026",
+          "quote_sha256": "5c6c528cc95f354280397c24693e4a356a65205124748356cf951a5c5096167e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "85% was right only until September 30, 2026. On October 1, 2026 Utah cut the limit at application to 50% of state median income, except for approved special needs care."
+      },
+      "title": "UT Child care assistance (CCDF) income limit (% of SMI)",
+      "notes": "Limit at application from October 1, 2026. Families stay eligible up to 65% at annual review and 85% between reviews. Approved special needs care keeps 85%. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

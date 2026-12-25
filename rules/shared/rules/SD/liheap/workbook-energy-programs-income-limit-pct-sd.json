@@ -9,33 +9,86 @@
   "program": "liheap",
   "jurisdiction": "SD",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 150,
+      "value": 200,
       "legal_basis": [
         {
-          "citation": "S.D. Admin. R. 67:16:01:01",
+          "citation": "South Dakota Department of Social Services, Energy and Weatherization Assistance page",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://dss.sd.gov/economicassistance/energy_weatherization_assistance.aspx",
+          "locator": "2025-2026 Heating Season Income Limits",
+          "quote": "2025-2026 Heating Season Income Limits ... 1 Person | $7,825",
+          "quote_sha256": "ad29ade769c7634c62d664e0f709b5b4eea0707b61ad46a1a7b2f23450ac6fd0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | South Dakota | 200 FPG | | 200 FPG | |",
+          "quote_sha256": "8bfee1fc2727bf6b402cccff46f9b585639fc8f082b12b3f5bcf98ac00b79beb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave 150 percent. South Dakota uses 200 percent of the poverty guideline for smaller households, in FY 2026 and FY 2027."
       },
       "title": "South Dakota Low Income Home Energy Assistance Program (LIHEAP): income limit (% of FPL)",
-      "notes": "stateDisplayName: South Dakota Low Income Home Energy Assistance Program (LIHEAP). applicationSeason: November - March. components: LIHEAP Heating Assistance; Crisis Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% FPL for heating. Quote: \"Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... South Dakota i | 200 FPG | | 200 FPG |\" (https://stage.liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "$7,825 for three months is 200 percent of the 2025 guideline for 1 person. Sizes 1 to 6 use 200 percent, 7 to 9 use 60 percent of State median income, and 10 or more use 150 percent. Workbook source file: jurisdictionStaticData.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | South Dakota i | 200 FPG | | 200 FPG | |",
+          "quote_sha256": "2c4af018ed565a78490d4ede2d29e8dc7ae1e2d3c372b779c881b17bb8d4e14b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SD LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/SD_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... State Median Income 52.02% ... State Median Income 53.94% ... State Median Income 55.13% ... State Median Income 60.00%",
+          "quote_sha256": "027ebc98ae2ae331dca4a14cdaa0a0e4bfe31583e8c4ec3430a62fb897cfe208",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave 150 percent. South Dakota uses 200 percent of the poverty guideline for smaller households, in FY 2026 and FY 2027."
+      },
+      "title": "South Dakota Low Income Home Energy Assistance Program (LIHEAP): income limit (% of FPL)",
+      "notes": "The FFY 2027 plan writes the limit as State median income percents. For 1 to 3 people these equal 200 percent of the 2026 guideline. For 4 or more people the plan lists 60 percent of State median income. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

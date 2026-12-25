@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.coverage-group-pathways.va",
+  "title": "Virginia Medicaid MAGI and non-MAGI pathways",
+  "statement": "This partial Medicaid screen routes the supplied coverage group to its MAGI or non-MAGI pathway. Non-MAGI groups use verified group, income or spenddown, resource, long-term-care, and other eligibility results; they do not receive the expansion-adult community-engagement test.",
+  "program": "medicaid",
+  "jurisdiction": "VA",
+  "kind": "gate",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    { "fact": "medicaid_coverage_group", "unit": "code", "description": "MAGI or non-MAGI Virginia Medicaid group; non-MAGI values are aged_65_plus, blind, disabled, ssi_recipient, medically_needy, working_disabled, institutional_ltc, or hcbs_waiver." },
+    { "fact": "medicaid_selected_group_fits", "unit": "bool", "description": "Agency- or caller-established fit for the selected group, excluding its income test." },
+    { "fact": "medicaid_non_magi_income_test_met", "unit": "bool", "description": "The applicable Virginia non-MAGI income test is met." },
+    { "fact": "medicaid_non_magi_spenddown_met", "unit": "bool", "description": "The Virginia medically needy spenddown is met; required only for medically_needy when the income test is not met." },
+    { "fact": "medicaid_non_magi_resource_test_met", "unit": "bool", "description": "The applicable resource test is met, or the selected group has no resource test." },
+    { "fact": "medicaid_non_magi_ltc_level_of_care_met", "unit": "bool", "description": "For institutional_ltc or hcbs_waiver only, the applicable level-of-care requirement is met." },
+    { "fact": "medicaid_non_magi_other_eligibility_met", "unit": "bool", "description": "All other applicable Virginia eligibility conditions are met, based on verified facts." }
+  ],
+  "versions": [
+    {
+      "effective": { "from": "2026-01-13", "to": "2026-12-22" },
+      "status": "active",
+      "logic": { "expr": { "ref": "medicaid.magi-coverage-group-work-screen.va" } },
+      "legal_basis": [
+        { "citation": "42 CFR 435.603(d)(1), (d)(4), and (h)(1)", "role": "sets", "url": "https://www.ecfr.gov/current/title-42/section-435.603" },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, Virginia row, as of December 1, 2023",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Virginia row"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official eCFR, CMS, and Virginia DMAS sources checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Keep the prior MAGI decision path available through the day before non-MAGI routing was added." }
+    },
+    {
+      "effective": { "from": "2026-12-23" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "aged_65_plus"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "blind"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "disabled"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "ssi_recipient"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "medically_needy"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "working_disabled"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "institutional_ltc"] },
+                { "op": "eq", "args": [{ "fact": "medicaid_coverage_group" }, "hcbs_waiver"] }
+              ]
+            },
+            { "ref": "medicaid.non-magi-pathway.va" },
+            { "ref": "medicaid.magi-coverage-group-work-screen.va" }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia DMAS, Medical Assistance Handbook, Covered Groups and Long-Term Services and Supports, accessed December 23, 2026",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/media/pcjdc5wl/medicaid-handbook-en_12324.pdf",
+          "locator": "Covered Groups, pp. 8-9; Long-Term Services and Supports, pp. 31-32"
+        },
+        {
+          "citation": "Virginia DMAS, Programs and Guidelines, accessed December 23, 2026",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/for-members/benefits-and-services/other-programs-and-guidelines/",
+          "locator": "Aged, Blind, or Disabled Individuals; Medically Needy Spenddown; Medicaid Works"
+        },
+        {
+          "citation": "Virginia DMAS, Medicaid Works, accessed December 23, 2026",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/for-applicants/populations-served/for-adults/aged-blind-or-disabled/medicaid-works/"
+        },
+        {
+          "citation": "42 CFR §§ 435.601, 435.121, and 435.217",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official Virginia DMAS and eCFR sources checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Add a dated non-MAGI branch and keep expansion-adult community engagement confined to the existing MAGI branch." }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia historical MAGI path remains available before non-MAGI routing",
+      "on": "2026-12-22",
+      "facts": {
+        "medicaid_coverage_group": "children_1_to_5", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 143,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Virginia non-MAGI HCBS path does not require expansion-adult work facts",
+      "on": "2026-12-23",
+      "facts": {
+        "medicaid_coverage_group": "hcbs_waiver", "medicaid_selected_group_fits": true,
+        "medicaid_non_magi_income_test_met": true, "medicaid_non_magi_resource_test_met": true,
+        "medicaid_non_magi_ltc_level_of_care_met": true, "medicaid_non_magi_other_eligibility_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Virginia MAGI child path still uses the existing group screen",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaid_coverage_group": "children_1_to_5", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true, "income_standard_percent_fpl": 143,
+        "household_size": 2, "magi_income": 0, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Handbook, Programs and Guidelines, and Medicaid Works" },
+    { "repository": "eCFR", "path": "42 CFR §§ 435.601, 435.121, and 435.217" }
+  ]
+}

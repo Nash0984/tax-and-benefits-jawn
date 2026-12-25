@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_tx_snap_gross_130fpl"
   ],
-  "title": "Texas SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
-  "statement": "Texas SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
+  "title": "Texas SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Texas SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
   "program": "snap",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                130,
+                165,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,25 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(a); 7 U.S.C. Sec. 2014(c)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%",
+          "quote_sha256": "ef1d6928094a17d9fb09f39cb1905532a4240391c568569d7c3f8254219e99c9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 165 percent of poverty under broad-based categorical eligibility."
       },
-      "title": "Texas SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
-      "notes": "Texas SNAP uses the standard federal 130% FPL gross income test - no BBCE waiver. Texas has not elected Broad-Based Categorical Eligibility. The standard resource test applies ($2,750 standard; $4,250 elderly-or-disabled per 7 CFR 273.8(b)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 130 x federalPovertyLevel. Workbook source file: tx.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas operates BBCE for all households at 165% FPL. Quote: \"Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Texas SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
+      "notes": "Countable assets up to $5,000. Workbook source file: tx.rules.ts."
     }
   ],
   "origin": [

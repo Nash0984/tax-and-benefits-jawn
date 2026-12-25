@@ -10,20 +10,22 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "documentAgeDays",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -37,22 +39,25 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.2(f)(1)(iii)",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(i)"
+          "citation": "7 CFR 273.2(f)(1)(i)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(i)",
+          "quote": "(i) Gross nonexempt income. Gross nonexempt income shall be verified for all households prior to certification.",
+          "quote_sha256": "fc9760dd835385a2f053293a656b62d879ce9ff348c4ca338b2553086f85ffd3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal rule sets no age limit for income documents (7 CFR 273.2(f)(1)(i))."
       },
       "title": "SNAP Income Document Recency - 30-Day Window",
-      "notes": "Income verification documents (pay stubs, SSA award letters, etc.) must be no more than 30 calendar days old at the time of submission per 7 CFR 273.2(f)(1)(iii). Older documents are considered stale and require resubmission or caseworker override. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No document-age limit in 7 CFR 273.2(f)(1); the rule only requires income to be verified before certification. Quote: \"(i) Gross nonexempt income. Gross nonexempt income shall be verified for all households prior to certification.\" (https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(i)). Value left as loaded until Graham decides."
+      "notes": "Income verification documents (pay stubs, SSA award letters, etc.) must be no more than 30 calendar days old at the time of submission per 7 CFR 273.2(f)(1)(iii). Older documents are considered stale and require resubmission or caseworker override. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The federal rule sets no age limit for income documents (7 CFR 273.2(f)(1)(i))."
     }
   ],
   "origin": [

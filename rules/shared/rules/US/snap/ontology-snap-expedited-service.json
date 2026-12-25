@@ -10,20 +10,21 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "liquid_resources",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_expedited_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -48,7 +49,7 @@
                         {
                           "fact": "gross_income"
                         },
-                        150
+                        15000
                       ]
                     },
                     {
@@ -57,7 +58,7 @@
                         {
                           "fact": "liquid_resources"
                         },
-                        100
+                        10000
                       ]
                     }
                   ]
@@ -76,21 +77,33 @@
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)",
           "quote": "(i) Households with less than $150 in monthly gross income, as computed in Sec. 273.10 provided their liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments as specified in Sec. 273.9(c)(8)) do not exceed $100; ... (iii) Households whose combined monthly gross income and liquid resources are less than the household's monthly rent or mortgage, and utilities",
-          "quote_sha256": "3ab4402dc83cd3ba66134f6f7584e1c4dc5d678a10db6ff9ca9ec5fea14aa003"
+          "quote_sha256": "3ab4402dc83cd3ba66134f6f7584e1c4dc5d678a10db6ff9ca9ec5fea14aa003",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
       },
       "title": "Households with gross monthly income less than $150 and liquid resources not exceeding $100 shall be entitled to expedited service with benefits issued within 7 calendar days of application",
-      "notes": "Households with gross monthly income less than $150 and liquid resources not exceeding $100 shall be entitled to expedited service with benefits issued within 7 calendar days of application Decides: snap_expedited_eligible. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$140 income and $50 in cash, not marked for expedited service: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 14000,
+        "liquid_resources": 5000,
+        "snap_expedited_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_nh_tanf_income_gross"
   ],
-  "title": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
-  "statement": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
+  "title": "New Hampshire FANF income test: net income must be less than the payment standard (RSA 167:79, III(e))",
+  "statement": "New Hampshire FANF income test: net income must be less than the payment standard (RSA 167:79, III(e))",
   "program": "tanf",
   "jurisdiction": "NH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,10 +30,10 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
               "fact": "tanfPaymentStandard"
@@ -42,22 +43,64 @@
       },
       "legal_basis": [
         {
-          "citation": "He-W 600; N.H. Rev. Stat. Sec. 167:82; 45 CFR 260.30",
+          "citation": "RSA 167:79, III(e)",
           "role": "sets",
-          "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm"
+          "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm",
+          "locator": "Paragraph III(e)",
+          "quote": "(e) The assistance group's net income shall be less than the payment standard for the assistance group size.",
+          "quote_sha256": "1f0d590632fafde9d718892c5dd396ef38ec8f22d42fa22a1375873070758b15",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RSA 167:77-g",
+          "role": "explains",
+          "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm",
+          "locator": "RSA 167:77-g",
+          "quote": "The maximum monthly cash benefit under this subdivision shall be equal to 60 percent of the federal poverty guidelines",
+          "quote_sha256": "02a07dc4629791ff082ad8eaeecd9112b7f5dcb863a7643dc5c3af53e5ad680b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Family Assistance Manual 611.01",
+          "role": "explains",
+          "url": "https://www.dhhs.nh.gov/fam_htm/html/611_01_computing_eligibility_fam.htm",
+          "locator": "Computing Eligibility",
+          "quote": "If net income is less than the payment standard, the AG is income-eligible for FANF financial assistance",
+          "quote_sha256": "7597c74fb5bf387cf621855e43302df3d20c8c1eb3b6dfb174420491742b7199",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New Hampshire tests net income, not gross, and net income must be less than the payment standard, so an equal amount fails. The payment standard is 60 percent of the poverty guidelines, not about 39 percent."
       },
-      "title": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
-      "notes": "New Hampshire Family Assistance gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=NH). Source: He-W 600 (NH DHHS). Income limit ~ 39% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net income must be less than the payment standard, which equals 60% of the federal poverty guidelines (RSA 167:79 III(e); RSA 167:77-g; He-W 658.02). Quote: \"(e) The assistance group's net income shall be less than the payment standard for the assistance group size. ... 167:77-g Adjustment of TANF Financial Assistance. - The maximum monthly cash benefit under this subdivision shall be equal to 60 percent of the federal poverty guidelines\" (https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm). Value left as loaded until Graham decides."
+      "title": "New Hampshire FANF income test: net income must be less than the payment standard (RSA 167:79, III(e))",
+      "notes": "countable_income is net income after the earned income disregard (20 percent for applicants, 50 percent for recipients) and deductions. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Net income one cent under the payment standard passes",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 136599,
+        "tanfPaymentStandard": 136600
+      },
+      "expect": true
+    },
+    {
+      "name": "Net income equal to the payment standard fails",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 136600,
+        "tanfPaymentStandard": 136600
+      },
+      "expect": false
     }
   ],
   "origin": [

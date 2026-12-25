@@ -9,28 +9,29 @@
   "program": "medicaid",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_ga_pathways_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "workEngagementHours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -56,7 +57,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -65,7 +66,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
                             100
                           ]
@@ -119,7 +120,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

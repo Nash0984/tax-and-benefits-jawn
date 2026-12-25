@@ -10,14 +10,16 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2019-01-01"
+        "from": "2019-01-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": "guardianConsentPresent conditional_if_age_under_14",
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The city issues no card to anyone under 13 (\"A Municipal Identification Card shall only be issued to individuals at least 13 years of age.\"), and no rule sets consent at age 14. A caretaker comes along only when an applicant aged 13 to 21 has no photo identification. The rule ontology.phl-city-id-residency, as corrected, holds the age limit."
       },
       "title": "PHL-CITY-ID-GUARDIAN-CONSENT: guardianConsentPresent conditional_if_age_under_14",
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "The source row names the field and the comparison but not the amount. Retired 2026-12-25: The city issues no card to anyone under 13 (\"A Municipal Identification Card shall only be issued to individuals at least 13 years of age.\"), and no rule sets consent at age 14. A caretaker comes along only when an applicant aged 13 to 21 has no photo identification. The rule ontology.phl-city-id-residency, as corrected, holds the age limit."
     }
   ],
   "origin": [

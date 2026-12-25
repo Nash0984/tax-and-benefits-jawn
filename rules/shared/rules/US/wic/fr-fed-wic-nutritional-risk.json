@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-wic-nutritional-risk",
+  "former_ids": [
+    "fr_fed_wic_nutritional_risk"
+  ],
+  "title": "WIC Nutritional Risk Requirement",
+  "statement": "WIC participants must be determined to be at nutritional risk by a competent professional authority.",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "nutritionalRiskVerified",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "nutritionalRiskVerified"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(e); 42 U.S.C. § 1786",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing WIC nutritional risk axiom fr_fed_wic_nutritional_risk from Nash0984/JAWNmono1 engine/z3/wicRules.ts."
+      },
+      "title": "WIC Nutritional Risk Requirement"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Verified nutritional risk passes",
+      "on": "2026-03-01",
+      "facts": {
+        "nutritionalRiskVerified": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Unverified nutritional risk fails",
+      "on": "2026-03-01",
+      "facts": {
+        "nutritionalRiskVerified": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/wicRules.ts",
+      "locator": "WIC_NUTRITIONAL_RISK_RULE, id fr_fed_wic_nutritional_risk"
+    }
+  ]
+}

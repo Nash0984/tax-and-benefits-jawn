@@ -10,37 +10,65 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "household",
+  "unit": "percent",
+  "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: 2.8 percent; 2027: 3.6 percent (benefits payable January 2027)",
+      "value": 2.8,
       "legal_basis": [
         {
-          "citation": "FR Doc. 2025-19763; FR Doc. 2026-21796",
+          "citation": "FR Doc. 2025-19763",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "The cost-of-living increase is 3.6 percent for monthly benefits under title II ... OASDI monthly benefits will increase by 3.6 percent for individuals eligible for December 2026 benefits, payable in January 2027",
-          "quote_sha256": "38c0ef84b739d744aee3e5f31a32248c5eb4dc7ea5bd450ee692e754e0e2059f"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Under title II, OASDI monthly benefits will increase by 2.8 percent for individuals eligible for December 2025 benefits, payable in January 2026 and thereafter.",
+          "quote_sha256": "9549058a3dbb3e10f9e6866cc7869c6bdcd55ea04ca743db71a3ed46e0e7bc50"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Social Security cost-of-living adjustment",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
+      "notes": "Dated by the year the increase is first paid: December 2025 benefits are payable in January 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 3.6,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Under title II, OASDI monthly benefits will increase by 3.6 percent for individuals eligible for December 2026 benefits, payable in January 2027 and thereafter.",
+          "quote_sha256": "9b83ec7ce06109ebe1ec3b06d0306eaf0562ad850910afb8517307b547598a81"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Social Security cost-of-living adjustment",
+      "notes": "Dated by the year the increase is first paid: December 2026 benefits are payable in January 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
     }
   ],
   "origin": [

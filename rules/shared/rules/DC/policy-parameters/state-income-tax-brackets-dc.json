@@ -1,0 +1,69 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.dc",
+  "title": "DC State Income Tax Brackets (TY2025)",
+  "statement": "DC state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 1000000,
+          "rate": 4
+        },
+        {
+          "upTo": 4000000,
+          "rate": 6
+        },
+        {
+          "upTo": 6000000,
+          "rate": 6.5
+        },
+        {
+          "upTo": 25000000,
+          "rate": 8.5
+        },
+        {
+          "upTo": 50000000,
+          "rate": 9.25
+        },
+        {
+          "upTo": 100000000,
+          "rate": 9.75
+        },
+        {
+          "upTo": null,
+          "rate": 10.75
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "D.C. Code § 47-1806.03(a)(1); D.C. Code § 47-1806.03(a)(2); D.C. Code § 47-1806.03(a)(3)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 DC state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:DC"
+    }
+  ]
+}

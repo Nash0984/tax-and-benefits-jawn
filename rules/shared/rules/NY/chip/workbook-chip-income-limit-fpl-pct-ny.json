@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 405,
+      "value": 400,
       "legal_basis": [
         {
-          "citation": "New York Child Health Plus - NYS DOH eligibility standards (405% FPL eff. 2025) - N.Y. Soc. Serv. Law Sec. 369-ee",
+          "citation": "New York State Department of Health, Child Health Plus, Eligibility and Cost",
           "role": "sets",
-          "url": "https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost"
+          "url": "https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost",
+          "locator": "Paragraph on premiums",
+          "quote": "If the family's income is more than 4 times the poverty level, they pay the full monthly premium charged by the health plan.",
+          "quote_sha256": "ae231e851675479a84497739dc8b88644c3c72077788ab1a11ea764afac4a6fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NY State of Health, 2026 Income Levels for Medicaid, Child Health Plus and Essential Plan",
+          "role": "explains",
+          "url": "https://info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid%2C%20CHPlus%20%26%20EP.pdf",
+          "locator": "Child Health Plus (CHPlus)",
+          "quote": "$60 Premium: >350% to 400% FPL",
+          "quote_sha256": "f15c107b31bf3c9bee625ce8f61272dcdc5df3b78d8c1e44dba5d8a98a32f9e1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 405 adds a 5-point disregard that New York does not apply to this limit. Subsidized Child Health Plus stops at 400 percent, and a family above that pays the full premium."
       },
       "title": "NY CHIP income limit (% FPL)",
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 400% FPL subsidy limit (405% only with the 5-point MAGI disregard). Quote: \"If the family's income is more than 4 times the poverty level, they pay the full monthly premium charged by the health plan.\" (https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost). Value left as loaded until Graham decides."
+      "notes": "This is the limit for subsidized coverage and has no 5-point disregard added. Children above 400 percent can still enroll at full premium. Workbook source file: seedChipIncomeLimits.ts."
     }
   ],
   "origin": [

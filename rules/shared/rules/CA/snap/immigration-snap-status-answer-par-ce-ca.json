@@ -1,0 +1,159 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.snap.status-answer-par-ce.ca",
+  "title": "California: SNAP answer for 2 immigration statuses",
+  "description": "California answer in SNAP for the statuses par, ce. Any other status takes the federal answer.",
+  "statement": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP. Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole. Answer: Adults in the five-year wait, through CFAP. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: par (Parolee for a year or more); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.snap.status-answer.",
+  "program": "snap",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.snap.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+                "quote_sha256": "5a6b4ad1d55ea89d98e3f10ddf72ebb514399ac6f23e6d10dd024f39766ce7d9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+                "quote": "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP.",
+                "quote_sha256": "7afe9d1a7af48bd455e605a7fe772193707957c63390f8ea5128e916f2c06563",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+                "quote_sha256": "5a6b4ad1d55ea89d98e3f10ddf72ebb514399ac6f23e6d10dd024f39766ce7d9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+                "quote": "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP.",
+                "quote_sha256": "7afe9d1a7af48bd455e605a7fe772193707957c63390f8ea5128e916f2c06563",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.snap.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+          "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+          "quote_sha256": "5a6b4ad1d55ea89d98e3f10ddf72ebb514399ac6f23e6d10dd024f39766ce7d9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+          "quote": "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP.",
+          "quote_sha256": "7afe9d1a7af48bd455e605a7fe772193707957c63390f8ea5128e916f2c06563",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "I-29-26 A15 gives CFAP to parolees and conditional entrants in the wait, not under 18; erratum A14 bars AHPs and UHPs even with re-parole. Issued by CDSS. Flags: Site quote 4.1 held erratum markup in braces; replaced with the clean sentence from the same answer."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Parolee for a year or more in California: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in California: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

@@ -4,25 +4,34 @@
   "former_ids": [
     "ontology.md_liheap_income"
   ],
-  "title": "Maryland LIHEAP income limit is 175% of Federal Poverty Level",
-  "statement": "Maryland LIHEAP income limit is 175% of Federal Poverty Level",
+  "title": "Maryland LIHEAP income limit is 200% of Federal Poverty Level (60% of state median income for 11 or more people)",
+  "statement": "Maryland LIHEAP income limit is 200% of Federal Poverty Level (60% of state median income for 11 or more people)",
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_175_percent",
-      "unit": "see facts.json"
+      "fact": "fpl_200_percent",
+      "unit": "cents"
+    },
+    {
+      "fact": "smi_60_percent",
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     },
     {
       "fact": "liheap_md_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +48,57 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "or",
                   "args": [
                     {
-                      "fact": "gross_income"
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            10
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "gross_income"
+                            },
+                            {
+                              "fact": "fpl_200_percent"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "fpl_175_percent"
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "gt",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            10
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "gross_income"
+                            },
+                            {
+                              "fact": "smi_60_percent"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,22 +112,82 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 07.03.20.03; 42 USC 8624",
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf"
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP and MEAP Guidelines table",
+          "quote": "EUSP and MEAP Guidelines - 200% FPL",
+          "quote_sha256": "97146da1235b0b00b422e3afbf02209d9fd6e7b53a0e487a7143712dee86fb9f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "MEAP Guidelines for households of 11 or more",
+          "quote": "MEAP Guidelines for HH of 11+ 60% SMI",
+          "quote_sha256": "cc383fc462eac6eab40722212b0c570dc90016f3ad285b6c1bd8fca646ab3bba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY26 LIHEAP Model Plan",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf",
+          "locator": "Heating, crisis and weatherization income eligibility thresholds",
+          "quote": "1 1 HHS Poverty Guidelines 200.00% ... 10 10 HHS Poverty Guidelines 200.00% 11 11 State Median Income 60.00%",
+          "quote_sha256": "65e974c8361a2c5259e64cbcbc0e1d677532e8c14e6b14e75a9264f5260f7e17",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 175 percent of the poverty guideline. The FY26 plan and FY27 guidelines use 200 percent for 1 to 10 people and 60 percent of State median income for 11 or more."
       },
-      "title": "Maryland LIHEAP income limit is 175% of Federal Poverty Level",
-      "notes": "Maryland LIHEAP income limit is 175% of Federal Poverty Level Decides: liheap_md_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% FPL for household sizes 1-10, 60% SMI for 11+ (FY26 Maryland LIHEAP Model Plan).. Quote: \"2.1 Designate the income eligibility threshold used for the heating component: Add Household size Eligibility Guideline Eligibility Threshold 1 1 HHS Poverty Guidelines 200.00%\" (https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf). Value left as loaded until Graham decides."
+      "title": "Maryland LIHEAP income limit is 200% of Federal Poverty Level (60% of state median income for 11 or more people)",
+      "notes": "200 percent of the poverty guideline for 1 to 10 people. For 11 or more people MEAP uses 60 percent of State median income because federal law caps it there, and EUSP stays at 200 percent. A member with SNAP, cash assistance, SSI or a means-tested veterans benefit makes the household income-eligible. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at the $2,660 monthly limit and found eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "smi_60_percent": 411283,
+        "liheap_md_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person at the limit but found not eligible breaks the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "smi_60_percent": 411283,
+        "liheap_md_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "1 person one cent over and found not eligible is allowed",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 1,
+        "gross_income": 266001,
+        "fpl_200_percent": 266000,
+        "smi_60_percent": 411283,
+        "liheap_md_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

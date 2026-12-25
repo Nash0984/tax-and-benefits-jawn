@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.dependents.qualifying-relative-gross-income-limit",
+  "title": "Gross income limit for a qualifying relative, tax year 2026",
+  "description": "A qualifying relative's gross income must be under $5,300 in 2026.",
+  "statement": "In 2026 a person can be a qualifying relative only if their gross income is less than $5,300.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 530000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 152(d)(1)(B); Rev. Proc. 2025-32 section 4.23",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2025-45_IRB",
+          "locator": "4.23",
+          "quote": ".23 Gross Income Limitation for a Qualifying Relative. For taxable years beginning in 2026, the exemption amount referred to in § 152(d)(1)(B) is $5,300.",
+          "quote_sha256": "79154fba19907b91a3249af48327d78a1919e8d33323bb95d1e19afa9d69b94e",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Graham O'Neill, his message of 2026-12-12: \"They don't need to be draft or even considered draft\"; quotes checked against the source pages on 2026-12-12",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the grahamoneill.com screening tool, which Graham built, into the shared rules repo (his message of 2026-12-11: \"Start with federal tax\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "2f19295f595b3bcf6fb23ea0830b01e33cc31cf1ce241e8cecb125a2af9d73b3"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Rev. Proc. 2025-32 (IRS)",
+      "path": "https://www.irs.gov/irb/2025-45_IRB",
+      "locator": "section 4.23"
+    }
+  ]
+}

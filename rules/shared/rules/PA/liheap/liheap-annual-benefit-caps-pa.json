@@ -1,0 +1,43 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.annual-benefit-caps.pa",
+  "title": "PA LIHEAP Annual Heating and Cooling Benefit Caps (FY2025)",
+  "statement": "FY2025 PA LIHEAP annual heating benefit cap ($1000) and cooling benefit cap ($200) in whole cents.",
+  "program": "liheap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "annualHeatingBenefitCents": 100000,
+        "annualCoolingBenefitCents": 20000
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Ch. 601; PA DHS LIHEAP FY2025 benefit schedule",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo benefit import",
+        "at": "2026-12-13",
+        "reason": "Imported FY2025 PA LIHEAP benefit caps from Nash0984/JAWNmono1 seedLiheapBenefitCaps.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedLiheapBenefitCaps.ts",
+      "locator": "PA"
+    }
+  ]
+}

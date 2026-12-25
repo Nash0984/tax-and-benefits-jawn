@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "MO",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 59600,
+      "value": 47400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 30, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Missouri DSS Temporary Assistance Manual, Appendix C (08/2024)",
           "role": "sets",
-          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf"
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf",
+          "locator": "Maximum Monthly TA Grant Amount",
+          "quote": "7 474 948 1422",
+          "quote_sha256": "b68ef8ad6becc3bd70df801802177de1093bf3e91cc8008c0c81621b4ab0baf3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2.310",
+          "role": "explains",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "Section (13)",
+          "quote": "The table below indicates the maximum grant amount by application of the Percentage of Need (34.526%) to the Standard of Need, according to household size.",
+          "quote_sha256": "bf7c5192a95b5e1441ae4de5bc4f8f0f8d18740fb4258a3c7201dd2c98837e25",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $596 is not in the chart. The most Temporary Assistance pays 7 is $474 a month (34.526 percent of the Standard of Need)."
       },
       "title": "Missouri TANF maximum benefit, household of 7",
-      "notes": "Missouri does not use Broad-Based Cat-El (standard 130% FPL). FSD administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $474/month maximum TA grant (chart dated 08/2024). Quote: \"Temporary Assistance Maximum Grant Amounts and Maximum Cash Diversion Amounts Persons in Household Maximum Monthly TA Grant Amount ... 7 474 948 1422\" (https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf). Value left as loaded until Graham decides."
+      "notes": "Appendix C is still the chart linked from the manual's contents page. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

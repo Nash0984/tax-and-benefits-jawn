@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_adapter.asset_limit.mi"
   ],
-  "title": "MI TANF: assetLimit",
-  "statement": "MI TANF: assetLimit",
+  "title": "Michigan TANF asset limit for cash, investments and retirement plans",
+  "statement": "Michigan TANF asset limit for cash, investments and retirement plans",
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 300000,
+      "value": 1500000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 7, column assetLimit (no citation in the source row)",
+          "citation": "Michigan DHHS Bridges Eligibility Manual, BEM 400",
           "role": "sets",
-          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/400.pdf"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/400.pdf",
+          "locator": "FIP, RCA and SDA Asset Limit",
+          "quote": "$15,000 or less for cash, investments and retirement plans.\n$200,000 for real property assets.",
+          "quote_sha256": "45196beb3ea4f1e3ca0e9813daaffc698095070cb51f73b3420673dfea9c5c61",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan TANF State Plan, effective January 1, 2026",
+          "role": "explains",
+          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf",
+          "locator": "Assets",
+          "quote": "The family must have $15,000 or less in countable liquid assets and the total assessed value of real property must be $200,000 or less.",
+          "quote_sha256": "448f7a55d19a41e82789b0c0dcfae2139f384263a4c6b45fb0a5b9d05948f161",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $3,000 is the limit for some SNAP groups. BEM 400 sets $15,000 for FIP cash assets."
       },
-      "title": "MI TANF: assetLimit",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,000 cash assets; $200,000 real property. Quote: \"FIP, RCA and SDA Asset Limit ... $15,000 or less for cash, investments and retirement plans. $200,000 for real property assets.\" (https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/400.pdf). Value left as loaded until Graham decides."
+      "title": "Michigan TANF asset limit for cash, investments and retirement plans",
+      "notes": "A separate $200,000 limit applies to real property. Workbook source file: rulesEngineAdapter.service.ts."
     }
   ],
   "origin": [

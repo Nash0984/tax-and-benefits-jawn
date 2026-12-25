@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "NJ",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 93900,
+      "value": 89400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 19, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "N.J.A.C. 10:90-3.3(b), Schedule II",
           "role": "sets",
-          "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/WFNJ_Manual_12.17.24.pdf"
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "Schedule II",
+          "quote": "Schedule II below identifies the WFNJ/TANF maximum allowable benefit payment levels for the appropriate assistance unit size that shall be used for families with dependent children. ... $ 1,341 7 $ 894",
+          "quote_sha256": "518829e890a69dccdfc475427cafc164019f2b0356cabae4ead24778ff0bd7f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 N.J.R. 1737(a), Notice of Administrative Changes",
+          "role": "explains",
+          "url": "https://nj.gov/humanservices/notices/documents/rule-adoptions/NoR%2010_37B%20(55%20N.J.R.%201737(a)).pdf",
+          "locator": "Notice heading",
+          "quote": "Notice of Administrative Changes Increases to Work First New Jersey Benefit Schedules and Emergency Assistance Hotel and Motel Per Diem Rates N.J.A.C. 10:90-3.3, 3.5, 3.6, 3.18, and 6.7 Effective Date: July 10, 2023.",
+          "quote_sha256": "8f91fe7378c76215a57dcefe76f86a8e236765086f8479b9d857c026ef7f17e4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $939 is not in the schedule. N.J.A.C. 10:90-3.3, Schedule II sets $894 for 7."
       },
       "title": "New Jersey TANF maximum benefit, household of 7",
-      "notes": "New Jersey uses Broad-Based Cat-El at 185% FPL. DHS administers SNAP (EBT). SSI state supplement $26/month. NJ TANF (WorkFirst NJ) income limit approx. 30% FPL per N.J.A.C. 10:90-3.3. Payment schedule @verified 2026-05-27 from N.J.A.C. 10:90-3.3 Schedule II, Admin. Change eff. 7/10/2023. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $894/month Schedule II maximum benefit (N.J.A.C. 10:90-3.3(b), eff. July 10, 2023). Quote: \"Schedule I Schedule II Initial Maximum Allowable Number in Maximum Benefit Income Levels Assistance Unit Payment Levels ... $ 1,341 7 $ 894\" (https://nj.gov/humanservices/notices/documents/rules-and-regulations/WFNJ_Manual_12.17.24.pdf). Value left as loaded until Graham decides."
+      "notes": "The draft State plan for October 2026 through September 2029 keeps the same amounts. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

@@ -9,33 +9,47 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2027-12-31"
       },
       "status": "active",
-      "value": 20,
+      "value": 40,
       "legal_basis": [
         {
-          "citation": "HRS Sec.235-55.85",
+          "citation": "Hawaii Department of Taxation, Earned Income Tax Credit Report, Tax Year 2024 (Act 163, SLH 2023)",
           "role": "sets",
-          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+          "url": "https://files.hawaii.gov/tax/stats/stats/act107_2017/act107_earnedincome_txcredit_2024.pdf",
+          "locator": "Introduction",
+          "quote": "Act 163, SLH 2023, increased the amount of the credit from 20% to 40% of the federal EITC allowed and properly claimed under Internal Revenue Code (IRC) section 32 starting in tax year 2023. Act 163 became effective on June 30, 2023, applies to taxable years beginning after December 31, 2022, and will be repealed on December 31, 2027.",
+          "quote_sha256": "2c695410e2ccc870de9e9a7265d98860b7924d378267679e690614de2fd37132",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii Department of Taxation, Hawai'i Earned Income Tax Credit flyer",
+          "role": "explains",
+          "url": "https://files.hawaii.gov/tax/geninfo/info/Flyer-EITC.pdf",
+          "locator": "Tax year 2025 flyer",
+          "quote": "The Hawai'i EITC is 40% of the taxpayer's Federal EITC amount.",
+          "quote_sha256": "f1f36a3746f2280250b4b662005a4c5aa86b63e8c3304252d07250d7d39eef6a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "20 percent was the rate through tax year 2022. Act 163 of 2023 raised it to 40 percent from tax year 2023 and is repealed on December 31, 2027, so the version ends there."
       },
-      "title": "Hawaii EITC (% of federal)",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 40%. Quote: \"|Hawaii |Earned Income Tax Credit |TY 2025 |40 percent |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+      "title": "Hawaii EITC (% of federal)"
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "ID",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "FPL",
+      "value": "SMI",
       "legal_basis": [
         {
-          "citation": "Idaho Admin. Code r. 16.03.19",
+          "citation": "ID LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/ID_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... State Median Income 60.00%",
+          "quote_sha256": "529e78a2b192c0350a4552c7cb3b15ae478bcbb8c7f8afbcc3b3219f6a46215f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Idaho i | 60 SMI | | 60 SMI | 200 FPG |",
+          "quote_sha256": "d58b42a36f2eccc5f368cba6b2116963992c911a1df7758870e22d34f8c7725c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Idaho | 60 SMI | | 60 SMI | 200 FPG | For Heating and Crisis: 150 FPG for households with 8+ members |",
+          "quote_sha256": "d77deb69540fac10695cc409cb815dfccfe4405b206a2e83e2543cff91c4c11f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the limit is based on the poverty guideline. The Clearinghouse tables for FY 2026 and FY 2027 and the FFY 2027 plan put it at 60 percent of State median income."
       },
       "title": "Idaho Low Income Home Energy Assistance Program (LIHEAP): income limit basis",
-      "notes": "stateDisplayName: Idaho Low Income Home Energy Assistance Program (LIHEAP). applicationSeason: October - May. components: LIHEAP Heating Assistance; Crisis Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SMI (60 SMI for heating). Quote: \"Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Idaho i | 60 SMI | | 60 SMI | 200 FPG\" (https://stage.liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "Idaho sets the LIHEAP heating limit at 60 percent of State median income in both FY 2026 and FY 2027. Larger households use 150 percent of the poverty guideline: 8 or more people in FY 2026, 10 or more in the FFY 2027 plan. Workbook source file: jurisdictionStaticData.ts."
     }
   ],
   "origin": [

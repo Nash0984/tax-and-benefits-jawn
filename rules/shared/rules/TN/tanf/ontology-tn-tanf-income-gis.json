@@ -4,25 +4,30 @@
   "former_ids": [
     "ontology.tn_tanf_income_gis"
   ],
-  "title": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size per TN DHS Families First Income Standards PDF.",
-  "statement": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size per TN DHS Families First Income Standards PDF.",
+  "title": "Tennessee Families First: gross income must not exceed the Gross Income Standard, and net income must be at least $1 under the Consolidated Need Standard (TDHS Policy 23.05).",
+  "statement": "Tennessee Families First: gross income must not exceed the Gross Income Standard, and net income must be at least $1 under the Consolidated Need Standard (TDHS Policy 23.05).",
   "program": "tanf",
   "jurisdiction": "TN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanf_tn_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +44,631 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_monthly_income"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                1
+                              ]
+                            },
+                            180600,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    2
+                                  ]
+                                },
+                                253500,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        3
+                                      ]
+                                    },
+                                    286600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            4
+                                          ]
+                                        },
+                                        324100,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                5
+                                              ]
+                                            },
+                                            348700,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    6
+                                                  ]
+                                                },
+                                                371700,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "eq",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        7
+                                                      ]
+                                                    },
+                                                    392400,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "eq",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            8
+                                                          ]
+                                                        },
+                                                        411400,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "eq",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                9
+                                                              ]
+                                                            },
+                                                            425500,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "eq",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "household_size"
+                                                                    },
+                                                                    10
+                                                                  ]
+                                                                },
+                                                                439000,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "eq",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        11
+                                                                      ]
+                                                                    },
+                                                                    469500,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "eq",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "household_size"
+                                                                            },
+                                                                            12
+                                                                          ]
+                                                                        },
+                                                                        483600,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "eq",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "household_size"
+                                                                                },
+                                                                                13
+                                                                              ]
+                                                                            },
+                                                                            495600,
+                                                                            {
+                                                                              "op": "if",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "eq",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "household_size"
+                                                                                    },
+                                                                                    14
+                                                                                  ]
+                                                                                },
+                                                                                506700,
+                                                                                {
+                                                                                  "op": "if",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "eq",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "fact": "household_size"
+                                                                                        },
+                                                                                        15
+                                                                                      ]
+                                                                                    },
+                                                                                    517300,
+                                                                                    {
+                                                                                      "op": "if",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "op": "eq",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "fact": "household_size"
+                                                                                            },
+                                                                                            16
+                                                                                          ]
+                                                                                        },
+                                                                                        527800,
+                                                                                        {
+                                                                                          "op": "if",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "op": "eq",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "fact": "household_size"
+                                                                                                },
+                                                                                                17
+                                                                                              ]
+                                                                                            },
+                                                                                            537400,
+                                                                                            {
+                                                                                              "op": "if",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "op": "eq",
+                                                                                                  "args": [
+                                                                                                    {
+                                                                                                      "fact": "household_size"
+                                                                                                    },
+                                                                                                    18
+                                                                                                  ]
+                                                                                                },
+                                                                                                546900,
+                                                                                                {
+                                                                                                  "op": "if",
+                                                                                                  "args": [
+                                                                                                    {
+                                                                                                      "op": "eq",
+                                                                                                      "args": [
+                                                                                                        {
+                                                                                                          "fact": "household_size"
+                                                                                                        },
+                                                                                                        19
+                                                                                                      ]
+                                                                                                    },
+                                                                                                    556100,
+                                                                                                    {
+                                                                                                      "op": "if",
+                                                                                                      "args": [
+                                                                                                        {
+                                                                                                          "op": "eq",
+                                                                                                          "args": [
+                                                                                                            {
+                                                                                                              "fact": "household_size"
+                                                                                                            },
+                                                                                                            20
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        565000,
+                                                                                                        565000
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "add",
+                          "args": [
+                            {
+                              "fact": "countable_income"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                1
+                              ]
+                            },
+                            97600,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    2
+                                  ]
+                                },
+                                137000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        3
+                                      ]
+                                    },
+                                    154900,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            4
+                                          ]
+                                        },
+                                        175200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                5
+                                              ]
+                                            },
+                                            188500,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    6
+                                                  ]
+                                                },
+                                                200900,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "eq",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        7
+                                                      ]
+                                                    },
+                                                    212100,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "eq",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            8
+                                                          ]
+                                                        },
+                                                        222400,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "eq",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                9
+                                                              ]
+                                                            },
+                                                            230000,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "eq",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "household_size"
+                                                                    },
+                                                                    10
+                                                                  ]
+                                                                },
+                                                                237300,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "eq",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        11
+                                                                      ]
+                                                                    },
+                                                                    253800,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "eq",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "household_size"
+                                                                            },
+                                                                            12
+                                                                          ]
+                                                                        },
+                                                                        261400,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "eq",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "household_size"
+                                                                                },
+                                                                                13
+                                                                              ]
+                                                                            },
+                                                                            267900,
+                                                                            {
+                                                                              "op": "if",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "eq",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "household_size"
+                                                                                    },
+                                                                                    14
+                                                                                  ]
+                                                                                },
+                                                                                273900,
+                                                                                {
+                                                                                  "op": "if",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "eq",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "fact": "household_size"
+                                                                                        },
+                                                                                        15
+                                                                                      ]
+                                                                                    },
+                                                                                    279600,
+                                                                                    {
+                                                                                      "op": "if",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "op": "eq",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "fact": "household_size"
+                                                                                            },
+                                                                                            16
+                                                                                          ]
+                                                                                        },
+                                                                                        285300,
+                                                                                        {
+                                                                                          "op": "if",
+                                                                                          "args": [
+                                                                                            {
+                                                                                              "op": "eq",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "fact": "household_size"
+                                                                                                },
+                                                                                                17
+                                                                                              ]
+                                                                                            },
+                                                                                            290500,
+                                                                                            {
+                                                                                              "op": "if",
+                                                                                              "args": [
+                                                                                                {
+                                                                                                  "op": "eq",
+                                                                                                  "args": [
+                                                                                                    {
+                                                                                                      "fact": "household_size"
+                                                                                                    },
+                                                                                                    18
+                                                                                                  ]
+                                                                                                },
+                                                                                                295600,
+                                                                                                {
+                                                                                                  "op": "if",
+                                                                                                  "args": [
+                                                                                                    {
+                                                                                                      "op": "eq",
+                                                                                                      "args": [
+                                                                                                        {
+                                                                                                          "fact": "household_size"
+                                                                                                        },
+                                                                                                        19
+                                                                                                      ]
+                                                                                                    },
+                                                                                                    300600,
+                                                                                                    {
+                                                                                                      "op": "if",
+                                                                                                      "args": [
+                                                                                                        {
+                                                                                                          "op": "eq",
+                                                                                                          "args": [
+                                                                                                            {
+                                                                                                              "fact": "household_size"
+                                                                                                            },
+                                                                                                            20
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        305400,
+                                                                                                        305400
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,25 +682,79 @@
       },
       "legal_basis": [
         {
-          "citation": "T.C.A. Sec. 71-3-154; 45 CFR 260.30",
+          "citation": "Tennessee DHS, Families First CNS/GIS Increases, effective July 1, 2021",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf",
+          "locator": "Gross (GIS) and net (CNS) rows, sizes 1 to 10",
+          "quote": "| FF Gross (GIS) | $1,806 | $2,535 | $2,866 | $3,241 | $3,487 | $3,717 | $3,924 | $4,114 | $4,255 | $4,390 |\n| FF Net (CNS) | $976 | $1,370 | $1,549 | $1,752 | $1,885 | $2,009 | $2,121 | $2,224 | $2,300 | $2,373 |",
+          "quote_sha256": "d13eda8963c780ce392a4fe0c5ae1d4764e95c44a6b499162e41e460fcac0ae7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee DHS, Families First CNS/GIS Increases, effective July 1, 2021",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf",
+          "locator": "Gross (GIS) and net (CNS) rows, sizes 11 to 20",
+          "quote": "| FF Gross (GIS) | $4,695 | $4,836 | $4,956 | $5,067 | $5,173 | $5,278 | $5,374 | $5,469 | $5,561 | $5,650 |\n| FF Net (CNS) | $2,538 | $2,614 | $2,679 | $2,739 | $2,796 | $2,853 | $2,905 | $2,956 | $3,006 | $3,054 |",
+          "quote_sha256": "d88e9911b1c1b8416950a37e703642220b8cc0216778ccc8c06017013bd318fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee DHS Policy 23.05, items 5 and 6",
           "role": "sets",
           "url": "https://www.tn.gov/content/dam/tn/human-services/documents/23.05%20Families%20First%20Income%20Eligibility.pdf",
-          "quote": "5. Gross income is tested against a Gross Income Standard (GIS) which is 185% of the Consolidated Need Standard (CNS) for the appropriate AU size ... a. If the gross income is greater than this standard by any amount, the AU is not eligible for Families First.",
-          "quote_sha256": "6092cd28cd87590f8df5a6f78316deb96bf4a9b0e5ad39bc976f103fbc3c2a93"
+          "locator": "Policy items 5 and 6",
+          "quote": "If the gross income is greater than this standard by any amount, the AU is not eligible for Families First. ... The AU is considered income eligible if there is a deficit of one dollar ($1.00) or more between the CNS and net income.",
+          "quote_sha256": "ae8cb16d760e307fd5d6dcf72f837884ee578b5c63f0476f0ec12828536c5fcc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule read the payment standard where the Gross Income Standard belongs, and called a family income eligible on the gross test alone. Policy 23.05 also needs net income at least $1 under the Consolidated Need Standard."
       },
-      "title": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size per TN DHS Families First Income Standards PDF.",
-      "notes": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size per TN DHS Families First Income Standards PDF. Decides: tanf_tn_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Tennessee Families First: gross income must not exceed the Gross Income Standard, and net income must be at least $1 under the Consolidated Need Standard (TDHS Policy 23.05).",
+      "notes": "Dollar amounts by unit size, 1 to 20, in effect since July 1, 2021. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people at $2,866 gross and $1,548 net, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 286600,
+        "countable_income": 154800,
+        "household_size": 3,
+        "tanf_tn_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people at $2,866 gross and $1,548 net, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 286600,
+        "countable_income": 154800,
+        "household_size": 3,
+        "tanf_tn_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people one cent over $2,866 gross, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 286601,
+        "countable_income": 0,
+        "household_size": 3,
+        "tanf_tn_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

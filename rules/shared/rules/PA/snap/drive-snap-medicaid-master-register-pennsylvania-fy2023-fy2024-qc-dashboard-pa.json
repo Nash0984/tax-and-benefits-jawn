@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,27 @@
         "to": "2023-09-30"
       },
       "status": "active",
-      "value": "FY2023: PER 14.82% (12.92% OP + 1.90% UP), CAPER 29.42% (better than US avg), APT 92.06% (above 90% threshold). FY2024: PER improved to 10.76%.",
+      "value": "FY2023: PER 16.61% (15.03% OP + 1.58% UP), CAPER 29.42% (better than US avg), APT 92.06% (above 90% threshold). FY2024: PER improved to 10.76%.",
       "legal_basis": [
         {
-          "citation": "n/a - FNS QC/APT data",
+          "citation": "USDA FNS, SNAP Payment Error Rates, Fiscal Year 2023",
           "role": "sets",
-          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-fy23-qc-payment-error-rate.pdf"
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-fy23-qc-payment-error-rate.pdf",
+          "quote": "SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES FISCAL YEAR 2023 ... PENNSYLVANIA 15.03 1.58 16.61",
+          "quote_sha256": "d9f8de25cdc0276c8ea70ce8b55c6c7aba56be18fe504612790d8ef0da3bf268",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The fiscal year 2023 rate was 16.61 percent (15.03 over, 1.58 under), not 14.82."
       },
-      "title": "Pennsylvania FY2023/FY2024 QC dashboard",
-      "notes": "Characterized as 'optimized for speed over accuracy' Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Master_Compendium...pdf (uploaded). Proof task, 2026-12-06: the source differs. Source: FY2023 PER 16.61% (OP 15.03 + UP 1.58); CAPER 29.42, APT 92.06 and FY2024 PER 10.76 match. Quote: \"SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES FISCAL YEAR 2023 ... PENNSYLVANIA 15.03 1.58 16.61\" (https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-fy23-qc-payment-error-rate.pdf). Value left as loaded until Graham decides."
+      "title": "Pennsylvania FY2023/FY2024 QC dashboard"
     }
   ],
   "origin": [

@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_need_standard.7.monthly.pa"
   ],
-  "title": "PA TANF need standard, household of 7 (monthly)",
-  "statement": "PA TANF need standard, household of 7 (monthly)",
+  "title": "PA TANF family size allowance, Group 1 counties, household of 7 (monthly)",
+  "statement": "PA TANF family size allowance, Group 1 counties, household of 7 (monthly)",
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,24 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 78000,
+      "value": 77000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 40, column needStandard (no citation in the source row)",
-          "role": "sets"
+          "citation": "Pennsylvania Cash Assistance Handbook, Chapter 168, Appendix B, Family Size Allowance (effective January 1, 1990; reviewed May 21, 2025)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm",
+          "locator": "Group 1 (Bucks, Chester, Lancaster, Montgomery, Pike)",
+          "quote": "| $215 | $330 | $421 | $514 | $607 | $687 | $83 |",
+          "quote_sha256": "927eb90df41c043159f895d35fe9b8580eabbfc92f95457832b211cb1eaf0ba6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $780 is not in the Pennsylvania table. The Group 1 family size allowance for 7 is $770. The records for one to five people hold Group 1 family size allowances, so this one is set to match."
       },
-      "title": "PA TANF need standard, household of 7 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Group 1 $770; Group 2 $753 (Appendix B; 7+ persons = 6-person amount plus $83 each). Quote: \"Appendix B: Family Size Allowance (Effective January 1, 1990) Group 1 ... 1 | 2 | 3 | 4 | 5 | 6 | ... $215 | $330 | $421 | $514 | $607 | $687 | $83 ... Group 2 ... 1 | 2 | 3 | 4 | 5 | 6 | ... $205 | $316 | $403 | $497 | $589 | $670 | $83\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm). Value left as loaded until Graham decides."
+      "title": "PA TANF family size allowance, Group 1 counties, household of 7 (monthly)",
+      "notes": "$687 for six people plus $83 for each of 1 more. This is the Group 1 amount, like the records for one to five people. Group 2 counties, Philadelphia included, get $753 for 7. This is the family size allowance (the grant). The standard of need is a different, higher table held in tanf.standard-of-need.pa. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

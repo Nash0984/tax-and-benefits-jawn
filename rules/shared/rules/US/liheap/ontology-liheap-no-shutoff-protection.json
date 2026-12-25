@@ -10,24 +10,26 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "liheap_receiving_assistance",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_shutoff_permitted",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -59,16 +61,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The cited 8624(b)(8) bars excluding income-eligible households and requires equal treatment of owners and renters. The federal LIHEAP law has no ban on shutoffs. Shutoff protection comes from utility rules in each jurisdiction."
       },
       "title": "States shall provide that no household receiving LIHEAP assistance shall have its home energy supply terminated for nonpayment during the period of assistance",
-      "notes": "States shall provide that no household receiving LIHEAP assistance shall have its home energy supply terminated for nonpayment during the period of assistance Decides: liheap_shutoff_protection. Modality: prohibition; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 8624(b)(8) covers not excluding income-eligible households and equal treatment of owners and renters; 8624 has no ban on service termination.. Quote: \"provide assurances that (A) the State will not exclude households described in clause (2)(B) of this subsection from receiving home energy assistance benefits under clause (2), and (B) the State will treat owners and renters equitably under the program assisted under this subchapter;\" (https://uscode.house.gov/us/usc/t42/s8624). Value left as loaded until Graham decides."
+      "notes": "States shall provide that no household receiving LIHEAP assistance shall have its home energy supply terminated for nonpayment during the period of assistance Decides: liheap_shutoff_protection. Modality: prohibition; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The cited 8624(b)(8) bars excluding income-eligible households and requires equal treatment of owners and renters. The federal LIHEAP law has no ban on shutoffs. Shutoff protection comes from utility rules in each jurisdiction."
     }
   ],
   "origin": [

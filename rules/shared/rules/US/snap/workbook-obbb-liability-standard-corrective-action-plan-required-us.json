@@ -10,33 +10,38 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": false,
       "legal_basis": [
         {
-          "citation": "FNS Handbook 310 Ch. 13; 7 CFR Sec. 275.23",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-275.16"
+          "citation": "7 CFR 275.16(b)(1)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-275.16",
+          "quote": "(1) Result from a payment error rate of 6 percent or greater (actions to correct errors in individual cases, however, shall not be submitted as part of the State agency's corrective action plan);",
+          "quote_sha256": "ab13b8b471ece5b839b133a2f8263ba2a0762e956b513fcf2b2666de68b43bfd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The answer does not depend on the national rate. A corrective action plan is required at a payment error rate of 6 percent or more (7 CFR 275.16(b)(1))."
       },
       "title": "Within National Standard: requiresCAP",
-      "notes": "Workbook source file: obbbLiability.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Corrective action is required for deficiencies resulting from a payment error rate of 6 percent or greater, whatever the national rate.. Quote: \"(1) Result from a payment error rate of 6 percent or greater (actions to correct errors in individual cases, however, shall not be submitted as part of the State agency's corrective action plan);\" (https://www.ecfr.gov/current/title-7/section-275.16). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: obbbLiability.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The answer does not depend on the national rate. A corrective action plan is required at a payment error rate of 6 percent or more (7 CFR 275.16(b)(1))."
     }
   ],
   "origin": [

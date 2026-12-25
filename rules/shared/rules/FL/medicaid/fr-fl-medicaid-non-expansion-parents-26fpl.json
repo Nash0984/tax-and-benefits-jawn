@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_fl_medicaid_non_expansion_parents_26fpl"
   ],
-  "title": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
-  "statement": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
+  "title": "Florida Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size)",
+  "statement": "Florida Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size)",
   "program": "medicaid",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "magi_household_size",
+      "unit": "count"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,20 +33,161 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "magiIncome"
-                }
-              ]
+              "fact": "magi_income"
             },
             {
-              "op": "mul",
+              "op": "if",
               "args": [
-                26,
                 {
-                  "fact": "federalPovertyLevel"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "magi_household_size"
+                    },
+                    1
+                  ]
+                },
+                28900,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_household_size"
+                        },
+                        2
+                      ]
+                    },
+                    38700,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "magi_household_size"
+                            },
+                            3
+                          ]
+                        },
+                        48600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "magi_household_size"
+                                },
+                                4
+                              ]
+                            },
+                            58500,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "magi_household_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                68400,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "magi_household_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    78300,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "magi_household_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        88200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "magi_household_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            98100,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "magi_household_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                107900,
+                                                {
+                                                  "op": "add",
+                                                  "args": [
+                                                    117900,
+                                                    {
+                                                      "op": "mul",
+                                                      "args": [
+                                                        10000,
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "magi_household_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -54,22 +196,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Stat. Sec. 409.906; Fla. Admin. Code Sec. 65A-1.714; 42 CFR 435.110; 42 U.S.C. Sec. 1396a",
+          "citation": "Florida DCF ESS Policy Manual, Appendix A-7, Family Related Medicaid Income Limits",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://ffic.myflfamilies.com/manual/essfiles/30446.pdf",
+          "locator": "Row 3; Adults column 303 and Standard Disregard 183",
+          "quote": "3 2,277 303 183 4,212 137 4,554 137 3,028 160 3,028 486 114",
+          "quote_sha256": "465b864f7bec767d3356e5b6a53907713efe0106181b3b2bb394f26aaa569845",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF, Medicaid Income Limits (April 2026 to March 2027)",
+          "role": "explains",
+          "url": "https://www.myflfamilies.com/documents/Medicaid%20Income%20Limits%20April%202026.pdf",
+          "locator": "Row 3, Ages 19 & 20 and Parents and Caregivers",
+          "quote": "3 4,805 3,302 3,142 600 4,463",
+          "quote_sha256": "e62dfd3d6db2f0ea9b736612bd0cb0693f7e1abfc64d4a6fc091772825100c63",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used 26 percent of poverty. Florida sets this limit in dollars by family size: a payment standard dated April 1992 plus a standard disregard. A family of three has $303 plus $183, or $486 a month, before the 5-point disregard."
       },
-      "title": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
-      "notes": "Florida has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). Florida Medicaid covers parents and caretaker relatives with dependent children at approximately 26% of the Federal Poverty Level MAGI - set by the Florida Legislature under Fla. Stat. Sec. 409.906 and administered by the Agency for Health Care Administration (AHCA). Pregnant women are covered at 191% FPL (Fla. Admin. Code Sec. 65A-1.714(2)); children are covered at higher thresholds via Florida KidCare CHIP (<=200% FPL; 42 U.S.C. Sec. 1397bb). Childless adults are generally ineligible for full Medicaid benefits absent disability, aged, or blind status (42 CFR 435.110). This axiom encodes the binding adult-parent income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 26 x federalPovertyLevel. Workbook source file: fl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 24% FPL, dollar-based standard ($). Quote: \"|Florida |206% |140% |133% |210% (1 up to 19) |191% |N/A |24%($) |No 8 |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Florida Medicaid - Non-Expansion; Parents and Caretakers Income Test (dollar limits by family size)",
+      "notes": "The dollar limits do not include the 5-point MAGI disregard; with it the published totals for April 2026 to March 2027 are $356, $478, $600 and $723 for families of one to four. The charts for April 2025 and April 2026 give the same dollar limits before that disregard. Each person after ten adds $100. Workbook source file: fl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of three at exactly $486 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 48600,
+        "magi_household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of three one cent over $486 fails",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 48601,
+        "magi_household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Family of eleven at exactly $1,279 passes",
+      "on": "2026-06-01",
+      "facts": {
+        "magi_income": 127900,
+        "magi_household_size": 11
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -9,24 +9,25 @@
   "program": "philadelphia-property-tax-freeze",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "gross_annual_income_cents",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     },
     {
       "fact": "is_primary_residence",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_tax_freeze_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -61,7 +62,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_annual_income_cents"
+                          "fact": "gross_annual_income"
                         },
                         335000000
                       ]
@@ -86,7 +87,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

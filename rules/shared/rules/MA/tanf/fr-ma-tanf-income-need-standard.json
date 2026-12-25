@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ma_tanf_income_need_standard"
   ],
-  "title": "Massachusetts TAFDC - Income Test Against Need Standard (106 CMR 704.410)",
-  "statement": "Massachusetts TAFDC - Income Test Against Need Standard (106 CMR 704.410)",
+  "title": "Massachusetts TAFDC - Countable Income Test Against Need Standard (106 CMR 704.260 and 704.410)",
+  "statement": "Massachusetts TAFDC - Countable Income Test Against Need Standard (106 CMR 704.260 and 704.410)",
   "program": "tanf",
   "jurisdiction": "MA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_need_standard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,35 +33,74 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
-              "fact": "tanfPaymentStandard"
+              "fact": "tanf_need_standard"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "106 CMR 704.410; M.G.L. c. 18 Sec. 2; 45 CFR 260.30",
+          "citation": "106 CMR 704.260(B)(2)",
           "role": "sets",
           "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
-          "quote": "Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard for the exempt or nonexempt assistance unit found at 106 CMR 704.400 and 106 CMR 704.405, respectively, are eligible.",
-          "quote_sha256": "39c43f7fc7fdaae0eac5a7d00c0b27f8b92cb7fa995df5fb84be9d64b0bf687f"
+          "locator": "704.260, Test of Financial Eligibility, (B)(2)",
+          "quote": "If the filing unit's income is over the appropriate Need Standard, the assistance unit is ineligible. If the filing unit's income is equal to or is less than the appropriate Need Standard, the assistance unit is eligible.",
+          "quote_sha256": "75b6f83a660bafbf57a524c839e8794778a60dceb2301c9423cd7c6d44d13f50",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "106 CMR 704.260(A)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.260(A)",
+          "quote": "Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard",
+          "quote_sha256": "0ba0fde0b6a959e3c3735c012ff830ab1c18e9d2a054431b317041e530b5b295",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "106 CMR 704.500, Step 7",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.500(A), Step 7",
+          "quote": "If the result is less than or equal to the applicable Need Standard, but greater than the applicable Payment Standard, the amount to be paid monthly shall equal the applicable Payment Standard.",
+          "quote_sha256": "d09ee481b32777a9c57de36c5861d8932f6e01279109c789092292dc821cf010",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with the payment standard. The regulation compares countable income with the Need Standard, which is a separate and higher table."
       },
-      "title": "Massachusetts TAFDC - Income Test Against Need Standard (106 CMR 704.410)",
-      "notes": "Massachusetts TAFDC gross monthly countable income must not exceed the Need Standard for the household size, stored in tanf_income_limits (jurisdictionCode=MA). Source: 106 CMR 704.410 (DTA), Column A (No Rent Allowance), after 10% FY25 increase eff. April 2025. Income limit = Need Standard - one of the most generous nationally. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "title": "Massachusetts TAFDC - Countable Income Test Against Need Standard (106 CMR 704.260 and 704.410)",
+      "notes": "Countable income is after the noncountable income, the $200 work expense deduction and the other disregards. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income equal to the Need Standard passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 86100,
+        "tanf_need_standard": 86100
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income one cent over the Need Standard fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 86101,
+        "tanf_need_standard": 86100
+      },
+      "expect": false
     }
   ],
   "origin": [

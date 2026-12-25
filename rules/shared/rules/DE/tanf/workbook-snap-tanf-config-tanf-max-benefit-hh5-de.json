@@ -9,33 +9,69 @@
   "program": "tanf",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 49900,
+      "value": 47500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 20, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Delaware TANF State Plan, October 1, 2023 to September 30, 2026, payment standard",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf"
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf",
+          "locator": "page 9, Payment Standard",
+          "quote": "Payment Standard ... 5 $475",
+          "quote_sha256": "ed09447b7d8d70ab719491a3608c98286aa122449e827f41509297737aac15df",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $499 is in neither table. The payment standard for 5 was $475 through September 30, 2026 and is $570 from October 1, 2026."
       },
       "title": "Delaware TANF maximum benefit, household of 5",
-      "notes": "Delaware uses Broad-Based Cat-El at 200% FPL. DHSS DSS administers SNAP. No SSI state supplement. DE TANF income limit 17% FPL per DE DHSS DSS TANF policy. Payment schedule @verified 2026-05-27 from DE DHSS DSS TANF Policy Manual (TANF State Plan FY2023-2026). Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $475 payment standard (FY2023-2026 state plan; DHSS table for Oct 1, 2025 to Sep 30, 2026 gives the same $475). Quote: \"Family Size Payment Standard ... 5 $475\" (https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 57000,
+      "legal_basis": [
+        {
+          "citation": "Delaware DSS, TANF Income Limits and Payment Amounts",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/",
+          "locator": "Income Limits and Payment Amounts",
+          "quote": "Effective October 1, 2026 – September 30, 2027 ... | 5 | $4,473 | $2,418 | $570 | $570 |",
+          "quote_sha256": "de01b4e19c4c633f6dd0571a78545c34b58862caacf213672d5f159b4cfe5c08",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $499 is in neither table. The payment standard for 5 was $475 through September 30, 2026 and is $570 from October 1, 2026."
+      },
+      "title": "Delaware TANF maximum benefit, household of 5",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

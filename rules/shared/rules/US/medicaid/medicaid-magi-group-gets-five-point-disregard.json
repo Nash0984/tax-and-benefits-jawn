@@ -1,0 +1,136 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi.group-gets-five-point-disregard",
+  "title": "A coverage group gets the 5 percentage point MAGI disregard (42 CFR 435.603(d)(4))",
+  "statement": "Among the coverage groups a person fits in one program (Medicaid, or separately CHIP), the 5 percentage point disregard applies to the group with the highest income standard. A group gets it when its standard equals the highest standard among the person's groups in that program.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "income_standard_percent_fpl",
+      "unit": "percent"
+    },
+    {
+      "fact": "highest_income_standard_percent_fpl",
+      "unit": "percent"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "income_standard_percent_fpl"
+            },
+            {
+              "fact": "highest_income_standard_percent_fpl"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-603.xml",
+          "locator": "435.603(d)(4) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.603)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard using MAGI-based methodologies in the applicable Title of the Act, but not to determine eligibility for a particular eligibility group.",
+          "quote_sha256": "371b44b956c73cb9a8c1ea9eb82200f5ebc295fcf1c9083d4bb8dc812dd13fee",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 457.315(a)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec457-315.xml",
+          "locator": "457.315(a) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-457.315)",
+          "quote": "Effective January 1, 2014, the State must apply the financial methodologies set forth in paragraphs (b) through (i) of § 435.603 of this chapter in determining the financial eligibility of all individuals for CHIP.",
+          "quote_sha256": "f52e653868279d5b5c9f25151398f8953f9fdbc6040477c32e96015682c4af75",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Moves the screening tool's coverage group logic (groupsFor in medicaid-and-chip.js) into shared rules so every app runs it through the shared engine (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
+        }
+      },
+      "notes": "highest_income_standard_percent_fpl is the highest standard among the groups the person fits in the same program: the Medicaid groups under title XIX, or the CHIP groups under title XXI, since CHIP applies 435.603(b) through (i) through 457.315. The caller takes it from the coverage group rules that return true. When two groups tie for highest, either may take the disregard; both give the same result. The result is the group_has_highest_income_standard fact of medicaid.magi-income-at-or-under-standard. Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+    }
+  ],
+  "tests": [
+    {
+      "name": "A 3-year-old in Pennsylvania: children 1 to 5 at 157% is the only Medicaid group",
+      "on": "2026-12-31",
+      "facts": {
+        "income_standard_percent_fpl": 157,
+        "highest_income_standard_percent_fpl": 157
+      },
+      "expect": true
+    },
+    {
+      "name": "The same child's CHIP group at 314% is the only CHIP group",
+      "on": "2026-12-31",
+      "facts": {
+        "income_standard_percent_fpl": 314,
+        "highest_income_standard_percent_fpl": 314
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent in Pennsylvania: the parents group at 33% is below the adult group at 133%",
+      "on": "2026-12-31",
+      "facts": {
+        "income_standard_percent_fpl": 33,
+        "highest_income_standard_percent_fpl": 133
+      },
+      "expect": false
+    },
+    {
+      "name": "The same parent's adult group at 133%",
+      "on": "2026-12-31",
+      "facts": {
+        "income_standard_percent_fpl": 133,
+        "highest_income_standard_percent_fpl": 133
+      },
+      "expect": true
+    },
+    {
+      "name": "A pregnant 19-year-old in the District of Columbia: young adults at 216% is below pregnant women at 319%",
+      "on": "2026-12-31",
+      "facts": {
+        "income_standard_percent_fpl": 216,
+        "highest_income_standard_percent_fpl": 319
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js",
+      "locator": "groupsFor() and medicaidAndChip()"
+    },
+    {
+      "repository": "eCFR and govinfo.gov",
+      "path": "42 CFR 435.603(d)(4)"
+    }
+  ]
+}

@@ -56,7 +56,7 @@ test('every current shared rule that only lacks a review can be resolved, and is
   const { counts } = release.currentness({ asOf, limit: 1 });
   // The only other unresolved rows are 8 retired rules that record no end date.
   assert.equal(counts.unresolved, 8);
-  assert.equal(counts.not_reviewed, 1942);
+  assert.equal(counts.not_reviewed, 658);
   const refused = new Map();
   let marked = 0;
   for (let offset = 0; offset < counts.not_reviewed; offset += 100) {
@@ -72,7 +72,7 @@ test('every current shared rule that only lacks a review can be resolved, and is
     }
   }
   assert.equal(refused.has('rule_source_incomplete'), false, JSON.stringify([...refused]));
-  assert.ok(marked > 1900, `${marked} resolved, refused ${JSON.stringify([...refused])}`);
+  assert.ok(marked > 600, `${marked} resolved, refused ${JSON.stringify([...refused])}`);
 });
 
 test('a shared evaluation and the rule list both say which rules are not yet reviewed', async () => {

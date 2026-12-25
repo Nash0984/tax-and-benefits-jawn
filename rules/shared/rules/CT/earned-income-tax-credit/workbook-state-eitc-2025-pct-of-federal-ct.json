@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "CT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,38 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 41.5,
+      "value": 40,
       "legal_basis": [
         {
-          "citation": "Conn. Gen. Stat. Sec. 12-704e",
+          "citation": "Conn. Gen. Stat. Sec. 12-704e, 2026 Supplement",
           "role": "sets",
-          "url": "https://cga.ct.gov/Current/pub/chap_229.htm"
+          "url": "https://www.cga.ct.gov/2026/sup/chap_229.htm",
+          "locator": "Sec. 12-704e, definition of applicable percentage",
+          "quote": "(3) forty per cent for taxable years commencing on or after January 1, 2023.",
+          "quote_sha256": "7799918ce4e53881020733f07a5c99da416d8bb1b16156217cba5b6dc93f0bb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut Department of Revenue Services, CT Earned Income Tax Credit",
+          "role": "explains",
+          "url": "https://portal.ct.gov/drs/ct---eitc/ct-eitc-information/ct-earned-income-tax-credit",
+          "locator": "Table and note",
+          "quote": "an additional two hundred fifty dollars ($250)",
+          "quote_sha256": "0598ec45503c5d1a44600b3b18f633ba569586101d7c1bb901d44239cfc36624",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 41.5 percent has no source. The statute sets 40 percent for tax years from 2023. Since tax year 2025 a filer with a qualifying child also gets $250, which is not part of the percent."
       },
       "title": "CT EITC TY2025: rateAsFraction",
-      "notes": "notes: Connecticut: 41.5% of federal EITC, fully refundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 40%. Quote: \"As used in this section, \"applicable percentage\" means (1) twenty-three per cent for taxable years commencing prior to January 1, 2021, (2) thirty and one-half per cent for taxable years commencing on or after January 1, 2021, and prior to January 1, 2023, and (3) forty per cent for taxable years co\" (https://cga.ct.gov/Current/pub/chap_229.htm). Value left as loaded until Graham decides."
+      "notes": "A filer with at least one qualifying child also gets an additional $250. Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

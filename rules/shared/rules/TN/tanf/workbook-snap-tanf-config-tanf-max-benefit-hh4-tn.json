@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "TN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 46000,
+      "value": 43800,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 23, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Tennessee DHS, Families First CNS/GIS Increases, effective July 1, 2021",
           "role": "sets",
-          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf"
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf",
+          "locator": "FF Grant row, size 4",
+          "quote": "| AU/HH Size | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | ... | FF Grant | $244 | $343 | $387 | $438 | $471 | $502 | $530 | $582 | $643 | $704 |",
+          "quote_sha256": "da18bb4354f48695e41d7b6a5256ad2ab46262de8ec6522e4e46d075d3aed4ce",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $460 is 5 percent above the published figure and appears in no Tennessee document found. The standard grant for 4 is $438 a month, in effect since July 1, 2021."
       },
       "title": "Tennessee TANF maximum benefit, household of 4",
-      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $438/month standard grant (eff. July 1, 2021). Quote: \"AU/HH Size 1 2 3 4 5 6 7 8 9 10 ... FF Grant $244 $343 $387 $438 $471 $502 $530 $582 $643 $704\" (https://www.tn.gov/content/dam/tn/human-services/documents/Families%20First%20Income%20Standards%20and%20Allotments.pdf). Value left as loaded until Graham decides."
+      "notes": "Standard maximum grant, still the chart on the agency site. Some child-only and disabled or older caretaker cases get the higher differential grant of $538. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

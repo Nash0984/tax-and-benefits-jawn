@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "FPL",
+      "value": "SMI",
       "legal_basis": [
         {
-          "citation": "FL DCF LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624(b)(2); 45 CFR 96.85",
+          "citation": "FL LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/FL_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "4.1 Designate the income eligibility threshold used for the crisis component ... State Median Income 60.00%",
+          "quote_sha256": "8d44cf57026f18139cab54a2839a82aa61060da82c933847d10c94fb2c2d46bc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Florida i | 60 SMI | 60 SMI | 60 SMI | |",
+          "quote_sha256": "ef1a467129e6cc914aa63f797d0a4d72adec69e4b0499d2b9c8a5a3652cd2d57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Florida | 60 SMI | 60 SMI | 60 SMI | | For Cooling and Crisis: 150 FPG for households with 10+ members. |",
+          "quote_sha256": "7025cd66af8007eebbe2a19960113b761d45c21aa459e9488561a90ad0cf0ce9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said the limit is based on the poverty guideline. The Clearinghouse tables for FY 2026 and FY 2027 and the FFY 2027 plan put it at 60 percent of State median income."
       },
       "title": "FL LIHEAP income limit basis",
-      "notes": "notes: Florida LIHEAP uses 150% FPL (federal ceiling approach). Cooling assistance more prominent due to climate. County-level administration through Community Action Agencies.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SMI. Quote: \"| Florida | 60 SMI | 60 SMI | 60 SMI | | For Cooling and Crisis: 150 FPG for households with 10+ members. |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "Florida sets the LIHEAP heating limit at 60 percent of State median income in both FY 2026 and FY 2027. Households of 10 or more use 150 percent of the poverty guideline (FY 2026 Clearinghouse comment). Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

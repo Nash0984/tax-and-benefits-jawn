@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,28 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 100000,
+      "value": 1200000,
       "legal_basis": [
         {
-          "citation": "WAC 388-470-0015",
+          "citation": "WAC 388-470-0005(6)",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005",
+          "locator": "subsection (6)",
+          "quote": "(6) For cash assistance, there is an equity value resource limit of $12,000.",
+          "quote_sha256": "f01b0af5e537ea139320f53a845f4804856ab63eb4ce8701fb206dd36973540b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The cash assistance resource limit is $12,000 in equity value, not $1,000."
       },
-      "title": "TANF asset_limit_cents",
-      "notes": "Source publication: Washington DSHS WorkFirst Policy Manual (dshs.wa.gov) - FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $12,000. Quote: \"(6) For cash assistance, there is an equity value resource limit of $12,000.\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005). Value left as loaded until Graham decides."
+      "title": "TANF asset_limit_cents"
     }
   ],
   "origin": [

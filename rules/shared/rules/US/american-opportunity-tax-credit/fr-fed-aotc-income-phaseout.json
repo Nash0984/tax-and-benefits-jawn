@@ -4,32 +4,38 @@
   "former_ids": [
     "fr_fed_aotc_income_phaseout"
   ],
-  "title": "AOTC Income Phase-out (IRC Sec. 25A(d))",
-  "statement": "AOTC Income Phase-out (IRC Sec. 25A(d))",
+  "title": "AOTC filing status and income limit",
+  "statement": "Checks permitted filing status and the TY2024 AOTC upper MAGI boundary. It does not calculate the credit or decide full AOTC eligibility.",
   "program": "american-opportunity-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "annualMAGI",
-      "unit": "see facts.json"
+      "fact": "annual_magi",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-10"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
           "args": [
             {
-              "fact": "annualMAGI"
+              "fact": "annual_magi"
             },
             9000000
           ]
@@ -45,7 +51,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
@@ -54,8 +59,106 @@
         "at": "2026-12-06",
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
-      "title": "AOTC Income Phase-out (IRC Sec. 25A(d))",
+      "title": "Retired: AOTC Income Phase-out (single-limit inclusive approximation)",
       "notes": "American Opportunity Tax Credit: credit phases out between $80,000-$90,000 MAGI (single) or $160,000-$180,000 (MFJ). Eligible for first 4 years of post-secondary education. Maximum credit $2,500/student (100% x $2k + 25% x $2k). 40% refundable as AOTC refund (up to $1,000/student). TY2024, Rev. Proc. 2024-40. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "effective": {
+        "from": "2026-12-11"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "single"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "married_joint"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "annual_magi"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_joint"
+                      ]
+                    },
+                    18000000,
+                    9000000
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Instructions for Form 8863 (2024), Part I",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-prior/i8863--2024.pdf",
+          "quote": "You cannot claim the credit if your filing status is married filing separately. The credit is not allowed at MAGI of $90,000 or more ($180,000 or more for married filing jointly).",
+          "quote_sha256": "66de74048114a4224bcf34a0e9dafa60f6283cbaa4cbccc32ef82bba95b44ecd"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Verified against IRS Form 8863 (2024) Instructions, Part I (qc_platform tax-rule-corrections.json)",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "This captured predicate is an income-limit check, not a phaseout calculation. The upper boundary is exclusive and married filing separately is excluded. The separate phaseout-range rule remains distinct. The captured source body and hash remain in origin provenance."
+      },
+      "title": "AOTC filing status and income limit",
+      "notes": "This captured predicate is an income-limit check, not a phaseout calculation. The upper boundary is exclusive and married filing separately is excluded. The separate phaseout-range rule remains distinct. The captured source body and hash remain in origin provenance."
     }
   ],
   "origin": [
@@ -69,6 +172,12 @@
       "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
       "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
       "locator": "row 129 (fr_fed_aotc_income_phaseout)"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e8d2220720fe34ebe9dede295f00f7f7dd0f8f01",
+      "path": "research/rules-mining/tax-rule-corrections.json",
+      "locator": "captureId=bccbaac2d4b1264b3a1510b83a7887ca2e51997f01577bb7487cd16bf436bdd6, ruleId=fr_fed_aotc_income_phaseout"
     }
   ]
 }

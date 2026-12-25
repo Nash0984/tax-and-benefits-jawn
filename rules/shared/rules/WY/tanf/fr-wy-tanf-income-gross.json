@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_wy_tanf_income_gross"
   ],
-  "title": "Wyoming TANF - Gross Income Test Against Payment Standard (Wyoming DFS Policy)",
-  "statement": "Wyoming TANF - Gross Income Test Against Payment Standard (Wyoming DFS Policy)",
+  "title": "Wyoming POWER - Income After the Earnings Disregard Below the Maximum Payment (Wyoming DFS rules)",
+  "statement": "Wyoming POWER - Income After the Earnings Disregard Below the Maximum Payment (Wyoming DFS rules)",
   "program": "tanf",
   "jurisdiction": "WY",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,10 +30,10 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
               "fact": "tanfPaymentStandard"
@@ -42,22 +43,55 @@
       },
       "legal_basis": [
         {
-          "citation": "W.S. Sec. 42-2-103; Wyoming DFS TANF Policy Manual; 45 CFR 260.30",
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
           "role": "sets",
-          "url": "https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/"
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "maximum payment test, (B)(V) and (VI)",
+          "quote": "(V) The balance is c ompared against the maximum payment for the number of eligible individuals. (VI) The case shall be eligible when the balance in (V) is less than the maximum payment.",
+          "quote_sha256": "6806c2d36eb0c3b828c693c0f81c3d4cd13d66fd37180c9dad99a268a165393b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
+          "role": "explains",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "maximum payment test, (B)(II)",
+          "quote": "(II) The $600 or $1200 earn ed income disregard is deducted.",
+          "quote_sha256": "a1dae3c376665d725b034351612f38e836b4ce108fb1c47896d3bd7622608307",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wyoming compares income after the $600 or $1,200 earnings disregard, not gross income, and it must be less than the maximum payment, not equal to it."
       },
-      "title": "Wyoming TANF - Gross Income Test Against Payment Standard (Wyoming DFS Policy)",
-      "notes": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=WY). Source: Wyoming DFS TANF Policy Manual. Income limit ~ 36% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income after the $600 ($1,200 married couple) earned income disregard plus unearned and deemed income must be less than (not equal to) the maximum POWER payment.. Quote: \"6. Compare the remaining amount against the maximum benefit level for the number of POWER eligible individuals; and 7. Find the case eligible when the anticipated income is less than the maximum benefit level and proceed with the grant computation.\" (https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/). Value left as loaded until Graham decides."
+      "title": "Wyoming POWER - Income After the Earnings Disregard Below the Maximum Payment (Wyoming DFS rules)",
+      "notes": "countable_income is gross earned income less the $600 disregard ($1,200 for a married couple with a child in common), plus unearned and deemed income. tanfPaymentStandard is the maximum POWER payment for the unit. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "one cent under the maximum payment",
+      "on": "2026-01-15",
+      "facts": {
+        "countable_income": 79999,
+        "tanfPaymentStandard": 80000
+      },
+      "expect": true
+    },
+    {
+      "name": "equal to the maximum payment",
+      "on": "2026-01-15",
+      "facts": {
+        "countable_income": 80000,
+        "tanfPaymentStandard": 80000
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,38 +4,72 @@
   "former_ids": [
     "workbook.state_snap_options.standard_utility_allowance.in"
   ],
-  "title": "Indiana SNAP suaCents",
-  "statement": "Indiana SNAP suaCents",
+  "title": "Indiana SNAP limited utility allowance, monthly",
+  "statement": "Indiana SNAP limited utility allowance, monthly",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 2800,
+      "value": 28300,
       "legal_basis": [
         {
-          "citation": "470 IAC 1-1-1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Indiana",
+          "quote": "Indiana | 486 | 283 | 62 | 62 | 62 | 62 | 62 | 36 | 0",
+          "quote_sha256": "54c2ecbd7d11549b979867ce7bd2d2cf11d93e021b438edc05e9b8a1f97df254",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $28 does not match any published amount for this period."
       },
-      "title": "Indiana SNAP suaCents",
-      "notes": "notes: Indiana uses Broad-Based Cat-El at 130% FPL gross test. FSSA administers SNAP. SUA/HC updated to FY2026 (snapscreener, @2026-07-15); phone not separately published (prior value retained).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BUA/LUA $283/month. Quote: \"Indiana | 486 | 283 | 62 | 62 | 62 | 62 | 62 | 36 | 0\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Indiana SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 29300,
+      "legal_basis": [
+        {
+          "citation": "Indiana FSSA, Program Policy Manual 3020.00.00",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "quote": "HEATING AND COOLING (SUA 1) $486 $504 NON-HEATING AND COOLING (SUA 2) $283 $293 SINGLE UTILITY (SUA 3) $62 $65 TELEPHONE (SUA 4) $36 $38",
+          "quote_sha256": "43ac8119ea736185813c6a55c72a2fd2ff74dbcbaa13f3cc119252322c8b81b4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $28 does not match any published amount for this period."
+      },
+      "title": "Indiana SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts."
     }
   ],
   "origin": [

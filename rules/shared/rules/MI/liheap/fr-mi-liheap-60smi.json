@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_mi_liheap_60smi"
   ],
-  "title": "MI HEAP Income Test - 60% State Median Income (Mich. Admin. Code R400.141)",
-  "statement": "MI HEAP Income Test - 60% State Median Income (Mich. Admin. Code R400.141)",
+  "title": "MI LIHEAP Heating Income Test - 110% of the Federal Poverty Guidelines (MCL 206.527a)",
+  "statement": "MI LIHEAP Heating Income Test - 110% of the Federal Poverty Guidelines (MCL 206.527a)",
   "program": "liheap",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "grossIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "grossIncomeCents"
+                  "fact": "gross_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                60,
+                110,
                 {
-                  "fact": "smiMonthlyCents"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,64 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich. Admin. Code R400.141; MCL Sec. 400.11a; MDHHS HEAP State Plan CY2025; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "MI LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/MI_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 110.00%",
+          "quote_sha256": "a6e8ffd1dff48bf58b1ef4d47e9b158cd37bdeb85f88e221eaaabab7236dc16f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MI LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/MI_Plan_2026.pdf",
+          "locator": "Section 2, item 2.1",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 110.00%",
+          "quote_sha256": "a6e8ffd1dff48bf58b1ef4d47e9b158cd37bdeb85f88e221eaaabab7236dc16f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCL 206.527a(1)(b)",
+          "role": "explains",
+          "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-527a",
+          "locator": "Subsection (1)(b)",
+          "quote": "The amounts in the table in subdivision (a) must be adjusted each year as necessary by the department so that a claimant with total household resources of less than 110% of the federal poverty income standards as",
+          "quote_sha256": "25c5cdc93731ed23cc2fd25020ede16b3dad8e0b2c6dfbccecdb2938acbde256",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 60 percent of State median income. That is Michigan's weatherization limit. Heating is 110 percent of the poverty guideline."
       },
-      "title": "MI HEAP Income Test - 60% State Median Income (Mich. Admin. Code R400.141)",
-      "notes": "Michigan Home Energy Assistance Program (HEAP/LIHEAP): household gross income must not exceed 60% of the CY2025 Michigan State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Michigan has adopted the 60% SMI alternative per Mich. Admin. Code R400.141 and the MDHHS HEAP State Plan CY2025. The Z3 integer cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x grossIncomeCents <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. High heating costs in Michigan drive generous annual benefit caps ($1,400/yr heating). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Heat 110% FPG; crisis 150% FPG; weatherization 60% SMI (FY 2027 State Model Plan). Quote: \"The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... Michigan i | 110 FPG | | 150 FPG | 60 SMI |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "title": "MI LIHEAP Heating Income Test - 110% of the Federal Poverty Guidelines (MCL 206.527a)",
+      "notes": "The heating component, paid through the home heating credit. Income and guideline must cover the same period. Crisis help uses 150 percent (workbook.energy-programs.income-limit-pct.mi). Workbook source file: liheap-ccdf.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at $17,556, 110 percent of $15,960",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 1755600,
+        "federal_poverty_level": 1596000
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 1755601,
+        "federal_poverty_level": 1596000
+      },
+      "expect": false
     }
   ],
   "origin": [

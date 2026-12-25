@@ -9,12 +9,14 @@
   "program": "snap",
   "jurisdiction": "OH",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-10-31"
       },
       "status": "active",
       "value": 130,
@@ -28,7 +30,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
@@ -39,6 +40,44 @@
       },
       "title": "OH SNAP bbce gross income limit pct",
       "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    },
+    {
+      "effective": {
+        "from": "2026-11-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (Ohio Department of Job and Family Services), effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(B)(1)",
+          "quote": "An AG with gross income at or below two hundred per cent of the federal poverty level according to their AG size that is provided a notice and a text message with a link that includes information about Ohio careline services and how to access those services.",
+          "quote_sha256": "17ecf47d075dd85c4e9f17ce907672ac194325bf8b3c172a65f15863a3e5ff83",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (Ohio Department of Job and Family Services), effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(C)",
+          "quote": "(C) What eligibility factors are waived for AGs determined categorically eligible? (1) SNAP one hundred thirty per cent gross income limit; (2) Net income limit; and (3) Resource limit.",
+          "quote_sha256": "0cd9cee262440344540d234ae82bdbff342b74e143cd19b03896c8fef87afee4",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the rule PDF now linked",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill (his go, 2026-12-19)",
+        "at": "2026-12-19",
+        "reason": "Ohio's own rule, 5101:4-2-02 effective 2026-11-01, sets the categorical eligibility gross income line at 200 percent of the federal poverty level (Ohio careline). The USDA chart still lists the older Ohio Benefit Bank program at 130 percent."
+      },
+      "title": "OH SNAP bbce gross income limit pct",
+      "notes": "Gross income line, as a percent of the federal poverty level, for households made categorically eligible under 5101:4-2-02(B)(1) (Ohio careline notice). Paragraph (C) waives the 130 percent gross limit, the net income limit and the resource limit. The USDA Food and Nutrition Administration BBCE chart (updated 2026-11-18) still shows 130 percent for the earlier Ohio Benefit Bank program; Ohio's own rule, effective 2026-11-01, controls from that date."
     }
   ],
   "origin": [

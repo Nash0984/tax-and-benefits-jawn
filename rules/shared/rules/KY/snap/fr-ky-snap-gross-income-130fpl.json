@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_ky_snap_gross_income_130fpl"
   ],
-  "title": "Kentucky SNAP - Gross Income Test (130% FPL; KRS Sec. 205.177)",
-  "statement": "Kentucky SNAP - Gross Income Test (130% FPL; KRS Sec. 205.177)",
+  "title": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
   "program": "snap",
   "jurisdiction": "KY",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,16 +37,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                130,
+                200,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -54,22 +55,25 @@
       },
       "legal_basis": [
         {
-          "citation": "KRS Sec. 205.177; 7 CFR 273.10(e)(1)(i)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Kentucky |All households are eligible (resource guide) |No limit on assets |200%",
+          "quote_sha256": "7600da14a856f16e5f7a3b56cf31b036148f784ee896f8c483bc1a5103fcbb17",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is 200 percent of poverty under broad-based categorical eligibility."
       },
-      "title": "Kentucky SNAP - Gross Income Test (130% FPL; KRS Sec. 205.177)",
-      "notes": "Kentucky SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Kentucky conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without broad-based categorical eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 130 x federalPovertyLevel. Workbook source file: ky.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Kentucky operates BBCE: 200% FPL gross, no asset limit. Quote: \"Kentucky |All households are eligible (resource guide) |No limit on assets |200%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+      "notes": "Workbook source file: ky.rules.ts."
     }
   ],
   "origin": [

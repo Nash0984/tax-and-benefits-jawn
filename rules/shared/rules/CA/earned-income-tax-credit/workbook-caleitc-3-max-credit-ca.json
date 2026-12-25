@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.caleitc.3.max_credit.ca"
   ],
-  "title": "CalEITC TY2025, 3 children: maxCreditCents",
-  "statement": "CalEITC TY2025, 3 children: maxCreditCents",
+  "title": "CalEITC, 3 or more children: maximum credit",
+  "statement": "CalEITC, 3 or more children: maximum credit",
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -21,25 +22,56 @@
       "value": 375600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 5, column maxCreditCents (no citation in the source row)",
+          "citation": "FTB CalEITC eligibility and credit page, 2025 CalEITC credit",
           "role": "sets",
           "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
-          "quote": "| 3 or more | $32,900 | $3,756 | $1,189 | $1,189 | $8,046 |",
-          "quote_sha256": "2bbdc12eace514eeeb7dc78874c4ca61e08aa5fdada31a33185256a2a00c4b97"
+          "locator": "2025 CalEITC credit, CalEITC max credit column",
+          "quote": "**3 or more**$32,900$3,756$1,189$1,189$8,046",
+          "quote_sha256": "6e402c5516204d03be8d1db7318b11c73b0672ea4004e99200f612cff6768243",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 figure is right. Tax year 2026 needs its own figure, $3,878."
       },
-      "title": "CalEITC TY2025, 3 children: maxCreditCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts."
+      "title": "CalEITC, 3 or more children: maximum credit",
+      "notes": "Tax year 2025. Workbook source file: calEitcTable.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 387800,
+      "legal_basis": [
+        {
+          "citation": "FTB CalEITC eligibility and credit page, tax year 2026 table",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "locator": "Tax year 2026 maximum income and credit amounts, CalEITC max credit column",
+          "quote": "| **3 or more** | $34,050 | $3,878 | $1,229 | $1,229 | $8,231 |",
+          "quote_sha256": "a982b836b5f6efe5893f68f061d7429b88c948faf45fa3857e6bd9fc5f49afe7",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 figure is right. Tax year 2026 needs its own figure, $3,878."
+      },
+      "title": "CalEITC, 3 or more children: maximum credit",
+      "notes": "Tax year 2026. Workbook source file: calEitcTable.ts."
     }
   ],
   "origin": [

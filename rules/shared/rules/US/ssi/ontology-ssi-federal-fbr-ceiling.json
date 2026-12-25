@@ -4,26 +4,27 @@
   "former_ids": [
     "ontology.ssi_federal_fbr_ceiling"
   ],
-  "title": "The federal benefit rate (FBR) is the maximum SSI payment: $994/month for an individual and $1,491/month for an eligible couple (2026 rates)",
-  "statement": "The federal benefit rate (FBR) is the maximum SSI payment: $994/month for an individual and $1,491/month for an eligible couple (2026 rates)",
+  "title": "The SSI payment is the federal benefit rate minus countable income, not below zero",
+  "statement": "The SSI payment is the federal benefit rate minus countable income, not below zero",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "countable_income_cents",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "eligible_couple",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ssi_benefit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -55,7 +56,7 @@
                       "args": [
                         141500,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -70,7 +71,7 @@
                       "args": [
                         94300,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -91,7 +92,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -101,7 +101,7 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates)",
-      "notes": "Version for 2024: $943 individual, $1,415 couple. The workbook figures (2024), kept for that year. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $943 individual, $1,415 couple. The workbook figures (2024), kept for that year. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
@@ -131,7 +131,7 @@
                       "args": [
                         145000,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -146,7 +146,7 @@
                       "args": [
                         96700,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -167,7 +167,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -177,11 +176,12 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "The federal benefit rate (FBR) is the maximum SSI payment: $967/month for an individual and $1,450/month for an eligible couple (2025 rates)",
-      "notes": "Version for 2025: $967 individual, $1,450 couple. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2025: $967 individual, $1,450 couple. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -206,7 +206,7 @@
                       "args": [
                         149100,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -221,7 +221,7 @@
                       "args": [
                         99400,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -242,17 +242,99 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
       },
-      "title": "The federal benefit rate (FBR) is the maximum SSI payment: $994/month for an individual and $1,491/month for an eligible couple (2026 rates)",
-      "notes": "Version for 2026: $994 individual, $1,491 couple. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). The federal benefit rate (FBR) is the maximum SSI payment: $943/month for an individual and $1,415/month for an eligible couple (2024 rates). Countable income reduces the FBR dollar-for-dollar below the first-dollar exclusions Decides: ssi_benefit_amount. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $967/$1,450 for 2025; $994/$1,491 for 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "title": "The SSI payment is the federal benefit rate minus countable income, not below zero",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "ssi_benefit"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "eligible_couple"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        154400,
+                        {
+                          "fact": "countable_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        102900,
+                        {
+                          "fact": "countable_income"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
+      },
+      "title": "The SSI payment is the federal benefit rate minus countable income, not below zero",
+      "notes": "2027: $1,029 for an individual and $1,544 for a couple. Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

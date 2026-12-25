@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-liheap-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_liheap_overall_eligible_gate"
+  ],
+  "title": "LIHEAP Overall Eligible Determination Gate (42 U.S.C. § 8624)",
+  "statement": "A household is LIHEAP-eligible when it has energy costs and income at or below the greater of 60% SMI or 150% FPL.",
+  "program": "liheap",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_percent",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_energy_costs",
+      "unit": "bool"
+    },
+    {
+      "fact": "smi_60_percent",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "has_energy_costs"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "smi_60_percent"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_150_percent"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 8624(b)(2); 45 CFR § 96.85",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_liheap_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_liheap_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_income": 300000,
+        "smi_60_percent": 350000,
+        "fpl_150_percent": 280000,
+        "has_energy_costs": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_liheap_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_income": 400000,
+        "smi_60_percent": 350000,
+        "fpl_150_percent": 280000,
+        "has_energy_costs": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_liheap_overall_eligible_gate"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 185,
+      "value": 225,
       "legal_basis": [
         {
-          "citation": "IL IDHS CCDF State Plan FY2024-2025; 89 Ill. Adm. Code Sec. 50.400; 45 CFR 98.20",
+          "citation": "IDHS CCAP Policy Manual 01.02.01, 2025-07-01",
           "role": "sets",
-          "url": "https://www.dhs.state.il.us/Page.aspx?item=178315"
+          "url": "https://www.dhs.state.il.us/page.aspx?item=173299",
+          "locator": "Policy Statement",
+          "quote": "Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).",
+          "quote_sha256": "125aa309575fe75d375cce8311a8bb0b47087784376d186659534c35c3cae6b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS CCAP Policy Manual 01.02.01, 2026-07-01",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/Page.aspx?item=178315",
+          "locator": "Policy Statement",
+          "quote": "Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).",
+          "quote_sha256": "125aa309575fe75d375cce8311a8bb0b47087784376d186659534c35c3cae6b8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 185% of the poverty level, which is only a priority group if funds run short. The limit at application is 225%."
       },
       "title": "IL Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: Illinois CCAP (CCDF) uses 185% FPL. Child Care Resource and Referral Agencies administer locally. @source-cited - verify FY2026 IDHS schedule.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 225 percent. Quote: \"Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).\" (https://www.dhs.state.il.us/Page.aspx?item=178315). Value left as loaded until Graham decides."
+      "notes": "Limit at first application, unchanged on July 1, 2026. The limit at redetermination is 275%. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

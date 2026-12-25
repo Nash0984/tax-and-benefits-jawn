@@ -4,42 +4,43 @@
   "former_ids": [
     "workbook.caleitc.1.phase_in_rate_pct.ca"
   ],
-  "title": "CalEITC TY2025, 1 children: phaseInRate",
-  "statement": "CalEITC TY2025, 1 children: phaseInRate",
+  "title": "CalEITC, 1 child: credit percentage",
+  "statement": "CalEITC, 1 child: credit percentage",
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": 34,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 3, column phaseInRate (no citation in the source row)",
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052(b)(1)",
           "role": "sets",
           "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052",
-          "quote": "In lieu of the table prescribed in Section 32(b)(1) of the Internal Revenue Code, relating to percentages, the credit percentage and the phaseout percentage shall be determined as follows: ... 1 qualifying child | 34% | 34%",
-          "quote_sha256": "64c840a901720d7e04d90bff2c38e1755f45699d159c48c0ad19f13b81a2d36c"
+          "locator": "Subdivision (b)(1) table",
+          "quote": "the credit percentage and the phaseout percentage shall be determined as follows: ... | 1 qualifying child | 34% | 34% |",
+          "quote_sha256": "5f280624d5524a9b59ab92eea20542810634157652fb9d157c06ced662107958",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 34 percent is right, but it is set in the statute with no end date, so it also applies to tax year 2026."
       },
-      "title": "CalEITC TY2025, 1 children: phaseInRate",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts."
+      "title": "CalEITC, 1 child: credit percentage",
+      "notes": "The result is then multiplied by the yearly adjustment factor in the Budget Act. Workbook source file: calEitcTable.ts."
     }
   ],
   "origin": [

@@ -1,0 +1,423 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-cat-and-5-more.nm",
+  "title": "New Mexico: Medicaid and CHIP answer for 6 immigration statuses",
+  "description": "New Mexico answer in MCD for the statuses cat, u, tps, pasy, padj, nim. Any other status takes the federal answer.",
+  "statement": "New Mexico covers lawfully present children under 21 and pregnant people without the five-year wait. Answer: Children under 21 and pregnant people. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: cat (Protection under the Convention Against Torture); u (U visa holder (crime survivor)); tps (Temporary Protected Status (TPS)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+                "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+                "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+                "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              },
+              {
+                "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+                "role": "sets",
+                "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+                "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+                "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+          "quote_sha256": "f99ac4c9e74e139b55219cea2362d74c58342ab639527b4bbddaf5892ea4ab39",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        },
+        {
+          "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+          "quote_sha256": "356857414039d526bd3756282359f02b5a17b83bdc3e9b6aebb8a08d8dab4691",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        },
+        {
+          "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+          "quote_sha256": "e01d81fd3f146ef3b82382a6f7d1eb2c54529913c35b56b0f1f8e0a3d066012e",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        },
+        {
+          "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+          "role": "sets",
+          "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+          "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+          "quote_sha256": "29504a6b7973fb679e5df840df0a70ac45c98dd3131bba7ab3c3c7301530f960",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. 8.200.410.11 NMAC (capture 2025-04-01, last amended 9/1/2024; New Mexico Health Care Authority) exempts lawfully present children under 21 and pregnant individuals, with TPS, pending adjustment and pending asylum named. Flags: TPS, pending adjustment of status, pending asylum or convention against torture with employment authorization, and nonimmigrants are named in the NMAC list. U status is not named; a U visa holder is a nonimmigrant, covered by the nonimmigrant clause only by reading, so treat u as inferred. The site quote for 8.200.410 NMAC differs only in the apostrophe (straight vs curly). Updated 2026-12-20: 8.200.410.11 NMAC was amended effective 10/1/2026. The old intro quote is now in subsection C, and the three other quotes sit under new numbers: C(16)(b), C(16)(g) and C(17). Words of those three are unchanged. Answer S unchanged."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Protection under the Convention Against Torture in New Mexico: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in New Mexico: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

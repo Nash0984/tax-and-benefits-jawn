@@ -10,7 +10,8 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "text",
+  "entity": "household",
+  "unit": "cents",
   "period": "month",
   "versions": [
     {
@@ -19,28 +20,55 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "2026: $1,210; 2027: $1,270; 9 months within a rolling 60-month window",
+      "value": 121000,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2025-19763; 20 CFR 404.1592",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $1,210 exceeds the current amount of $1,160, the monthly earnings threshold is $1,210 for 2026.",
+          "quote_sha256": "b7ead45bb50280446cd1212753b9575f004cb02f145d0c100a508e96f6dd694d"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
+      },
+      "title": "Trial work period earnings threshold (monthly) and length",
+      "notes": "The trial work period is 9 months within a rolling 60-month period. 1592 as commonly applied; the 60-month text was not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; eCFR 404.1592."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 127000,
       "legal_basis": [
         {
           "citation": "FR Doc. 2026-21796; 20 CFR 404.1592",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
-          "quote": "During a trial work period of 9 months in a rolling 60-month period ... In 2027, any month in which earnings exceed $1,270 is considered a month of services ... Because $1,270 exceeds the current amount of $1,210, the monthly earnings threshold is $1,270 for 2027.",
-          "quote_sha256": "8da740e26967fdaba20eefe9780d66456f7582846a99672a4b73fdf72d0e6caa"
+          "quote": "Because $1,270 exceeds the current amount of $1,210, the monthly earnings threshold is $1,270 for 2027.",
+          "quote_sha256": "bfb455db6a70890471b5115293aaae095e60e7922b601d13acac8f0838aa1e60"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: figure and quote read in the Federal Register notice on govinfo.gov",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Trial work period earnings threshold (monthly) and length",
-      "notes": "Rolling-window length is from 404.1592 as commonly applied; the 60-month text was not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; eCFR 404.1592."
+      "notes": "The trial work period is 9 months within a rolling 60-month period. 1592 as commonly applied; the 60-month text was not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; eCFR 404.1592."
     }
   ],
   "origin": [

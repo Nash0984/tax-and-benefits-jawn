@@ -4,11 +4,12 @@
   "former_ids": [
     "drive.parameters_json.medicaid_community_engagement_start_date.ak"
   ],
-  "title": "Start date",
-  "statement": "Start date",
+  "title": "Start date after Alaska's approved good-faith exemption",
+  "statement": "Alaska's federally approved good-faith exemption delays the Medicaid work and community engagement requirement through June 30, 2027; the requirement starts July 1, 2027.",
   "program": "medicaid",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "none",
   "versions": [
@@ -19,6 +20,8 @@
       "status": "active",
       "value": {
         "start_no_later_than": "2027-01-01",
+        "good_faith_exemption_through": "2027-06-30",
+        "requirement_starts": "2027-07-01",
         "exemption_ends_no_later_than": "2028-12-31"
       },
       "legal_basis": [
@@ -28,20 +31,31 @@
           "url": "https://www.ecfr.gov/current/title-42/section-435.559",
           "quote": "...as a condition of eligibility for medical assistance furnished on or after January 1, 2027. ... (c) Duration of exemption. An exemption granted under paragraph (a) of this section shall expire no later than December 31, 2028, and may not be renewed beyond such date.",
           "quote_sha256": "0274614486717490db63d46a4d40d43ac6ae51b4233fb3a4552640d8ca7023d0"
+        },
+        {
+          "citation": "CMS, Approval for Community Engagement Good Faith Effort Exemption for Alaska",
+          "role": "implements",
+          "url": "https://health.alaska.gov/media/nzsplwvy/alaska-medicaid-work-and-community-engagement-good-faith-exemption-approval.pdf",
+          "quote": "As such, CMS is granting a good faith effort exemption for Alaska through June 30, 2027."
+        },
+        {
+          "citation": "Alaska Department of Health, H.R. 1 Medicaid Frequently Asked Questions, Work and Community Engagement update (Dec. 21, 2026)",
+          "role": "explains",
+          "url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+          "quote": "The current federal approval delays the requirements through June 30, 2027. Under this approval, the requirements will begin July 1, 2027."
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Alaska Department of Health FAQ and CMS approval letter reviewed",
+        "verified_at": "2026-12-22"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-22",
+        "reason": "Recorded CMS's approved good-faith exemption and Alaska's July 1, 2027 requirement start separately from the hold-harmless option."
       },
       "title": "Start date",
-      "notes": "Unit in the source: date. Verification status in the source: verified."
+      "notes": "The good-faith exemption delays the requirement itself. It is distinct from the optional hold-harmless rule, which addresses denials and disenrollments."
     }
   ],
   "origin": [

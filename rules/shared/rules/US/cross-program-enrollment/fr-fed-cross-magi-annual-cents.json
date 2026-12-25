@@ -9,12 +9,13 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "year",
   "inputs": [
     {
-      "fact": "magiAnnualCents",
-      "unit": "see facts.json"
+      "fact": "annual_magi",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -28,7 +29,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "magiAnnualCents"
+              "fact": "annual_magi"
             },
             0
           ]
@@ -44,7 +45,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

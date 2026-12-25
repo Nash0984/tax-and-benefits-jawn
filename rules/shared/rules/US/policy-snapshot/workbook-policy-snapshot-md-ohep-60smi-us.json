@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.policy_snapshot.md_ohep_60smi.us"
   ],
-  "title": "MD-OHEP-60SMI: grossMonthlyIncome lte",
-  "statement": "MD-OHEP-60SMI: grossMonthlyIncome lte",
+  "title": "MD-OHEP income test: grossMonthlyIncome lte 200% FPL",
+  "statement": "MD-OHEP income test: grossMonthlyIncome lte 200% FPL",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
@@ -18,24 +19,46 @@
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "grossMonthlyIncome lte",
+      "value": "grossMonthlyIncome lte 200% FPL (60% SMI for MEAP households of 11 or more)",
       "legal_basis": [
         {
-          "citation": "COMAR 07.01.10.07; 42 U.S.C. Sec. 8624",
-          "role": "sets"
+          "citation": "Maryland OHEP, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "Tables",
+          "quote": "EUSP and **MEAP** Guidelines - 200% FPL ... Therefore ME eligibility for households of 11 or more is determim based on 60% State Median Income below.",
+          "quote_sha256": "6c306e03bb1f7da38dd3735bd2fb3cb1bfb838c8e5485c868dc3b9a0689718dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland OHEP, Income Guidelines FY2026",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/Advisory%20Board/Income-Guidelines-FY2026-Updated-7.9.2025.pdf",
+          "locator": "Annual income limits",
+          "quote": "200% FPG Annual Income Limit ... Households of 11+ must be based on 60% of the State Median Income.",
+          "quote_sha256": "8e97e2ac2c89c7fae35feb3ccd866c5a7979a4941f9a101f19c18f0529869692",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland PSC, Electric Universal Service Program 2025 Annual Report, Attachment D",
+          "role": "explains",
+          "url": "https://psc.maryland.gov/wp-content/uploads/2026/08/2025-EUSP-Annual-Report.pdf",
+          "locator": "SFY 2025 income guidelines",
+          "quote": "(based on 200% of the Federal Poverty Level)",
+          "quote_sha256": "a092d477a4d65740992beb6932190512b4a8ecb3acd797634687fe3b5d34b8f9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The row named 60 percent of median income for everyone and gave no amount. Maryland uses 200 percent of poverty; 60 percent of median income applies only to heating help for households of 11 or more."
       },
-      "title": "MD-OHEP-60SMI: grossMonthlyIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 200% FPL for households of 1-10; 60% SMI only for households of 11+. Quote: \"EUSP and MEAP Guidelines - 200% FPL ... MEAP Guidelines for HH of 11+ 60% SMI\" (http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf). Value left as loaded until Graham decides."
+      "title": "MD-OHEP income test: grossMonthlyIncome lte 200% FPL"
     }
   ],
   "origin": [

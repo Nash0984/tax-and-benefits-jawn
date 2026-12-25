@@ -1,0 +1,634 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.emc.status-answer",
+  "title": "Emergency Medicaid: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Emergency Medicaid. No status test. H.R. 1 did not change who qualifies; from October 1, 2026 it lowered the federal share for some adults.",
+  "statement": "No status test. H.R. 1 did not change who qualifies; from October 1, 2026 it lowered the federal share for some adults. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "emergency-medicaid-for-non-qualified-immigrants",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS SHO #26-001",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+          "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "09389ecd218738453ed2e318d153bc4d38337ac3fee79acf175f78f63e44a8a2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396d(b), final paragraph",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396d",
+          "quote": "beginning on October 1, 2026, the Federal medical assistance percentage for payments for care and services described in paragraph (2) of subsection [11] 1396b(v) of this title furnished to an alien described in paragraph (1) of such subsection [11] shall not exceed the Federal medical assistance percentage determined under subsection (b) for such State.",
+          "quote_sha256": "0c0d7833607e6bcea736cb85410c035bc2c434a5ffd8f4970428cc897ff623a6",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.federal-payment-limit-by-immigration-status-effective-date.us. Verification flags: The 1903(v)(2) text requires that the person meets all other state eligibility rules except aid receipt and a transplant limit. Y means no status test, not automatic enrollment. medicaid.gov blocked live fetch of the SHO. Statute used instead. The input says the federal share is lowered for some adults. The statute caps it at the regular rate (no expansion rate). The SHO phrase on which adults was not seen."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

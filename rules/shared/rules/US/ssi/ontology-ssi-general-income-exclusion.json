@@ -10,16 +10,17 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "general_income_exclusion",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "total_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -41,7 +42,7 @@
                 {
                   "fact": "total_income"
                 },
-                20
+                2000
               ]
             }
           ]
@@ -57,17 +58,27 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
       },
       "title": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes",
-      "notes": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes Decides: ssi_general_exclusion_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$20 is excluded from $500",
+      "on": "2026-12-01",
+      "facts": {
+        "total_income": 50000,
+        "general_income_exclusion": 2000
+      },
+      "expect": true
     }
   ],
   "origin": [

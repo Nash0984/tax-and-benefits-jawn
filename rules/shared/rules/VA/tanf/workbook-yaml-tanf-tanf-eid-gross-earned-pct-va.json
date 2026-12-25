@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.tanf_tanf_eid_gross_earned_pct.va"
   ],
-  "title": "TANF tanf_eid_gross_earned_pct",
-  "statement": "TANF tanf_eid_gross_earned_pct",
+  "title": "TANF earned income disregard, percent of earnings left after the standard deduction (Virginia)",
+  "statement": "TANF earned income disregard, percent of earnings left after the standard deduction (Virginia)",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 20,
       "legal_basis": [
         {
-          "citation": "22 VAC 40-295-70; Va. Code Sec. 63.2-614; 45 CFR Sec. 260.30",
+          "citation": "22VAC40-295-50(C)",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+          "url": "https://law.lis.virginia.gov/admincode/title22/agency40/chapter295/section50",
+          "locator": "subsection C",
+          "quote": "When determining initial eligibility, or ongoing eligibility for non-VIEW participants, the following is disregarded from the monthly earned income of the assistance unit: 1. An amount equal to the standard deduction used in the Food Stamp program; and 2. Twenty percent of the remainder.",
+          "quote_sha256": "702f2e805429830dcb91b7fc2ccaaf45df9c77fd1f813ef466a109e19c6d3ab3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 305.3 B",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.3 B",
+          "quote": "deduct 20% of the remaining earned income, including profit produced by self-employment.",
+          "quote_sha256": "89e309d8331448c14f404da115d498fa24a8b6889b681b03ccbdf1a13385b6d9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia takes off 20 percent, not 50 percent, and only from the earnings left after the SNAP standard deduction."
       },
-      "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Virginia VIEW TANF State Plan; WRD 2023 Table II.A.1. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Standard deduction plus 20% of remaining earned income. Quote: \"After applying the disregards in items 1-3, deduct 20% of the remaining earned income, including profit produced by self-employment.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+      "title": "TANF earned income disregard, percent of earnings left after the standard deduction (Virginia)",
+      "notes": "The 20 percent applies to earnings left after the standard deduction, not to gross earnings."
     }
   ],
   "origin": [

@@ -4,26 +4,35 @@
   "former_ids": [
     "ontology.eitc_filing_status"
   ],
-  "title": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
-  "statement": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
+  "title": "The EITC is not available to a married person who files separately unless they meet the separated spouse rule",
+  "statement": "The EITC is not available to a married person who files separately unless they meet the separated spouse rule",
   "program": "tax-credits",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "eitc_filing_status_eligible",
-      "unit": "see facts.json"
-    },
-    {
       "fact": "filing_status",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "married_filing_separately",
-      "unit": "see facts.json"
+      "unit": "code"
+    },
+    {
+      "fact": "lived_with_qualifying_child_over_half_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "lived_apart_or_legally_separated_from_spouse",
+      "unit": "bool"
+    },
+    {
+      "fact": "eitc_filing_status_eligible",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -40,16 +49,32 @@
               "op": "not",
               "args": [
                 {
-                  "op": "not",
+                  "op": "or",
                   "args": [
                     {
-                      "op": "eq",
+                      "op": "not",
                       "args": [
                         {
-                          "fact": "filing_status"
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "filing_status"
+                            },
+                            {
+                              "fact": "married_filing_separately"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "lived_with_qualifying_child_over_half_year"
                         },
                         {
-                          "fact": "married_filing_separately"
+                          "fact": "lived_apart_or_legally_separated_from_spouse"
                         }
                       ]
                     }
@@ -65,22 +90,61 @@
       },
       "legal_basis": [
         {
-          "citation": "26 USC 32(d)",
+          "citation": "26 U.S.C. 32(d)(1)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm"
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
+          "locator": "Subsection (d)(1)",
+          "quote": "In the case of an individual who is married, this section shall apply only if a joint return is filed for the taxable year under section 6013.",
+          "quote_sha256": "bd98aadc99156704d592523e65cb91a7d60596614c1635461cd3dcca3dc01245",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(d)(2)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
+          "locator": "Subsection (d)(2)(B)",
+          "quote": "(ii) resides with a qualifying child of the individual for more than one-half of such taxable year, and (iii) (I) during the last 6 months of such taxable year, does not have the same principal place of abode as the individual’s spouse, or (II) has a decree, instrument, or agreement (other than a decree of divorce) described in section 121(d)(3)(C) with respect to the individual’s spouse and is not a member of the same household with the individual’s spouse by the end of the taxable year.",
+          "quote_sha256": "c9bf8eb5bc954faf7b03b002c0c4a2af3aeca21a04aa65dac55f19e347f40cf5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule left out separated spouses. A married person who files separately can get the credit if a qualifying child lived with them more than half the year and they lived apart from their spouse for the last 6 months, or were legally separated and in another household at year end."
       },
-      "title": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
-      "notes": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly Decides: eitc_filing_status_eligible. Modality: prohibition; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Married filing separately is barred except for a separated spouse who lives with a qualifying child more than half the year and meets the 32(d)(2)(B) separation test (since TY2021). Quote: \"In the case of an individual who is married, this section shall apply only if a joint return is filed ... (B) Special rule for separated spouse An individual shall not be treated as married if such individual - (i) is married ... and does not file a joint return ... (ii) resides with a qualifying ch\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm). Value left as loaded until Graham decides."
+      "title": "The EITC is not available to a married person who files separately unless they meet the separated spouse rule",
+      "notes": "Workbook source file: baseRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "files separately, meets the separated spouse rule, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "filing_status": "married_filing_separately",
+        "married_filing_separately": "married_filing_separately",
+        "lived_with_qualifying_child_over_half_year": true,
+        "lived_apart_or_legally_separated_from_spouse": true,
+        "eitc_filing_status_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "files separately, still living together, marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "filing_status": "married_filing_separately",
+        "married_filing_separately": "married_filing_separately",
+        "lived_with_qualifying_child_over_half_year": true,
+        "lived_apart_or_legally_separated_from_spouse": false,
+        "eitc_filing_status_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

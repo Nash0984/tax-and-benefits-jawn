@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "in.local-income-tax.county-rates",
+  "title": "Indiana County Local Income Tax Rates (TY2025)",
+  "statement": "Indiana County Local Income Tax Rates (TY2025) in percent by locality.",
+  "program": "policy-parameters",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "MARION": 2.02,
+        "LAKE": 1.5,
+        "ALLEN": 1.48,
+        "HAMILTON": 1.2,
+        "HENDRICKS": 1.7,
+        "ST JOSEPH": 1.75,
+        "TIPPECANOE": 1.3,
+        "DELAWARE": 1.5,
+        "VANDERBURGH": 1.2,
+        "MONROE": 1.45
+      },
+      "legal_basis": [
+        {
+          "citation": "IC 6-3.6; Indiana DOR County Tax Rates for Withholding TY2025",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported IN_LOCAL_TAX_RATES_TY2025 (10 localities) from Nash0984/JAWNmono1 seedMarylandTenantParams.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedMarylandTenantParams.ts",
+      "locator": "IN_LOCAL_TAX_RATES_TY2025"
+    }
+  ]
+}

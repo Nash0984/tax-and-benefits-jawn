@@ -4,38 +4,43 @@
   "former_ids": [
     "workbook.policy_snapshot.pa_chip_income_300fpl.us"
   ],
-  "title": "PA-CHIP-INCOME-300FPL: monthlyGrossIncome lte",
-  "statement": "PA-CHIP-INCOME-300FPL: monthlyGrossIncome lte",
+  "title": "PA-CHIP income test: free lte 208% FPIG, low-cost lte 314% FPIG",
+  "statement": "PA-CHIP income test: free lte 208% FPIG, low-cost lte 314% FPIG",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2015-01-01"
+        "from": "2024-06-25"
       },
       "status": "active",
-      "value": "monthlyGrossIncome lte",
+      "value": "familyIncome lte 208% FPIG for free CHIP; lte 314% FPIG for low-cost CHIP; over 314% FPIG for full-cost CHIP",
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 168; 42 U.S.C. Sec. 1397aa; 42 CFR Sec. 457.310",
-          "role": "sets"
+          "citation": "Pennsylvania DHS, Medical Assistance Eligibility Handbook Sec. 309.5",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/309_Health_Care_Services_Benefits_for_Children/309_6_Children_s_Health_Insurance_Program_CHIP.htm",
+          "locator": "Section 309.5, updated March 4, 2025, replacing June 25, 2024",
+          "quote": "Free CHIP is available to children up to age 19 whose family income is 208% or less of the Federal Poverty Income Guidelines (FPIG). Low-cost CHIP is available to children up to age 19 whose family income is 208% to 314% of the FPIG. Full-cost CHIP is available for families with income over 314% FPIG.",
+          "quote_sha256": "8205e2b45616f61d10dba73c5c5124f916e3c067045b3b09f09d6a869d08ac0d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania has no 300 percent limit. CHIP is free up to 208 percent of poverty, low-cost up to 314 percent and full-cost above that. No source was found for 2015, so the version starts with the oldest date the handbook page shows."
       },
-      "title": "PA-CHIP-INCOME-300FPL: monthlyGrossIncome lte",
-      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: Free CHIP up to 208% FPL; low-cost CHIP up to 314% FPL; full-cost above 314%. Quote: \"Free CHIP is available to children up to age 19 whose family income is 208% or less of the Federal Poverty Income Guidelines (FPIG). Low-cost CHIP is available to children up to age 19 whose family income is 208% to 314% of the FPIG. Full-cost CHIP is available for families with income over 314% FPI\" (http://services.dpw.state.pa.us/oimpolicymanuals/ma/309_Health_Care_Services_Benefits_for_Children/309_6_Children_s_Health_Insurance_Program_CHIP.htm). Value left as loaded until Graham decides."
+      "title": "PA-CHIP income test: free lte 208% FPIG, low-cost lte 314% FPIG"
     }
   ],
   "origin": [

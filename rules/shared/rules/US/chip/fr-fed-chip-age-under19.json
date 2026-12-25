@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-chip-age-under19",
+  "former_ids": [
+    "fr_fed_chip_age_under19"
+  ],
+  "title": "CHIP Age Requirement — Child Under Age 19",
+  "statement": "CHIP covers households with at least one targeted low-income child under age 19.",
+  "program": "chip",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder19",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "childrenUnder19"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1397jj(b)(1); 42 CFR 457.310(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.310"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing CHIP age axiom fr_fed_chip_age_under19 from Nash0984/JAWNmono1 engine/z3/chipRules.ts."
+      },
+      "title": "CHIP Age Requirement — Child Under Age 19"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household with one child under 19 passes",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder19": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Household with zero children under 19 fails",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder19": 0
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/chipRules.ts",
+      "locator": "CHIP_AGE_RULE, id fr_fed_chip_age_under19"
+    }
+  ]
+}

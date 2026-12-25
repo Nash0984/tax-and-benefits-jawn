@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid-magi-social-security-addition",
+  "title": "Medicaid and CHIP MAGI: Social Security added back",
+  "description": "annual cents. addition = 12 x monthly benefits - taxable part. Total MAGI-based income from benefits is the full 12 x monthly benefits.",
+  "statement": "The part of a year's Social Security benefits that is not taxable and is therefore added to adjusted gross income to reach modified adjusted gross income. MAGI-based income for Medicaid and CHIP uses the same methods (42 CFR 435.603(e)). The taxable part is already in adjusted gross income and comes from social-security-taxable-benefits. A tax dependent who is not expected to be required to file has no income in the household's MAGI (42 CFR 435.603(d)(2)(ii)); the roster leaves such a person's benefits out.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "medicaid_household",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "social_security_monthly_benefit",
+      "unit": "cents"
+    },
+    {
+      "fact": "agi_before_social_security",
+      "unit": "cents"
+    },
+    {
+      "fact": "tax_exempt_interest",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                12,
+                {
+                  "fact": "social_security_monthly_benefit"
+                }
+              ]
+            },
+            {
+              "ref": "social-security-taxable-benefits"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 CFR 1.36B-1(e)(2)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-26/section-1.36B-1",
+          "locator": "(e)(2)(iii)",
+          "quote": "( iii ) Social security benefits (within the meaning of section 86(d)) not included in gross income under section 86.",
+          "quote_sha256": "381f2b32c2451513ec118aac27db1fb016e11a5c9a84c786d2190458db58a63a"
+        },
+        {
+          "citation": "42 CFR 435.603(e)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "(e)",
+          "quote": "( e ) MAGI-based income. For the purposes of this section, MAGI-based income means income calculated using the same financial methodologies used to determine modified adjusted gross income as defined in section 36B(d)(2)(B) of the Code, with the following exceptions—",
+          "quote_sha256": "bf787d42bb317523680f730a063d68c3922eb819223fce08690d222a34932a7c"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Benefits $1,500 a month, $24,000 other income, head of household: $4,000 taxable, $14,000 added back",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 150000,
+        "agi_before_social_security": 2400000,
+        "tax_exempt_interest": 0,
+        "filing_status": "head_of_household"
+      },
+      "expect": 1400000
+    },
+    {
+      "name": "Benefits $1,000 a month, no other income, single: none taxable, all $12,000 added back",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 100000,
+        "agi_before_social_security": 0,
+        "tax_exempt_interest": 0,
+        "filing_status": "single"
+      },
+      "expect": 1200000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/medicaid/medicaid-magi-social-security-addition.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

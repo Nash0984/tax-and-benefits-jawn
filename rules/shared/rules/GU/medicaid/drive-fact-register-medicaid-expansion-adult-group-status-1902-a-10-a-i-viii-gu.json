@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "GU",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "to": "2027-09-30"
       },
       "status": "active",
-      "value": "Not an expansion jurisdiction (territory without the adult group)",
+      "value": "Expanded; effective January 1, 2014",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396a(a)(10)(A)(i)(VIII)",
+          "citation": "CMS, Medicaid & CHIP in Guam",
           "role": "sets",
-          "url": "https://data.medicaid.gov/api/1/datastore/query/6c114b2c-cb83-559b-832f-4d8b06d6c1b9/0/download?conditions%5B0%5D%5Bproperty%5D=enrollment_year&conditions%5B0%5D%5Bvalue%5D=2025&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=enrollment_month&conditions%5B1%5D%5Bvalue%5D=1&conditions%5B1%5D%5Boperator%5D=%3D&format=csv"
+          "url": "https://www.medicaid.gov/state-overviews/guam.html",
+          "locator": "Medicaid Overview",
+          "quote": "Guam elected to expand Medicaid to the Adult Group effective January 1, 2014.",
+          "quote_sha256": "de2160151e661aa2464dc518331a30f48e713f684587e8c880e6d8d59c0f6bc1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said Guam has no adult group. CMS says Guam elected to cover the adult group from January 1, 2014."
       },
       "title": "Medicaid expansion adult group status (1902(a)(10)(A)(i)(VIII))",
-      "notes": "Dataset reports no new adult group enrollment for this territory; CMS has not published an expansion date. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: data.medicaid.gov, Medicaid Enrollment - New Adult Group (updated February 5, 2026). Proof task, 2026-12-06: the source differs. Source: CMS-64 New Adult Group data report 4,682 Guam VIII Group enrollees (Jan 2025). Quote: \"\"Guam \",36286,4682.0,,4682.0,2026,2,2025,1,\" (https://data.medicaid.gov/api/1/datastore/query/6c114b2c-cb83-559b-832f-4d8b06d6c1b9/0/download?conditions%5B0%5D%5Bproperty%5D=enrollment_year&conditions%5B0%5D%5Bvalue%5D=2025&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=enrollment_month&conditions%5B1%5D%5Bvalue%5D=1&conditions%5B1%5D%5Boperator%5D=%3D&format=csv). Value left as loaded until Graham decides."
+      "notes": "MACPAC reported in 2021 that Guam applies its own poverty level to this group. The community engagement rules in 42 CFR 435.550 to 435.563 do not apply to the territories."
     }
   ],
   "origin": [

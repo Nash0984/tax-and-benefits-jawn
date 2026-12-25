@@ -9,14 +9,16 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 0,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York has no bracket at 25 percent. 18 NYCRR Part 415 exempts \"a family with income at or below 100 percent of the State income standard\", which is the poverty line, and charges others one percent of income above it. The bracket is invented, like the 50, 75 and 85 brackets retired today. No rule in the repository holds this formula."
       },
       "title": "CCDF copay rate for income up to 25%",
-      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Each family receiving child care assistance must contribute ... with the following exceptions: ... a family with income at or below 100 percent of the State income standard\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"Each family receiving child care assistance must contribute ... with the following exceptions: ... a family with income at or below 100 percent of the State income standard\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Retired 2026-12-25: New York has no bracket at 25 percent. 18 NYCRR Part 415 exempts \"a family with income at or below 100 percent of the State income standard\", which is the poverty line, and charges others one percent of income above it. The bracket is invented, like the 50, 75 and 85 brackets retired today. No rule in the repository holds this formula."
     }
   ],
   "origin": [

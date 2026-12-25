@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.ri_tanf_income_gross"
   ],
-  "title": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size per RI 218 RICR (~115% FPL - among most generous nationally).",
-  "statement": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size per RI 218 RICR (~115% FPL - among most generous nationally).",
+  "title": "Rhode Island Works net monthly income must be below the cash assistance payment standard for the household size (218-RICR-20-00-2.15.5).",
+  "statement": "Rhode Island Works net monthly income must be below the cash assistance payment standard for the household size (218-RICR-20-00-2.15.5).",
   "program": "tanf",
   "jurisdiction": "RI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_ri_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,10 +40,10 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
                       "fact": "tanfPaymentStandard"
@@ -59,21 +60,66 @@
       },
       "legal_basis": [
         {
-          "citation": "RI 218 RICR; R.I. Gen. Laws Sec. 40-5.2-12; 45 CFR 260.30",
-          "role": "sets"
+          "citation": "218-RICR-20-00-2, section 2.15.5",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12196/download?language=en",
+          "locator": "2.15.5, Income Disregards, paragraphs A and B",
+          "quote": "For applicants and recipients, net adjusted income equals the total of any unearned income plus any amount remaining from earned income after deducting the earned income disregards and any allowable dependent care disregards.\nB. This amount must be less than the appropriate cash assistance standard in order for financial eligibility to exist.",
+          "quote_sha256": "dc73026a6659d40778ec5b43134abe25c2df7c13ccf87dc3c9132fa4014d606b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10(g)(2)",
+          "role": "explains",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "Subsection (g)(2)",
+          "quote": "income in any month shall not include the first five hundred and twenty-five dollars ($525) of gross earnings plus fifty percent (50%) of the gross earnings of the family in excess of five hundred and twenty-five dollars ($525) earned during the month.",
+          "quote_sha256": "b7b4bfb89558147624150d99efcf0e30882cfc5f492dbb29fcfcaf76e8ff1dcc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-11(e)",
+          "role": "explains",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm",
+          "locator": "Subsection (e)",
+          "quote": "five hundred ten dollars ($510) (four hundred forty-five dollars ($445) for a family residing in subsidized housing) for the first person; one hundred ninety-one dollars ($191) for the second person; one hundred sixty-four dollars ($164) for the third person; and one hundred twenty-five dollars ($125) for each additional person.",
+          "quote_sha256": "f715aa902d2250c7c280a9af42a7c6343593d9edf5b19380c1b795149cf5f5b3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Rhode Island compares net income, not gross income, with the payment standard. The first $525 of earnings and half of the rest are left out. The 115 percent of poverty in the title of the paired record is not in the law."
       },
-      "title": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size per RI 218 RICR (~115% FPL - among most generous nationally).",
-      "notes": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size per RI 218 RICR (~115% FPL - among most generous nationally). Decides: tanf_ri_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Earned income after a $525 plus one-half disregard is compared to the payment standard ($865 for 3), giving an approximate gross earned limit of $2,257 for 3 (about 100% FPL); unearned income must be below the payment amount. Quote: \"Family Size Monthly Benefit Approx. Earned Income Limit/Month ... 3 $865 $2,257 ... Parents are allowed to keep the first $525 of earnings per month without receiving less cash assistance from the state. After the first $525 in earnings, the cash benefit is reduced $1 for every $2 earned.\" (http://dhs.ri.gov/programs-and-services/ri-works-program/eligibility-how-apply). Value left as loaded until Graham decides."
+      "title": "Rhode Island Works net monthly income must be below the cash assistance payment standard for the household size (218-RICR-20-00-2.15.5).",
+      "notes": "countable_income is unearned income plus earnings after the first $525 and half of the rest. tanfPaymentStandard is $865 a month for three ($800 in subsidized housing). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Below the standard must be income eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 86499,
+        "tanfPaymentStandard": 86500,
+        "tanf_ri_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Equal to the standard does not have to be",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 86500,
+        "tanfPaymentStandard": 86500,
+        "tanf_ri_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

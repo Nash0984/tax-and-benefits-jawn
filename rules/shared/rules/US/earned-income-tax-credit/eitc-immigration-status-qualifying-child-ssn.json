@@ -1,0 +1,123 @@
+{
+  "format": "rule-record/1",
+  "id": "eitc.immigration-status.qualifying-child-ssn",
+  "title": "Earned income tax credit: a qualifying child needs a Social Security number on the return",
+  "description": "A qualifying child counts for the earned income tax credit only if the return shows the child's name, age and a qualifying Social Security number.",
+  "statement": "A qualifying child is not taken into account for the earned income tax credit unless the taxpayer includes the name, age and Social Security number of the child on the return, and the number must have been issued by the Social Security Administration on or before the due date and not for non-work purposes.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_child_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool"
+    },
+    {
+      "fact": "qualifying_child_name_and_age_on_return",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2021-01-01"
+      },
+      "status": "draft",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "qualifying_child_name_and_age_on_return"
+            },
+            {
+              "fact": "qualifying_child_has_ssn_meeting_section_32_m_on_return"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 32(c)(3)(D)(i)",
+          "locator": "26 U.S.C. 32(c)(3)(D)(i)",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "role": "sets",
+          "quote": "A qualifying child shall not be taken into account under subsection (b) unless the taxpayer includes the name, age, and TIN of the qualifying child on the return of tax for the taxable year.",
+          "quote_sha256": "42a202dcfa6dd0aff2e4958f6c56a2aa562faf82d03cfa42536b4a13f4fcc703",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "cf1527957cf0c430fbfb282556032d3f499d7e3a2b61411effae1d9d7b446e4a"
+        },
+        {
+          "citation": "26 U.S.C. 32(m)",
+          "locator": "26 U.S.C. 32(m)",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "role": "sets",
+          "quote": "Solely for purposes of subsections (c)(1)(E) and (c)(3)(D), a taxpayer identification number means a social security number issued to an individual by the Social Security Administration (other than a social security number issued pursuant to clause (II) (or that portion of clause (III) that relates to clause (II)) of section 205(c)(2)(B)(i) of the Social Security Act) on or before the due date for filing the return for the taxable year.",
+          "quote_sha256": "565ebd974883c85adacde350051ce6639ce74d3cd6ac4ba3e4bce3c1f92cdda2",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "cf1527957cf0c430fbfb282556032d3f499d7e3a2b61411effae1d9d7b446e4a"
+        },
+        {
+          "citation": "Pub. L. 117-2 sec. 9623(c)",
+          "locator": "Effective Date of 2021 Amendment note, section 9623(c)",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "role": "changes",
+          "quote": "The amendments made by this section [amending this section] shall apply to taxable years beginning after December 31, 2020.",
+          "quote_sha256": "1b4ce3850af2b66ec6c0a43d95449f28f328092ab34a10970cde26c933e7129c",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "cf1527957cf0c430fbfb282556032d3f499d7e3a2b61411effae1d9d7b446e4a",
+          "role_note": "Applies to taxable years beginning after December 31, 2020. It sets the start of this version, which uses the same start date as the filer rule so the two rules describe the same text."
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
+        "verified_at": "2026-12-11"
+      },
+      "change": {
+        "by": "Claude Sonnet 5.5 (AI draft)",
+        "at": "2026-12-11",
+        "reason": "Federal immigration-status rule for the earned income tax credit, from the Applied Policy Systems benefits-by-immigration-status crosswalk (program eitc), drafted from the official text of 26 U.S.C. 32.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
+        }
+      },
+      "notes": "A qualifying child counts toward the credit only if the return shows the child's name, age and taxpayer identification number, and for this purpose the number must be a Social Security number issued on or before the return due date that is not one issued for non-work reasons. The start date matches the filer rule; the text of paragraph (3)(D)(i) and subsection (m) was unchanged on that date, and earlier wording is not recorded in this version. Text read from uscode.house.gov, current through Public Law 119-154 (2026-12-02)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "child with name, age and qualifying SSN",
+      "on": "2026-12-11",
+      "facts": {
+        "qualifying_child_has_ssn_meeting_section_32_m_on_return": true,
+        "qualifying_child_name_and_age_on_return": true
+      },
+      "expect": true
+    },
+    {
+      "name": "child without a qualifying SSN",
+      "on": "2026-12-11",
+      "facts": {
+        "qualifying_child_has_ssn_meeting_section_32_m_on_return": false,
+        "qualifying_child_name_and_age_on_return": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/apsllccode",
+      "commit": "131992c",
+      "path": "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/crosswalk.json",
+      "locator": "program eitc"
+    }
+  ]
+}

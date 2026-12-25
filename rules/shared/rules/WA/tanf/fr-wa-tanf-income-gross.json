@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_wa_tanf_income_gross"
   ],
-  "title": "Washington WorkFirst - Gross Income Test Against Payment Standard (WAC 388-478-0020)",
-  "statement": "Washington WorkFirst - Gross Income Test Against Payment Standard (WAC 388-478-0020)",
+  "title": "Washington WorkFirst - Gross Earned Income Below the Maximum for Family Size (WAC 388-478-0035)",
+  "statement": "Washington WorkFirst - Gross Earned Income Below the Maximum for Family Size (WAC 388-478-0035)",
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,35 +30,292 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    140000
+                  ]
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    164000
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    3
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    191200
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    4
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    216600
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    5
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    241800
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    6
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    268000
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    7
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    301600
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    8
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    328400
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    9
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    355800
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    10
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    382400
+                  ]
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "WAC 388-478-0020; RCW 74.08A.010; 45 CFR 260.30",
+          "citation": "WAC 388-478-0035",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035",
+          "locator": "WAC 388-478-0035",
+          "quote": "To be eligible for temporary assistance for needy families (TANF), state family assistance (SFA), refugee cash assistance (RCA), or pregnant women assistance (PWA), a family's gross earned income must be below the following levels, which includes the $500 family earnings deduction:",
+          "quote_sha256": "4015398a06e1e206c45a866d3cb9373447ee46e6161eb200861c34cab877018a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-478-0035, table",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035",
+          "locator": "table",
+          "quote": "| 1 | $1,400 |  | 6 | $2,680 |  | ... | 2 | 1,640 |  | 7 | 3,016 |  | ... | 3 | 1,912 |  | 8 | 3,284 |  | ... | 4 | 2,166 |  | 9 | 3,558 |  | ... | 5 | 2,418 |  | 10 or more | 3,824 |  |",
+          "quote_sha256": "c8a4343c1e8805c1e9d6583513dfe6374bd2167a9744a41ed755ae874af859f8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test is on gross earned income only, against its own table ($1,912 a month for three), not against the payment standard ($706 for three). Income must be below the figure."
       },
-      "title": "Washington WorkFirst - Gross Income Test Against Payment Standard (WAC 388-478-0020)",
-      "notes": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=WA). Source: WAC 388-478-0020 (WSR 23-23-054, eff. 1/1/2024). Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross earned income is tested against the WAC 388-478-0035 table ($1,912 for 3, includes $500 family earnings deduction), not the payment standard ($706 for 3, WAC 388-478-0020).. Quote: \"To be eligible for temporary assistance for needy families (TANF), state family assistance (SFA), refugee cash assistance (RCA), or pregnant women assistance (PWA), a family's gross earned income must be below the following levels, which includes the $500 family earnings deduction:\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035). Value left as loaded until Graham decides."
+      "title": "Washington WorkFirst - Gross Earned Income Below the Maximum for Family Size (WAC 388-478-0035)",
+      "notes": "The table took effect August 1, 2024 (WSR 24-11-019). Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "family of three one cent below the limit",
+      "on": "2026-01-15",
+      "facts": {
+        "household_size": 3,
+        "tanf_monthly_gross_earned_income": 191199
+      },
+      "expect": true
+    },
+    {
+      "name": "family of three at the limit",
+      "on": "2026-01-15",
+      "facts": {
+        "household_size": 3,
+        "tanf_monthly_gross_earned_income": 191200
+      },
+      "expect": false
     }
   ],
   "origin": [

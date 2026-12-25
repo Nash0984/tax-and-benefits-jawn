@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "FPL",
+      "value": "SMI",
       "legal_basis": [
         {
-          "citation": "FL FDOE CCDF State Plan FY2024-2025; Fla. Stat. Sec. 1002.87; 45 CFR 98.20",
+          "citation": "Fla. Stat. Sec. 1002.81(6)",
           "role": "sets",
-          "url": "https://www.fldoe.org/schools/early-learning/parents/school-readiness.stml"
+          "url": "https://m.flsenate.gov/Statutes/1002.81",
+          "locator": "subsection (6)",
+          "quote": "“Economically disadvantaged” means having a family income that does not exceed 55 percent of the state median income",
+          "quote_sha256": "0bfa36839c957d969fa05c5e774bd595f1418b32e1dbfdcb95f0fc895e32d8ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ch. 2025-110, Sec. 22, Laws of Florida",
+          "role": "explains",
+          "url": "https://laws.flrules.org/files/Ch_2025-110.pdf",
+          "locator": "Section 22",
+          "quote": "Effective October 1, 2025, subsections (6) and (13) of section 1002.81, Florida Statutes, are amended",
+          "quote_sha256": "cdfdfb1d4dd1fe92de92912d565895366f66eb513f61b4691fe67c45c7a7f827",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida Department of Education, School Readiness",
+          "role": "explains",
+          "url": "https://www.fldoe.org/schools/early-learning/parents/school-readiness.stml",
+          "locator": "Who is Eligible for SR?",
+          "quote": "Gross income must be at or below 55 percent of state median income for family size.",
+          "quote_sha256": "26f09ae3d4f65497e672a580ab08e612db65e6b2a85b8bdad323c9a723212143",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule kept the old test of 150% of the poverty level. Chapter 2025-110 changed it to 55% of state median income on October 1, 2025, the day this version starts."
       },
       "title": "FL Child care assistance (CCDF) income limit basis",
-      "notes": "notes: Florida School Readiness CCDF uses 150% FPL. Early learning coalitions administer locally. @source-cited - verify FY2026 FDOE schedule.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SMI. Quote: \"Gross income must be at or below 55 percent of state median income for family size.\" (https://www.fldoe.org/schools/early-learning/parents/school-readiness.stml). Value left as loaded until Graham decides."
+      "notes": "Limit to enter School Readiness. It replaced 150% of the poverty level on October 1, 2025. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

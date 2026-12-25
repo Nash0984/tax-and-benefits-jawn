@@ -10,12 +10,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "rental_mgmt_hours_per_week",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,7 +33,7 @@
               "fact": "rental_mgmt_hours_per_week"
             },
             {
-              "ref": "snap.income.rental_active_mgmt_hours"
+              "ref": "snap.income.rental-active-mgmt-hours"
             }
           ]
         }
@@ -58,7 +59,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

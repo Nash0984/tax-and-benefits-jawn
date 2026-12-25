@@ -9,33 +9,69 @@
   "program": "snap",
   "jurisdiction": "OH",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 5000,
+      "value": 4600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 14, column phoneAllowance (no citation in the source row)",
+          "citation": "Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 105, October 1, 2025, Mass Change",
           "role": "sets",
-          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2025/FACT_105_-_October_1_2025_Mass_Change.pdf"
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2025/FACT_105_-_October_1_2025_Mass_Change.pdf",
+          "locator": "Single Telephone Allowance",
+          "quote": "Standard Utility Allowance $766 Limited Utility Allowance $479 Single Standard Utility Allowance $108 Single Telephone Allowance $46",
+          "quote_sha256": "6912e4ca8aa464839be27a5c21ef5a0fe2899a408655e8f2640213d4af86a604",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the transmittal PDF linked (pdftotext)",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "The value was 50 dollars and conflicted with the Ohio transmittal; corrected to 46 dollars. The version now ends September 30, 2026, when Transmittal No. 112 applies."
       },
       "title": "Ohio telephone allowance",
-      "notes": "Ohio uses Broad-Based Cat-El at 200% FPL. JFS administers SNAP. OH TANF (Ohio Works First) payment standard per OAC Sec. 5101:1-23-20. FY2026 amounts pending ODJFS regulatory verification. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $46/month. Quote: \"Standard Utility Allowance $766 Limited Utility Allowance $479 Single Standard Utility Allowance $108 Single Telephone Allowance $46\" (https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2025/FACT_105_-_October_1_2025_Mass_Change.pdf). Value left as loaded until Graham decides."
+      "notes": "This rule's title names the telephone allowance, which is the single telephone allowance. Ohio Food Assistance Change Transmittal No. 105 gives $46 a month effective October 1, 2025, so the value changed from 5000 to 4600 cents (it had been left as loaded while Graham decided). The Ohio Department of Job and Family Services prints each figure under its name; the quote joins those lines. Imported from the JAWN workbook (Jurisdiction SNAP TANF Config, row 14); the source row gives no start date, so version 1 starts October 1, 2025, the FY2026 start date the workbook uses for its dated rows."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 4800,
+      "legal_basis": [
+        {
+          "citation": "Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change (August 31, 2026)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf",
+          "locator": "Single Telephone Allowance",
+          "quote": "Standard Utility Allowance $793 Limited Utility Allowance $496 Single Standard Utility Allowance $112 Single Telephone Allowance $48",
+          "quote_sha256": "277fcade2e3731e22765c7f766e21fd32fe6f0dc1a9a40fc2a98c3ecb4b89176",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the transmittal PDF linked (pdftotext)",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Adds Ohio's figure for federal fiscal year 2027 from its October 1, 2026 transmittal, as rules snap.state.*.oh already hold it."
+      },
+      "title": "Ohio telephone allowance",
+      "notes": "Ohio Food Assistance Change Transmittal No. 112 gives $48 a month for the telephone allowance, which is the single telephone allowance effective October 1, 2026. The end date is the end of the federal fiscal year, when the next transmittal applies. Rules snap.state.hcsua.oh, snap.state.sua.oh and snap.state.phone-allowance.oh hold the same figures."
     }
   ],
   "origin": [

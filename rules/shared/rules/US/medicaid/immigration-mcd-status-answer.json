@@ -1,0 +1,1018 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer",
+  "title": "Medicaid and CHIP: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Medicaid and CHIP. Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order.",
+  "statement": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+                "quote_sha256": "6d5bb397df9966ad15b9904b568b12136463b9c412d715ad839c28e643f213e4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [8 U.S.C. 1157].",
+                "quote_sha256": "fca234d97d58f22a752f31604bafa91a866b24f45f6f07a244b15fa2799e145c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1255a(h)(1), (3)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+                "quote": "are only eligible for such assistance with respect to— (I) emergency services (as defined for purposes of section 1916(a)(2)(D) of the Social Security Act [42 U.S.C. 1396o(a)(2)(D)]), and (II) services described in section 1916(a)(2)(B) of such Act (relating to service for pregnant women).",
+                "quote_sha256": "9cf467b63deedee39f36562bca3d0a654d4e457c8f40b5c1dc519db119bce816",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "A refugee who is admitted to the U.S. under section 207 of INA. (8 U.S.C. § 1641(b)(3)) YES NO YES YES",
+                "quote_sha256": "56343e7928f8e08c5f323860b611c4ee1abf14af3c5273ba0031a191349ced09",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "An individual who is granted asylum under section 208 of the INA. (8 U.S.C. § 1641(b)(2)) YES NO YES YES",
+                "quote_sha256": "c68e16ec80140b1709aeac26ce1546ede5268a999773aed5112c008c3df09a0a",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "An individual who is paroled into the U.S. under section 212(d)(5) of INA for a period of at least one year. (8 U.S.C. § 1641(b)(4)) YES NO YES YES",
+                "quote_sha256": "da60a64783225d5b0aea1bb370e5c515dc65cd1bd52a6a6d80e37c96edf07d62",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980.",
+                "quote_sha256": "edc263a1c21934857397d703eb7fc67cc7e2502388a5498f9357c120b554aa93",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+                "quote_sha256": "ac46722b1982a88f9f4afe4f78044f0fba43402341ff5ef3a401dbd311f0eba3",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Noncitizens granted nonimmigrant status as a victim of trafficking (VoT) or who have a pending application that sets forth a prima facie case for eligibility for such immigration status 8 U.S.C. § 1101(a)(15)(T)(i), 22 U.S.C. § 7105(b)(1)(A). (8 U.S.C. § 1641(c)(4)) YES NO YES YES",
+                "quote_sha256": "8e4c6a704ddb0a2ee734fe778e1f451f42d1643673bb68c5817036c5660e55a8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+                "quote_sha256": "6d5bb397df9966ad15b9904b568b12136463b9c412d715ad839c28e643f213e4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Pub. L. 110-181, sec. 1244(g), 8 U.S.C. 1157 note",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1157",
+                "quote": "Iraqi aliens granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+                "quote_sha256": "8a94666cd500fc4d711583988a98b449c6f5163379f73ac760f21a9180495c13",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+                "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "8 U.S.C. 1613(b)(1)(A)",
+                "role": "explains",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "(A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ].",
+                "quote_sha256": "caf78bebeaea99b3b8a9870cb0cf9cdaf7fe1d7008f66e9522f3f544cd76a339",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Refugees are outside the five-year limit of 1613(a); the two special immigrant statutes give special immigrants refugee treatment in entitlement programs"
+              },
+              {
+                "citation": "42 U.S.C. 1396b(v)(5)(B)(ii)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country;",
+                "quote_sha256": "cb5a3239ebbbcbaf2321ba8bb7a45efaba099a83f068aa399314304f4426f2dd",
+                "retrieved_at": "2026-12-20",
+                "role_note": "From 2026-10-01 federal payment covers a lawful permanent resident, which a special immigrant admitted on an immigrant visa is"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "States must continue to apply relevant eligibility rules in 8 U.S.C. §§ 1613 (for Medicaid and CHIP) and 1612 (for Medicaid, only) to those qualified noncitizens who are also FFP-eligible noncitizens.",
+                "quote_sha256": "917c18ff8d6f415b8fb31f8521aad2b5b59efe38db24da4fb6d20e2e163521de",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 7; the letter does not name special immigrants"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Therefore, on and after October 1, 2026, states must continue to apply the five-year waiting period to LPRs in accordance with 8 U.S.C. § 1613(a), unless an exception provided in 8 U.S.C. §§ 1613(b) or (d)(1) applies",
+                "quote_sha256": "4df3bac1761d311bfe49f60f0032952e68ea836d33060f62e374efdad5053319",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 7"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Section 2502 of the Extending Government Funding and Delivering Emergency Assistance Act (P.L. 117-43 as amended, enacted Sept. 30, 2021); as amended by Section 1501 of Title V of Division M of the Consolidated Appropriations Act (CAA), 2023, (P.L. 117-328). YES NO YES YES",
+                "quote_sha256": "90cf977ea9bec15749a61183ba3c7f127f2a8d03c896d5bf237c9be37796a595",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Afghan parolees row)"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Section 401 of the Additional Ukraine Supplemental Appropriations Act (P.L. 117-128 as amended, enacted May 21, 2022); as amended by Section 301 of the Ukraine Security Supplemental Appropriations Act, 2024, (P.L. 118-50). YES NO YES YES",
+                "quote_sha256": "2f29a2a20c2b695eff54706d4be2e1c87fc1ca33a0a85a6a3acdd58bc52ef312",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Ukrainian parolees row)"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+                "quote": "An alien admitted to the United States as an Amerasian immigrant",
+                "quote_sha256": "682ad3691c1f4288c2380e445f4a0faebfdca188f7046afa3ebee07b860b9c6c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "(8 U.S.C. § 1612(b)(2)(A)(i)(V)) YES NO7 YES YES",
+                "quote_sha256": "6b2310b280bd94bd6e775cfb42120541220806ffcf83580879e23d7ccd0fb391",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Amerasian immigrants row; the second column is FFP for full benefits on and after 10/1/26)"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "This row displays information for Amerasian immigrants who have not adjusted to LPR status since the programs are open indefinitely",
+                "quote_sha256": "1ad8ca4618918558ed028952a00f22e69b3f5c81e64d3bf80af1a776f5b5070c",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Table 1 footnote 7"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Many Amerasian immigrants have been admitted or adjusted to LPR status and thus would be considered FFP-eligible noncitizens under section 1903(v)(5) of the Act, exempt from the five-year waiting period.",
+                "quote_sha256": "56129b70218199e49db11fad915bd2cdcb4030103ce03c616d5b70439de0799c",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Table 1 footnote 7"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "45 CFR 155.20 \"lawfully present\" (14)",
+                "role": "sets",
+                "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20",
+                "quote": "An individual with deferred action under the Department of Homeland Security's Deferred Action for Childhood Arrivals process, as described at 8 CFR 236.22, shall not be considered to be lawfully present as described in any of the above categories in paragraphs (1) through (13) of this definition.",
+                "quote_sha256": "38c3ee58206523816cae8fc7e22efd7811f93f16cb752e93917781902f9b5bd0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "quote": "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+                "quote_sha256": "09389ecd218738453ed2e318d153bc4d38337ac3fee79acf175f78f63e44a8a2",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1255a(h)(1), (3)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+          "quote": "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for— (i) any program of financial assistance furnished under Federal law (whether through grant, loan, guarantee, or otherwise) on the basis of financial need, as such programs are identified by the Attorney General in consultation with other appropriate heads of the various departments and agencies of Government (but in any event including the State program of assistance under part A of title IV of the Social Security Act [42 U.S.C. 601 et seq.]), (ii) medical assistance under a State plan approved under title XIX of the Social Security Act [42 U.S.C. 1396 et seq.], and",
+          "quote_sha256": "50fb8d6457ae831434947dd369efbf9669c3ea49c5a0529633f5bd9066ef5973",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1255a(h)(1), (3)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+          "quote": "are only eligible for such assistance with respect to— (I) emergency services (as defined for purposes of section 1916(a)(2)(D) of the Social Security Act [42 U.S.C. 1396o(a)(2)(D)]), and (II) services described in section 1916(a)(2)(B) of such Act (relating to service for pregnant women).",
+          "quote_sha256": "9cf467b63deedee39f36562bca3d0a654d4e457c8f40b5c1dc519db119bce816",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1255a(h)(1), (3)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+          "quote": "The restrictions of clause (i) shall not apply to aliens who are described in paragraph (2) or who are under 18 years of age.",
+          "quote_sha256": "02a49cef34902955417303a800e0f83f8191d1435cf035722ce435eb09f328ae",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Neighborhood House v. HHS, No. 2:26-cv-03006-TSZ (W.D. Wash. Sept. 30, 2026), Dkt. 28",
+          "role": "sets",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.367569/gov.uscourts.wawd.367569.28.0.pdf",
+          "quote": "(2) Pending further order of the Court, defendants HHS and Secretary Kennedy and all of their respective officers, agents, servants, employees, and attorneys are hereby preliminarily ENJOINED from (a) enforcing, implementing, or otherwise giving effect to the SHO Letter and the State Implementation Tool as to all qualified noncitizen SSI recipients in the State of Washington, and/or (b) terminating Medicaid healthcare funding for any qualified noncitizen SSI recipients in the State of Washington.",
+          "quote_sha256": "e6ca8cbc5a13033d5160a9e5b0e8aa412e59db0996186a39b24b4cb71f8c1ac6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+          "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "09389ecd218738453ed2e318d153bc4d38337ac3fee79acf175f78f63e44a8a2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+          "quote_sha256": "6d5bb397df9966ad15b9904b568b12136463b9c412d715ad839c28e643f213e4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [8 U.S.C. 1157].",
+          "quote_sha256": "fca234d97d58f22a752f31604bafa91a866b24f45f6f07a244b15fa2799e145c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980.",
+          "quote_sha256": "edc263a1c21934857397d703eb7fc67cc7e2502388a5498f9357c120b554aa93",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "An alien admitted to the United States as an Amerasian immigrant",
+          "quote_sha256": "682ad3691c1f4288c2380e445f4a0faebfdca188f7046afa3ebee07b860b9c6c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "ac46722b1982a88f9f4afe4f78044f0fba43402341ff5ef3a401dbd311f0eba3",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 CFR 435.406(a)(2), (b)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-E/section-435.406",
+          "quote": "(ii) The eligibility of qualified noncitizens who are subject to the 5-year bar in 8 U.S.C. 1613 is limited to the benefits described in paragraph (b) of this section.",
+          "quote_sha256": "f68e875704d6a5ff1f07f680e9e9b50a93f64eb09ea2dfbc5f121cd332ae8f5a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "45 CFR 155.20 \"lawfully present\" (14)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20",
+          "quote": "An individual with deferred action under the Department of Homeland Security's Deferred Action for Childhood Arrivals process, as described at 8 CFR 236.22, shall not be considered to be lawfully present as described in any of the above categories in paragraphs (1) through (13) of this definition.",
+          "quote_sha256": "38c3ee58206523816cae8fc7e22efd7811f93f16cb752e93917781902f9b5bd0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+          "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+          "retrieved_at": "2026-12-20",
+          "role_note": "p. 4"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "A refugee who is admitted to the U.S. under section 207 of INA. (8 U.S.C. § 1641(b)(3)) YES NO YES YES",
+          "quote_sha256": "56343e7928f8e08c5f323860b611c4ee1abf14af3c5273ba0031a191349ced09",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "An individual who is granted asylum under section 208 of the INA. (8 U.S.C. § 1641(b)(2)) YES NO YES YES",
+          "quote_sha256": "c68e16ec80140b1709aeac26ce1546ede5268a999773aed5112c008c3df09a0a",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "An individual who is paroled into the U.S. under section 212(d)(5) of INA for a period of at least one year. (8 U.S.C. § 1641(b)(4)) YES NO YES YES",
+          "quote_sha256": "da60a64783225d5b0aea1bb370e5c515dc65cd1bd52a6a6d80e37c96edf07d62",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Noncitizens granted nonimmigrant status as a victim of trafficking (VoT) or who have a pending application that sets forth a prima facie case for eligibility for such immigration status 8 U.S.C. § 1101(a)(15)(T)(i), 22 U.S.C. § 7105(b)(1)(A). (8 U.S.C. § 1641(c)(4)) YES NO YES YES",
+          "quote_sha256": "8e4c6a704ddb0a2ee734fe778e1f451f42d1643673bb68c5817036c5660e55a8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Section 2502 of the Extending Government Funding and Delivering Emergency Assistance Act (P.L. 117-43 as amended, enacted Sept. 30, 2021); as amended by Section 1501 of Title V of Division M of the Consolidated Appropriations Act (CAA), 2023, (P.L. 117-328). YES NO YES YES",
+          "quote_sha256": "90cf977ea9bec15749a61183ba3c7f127f2a8d03c896d5bf237c9be37796a595",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Afghan parolees row)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Section 401 of the Additional Ukraine Supplemental Appropriations Act (P.L. 117-128 as amended, enacted May 21, 2022); as amended by Section 301 of the Ukraine Security Supplemental Appropriations Act, 2024, (P.L. 118-50). YES NO YES YES",
+          "quote_sha256": "2f29a2a20c2b695eff54706d4be2e1c87fc1ca33a0a85a6a3acdd58bc52ef312",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Ukrainian parolees row)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "(8 U.S.C. § 1612(b)(2)(A)(i)(V)) YES NO7 YES YES",
+          "quote_sha256": "6b2310b280bd94bd6e775cfb42120541220806ffcf83580879e23d7ccd0fb391",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Amerasian immigrants row; the second column is FFP for full benefits on and after 10/1/26)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "This row displays information for Amerasian immigrants who have not adjusted to LPR status since the programs are open indefinitely",
+          "quote_sha256": "1ad8ca4618918558ed028952a00f22e69b3f5c81e64d3bf80af1a776f5b5070c",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Table 1 footnote 7"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Many Amerasian immigrants have been admitted or adjusted to LPR status and thus would be considered FFP-eligible noncitizens under section 1903(v)(5) of the Act, exempt from the five-year waiting period.",
+          "quote_sha256": "56129b70218199e49db11fad915bd2cdcb4030103ce03c616d5b70439de0799c",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Table 1 footnote 7"
+        },
+        {
+          "citation": "Pub. L. 110-181, sec. 1244(g), 8 U.S.C. 1157 note",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1157",
+          "quote": "Iraqi aliens granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "8a94666cd500fc4d711583988a98b449c6f5163379f73ac760f21a9180495c13",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+          "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "8 U.S.C. 1613(b)(1)(A)",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "(A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ].",
+          "quote_sha256": "caf78bebeaea99b3b8a9870cb0cf9cdaf7fe1d7008f66e9522f3f544cd76a339",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Refugees are outside the five-year limit of 1613(a); the two special immigrant statutes give special immigrants refugee treatment in entitlement programs"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(5)(B)(ii)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country;",
+          "quote_sha256": "cb5a3239ebbbcbaf2321ba8bb7a45efaba099a83f068aa399314304f4426f2dd",
+          "retrieved_at": "2026-12-20",
+          "role_note": "From 2026-10-01 federal payment covers a lawful permanent resident, which a special immigrant admitted on an immigrant visa is"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "States must continue to apply relevant eligibility rules in 8 U.S.C. §§ 1613 (for Medicaid and CHIP) and 1612 (for Medicaid, only) to those qualified noncitizens who are also FFP-eligible noncitizens.",
+          "quote_sha256": "917c18ff8d6f415b8fb31f8521aad2b5b59efe38db24da4fb6d20e2e163521de",
+          "retrieved_at": "2026-12-20",
+          "role_note": "p. 7; the letter does not name special immigrants"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Therefore, on and after October 1, 2026, states must continue to apply the five-year waiting period to LPRs in accordance with 8 U.S.C. § 1613(a), unless an exception provided in 8 U.S.C. §§ 1613(b) or (d)(1) applies",
+          "quote_sha256": "4df3bac1761d311bfe49f60f0032952e68ea836d33060f62e374efdad5053319",
+          "retrieved_at": "2026-12-20",
+          "role_note": "p. 7"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.medicaid-and-chip-alien-eligibility-restriction-start.us, drive.fact-register.p-l-119-21-sec-71109-effective-date-alien-medicaid-eligibility.us, ontology.medicaid-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: am Y to S. Agent notes: siv: Green card holder, so FFP-eligible. Exemption from the 5-year bar comes from separate statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) that were not retrieved. Verification flags: medicaid.gov blocked live fetch of SHO 26-001 (403). The SHO quotes come from a search excerpt, not a live page. Statute 42 U.S.C. 1396b(v)(5) confirms the Oct. 1, 2026 groups. The Washington injunction covers only qualified noncitizen SSI recipients in Washington. The input says \"qualified noncitizens on SSI in Washington\", which matches. A notice of appeal (Nov. 27, 2026) shows in a search excerpt of the docket, not confirmed live. The input source 8 U.S.C. 1255a(h) concerns lawful temporary residents only. The groups for Oct. 1, 2026 are in 42 U.S.C. 1396b(v)(5), added as an extra source. Afghan and Ukrainian parolees (hp), SIVs and certified trafficking survivors rely on separate refugee-treatment statutes. Not retrieved except 22 U.S.C. 7105 text, which does not override 1903(v)(5). Earlier on 2026-12-20 siv was set to W because the SIV statutes had not been read; the correction below reverses that. Changed 2026-12-20: am Y to S. CMS SHO 26-001, Appendix A, Table 1 shows no federal funding for full Medicaid and CHIP benefits from 10/1/26 for Amerasian immigrants who have not adjusted to LPR status; its footnote 7 says many have adjusted to LPR status and are FFP-eligible noncitizens, so the answer is some people. Quotes from SHO 26-001, read in full on 2026-12-20, are added to the cases for ref, asy, par, t, hp and am. Corrected again 2026-12-20: siv W back to Y. Pub. L. 110-181 sec. 1244(g) (Iraqi) and Pub. L. 111-8 sec. 602(b)(8) (Afghan) make a special immigrant eligible for the entitlement programs open to refugees admitted under section 207 'to the same extent, and for the same periods of time', and refugees are outside the five-year limit of 8 U.S.C. 1613(a) (1613(b)(1)(A)). A special immigrant admitted on an immigrant visa is a lawful permanent resident, so federal payment continues after 2026-10-01 (42 U.S.C. 1396b(v)(5)(B)(ii)). CMS SHO 26-001 does not name special immigrants and gives its five-year exceptions as examples, so CMS has not confirmed this reading; the answer rests on the two statutes and 1613(b)(1)(A). Special immigrants who have not become lawful permanent residents hold another status and take that status's answer."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes, after the five-year wait",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "N"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

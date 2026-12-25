@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NC",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": "SMI",
+      "value": "FPL",
       "legal_basis": [
         {
-          "citation": "NC DCDEE CCDF State Plan FY2024-2025; NCGS Sec. 110-85; 45 CFR 98.20",
+          "citation": "NC Subsidized Child Care Assistance Policy Manual, Ch. 7 (CN 5-25)",
           "role": "sets",
-          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf"
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf",
+          "locator": "income limits at initial application, items 1 and 2",
+          "quote": "200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do not have special needs.",
+          "quote_sha256": "d8f2df44c45ce40f9bacb0a10ffb5c955d51e3b6f56f9777bcd8e75cac23eb32",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NC Subsidized Child Care Assistance Policy Manual, Ch. 7 (CN 04-26)",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf",
+          "locator": "income limits at initial application, items 1 and 2",
+          "quote": "200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do not have special needs.",
+          "quote_sha256": "d8f2df44c45ce40f9bacb0a10ffb5c955d51e3b6f56f9777bcd8e75cac23eb32",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit at application is a percent of the federal poverty level. State median income (85%) is used only at recertification."
       },
       "title": "NC Child care assistance (CCDF) income limit basis",
-      "notes": "notes: North Carolina CCDF threshold at 75% SMI (below federal 85% ceiling) per NC DCDEE CCDF State Plan FY2024-2025 (NCGS Sec. 110-85). Activity requirement applies. @source-cited - verify against FY2026 DCDEE rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FPL. Quote: \"At the time of initial application, income eligibility for children served in the SCCA program must be compared to: 1. 200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. 2. 133% of the federal poverty level (FPL) for all children ages 6-12 who do n\" (https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf). Value left as loaded until Graham decides."
+      "notes": "Limit at initial application. At recertification, income up to 85% of state median income gets a 12-month phase-out. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

@@ -4,25 +4,34 @@
   "former_ids": [
     "ontology.nj_tanf_income_gross"
   ],
-  "title": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I eligibility level for the household size.",
-  "statement": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I eligibility level for the household size.",
+  "title": "New Jersey WorkFirst NJ: countable income must not exceed Schedule I at application, and must stay below the Schedule II benefit level after that.",
+  "statement": "New Jersey WorkFirst NJ: countable income must not exceed Schedule I at application, and must stay below the Schedule II benefit level after that.",
   "program": "tanf",
   "jurisdiction": "NJ",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "receives_tanf",
+      "unit": "bool"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_nj_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +48,188 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "or",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "receives_tanf"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "countable_income"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                32100,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    63800,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        83900,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            96600,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                109200,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    122100,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            7
+                                                          ]
+                                                        },
+                                                        134100,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                8
+                                                              ]
+                                                            },
+                                                            144200,
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                144200,
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    9900,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        8
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "receives_tanf"
+                        },
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "countable_income"
+                            },
+                            {
+                              "fact": "tanfPaymentStandard"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,25 +243,91 @@
       },
       "legal_basis": [
         {
-          "citation": "N.J.A.C. 10:90-3.3; 45 CFR 260.30",
+          "citation": "N.J.A.C. 10:90-3.2(a)",
           "role": "sets",
-          "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
-          "quote": "all countable income available to the assistance unit shall be considered and compared to the initial maximum allowable income levels for the appropriate eligible assistance unit size in Schedule I at N.J.A.C. 10:90-3.3. If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists.",
-          "quote_sha256": "40eadcc3afda7ce40f0bf1d0054dde82abf57e4646072052e62ad6be8e70cc6f"
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.2(a)",
+          "quote": "all countable income available to the assistance unit shall be considered and compared to the initial maximum allowable income levels for the appropriate eligible assistance unit size in Schedule I ... If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists.",
+          "quote_sha256": "0c0a7cf9c834c11a93ad534ad378acce021666ed002672ac3334171070ba8f5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:90-3.3, Schedules I and II",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.3, Schedule I (left) and Schedule II (right)",
+          "quote": "$ 321 1 $ 214 $ 638 2 $ 425 $ 839 3 $ 559 $ 966 4 $ 644 $ 1,092 5 $ 728 $ 1,221 6 $ 814 $ 1,341 7 $ 894 $ 1,442 8 $ 961 Add $ 99 for each additional person More than 8 Add $ 66 for each additional person",
+          "quote_sha256": "326515b924df5d8e1e3183af91807037fdb8fbfc5e822aa3890af5b72c703ba4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:90-3.8(a)",
+          "role": "explains",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.8(a)",
+          "quote": "An earned income disregard shall not be applied in the initial financial eligibility determination for applicants who are employed.",
+          "quote_sha256": "f62db140bc4762399761851c0b095e5bd6e9662bbe53767d8e41f4b5b73926f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:90-3.3(b)",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "locator": "10:90-3.3(b)",
+          "quote": "As long as the assistance unit's countable income is less than the applicable benefit level, WFNJ/TANF financial eligibility exists.",
+          "quote_sha256": "e2078ae3fda6d8843afa57d0e82d28420088169468bf0ef8877fdc5c53f7b474",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with the payment standard. New Jersey compares countable income with Schedule I at application and with the lower Schedule II benefit level after that."
       },
-      "title": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I eligibility level for the household size.",
-      "notes": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I eligibility level for the household size. Decides: tanf_nj_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Jersey WorkFirst NJ: countable income must not exceed Schedule I at application, and must stay below the Schedule II benefit level after that.",
+      "notes": "For a family already on assistance, countable income is after the earned income disregards and tanfPaymentStandard is the Schedule II amount. Six-month reporting cases need not report until income passes 130 percent of the poverty level. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three applicants at $839, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "receives_tanf": false,
+        "countable_income": 83900,
+        "household_size": 3,
+        "tanfPaymentStandard": 55900,
+        "tanf_nj_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Three applicants at $839, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "receives_tanf": false,
+        "countable_income": 83900,
+        "household_size": 3,
+        "tanfPaymentStandard": 55900,
+        "tanf_nj_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Three recipients at $559, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "receives_tanf": true,
+        "countable_income": 55900,
+        "household_size": 3,
+        "tanfPaymentStandard": 55900,
+        "tanf_nj_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

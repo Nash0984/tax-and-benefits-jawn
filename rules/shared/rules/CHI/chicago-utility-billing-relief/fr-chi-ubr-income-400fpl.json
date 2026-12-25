@@ -4,27 +4,33 @@
   "former_ids": [
     "fr_chi_ubr_income_400fpl"
   ],
-  "title": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
-  "statement": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
+  "title": "CHI Utility Billing Relief - Income Test (the LIHEAP income limit; MCC Sec. 11-12-545(d)(1))",
+  "statement": "CHI Utility Billing Relief - Income Test (the LIHEAP income limit; MCC Sec. 11-12-545(d)(1))",
   "program": "chicago-utility-billing-relief",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "smi_monthly",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -36,16 +42,16 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
             {
               "op": "mul",
               "args": [
-                400,
+                60,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "smi_monthly"
                 }
               ]
             }
@@ -54,22 +60,147 @@
       },
       "legal_basis": [
         {
-          "citation": "MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604",
+          "citation": "Municipal Code of Chicago Sec. 11-12-545(d)(1)",
           "role": "sets",
-          "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960"
+          "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985",
+          "locator": "Subsection (d)(1), Eligibility",
+          "quote": "must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citizenship requirement",
+          "quote_sha256": "65e71be726660e03bd38931e39813ef481c5823cc20c3deb8487df754199c2c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DCEO, Utility Bill Assistance FAQ",
+          "role": "sets",
+          "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+          "locator": "Income eligibility answer",
+          "quote": "In addition to income eligibility (at or below 60% State Median Income), applicants must document that they are responsible for their home energy costs.",
+          "quote_sha256": "19cb6306717131a0c1d0781df5cd56c401781bea9ff2ae9c7479d54632de41db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Chicago, Utility Billing Relief FAQ (saved search copy)",
+          "role": "explains",
+          "url": "https://utilitybill.chicago.gov/main/guest/billing_relief/faqs",
+          "locator": "Income table",
+          "quote": "Your household must meet the income qualification for LIHEAP. ... 30 Day Gross Income 1 $3,332 2 $4,357 3 $5,382 4 $6,407",
+          "quote_sha256": "7819a9184e2b900d57ad2ac2d4e4dce0d55e8562319d678210668f0a9f5c5cad",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Code ties this program to the LIHEAP income limit, not 400 percent of poverty. That limit was 60 percent of the jurisdiction's median income for the 2026 program year and is 300 percent of poverty for the 2027 program year."
       },
-      "title": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
-      "notes": "Chicago Utility Billing Relief (UBR): household gross monthly income must not exceed 400% of the Federal Poverty Level to qualify for the 50% water and sewer bill discount. Administered by the Chicago Department of Finance. Program is open to all Chicago residents with a City water/sewer account who meet the income test. No resource test applies. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: LIHEAP income criteria (MCC 11-12-545(d)(1)); the City UBR portal lists $3,990 per 30 days for 1 person and $8,250 for 4, about 300% of the 2026 poverty guideline. Quote: \"In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citi\" (https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960). Value left as loaded until Graham decides."
+      "title": "CHI Utility Billing Relief - Income Test (the LIHEAP income limit; MCC Sec. 11-12-545(d)(1))",
+      "notes": "The city's table for that year ($3,332 for 1 person, $6,407 for 4) matches 60 percent of the median income. Workbook source file: chi.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                300,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Municipal Code of Chicago Sec. 11-12-545(d)(1)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985",
+          "locator": "Subsection (d)(1), Eligibility",
+          "quote": "must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citizenship requirement",
+          "quote_sha256": "65e71be726660e03bd38931e39813ef481c5823cc20c3deb8487df754199c2c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DCEO, How To Apply, 2027 Program Year",
+          "role": "sets",
+          "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/howtoapply.html",
+          "locator": "Income Eligibility",
+          "quote": "at or below the 300% Federal Poverty Guidelines",
+          "quote_sha256": "4ea19dd85ef34703e2e37a6017c0f93f80c07a09068abb2bd2c0d3cbfc1579e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Chicago, Utility Billing Relief eligibility page",
+          "role": "explains",
+          "url": "https://utilitybill.chicago.gov/main/guest/billing_relief/property_eligibility",
+          "locator": "Income table",
+          "quote": "30 Day Gross Income 1 $3,990 2 $5,410 3 $6,830 4 $8,250",
+          "quote_sha256": "d20ba267a381436a1c6aa0c3131211102e146f5ea206efe2ef9aba13b2347d80",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Code ties this program to the LIHEAP income limit, not 400 percent of poverty. That limit was 60 percent of the jurisdiction's median income for the 2026 program year and is 300 percent of poverty for the 2027 program year."
+      },
+      "title": "CHI Utility Billing Relief - Income Test (the LIHEAP income limit; MCC Sec. 11-12-545(d)(1))",
+      "notes": "Workbook source file: chi.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 person at $3,990",
+      "on": "2026-11-15",
+      "facts": {
+        "gross_monthly_income": 399000,
+        "federal_poverty_level": 133000,
+        "smi_monthly": 600000
+      },
+      "expect": true
+    },
+    {
+      "name": "1 person at $3,991",
+      "on": "2026-11-15",
+      "facts": {
+        "gross_monthly_income": 399100,
+        "federal_poverty_level": 133000,
+        "smi_monthly": 600000
+      },
+      "expect": false
+    },
+    {
+      "name": "over 60 percent of median income in the earlier year",
+      "on": "2026-01-15",
+      "facts": {
+        "gross_monthly_income": 360100,
+        "federal_poverty_level": 130417,
+        "smi_monthly": 600000
+      },
+      "expect": false
     }
   ],
   "origin": [

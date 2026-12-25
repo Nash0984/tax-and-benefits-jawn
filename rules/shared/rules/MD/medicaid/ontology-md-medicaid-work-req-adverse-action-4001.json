@@ -1,0 +1,190 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-medicaid-work-req-adverse-action-4001",
+  "title": "When Maryland may deny or end Medicaid for work-rule noncompliance",
+  "statement": "Maryland may not deny or end Medicaid coverage solely for community engagement noncompliance on applications or renewals initiated through June 30, 2027. For applications or renewals initiated after that hold-harmless period, coverage may be denied or ended when the member does not meet the work requirement.",
+  "program": "medicaid",
+  "jurisdiction": "MD",
+  "kind": "permission",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "Maryland Department of Health, Maryland to delay enforcement of new Medicaid work requirements through June 30, 2027 (Nov. 20, 2026)",
+          "role": "implements",
+          "url": "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030,%202027,%20helping%20Marylanders%20maintain%20coverage.aspx",
+          "quote": "Adults enrolled in Maryland Medicaid will not lose coverage or be denied coverage through June 30, 2027, for failing to meet new work reporting requirements. These requirements were originally scheduled to take effect January 1, 2027.",
+          "quote_sha256": "f0371a2c40d836506de8a78382f88c8852259176e5caaa4dab599ec04bd9fe4d"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "CMS is offering all states an optional \"hold harmless\" period through June 30, 2027, during which states that elect the option may suspend denials of eligibility and disenrollments when applicable individuals do not demonstrate compliance with community engagement."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented Maryland's hold-harmless period separately from the January 1, 2027 requirement start."
+      },
+      "notes": "This permission rule answers whether coverage may be denied or ended solely for work-requirement noncompliance. It does not delay the separate requirement-compliance rule. Evaluate on the application or renewal initiation date."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "ref": "ontology.md-medicaid-work-req-4001"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland Department of Health, Maryland to delay enforcement of new Medicaid work requirements through June 30, 2027 (Nov. 20, 2026)",
+          "role": "implements",
+          "url": "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030,%202027,%20helping%20Marylanders%20maintain%20coverage.aspx",
+          "quote": "Adults enrolled in Maryland Medicaid will not lose coverage or be denied coverage through June 30, 2027, for failing to meet new work reporting requirements. These requirements were originally scheduled to take effect January 1, 2027.",
+          "quote_sha256": "f0371a2c40d836506de8a78382f88c8852259176e5caaa4dab599ec04bd9fe4d"
+        },
+        {
+          "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "quote": "For applications submitted and renewals initiated after the hold harmless period ends in the state, the state must deny or terminate eligibility (as applicable) when an applicable individual is determined ineligible for Medicaid because the individual has not met the community engagement requirement.",
+          "quote_sha256": "be18397fd1d403334cb16ccc30b4e4fbf546f79bd80866d164b682437d14d25b"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Represented Maryland's post-grace-period adverse-action rule separately from requirement compliance."
+      },
+      "notes": "A true result means work-rule noncompliance may support denial or termination for an application or renewal initiated on this date. Other eligibility requirements and required notice procedures still apply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland cannot end coverage for work noncompliance on the requirement start date",
+      "on": "2027-01-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "age": 30,
+        "medicaid_md_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Maryland cannot end coverage for work noncompliance on the grace period end date",
+      "on": "2027-06-30",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "age": 30,
+        "medicaid_md_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Maryland may end coverage for work noncompliance after the grace period",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "age": 30,
+        "medicaid_md_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Maryland may not end coverage for work compliance after the grace period",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "age": 30,
+        "medicaid_md_work_req_exempt": false,
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "Maryland may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "age": 30,
+        "medicaid_md_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Maryland Department of Health",
+      "path": "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030,%202027,%20helping%20Marylanders%20maintain%20coverage.aspx",
+      "locator": "Nov. 20, 2026 press release"
+    }
+  ]
+}

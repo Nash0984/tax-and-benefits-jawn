@@ -1,0 +1,157 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-medicaid-chip-children-eligible-gate",
+  "former_ids": [
+    "fr_us_medicaid_chip_children_eligible_gate"
+  ],
+  "title": "Medicaid CHIP Children Eligible Gate (42 U.S.C. § 1397aa)",
+  "statement": "A child under age 19 is CHIP-eligible under 42 CFR § 457.310 when household MAGI income does not exceed the state CHIP FPL ceiling, the child is not eligible for Medicaid, and the child has no other creditable health insurance coverage.",
+  "program": "chip",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "chip_fpl_ceiling_pct",
+      "unit": "count"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "no_other_creditable_coverage",
+      "unit": "bool"
+    },
+    {
+      "fact": "not_medicaid_eligible",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "child_age"
+                },
+                19
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "magi_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "chip_fpl_ceiling_pct"
+                    },
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "not_medicaid_eligible"
+            },
+            {
+              "fact": "no_other_creditable_coverage"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1397aa; 42 CFR § 457.310(b)(1)-(2); 42 CFR § 435.603(d)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/part-457/section-457.310"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported fr_us_medicaid_chip_children_eligible_gate from Nash0984/JAWNmono1 and added the 42 CFR § 457.310(b)(2) no-Medicaid and no-other-creditable-coverage conditions before activation."
+      },
+      "notes": "Source assertion checked only age < 19 and MAGI <= chip_fpl_ceiling_pct % FPL; corrected against 42 CFR § 457.310(b)(2) to require not_medicaid_eligible and no_other_creditable_coverage."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child under 19 within CHIP income ceiling with no Medicaid or other creditable coverage passes",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age": 10,
+        "magi_income": 400000,
+        "federal_poverty_level": 250000,
+        "chip_fpl_ceiling_pct": 200,
+        "not_medicaid_eligible": true,
+        "no_other_creditable_coverage": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Child already covered by creditable group health insurance fails CHIP gate",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age": 10,
+        "magi_income": 400000,
+        "federal_poverty_level": 250000,
+        "chip_fpl_ceiling_pct": 200,
+        "not_medicaid_eligible": true,
+        "no_other_creditable_coverage": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Individual aged 19 fails CHIP age limit",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age": 19,
+        "magi_income": 400000,
+        "federal_poverty_level": 250000,
+        "chip_fpl_ceiling_pct": 200,
+        "not_medicaid_eligible": true,
+        "no_other_creditable_coverage": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_medicaid_chip_children_eligible_gate"
+    }
+  ]
+}

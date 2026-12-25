@@ -4,38 +4,72 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.dc"
   ],
-  "title": "District of Columbia heating cooling allowance",
-  "statement": "District of Columbia heating cooling allowance",
+  "title": "District of Columbia SNAP heating and cooling allowance, monthly",
+  "statement": "District of Columbia SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 36100,
+      "value": 38400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 9, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "District of Columbia",
+          "quote": "FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... District of Columbia | 384 | 348 | 90 | 90 | 90 | 90 | 90 | 76 | 0",
+          "quote_sha256": "8b131d69aca142adec5b3e38139b7710b12121efa1d99e619a73468b34c60e93",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $361 does not match any published amount for this period."
       },
-      "title": "District of Columbia heating cooling allowance",
-      "notes": "DC uses Broad-Based Cat-El at 200% FPL. DHS administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $384 (HCSUA column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... District of Columbia | 384 | 348 | 90 | 90 | 90 | 90 | 90 | 76 | 0\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "District of Columbia SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 39700,
+      "legal_basis": [
+        {
+          "citation": "DC DHS, ESA SNAP Policy Manual, Table 25.3.e",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/ESA%20SNAP%20Policy%20Manual_FY2026-9.24.26%20%281%29.pdf",
+          "quote": "Heating and cooling standard utility allowance (HCSUA) $397 Limited utility allowance (LUA) $360 One utility allowance (OUA) $93 Telephone $79",
+          "quote_sha256": "da89a653934ba68663468cf3e4bdfe73cb53300ac4c03c15a12671c8c0a1a881",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $361 does not match any published amount for this period."
+      },
+      "title": "District of Columbia SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

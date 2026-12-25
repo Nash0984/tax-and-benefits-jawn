@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.ny",
+  "title": "New York earned income credit for tax year 2026",
+  "statement": "The New York State earned income credit for tax year 2026, in cents: 30 percent of the federal credit, less the household credit. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount. New York City's own credit is separate and not covered here.",
+  "program": "earned-income-tax-credit",
+  "agency": "New York State Department of Taxation and Finance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 30,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (read 2026-12-12 on the official site through a fetch tool; line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(d)(1)",
+          "quote": "(d) Earned income credit. (1) General. A taxpayer shall be allowed a credit as provided herein equal to (i) the applicable percentage of the earned income credit allowed under section thirty-two of the internal revenue code for the same taxable year, (ii) reduced by the credit permitted under subsection (b) of this section.",
+          "quote_sha256": "14279760bdee2bd9c4a8a9230b0c88f598fe6526618791017c5c05986be1a9a8",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(d)(1), applicable percentage",
+          "quote": "(vii) thirty percent for taxable years beginning in two thousand three and thereafter.",
+          "quote_sha256": "61bd28a4731b64941004036a9e7980e409b9044a0426c27584b076c39245481c",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount. New York City's own credit is separate and not covered here."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$2,000 federal credit: $600 before the household credit",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 60000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

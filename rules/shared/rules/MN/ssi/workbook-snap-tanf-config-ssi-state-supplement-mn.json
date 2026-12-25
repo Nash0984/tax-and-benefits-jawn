@@ -4,38 +4,74 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.mn"
   ],
-  "title": "Minnesota ssi state supplement",
-  "statement": "Minnesota ssi state supplement",
+  "title": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
+  "statement": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
   "program": "ssi",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
-      "value": 6600,
+      "value": 8100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 25, column stateSupplementSSI (no citation in the source row)",
+          "citation": "Minnesota DHS Combined Manual 0020.21 (01/2025)",
           "role": "sets",
-          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf"
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&dID=151830",
+          "locator": "2025 MSA monthly assistance standards",
+          "quote": "Person living alone | $1,028.00",
+          "quote_sha256": "9be95e99ce066e9dba73981dda37991a1e31ea479923b15a414316f3d4c60929",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $66 has no source. The grant fills the gap up to the Minnesota Supplemental Aid standard, which leaves $81."
       },
-      "title": "Minnesota ssi state supplement",
-      "notes": "Minnesota uses Broad-Based Cat-El at 165% FPL (Minn. Stat. Sec. 256D.024). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MSA living-alone standard $1,055 (grant for SSI recipient living alone about $81 = $1,055 - ($994 - $20)). Quote: \"2026 MSA MONTHLY ASSISTANCE STANDARDS Person living alone $1,055.00 Person living with others $755.33\" (https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf). Value left as loaded until Graham decides."
+      "title": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
+      "notes": "$1,028 minus the $967 federal rate, plus the $20 general exclusion. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 8100,
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Combined Manual 0020.21 (01/2026)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf",
+          "locator": "2026 MSA monthly assistance standards",
+          "quote": "Person living alone $1,055.00",
+          "quote_sha256": "d2e476b34c13c7a028f28fb99c10f252d679a6ea959be5bb834cffbabc8846bf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $66 has no source. The grant fills the gap up to the Minnesota Supplemental Aid standard, which leaves $81."
+      },
+      "title": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
+      "notes": "$1,055 minus the $994 federal rate, plus the $20 general exclusion. The agency had not posted the 2027 standard on 2026-12-25. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

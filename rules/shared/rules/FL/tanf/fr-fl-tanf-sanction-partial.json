@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_fl_tanf_sanction_partial"
   ],
-  "title": "Florida TCA - Partial Sanction: Non-Compliant Adult Share Removed (Fla. Stat. Sec. 414.065(4)(b))",
-  "statement": "Florida TCA - Partial Sanction: Non-Compliant Adult Share Removed (Fla. Stat. Sec. 414.065(4)(b))",
+  "title": "Florida TCA - Work Sanction: Cash Ends for the Whole Family, With Children Under 16 Payable Only on a Second or Third Occurrence (Fla. Stat. 414.065)",
+  "statement": "Florida TCA - Work Sanction: Cash Ends for the Whole Family, With Children Under 16 Payable Only on a Second or Third Occurrence (Fla. Stat. 414.065)",
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "tanfAdultSanctioned",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanfAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "tanfGrantCents",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_noncompliance_occurrence",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -41,12 +50,40 @@
               ]
             },
             {
-              "op": "eq",
+              "op": "and",
               "args": [
                 {
-                  "fact": "tanfAdultShareCents"
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "tanfAdultShareCents"
+                    },
+                    0
+                  ]
                 },
-                0
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "tanfGrantCents"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "tanf_noncompliance_occurrence"
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -54,21 +91,99 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Stat. Sec. 414.065(4)(b); Fla. Admin. Code Sec. 65A-4.213(1); 42 USC 607(e)(1)",
-          "role": "sets"
+          "citation": "Fla. Stat. 414.065(1)(a)1",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html",
+          "locator": "(1)(a)1",
+          "quote": "First noncompliance: temporary cash assistance is terminated for the family for a minimum of 10 days or until the individual who failed to comply does so.",
+          "quote_sha256": "dc1206bb5dbba6a303a18f466af5df4814894b9b5f8dfc8847c2a896391ef7d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.065(1)(a)2",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html",
+          "locator": "(1)(a)2",
+          "quote": "Second noncompliance: temporary cash assistance is terminated for the family for 1 month or until the individual who failed to comply does so, whichever is later.",
+          "quote_sha256": "cd4df37973ac7ea8301bcc8c4017f1e52eba52cf8c259acc5fe35eb7606b82e6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.065(1)(a)3",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html",
+          "locator": "(1)(a)3",
+          "quote": "Third noncompliance: temporary cash assistance is terminated for the family for 3 months or until the individual who failed to comply does so, whichever is later.",
+          "quote_sha256": "2bc6f94b9b0ec1e36718d0e4a12591ca02460d577ce0ba07efa4ac92e454f1f8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.065(2)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html",
+          "locator": "(2)(a)",
+          "quote": "Upon the second or third occurrence of noncompliance, temporary cash assistance and food assistance for the child or children in a family who are under age 16 may be continued.",
+          "quote_sha256": "65e91b2eaf23b4be872f78f65e48573b94bc1de11cdd96da2feba84804c56046",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A first noncompliance ends cash for the whole family, not only the adult's share. Cash for children under 16 may continue only on a second or third occurrence."
       },
-      "title": "Florida TCA - Partial Sanction: Non-Compliant Adult Share Removed (Fla. Stat. Sec. 414.065(4)(b))",
-      "notes": "Florida TCA removes the non-compliant adult's share of the grant while continuing assistance for any children. For first-time violations the sanction removes the adult portion (tanfAdultShareCents). Z3 encodes: tanfAdultSanctioned = 1 -> tanfAdultShareCents must be 0. When tanfAdultSanctioned = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Full-family termination: first noncompliance 10 days or until compliance; second 1 month; third 3 months. Cash for children under 16 may continue through a protective payee only on the second or third occurrence (414.065(2)(a)).. Quote: \"(a)1. First noncompliance: temporary cash assistance is terminated for the family for a minimum of 10 days or until the individual who failed to comply does so.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.065.html). Value left as loaded until Graham decides."
+      "title": "Florida TCA - Work Sanction: Cash Ends for the Whole Family, With Children Under 16 Payable Only on a Second or Third Occurrence (Fla. Stat. 414.065)",
+      "notes": "On a second or third occurrence, a grant above zero can only be the amount continued for children under 16, paid through a protective payee. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "First noncompliance, whole grant stopped: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "tanfAdultSanctioned": 1,
+        "tanfAdultShareCents": 0,
+        "tanfGrantCents": 0,
+        "tanf_noncompliance_occurrence": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "First noncompliance, children still paid $241: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "tanfAdultSanctioned": 1,
+        "tanfAdultShareCents": 0,
+        "tanfGrantCents": 24100,
+        "tanf_noncompliance_occurrence": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "Second noncompliance, children under 16 paid $241 through a payee: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "tanfAdultSanctioned": 1,
+        "tanfAdultShareCents": 0,
+        "tanfGrantCents": 24100,
+        "tanf_noncompliance_occurrence": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "No sanction, full grant: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "tanfAdultSanctioned": 0,
+        "tanfAdultShareCents": 6200,
+        "tanfGrantCents": 30300,
+        "tanf_noncompliance_occurrence": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

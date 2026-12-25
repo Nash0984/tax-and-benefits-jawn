@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.hi.poverty-guideline-2006",
+  "title": "Hawaii 2006 HHS poverty guideline by household size (annual)",
+  "statement": "The 2006 HHS poverty guideline for Hawaii is $11,270 a year for one person, $19,090 for three and $38,640 for eight, plus $3,910 for each person above eight. Hawaii fixes its TANF standard of need on this 2006 guideline.",
+  "program": "tanf",
+  "agency": "U.S. Department of Health and Human Services",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2006-01-24"
+      },
+      "status": "active",
+      "value": {
+        "1": 1127000,
+        "2": 1518000,
+        "3": 1909000,
+        "4": 2300000,
+        "5": 2691000,
+        "6": 3082000,
+        "7": 3473000,
+        "8": 3864000
+      },
+      "legal_basis": [
+        {
+          "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 71 FR 3848 (Jan. 24, 2006), table for Hawaii",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2006-01-24/pdf/06-624.pdf",
+          "locator": "71 FR 3848-3849, 2006 Poverty Guidelines for Hawaii",
+          "quote": "2006 POVERTY GUIDELINES FOR HAWAII Persons in family unit Poverty guideline 1 $11,270 2 15,180 3 19,090 4 23,000 5 26,910 6 30,820 7 34,730 8 38,640 For family units with more than 8 persons, add $3,910 for each additional person.",
+          "quote_sha256": "1b291fa87ce9eedc921bdcb7a97419dac88d78e44b45125655faac462182449c"
+        },
+        {
+          "citation": "HRS Sec. 346-53(a)",
+          "role": "implements",
+          "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0346/HRS_0346-0053.htm",
+          "quote": "The standard of need shall equal the poverty level established by the federal government in 2006, prorated over a twelve-month period based on family size.",
+          "quote_sha256": "d3a2dea237cd57df3e541883ecdc8bae8e98ed9a1e284285c9753b15e1d5a630"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the Federal Register notice (71 FR 3848), the HRS and the HAR text now linked",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New table for the Hawaii TANF gross income test: the 2006 guideline figures for household sizes 1 to 8, in cents a year. Also published at aspe.hhs.gov/poverty/06poverty.shtml."
+      },
+      "notes": "Figures are the Hawaii column of the 2006 guidelines in the Federal Register notice, read in the govinfo PDF. The ASPE page repeats the same table. Sizes above 8 add the figure in tanf.hi.poverty-guideline-2006.additional-person."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Federal Register, Vol. 71, No. 15, Jan. 24, 2006",
+      "path": "71 FR 3848-3849",
+      "locator": "2006 Poverty Guidelines for Hawaii"
+    }
+  ]
+}

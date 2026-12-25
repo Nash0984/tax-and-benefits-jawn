@@ -1,0 +1,84 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-hcv-housing-voucher-eligible-gate",
+  "former_ids": [
+    "fr_us_hcv_housing_voucher_eligible_gate"
+  ],
+  "title": "HCV Housing Voucher Eligible Income Gate (24 CFR § 982.201)",
+  "statement": "A family is income-eligible for a Section 8 Housing Choice Voucher when annual gross income does not exceed 50% of Area Median Income.",
+  "program": "section-8-housing-choice-voucher",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ami50PctCents",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_annual_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "gross_annual_income"
+            },
+            {
+              "fact": "ami50PctCents"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR § 982.201; 42 U.S.C. § 1437f(o)(4)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_hcv_housing_voucher_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_hcv_housing_voucher_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_annual_income": 4200000,
+        "ami50PctCents": 4500000
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_hcv_housing_voucher_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_annual_income": 4600000,
+        "ami50PctCents": 4500000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_hcv_housing_voucher_eligible_gate"
+    }
+  ]
+}

@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_il_tanf_income_gross"
   ],
-  "title": "Illinois TANF - Gross Income Test Against Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
-  "statement": "Illinois TANF - Gross Income Test Against Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
+  "title": "Illinois TANF - Income Test at Application Against the Payment Level, After the Initial Employment Deduction (89 Ill. Adm. Code Sec. 112.141 and 112.155)",
+  "statement": "Illinois TANF - Income Test at Application Against the Payment Level, After the Initial Employment Deduction (89 Ill. Adm. Code Sec. 112.141 and 112.155)",
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "monthlyEarnedIncome",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,32 +41,134 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "sub",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "federal_poverty_level"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                2,
+                                {
+                                  "fact": "tanfPaymentStandard"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "mul",
+              "args": [
+                2,
+                {
+                  "fact": "tanfPaymentStandard"
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.251; 305 ILCS 5/4-1; 45 CFR 260.30",
+          "citation": "89 Ill. Adm. Code 112.141(a)",
           "role": "sets",
-          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120F01550R.html"
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120G01410R.html",
+          "locator": "112.141(a)",
+          "quote": "At the time of application for assistance, each employed applicant will be allowed a deduction from earned income equal to the difference between the family's TANF payment level and 50% of the Federal Poverty Level. The remainder, plus all other nonexempt income, will be compared to the payment level to determine eligibility.",
+          "quote_sha256": "3a9abdfb7ac63a394bda51eba8e676da28652f42a1f42cdc6c0fe6170ead95ee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois TANF State Plan renewal, January 1, 2026 to June 30, 2028",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
+          "locator": "Section 2, Income Eligibility",
+          "quote": "Applicants will not be eligible if the monthly income, less the earnings disregard (if applicable), exceeds the Assistance Payment Level.",
+          "quote_sha256": "960a6e385223302d24077e8b0bb23b85bae2736c7b051c33b099827b62cd4e20",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with the payment level and left out the deduction for earnings. An applicant with earnings may have gross income up to about 50 percent of the poverty level."
       },
-      "title": "Illinois TANF - Gross Income Test Against Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
-      "notes": "Illinois TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=IL). Payment levels verified against IDHS MR #25.39 (eff. Oct 1, 2025; 35% of 2025 FPL per Illinois PA 103-0008; 89 Ill. Adm. Code Sec. 112.251). Adult+Child levels: HH-1=$456, HH-2=$617, HH-3=$777, HH-4=$938, HH-5=$1,098, HH-6=$1,259, HH-7=$1,419, HH-8=$1,580. @verified 2026-07-24. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: At application, gross earnings get a deduction equal to (50% FPL minus payment level) before comparison, so earned income is in effect tested against 50% FPL; recipients are tested after deductions and the earned income exemption. Payment levels themselves are at least 35% of FPL (89 IAC 112.251, read on ilga.gov).. Quote: \"a) If, at application, a unit's total available monthly income before applying any deductions or exemptions, except for a deduction from gross earnings equal to the difference between the family's TANF payment level and 50% of the Federal Poverty Level, exceeds the payment level for a family of that\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120F01550R.html). Value left as loaded until Graham decides."
+      "title": "Illinois TANF - Income Test at Application Against the Payment Level, After the Initial Employment Deduction (89 Ill. Adm. Code Sec. 112.141 and 112.155)",
+      "notes": "This is the test at application. The agency prints the deduction in whole dollars ($334 for three people from October 1, 2025, $342 from October 1, 2026), so its limit can differ from this formula by less than $1. Each employed applicant gets the deduction; the formula allows one. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people, all income earned, at the limit",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 111041,
+        "monthlyEarnedIncome": 111041,
+        "tanfPaymentStandard": 77700,
+        "federal_poverty_level": 222083
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people, all income earned, one cent over",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 111042,
+        "monthlyEarnedIncome": 111042,
+        "tanfPaymentStandard": 77700,
+        "federal_poverty_level": 222083
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people, unearned income one cent over the payment level",
+      "on": "2025-10-01",
+      "facts": {
+        "gross_monthly_income": 77701,
+        "monthlyEarnedIncome": 0,
+        "tanfPaymentStandard": 77700,
+        "federal_poverty_level": 222083
+      },
+      "expect": false
     }
   ],
   "origin": [

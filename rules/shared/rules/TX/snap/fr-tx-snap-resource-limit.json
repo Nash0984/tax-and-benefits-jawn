@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_tx_snap_resource_limit"
   ],
-  "title": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
-  "statement": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
+  "title": "Texas SNAP asset limit ($5,000, broad-based categorical eligibility)",
+  "statement": "Texas SNAP asset limit ($5,000, broad-based categorical eligibility)",
   "program": "snap",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "resourceCents",
-      "unit": "see facts.json"
+      "fact": "countable_resources",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -28,30 +29,33 @@
           "op": "le",
           "args": [
             {
-              "fact": "resourceCents"
+              "fact": "countable_resources"
             },
-            275000
+            500000
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.8(b); 7 U.S.C. Sec. 2014(g)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%",
+          "quote_sha256": "ef1d6928094a17d9fb09f39cb1905532a4240391c568569d7c3f8254219e99c9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit under broad-based categorical eligibility is $5,000."
       },
-      "title": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
-      "notes": "Texas SNAP does not operate BBCE; the federal resource test applies. Countable liquid and non-liquid resources must not exceed $2,750 for standard households or $4,250 for households with an elderly (60+) or disabled member (7 CFR 273.8(b); 7 U.S.C. Sec. 2014(g)). Z3 encodes the standard limit in cents per ADR-006: resourceCents <= 275000 (the $4,250 elderly/disabled threshold is handled via a separate conditional axiom if needed). Workbook source file: tx.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas BBCE asset limit is $5,000; federal regular-rules limit is now $3,000 / $4,750. Quote: \"Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Texas SNAP asset limit ($5,000, broad-based categorical eligibility)",
+      "notes": "One vehicle worth up to $22,000 is not counted. Workbook source file: tx.rules.ts."
     }
   ],
   "origin": [

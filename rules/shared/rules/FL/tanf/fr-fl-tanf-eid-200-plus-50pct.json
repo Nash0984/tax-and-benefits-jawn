@@ -4,25 +4,26 @@
   "former_ids": [
     "fr_fl_tanf_eid_200_plus_50pct"
   ],
-  "title": "Florida TCA - Earned Income Disregard: $200 Flat + 50% of Earned Income (Fla. Admin. Code Sec. 65A-4.203)",
-  "statement": "Florida TCA - Earned Income Disregard: $200 Flat + 50% of Earned Income (Fla. Admin. Code Sec. 65A-4.203)",
+  "title": "Florida TCA - Earned Income Disregard: First $200 Plus One-Half of the Remainder (Fla. Stat. 414.095(11))",
+  "statement": "Florida TCA - Earned Income Disregard: First $200 Plus One-Half of the Remainder (Fla. Stat. 414.095(11))",
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "monthlyEarnedIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -43,14 +44,40 @@
                   "args": [
                     2,
                     {
-                      "fact": "countableIncome"
+                      "fact": "countable_income"
                     }
                   ]
                 },
                 {
-                  "fact": "monthlyEarnedIncome"
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        },
+                        20000
+                      ]
+                    }
+                  ]
                 },
-                40000
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "monthlyEarnedIncome"
+                        },
+                        20000
+                      ]
+                    }
+                  ]
+                }
               ]
             },
             {
@@ -58,7 +85,7 @@
               "args": [
                 2,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             }
@@ -67,21 +94,67 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Admin. Code Sec. 65A-4.203; Fla. Stat. Sec. 414.0252(3); 42 USC 608(a)(11)",
-          "role": "sets"
+          "citation": "Fla. Stat. 414.095(11)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.095.html",
+          "locator": "(11)(a)",
+          "quote": "As an incentive to employment, the first $200 plus one-half of the remainder of earned income shall be disregarded.",
+          "quote_sha256": "f09165bb845f1d5191703bbb6974447b95d0688dc6a982f70d5cdd7edfd9f158",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.095(11)(a)1 and 2",
+          "role": "explains",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.095.html",
+          "locator": "(11)(a)",
+          "quote": "In order to be eligible for earned income to be disregarded, the individual must be: ... A current participant in the program; or ... Eligible for participation in the program without the earnings disregard.",
+          "quote_sha256": "5bcf7ab13f493cdf26c39ea9fdcccd0b5d18fb26aef43e6af0277c4ffd8b85c6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The half applies to earnings above $200, not to all earnings. The present formula took $200 and half of everything, $100 too much for a worker earning over $200."
       },
-      "title": "Florida TCA - Earned Income Disregard: $200 Flat + 50% of Earned Income (Fla. Admin. Code Sec. 65A-4.203)",
-      "notes": "Florida TCA disregards the first $200 (20,000 cents) of monthly earned income plus 50% of any additional earned income when calculating the countable income used for the payment standard test. disregard = 20,000 cents + earnedIncome/2. Cross-multiply by 2 to avoid integer division per ADR-006: 2-countableIncome + monthlyEarnedIncome + 40,000 <= 2-monthlyGrossIncome. All monetary variables in cents. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $200 plus one-half of the remainder (earnings above $200), i.e. $100 + 50% of earnings when earnings exceed $200; only for participants or those eligible without the disregard.. Quote: \"(a) As an incentive to employment, the first $200 plus one-half of the remainder of earned income shall be disregarded. In order to be eligible for earned income to be disregarded, the individual must be: 1. A current participant in the program; or 2. Eligible for participation in the program withou\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.095.html). Value left as loaded until Graham decides."
+      "title": "Florida TCA - Earned Income Disregard: First $200 Plus One-Half of the Remainder (Fla. Stat. 414.095(11))",
+      "notes": "Countable income is at most gross income less the first $200 of earnings and half of the earnings above $200. The whole formula is doubled to stay in whole cents. Workbook source file: seedTxFlOhIlZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,000 earned and no other income: $400 countable passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 40000,
+        "monthlyEarnedIncome": 100000,
+        "gross_monthly_income": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,000 earned: $400.01 countable fails",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 40001,
+        "monthlyEarnedIncome": 100000,
+        "gross_monthly_income": 100000
+      },
+      "expect": false
+    },
+    {
+      "name": "$150 earned and $100 other income: $100 countable passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 10000,
+        "monthlyEarnedIncome": 15000,
+        "gross_monthly_income": 25000
+      },
+      "expect": true
     }
   ],
   "origin": [

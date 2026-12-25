@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_vt_tanf_income_gross"
   ],
-  "title": "Vermont Reach Up - Gross Income Test Against Payment Standard (33 V.S.A. Sec. 1124)",
-  "statement": "Vermont Reach Up - Gross Income Test Against Payment Standard (33 V.S.A. Sec. 1124)",
+  "title": "Vermont Reach Up - Net Income Below the Payment Standard (33 V.S.A. Sec. 1103)",
+  "statement": "Vermont Reach Up - Net Income Below the Payment Standard (33 V.S.A. Sec. 1103)",
   "program": "tanf",
   "jurisdiction": "VT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,10 +30,10 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
               "fact": "tanfPaymentStandard"
@@ -42,22 +43,64 @@
       },
       "legal_basis": [
         {
-          "citation": "33 V.S.A. Sec. 1124; 12-000 Code of Vermont Rules; 45 CFR 260.30",
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
           "role": "sets",
-          "url": "https://legislature.vermont.gov/statutes/section/33/011/01103"
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "P-2230A",
+          "quote": "Calculate the household’s eligibility for a Reach Up benefit by comparing the household’s total countable net income to the household’s maximum benefit. The maximum benefit is also called the payment standard.",
+          "quote_sha256": "96bf43a1c672b6924f64ebbb61c484f600bbb0e503b04bade02e4c70d882abf4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "P-2230A, Calculating Benefit Amount",
+          "quote": "2. If the net income is more than the maximum benefit, the household is not eligible for Reach Up. Deny or close the benefit. ... 3. If the net income is less than the maximum benefit, drop the cents. The household is eligible for this monthly benefit.",
+          "quote_sha256": "3322c9d998d8b5dda6e566de8de0409a24a7c6104691c0e255c5ba93febdacb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "33 V.S.A. 1103(c)(1)",
+          "role": "explains",
+          "url": "https://legislature.vermont.gov/statutes/section/33/011/01103",
+          "locator": "1103(c)(1)",
+          "quote": "Not less than the first $350.00 per month of earnings from an unsubsidized or subsidized job and 25 percent of the remaining earnings shall be disregarded in determining the amount of the family’s financial assistance grant. The family shall receive the difference between countable income and the Reach Up payment standard in a partial financial assistance grant.",
+          "quote_sha256": "ebac3e317a3708202786351600e40b0525bc44c23a60673021f549f177295f40",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Vermont compares net income, not gross income, with the payment standard. The first $350 of earnings and 25 percent of the rest come off first, and the result must be less than the payment standard. The section is 33 V.S.A. 1103, not 1124."
       },
-      "title": "Vermont Reach Up - Gross Income Test Against Payment Standard (33 V.S.A. Sec. 1124)",
-      "notes": "Vermont Reach Up gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=VT). Source: 33 V.S.A. Sec. 1124; Vermont DCF Reach Up Manual. Income limit ~ 138% FPL - among the most generous TANF thresholds nationally. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income (after $350 + 25% earnings disregard) is compared with the Reach Up payment standard, not gross income; DCF builds the payment standard from basic needs plus housing times a 49.6% ratable reduction, far below 138% FPL.. Quote: \"(1) Not less than the first $350.00 per month of earnings from an unsubsidized or subsidized job and 25 percent of the remaining earnings shall be disregarded in determining the amount of the family's financial assistance grant. The family shall receive the difference between countable income and th\" (https://legislature.vermont.gov/statutes/section/33/011/01103). Value left as loaded until Graham decides."
+      "title": "Vermont Reach Up - Net Income Below the Payment Standard (33 V.S.A. Sec. 1103)",
+      "notes": "countable_income is net earned income after the disregards plus net unearned income. The payment standard is the need for the household times 49.6 percent. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "one cent under the payment standard",
+      "on": "2026-01-15",
+      "facts": {
+        "countable_income": 84999,
+        "tanfPaymentStandard": 85000
+      },
+      "expect": true
+    },
+    {
+      "name": "equal to the payment standard, no benefit left",
+      "on": "2026-01-15",
+      "facts": {
+        "countable_income": 85000,
+        "tanfPaymentStandard": 85000
+      },
+      "expect": false
     }
   ],
   "origin": [

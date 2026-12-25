@@ -9,16 +9,17 @@
   "program": "chicago-citykey",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "guardianConsentPresent",
-      "unit": "see facts.json"
+      "fact": "guardian_consent_present",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -44,7 +45,7 @@
               "op": "eq",
               "args": [
                 {
-                  "fact": "guardianConsentPresent"
+                  "fact": "guardian_consent_present"
                 },
                 true
               ]
@@ -59,7 +60,6 @@
         }
       ],
       "evidence": {
-        "tier": 3,
         "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
       "change": {

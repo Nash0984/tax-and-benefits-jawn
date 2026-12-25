@@ -10,16 +10,16 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2027-10-01",
-        "to": "2028-09-30"
+        "from": "2029-10-01"
       },
       "status": "active",
-      "value": "PER <6.0% = 0% | 6.0 to <8.0% = 5% | 8.0 to <10.0% = 10% | >=10.0% = 15%. Starts FY2028; FY2028 uses FY2025 or FY2026 PER at the jurisdiction's election; FY2029 on uses the PER from 3 years earlier. Delayed start (FY2029 or FY2030) when PER x 1.5 >= 20%.",
+      "value": "PER <6.0% = 0% | 6.0 to <8.0% = 5% | 8.0 to <10.0% = 10% | >=10.0% = 15%. Starts FY2030; each year uses the PER from 3 fiscal years earlier (FY2030 uses FY2027).",
       "legal_basis": [
         {
           "citation": "7 U.S.C. 2013(a)(2)-(3); P.L. 119-21 sec. 10105",
@@ -27,20 +27,47 @@
           "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
           "quote": "beginning in fiscal year 2028, if the payment error rate of a State ... is-- (I) less than 6 percent, ... the State share shall be 0 percent; (II) equal to or greater than 6 percent but less than 8 percent, ... 5 percent; (III) equal to or greater than 8 percent but less than 10 percent, ... 10 percent; and (IV) equal to or greater than 10 percent, ... 15 percent.",
           "quote_sha256": "c595b07ff996c3d4e45d9b7bf11135dd3dbbf8f14f51d2a91e0f9e7c3e9e3021"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(1)",
+          "quote": "by striking ``Subject to clause (iii), beginning in fiscal year 2028'' and inserting ``Beginning in fiscal year 2030''",
+          "quote_sha256": "b740c6168a8c74c598ebd599780376c9674d01c656d7a4021a690e924927343c",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(2)",
+          "quote": "For fiscal year 2030 and each fiscal year thereafter, to calculate the applicable State share under clause (i), the Secretary shall use the payment error rate of the State for the third fiscal year preceding the fiscal year for which the State share is being calculated.",
+          "quote_sha256": "74620870e37b1bdb7fc2641541993191cbc66958a74cfbdf9d0b66fe1a4c3fc1",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "The White House, Congressional Bill H.R. 11270 Signed into Law (December 23, 2026)",
+          "role": "explains",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law",
+          "quote": "On Wednesday, December 23, 2026, the President signed into law:",
+          "quote_sha256": "0d2a99293b6fc33f257de53dd3eeb2bc074a96fe4176f71364dc18ab02559144",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "H.R. 11270, sec. 4102, signed December 23, 2026, moved the start of the State share from fiscal year 2028 to fiscal year 2030."
       },
       "title": "P.L. 119-21 sec. 10105 matching funds tiers - CONFIRMED from enacted text",
-      "notes": "Resolved 2026-10-25. Sec. 10103 is the utility allowance section; the three-tier FY2026 version is removed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
+      "notes": "The State share starts October 1, 2029 (fiscal year 2030). Section 4102 of H.R. 11270, signed December 23, 2026, moved the start from fiscal year 2028 and left the tiers unchanged. No State share applies before then. From fiscal year 2030 the rate used is the payment error rate for the third fiscal year before, so fiscal year 2030 uses the fiscal year 2027 rate. The same section struck the fiscal year 2028 choice between two rates and the delayed start for high error rates. Congress.gov had not posted the public law number on December 25, 2026. The figures match the rule snap.cost-share.tiers. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     }
   ],
   "origin": [

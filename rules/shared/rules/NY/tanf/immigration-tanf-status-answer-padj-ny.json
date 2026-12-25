@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-padj.ny",
+  "title": "New York: TANF answer for 1 immigration status",
+  "description": "New York answer in TANF for the statuses padj. Any other status takes the federal answer.",
+  "statement": "People who applied for a green card count as PRUCOL for Safety Net Assistance. Answer: Yes, Safety Net Assistance paid by New York. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: padj (Green card applicant, case pending). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "New York State Department of Health and Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
+                "quote_sha256": "e945c8cda32dd13e050a434a28a91250b75a7f7af7c283ce6922863b2903d3b0",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
+                "quote_sha256": "26ec99b9854c12359f46c05feb7b9e31fda3eb7c8b28a98726f0340e4bcbb0be",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+          "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
+          "quote_sha256": "e945c8cda32dd13e050a434a28a91250b75a7f7af7c283ce6922863b2903d3b0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+          "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
+          "quote_sha256": "26ec99b9854c12359f46c05feb7b9e31fda3eb7c8b28a98726f0340e4bcbb0be",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "OTDA GIS 23 TA/DC039 lists applicants for adjustment of status to LPR as PRUCOL for SNA."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card applicant, case pending in New York: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in New York: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

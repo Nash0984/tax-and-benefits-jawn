@@ -4,35 +4,77 @@
   "former_ids": [
     "ontology.ca_medicaid_work_req_4001"
   ],
-  "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
-  "statement": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
+  "title": "California Medi-Cal community-engagement requirement (effective January 1, 2027)",
+  "statement": "From January 1, 2027, this rule treats the requirement as met when the person is outside the covered group, is exempt, or meets a pathway in 42 CFR 435.552: 80 hours of work, community service, or work-program participation; enrollment at least half-time in a covered education program; an allowed combination totaling 80 hours (education hours count only when enrolled less than half-time); monthly MAGI-based income at least 80 times the applicable FLSA section 6 minimum wage; or, for a seasonal worker, average monthly income at that threshold over the preceding six months.",
   "program": "medicaid",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "federally_funded",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_ca_work_req_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours_monthly",
-      "unit": "see facts.json"
+      "unit": "count"
+    },
+    {
+      "fact": "community_service_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "work_program_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "education_enrolled_half_time",
+      "unit": "bool"
+    },
+    {
+      "fact": "education_uses_credit_hours",
+      "unit": "bool",
+      "description": "True when the educational program determines enrollment using credit hours."
+    },
+    {
+      "fact": "education_credit_hours",
+      "unit": "count",
+      "description": "Credit hours for the current term, used when the program uses credit hours."
+    },
+    {
+      "fact": "education_activity_hours_monthly",
+      "unit": "count",
+      "description": "Actual monthly class and educational-activity hours for programs that do not use credit hours."
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents",
+      "description": "Agency-calculated monthly MAGI income for the individual's MAGI household."
+    },
+    {
+      "fact": "is_seasonal_worker",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income_monthly_history_cents",
+      "unit": "cents",
+      "description": "Array of at least six monthly MAGI amounts from the preceding six months, oldest to newest, in cents."
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "logic": {
@@ -79,35 +121,143 @@
               ]
             },
             {
-              "op": "ge",
-              "args": [
-                {
-                  "fact": "work_hours_monthly"
-                },
-                80
-              ]
+              "ref": "medicaid-community-engagement-qualifying-activities"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "CA W&IC Sec. 14005 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001",
+          "citation": "Social Security Act \u00a71902(xx)(1), added by Pub. L. 119-21 \u00a771119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+          "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+          "quote": "States that provide Medicaid coverage to applicable individuals as defined in section 1902(xx) of the Act generally must comply with the community engagement requirement no later than January 1, 2027; States may implement the community engagement requirement earlier, provided that certain conditions are met."
+        },
+        {
+          "citation": "California H.R.1 Implementation Plan, California Department of Health Care Services (Jan. 29, 2026)",
+          "role": "implements",
+          "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+          "quote": "Beginning on January 1, 2027, under this new policy, eligible individuals must be found either in compliance with or exempt from the new work reporting requirements."
+        },
+        {
+          "citation": "Stakeholder News \u2013 November 24, 2026, California Department of Health Care Services",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/news/stakeholder-news-november-24-2026",
+          "role_note": "Reports California's individual and multistate good-faith exemption requests remain pending with CMS and that the hold-harmless option is subject to CMS approval."
+        },
+        {
+          "citation": "Stakeholder News \u2013 December 14, 2026, California Department of Health Care Services",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/news/stakeholder-news-december-14-2026",
+          "role_note": "Reports California submitted its request to elect the hold-harmless mitigation on December 7, 2026."
+        },
+        {
+          "citation": "State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "role_note": "Makes the hold-harmless period available through June 30, 2027, subject to CMS approval of a state mitigation plan."
+        },
+        {
+          "citation": "42 U.S.C. 1396a(xx)(2); P.L. 119-21 sec. 71119; 42 CFR 435.552(a)-(g)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552",
+          "quote": "(a) General rule. An applicable individual demonstrates community engagement for a month if the individual meets one or more of the following conditions: (1) The individual works not less than 80 hours. (2) The individual completes not less than 80 hours of community service. (3) The individual participates in a work program for not less than 80 hours. (4) The individual is enrolled in an educational program at least half-time. (5) The individual engages in any combination of the activities described in paragraphs (a)(1) through (4) of this section, for a total of not less than 80 hours; however, States are not permitted to combine educational program hours with another activity if the individual is enrolled in an educational program at least half-time. (6) The individual has a monthly income that is not less than the applicable minimum wage requirement under section 6 of the Fair Labor Standards Act of 1938 (29 U.S.C. 206(a)(1)(C)), multiplied by 80 hours. (7) The individual had an average monthly income over the preceding 6 months that is not less than the applicable minimum wage requirement under 29 U.S.C. 206(a)(1)(C) multiplied by 80 hours, and is a seasonal worker, as described in section 45R(d)(5)(B) of the Internal Revenue Code of 1986 (26 U.S.C. 45R(d)(5)(B)).",
+          "quote_sha256": "963be698847a41fa7ea30eccf28beed93913b991a7d77fb0635283f61d6703c5"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Replit Agent: verified against current eCFR 42 CFR 435.552 (issue date 2026-12-18) on 2026-12-21",
+        "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-21",
+        "reason": "Delegated community engagement compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways (work, community service, work program, half-time education, combined hours, monthly income, and seasonal-worker income) are evaluated."
       },
-      "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
-      "notes": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001. State-only undocumented adult coverage is not subject to the federal work requirement. Decides: medicaid_ca_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Requirement starts no later than the first quarter after Dec 31, 2026 (Jan 1, 2027) unless the State elects earlier; row effective.from is 2025-10-01. 80 hours (1396a(xx)(2)) and ages 19-64 match.. Quote: \"Except as provided in paragraph (11), beginning not later than the first day of the first quarter that begins after December 31, 2026, or, at the option of the State under a waiver or demonstration project under section 1315 of this title or the State plan, such earlier date as the State may specify\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+      "title": "California Medi-Cal community-engagement requirement (effective January 1, 2027)",
+      "notes": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 \u00a771119. State-only undocumented adult coverage is not subject to the federal work requirement. Decides: medicaid_ca_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. California DHCS's January 29, 2026 implementation plan confirms January 1, 2027, the federal default. The federal provision is Social Security Act \u00a71902(xx), 42 U.S.C. \u00a71396a(xx), added by Pub. L. 119-21 \u00a771119.\n\nImplementation timing and temporary protections are tracked separately from the rule's January 1, 2027 effective date. DHCS reported on November 24, 2026 that California's October 28 individual good-faith effort exemption request and its November multistate request remained pending with CMS. On December 14, DHCS reported submitting a request on December 7 to elect CMS's hold-harmless mitigation. CMS SMD 26-006 says CMS approval of the mitigation plan is required before implementation; no official approval of either exemption request or the hold-harmless mitigation was located as of December 21, 2026. Therefore, no approved protection period is recorded for California. If approved, the requested hold-harmless period would protect otherwise eligible applicants and members from denial or disenrollment solely for work-requirement noncompliance through June 30, 2027, while assessment and other eligibility requirements continue."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California work requirement applies on its first effective day",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": false
+    },
+    {
+      "name": "California work requirement is met with 80 hours on its first effective day",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "California community engagement is met by half-time educational enrollment with zero work hours",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "California community engagement is met by qualifying monthly income ($580.00)",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 58000,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
     }
   ],
   "origin": [

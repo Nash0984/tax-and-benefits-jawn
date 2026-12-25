@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_pa_tanf_sanction_graduated"
   ],
-  "title": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
-  "statement": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
+  "title": "Pennsylvania Cash Assistance - RESET Sanction Periods: 30 Days, 60 Days, Then Permanent (55 Pa. Code Sec. 165.61(b))",
+  "statement": "Pennsylvania Cash Assistance - RESET Sanction Periods: 30 Days, 60 Days, Then Permanent (55 Pa. Code Sec. 165.61(b))",
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "paCaSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "paCaSanctionDurationMonths",
-      "unit": "see facts.json"
+      "fact": "paCaSanctionOccurrence",
+      "unit": "count"
+    },
+    {
+      "fact": "paCaSanctionDurationDays",
+      "unit": "days"
+    },
+    {
+      "fact": "paCaSanctionPermanent",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -41,12 +50,52 @@
               ]
             },
             {
-              "op": "ge",
+              "op": "if",
               "args": [
                 {
-                  "fact": "paCaSanctionDurationMonths"
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "paCaSanctionOccurrence"
+                    },
+                    1
+                  ]
                 },
-                2
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "paCaSanctionDurationDays"
+                    },
+                    30
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "paCaSanctionOccurrence"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "paCaSanctionDurationDays"
+                        },
+                        60
+                      ]
+                    },
+                    {
+                      "fact": "paCaSanctionPermanent"
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -54,22 +103,70 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 165.53; 62 Pa. Stat. Sec. 432.3(g); 42 USC 607(e)(1); 45 CFR 261.54",
+          "citation": "55 Pa. Code 165.61(b)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter165/s165.61.html",
+          "locator": "Subsection (b)(1) to (3)",
+          "quote": "(1) For the first occurrence, ineligibility for cash assistance for 30 days, or until the recipient is willing to comply, whichever is longer. \n> \n> (2) For the second occurrence, ineligibility for cash assistance for 60 days, or until the recipient is willing to comply, whichever is longer. \n> \n> (3) For the third occurrence, permanent ineligibility for cash assistance.",
+          "quote_sha256": "8837f30a403dc8c445fa9a5e3d62ac957e523131f4e06a0d31b7aa96fea5b2a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania TANF State Plan effective October 1, 2024",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+          "locator": "Sanctions for Failure to Comply with RESET Requirements",
+          "quote": "First occurrence: 30 days or until the individual is willing to comply with RESET, whichever is longer.",
+          "quote_sha256": "ae9bbf13356b80f78a84dd5ebbb86cd6352f52a338f65eaa1cc4d944555b1aee",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored rule said every sanction lasts at least 2 months. The code sets 30 days for the first, 60 days for the second and permanent for the third, or until the person complies if longer."
       },
-      "title": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
-      "notes": "Pennsylvania Cash Assistance applies a graduated sanction for RESET work non-compliance. A first violation results in a minimum 2-month sanction period before the participant may re-engage (55 Pa. Code Sec. 165.53). Subsequent violations carry longer minimum durations. Z3 encodes: paCaSanctionApplied = 1 -> paCaSanctionDurationMonths must be >= 2. When paCaSanctionApplied = 0, no minimum duration constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: First sanction 30 days or until compliance (whichever longer); second 60 days; third permanent.. Quote: \"First occurrence: 30 days or until the individual is willing to comply with RESET, whichever is longer. Second occurrence: 60 days or until the individual is willing to comply with RESET, whichever is longer. Third occurrence: Permanently.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf). Value left as loaded until Graham decides."
+      "title": "Pennsylvania Cash Assistance - RESET Sanction Periods: 30 Days, 60 Days, Then Permanent (55 Pa. Code Sec. 165.61(b))",
+      "notes": "Three new facts: paCaSanctionOccurrence (1, 2 or 3), paCaSanctionDurationDays and paCaSanctionPermanent. In the first 24 months of assistance the sanction is on the individual; after that it is on the whole budget group. Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "First sanction of 30 days meets the minimum",
+      "on": "2026-12-01",
+      "facts": {
+        "paCaSanctionApplied": 1,
+        "paCaSanctionOccurrence": 1,
+        "paCaSanctionDurationDays": 30,
+        "paCaSanctionPermanent": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Second sanction of 59 days is too short",
+      "on": "2026-12-01",
+      "facts": {
+        "paCaSanctionApplied": 1,
+        "paCaSanctionOccurrence": 2,
+        "paCaSanctionDurationDays": 59,
+        "paCaSanctionPermanent": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Third sanction that is not permanent fails",
+      "on": "2026-12-01",
+      "facts": {
+        "paCaSanctionApplied": 1,
+        "paCaSanctionOccurrence": 3,
+        "paCaSanctionDurationDays": 90,
+        "paCaSanctionPermanent": false
+      },
+      "expect": false
     }
   ],
   "origin": [

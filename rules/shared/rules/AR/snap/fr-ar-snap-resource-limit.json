@@ -4,54 +4,176 @@
   "former_ids": [
     "fr_ar_snap_resource_limit"
   ],
-  "title": "Arkansas SNAP - Resource Limit ($2,750)",
-  "statement": "Arkansas SNAP - Resource Limit ($2,750)",
+  "title": "Arkansas SNAP asset limit: $3,000, or more with a member who is 60 or older or disabled",
+  "statement": "Arkansas SNAP asset limit: $3,000, or more with a member who is 60 or older or disabled",
   "program": "snap",
   "jurisdiction": "AR",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "resourceCents",
-      "unit": "see facts.json"
+      "fact": "countable_resources",
+      "unit": "cents"
+    },
+    {
+      "fact": "elderly_or_disabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_categorically_eligible",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "fact": "resourceCents"
+              "fact": "snap_categorically_eligible"
             },
-            275000
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "countable_resources"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "elderly_or_disabled"
+                    },
+                    450000,
+                    300000
+                  ]
+                }
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Ark. Code Ann. Sec. 20-76-401; 7 CFR 273.8(b)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Asset limits: $3,000, or $4,500 with a member age 60 or older or disabled",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,500 2 | 130%",
+          "quote_sha256": "241ef1a04954ec1b2c6495c8171e0040e66827a4eb4bc720c3830ec306edd829",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $2,750 was the fiscal year 2024 limit, and the test ignored the higher limit for elderly or disabled members and categorical eligibility."
       },
-      "title": "Arkansas SNAP - Resource Limit ($2,750)",
-      "notes": "Arkansas SNAP liquid and countable resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (>=60) or disabled member qualify for the $4,250 limit. AR does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006. Workbook source file: ar.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $5,500 under Arkansas BBCE for one 12-month period every 5 years, then $3,000 ($4,500 per chart footnote; $4,750 per FNS FY2027 figures) for elderly/disabled.. Quote: \"Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,500 2 | 130%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "title": "Arkansas SNAP asset limit: $3,000, or more with a member who is 60 or older or disabled",
+      "notes": "Arkansas counts a household as categorically eligible with assets up to $5,500, for one 12-month period every 5 years. Workbook source file: ar.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "snap_categorically_eligible"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "countable_resources"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "elderly_or_disabled"
+                    },
+                    475000,
+                    300000
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "The asset limit for households will remain unchanged for the 48 States and D.C., Alaska, Guam, Hawaii, and the U.S. Virgin Islands at $3,000. The asset limit for households where at least one person is age 60 or older, or is disabled, will increase to $4,750.",
+          "quote_sha256": "efb43e1d8c985768141eba92684c0cdb19bb7818857184d846890138afc488fa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,500 2 | 130%",
+          "quote_sha256": "241ef1a04954ec1b2c6495c8171e0040e66827a4eb4bc720c3830ec306edd829",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $2,750 was the fiscal year 2024 limit, and the test ignored the higher limit for elderly or disabled members and categorical eligibility."
+      },
+      "title": "Arkansas SNAP asset limit: $3,000, or more with a member who is 60 or older or disabled",
+      "notes": "Arkansas counts a household as categorically eligible with assets up to $5,500, for one 12-month period every 5 years. Workbook source file: ar.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$4,600 with an elderly member, September 2026: over $4,500",
+      "on": "2026-09-15",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "elderly_or_disabled": true,
+        "countable_resources": 460000
+      },
+      "expect": false
+    },
+    {
+      "name": "$4,600 with an elderly member, December 2026: under $4,750",
+      "on": "2026-12-01",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "elderly_or_disabled": true,
+        "countable_resources": 460000
+      },
+      "expect": true
     }
   ],
   "origin": [

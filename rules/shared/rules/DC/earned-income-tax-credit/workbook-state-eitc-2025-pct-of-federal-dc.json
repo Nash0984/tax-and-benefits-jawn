@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [
@@ -18,25 +19,38 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 70,
+      "value": 100,
       "legal_basis": [
         {
-          "citation": "D.C. Code Sec. 47-1806.04",
+          "citation": "D.C. Code Sec. 47-1806.04(f)(1)(B-2)(i)",
           "role": "sets",
-          "url": "https://otr.cfo.dc.gov/page/eitc-faqs"
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "locator": "Subsection (f)(1)(B-2)(i)",
+          "quote": "If a return is filed for the full calendar or fiscal year ending on December 31, 2025, an individual with a qualifying child who is allowed an earned income tax credit under § 32 of the Internal Revenue Code of 1986 shall be allowed a credit against the tax imposed by this chapter for the taxable year in an amount equal to 100% of the earned income tax credit",
+          "quote_sha256": "aaee5bc7a5b6ce3d053326d41593a8c7962e5200166dc5fe2a76b00c31f4564e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Office of Tax and Revenue, EITC FAQs",
+          "role": "explains",
+          "url": "https://otr.cfo.dc.gov/page/eitc-faqs",
+          "locator": "Percent of Federal EIC table",
+          "quote": "| 2025 | 100% |",
+          "quote_sha256": "e311edb74e1e2dc9f598b49c14de5001d6ff40ca320db204154ba7a7489c4cdf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "70 percent was the rate for tax years 2022 to 2024. The D.C. Code sets 100 percent for the year ending December 31, 2025, and 85 percent for 2026 to 2028."
       },
       "title": "DC EITC TY2025: rateAsFraction",
-      "notes": "notes: DC: 70% of federal EITC, fully refundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 100% (85% under the law before Act 26-217; IRS and eitc.dc.gov still show 85%). Quote: \"* Tax Year | Percent of Federal EIC * 2019 - 2021 | 40% * 2022 - 2024 | 70% * 2025 | 100% * 2026 - 2028 | 85%\" (https://otr.cfo.dc.gov/page/eitc-faqs). Value left as loaded until Graham decides."
+      "notes": "Rate for a filer with a qualifying child. Workbook source file: stateEitcTables.ts."
     }
   ],
   "origin": [

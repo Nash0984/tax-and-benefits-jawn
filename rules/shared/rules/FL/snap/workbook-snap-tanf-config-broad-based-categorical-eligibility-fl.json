@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [
@@ -17,25 +18,26 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": false,
+      "value": true,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 13, column hasBroadBasedCatEl (no citation in the source row)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Florida is on the FNA list of States that use broad-based categorical eligibility."
       },
       "title": "Florida broad based categorical eligibility",
-      "notes": "Florida does not use Broad-Based Cat-El. DCF administers SNAP. FL TANF (Florida Works) income limit is 26% FPL per Fla. Admin. Code Sec. 65A-4.201. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: true (listed as a BBCE State in the FNS chart, November 2026). Quote: \"The chart below shows which States implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... States (44) ... Florida | All households are eligible (notice) | No limit on assets | 200%\" (https://www.fna.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

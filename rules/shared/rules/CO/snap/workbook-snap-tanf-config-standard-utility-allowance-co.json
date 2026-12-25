@@ -4,38 +4,72 @@
   "former_ids": [
     "workbook.snap_tanf_config.standard_utility_allowance.co"
   ],
-  "title": "Colorado standard utility allowance",
-  "statement": "Colorado standard utility allowance",
+  "title": "Colorado SNAP heating and cooling allowance, monthly",
+  "statement": "Colorado SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "CO",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 44400,
+      "value": 59400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 18, column standardUtilityAllowance (no citation in the source row)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Colorado",
+          "quote": "FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Colorado | 594 | 377 | 71 | 71 | 71 | 71 | 71 | 97 | 7",
+          "quote_sha256": "cbeff7db62db0d9e127096e582f36c6accac8afb12c215d1d2cde60a3a9abf28",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $444 does not match any published amount for this period."
       },
-      "title": "Colorado standard utility allowance",
-      "notes": "Colorado uses Broad-Based Cat-El at 200% FPL. CDHS administers SNAP. No SSI state supplement. CO TANF (Colorado Works) income limit 130% FPL (Need Standard) per 9 CCR 2503-6. Payment schedule @verified 2026-05-27 from 9 CCR 2503-6, confirmed via co.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $594 (HCSUA column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Colorado | 594 | 377 | 71 | 71 | 71 | 71 | 71 | 97 | 7\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+      "title": "Colorado SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 61600,
+      "legal_basis": [
+        {
+          "citation": "10 CCR 2506-1, section 4.407.31",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=10%20CCR%202506-1&ruleVersionId=12742",
+          "quote": "HCUA Standard Effective October 1, 2026 $616",
+          "quote_sha256": "4e7ececab3ec972eaa09fd2d5b106891b377ddb997142e6c9e0194a01bb8a994",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $444 does not match any published amount for this period."
+      },
+      "title": "Colorado SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

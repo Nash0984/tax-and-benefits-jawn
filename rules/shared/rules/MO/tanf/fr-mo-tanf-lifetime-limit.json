@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_mo_tanf_lifetime_limit"
   ],
-  "title": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
-  "statement": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
+  "title": "Missouri Temporary Assistance - 45-Month Lifetime Limit (Mo. Rev. Stat. Sec. 208.040.5(5))",
+  "statement": "Missouri Temporary Assistance - 45-Month Lifetime Limit (Mo. Rev. Stat. Sec. 208.040.5(5))",
   "program": "tanf",
   "jurisdiction": "MO",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanfCountableMonths",
-      "unit": "see facts.json"
+      "fact": "tanf_countable_months",
+      "unit": "months"
     }
   ],
   "versions": [
@@ -28,30 +29,61 @@
           "op": "le",
           "args": [
             {
-              "fact": "tanfCountableMonths"
+              "fact": "tanf_countable_months"
             },
-            60
+            45
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Mo. Rev. Stat. Sec. 208.040; 13 CSR 40-26.010; 45 CFR 264.0(b)(1)",
+          "citation": "Mo. Rev. Stat. 208.040.5(5)",
           "role": "sets",
-          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.040"
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.040",
+          "locator": "Subsection 5(5)",
+          "quote": "Beginning January 1, 2016, the lifetime limit for temporary assistance for needy families shall be forty-five months.",
+          "quote_sha256": "4d2451bcf419e5e9567164e0a2b0305581b24211472d9aae8a02ddee7ce39320",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2.350",
+          "role": "explains",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "Section (1)(A)",
+          "quote": "(A) Effective January 1, 2016, the lifetime limit for participation in the TA program is forty-five (45) cumulative (not necessarily consecutive) months in which an adult in the household has received assistance",
+          "quote_sha256": "4b6d88bcb5f04f67249a1aec5cb8d93a96f7df9a6e7c9c3f2198073090db0dd4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Missouri cut the limit below the federal 60 months. State law has set 45 months since January 1, 2016."
       },
-      "title": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
-      "notes": "Missouri Work Assistance (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Missouri does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 45-month lifetime limit since January 1, 2016 (RSMo 208.040.5(5); 13 CSR 40-2.350). Quote: \"(5) Beginning January 1, 2016, the lifetime limit for temporary assistance for needy families shall be forty-five months.\" (https://revisor.mo.gov/main/OneSection.aspx?section=208.040). Value left as loaded until Graham decides."
+      "title": "Missouri Temporary Assistance - 45-Month Lifetime Limit (Mo. Rev. Stat. Sec. 208.040.5(5))",
+      "notes": "Hardship and domestic violence exemptions are allowed and are not modeled. Workbook source file: mo.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 45 is within the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 45
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 46 is over the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 46
+      },
+      "expect": false
     }
   ],
   "origin": [

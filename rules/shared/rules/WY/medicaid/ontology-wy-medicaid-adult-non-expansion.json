@@ -9,28 +9,29 @@
   "program": "medicaid",
   "jurisdiction": "WY",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "childrenUnder18",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_wy_adult_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -56,7 +57,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -65,7 +66,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
                             100
                           ]
@@ -76,7 +77,7 @@
                       "op": "or",
                       "args": [
                         {
-                          "fact": "isPregnant"
+                          "fact": "is_pregnant"
                         },
                         {
                           "op": "gt",
@@ -109,7 +110,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

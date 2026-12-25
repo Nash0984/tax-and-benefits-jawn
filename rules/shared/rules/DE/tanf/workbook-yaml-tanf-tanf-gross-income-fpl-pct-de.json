@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 17,
+      "value": 138.75,
       "legal_basis": [
         {
-          "citation": "Del. Code tit. 31 Sec. 505; 45 CFR Sec. 260.30",
+          "citation": "Delaware TANF State Plan 2023-2026, income tests",
           "role": "sets",
-          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf"
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf",
+          "locator": "Income tests",
+          "quote": "185% of the standard of need will be used in the gross income test. The standard of need used is 75% of the federal poverty level.",
+          "quote_sha256": "fcceffe4a8a741963811331771d16620fb24a4de5f13dd2eb331a00aab191915",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan 2026-2029, Exhibit 1",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Exhibit 1",
+          "quote": "Assistance is denied if the income exceeds 185% of the applicable TANF standard of need.",
+          "quote_sha256": "2c3de62131836de3a9f37783bc01d9b7bbd5cf36081c7cfb3499751f92617a2e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No Delaware text sets 17 percent. The gross limit is 185 percent of a standard of need that is 75 percent of the poverty level, which is 138.75 percent."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Delaware TANF State Plan (TANF-DE) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Gross income at or below 185% of the standard of need (standard of need is 75% FPL, so about 139% FPL). Quote: \"Gross income test: Compares the family's income to 185% of the applicable standard of need. Both applicants and recipients must pass this income test\" (https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf). Value left as loaded until Graham decides."
+      "notes": "185 percent times 75 percent. Delaware rounds to whole dollars twice, so the published limits differ by up to about a dollar. Net income has its own test."
     }
   ],
   "origin": [

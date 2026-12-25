@@ -1,0 +1,75 @@
+{
+  "format": "rule-record/1",
+  "id": "fpl.annual.household-guideline.ak",
+  "former_ids": [
+    "fpl.annual.household_guideline"
+  ],
+  "title": "Alaska annual Federal Poverty Guidelines (2026)",
+  "statement": "HHS annual poverty guidelines for Alaska by household size (1-8 persons and each additional person), effective 2026-01-13.",
+  "program": "federal-poverty-guidelines",
+  "agency": "U.S. Department of Health and Human Services",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-13"
+      },
+      "status": "active",
+      "value": {
+        "baseAmounts": [
+          19950,
+          27050,
+          34150,
+          41250,
+          48350,
+          55450,
+          62550,
+          69650
+        ],
+        "additionalPerson": 7100
+      },
+      "legal_basis": [
+        {
+          "citation": "91 FR 1797",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+          "quote": "Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "7196bab66fca680021f12b10de5543f7a82a84618500401ba0f3a4c8b810bff5",
+          "document_sha256": "c47bed7fea7f8714c3fa817c25f8005ac23699befa2e72ff0eb8c4e9ceebc822",
+          "retrieved_at": "2026-10-25T04:05:22Z"
+        },
+        {
+          "citation": "91 FR 1797",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+          "quote": "For Alaska, the 2026 poverty guideline for a family of four is $41,250.",
+          "quote_sha256": "5e806587192a30eb2fcf35290d4968ec208872754fe19285a636e7c8dee98abb",
+          "document_sha256": "c47bed7fea7f8714c3fa817c25f8005ac23699befa2e72ff0eb8c4e9ceebc822",
+          "retrieved_at": "2026-10-25T04:05:22Z"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from 91 FR 1797 Federal Register notice (jawnarch policy-parameters)",
+        "verified_at": "2026-10-25"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested quoted 2026 HHS Poverty Guidelines for Alaska from Nash0984/jawnarch."
+      },
+      "notes": "Unit: USD per household per year."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "commit": "bf5be0220c5c25e8e4372ecf9e0d204a40f4b543",
+      "path": "lib/policy-parameters/source/data/federal-benefit-parameters.json",
+      "locator": "key=fpl.annual.household_guideline, jurisdictionCode=AK, effectiveFrom=2026-01-13"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "format": "rule-record/1",
+  "id": "wic.adjunct-income-eligibility",
+  "title": "WIC adjunct income eligibility through SNAP, TANF or Medicaid (7 CFR 246.7(d)(2)(vi))",
+  "statement": "A WIC applicant meets the income test without counting income when they are certified for SNAP, certified or presumptively eligible for TANF or Medicaid, in a family certified for TANF, or in a family where a pregnant woman or an infant is certified for Medicaid.",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "x_certified_eligible_for_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_certified_or_presumptively_eligible_for_tanf",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_certified_or_presumptively_eligible_for_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_family_certified_eligible_for_tanf",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "x_certified_eligible_for_snap"
+            },
+            {
+              "fact": "x_certified_or_presumptively_eligible_for_tanf"
+            },
+            {
+              "fact": "x_certified_or_presumptively_eligible_for_medicaid"
+            },
+            {
+              "fact": "x_family_certified_eligible_for_tanf"
+            },
+            {
+              "fact": "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)",
+          "quote": "The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is:",
+          "quote_sha256": "29ad5a2c435e1325c9251497d9019d8f51053c39886c19e355b97749b1673a7f",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)(1)",
+          "quote": "Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+          "quote_sha256": "5f53b442c45c50b7f524949ed959decae1233fd049abceb00b9a2a3cd78d338d",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)(2)",
+          "quote": "A member of a family that is certified eligible to receive assistance under TANF, or a member of a family in which a pregnant woman or an infant is certified eligible to receive assistance under Medicaid.",
+          "quote_sha256": "22c18724d4c139162ace12a250b05d4ba0b38a0e5b3d4d9073a692c97343b6fb",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(C)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+          "locator": "246.7(d)(2)(vi)(C)",
+          "quote": "Persons who are adjunctively income eligible, as set forth in paragraphs (d)(2)(vi)(A) of this section, shall not be subject to the income limits established under paragraph (d)(1) of this section.",
+          "quote_sha256": "7c8bf4ccda304acca90ad2d8901e365e9c8a2258b577c213cb84a0ee3b53ac45",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's WIC and LIHEAP results (specification of 2026-12-11, section 7 rows W1, W2, L1 and L2; Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "219d367cc30b0a1ecb149536d759388c80875b0f4033d2c7e9b3a42c85bde64a"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 WIC income eligibility guidelines take effect (91 FR 23050). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. The applicant documents the certification (246.7(d)(2)(v)(A)). CHIP is not in the federal list; a State agency may accept other State-administered programs whose income limits are at or under its WIC guidelines (246.7(d)(2)(vi)(B)), which this rule does not cover. Older records on the same subject: fr-fed-wic-adjunct-eligibility, fr-fed-wic-adjunct-bypass, fr-us-wic-adjunct-eligible-categorical."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No program: not adjunctively income eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": false,
+        "x_certified_or_presumptively_eligible_for_tanf": false,
+        "x_certified_or_presumptively_eligible_for_medicaid": false,
+        "x_family_certified_eligible_for_tanf": false,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Certified for SNAP",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": true,
+        "x_certified_or_presumptively_eligible_for_tanf": false,
+        "x_certified_or_presumptively_eligible_for_medicaid": false,
+        "x_family_certified_eligible_for_tanf": false,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Presumptively eligible for Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": false,
+        "x_certified_or_presumptively_eligible_for_tanf": false,
+        "x_certified_or_presumptively_eligible_for_medicaid": true,
+        "x_family_certified_eligible_for_tanf": false,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Certified or presumptively eligible for TANF",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": false,
+        "x_certified_or_presumptively_eligible_for_tanf": true,
+        "x_certified_or_presumptively_eligible_for_medicaid": false,
+        "x_family_certified_eligible_for_tanf": false,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A child whose family is certified for TANF",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": false,
+        "x_certified_or_presumptively_eligible_for_tanf": false,
+        "x_certified_or_presumptively_eligible_for_medicaid": false,
+        "x_family_certified_eligible_for_tanf": true,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A child whose pregnant mother is certified for Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "x_certified_eligible_for_snap": false,
+        "x_certified_or_presumptively_eligible_for_tanf": false,
+        "x_certified_or_presumptively_eligible_for_medicaid": false,
+        "x_family_certified_eligible_for_tanf": false,
+        "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": true
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 246.7",
+      "locator": "(d)(2)(vi)"
+    }
+  ]
+}

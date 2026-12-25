@@ -11,12 +11,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2000-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
@@ -24,14 +25,14 @@
           "op": "if",
           "args": [
             {
-              "ref": "snap.gross_fail"
+              "ref": "snap.gross-fail"
             },
             "Gross income (line 9) exceeds limit (line 10)",
             {
               "op": "if",
               "args": [
                 {
-                  "ref": "snap.net_fail"
+                  "ref": "snap.net-fail"
                 },
                 "Net income (line 30) exceeds limit (line 31)",
                 {
@@ -75,14 +76,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
         "verified_at": "2026-11-30"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Reason ineligible",
       "notes": "Tier 2: Display text naming the first failing test. Not a quoted rule."

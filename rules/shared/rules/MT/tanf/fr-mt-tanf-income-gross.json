@@ -4,21 +4,30 @@
   "former_ids": [
     "fr_mt_tanf_income_gross"
   ],
-  "title": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
-  "statement": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
+  "title": "Montana TANF income tests: gross income below the Gross Monthly Income Standard and countable income below the Benefit Standard",
+  "statement": "Montana TANF income tests: gross income below the Gross Monthly Income Standard and countable income below the Benefit Standard",
   "program": "tanf",
   "jurisdiction": "MT",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_gross_income_limit",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_benefit_standard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,35 +38,88 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "and",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "gross_monthly_income"
+                },
+                {
+                  "fact": "tanf_gross_income_limit"
+                }
+              ]
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "countable_income"
+                },
+                {
+                  "fact": "tanf_benefit_standard"
+                }
+              ]
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "ARM 37.78.418; ARM 37.78.101; 45 CFR 260.30",
+          "citation": "Montana TANF State Plan, Budgeting Methodology",
           "role": "sets",
-          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf"
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "Section E",
+          "quote": "Countable earned and unearned income is tested prospectively against the Gross Monthly Income Standard (GMI) and the Benefit Standard for the household size and circumstances. ... If the family's income equals or exceeds either of these standards, the family is not eligible for benefits.",
+          "quote_sha256": "0e24f68d504039f9edb0b0d60a5ed2464be7c40e7cd36394bdf671693ac433f0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF 001, Monthly Income Standards",
+          "role": "explains",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf",
+          "locator": "Gross Monthly Income Standards and Benefit Standards",
+          "quote": "3 1465 ... 3 622",
+          "quote_sha256": "5cf9581f7f300a462df4ac8902d565bf8137a7b622ba82397a768cd1a91483eb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Montana does not test gross income against the payment standard. It tests gross income against the Gross Monthly Income Standard ($1,465 for 3) and countable income against the Benefit Standard ($622 for 3). The payment standard ($725 for 3) only sets the grant."
       },
-      "title": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
-      "notes": "Montana TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=MT). Source: ARM 37.78.418 (DPHHS). Income limit ~ 46% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income is tested against the GMI standard ($1,465 for 3, 185% of the net standard); countable income must be under the benefit standard ($622 for 3); payment standard is $725 for 3. Quote: \"GROSS MONTHLY INCOME STANDARDS: (Based on 30% of 2023 FPL) ... 3 | 1465 ... BENEFIT STANDARDS: (Based on 30% 2023 FPL) ... 3 | 622 ... PAYMENT STANDARDS: (Based on 35% of 2023 FPL) ... 3 | 725\" (https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf). Value left as loaded until Graham decides."
+      "title": "Montana TANF income tests: gross income below the Gross Monthly Income Standard and countable income below the Benefit Standard",
+      "notes": "New facts: tanf_gross_income_limit and tanf_benefit_standard, both from TANF 001 for the household size. The draft 2027 to 2029 plan keeps the same standards. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 3 with $1,464 gross and $621 countable passes",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 146400,
+        "tanf_gross_income_limit": 146500,
+        "countable_income": 62100,
+        "tanf_benefit_standard": 62200
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of 3 with countable income equal to the $622 Benefit Standard fails",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_monthly_income": 146400,
+        "tanf_gross_income_limit": 146500,
+        "countable_income": 62200,
+        "tanf_benefit_standard": 62200
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.caleitc.3.phase_in_end.ca"
   ],
-  "title": "CalEITC TY2025, 3 children: phaseInEndCents",
-  "statement": "CalEITC TY2025, 3 children: phaseInEndCents",
+  "title": "CalEITC, 3 or more children: earned income where the credit reaches its maximum",
+  "statement": "CalEITC, 3 or more children: earned income where the credit reaches its maximum",
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -18,25 +19,77 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 834700,
+      "value": 982300,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 5, column phaseInEndCents (no citation in the source row)",
+          "citation": "2025 Instructions for Form FTB 3514, California Earned Income Tax Credit Worksheet",
           "role": "sets",
-          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html"
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "locator": "Step 6, worksheet Part II, line 5",
+          "quote": "2 or more qualifying children, is the amount on line 3 less than $9,823?",
+          "quote_sha256": "4e4980a40c8f794f9252eb965b8a4a8aadfb9acc344f1899673ca87bca1a7cb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052(b)(2)(A)",
+          "role": "explains",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052",
+          "locator": "Subdivision (b)(2)(A) table: the earned income amount and the phaseout amount are the same figure before indexing",
+          "quote": "the earned income amount and the phaseout amount shall be determined as follows: ... | 2 or more qualifying children | $6,935 | $6,935 |",
+          "quote_sha256": "8128b4e81a0a6e2d77533d6dfb1d299f3302ed423995ff9d90c8e7b823f07d14",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored figure matches no Franchise Tax Board amount for tax year 2025. By statute the credit peaks and starts to fall at the same income, which the Form 3514 booklet gives as $9,823 for 2025 and $10,157 for 2026."
       },
-      "title": "CalEITC TY2025, 3 children: phaseInEndCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: $9,823 earned income at end of phase-in (TY2025 worksheet threshold). Quote: \"2 or more qualifying children, is the amount on line 3 less than $9,823?\" (https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html). Value left as loaded until Graham decides."
+      "title": "CalEITC, 3 or more children: earned income where the credit reaches its maximum",
+      "notes": "Workbook source file: calEitcTable.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 1015700,
+      "legal_basis": [
+        {
+          "citation": "2026 Instructions for Form FTB 3514, California Earned Income Tax Credit Worksheet",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "Step 6, worksheet Part II, line 5",
+          "quote": "2 or more qualifying children, is the amount on line 3 less than $10,157?",
+          "quote_sha256": "2495a22b73c907caf39ad83af4f3d8d846ee654d0f381df2bf9255e4d595804a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052(b)(2)(A)",
+          "role": "explains",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052",
+          "locator": "Subdivision (b)(2)(A) table: the earned income amount and the phaseout amount are the same figure before indexing",
+          "quote": "the earned income amount and the phaseout amount shall be determined as follows: ... | 2 or more qualifying children | $6,935 | $6,935 |",
+          "quote_sha256": "8128b4e81a0a6e2d77533d6dfb1d299f3302ed423995ff9d90c8e7b823f07d14",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored figure matches no Franchise Tax Board amount for tax year 2025. By statute the credit peaks and starts to fall at the same income, which the Form 3514 booklet gives as $9,823 for 2025 and $10,157 for 2026."
+      },
+      "title": "CalEITC, 3 or more children: earned income where the credit reaches its maximum",
+      "notes": "Workbook source file: calEitcTable.ts."
     }
   ],
   "origin": [

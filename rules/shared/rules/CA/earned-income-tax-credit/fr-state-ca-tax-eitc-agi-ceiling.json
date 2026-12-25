@@ -9,12 +9,13 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "inputs": [
     {
-      "fact": "adjustedGrossIncome",
-      "unit": "see facts.json"
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,7 +30,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             3195000
           ]
@@ -45,7 +46,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -68,7 +68,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             3290000
           ]
@@ -84,7 +84,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },

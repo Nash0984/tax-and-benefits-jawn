@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 323,
+      "value": 324,
       "legal_basis": [
         {
-          "citation": "DC Healthy Families CHIP - MACPAC Exhibit 35 (323% FPL eff. 2025); D.C. Code Sec. 4-1341.01",
+          "citation": "DC Department of Health Care Finance, Infants & Children (0-20)",
           "role": "sets",
-          "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
+          "url": "https://dhcf.dc.gov/service/infants-children-0-20",
+          "locator": "Table: Threshold in FPL",
+          "quote": "The District covers this group with household income up to 319% and 216% of the Federal Poverty Level ... 319% + 5% disregard",
+          "quote_sha256": "66b5e86f3cabb8c089359e4c14a80c98d095be9832b39504baab647f042d68d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: District of Columbia",
+          "quote": "District of Columbia 319 206–319 319 146–319 319 112–319 – 319 319",
+          "quote_sha256": "939262fb24b06eab28365f76e8518a05fbd7aa8f52d40174dbdb690b66d7583a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 323 matches no published figure. The District covers children through age 18 up to 319 percent plus the 5-point disregard, which is 324 percent."
       },
       "title": "DC CHIP income limit (% FPL)",
-      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 319% FPL (324% with the 5-point MAGI disregard). Quote: \"District of Columbia 319 206-319 319 146-319 319 112-319 - 319 319\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
+      "notes": "The percent includes the 5-point disregard, like most records in this series; the standard itself is 319 percent. The District has no separate CHIP: CHIP pays for these children inside Medicaid. Workbook source file: seedChipIncomeLimits.ts."
     }
   ],
   "origin": [

@@ -10,6 +10,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [
@@ -18,25 +19,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 30,
+      "value": 20,
       "legal_basis": [
         {
-          "citation": "7 CFR Sec. 246.10",
+          "citation": "7 CFR 246.7(f)(2)(iii)(B)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(f)"
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(f)(2)(iii)(B)",
+          "quote": "All other applicants shall be notified of their eligibility or ineligibility within 20 days of the date of the first request for Program benefits.",
+          "quote_sha256": "9ed1aa69e7f70eb693c4151c7f58e87380f6a05c9edb2f906015de57bc74301d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(f)(2)(iii)(A)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(f)(2)(iii)(A)",
+          "quote": "Special nutritional risk applicants shall be notified of their eligibility or ineligibility within 10 days of the date of the first request for Program benefits;",
+          "quote_sha256": "8c82ad46cc4f13c0bd0431a2aa49f7d62a5ebba346737f86d63ca73a784cc96e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal limit is 20 days from the first request for benefits, and 10 days for applicants at special nutritional risk. The stored 30 days has no source."
       },
       "title": "WIC: determinationDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 20 days (10 days for special nutritional risk applicants). Quote: \"(B) All other applicants shall be notified of their eligibility or ineligibility within 20 days of the date of the first request for Program benefits.\" (https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(f)). Value left as loaded until Graham decides."
+      "notes": "Applicants at special nutritional risk get an answer within 10 days, or up to 15 days where the State agency grants an extension."
     }
   ],
   "origin": [

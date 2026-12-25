@@ -10,37 +10,64 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01",
-        "to": "2026-09-30"
+        "from": "2029-10-01"
       },
       "status": "active",
-      "value": "<6% PER = 0% cost-share / 8-10% = 10% / >=10% = 15% (per P.L.119-21 S10103, already in citation register)",
+      "value": "PER <6.0% = 0% | 6.0 to <8.0% = 5% | 8.0 to <10.0% = 10% | >=10.0% = 15%. Starts FY2030; each year uses the PER from 3 fiscal years earlier (FY2030 uses FY2027).",
       "legal_basis": [
         {
-          "citation": "USDA FNS Press Release FNS-0003.25; P.L. 119-21 S10103",
+          "citation": "P.L. 119-21, sec. 10105 (7 U.S.C. 2013(a)(2)(B))",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
           "quote": "(IV) equal to or greater than 10 percent, the Federal share of the cost of the allotment ... shall be 85 percent, and the State share shall be 15 percent.",
           "quote_sha256": "906b6dde91524208ffbc24c917d4fc556134f27b6eb82389b72a80466e1fa993"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(1)",
+          "quote": "by striking ``Subject to clause (iii), beginning in fiscal year 2028'' and inserting ``Beginning in fiscal year 2030''",
+          "quote_sha256": "b740c6168a8c74c598ebd599780376c9674d01c656d7a4021a690e924927343c",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "Farm, Food, and National Security Act of 2026 (H.R. 11270, 119th Congress), sec. 4102, signed December 23, 2026, amending 7 U.S.C. 2013(a)(2)(B)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "locator": "sec. 4102(2)",
+          "quote": "For fiscal year 2030 and each fiscal year thereafter, to calculate the applicable State share under clause (i), the Secretary shall use the payment error rate of the State for the third fiscal year preceding the fiscal year for which the State share is being calculated.",
+          "quote_sha256": "74620870e37b1bdb7fc2641541993191cbc66958a74cfbdf9d0b66fe1a4c3fc1",
+          "retrieved_at": "2026-12-25",
+          "document_type": "enrolled bill"
+        },
+        {
+          "citation": "The White House, Congressional Bill H.R. 11270 Signed into Law (December 23, 2026)",
+          "role": "explains",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law",
+          "quote": "On Wednesday, December 23, 2026, the President signed into law:",
+          "quote_sha256": "0d2a99293b6fc33f257de53dd3eeb2bc074a96fe4176f71364dc18ab02559144",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "H.R. 11270, sec. 4102, signed December 23, 2026, moved the start of the State share from fiscal year 2028 to fiscal year 2030. The old text also left out the 5 percent tier and named section 10103; the tiers are in section 10105."
       },
       "title": "OBBBA cost-share tier assignment by PER",
-      "notes": "The tier THRESHOLDS are law (S10103, in citation register); which STATE falls in which tier is a fact derived from the FY2024 PER measurement Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: snap-medicaid-tanf-rules.md (Drive)."
+      "notes": "The State share starts October 1, 2029 (fiscal year 2030). Section 4102 of H.R. 11270, signed December 23, 2026, moved the start from fiscal year 2028 and left the tiers unchanged. No State share applies before then. From fiscal year 2030 the rate used is the payment error rate for the third fiscal year before, so fiscal year 2030 uses the fiscal year 2027 rate. The same section struck the fiscal year 2028 choice between two rates and the delayed start for high error rates. Congress.gov had not posted the public law number on December 25, 2026. The figures match the rule snap.cost-share.tiers. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
     }
   ],
   "origin": [

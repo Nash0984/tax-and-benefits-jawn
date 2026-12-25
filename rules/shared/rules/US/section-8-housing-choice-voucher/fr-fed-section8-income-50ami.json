@@ -10,16 +10,17 @@
   "agency": "Department of Housing and Urban Development",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "annualGrossIncome",
-      "unit": "see facts.json"
+      "fact": "areaMedianIncome",
+      "unit": "cents"
     },
     {
-      "fact": "areaMedianIncome",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -37,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "annualGrossIncome"
+                  "fact": "gross_annual_income"
                 }
               ]
             },
@@ -63,7 +64,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

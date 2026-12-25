@@ -4,21 +4,34 @@
   "former_ids": [
     "fr_wa_tanf_work_exempt_infant"
   ],
-  "title": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
-  "statement": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
+  "title": "Washington WorkFirst - Infant Care Exemption: Child Under Two Years, 24 Months in a Lifetime (WAC 388-310-0300)",
+  "statement": "Washington WorkFirst - Infant Care Exemption: Child Under Two Years, 24 Months in a Lifetime (WAC 388-310-0300)",
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
+      "fact": "child_under_12_weeks",
+      "unit": "bool"
+    },
+    {
       "fact": "infantAgeMonths",
-      "unit": "see facts.json"
+      "unit": "months"
+    },
+    {
+      "fact": "infant_exemption_claimed",
+      "unit": "bool"
+    },
+    {
+      "fact": "infant_exemption_months_used",
+      "unit": "months"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,12 +45,47 @@
           "op": "or",
           "args": [
             {
-              "op": "gt",
+              "op": "not",
               "args": [
                 {
-                  "fact": "infantAgeMonths"
-                },
-                11
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "infant_exemption_claimed"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "lt",
+                              "args": [
+                                {
+                                  "fact": "infantAgeMonths"
+                                },
+                                24
+                              ]
+                            },
+                            {
+                              "op": "lt",
+                              "args": [
+                                {
+                                  "fact": "infant_exemption_months_used"
+                                },
+                                24
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "child_under_12_weeks"
+                        }
+                      ]
+                    }
+                  ]
+                }
               ]
             },
             {
@@ -54,22 +102,64 @@
       },
       "legal_basis": [
         {
-          "citation": "WAC 388-310-1600(1)(c); RCW 74.08A.010; 42 USC 607(b)(5)(B)",
+          "citation": "WAC 388-310-0300(1)",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0300"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0300",
+          "locator": "subsection (1)",
+          "quote": "Either you or the other parent, living in the household, may claim an infant exemption from participating in WorkFirst activities provided you: (a) Have a child under two years of age; (b) Choose to not fully participate in the WorkFirst program (see WAC [388-310-0400](http://app.leg.wa.gov/WAC/default.aspx?cite=388-310-0400) ); and (c) Have not used up your lifetime 24 month infant care exemption; or (d) You have used your lifetime 24 month infant care exemption, but have a child under the age of 12 weeks.",
+          "quote_sha256": "287969c85854e97ed88f654e87e9ccc533ab4d31504e1247aee4defcc683a729",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The exemption covers a child under two years, not under 12 months, and lasts 24 months in a lifetime. After that it covers only a child under 12 weeks. The parent has to choose it, and the section is WAC 388-310-0300."
       },
-      "title": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
-      "notes": "Washington WorkFirst exempts a parent or caretaker relative from WorkFirst participation requirements when the youngest child in the household is under 12 months of age (WAC 388-310-1600(1)(c)). This exemption may be used for a maximum of 12 months total. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Child under 2 years; 24-month lifetime infant exemption; child under 12 weeks after the 24 months are used (WAC 388-310-0300(1), eff. 9/6/24).. Quote: \"(a) Have a child under two years of age; (b) Choose to not fully participate in the WorkFirst program (see WAC 388-310-0400); and (c) Have not used up your lifetime 24 month infant care exemption; or (d) You have used your lifetime 24 month infant care exemption, but have a child under the age of 12\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0300). Value left as loaded until Graham decides."
+      "title": "Washington WorkFirst - Infant Care Exemption: Child Under Two Years, 24 Months in a Lifetime (WAC 388-310-0300)",
+      "notes": "An exempt parent may still have to do up to 20 hours a week of mental health or substance use treatment (subsection (2)). In effect since September 6, 2024 (WSR 24-16-120). Workbook source file: seedCaNyPaWaZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "child of 18 months, exemption claimed and given",
+      "on": "2026-01-15",
+      "facts": {
+        "infantAgeMonths": 18,
+        "child_under_12_weeks": false,
+        "infant_exemption_claimed": true,
+        "infant_exemption_months_used": 5,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "child of 18 months, exemption claimed and refused",
+      "on": "2026-01-15",
+      "facts": {
+        "infantAgeMonths": 18,
+        "child_under_12_weeks": false,
+        "infant_exemption_claimed": true,
+        "infant_exemption_months_used": 5,
+        "workParticipationExempt": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "24 months used up, child over 12 weeks",
+      "on": "2026-01-15",
+      "facts": {
+        "infantAgeMonths": 18,
+        "child_under_12_weeks": false,
+        "infant_exemption_claimed": true,
+        "infant_exemption_months_used": 24,
+        "workParticipationExempt": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_al_tanf_income_20fpl"
   ],
-  "title": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
-  "statement": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
+  "title": "Alabama TANF - Net Income Test Against the Payment Standard, With a $10 Minimum Grant (Ala. Admin. Code r. 660-2-2-.27)",
+  "statement": "Alabama TANF - Net Income Test Against the Payment Standard, With a $10 Minimum Grant (Ala. Admin. Code r. 660-2-2-.27)",
   "program": "tanf",
   "jurisdiction": "AL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,44 +33,80 @@
           "op": "le",
           "args": [
             {
-              "op": "mul",
+              "op": "add",
               "args": [
-                100,
                 {
-                  "fact": "monthlyGrossIncome"
-                }
+                  "fact": "countable_income"
+                },
+                1000
               ]
             },
             {
-              "op": "mul",
-              "args": [
-                20,
-                {
-                  "fact": "federalPovertyLevel"
-                }
-              ]
+              "fact": "tanfPaymentStandard"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Ala. Code Sec. 38-2-6; Ala. Admin. Code r. 660-X-2-.16; 45 CFR 260.30",
+          "citation": "Ala. Admin. Code r. 660-2-2-.27",
           "role": "sets",
-          "url": "https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-N-Sec-2-Public-Assistance-Payment-Manual.pdf"
+          "url": "https://admincode.legislature.state.al.us/api/chapter/660-2-2",
+          "locator": "660-2-2-.27, Need Requirement-General",
+          "quote": "To be eligible based on need, the family must not have total net countable income equal to or in excess of the appropriate payment standard subject to the minimum payment regulations of Rule No. 660-2-2-.10.",
+          "quote_sha256": "59b8f9631631afb314e7e3fc4699a953d1d356a68cfa8c4825a748de6493f02a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ala. Admin. Code r. 660-2-2-.10",
+          "role": "sets",
+          "url": "https://admincode.legislature.state.al.us/api/chapter/660-2-2",
+          "locator": "660-2-2-.10",
+          "quote": "The minimum grant is $10.",
+          "quote_sha256": "b91a2083e31d0e4ebb9b421c6cc908de959ddb0693673343ef9463fbfe843a9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama DHR, DHR-FAD-595 (October 2023)",
+          "role": "explains",
+          "url": "https://dhr.alabama.gov/wp-content/uploads/2023/10/DHR-FAD-595-Oct.23.pdf",
+          "locator": "page 2",
+          "quote": "“In need” means the family does not have net monthly income that equals or is more than the payment standard and is eligible for at least $10.",
+          "quote_sha256": "d3818c43aad5a4c687544209f350e92605354afb701a13bff9732ee57ea5be16",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Alabama has no 20 percent of poverty test. Need is net countable income against the dollar payment standard ($344 for 3), and the family must be due at least $10."
       },
-      "title": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
-      "notes": "Alabama TANF income ceiling: gross monthly income must not exceed approximately 20% of the Federal Poverty Level - among the most restrictive TANF income limits nationally. Payment amounts have been largely frozen since the 1990s. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 20 x federalPovertyLevel. Workbook source file: al.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income after disregards (30% work expense, child care) must not exceed the payment standard; payment standard for 3 is $344/month (2024 TANF State Plan Attachment E), about 15% of the 2026 FPL for 3 ($2,277).. Quote: \"A family with income applying for or receiving assistance may receive and/or continue to receive aid if otherwise eligible only if the total family gross income of the assistance unit after allowable disregards and deductions does not exceed the payment standard for the applicable family size and th\" (https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-N-Sec-2-Public-Assistance-Payment-Manual.pdf). Value left as loaded until Graham decides."
+      "title": "Alabama TANF - Net Income Test Against the Payment Standard, With a $10 Minimum Grant (Ala. Admin. Code r. 660-2-2-.27)",
+      "notes": "countable_income is income after the 30 percent work expense and child care deduction. All earnings from new employment are disregarded for the first 12 months. Workbook source file: al.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Unit of 3 ($344), countable $334: due exactly $10, passes",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 33400,
+        "tanfPaymentStandard": 34400
+      },
+      "expect": true
+    },
+    {
+      "name": "Unit of 3 ($344), countable $334.01: due under $10, fails",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_income": 33401,
+        "tanfPaymentStandard": 34400
+      },
+      "expect": false
     }
   ],
   "origin": [

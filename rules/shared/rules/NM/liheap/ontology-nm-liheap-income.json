@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.nm_liheap_income"
   ],
-  "title": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
-  "statement": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
+  "title": "New Mexico LIHEAP income limit is 150 percent of the federal poverty guidelines.",
+  "statement": "New Mexico LIHEAP income limit is 150 percent of the federal poverty guidelines.",
   "program": "liheap",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_150_percent",
-      "unit": "see facts.json"
+      "fact": "gross_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income",
-      "unit": "see facts.json"
+      "fact": "fpl_150_percent",
+      "unit": "cents"
     },
     {
       "fact": "liheap_nm_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -59,25 +60,67 @@
       },
       "legal_basis": [
         {
-          "citation": "NMAC 10.8.2.11; 42 USC 8624",
+          "citation": "NM LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
           "role": "sets",
-          "url": "https://www.hca.nm.gov/wp-content/uploads/Heating-and-Cooling-Point-and-Income-Guide-2026.pdf",
-          "quote": "Income no more than 150% of Poverty",
-          "quote_sha256": "1c39ecfeae483b20f9e04dc2baddff7730a95c5b772e8b3e384f691d6c003953"
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/NM_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "2a86a99a8edff7b81541727fe18de4f2ab6f39f5f91d73f89d9fa53eff9d139d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NM LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/NM_Plan_2026.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "2a86a99a8edff7b81541727fe18de4f2ab6f39f5f91d73f89d9fa53eff9d139d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The logic is right. Only the title is wrong: New Mexico uses 150 percent of the poverty guideline, and its plans have no 60 percent of State median income limit."
       },
-      "title": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
-      "notes": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children Decides: liheap_nm_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Mexico LIHEAP income limit is 150 percent of the federal poverty guidelines.",
+      "notes": "Same logic as before. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income equal to 150 percent, marked eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 199500,
+        "fpl_150_percent": 199500,
+        "liheap_nm_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income equal to 150 percent, marked ineligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 199500,
+        "fpl_150_percent": 199500,
+        "liheap_nm_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 150 percent, marked ineligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 199501,
+        "fpl_150_percent": 199500,
+        "liheap_nm_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

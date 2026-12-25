@@ -9,20 +9,21 @@
   "program": "snap",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
       "fact": "snap_ga_gross_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -45,7 +46,7 @@
                       "op": "mul",
                       "args": [
                         {
-                          "fact": "grossMonthlyIncome"
+                          "fact": "gross_monthly_income"
                         },
                         100
                       ]
@@ -54,7 +55,7 @@
                       "op": "mul",
                       "args": [
                         {
-                          "fact": "federalPovertyLevel"
+                          "fact": "federal_poverty_level"
                         },
                         130
                       ]
@@ -71,22 +72,25 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(a); 7 U.S.C. Sec. 2014(c)",
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Georgia | All households are eligible (TANF Community Outreach Services brochure) | No limit on assets | 130%",
+          "quote_sha256": "466dac6f46a7af0a16adeb829bc8615e710aa4e61b59ab7438af2ab03319f596",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. 130 percent is right. Only the note saying that the source differs was out of date."
       },
       "title": "Georgia SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Georgia has not elected Broad-Based Categorical Eligibility.",
-      "notes": "Georgia SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Georgia has not elected Broad-Based Categorical Eligibility. Decides: snap_ga_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Georgia implements BBCE: 130% gross limit, no asset limit. Quote: \"Georgia | All households are eligible (TANF Community Outreach Services brochure) | No limit on assets | 130%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+      "notes": "The value was checked again on 2026-12-25 and is right. Georgia uses broad-based categorical eligibility with a 130 percent limit and no asset limit. Workbook source file: stateRules.ts."
     }
   ],
   "origin": [

@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 209,
+      "value": 313,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "IDHS Policy Manual PM I-03-00, Medical Programs",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.dhs.state.il.us/page.aspx?item=12277",
+          "locator": "All Kids Assist",
+          "quote": "medical benefits for children under age 19 whose income is above the Family Assist income limit, but equal to or less than 318% of the FPL.",
+          "quote_sha256": "aa827a75deaa132b5da618e68d5ffef1f38f57a657abb28f73b10b8138e5cb28",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Illinois",
+          "quote": "|Illinois |313% |313% |313% |N/A |208% |N/A |133% |133% |",
+          "quote_sha256": "76d4c5886a77188ed2d6fc270c451d4ee7858d2877f270b4f6c868d5bec1cb60",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 209 is not the limit for children; it matches the top of an old All Kids premium tier. All Kids covers children under 19 up to 318 percent, which is 313 percent plus the 5-point disregard."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Illinois. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Children Medicaid ages 0-1 313%; ages 1-5 313%; ages 6-18 313%; Separate CHIP N/A. Quote: \"Illinois | 313% | 313% | 313% | N/A | 208% | N/A | 133% | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (318 percent with it)."
     }
   ],
   "origin": [

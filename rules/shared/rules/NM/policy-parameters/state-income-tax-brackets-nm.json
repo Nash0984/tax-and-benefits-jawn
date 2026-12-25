@@ -1,0 +1,61 @@
+{
+  "format": "rule-record/1",
+  "id": "state.income-tax.brackets.nm",
+  "title": "NM State Income Tax Brackets (TY2025)",
+  "statement": "NM state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "program": "policy-parameters",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 550000,
+          "rate": 1.7
+        },
+        {
+          "upTo": 1100000,
+          "rate": 3.2
+        },
+        {
+          "upTo": 1600000,
+          "rate": 4.7
+        },
+        {
+          "upTo": 21000000,
+          "rate": 4.9
+        },
+        {
+          "upTo": null,
+          "rate": 5.9
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "NMSA § 7-2-7(A)(1); NMSA § 7-2-7(A)(2); NMSA § 7-2-7(A)(3)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported TY2025 NM state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedStateTaxBrackets.ts",
+      "locator": "TY2025_BRACKETS:NM"
+    }
+  ]
+}

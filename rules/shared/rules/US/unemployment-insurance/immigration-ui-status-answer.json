@@ -1,0 +1,636 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.ui.status-answer",
+  "title": "Unemployment insurance: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Unemployment insurance. The worker must have been authorized to work when the wages were earned. Automatic work permit extensions ended, so check SAVE rather than the date on the card.",
+  "statement": "The worker must have been authorized to work when the wages were earned. Automatic work permit extensions ended, so check SAVE rather than the date on the card. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "unemployment-insurance",
+  "agency": "U.S. Department of Labor",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "26 U.S.C. 3304(a)(14)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+                "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+                "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 3304(a)(14)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+          "quote": "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )",
+          "quote_sha256": "1933918dcc8da01e0e8e10c501a06ee482aac48143d97601c3bd44980f49dc77",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 65306 (Oct. 14, 2026), 8 CFR part 274a",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-14/html/2026-20955.htm",
+          "quote": "DATES: This final rule is effective on October 14, 2026.",
+          "quote_sha256": "96f11810bea38374ca306db650f8c2a3eac0458355cb4fa1211a5ffe987dd1e1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 65306 (Oct. 14, 2026), 8 CFR part 274a",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-14/html/2026-20955.htm",
+          "quote": "for renewal applications filed on or after October 30, 2025, a pending Form I-765 and associated receipt notice will no longer operate to automatically extend EAD validity under DHS regulations.",
+          "quote_sha256": "266d251119066c60b8ec5df8e2852fcc99c18ae0bdad2784d529328b698f4292",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1320b-7(d)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t42/s1320b-7",
+          "quote": "(d) Citizenship or immigration status requirements; documentation; verification by Immigration and Naturalization Service; denial of benefits; hearing",
+          "quote_sha256": "4e1a2ad7bc68e8ed3c0d42c76c3f9ec1264a43b4fea129ebdc562bf97a040e69",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: unemployment-insurance.immigration-status.alien-services-lawful-status. Verification flags: The statute says 'lawfully present for purposes of performing such services', not 'authorized to work'. The work-authorization reading is DOL's (UIPL 1-86). oui.doleta.gov returned 403 to this proxy, so it is not saved or quoted here. 91 FR 65306 ends automatic extension of EADs for renewal filings on or after October 30, 2025. It does not mention SAVE or unemployment insurance as a rule. The site's 'check SAVE rather than the date on the card' is guidance, not text of this rule. The rule is about wages earned while authorized and, per DOL, current authorization when claiming. State law adds its own tests, so Y means the federal bar does not apply. federalregister.gov did not load through the proxy; govinfo copy used."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylum applicant, case pending: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "SD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 20,
       "legal_basis": [
         {
-          "citation": "ARSD 67:46:03:12; 45 CFR Sec. 260.30",
+          "citation": "ARSD 67:10:03:05",
           "role": "sets",
-          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05"
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05",
+          "locator": "Whole rule",
+          "quote": "each employed member of the assistance unit whose earned income is considered when determining the assistance grant is allowed a standard earned income deduction of $90 plus 20 percent of the individual's remaining gross earned income.",
+          "quote_sha256": "ac4a091ccdc22f380f9a52aadd6f267d6f3abf43f7ceefc1a41ea2d269694045",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 50 percent is wrong. South Dakota deducts $90 and then 20 percent of the remaining gross earnings."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: South Dakota TANF State Plan; WRD 2023 Table II.A.1. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $90 plus 20% of remaining gross earned income. Quote: \"each employed member of the assistance unit whose earned income is considered when determining the assistance grant is allowed a standard earned income deduction of $90 plus 20 percent of the individual's remaining gross earned income.\" (https://sdlegislature.gov/Rules/Administrative/67:10:03:05). Value left as loaded until Graham decides."
+      "notes": "The 20 percent applies to earnings left after the first $90 for each working member."
     }
   ],
   "origin": [

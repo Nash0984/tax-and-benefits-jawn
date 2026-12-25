@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -36,7 +38,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -45,7 +47,7 @@
               "args": [
                 49,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -60,16 +62,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "North Carolina has no 49 percent of poverty screen. N.C. Gen. Stat. 108A-27.01 sets net income limits in dollars. The corrected rule fr-nc-tanf-income-gross holds the test."
       },
       "title": "North Carolina Work First - Income Screen (~49% FPL; 10A NCAC 71A)",
-      "notes": "North Carolina Work First payment standard income ceiling: gross monthly income must not exceed approximately 49% of the Federal Poverty Level (based on the Work First payment standard table per 10A NCAC 71A). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 49 x federalPovertyLevel. Workbook source file: nc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net income limit $6,528 a year for 3 ($544 a month, about 24% of the 2025 FPL); payment is 50% of the standard of need. Quote: \"The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below. The payment level for Work First Family Assistance shall be fifty percent (50%) of the standard of need. ... 3 6,528\" (https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html). Value left as loaded until Graham decides."
+      "notes": "North Carolina Work First payment standard income ceiling: gross monthly income must not exceed approximately 49% of the Federal Poverty Level (based on the Work First payment standard table per 10A NCAC 71A). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 49 x federalPovertyLevel. Workbook source file: nc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: North Carolina has no 49 percent of poverty screen. N.C. Gen. Stat. 108A-27.01 sets net income limits in dollars. The corrected rule fr-nc-tanf-income-gross holds the test."
     }
   ],
   "origin": [

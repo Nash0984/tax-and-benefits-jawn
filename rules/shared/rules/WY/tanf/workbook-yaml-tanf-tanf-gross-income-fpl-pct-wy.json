@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "WY",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 36,
       "legal_basis": [
         {
-          "citation": "Wyo. Stat. Sec. 42-2-107; 45 CFR Sec. 260.30",
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
           "role": "sets",
-          "url": "https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/table-ii-power-income-limits"
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "maximum payment test, (B)(V) and (VI)",
+          "quote": "(V) The balance is c ompared against the maximum payment for the number of eligible individuals. (VI) The case shall be eligible when the balance in (V) is less than the maximum payment.",
+          "quote_sha256": "6806c2d36eb0c3b828c693c0f81c3d4cd13d66fd37180c9dad99a268a165393b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wyoming sets no percent of the poverty level for POWER, its TANF program. Income after the disregard must be less than the maximum payment, a dollar table by unit size that changes each July 1. The rule fr-wy-tanf-income-gross holds the test once corrected."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Wyoming TANF State Plan (POWER) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Table II sets dollar income guidelines (maximum payment plus EID) by unit size; no percent-of-FPL test. Quote: \"POWER Income Guidelines July 1, 2026 - June 30, 2027 *EID = Earned Income Disregard\" (https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/table-ii-power-income-limits). Value left as loaded until Graham decides."
+      "notes": "Source publication: Wyoming TANF State Plan (POWER) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Wyoming sets no percent of the poverty level for POWER, its TANF program. Income after the disregard must be less than the maximum payment, a dollar table by unit size that changes each July 1. The rule fr-wy-tanf-income-gross holds the test once corrected."
     }
   ],
   "origin": [

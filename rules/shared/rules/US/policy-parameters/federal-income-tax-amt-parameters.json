@@ -1,0 +1,66 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.income-tax.amt-parameters",
+  "former_ids": [
+    "federal.income_tax.amt.2025"
+  ],
+  "title": "Federal Alternative Minimum Tax Exemption Parameters (TY2025)",
+  "statement": "Federal AMT exemption amounts and phaseout thresholds by filing status for tax year 2025.",
+  "program": "policy-parameters",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "single": {
+          "exemptionAmount": 88100,
+          "rateThreshold": 239100
+        },
+        "married_filing_jointly": {
+          "exemptionAmount": 137000,
+          "rateThreshold": 239100
+        },
+        "married_filing_separately": {
+          "exemptionAmount": 68500,
+          "rateThreshold": 119550
+        },
+        "head_of_household": {
+          "exemptionAmount": 88100,
+          "rateThreshold": 239100
+        },
+        "qualifying_surviving_spouse": {
+          "exemptionAmount": 137000,
+          "rateThreshold": 239100
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Revenue Procedure 2024-40, section 3.11; 2025 Instructions for Form 6251",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo tax import",
+        "at": "2026-12-13",
+        "reason": "Imported federal.income_tax.amt.2025 from Nash0984/jawnarch."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "federal.income_tax.amt.2025"
+    }
+  ]
+}

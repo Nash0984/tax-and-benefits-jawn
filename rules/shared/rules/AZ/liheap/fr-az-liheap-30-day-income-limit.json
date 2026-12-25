@@ -1,0 +1,377 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-az-liheap-30-day-income-limit",
+  "title": "Arizona LIHEAP 30-day gross-income limit screen",
+  "statement": "True when the household's Arizona DES-defined gross income for the 30-day period before and including the application date does not exceed the published monthly income limit for the eligible household size: the table amount for sizes 1 through 12, and $710 more for each eligible member above 12. This is an income-limit screen only, not a final LIHEAP eligibility decision or a benefit amount.",
+  "program": "liheap",
+  "agency": "Arizona Department of Economic Security",
+  "jurisdiction": "AZ",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "az_liheap_30_day_gross_income",
+      "unit": "cents",
+      "description": "Gross household income in cents for the 30-day period before and including the application date, counted and excluded under Arizona DES LIHEAP policy. Income is total household income before taxes and deductions; for mixed-status households, count income of all members age 18 or older regardless of eligibility."
+    },
+    {
+      "fact": "az_liheap_eligible_household_size",
+      "unit": "count",
+      "description": "Number of eligible household members Arizona DES counts toward LIHEAP household size. For mixed-status households, only eligible members are included in the size. Only sizes 1 through 12 are covered by this screen."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "az_liheap_eligible_household_size"
+                },
+                1
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "az_liheap_30_day_gross_income"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "az_liheap_eligible_household_size"
+                        },
+                        1
+                      ]
+                    },
+                    293657,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "az_liheap_eligible_household_size"
+                            },
+                            2
+                          ]
+                        },
+                        384013,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "az_liheap_eligible_household_size"
+                                },
+                                3
+                              ]
+                            },
+                            474369,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "az_liheap_eligible_household_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                564725,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "az_liheap_eligible_household_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    655081,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "az_liheap_eligible_household_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        745437,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "az_liheap_eligible_household_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            762379,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "eq",
+                                                  "args": [
+                                                    {
+                                                      "fact": "az_liheap_eligible_household_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                779321,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "eq",
+                                                      "args": [
+                                                        {
+                                                          "fact": "az_liheap_eligible_household_size"
+                                                        },
+                                                        9
+                                                      ]
+                                                    },
+                                                    796262,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "eq",
+                                                          "args": [
+                                                            {
+                                                              "fact": "az_liheap_eligible_household_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        },
+                                                        838500,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "eq",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "az_liheap_eligible_household_size"
+                                                                },
+                                                                11
+                                                              ]
+                                                            },
+                                                            909500,
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                980500,
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    71000,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "az_liheap_eligible_household_size"
+                                                                        },
+                                                                        12
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Arizona DES, Low Income Home Energy Assistance Program Policy, Revision 16A, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/dl/CCSD-LIHEAP-Policy.pdf",
+          "locator": "Sections 1.9, 3.1, and Appendix A",
+          "quote": "The total Household income for all Household members before taxes and other deductions. ... Only Eligible Household Members will be considered as part of the Household size ... Income from all Household members aged 18 and older - regardless of eligibility - is considered Household income. ... Applicants must provide income verification for the 30-day period prior to and including the date of application. ... APPENDIX A - LIHEAP Income Eligibility by Household Size ... 12 $9,805 ... EACH ADDL OVER 12 ... +$710"
+        },
+        {
+          "citation": "Arizona DES, SFY 2027 CAPS and LIHEAP Income Limits, effective July 1, 2026 through June 30, 2027",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/media/CAN_Alert_05-22-26_SFY27.pdf",
+          "locator": "30-Day Income Limits table, LIHEAP column",
+          "quote": "Effective July 1, 2026 through June 30, 2027. Household size 1: $2,936.57; 2: $3,840.13; 3: $4,743.69; 4: $5,647.25; 5: $6,550.81; 6: $7,454.37; 7: $7,623.79; 8: $7,793.21; 9: $7,962.62; 10: $8,385.00; 11: $9,095.00; 12: $9,805.00."
+        }
+      ],
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Households of 13 or more were always refused. The policy sets their limit at $710 more for each member over 12. The policy quote now marks where text was left out."
+      },
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked DES policy, Appendix A, and the DES income limit table",
+        "verified_at": "2026-12-25"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household of one at the published limit passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 293657,
+        "az_liheap_eligible_household_size": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above the household-of-one limit fails",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 293658,
+        "az_liheap_eligible_household_size": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of three at the published limit passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 474369,
+        "az_liheap_eligible_household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above the household-of-three limit fails",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 474370,
+        "az_liheap_eligible_household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of nine at the published limit passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 796262,
+        "az_liheap_eligible_household_size": 9
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of ten at the published limit passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 838500,
+        "az_liheap_eligible_household_size": 10
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of twelve at the published limit passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 980500,
+        "az_liheap_eligible_household_size": 12
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of thirteen at the limit of $9,805 plus $710 passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 1051500,
+        "az_liheap_eligible_household_size": 13
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above the household-of-thirteen limit fails",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 1051501,
+        "az_liheap_eligible_household_size": 13
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of sixteen at the limit of $9,805 plus four times $710 passes",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 1264500,
+        "az_liheap_eligible_household_size": 16
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above the household-of-twelve limit fails",
+      "on": "2026-07-01",
+      "facts": {
+        "az_liheap_30_day_gross_income": 980501,
+        "az_liheap_eligible_household_size": 12
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Arizona Department of Economic Security",
+      "path": "SFY 2027 CAPS and LIHEAP Income Limits",
+      "locator": "30-Day Income Limits table, LIHEAP column"
+    }
+  ]
+}

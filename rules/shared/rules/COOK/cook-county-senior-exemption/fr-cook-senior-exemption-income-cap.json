@@ -9,26 +9,28 @@
   "program": "cook-county-senior-exemption",
   "jurisdiction": "COOK",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "year",
   "inputs": [
     {
-      "fact": "annualHouseholdIncomeCents",
-      "unit": "see facts.json"
+      "fact": "annual_household_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
           "args": [
             {
-              "fact": "annualHouseholdIncomeCents"
+              "fact": "annual_household_income"
             },
             6500000
           ]
@@ -42,16 +44,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The senior exemption has no income limit. The statute asks only for age 65, ownership or an equal interest, tax liability and living in the home. The $65,000 limit belongs to the separate senior freeze (35 ILCS 200/15-172). The rule fr-cook-senior-exemption-eligibility holds the real test."
       },
       "title": "Cook County Senior Exemption - Annual Household Income Cap ($65,000; 35 ILCS 200/15-170(c))",
-      "notes": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) - NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No income limit for the Senior Exemption; 15-170 has no income test. $65,000 is the Senior Freeze limit (15-172).. Quote: \"Most senior homeowners are eligible for this exemption if they are 65 years of age or older (born in 1960 or prior) and own and occupy their property as their principal place of residence.\" (https://www.cookcountyassessoril.gov/senior-citizen-exemption). Value left as loaded until Graham decides."
+      "notes": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) - NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Retired 2026-12-25: The senior exemption has no income limit. The statute asks only for age 65, ownership or an equal interest, tax liability and living in the home. The $65,000 limit belongs to the separate senior freeze (35 ILCS 200/15-172). The rule fr-cook-senior-exemption-eligibility holds the real test."
     }
   ],
   "origin": [

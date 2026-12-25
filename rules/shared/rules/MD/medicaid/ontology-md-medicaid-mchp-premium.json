@@ -9,36 +9,38 @@
   "program": "medicaid",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "fpl_200_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "fpl_317_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_md_mchp_premium_required",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -98,16 +100,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved MD-24-0005-CHIP: \"Effective April 9, 2024, Maryland will permanently eliminate the premium payment requirement for children enrolled in MCHP with a family income 212 to 322 percent of the federal poverty limit.\" No child has owed this premium on any date in this rule. medicaid.magi-income-standards.md holds the income limit."
       },
       "title": "Maryland Children's Health Program (MCHP) requires premium contributions for families with income between 200% and 317% FPL for children's coverage",
-      "notes": "Maryland Children's Health Program (MCHP) requires premium contributions for families with income between 200% and 317% FPL for children's coverage Decides: medicaid_md_mchp_premium_required. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No premium; MCHP premiums permanently eliminated effective April 9, 2024 (band is 212-322% FPL). Quote: \"Effective April 9, 2024, Maryland will permanently eliminate the premium payment requirement for children enrolled in MCHP with a family income 212 to 322 percent of the federal poverty limit.\" (https://www.medicaid.gov/CHIP/Downloads/MD-24-0005-CHIP.pdf). Value left as loaded until Graham decides."
+      "notes": "Maryland Children's Health Program (MCHP) requires premium contributions for families with income between 200% and 317% FPL for children's coverage Decides: medicaid_md_mchp_premium_required. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: CMS approved MD-24-0005-CHIP: \"Effective April 9, 2024, Maryland will permanently eliminate the premium payment requirement for children enrolled in MCHP with a family income 212 to 322 percent of the federal poverty limit.\" No child has owed this premium on any date in this rule. medicaid.magi-income-standards.md holds the income limit."
     }
   ],
   "origin": [

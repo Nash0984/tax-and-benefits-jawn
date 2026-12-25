@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.amount",
-  "former_ids": [
-    "qc.amount"
-  ],
   "title": "Variance amount",
   "description": "Absolute difference, or the full allotment when one side is ineligible",
   "statement": "Absolute difference, or the full allotment when one side is ineligible",
@@ -11,24 +8,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "inputs": [
     {
       "fact": "a_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "a_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "b_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -135,7 +133,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

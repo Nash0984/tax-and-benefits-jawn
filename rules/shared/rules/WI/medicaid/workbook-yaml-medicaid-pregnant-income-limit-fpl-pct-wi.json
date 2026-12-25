@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "WI",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 300,
+      "value": 301,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "BadgerCare Plus Eligibility Handbook 16.1.1, Income Limits",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://www.emhandbooks.wisconsin.gov/bcplus/policyfiles/3/16/16.1.htm",
+          "locator": "Section 16.1.1",
+          "quote": "Children, pregnant women and individuals eligible under Family Planning Only Services will be allowed an income disregard equal to 5% of the FPL in addition to a conversion factor adjustment equal to 1% of the FPL. While the income limit remains 300% FPL, CWW will actually test against an income limit of 306% FPL once the income disregard and conversion factor are included.",
+          "quote_sha256": "758a11dbe403c0c972813a38562e95a244de0bb938428cbd26a78075ef5f296e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Wisconsin",
+          "quote": "|Wisconsin |301% |186% |151% |301% (1 up to19) |301% |N/A |95% ⁹ |No/95% ⁹ |",
+          "quote_sha256": "e053e99c286b280afee7ba91530a96de697ba4f7a31713c8f37965960c37e127",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 300 leaves out the 1-point conversion to MAGI rules. The converted standard is 301 percent, and Wisconsin tests pregnant members against 306 percent with the 5-point disregard."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Wisconsin. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 301% FPL. Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Wisconsin | 301% | 186% | 151% | 301% (1 up to19) | 301% | N/A | 95% | No/95%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (306 percent with it, which is the limit Wisconsin publishes and tests)."
     }
   ],
   "origin": [

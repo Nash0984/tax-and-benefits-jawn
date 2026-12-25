@@ -9,20 +9,22 @@
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "owfCountableAssets",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "le",
@@ -42,16 +44,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Ohio Works First has no asset limit, so the $1,000 test does not exist. Ohio Benefits: \"Resources such as a car or home ownership are not considered in determining eligibility.\" Ohio Revised Code 5107.10(C) lists the eligibility requirements and none is a resource test, and rule 5101:1-23-20 (the citation on the record) covers income only."
       },
       "title": "Ohio Works First - Asset / Resource Limit $1,000 (OAC Sec. 5101:1-23-20(B))",
-      "notes": "Ohio Works First limits countable liquid assets (cash, bank accounts, non-exempt vehicles) to $1,000 (100,000 cents) per assistance group. One vehicle is fully excluded; real property used as a primary residence is excluded. Amounts are source-cited from OAC Sec. 5101:1-23-20 and pending FY2026 ODJFS schedule verification. ADR-006 integer mandate: 100,000 cents = $1,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Ohio Works First has no resource test.. Quote: \"Resources such as a car or home ownership are not considered in determining eligibility.\" (https://benefits.ohio.gov/home/resources/assistance-programs/02-cash). Value left as loaded until Graham decides."
+      "notes": "Ohio Works First limits countable liquid assets (cash, bank accounts, non-exempt vehicles) to $1,000 (100,000 cents) per assistance group. One vehicle is fully excluded; real property used as a primary residence is excluded. Amounts are source-cited from OAC Sec. 5101:1-23-20 and pending FY2026 ODJFS schedule verification. ADR-006 integer mandate: 100,000 cents = $1,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Retired 2026-12-25: Ohio Works First has no asset limit, so the $1,000 test does not exist. Ohio Benefits: \"Resources such as a car or home ownership are not considered in determining eligibility.\" Ohio Revised Code 5107.10(C) lists the eligibility requirements and none is a resource test, and rule 5101:1-23-20 (the citation on the record) covers income only."
     }
   ],
   "origin": [

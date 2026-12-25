@@ -10,14 +10,16 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "days",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 45,
       "legal_basis": [
         {
@@ -27,16 +29,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No federal rule sets 45 days for a Marketplace decision. 45 CFR 155.310(e)(1) says \"The Exchange must determine eligibility promptly and without undue delay.\" A day count cannot hold that rule, and no record in the repository holds it. The 45-day limit is the Medicaid limit for most applications in 42 CFR 435.912."
       },
       "title": "ACA Marketplace: determinationDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed day count; \"promptly and without undue delay\". Quote: \"(1) The Exchange must determine eligibility promptly and without undue delay.\" (https://www.ecfr.gov/current/title-45/section-155.310). Value left as loaded until Graham decides."
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: No federal rule sets 45 days for a Marketplace decision. 45 CFR 155.310(e)(1) says \"The Exchange must determine eligibility promptly and without undue delay.\" A day count cannot hold that rule, and no record in the repository holds it. The 45-day limit is the Medicaid limit for most applications in 42 CFR 435.912."
     }
   ],
   "origin": [

@@ -10,20 +10,21 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "tanf_citizenship_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "us_citizen",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "years_since_entry",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -74,7 +75,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

@@ -10,24 +10,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
+      "fact": "hh_has_earned_income",
+      "unit": "bool"
+    },
+    {
       "fact": "hh.all_adults_elderly_or_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.all_members_homeless",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "hh.has_earned_income",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.migrant_or_seasonal_farmworker",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -53,7 +54,7 @@
                   "op": "not",
                   "args": [
                     {
-                      "fact": "hh.has_earned_income"
+                      "fact": "hh_has_earned_income"
                     }
                   ]
                 },
@@ -86,7 +87,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

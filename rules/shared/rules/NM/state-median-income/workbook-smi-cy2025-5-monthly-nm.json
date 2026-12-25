@@ -4,38 +4,91 @@
   "former_ids": [
     "workbook.smi_cy2025.5.monthly.nm"
   ],
-  "title": "NM state median income, household of 5 (monthly)",
-  "statement": "NM state median income, household of 5 (monthly)",
+  "title": "New Mexico median income, household of 5 (monthly)",
+  "statement": "New Mexico median income, household of 5 (monthly)",
   "program": "state-median-income",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 831600,
+      "value": 848700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 38, column monthlyDollars (no citation in the source row)",
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025)",
           "role": "sets",
-          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "SMI for 4-person family, row New Mexico",
+          "quote": "New Mexico $87,796",
+          "quote_sha256": "ff84cd19310cc5ca3f78723acbe484bf50d9ae1c7da534d8d191ec3463845979",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "Footnote 1",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 52 percent for one person, 68 percent for two persons, 84 percent for three persons, 100 percent for four persons, 116 percent for five persons, and 132 percent for six persons.",
+          "quote_sha256": "2d6221806ca24c9912f365498995705f630df6c11075bc1cb2fa637913e311e9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The value did not match 116 percent of the published 4-person median income. The fiscal year 2027 figure is added from October 1, 2026."
       },
-      "title": "NM state median income, household of 5 (monthly)",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $8,487/month (4-person SMI $87,796/yr x 116%). Quote: \"New Mexico $87,796 $27,392 $35,820 $44,248 $52,677 $61,105 $69,533 ... 116 percent for five persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+      "title": "New Mexico median income, household of 5 (monthly)",
+      "notes": "116 percent of the 4-person State median income of $87,796, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 894000,
+      "legal_basis": [
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "SMI for 4-person family, row New Mexico",
+          "quote": "New Mexico $92,482",
+          "quote_sha256": "b60757559def33dc36e22d2508e22d415da3e7074817e33182270a16dfb65590",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Footnote 1",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 52 percent for one person, 68 percent for two persons, 84 percent for three persons, 100 percent for four persons, 116 percent for five persons, and 132 percent for six persons.",
+          "quote_sha256": "2d6221806ca24c9912f365498995705f630df6c11075bc1cb2fa637913e311e9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The value did not match 116 percent of the published 4-person median income. The fiscal year 2027 figure is added from October 1, 2026."
+      },
+      "title": "New Mexico median income, household of 5 (monthly)",
+      "notes": "116 percent of the 4-person State median income of $92,482, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
     }
   ],
   "origin": [

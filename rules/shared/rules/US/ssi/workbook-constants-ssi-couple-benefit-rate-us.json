@@ -4,12 +4,13 @@
   "former_ids": [
     "workbook.constants.ssi_couple_benefit_rate.us"
   ],
-  "title": "SSI federal benefit rate, couple, monthly, 2026 ($1,491)",
-  "statement": "SSI federal benefit rate, couple, monthly, 2026 ($1,491)",
+  "title": "SSI federal benefit rate, couple, monthly",
+  "statement": "SSI federal benefit rate, couple, monthly",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "json",
   "period": "month",
   "versions": [
@@ -30,7 +31,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -40,7 +40,7 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "SSI federal benefit rate, couple, monthly, 2024 ($1,415)",
-      "notes": "Version for 2024: $1,415. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2024: $1,415. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
@@ -59,7 +59,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
         "verified_at": "2026-12-06"
       },
@@ -69,11 +68,12 @@
         "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
       },
       "title": "SSI federal benefit rate, couple, monthly, 2025 ($1,450)",
-      "notes": "Version for 2025: $1,450. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "notes": "Version for 2025: $1,450. The workbook figure, kept for the year it belongs to. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
     },
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 1491,
@@ -87,17 +87,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
       },
-      "title": "SSI federal benefit rate, couple, monthly, 2026 ($1,491)",
-      "notes": "Version for 2026: $1,491. The workbook row (official yearly figures 2026-12-06) had 1450, dated {\"from\": \"2025-10-01\"}; Graham approved the official yearly figures on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,450 applied Jan to Dec 2025; $1,491 from January 2026. Quote: \"| 2025 | 2.5% | 967.00 | 1,450.00 | | 2026 | 2.8% | 994.00 | 1,491.00 |\" (https://www.ssa.gov/oact/cola/SSIamts.html). Value left as loaded until Graham decides."
+      "title": "SSI federal benefit rate, couple, monthly",
+      "notes": "Workbook source file: regulatory.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 1544,
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
+          "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amount is right, but it had no end date. SSA published the 2027 amount."
+      },
+      "title": "SSI federal benefit rate, couple, monthly",
+      "notes": "Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

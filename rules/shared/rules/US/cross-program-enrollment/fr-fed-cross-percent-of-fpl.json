@@ -9,20 +9,21 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "annualFplCents",
-      "unit": "see facts.json"
+      "fact": "annual_federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiAnnualCents",
-      "unit": "see facts.json"
+      "fact": "annual_magi",
+      "unit": "cents"
     },
     {
       "fact": "percentOfFpl",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -46,12 +47,12 @@
                   "args": [
                     100,
                     {
-                      "fact": "magiAnnualCents"
+                      "fact": "annual_magi"
                     }
                   ]
                 },
                 {
-                  "fact": "annualFplCents"
+                  "fact": "annual_federal_poverty_level"
                 }
               ]
             }
@@ -68,7 +69,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

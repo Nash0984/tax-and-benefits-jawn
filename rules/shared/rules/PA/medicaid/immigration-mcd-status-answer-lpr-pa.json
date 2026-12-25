@@ -1,0 +1,176 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.pa",
+  "title": "Pennsylvania: Medicaid and CHIP answer for 1 immigration status",
+  "description": "Pennsylvania answer in MCD for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "Green card holders under 21, or pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance during the five-year wait. Other adults in the wait can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups. Answer: Children under 21, pregnant people and some adults. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+                "role": "sets",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+                "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, same section",
+                "role": "explains",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "Lawfully present individuals include LPRs",
+                "quote_sha256": "7e88ceced058e220482b451a990ae35e67fd6aa3808b6f3d2bf61cc626dbc8fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.3",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "Qualified non-citizens subject to the five year bar may receive State-funded MA (GA-related MA).",
+                "quote_sha256": "bad01c1451a8f7999eceef01a846967ea7f72454cebb87db02f52413e3d72cd5",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA MAEH 322.32",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+                "quote": "qualified non-citizen children under age 21 and pregnant women through the postpartum period are exempt from the five-year bar.",
+                "quote_sha256": "a6b927182d9c263f84996f6360409a7737a56926db5afda378e165af9145faf7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS OPS Memo 26-09-01, eligible groups list",
+                "role": "explains",
+                "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+                "quote": "LPRs (after the five-year bar, unless they meet an exemption)",
+                "quote_sha256": "0edb0e0cc6ce08cc11aa78da9a54c95fd73ca5429eae354d167279afb7c6e8df",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+          "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, same section",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "Lawfully present individuals include LPRs",
+          "quote_sha256": "7e88ceced058e220482b451a990ae35e67fd6aa3808b6f3d2bf61cc626dbc8fc",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.3",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "Qualified non-citizens subject to the five year bar may receive State-funded MA (GA-related MA).",
+          "quote_sha256": "bad01c1451a8f7999eceef01a846967ea7f72454cebb87db02f52413e3d72cd5",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "qualified non-citizen children under age 21 and pregnant women through the postpartum period are exempt from the five-year bar.",
+          "quote_sha256": "a6b927182d9c263f84996f6360409a7737a56926db5afda378e165af9145faf7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, eligible groups list",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "LPRs (after the five-year bar, unless they meet an exemption)",
+          "quote_sha256": "0edb0e0cc6ce08cc11aa78da9a54c95fd73ca5429eae354d167279afb7c6e8df",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Memo: lawfully present under 21 or pregnant/postpartum keep federal MA; LPR adults get federal MA only after the five-year bar. Adults 21+ in the wait get State-funded GA-related MA per handbook. Matches 42 U.S.C. 1396b(v)(4)(A) option and 8 U.S.C. 1612(b)(1). Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations. Flags: Handbook 322.3 text is dated 2023; the 2026 memo confirms the CHIPRA under-21 and pregnant group is unchanged."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Pennsylvania: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Pennsylvania: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

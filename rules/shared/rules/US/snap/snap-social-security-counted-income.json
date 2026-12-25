@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "snap-social-security-counted-income",
+  "title": "SNAP counts Social Security benefits as unearned income",
+  "description": "monthly cents. The roster adds this to gross_monthly_income and unearned_monthly_income of the SNAP unit.",
+  "statement": "Old-age, survivors or social security benefits are unearned income for SNAP. The whole monthly benefit received by members of the SNAP household counts, with no exclusion. The medical expense deduction in 273.9(d)(3) is separate. The amount here is the benefit before any Medicare premium is withheld.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "social_security_monthly_benefit",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "social_security_monthly_benefit"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(2)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "locator": "(b)(2)(ii)",
+          "quote": "( ii ) Annuities; pensions; retirement, veteran's, or disability benefits; worker's or unemployment compensation including any amounts deducted to repay claims for intentional program violations as provided in § 272.12 ; old-age, survivors, or social security benefits;",
+          "quote_sha256": "fca450cacfc1e4bb25b26eebb941cb98cda9bd198fa7e0c5182512d70b22e32e"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Retired couple, benefits $900 and $700: $1,600 counted",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 160000
+      },
+      "expect": 160000
+    },
+    {
+      "name": "No Social Security: nothing counted",
+      "on": "2026-12-19",
+      "facts": {
+        "social_security_monthly_benefit": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/snap/snap-social-security-counted-income.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

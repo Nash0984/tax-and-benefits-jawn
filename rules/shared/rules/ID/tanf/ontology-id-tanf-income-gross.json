@@ -4,25 +4,26 @@
   "former_ids": [
     "ontology.id_tanf_income_gross"
   ],
-  "title": "Idaho TANF gross monthly income must not exceed the payment standard for the household size per IDAPA 16.06.01.100.",
-  "statement": "Idaho TANF gross monthly income must not exceed the payment standard for the household size per IDAPA 16.06.01.100.",
+  "title": "Idaho TAFI countable monthly income must not exceed the income limit for the household size.",
+  "statement": "Idaho TAFI countable monthly income must not exceed the income limit for the household size.",
   "program": "tanf",
   "jurisdiction": "ID",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     },
     {
       "fact": "tanf_id_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -42,10 +43,178 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "countable_income"
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            1
+                          ]
+                        },
+                        30900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "household_size"
+                                },
+                                2
+                              ]
+                            },
+                            30900,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "household_size"
+                                    },
+                                    3
+                                  ]
+                                },
+                                38900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        4
+                                      ]
+                                    },
+                                    46900,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "household_size"
+                                            },
+                                            5
+                                          ]
+                                        },
+                                        54700,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "household_size"
+                                                },
+                                                6
+                                              ]
+                                            },
+                                            62800,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "household_size"
+                                                    },
+                                                    7
+                                                  ]
+                                                },
+                                                70800,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "household_size"
+                                                        },
+                                                        8
+                                                      ]
+                                                    },
+                                                    78700,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "household_size"
+                                                            },
+                                                            9
+                                                          ]
+                                                        },
+                                                        86700,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "household_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            },
+                                                            94700,
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                94700,
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    8000,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "household_size"
+                                                                        },
+                                                                        10
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,22 +228,76 @@
       },
       "legal_basis": [
         {
-          "citation": "IDAPA 16.06.01.100; 45 CFR 260.30",
+          "citation": "Idaho Department of Health and Welfare, Apply for TAFI",
           "role": "sets",
-          "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/apply-tafi"
+          "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/apply-tafi",
+          "locator": "Monthly income limits",
+          "quote": "Monthly household income limits for TAFI are listed below: ... | Household size | maximum monthly income limits | ... | 1 | $309 | ... | 2 | $309 | ... | 3 | $389 | ... | 4 | $469 | ... | 5 | $547 | ... | 6 | $628 | ... | 7 | $708 | ... | 8 | $787 |",
+          "quote_sha256": "ea9b43a63a2af8ea86df5a789ecc39c3e08241b52e1e965b6a89c4f97bbc7724",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.08.251, Work Incentive Table (2025 edition)",
+          "role": "explains",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/2025%20Archive/16/160308.pdf",
+          "locator": "Section 251",
+          "quote": "9 $867 ... 10 $947 ... Over 10 Persons Add $80 Each",
+          "quote_sha256": "f2845345a05329ba0245012553333746a57981676c48c7f58706720afe6dbb91",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.08.102.01, effective July 1, 2026",
+          "role": "explains",
+          "url": "https://adminrules.idaho.gov/rules/current/16/160308.pdf",
+          "locator": "102.01",
+          "quote": "Eligibility and benefit amounts are based on countable income and resources including those of ineligible household members as determined by the Department.",
+          "quote_sha256": "c5f3a930399a3925f486d2d23f499a24f0c13cf070cf2634c0b38b8a46f02606",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule compared gross income with a payment standard. Idaho tests countable income against a table by household size ($389 for three)."
       },
-      "title": "Idaho TANF gross monthly income must not exceed the payment standard for the household size per IDAPA 16.06.01.100.",
-      "notes": "Idaho TANF gross monthly income must not exceed the payment standard for the household size per IDAPA 16.06.01.100. Decides: tanf_id_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income limit is the Work Incentive Table amount by size ($389 for 3); maximum grant is $309 for every size. Quote: \"Monthly income limits: Effective July 2002 * Household size | maximum monthly income limits * 1 | $309 * 2 | $309 * 3 | $389 * 4 | $469\" (https://healthandwelfare.idaho.gov/services-programs/financial-assistance/apply-tafi). Value left as loaded until Graham decides."
+      "title": "Idaho TAFI countable monthly income must not exceed the income limit for the household size.",
+      "notes": "Countable income leaves out 40 percent of earnings and counts all unearned income. The limits for nine or more people come from the 2025 edition of IDAPA 16.03.08; the edition effective July 1, 2026 prints no table, and the agency page lists sizes one to eight. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income at the limit and found eligible",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_income": 38900,
+        "household_size": 3,
+        "tanf_id_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income at the limit but found not eligible",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_income": 38900,
+        "household_size": 3,
+        "tanf_id_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over the limit and found not eligible",
+      "on": "2025-10-01",
+      "facts": {
+        "countable_income": 38901,
+        "household_size": 3,
+        "tanf_id_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

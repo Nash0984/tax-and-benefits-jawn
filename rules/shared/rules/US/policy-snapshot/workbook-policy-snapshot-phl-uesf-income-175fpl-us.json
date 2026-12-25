@@ -4,38 +4,44 @@
   "former_ids": [
     "workbook.policy_snapshot.phl_uesf_income_175fpl.us"
   ],
-  "title": "PHL-UESF-INCOME-175FPL: grossMonthlyIncomeCents lte_or_categorical",
-  "statement": "PHL-UESF-INCOME-175FPL: grossMonthlyIncomeCents lte_or_categorical",
+  "title": "PHL-UESF-INCOME: grossMonthlyIncomeCents lte, by utility",
+  "statement": "PHL-UESF-INCOME: grossMonthlyIncomeCents lte, by utility",
   "program": "policy-snapshot",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2005-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
-      "value": "grossMonthlyIncomeCents lte_or_categorical",
+      "value": "grossMonthlyIncomeCents lte 150% FPL for PECO; lte 300% FPL for Philadelphia Water Department",
       "legal_basis": [
         {
-          "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
-          "role": "sets"
+          "citation": "UESF, Utility Grant Program",
+          "role": "sets",
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/",
+          "locator": "Eligibility",
+          "quote": "To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.",
+          "quote_sha256": "801a23be7a1899e97d3786d330f50281f9b8cfb199aa2021616b3f8477416db2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "UESF does not use 175 percent of poverty and gives no automatic pass for other benefits. Its page sets 150 percent for PECO help and 300 percent for water help. No source was found for the years back to 2005, so the version starts October 1, 2025."
       },
-      "title": "PHL-UESF-INCOME-175FPL: grossMonthlyIncomeCents lte_or_categorical",
-      "notes": "The source row names the field and the comparison but not the amount."
+      "title": "PHL-UESF-INCOME: grossMonthlyIncomeCents lte, by utility",
+      "notes": "Same limits as fr-phl-uesf-income-175fpl, as corrected."
     }
   ],
   "origin": [

@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "WA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 30,
       "legal_basis": [
         {
-          "citation": "WAC 388-478-0020; 45 CFR Sec. 260.30",
+          "citation": "WAC 388-478-0035",
           "role": "sets",
-          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020"
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0035",
+          "locator": "WAC 388-478-0035",
+          "quote": "To be eligible for temporary assistance for needy families (TANF), state family assistance (SFA), refugee cash assistance (RCA), or pregnant women assistance (PWA), a family's gross earned income must be below the following levels, which includes the $500 family earnings deduction:",
+          "quote_sha256": "4015398a06e1e206c45a866d3cb9373447ee46e6161eb200861c34cab877018a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Washington sets no percent of the poverty level for TANF. Gross earned income must be below a dollar table by family size ($1,912 a month for three, more than twice the stored 30 percent). The rule fr-wa-tanf-income-gross holds the table once corrected."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: Washington TANF State Plan (WorkFirst) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Dollar payment standards by unit size ($706 for 3); no percent-of-FPL test. Quote: \"The maximum monthly payment standards for temporary assistance for needy families (TANF) ... | 3 | 706 |\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020). Value left as loaded until Graham decides."
+      "notes": "Source publication: Washington TANF State Plan (WorkFirst) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: Washington sets no percent of the poverty level for TANF. Gross earned income must be below a dollar table by family size ($1,912 a month for three, more than twice the stored 30 percent). The rule fr-wa-tanf-income-gross holds the table once corrected."
     }
   ],
   "origin": [

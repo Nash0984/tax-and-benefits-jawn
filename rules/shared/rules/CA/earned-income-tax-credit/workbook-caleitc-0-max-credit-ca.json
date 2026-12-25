@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.caleitc.0.max_credit.ca"
   ],
-  "title": "CalEITC TY2025, 0 children: maxCreditCents",
-  "statement": "CalEITC TY2025, 0 children: maxCreditCents",
+  "title": "CalEITC, no children: maximum credit",
+  "statement": "CalEITC, no children: maximum credit",
   "program": "earned-income-tax-credit",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [
@@ -18,25 +19,59 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 25500,
+      "value": 30200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 2, column maxCreditCents (no citation in the source row)",
+          "citation": "FTB CalEITC eligibility and credit page, 2025 CalEITC credit table; Cal. Rev. & Tax. Code Sec. 17052",
           "role": "sets",
-          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html"
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "locator": "2025 CalEITC credit table, CalEITC max credit column",
+          "quote": "|**None** |$32,900 |$302 |$ 0 |$1,189 |$649 |",
+          "quote_sha256": "7f38e0c2c58eba61d877896e7d1140892bfd4203c1158c9abb5abe86c8f8c108",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored maximum was a figure the Franchise Tax Board never published for tax year 2025. The Board lists $302 for tax year 2025 and $313 for tax year 2026."
       },
-      "title": "CalEITC TY2025, 0 children: maxCreditCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: $302 max credit (TY2025). Quote: \"| None | $32,900 | $302 | $0 | $1,189 | $649 |\" (https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html). Value left as loaded until Graham decides."
+      "title": "CalEITC, no children: maximum credit",
+      "notes": "Workbook source file: calEitcTable.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 31300,
+      "legal_basis": [
+        {
+          "citation": "FTB CalEITC eligibility and credit page, tax year 2026 table; Cal. Rev. & Tax. Code Sec. 17052",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "locator": "Tax year 2026 maximum income and credit amounts table, CalEITC max credit column",
+          "quote": "|**None** |$34,050 |$313 |$ 0 |$1,229 |$664 |",
+          "quote_sha256": "9171d6fef93cff2942f715d34e72d2e85456ea8063b6152469c6a63ad0fdb6f4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored maximum was a figure the Franchise Tax Board never published for tax year 2025. The Board lists $302 for tax year 2025 and $313 for tax year 2026."
+      },
+      "title": "CalEITC, no children: maximum credit",
+      "notes": "Workbook source file: calEitcTable.ts."
     }
   ],
   "origin": [

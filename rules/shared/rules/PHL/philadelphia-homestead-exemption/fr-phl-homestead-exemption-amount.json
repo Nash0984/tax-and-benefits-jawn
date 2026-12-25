@@ -4,17 +4,18 @@
   "former_ids": [
     "fr_phl_homestead_exemption_amount"
   ],
-  "title": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Ordinance No. 220730)",
-  "statement": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Ordinance No. 220730)",
+  "title": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Code Sec. 19-1301.2(2.4); Bill No. 240492)",
+  "statement": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Code Sec. 19-1301.2(2.4); Bill No. 240492)",
   "program": "philadelphia-homestead-exemption",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "homesteadExemptionCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,22 +37,53 @@
       },
       "legal_basis": [
         {
-          "citation": "Phila. Code Sec. 19-1301.1; Philadelphia Ordinance No. 220730 (eff. TY2023)",
+          "citation": "Phila. Code Sec. 19-1301.2(2.4)",
           "role": "sets",
-          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215",
+          "locator": "Subsection (2.4)",
+          "quote": "Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount of one hundred thousand dollars ($100,000).",
+          "quote_sha256": "c29a5efe46bc1ff07f8ec41c3edfb21c8c4cb52e4efe9730e9b82f569b153881",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Bill No. 240492",
+          "role": "explains",
+          "url": "https://phila.legistar.com/View.ashx?GUID=01AF34ED-9784-4A13-A313-8175822B62BC&ID=13038021&M=F",
+          "locator": "Section 1",
+          "quote": "(2.4) Commencing in tax year 2025, and continuing thereafter, a homestead_ _exclusion is hereby provided in the amount of one hundred thousand dollars ($100,000).",
+          "quote_sha256": "1768d7f370781bca3f75e7d582e8edd49223f2bf54d14220973cd933cd8b0252",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. The stored $100,000 is right for these dates. The title credits Ordinance No. 220730, but Bill No. 240492 set $100,000 starting with tax year 2025."
       },
-      "title": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Ordinance No. 220730)",
-      "notes": "Philadelphia Homestead Exemption: the assessed value reduction is $100,000 (homesteadExemptionCents = 10,000,000). Raised from $80,000 by Philadelphia City Council Ordinance No. 220730, effective tax year 2023. Integer-cents representation per ADR-006: 10,000,000 cents = $100,000.00. The reduction is applied to the OPA assessed value before computing the property tax liability at the residential tax rate. Variable: homesteadExemptionCents (cents integer - the exemption amount asserted at this value; SINGLE SOURCE OF TRUTH - program_parameters(PHL_HOMESTEAD, exemption_amount_cents) must match). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $100,000 applies from TY2025 (Phila. Code 19-1301.2(2.4), added by Bill No. 240492, approved June 14, 2024); TY2023 and TY2024 were $80,000. Quote: \"(2.3) Commencing in tax year 2023, and continuing through and including tax year 2024, a homestead exclusion is hereby provided in the amount of eighty thousand dollars ($80,000). (2.4) Commencing in tax year 2025, and continuing thereafter, a homestead exclusion is hereby provided in the amount of \" (https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215). Value left as loaded until Graham decides."
+      "title": "PHL Homestead Exemption - Assessed Value Reduction $100,000 (Phila. Code Sec. 19-1301.2(2.4); Bill No. 240492)",
+      "notes": "The value was checked again on 2026-12-25 and is right. Workbook source file: phl.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$100,000",
+      "on": "2026-06-01",
+      "facts": {
+        "homesteadExemptionCents": 10000000
+      },
+      "expect": true
+    },
+    {
+      "name": "$80,000",
+      "on": "2026-06-01",
+      "facts": {
+        "homesteadExemptionCents": 8000000
+      },
+      "expect": false
     }
   ],
   "origin": [

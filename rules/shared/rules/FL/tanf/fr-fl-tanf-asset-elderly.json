@@ -9,24 +9,26 @@
   "program": "tanf",
   "jurisdiction": "FL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableAssets",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
     },
     {
       "fact": "householdHasElderly",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -44,7 +46,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "countableAssets"
+                  "fact": "countable_assets"
                 },
                 300000
               ]
@@ -59,16 +61,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Florida has no $3,000 limit for elderly or disabled members. Section 414.075(1) sets one limit for every family: \"may not exceed $2,000\". The rule fr-fl-tanf-asset-standard already holds it."
       },
       "title": "Florida TCA - Asset Test Elderly/Disabled Extension $3,000 (Fla. Stat. Sec. 414.0252(2)(b))",
-      "notes": "Florida TCA raises the countable-asset ceiling to $3,000 (300,000 cents) when the household includes an elderly (age 60+) or certified-disabled member. Z3 encodes: if householdHasElderly = 1 then countableAssets must be <= 300,000 cents. When householdHasElderly = 0 the first disjunct is satisfied and no asset constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Single $2,000 limit for all families; no $3,000 elderly/disabled limit in Fla. Stat. 414.075.. Quote: \"(1) The maximum allowable resources, including liquid and nonliquid resources, of all members of the family may not exceed $2,000.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.075.html). Value left as loaded until Graham decides."
+      "notes": "Florida TCA raises the countable-asset ceiling to $3,000 (300,000 cents) when the household includes an elderly (age 60+) or certified-disabled member. Z3 encodes: if householdHasElderly = 1 then countableAssets must be <= 300,000 cents. When householdHasElderly = 0 the first disjunct is satisfied and no asset constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Retired 2026-12-25: Florida has no $3,000 limit for elderly or disabled members. Section 414.075(1) sets one limit for every family: \"may not exceed $2,000\". The rule fr-fl-tanf-asset-standard already holds it."
     }
   ],
   "origin": [

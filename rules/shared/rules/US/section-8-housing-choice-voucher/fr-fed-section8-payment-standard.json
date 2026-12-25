@@ -4,26 +4,31 @@
   "former_ids": [
     "fr_fed_section8_payment_standard"
   ],
-  "title": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
-  "statement": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
+  "title": "Section 8 HCV monthly housing assistance payment (24 CFR 982.505(b))",
+  "statement": "Section 8 HCV monthly housing assistance payment (24 CFR 982.505(b))",
   "program": "section-8-housing-choice-voucher",
   "agency": "Department of Housing and Urban Development",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "actualRent",
-      "unit": "see facts.json"
+      "fact": "voucher",
+      "unit": "cents"
     },
     {
       "fact": "paymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "voucher",
-      "unit": "see facts.json"
+      "fact": "actualRent",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_rent_contribution",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -40,13 +45,27 @@
               "fact": "voucher"
             },
             {
-              "op": "min",
+              "op": "max",
               "args": [
+                0,
                 {
-                  "fact": "paymentStandard"
-                },
-                {
-                  "fact": "actualRent"
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "fact": "paymentStandard"
+                        },
+                        {
+                          "fact": "actualRent"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "household_rent_contribution"
+                    }
+                  ]
                 }
               ]
             }
@@ -55,22 +74,59 @@
       },
       "legal_basis": [
         {
-          "citation": "24 CFR 982.505; 42 U.S.C. Sec. 1437f(o)(1)(B)",
+          "citation": "24 CFR 982.505(b)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-24/section-982.505"
+          "url": "https://www.ecfr.gov/current/title-24/section-982.505",
+          "locator": "Paragraph (b)",
+          "quote": "The PHA shall pay a monthly housing assistance payment on behalf of the family that is equal to the lower of: (1) The payment standard for the family minus the total tenant payment; or (2) The gross rent minus the total tenant payment.",
+          "quote_sha256": "a9791cc1f535c029320db8f440a751a9e77a9975e14df9f607532564c965baca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "24 CFR 982.503(c)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-24/section-982.503",
+          "locator": "Paragraph (c)",
+          "quote": "A basic range payment standard amount is any dollar amount that is in the range from 90 percent up to 110 percent of the published FMR for a unit size.",
+          "quote_sha256": "a7059810b1fdda7a826916240d05b65faa2029f4cf218ab98e60fcb7f9156390",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored formula left out the family's share. The payment is the lower of the payment standard or the gross rent, less the family's required share."
       },
-      "title": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
-      "notes": "The Section 8 voucher subsidy equals the lesser of the PHA payment standard or the actual rent. PHAs set payment standards at 90-110% of HUD Fair Market Rents (FMRs), published annually by HUD (24 CFR Sec. 982.505(b)). PHAs may request HUD approval for exception rents up to 120% of FMR in tight housing markets. The family contribution is 30% of adjusted monthly income (the \"minimum rent\"). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HAP = lower of (payment standard minus total tenant payment) or (gross rent minus total tenant payment); the 90 to 110% of FMR basic range is in 24 CFR 982.503(c). Quote: \"The PHA shall pay a monthly housing assistance payment on behalf of the family that is equal to the lower of: (1) The payment standard for the family minus the total tenant payment; or (2) The gross rent minus the total tenant payment.\" (https://www.ecfr.gov/current/title-24/section-982.505). Value left as loaded until Graham decides."
+      "title": "Section 8 HCV monthly housing assistance payment (24 CFR 982.505(b))",
+      "notes": "actualRent means gross rent, which includes utilities. household_rent_contribution is a new fact for the family's required monthly share (24 CFR 5.628). Workbook source file: section8Rules.seed.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,500 standard less $400",
+      "on": "2026-06-01",
+      "facts": {
+        "voucher": 110000,
+        "paymentStandard": 150000,
+        "actualRent": 160000,
+        "household_rent_contribution": 40000
+      },
+      "expect": true
+    },
+    {
+      "name": "family share left out",
+      "on": "2026-06-01",
+      "facts": {
+        "voucher": 150000,
+        "paymentStandard": 150000,
+        "actualRent": 160000,
+        "household_rent_contribution": 40000
+      },
+      "expect": false
     }
   ],
   "origin": [

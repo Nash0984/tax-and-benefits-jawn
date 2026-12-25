@@ -1,0 +1,49 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.pl119-21-implementation-date.tx",
+  "title": "Texas SNAP ABAWD P.L. 119-21 implementation date",
+  "statement": "Texas began applying the Public Law 119-21 SNAP ABAWD age-band changes statewide on 2025-11-01.",
+  "program": "snap",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "date",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "active",
+      "value": "2025-11-01",
+      "legal_basis": [
+        {
+          "citation": "Texas HHSC MEPD and TW Bulletin 25-16, 2025-10-01",
+          "role": "implements",
+          "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-tw-bulletin-25-16.pdf",
+          "quote": "For applications and redeterminations with a file date on or after Nov. 1, 2025 ... TIERS will apply the new ABAWD exception and age limit policies",
+          "quote_sha256": "24a73699877f76b9236ca18b6dda81e6e25563eff8dd01bab0cad6ef76e9aa0e"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from state SNAP agency policy issuance (recorded in jawn_the_younger)",
+        "verified_at": "2026-11-09"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested finalized Texas SNAP ABAWD P.L. 119-21 state implementation date from Nash0984/jawn_the_younger."
+      },
+      "notes": "scope=statewide; ageBandFrom=2025-11-01; removalsFrom=2025-11-01; indianExemptionFrom=2025-11-01."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawn_the_younger",
+      "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
+      "path": "rules/abawd/abawd-pl119-21.json",
+      "locator": "stateImplementation[state=TX]"
+    }
+  ]
+}

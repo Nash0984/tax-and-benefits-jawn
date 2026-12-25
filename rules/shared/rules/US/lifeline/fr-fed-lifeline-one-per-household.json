@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-lifeline-one-per-household",
+  "former_ids": [
+    "fr_fed_lifeline_one_per_household"
+  ],
+  "title": "Lifeline One-Per-Household Restriction",
+  "statement": "Only one Lifeline benefit may be received per household regardless of the number of qualifying consumers living together.",
+  "program": "lifeline",
+  "agency": "Federal Communications Commission",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "lifelineBeneficiaryCount",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "lifelineBeneficiaryCount"
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "47 CFR 54.409(c); 47 CFR 54.400(h)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-47/section-54.409"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-18",
+        "reason": "Imported missing Lifeline axiom fr_fed_lifeline_one_per_household from Nash0984/JAWNmono1 engine/z3/lifelineRules.ts."
+      },
+      "title": "Lifeline One-Per-Household Restriction"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single Lifeline beneficiary in household passes",
+      "on": "2026-03-01",
+      "facts": {
+        "lifelineBeneficiaryCount": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Two Lifeline beneficiaries in same household fails",
+      "on": "2026-03-01",
+      "facts": {
+        "lifelineBeneficiaryCount": 2
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/lifelineRules.ts",
+      "locator": "LIFELINE_HOUSEHOLD_LIMIT_RULE, id fr_fed_lifeline_one_per_household"
+    }
+  ]
+}

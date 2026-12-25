@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 127,
+      "value": 135,
       "legal_basis": [
         {
-          "citation": "Indiana CCDF State Plan FY2024-2025; 470 IAC 3-4.7; 45 CFR 98.20",
+          "citation": "Indiana FSSA, Child Care Assistance",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/carefinder/child-care-assistance/"
+          "url": "https://www.in.gov/fssa/carefinder/child-care-assistance/",
+          "locator": "Eligibility, Income",
+          "quote": "A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.",
+          "quote_sha256": "282fd51b4359e68cdab97863bbef7b071b840b19350ca4bb2e777cb5a959d0f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CCDF and On My Way Pre-K Policy Manual, effective October 4, 2026",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+          "locator": "Sec. 1.1",
+          "quote": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale",
+          "quote_sha256": "bb4967d60a0c67182a16a9a98f0456336942f82032dd0208eb816f48477667c0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule said 127% of the poverty level. Indiana’s eligibility page and policy manual set 135%."
       },
       "title": "IN Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: Indiana CCDF (On My Way Pre-K / child care assistance) uses 127% FPL - among the more restrictive nationally. Activity requirement applies.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 135 percent. Quote: \"Income: A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.\" (https://www.in.gov/fssa/carefinder/child-care-assistance/). Value left as loaded until Graham decides."
+      "notes": "Limit to enter the program. Enrolled families may stay up to 85% of state median income. A waitlist applies. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

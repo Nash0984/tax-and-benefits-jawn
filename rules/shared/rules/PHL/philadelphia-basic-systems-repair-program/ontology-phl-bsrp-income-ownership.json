@@ -4,39 +4,49 @@
   "former_ids": [
     "ontology.phl_bsrp_income_ownership"
   ],
-  "title": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
-  "statement": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
+  "title": "BSRP is open to Philadelphia owner-occupants with gross household income at or below 100% of area median income who own no other home in the city and are current on property tax and water",
+  "statement": "BSRP is open to Philadelphia owner-occupants with gross household income at or below 100% of area median income who own no other home in the city and are current on property tax and water",
   "program": "philadelphia-basic-systems-repair-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "ami_80_pct_cents",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income",
+      "unit": "cents"
     },
     {
-      "fact": "gross_income_cents",
-      "unit": "see facts.json"
+      "fact": "ami100PctCents",
+      "unit": "cents"
+    },
+    {
+      "fact": "isHomeowner",
+      "unit": "bool"
     },
     {
       "fact": "is_primary_residence",
-      "unit": "see facts.json"
+      "unit": "bool"
+    },
+    {
+      "fact": "owns_other_philadelphia_residential_property",
+      "unit": "bool"
+    },
+    {
+      "fact": "property_tax_and_water_bill_current",
+      "unit": "bool"
     },
     {
       "fact": "phl_bsrp_eligible",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "years_owned",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-10"
       },
       "status": "active",
       "logic": {
@@ -53,24 +63,41 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_income_cents"
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "fact": "gross_annual_income"
+                            }
+                          ]
                         },
                         {
-                          "fact": "ami_80_pct_cents"
+                          "op": "mul",
+                          "args": [
+                            60,
+                            {
+                              "fact": "ami100PctCents"
+                            }
+                          ]
                         }
                       ]
                     },
                     {
-                      "op": "ge",
-                      "args": [
-                        {
-                          "fact": "years_owned"
-                        },
-                        1
-                      ]
+                      "fact": "isHomeowner"
                     },
                     {
                       "fact": "is_primary_residence"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "owns_other_philadelphia_residential_property"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "property_tax_and_water_bill_current"
                     }
                   ]
                 }
@@ -84,22 +111,168 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Part 570 (CDBG); 24 CFR Sec. 570.208(a)(3)",
+          "citation": "PHDC, Basic Systems Repair Program, Who is eligible?",
           "role": "sets",
-          "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-improvements/basic-systems-repair-program/",
+          "locator": "Who is eligible?",
+          "quote": "+ Not own any other residential property in Philadelphia + Own and live in the single-family house with the problem + Be current or under current payment agreement for both your property taxes and your water bill + Meet the income guidelines",
+          "quote_sha256": "090ea781a9a9cb994208a7b0eb9fd0cde24136e8af4889762801ecdcbc62a1d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, Basic Systems Repair Program page, Income Guidelines (2025 figures)",
+          "role": "sets",
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-and-improvements/basic-systems-repair-program",
+          "locator": "Income Guidelines table",
+          "quote": "|4 |$71,640 |",
+          "quote_sha256": "5f32e2deaef6ad375a21fae653c1e0fccf28ed7684235313b16fddae0c1c96a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 60% column",
+          "role": "explains",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "locator": "Household size 4",
+          "quote": "4 $29,850 $35,800 $59,700 $71,640 $95,500 $119,400 $137,350 $143,300",
+          "quote_sha256": "24d9fb1c691d9fb6950dc9ebceae76ce0febd881782242630b419e9fd7593921",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The program has no one-year ownership rule and no 80 percent limit. It asks that the owner live in the home, own no other home in the city, be current or on a payment agreement for property tax and water, and meet the income limit (60 percent until December 10, 2025, then 100 percent). No page read gives the $24,000 grant cap in the old title."
       },
-      "title": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
-      "notes": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MSA (HUD Area Median Income, updated annually). Property must be single-family residential, owner-occupied for at least 1 year, and located within Philadelphia city limits. No outstanding municipal liens that are not part of an active payment agreement. Decides: phl_bsrp_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BSRP income limit is 100% AMI (e.g., $85,900 for 1 person). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
+      "title": "BSRP is open to Philadelphia owner-occupants with gross household income at or below 100% of area median income who own no other home in the city and are current on property tax and water",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-12-11"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_annual_income"
+                        },
+                        {
+                          "fact": "ami100PctCents"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "isHomeowner"
+                    },
+                    {
+                      "fact": "is_primary_residence"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "owns_other_philadelphia_residential_property"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "property_tax_and_water_bill_current"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_bsrp_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PHDC, Basic Systems Repair Program, Who is eligible?",
+          "role": "sets",
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-improvements/basic-systems-repair-program/",
+          "locator": "Who is eligible?",
+          "quote": "+ Not own any other residential property in Philadelphia + Own and live in the single-family house with the problem + Be current or under current payment agreement for both your property taxes and your water bill + Meet the income guidelines",
+          "quote_sha256": "090ea781a9a9cb994208a7b0eb9fd0cde24136e8af4889762801ecdcbc62a1d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia City Council Resolution No. 250955, adopted December 11, 2025 (H.O.M.E. Program Statement and Budget)",
+          "role": "sets",
+          "url": "https://phila.legistar.com/LegislationDetail.aspx?FullText=1&GUID=EFAFE2C4-9D6C-4A0F-81D6-648E8C17ED8B&ID=7720192&Options=ID%7CText%7C&Search",
+          "locator": "Basic Systems Repair Program paragraph and Targeted AMI table",
+          "quote": "Eligible grant recipients shall be homeowners with household income up to 100% percent of AMI, and in owner-occupied homes which are eligible according to BSRP’s existing criteria.",
+          "quote_sha256": "8c30572c5c9f6246ac8ef1d99000b4a98b746e19064acb74f4fe2120078ee593",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, Income guidelines",
+          "role": "explains",
+          "url": "https://phdcphila.org/income-guidelines",
+          "locator": "Program list",
+          "quote": "Basic Systems Repair (BSRP), and Philly First Home – 100%",
+          "quote_sha256": "01debc244be917dd69f8f84ffc7011e1caebfb9126f2068d2d58bebdc6804bd3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The program has no one-year ownership rule and no 80 percent limit. It asks that the owner live in the home, own no other home in the city, be current or on a payment agreement for property tax and water, and meet the income limit (60 percent until December 10, 2025, then 100 percent). No page read gives the $24,000 grant cap in the old title."
+      },
+      "title": "BSRP is open to Philadelphia owner-occupants with gross household income at or below 100% of area median income who own no other home in the city and are current on property tax and water",
+      "notes": "Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "meets every condition at the limit but marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 12270000,
+        "ami100PctCents": 12270000,
+        "isHomeowner": true,
+        "is_primary_residence": true,
+        "owns_other_philadelphia_residential_property": false,
+        "property_tax_and_water_bill_current": true,
+        "phl_bsrp_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "one dollar over the limit and marked not eligible",
+      "on": "2026-06-01",
+      "facts": {
+        "gross_annual_income": 12270100,
+        "ami100PctCents": 12270000,
+        "isHomeowner": true,
+        "is_primary_residence": true,
+        "owns_other_philadelphia_residential_property": false,
+        "property_tax_and_water_bill_current": true,
+        "phl_bsrp_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

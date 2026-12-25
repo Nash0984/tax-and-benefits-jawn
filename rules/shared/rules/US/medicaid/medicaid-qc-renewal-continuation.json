@@ -1,21 +1,19 @@
 {
   "format": "rule-record/1",
   "id": "medicaid.qc.renewal.continuation",
-  "former_ids": [
-    "medicaid.qc.renewal.continuation"
-  ],
   "title": "Medicaid coverage while a pre-action hearing is pending",
   "statement": "Medicaid coverage while a pre-action hearing is pending",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "coverage_continued",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -51,7 +49,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

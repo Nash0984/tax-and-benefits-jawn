@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "section8.county-very-low-income-test",
+  "title": "Section 8 Housing Choice Voucher county 50% AMI income test",
+  "statement": "A household meets the Section 8 Very Low-Income (50% AMI) threshold when its annual household income does not exceed the HUD 50% AMI limit for its county FIPS (falling back to state and US schedules) and household size.",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "U.S. Department of Housing and Urban Development (HUD)",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "annual_household_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "county_fips",
+      "unit": "code"
+    },
+    {
+      "fact": "state",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-04-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "annual_household_income"
+            },
+            {
+              "op": "geoLookup",
+              "table": "hud.county-very-low-income-limit-50pct-ami",
+              "levels": [
+                "county_fips",
+                "state",
+                "US"
+              ],
+              "subKey": {
+                "fact": "household_size"
+              },
+              "clamp": 8
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1437f(o)(4); 24 CFR § 982.201(b)",
+          "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-IX/part-982/subpart-E/section-982.201",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "rules-jawn",
+        "at": "2026-12-18",
+        "reason": "Wire Section 8 county 50% AMI test via geoLookup with household_size subKey"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Philadelphia County (42101) family of 4 at $59,700 qualifies",
+      "on": "2026-01-15",
+      "facts": {
+        "county_fips": "42101",
+        "state": "PA",
+        "household_size": 4,
+        "annual_household_income": 5970000
+      },
+      "expect": true
+    },
+    {
+      "name": "Cook County alias (COOK -> 17031) family of 3 over $53,950 is ineligible",
+      "on": "2026-01-15",
+      "facts": {
+        "county_fips": "COOK",
+        "state": "IL",
+        "household_size": 3,
+        "annual_household_income": 5500000
+      },
+      "expect": false
+    },
+    {
+      "name": "Unlisted PA county falls back to PA state schedule",
+      "on": "2026-01-15",
+      "facts": {
+        "county_fips": "42003",
+        "state": "PA",
+        "household_size": 2,
+        "annual_household_income": 3925000
+      },
+      "expect": true
+    },
+    {
+      "name": "Unlisted county and state falls back to US baseline schedule",
+      "on": "2026-01-15",
+      "facts": {
+        "county_fips": "56021",
+        "state": "WY",
+        "household_size": 1,
+        "annual_household_income": 3365000
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/section-8-housing-choice-voucher/section8-county-very-low-income-test.json"
+    }
+  ]
+}

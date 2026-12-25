@@ -1,0 +1,291 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.caretaker-relative.fits",
+  "title": "A person is a caretaker relative of a dependent child (42 CFR 435.4)",
+  "statement": "A person is a caretaker relative when a dependent child lives with them, they take primary responsibility for the child's care, and they are the child's parent, grandparent, sibling, step-relative, uncle, aunt, first cousin, nephew or niece, or the spouse of one, or another relative, domestic partner or adult the jurisdiction chose to count.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "x_is_listed_relative_of_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_qualifies_as_caretaker_under_jurisdiction_option",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_lives_with_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_has_primary_responsibility_for_child_care",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "child_is_full_time_secondary_student",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_expected_to_finish_school_before_19",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_counts_18_year_old_students",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_deprived_of_parental_support",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_dropped_deprivation_requirement",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "medicaid.dependent-child.fits"
+            },
+            {
+              "fact": "child_lives_with_x"
+            },
+            {
+              "fact": "x_has_primary_responsibility_for_child_care"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "x_is_listed_relative_of_child"
+                },
+                {
+                  "fact": "x_qualifies_as_caretaker_under_jurisdiction_option"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.4, Caretaker relative",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-4.xml",
+          "locator": "435.4, Caretaker relative (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.4)",
+          "quote": "Caretaker relative means a relative of a dependent child by blood, adoption, or marriage with whom the child is living, who assumes primary responsibility for the child's care",
+          "quote_sha256": "7258a0aaeb71a8334b4fd9192f394da669fa7b997a6e0b6efd6f64ea42d2e14b",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.4, Caretaker relative (1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-4.xml",
+          "locator": "435.4, Caretaker relative (1) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.4)",
+          "quote": "(1) The child's father, mother, grandfather, grandmother, brother, sister, stepfather, stepmother, stepbrother, stepsister, uncle, aunt, first cousin, nephew, or niece.",
+          "quote_sha256": "fb19bae178ff0d0355383e7e9c55299adc2e71b0b6a56279762f2ab93a563899",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.4, Caretaker relative (2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-4.xml",
+          "locator": "435.4, Caretaker relative (2) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.4)",
+          "quote": "(2) The spouse of such parent or relative, even after the marriage is terminated by death or divorce.",
+          "quote_sha256": "e688b1891d66586a0e865c66467489c9976f09570d443011eeb1809c18ccb16d",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.4, Caretaker relative (3)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-4.xml",
+          "locator": "435.4, Caretaker relative (3) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-435.4)",
+          "quote": "(3) At State option, another relative of the child based on blood (including those of half-blood), adoption, or marriage; the domestic partner of the parent or other caretaker relative; or an adult with whom the child is living and who assumes primary responsibility for the dependent child's care.",
+          "quote_sha256": "2878688afb5e60681249a39ea49cdf7e32cb78fc71ab38f2a7e44f50375b7043",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Moves the screening tool's coverage group logic (groupsFor in medicaid-and-chip.js) into shared rules so every app runs it through the shared engine (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
+        }
+      },
+      "notes": "x_is_listed_relative_of_child covers paragraphs (1) and (2) of the definition: a listed relative, or the spouse of a parent or listed relative, even after the marriage ends by death or divorce. x_qualifies_as_caretaker_under_jurisdiction_option covers paragraph (3) and is true only where the jurisdiction elected that option. The child's facts are those of medicaid.dependent-child.fits. Claiming the child as a tax dependent may show primary responsibility but is not required. Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+    }
+  ],
+  "tests": [
+    {
+      "name": "A mother living with her 4-year-old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 4,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A grandmother raising her 15-year-old grandson",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 15,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A father whose 8-year-old lives with the other parent",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": false,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 8,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": false
+    },
+    {
+      "name": "An aunt who lives with the child but does not take primary responsibility for care",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": false,
+        "child_age": 10,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A family friend raising the child where the jurisdiction counts other adults",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": false,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": true,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 10,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A family friend raising the child where the jurisdiction does not",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": false,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 10,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent of an 18-year-old high school student finishing before 19",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 18,
+        "child_is_full_time_secondary_student": true,
+        "child_expected_to_finish_school_before_19": true,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent living only with a 19-year-old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 19,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "path": "artifacts/personal-portfolio/src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js",
+      "locator": "groupsFor() and medicaidAndChip()"
+    },
+    {
+      "repository": "eCFR and govinfo.gov",
+      "path": "42 CFR 435.4, Caretaker relative"
+    }
+  ]
+}

@@ -4,21 +4,26 @@
   "former_ids": [
     "ontology.mi_medicaid_12month_continuous"
   ],
-  "title": "Michigan provides 12-month continuous eligibility for children enrolled in Medicaid and for Healthy Michigan Plan enrollees, preventing mid-year coverage disruptions",
-  "statement": "Michigan provides 12-month continuous eligibility for children enrolled in Medicaid and for Healthy Michigan Plan enrollees, preventing mid-year coverage disruptions",
+  "title": "Michigan provides 12-month continuous eligibility for children under 19 enrolled in Medicaid or MIChild, preventing mid-year coverage disruptions",
+  "statement": "Michigan provides 12-month continuous eligibility for children under 19 enrolled in Medicaid or MIChild, preventing mid-year coverage disruptions",
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
+      "fact": "age",
+      "unit": "count"
+    },
+    {
       "fact": "medicaid_mi_continuous_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "months_since_enrollment",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [
@@ -35,12 +40,26 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "months_since_enrollment"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
                     },
-                    12
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "months_since_enrollment"
+                        },
+                        12
+                      ]
+                    }
                   ]
                 }
               ]
@@ -53,22 +72,67 @@
       },
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3401(8); 42 CFR 435.926",
+          "citation": "42 CFR 435.926(b)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/section-435.926"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.926",
+          "locator": "Paragraph (b)(1)",
+          "quote": "The agency must provide continuous eligibility for the period specified in paragraph (c) of this section for an individual who is: ... (1) Under age 19",
+          "quote_sha256": "ea7a3088dc76f4d1165a23c69addf5f1b6466525399513d2d00e16fe92f7d803",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Administrative Manual 210",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/BP/Public/BAM/210.pdf",
+          "locator": "Children Under 19 (U19) and MIChild",
+          "quote": "Once eligible, children under 19 years of age will remain eligible until the next redetermination unless any of the following occurs:",
+          "quote_sha256": "d03e2725e8bbdb87e67365c89fea11957296a8c7feabb8509d187a3a1b643a96",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule also covered Healthy Michigan Plan adults. Michigan gives 12 months of continuous eligibility to children under 19, and its bulletin MMP 26-57 says an adult plan member is redetermined whenever a change is reported."
       },
-      "title": "Michigan provides 12-month continuous eligibility for children enrolled in Medicaid and for Healthy Michigan Plan enrollees, preventing mid-year coverage disruptions",
-      "notes": "Michigan provides 12-month continuous eligibility for children enrolled in Medicaid and for Healthy Michigan Plan enrollees, preventing mid-year coverage disruptions Decides: medicaid_mi_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 12-month continuous eligibility is for children under 19 only; no HMP adult continuous eligibility found; MDHHS bulletin MMP 26-57 moves HMP to six-month renewals Jan 1, 2027. Quote: \"The agency must provide continuous eligibility for the period specified in paragraph (c) of this section for an individual who is: (1) Under age 19 ... (c)(1) The length of the continuous eligibility period is 12 months.\" (https://www.ecfr.gov/current/title-42/section-435.926). Value left as loaded until Graham decides."
+      "title": "Michigan provides 12-month continuous eligibility for children under 19 enrolled in Medicaid or MIChild, preventing mid-year coverage disruptions",
+      "notes": "Healthy Michigan Plan renewals move from 12 months to 6 months for renewals on or after January 1, 2027 (P.L. 119-21, sec. 71107). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child in month 12 keeps coverage",
+      "on": "2026-06-01",
+      "facts": {
+        "age": 10,
+        "months_since_enrollment": 12,
+        "medicaid_mi_continuous_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Child in month 12 who loses coverage fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "age": 10,
+        "months_since_enrollment": 12,
+        "medicaid_mi_continuous_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Adult in month 6 is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "age": 30,
+        "months_since_enrollment": 6,
+        "medicaid_mi_continuous_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

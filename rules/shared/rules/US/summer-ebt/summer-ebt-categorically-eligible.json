@@ -1,0 +1,331 @@
+{
+  "format": "rule-record/1",
+  "id": "summer-ebt.categorically-eligible",
+  "title": "Child is categorically eligible for Summer EBT (7 CFR 292.2)",
+  "statement": "A child is categorically eligible for Summer EBT, without an income test, when a member of the child's household gets SNAP, TANF or FDPIR, or another means-tested program the Secretary approved for the Summer EBT agency, such as Medicaid where approved, or when the child is a foster, homeless, migrant, Head Start or runaway child.",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_approved_to_use_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_homeless_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_migrant_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_runaway_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "household_member_receives_snap"
+            },
+            {
+              "fact": "household_member_receives_fdpir"
+            },
+            {
+              "fact": "household_member_receives_tanf_assistance"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "household_member_receives_medicaid"
+                    },
+                    {
+                      "fact": "summer_ebt_agency_approved_to_use_medicaid"
+                    }
+                  ]
+                },
+                {
+                  "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary"
+                }
+              ]
+            },
+            {
+              "fact": "child_is_foster_child"
+            },
+            {
+              "fact": "child_is_homeless_child"
+            },
+            {
+              "fact": "child_is_migrant_child"
+            },
+            {
+              "fact": "child_is_runaway_child"
+            },
+            {
+              "fact": "child_is_head_start_child"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 292.2",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.2, Categorically eligible",
+          "quote": "Categorically eligible means considered income eligible for Summer EBT, as applicable, based on documentation that a child is a member of a household, as defined in this section, and one or more children in that household are receiving assistance under SNAP, TANF, or FDPIR, or another means tested program, as approved by the Secretary. A foster child, homeless child, a migrant child, a Head Start child and a runaway child, as defined in § 245.2 of this chapter, are also categorically eligible. Categorical eligibility and automatic eligibility may be used synonymously.",
+          "quote_sha256": "6881a9175d9ab3ec137ce2c58862b167881f06f8208b1d081bd50c5a2119aa4d",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.12(d)(2)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.12(d)(2)",
+          "quote": "Summer EBT agency may enroll eligible children through streamlined certification who are members of a household receiving assistance under other means-tested programs, as approved by the Secretary.",
+          "quote_sha256": "58c548274138d7c960b7af8a29a5316411caf1e3cea101b7d2f88cf074791878",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "7 CFR 292.2",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-292",
+          "locator": "292.2, FDPIR",
+          "quote": "FDPIR means the food distribution program for households on Indian reservations operated under 7 CFR part 253, and the food distribution program for Indian households in Oklahoma under 7 CFR part 254.",
+          "quote_sha256": "1b1b0c989c3e6503578c3180c053987a19a3daf3e332923fc3d24ac52540557e",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's school meals and Summer EBT results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "400f78fe6839b8a0f35984a06021f40c1726bac4870e76bfbc1084834af88722"
+        }
+      },
+      "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01 with the 2026/2027 Income Eligibility Guidelines it reads (292.5(b)), so it covers the instructional year 2026/2027 and the summer 2027 that follows it. The regulation text is older; its eCFR history was not read, so no earlier version is claimed. summer_ebt_agency_approved_to_use_medicaid is true when the Secretary approved Medicaid as a means-tested program for the Summer EBT agency that serves the child; the regulation names no program beyond SNAP, TANF and FDPIR, so the approval is the agency's. FDPIR here includes the Oklahoma program under 7 CFR part 254. Older records on the same subject: fr-fed-sebt-categorical."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No program and no special status: not categorically eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Household gets SNAP",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": true,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Household gets TANF",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": true,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Household gets FDPIR",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": true,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Household gets Medicaid and the agency is approved to use Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": true,
+        "summer_ebt_agency_approved_to_use_medicaid": true,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Household gets Medicaid but the agency is not approved to use it",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": true,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Household gets another program the Secretary approved",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": true,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A homeless child",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": false,
+        "child_is_homeless_child": true,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A foster child",
+      "on": "2026-12-31",
+      "facts": {
+        "household_member_receives_snap": false,
+        "household_member_receives_fdpir": false,
+        "household_member_receives_tanf_assistance": false,
+        "household_member_receives_medicaid": false,
+        "summer_ebt_agency_approved_to_use_medicaid": false,
+        "household_member_receives_another_means_tested_program_approved_by_the_secretary": false,
+        "child_is_foster_child": true,
+        "child_is_homeless_child": false,
+        "child_is_migrant_child": false,
+        "child_is_runaway_child": false,
+        "child_is_head_start_child": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "eCFR",
+      "path": "7 CFR 292.2",
+      "locator": "Categorically eligible"
+    }
+  ]
+}

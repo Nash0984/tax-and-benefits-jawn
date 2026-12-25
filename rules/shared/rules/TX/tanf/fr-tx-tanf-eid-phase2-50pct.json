@@ -9,32 +9,34 @@
   "program": "tanf",
   "jurisdiction": "TX",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
       "fact": "monthlyEarnedIncome",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "txEidPhase",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -56,7 +58,7 @@
                   "args": [
                     2,
                     {
-                      "fact": "countableIncome"
+                      "fact": "countable_income"
                     }
                   ]
                 },
@@ -68,7 +70,7 @@
                       "args": [
                         2,
                         {
-                          "fact": "monthlyGrossIncome"
+                          "fact": "gross_monthly_income"
                         }
                       ]
                     },
@@ -90,16 +92,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas has no 50 percent disregard for months 13 to 18. Texas Works Handbook A-1425 lists the only earned income deductions: \"standard work-related expense (up to $120)\", \"1/3 earned income disregard for applicants\", \"90 percent earned income deduction\" and \"dependent care costs\". The rule ontology.tx-tanf-earned-income-disregard, as corrected in this file, holds the true deduction."
       },
       "title": "Texas TANF - EID Phase 2: 50% Earned Income Disregard, Months 13-18 (1 Tex. Admin. Code Sec. 372.311)",
-      "notes": "Texas TANF disregards 50% of earned income during months 13-18 of employment (Phase 2 of the transitional EID period). countableIncome may not exceed gross minus half of earned income. Z3 encodes: txEidPhase = 2 -> 2-countableIncome <= 2-monthlyGrossIncome - monthlyEarnedIncome. Cross-multiply by 2 avoids integer division per ADR-006. When txEidPhase = 1 the first disjunct is satisfied and this constraint does not fire. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas disregard is 90% of remaining earnings (cap $1,400) for 4 months in a 12-month period, after the $120 work deduction; no 100%/12-month or 50%/months 13-18 phases.. Quote: \"Subtract 90 percent of the remaining earnings (up to a cap of $1,400). ... The person can receive this deduction for four months in a 12-month period.\" (https://fhb.hhs.texas.gov/node/285181). Value left as loaded until Graham decides."
+      "notes": "Texas TANF disregards 50% of earned income during months 13-18 of employment (Phase 2 of the transitional EID period). countableIncome may not exceed gross minus half of earned income. Z3 encodes: txEidPhase = 2 -> 2-countableIncome <= 2-monthlyGrossIncome - monthlyEarnedIncome. Cross-multiply by 2 avoids integer division per ADR-006. When txEidPhase = 1 the first disjunct is satisfied and this constraint does not fire. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Retired 2026-12-25: Texas has no 50 percent disregard for months 13 to 18. Texas Works Handbook A-1425 lists the only earned income deductions: \"standard work-related expense (up to $120)\", \"1/3 earned income disregard for applicants\", \"90 percent earned income deduction\" and \"dependent care costs\". The rule ontology.tx-tanf-earned-income-disregard, as corrected in this file, holds the true deduction."
     }
   ],
   "origin": [

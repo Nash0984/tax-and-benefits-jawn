@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-none.ny",
+  "title": "New York: Medicaid and CHIP answer for 1 immigration status",
+  "description": "New York answer in MCD for the statuses none. Any other status takes the federal answer.",
+  "statement": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Others get emergency care only. Answer: Children and people 65 or older. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: none (No lawful status). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health and Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "Undocumented children may be eligible for CHPlus, if otherwise eligible.",
+                "quote_sha256": "da215d00bc70c428f5611fc3f57c0917f93357366f45a63ce4662a48484eba32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan.",
+                "quote_sha256": "0498e7af94a7e1347bfa90e44933073c97e45a6945c1c1c7a1c23cfc83d0c0d8",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY DOH OHIP-0046 (9/26)",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+          "quote": "Undocumented children may be eligible for CHPlus, if otherwise eligible.",
+          "quote_sha256": "da215d00bc70c428f5611fc3f57c0917f93357366f45a63ce4662a48484eba32",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "NY DOH OHIP-0046 (9/26)",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+          "quote": "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan.",
+          "quote_sha256": "0498e7af94a7e1347bfa90e44933073c97e45a6945c1c1c7a1c23cfc83d0c0d8",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "OHIP-0046: undocumented children may get CHPlus, 65+ managed care, others emergency treatment only. Pregnant undocumented get prenatal care (not in rule)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No lawful status in New York: Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card holder (family, job or lottery) in New York: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

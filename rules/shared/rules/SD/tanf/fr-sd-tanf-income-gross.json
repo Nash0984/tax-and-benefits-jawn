@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_sd_tanf_income_gross"
   ],
-  "title": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
-  "statement": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
+  "title": "South Dakota TANF - Countable Income Below the Payment Standard (ARSD 67:10:05:02)",
+  "statement": "South Dakota TANF - Countable Income Below the Payment Standard (ARSD 67:10:05:02)",
   "program": "tanf",
   "jurisdiction": "SD",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,10 +30,10 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
               "fact": "tanfPaymentStandard"
@@ -42,22 +43,55 @@
       },
       "legal_basis": [
         {
-          "citation": "S.D. Admin. R. 67:46:01; SDCL Sec. 28-7A-1; 45 CFR 260.30",
+          "citation": "ARSD 67:10:05:02 (effective August 4, 2025)",
           "role": "sets",
-          "url": "https://dss.sd.gov/economicassistance/tanf.aspx"
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05:02",
+          "locator": "Subdivisions (1) and (2)",
+          "quote": "(1) Add the countable earned and unearned income and other benefits available to or received by the assistance unit, except the deductions allowed in § 67:10:03:04;\n\n (2) Subtract the sum from the applicable payment standard contained in § 67:10:05:03 or 67:10:05:05; and",
+          "quote_sha256": "3aaee6e5333ccf66fc4c9a2a9a236f6b508edc42da1075eb215c011758e722fe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:03:05",
+          "role": "explains",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05",
+          "locator": "Whole rule",
+          "quote": "each employed member of the assistance unit whose earned income is considered when determining the assistance grant is allowed a standard earned income deduction of $90 plus 20 percent of the individual's remaining gross earned income.",
+          "quote_sha256": "ac4a091ccdc22f380f9a52aadd6f267d6f3abf43f7ceefc1a41ea2d269694045",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Dakota has no gross income test. The grant is the payment standard minus countable income after the earned income deduction, so countable income must be below the payment standard. The cited chapter 67:46:01 is not the TANF chapter; TANF is chapter 67:10."
       },
-      "title": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
-      "notes": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=SD). Source: S.D. Admin. R. 67:46:01 (DSS). Income limit ~ 52% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: SD maximum payment for 3 is $672/month (independent living), about 30% of 2025 FPL, not ~52%. Whether gross or net income is compared was not confirmed: ARSD 67:10 pages on sdlegislature.gov did not load and the DSS State Plan PDF has no machine-readable text.. Quote: \"Figure shown is the monthly maximum; the actual benefit amount may differ depending on your family situation. [Household of 3, independent living arrangement: $672]\" (https://dss.sd.gov/economicassistance/tanf.aspx). Value left as loaded until Graham decides."
+      "title": "South Dakota TANF - Countable Income Below the Payment Standard (ARSD 67:10:05:02)",
+      "notes": "tanfPaymentStandard is $672 a month for three in an independent living arrangement and $486 in a shared one since July 1, 2026. countable_income is after $90 plus 20 percent of the rest of each worker's earnings. A payment under $10 is not made. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Below the standard passes",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 67199,
+        "tanfPaymentStandard": 67200
+      },
+      "expect": true
+    },
+    {
+      "name": "Equal to the standard fails",
+      "on": "2026-12-01",
+      "facts": {
+        "countable_income": 67200,
+        "tanfPaymentStandard": 67200
+      },
+      "expect": false
     }
   ],
   "origin": [

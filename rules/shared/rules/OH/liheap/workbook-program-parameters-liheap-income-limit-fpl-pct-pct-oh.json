@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "OH",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -20,22 +21,44 @@
       "value": 175,
       "legal_basis": [
         {
-          "citation": "ORC Sec. 5117.01 et seq.",
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2026 (last updated 12/15/2025), Internet Archive copy of March 24, 2026",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://web.archive.org/web/20260324203715/https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx, Comment",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2026. ... | Ohio | 175 FPG | | 60 SMI | 200 FPG | For Heating, 175 FPG for households with 1-8 members and 60 SMI for households with 9+ members. |",
+          "quote_sha256": "698501061f9a7ee034ca6d4957c9359827f27489efba5ef4cedc5ff8e905448e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... | Ohio i | 175 FPG | | 175 FPG | 200 FPG |",
+          "quote_sha256": "801737d956182706231a132d4f1fdfc73614d7e6595fa3769688109cb93f8317",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OH LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/OH_Plan_2027.pdf",
+          "locator": "Section 2 or 4, income eligibility threshold",
+          "quote": "Eligibility Threshold: Households must be at or below 175% of the Federal Poverty Guidelines (FPG) for households up to eight, and 60% State Median Income (SMI) for households of eight or more",
+          "quote_sha256": "b37fe7d837d66a7b72c1fcfda46b74d8cefb49a8ba937387d8f36f30d0a73bb8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked against the source again; the value did not change. Ohio uses 175 percent of the poverty guideline for heating in both FY 2026 and FY 2027. The 60 percent of State median income in the note applies to larger households, and the FY 2026 table also listed it for crisis help."
       },
       "title": "LIHEAP income_limit_fpl_pct",
-      "notes": "sourcePublication: OH HEAP State Plan FY2026. Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60 percent of SMI (ACF LIHEAP table, FY2027). Quote: \"| Ohio | 60 SMI | | 60 SMI | 200 FPG |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "notes": "The value was checked again on 2026-12-25 and is right. 175 percent of the poverty guideline for households of 1 to 8 people. Larger households use 60 percent of State median income. Workbook source file: liheapPolicyConstants.ts."
     }
   ],
   "origin": [

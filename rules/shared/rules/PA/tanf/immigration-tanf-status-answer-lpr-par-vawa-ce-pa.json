@@ -1,0 +1,221 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-lpr-par-vawa-ce.pa",
+  "title": "Pennsylvania: TANF answer for 4 immigration statuses",
+  "description": "Pennsylvania answer in TANF for the statuses lpr, par, vawa, ce. Any other status takes the federal answer.",
+  "statement": "Qualified noncitizens in the federal five-year wait can get cash assistance paid by Pennsylvania. Answer: Yes, cash assistance paid by Pennsylvania during the wait. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)); par (Parolee for a year or more); vawa (VAWA self-petitioner (abuse survivor)); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+                "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+                "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+                "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+                "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+                "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+                "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "sets",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+                "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "PA DHS Policy Clarification PCT-18946-122",
+                "role": "explains",
+                "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+                "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+                "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PA DHS Policy Clarification PCT-18946-122",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+          "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+          "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS Policy Clarification PCT-18946-122",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+          "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+          "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Supported. Statuses are qualified noncitizens subject to the five-year bar (par = parole of one year or more, vawa, ce, lpr). Matches 8 U.S.C. 1622(a) state option. Issued by PA DHS, 2018-05-29. Flags: Source is a 2018 policy clarification. Answer Y means the person is open in the state-funded C/U 04 budget, if all other TANF conditions are met; entry date must be after 1996-08-22. Fixed 2026-12-20: the quote \"PRWORA allows states the option...\" is wording of Pennsylvania DHS policy clarification PCT-18946-122, not text of 8 U.S.C. 1622(a); the label no longer names the statute. Answer unchanged."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Pennsylvania: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Pennsylvania: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

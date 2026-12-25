@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 100,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Michigan sets no percent-of-poverty income limit for FIP, so 100 percent is not in the policy. BEM 515 and 518 compare budgetable income with the payment standard. Rule ontology.mi-tanf-fip-income holds the test and workbook.tanf-need-standard.1.monthly.mi through .8.monthly.mi hold the amounts."
       },
       "title": "MI TANF: incomeFPLPct",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income test is a deficit below the FIP payment standard, not a percent of FPL. Quote: \"The maximum monthly benefit amount is called the payment standard. Income is subtracted from the payment standard to determine the grant amount.\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Michigan sets no percent-of-poverty income limit for FIP, so 100 percent is not in the policy. BEM 515 and 518 compare budgetable income with the payment standard. Rule ontology.mi-tanf-fip-income holds the test and workbook.tanf-need-standard.1.monthly.mi through .8.monthly.mi hold the amounts."
     }
   ],
   "origin": [

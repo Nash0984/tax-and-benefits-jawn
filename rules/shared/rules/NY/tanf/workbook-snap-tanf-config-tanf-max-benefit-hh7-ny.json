@@ -9,14 +9,16 @@
   "program": "tanf",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 89800,
       "legal_basis": [
         {
@@ -26,16 +28,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York has no single maximum grant for 7. The statewide part is $702 basic allowance, $62.70 home energy and $47 supplemental home energy ($811.70), and each social services district adds rent up to its own shelter maximum. The stored $898 matches none of these. Social Services Law 131-a(2)(b): \"In addition to the above, the standard of need shall include amounts for shelter and fuel for heating\". No rule in the repository holds the statewide parts and the district shelter schedule yet."
       },
       "title": "New York TANF maximum benefit, household of 7",
-      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No single statewide maximum: basic allowance $702 + home energy $62.70 + supplemental energy $47 = $811.70, plus a district shelter allowance up to the district maximum. Quote: \"(a-4) For the period beginning October first, two thousand twelve and thereafter, the following shall be the standard of monthly need for determining eligibility for all categories of assistance in and by all social services districts: Number of Persons in Household One Two Three Four Five Six $158 \" (https://www.nysenate.gov/legislation/laws/SOS/131-A). Value left as loaded until Graham decides."
+      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: New York has no single maximum grant for 7. The statewide part is $702 basic allowance, $62.70 home energy and $47 supplemental home energy ($811.70), and each social services district adds rent up to its own shelter maximum. The stored $898 matches none of these. Social Services Law 131-a(2)(b): \"In addition to the above, the standard of need shall include amounts for shelter and fuel for heating\". No rule in the repository holds the statewide parts and the district shelter schedule yet."
     }
   ],
   "origin": [

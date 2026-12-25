@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.snap_tanf_config.tanf_income_limit_fpl_pct.il"
   ],
-  "title": "Illinois tanf income limit fpl pct",
-  "statement": "Illinois tanf income limit fpl pct",
+  "title": "Illinois TANF countable income limit (payment level), percent of the federal poverty level",
+  "statement": "Illinois TANF countable income limit (payment level), percent of the federal poverty level",
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 35,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 15, column tanfIncomePercent (no citation in the source row)",
+          "citation": "Illinois DHS Manual Release 25.39",
           "role": "sets",
-          "url": "https://www.dhs.state.il.us/page.aspx?item=174142"
+          "url": "https://www.dhs.state.il.us/page.aspx?item=174142",
+          "locator": "Summary",
+          "quote": "Effective October 1, 2025, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "e9d784aa52b934866f7ff6708d1bb8bffcabe7afc189ede34704b9539629f025",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS Manual Release 26.25",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=177396",
+          "locator": "Summary",
+          "quote": "Effective October 1, 2026, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "43d7a69393f70ebad6c496b570dd3113ef36a6b30a021122f620199b89c9814a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois TANF State Plan renewal, January 1, 2026 to June 30, 2028",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
+          "locator": "Section 2, Income Eligibility",
+          "quote": "In order to receive cash payments under the Illinois TANF Program, a family's countable income must be below the applicable Assistance Payment Level.",
+          "quote_sha256": "9a25c7e90588fd97834dae75fbf0db2dabef312ca9cdcd4d718a050d0ad20e87",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Countable income is tested against the payment level, which is 35 percent of the poverty level. The 50 percent figure is only the ceiling the application deduction gives to earnings."
       },
-      "title": "Illinois tanf income limit fpl pct",
-      "notes": "Illinois uses Broad-Based Cat-El at 165% FPL. IDHS administers SNAP. IL TANF grant amounts per 89 Ill. Adm. Code Sec. 112.64. FY2026 amounts pending IDHS regulatory verification. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Payment level (income standard) is 35% FPL, not 50%. Quote: \"Effective October 1, 2025, the Temporary Assistance for Needy Families (TANF) Payment Levels are increased to 35% of the Federal Poverty Level (FPL).\" (https://www.dhs.state.il.us/page.aspx?item=174142). Value left as loaded until Graham decides."
+      "title": "Illinois TANF countable income limit (payment level), percent of the federal poverty level",
+      "notes": "Payment levels move each October to that year’s poverty level, rounded to whole dollars. At application a deduction lets earnings reach 50 percent of the poverty level. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

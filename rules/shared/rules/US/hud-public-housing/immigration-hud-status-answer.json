@@ -1,0 +1,828 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.hud.status-answer",
+  "title": "Public housing and Section 8: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Public housing and Section 8. Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
+  "statement": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "hud-public-housing",
+  "agency": "HUD",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+                "quote_sha256": "8148618043da03e1d207ccbc6bc75c567d102e491783deb015ea2cad35c94d21",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+                "quote_sha256": "8148618043da03e1d207ccbc6bc75c567d102e491783deb015ea2cad35c94d21",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "C",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(6) an alien lawfully admitted for temporary or permanent residence under section 1255a of title 8; or",
+                "quote_sha256": "5b39a1f4accfcbbc2c93ceb8e690082a2886b832ad30e5794a4f8cc3f2ea6892",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(3) an alien who is lawfully present in the United States pursuant to an admission under section 1157 of title 8 or pursuant to the granting of asylum (which has not been terminated) under section 1158 of title 8;",
+                "quote_sha256": "63d9e16d804bb4bb389f161d52f4178e78dd0fd09058555c09fb4f0797ecaeb7",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(3) an alien who is lawfully present in the United States pursuant to an admission under section 1157 of title 8 or pursuant to the granting of asylum (which has not been terminated) under section 1158 of title 8;",
+                "quote_sha256": "63d9e16d804bb4bb389f161d52f4178e78dd0fd09058555c09fb4f0797ecaeb7",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "C",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(5) an alien who is lawfully present in the United States as a result of the Attorney General’s withholding deportation pursuant to section 1231(b)(3) of title 8;",
+                "quote_sha256": "0a448c65a6a0115ff95278c933103df806f152697591c4c00706fb978048071e",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "the applicable Secretary may not make financial assistance available for the benefit of any alien unless that alien is a resident of the United States and is",
+                "quote_sha256": "a114a398752d4e59fb998322080f4309948e37d5e65864f8058e3035a6654c03",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(4) an alien who is lawfully present in the United States as a result of an exercise of discretion by the Attorney General for emergent reasons or reasons deemed strictly in the public interest pursuant to section 1182(d)(5) of title 8;",
+                "quote_sha256": "b5bc6917f7b540bcfd167a5a667eb8effba553bcd5086bfb9a72e41ea95d0532",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Cuban/Haitian Entrant",
+                "quote_sha256": "de0683145e808e23f647541dc89fbd7d8e1e30afc990eda084cde8535718ba0d",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(7) an alien who is lawfully resident in the United States and its territories and possessions under section 141 of the Compacts of Free Association",
+                "quote_sha256": "d98abcc395b99e715423dc5975da864223978d35c8ce13e8569d64f121eb03f0",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "22 U.S.C. 7105(b)(1)(A)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+                "quote": "an alien who is a victim of a severe form of trafficking in persons, or an alien classified as a nonimmigrant under section 1101(a)(15)(T)(ii) of title 8, shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8.",
+                "quote_sha256": "9d3f88c211eeb28d47d40588089610551d5103b253e0facf55e61df676a67feb",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "C",
+            "legal_basis": [
+              {
+                "citation": "HUD Notice PIH 2017-02 (HA), Jan. 19, 2017",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/documents/17-02pihn.pdf",
+                "quote": "HUD has determined that self-petitioners can indicate that they are in “satisfactory immigration status” when applying for assistance or continued assistance from Section 214-",
+                "quote_sha256": "8c2bcc84e9c7f1bb94dc9ab98cc77fa06028f4751081186bd6f6b0f82c8e0a93",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "the applicable Secretary may not make financial assistance available for the benefit of any alien unless that alien is a resident of the United States and is",
+                "quote_sha256": "a114a398752d4e59fb998322080f4309948e37d5e65864f8058e3035a6654c03",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+                "quote_sha256": "8148618043da03e1d207ccbc6bc75c567d102e491783deb015ea2cad35c94d21",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(4) an alien who is lawfully present in the United States as a result of an exercise of discretion by the Attorney General for emergent reasons or reasons deemed strictly in the public interest pursuant to section 1182(d)(5) of title 8;",
+                "quote_sha256": "b5bc6917f7b540bcfd167a5a667eb8effba553bcd5086bfb9a72e41ea95d0532",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1436a(a)",
+                "role": "sets",
+                "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+                "quote": "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+                "quote_sha256": "8148618043da03e1d207ccbc6bc75c567d102e491783deb015ea2cad35c94d21",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Conditional Entrant – Employment Authorized Indefinitely",
+                "quote_sha256": "6e3508b146cf43bbf3620cf7d0a7e291f596e11316aa324c3cf1d01b2375cc9c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Temporary Protected Status (TPS) – Employment Authorized",
+                "quote_sha256": "c15dcb82fe4aef4df784ff099da0017f5996872b05da0b035433f115f5bf4199",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Deferred Action for Childhood Arrivals (DACA)",
+                "quote_sha256": "00418f34bce2e6920d3d3e088696ece1506a278f1d058adcea929eaac89cac3f",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Application Pending (Form I-589 Asylum)",
+                "quote_sha256": "d311f143ae660188c00a4ea9368cf29f75d4464cb8a113a9961957fa5cc8292b",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Application Pending (Form I-485 Adjustment of Status)",
+                "quote_sha256": "fc3657f4671f18a8f3a81282b52777f134874c1185c2a9e5bb0e05662a426de3",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "Non-Immigrant – Temporary Employment Authorized",
+                "quote_sha256": "7c5a36634de9e384625de690322708df135faa95389467e8c26f039329dc3e12",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+                "role": "explains",
+                "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+                "quote": "No Status Temporary Employment Authorized",
+                "quote_sha256": "8111bc17477df932cdc5b69ad11c18a4203b4ed44675e0e5f4ddc908c66fc00a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "the applicable Secretary may not make financial assistance available for the benefit of any alien unless that alien is a resident of the United States and is",
+          "quote_sha256": "a114a398752d4e59fb998322080f4309948e37d5e65864f8058e3035a6654c03",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+          "quote_sha256": "8148618043da03e1d207ccbc6bc75c567d102e491783deb015ea2cad35c94d21",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(3) an alien who is lawfully present in the United States pursuant to an admission under section 1157 of title 8 or pursuant to the granting of asylum (which has not been terminated) under section 1158 of title 8;",
+          "quote_sha256": "63d9e16d804bb4bb389f161d52f4178e78dd0fd09058555c09fb4f0797ecaeb7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(4) an alien who is lawfully present in the United States as a result of an exercise of discretion by the Attorney General for emergent reasons or reasons deemed strictly in the public interest pursuant to section 1182(d)(5) of title 8;",
+          "quote_sha256": "b5bc6917f7b540bcfd167a5a667eb8effba553bcd5086bfb9a72e41ea95d0532",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(5) an alien who is lawfully present in the United States as a result of the Attorney General’s withholding deportation pursuant to section 1231(b)(3) of title 8;",
+          "quote_sha256": "0a448c65a6a0115ff95278c933103df806f152697591c4c00706fb978048071e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(6) an alien lawfully admitted for temporary or permanent residence under section 1255a of title 8; or",
+          "quote_sha256": "5b39a1f4accfcbbc2c93ceb8e690082a2886b832ad30e5794a4f8cc3f2ea6892",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1436a(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+          "quote": "(7) an alien who is lawfully resident in the United States and its territories and possessions under section 141 of the Compacts of Free Association",
+          "quote_sha256": "d98abcc395b99e715423dc5975da864223978d35c8ce13e8569d64f121eb03f0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 72978 (Nov. 12, 2026), HUD final rule",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "quote": "SUMMARY: This final rule revises HUD's Section 214 regulations to require the verification of U.S. citizenship or the eligible immigration status of all applicants and recipients of assistance under a covered program regardless of age.",
+          "quote_sha256": "a5b5b57f32d860e98ea25716110ee789c36569bbc7f1645a21737104f58e5b3d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 72978 (Nov. 12, 2026), HUD final rule",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "quote": "The rule will also make prorated assistance a temporary condition pending verification of eligible status of all family members",
+          "quote_sha256": "ec4e4294772aaa8b97885886d0a89cab23f30fb38af7b4c36b9b4c96bc12d39a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 72978 (Nov. 12, 2026), HUD final rule",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+          "quote": "DATES: Effective date: December 14, 2026.",
+          "quote_sha256": "101816dacc06c3407ac86bfd86ae787795c033917dcab70be67d931cb786dea4",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Eligibility for federal housing assistance is limited to U.S. citizens and noncitizens who have eligible immigration status.",
+          "quote_sha256": "6d714c20e74e413e1b51393fc9ced9ab14cfec52f16f0532a137c70d185f813c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Appendix A provides a crosswalk of SAVE responses and eligibility for HUD assistance under Section 214.",
+          "quote_sha256": "b798fb3066bd201924705819ec3d1621e395081d090bfd4e7d3bbec5030e5c89",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Cuban/Haitian Entrant",
+          "quote_sha256": "de0683145e808e23f647541dc89fbd7d8e1e30afc990eda084cde8535718ba0d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Conditional Entrant – Employment Authorized Indefinitely",
+          "quote_sha256": "6e3508b146cf43bbf3620cf7d0a7e291f596e11316aa324c3cf1d01b2375cc9c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "No Status – Granted Withholding of Removal – Employment Authorized Indefinitely",
+          "quote_sha256": "8e24b123bdf5dd3c9f6db43bf40a325f35f7cc89d7c196b70d9f725344ad8646",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Violence Against Women Act (VAWA) – Self-Petitioner – Temporary Employment Authorized",
+          "quote_sha256": "c55300562e777964ce381dee8f5d3895646712cf3a862da63a91cd434e5016c9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Temporary Resident – Temporary Employment Authorized",
+          "quote_sha256": "9e940d71c54ff9fd4ec9d1d58e5f550f8380c163967be5273f9bfc5eead99cf2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Temporary Protected Status (TPS) – Employment Authorized",
+          "quote_sha256": "c15dcb82fe4aef4df784ff099da0017f5996872b05da0b035433f115f5bf4199",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Application Pending (Form I-589 Asylum)",
+          "quote_sha256": "d311f143ae660188c00a4ea9368cf29f75d4464cb8a113a9961957fa5cc8292b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Application Pending (Form I-485 Adjustment of Status)",
+          "quote_sha256": "fc3657f4671f18a8f3a81282b52777f134874c1185c2a9e5bb0e05662a426de3",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Deferred Action for Childhood Arrivals (DACA)",
+          "quote_sha256": "00418f34bce2e6920d3d3e088696ece1506a278f1d058adcea929eaac89cac3f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "Non-Immigrant – Temporary Employment Authorized",
+          "quote_sha256": "7c5a36634de9e384625de690322708df135faa95389467e8c26f039329dc3e12",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+          "quote": "No Status Temporary Employment Authorized",
+          "quote_sha256": "8111bc17477df932cdc5b69ad11c18a4203b4ed44675e0e5f4ddc908c66fc00a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Notice PIH 2017-02 (HA), Jan. 19, 2017",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/documents/17-02pihn.pdf",
+          "quote": "HUD has determined that self-petitioners can indicate that they are in “satisfactory immigration status” when applying for assistance or continued assistance from Section 214-",
+          "quote_sha256": "8c2bcc84e9c7f1bb94dc9ab98cc77fa06028f4751081186bd6f6b0f82c8e0a93",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "HUD Notice PIH 2017-02 (HA), Jan. 19, 2017",
+          "role": "explains",
+          "url": "https://www.hud.gov/sites/documents/17-02pihn.pdf",
+          "quote": "This notice applies to public housing, housing choice voucher assistance",
+          "quote_sha256": "bda070bd9edbf4a210e0b4356e4ec10d0df8e027872bd2f2799dfefbc57d7124",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "22 U.S.C. 7105(b)(1)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+          "quote": "an alien who is a victim of a severe form of trafficking in persons, or an alien classified as a nonimmigrant under section 1101(a)(15)(T)(ii) of title 8, shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8.",
+          "quote_sha256": "9d3f88c211eeb28d47d40588089610551d5103b253e0facf55e61df676a67feb",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Existing rules for this program that hold related law and are not copied here: hud.immigration-status.eligible-alien-categories, hud.immigration-status.every-family-member-eligible. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: cat N to U, ltr Y to C, t Y to U. Agent notes: ltr: Statute 214(a)(6) names temporary residents under 1255a, but the Jan. 2026 letter lists Temporary Resident among ineligible SAVE responses. Statute and agency letter conflict. t: 214(a) does not name T status. 22 U.S.C. 7105 gives refugee-level access to federal programs, but the HUD letter lists nonimmigrants as ineligible. Not settled by the sources. Verification flags: Court order confirmed: D. Mass. postponed the Dec. 14, 2026 effective date on Dec. 11, 2026 (Dkt. 80). Read as a PDF copy on courthousenews.com. NLIHC is named only as the input source and was not used. The HUD letter crosswalk is a table. The text does not show which side each row falls on. Withholding, VAWA and temporary resident rows follow the page break and sit under the page-6 \"Ineligible\" label by layout. Check the PDF by eye. Temporary residents: statute 214(a)(6) says eligible, the January 2026 letter lists the Temporary Resident SAVE response as ineligible. The site shows Y. T visa: 214(a) does not list T status. The site shows Y. Sources do not settle it. The Jan. 2026 letter covers Section 8 PBRA only. PIH 2017-02 covers public housing and vouchers. The input rule says every household member is verified under the final rule, and the order says citizens declared by oath cannot be run through SAVE. Both are stayed while the case proceeds. Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible. Checked 2026-12-20: cat moved from N to U. 42 U.S.C. 1436a(a)(5) lists an alien lawfully present as a result of withholding of deportation under section 1231(b)(3) of title 8. It does not name protection under the Convention Against Torture, and no text read says whether that protection counts. The N rested on the lead-in sentence, which names no status, so the law is silent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): Contested",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "C"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Not settled",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "U"
+    },
+    {
+      "name": "U visa holder (crime survivor): No",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "N"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "IN",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 22900,
+      "value": 24800,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 4, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Indiana SNAP and TANF Policy Manual 3050.10.00, Maximum Benefits (C)",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf"
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3050.10.00",
+          "quote": "MAXIMUM BENEFITS AG WITH A RECIPIENT PARENT AND/OR CARETAKER ... Maximum Benefit EFFECTIVE 7/1/2025 ... 1 $248 6 $825",
+          "quote_sha256": "893ffcce51ef8c30304681a4d336f04b15a1b38094db251778acde8a240d4f8e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA Division of Family Resources, About TANF",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/",
+          "locator": "How much is the TANF cash assistance payment?",
+          "quote": "|Assistance Group Size |Recipient Parent and/or Caretaker |Children Only | ... |1 |$248 |$248 |",
+          "quote_sha256": "ea3a19990f90e1435c37bf5535129872d8b8c4a7000cdbf5993e9384ec1081a8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount matches no current Indiana table. The maximum for 1 is $248."
       },
       "title": "Indiana TANF maximum benefit, household of 1",
-      "notes": "Indiana uses Broad-Based Cat-El at 130% FPL gross test. FSSA administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $248 maximum payment (eff. July 1, 2025). Quote: \"Assistance Group Size | Recipient Parent and/or Caretaker | Children Only ... 1 | $248 | $248\" (https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf). Value left as loaded until Graham decides."
+      "notes": "In effect since July 1, 2025. The amount is the same for a children-only group. IC 12-14-2-5 has no automatic yearly increase. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

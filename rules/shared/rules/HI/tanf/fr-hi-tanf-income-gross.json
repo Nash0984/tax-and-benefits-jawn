@@ -4,21 +4,23 @@
   "former_ids": [
     "fr_hi_tanf_income_gross"
   ],
-  "title": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
-  "statement": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
+  "title": "Hawaii TANF - Gross Income Test: 185 Percent of the 2006 Standard of Need (HAR Sec. 17-676-54.1)",
+  "statement": "A Hawaii household's total monthly gross income may not exceed 185 percent of its standard of need, which is the 2006 Hawaii poverty guideline for the household size divided by twelve and rounded down to whole dollars (for three people, $2,941 a month).",
   "program": "tanf",
+  "agency": "Hawaii Department of Human Services",
   "jurisdiction": "HI",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,32 +34,199 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "gross_monthly_income"
             },
             {
-              "fact": "tanfPaymentStandard"
+              "op": "pct",
+              "of": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "lookupAddl",
+                        "table": "tanf.hi.poverty-guideline-2006",
+                        "addl": "tanf.hi.poverty-guideline-2006.additional-person",
+                        "key": {
+                          "fact": "household_size"
+                        },
+                        "from": 8
+                      },
+                      1200
+                    ]
+                  },
+                  100
+                ]
+              },
+              "rate": 185,
+              "mode": "floor",
+              "step": 100
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "HAR Sec. 17-641; HRS Sec. 346-53; 45 CFR 260.30",
+          "citation": "Hawaii TANF State Plan (certified 2023), section 10.1, Gross Income Test; HAR Sec. 17-676.54.1",
           "role": "sets",
-          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2025/12/Hawaii_TANF_State_Plan_Effective_2025Oct01_Certified-2025Dec23.pdf"
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2024/12/Hawaii_TANF_State_Plan_Signed_Certified-Eff_20231001.pdf",
+          "quote": "In accordance with section 17-676.54.1, HAR, a household’s total monthly gross income may not exceed one hundred eighty-five percent (185%) of Hawaii’s 2006 FPG for the applicable household size.",
+          "quote_sha256": "abb617f57584c05f987090bdd70f4a8b6227000c3072b8f69c8e667b78d1a45c"
+        },
+        {
+          "citation": "HAR Sec. 17-676-54.1(a)(1)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2019/03/HAR-17-676-INCOME.pdf",
+          "quote": "the household’s total monthly gross income does not exceed one hundred eighty-five percent of the household’s standard of need;",
+          "quote_sha256": "85b58b7abeb461723ef4608e08dac302ebaa0e7d82e5fa9e851cf925f0eeebdd"
+        },
+        {
+          "citation": "HRS Sec. 346-53(a)",
+          "role": "implements",
+          "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0346/HRS_0346-0053.htm",
+          "quote": "The standard of need shall be determined by dividing the 2006 federal poverty level by twelve and rounding down the quotient.",
+          "quote_sha256": "e584d451d0fb1f334a49a9dbd6c2dbd8b09976c47c194208db742eef1770ac91"
+        },
+        {
+          "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 71 FR 3848 (Jan. 24, 2006), table for Hawaii",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2006-01-24/pdf/06-624.pdf",
+          "locator": "71 FR 3848-3849, 2006 Poverty Guidelines for Hawaii",
+          "quote": "2006 POVERTY GUIDELINES FOR HAWAII Persons in family unit Poverty guideline 1 $11,270 2 15,180 3 19,090 4 23,000 5 26,910 6 30,820 7 34,730 8 38,640 For family units with more than 8 persons, add $3,910 for each additional person.",
+          "quote_sha256": "1b291fa87ce9eedc921bdcb7a97419dac88d78e44b45125655faac462182449c"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the Federal Register notice (71 FR 3848), the HRS and the HAR text now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "The logic compared gross income with the TANF payment standard. The state plan, section 10.1, and HAR Sec. 17-676-54.1 set the limit at 185 percent of the standard of need, which HRS Sec. 346-53(a) fixes at the 2006 Hawaii poverty guideline divided by twelve and rounded down. The rule now computes that limit by household size from the 2006 figures in the Federal Register."
       },
-      "title": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
-      "notes": "Hawaii FAM gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=HI). Source: HAR Sec. 17-641 (Hawaii DHS). Income limit ~ 45% FPL (Hawaii FPL levels are higher per 48 U.S.C. Sec. 1469a). Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income <= 185% of the standard of need; net income (after deductions) compared to the standard of assistance (SOA, 62% of SON).. Quote: \"The monthly gross income standard is 185% of the standard of need (SON). ... The sum of the household's unearned income and adjusted earned income (i.e., after deductions) is then compared to SOA.\" (https://humanservices.hawaii.gov/wp-content/uploads/2025/12/Hawaii_TANF_State_Plan_Effective_2025Oct01_Certified-2025Dec23.pdf). Value left as loaded until Graham decides."
+      "title": "Hawaii TANF - Gross Income Test: 185 Percent of the 2006 Standard of Need (HAR Sec. 17-676-54.1)",
+      "notes": "What changed, 2026-12-19: the logic no longer reads tanfPaymentStandard. The limit is 185 percent of the standard of need. The standard of need is the 2006 Hawaii poverty guideline for the household size (71 FR 3848, tables in tanf.hi.poverty-guideline-2006), divided by twelve and rounded down to whole dollars (HRS Sec. 346-53(a)), then multiplied by 185 percent and rounded down to whole dollars. For three people: $19,090 / 12 = $1,590, and 185 percent of $1,590 is $2,941, the figure the Hawaii Department of Human Services publishes at humanservices.hawaii.gov/bessd/tanf/. The state plan words the limit as 185 percent of the 2006 guideline; applied directly to $19,090 that gives $2,943 a month. The rule follows the HAR and the published $2,941, which differ by $2. This test covers the gross income limit only. The net income test against the standard of assistance (HAR Sec. 17-676-54.1(a)(2)) is a separate rule. HAR Sec. 17-641 and the 45 percent figure in the earlier notes are not in the sources read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household of 1, $1,737.00 gross a month: passes (limit $1,737)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 173700,
+        "household_size": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 1, $1,737.01 gross a month: fails (limit $1,737)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 173701,
+        "household_size": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 2, $2,340.00 gross a month: passes (limit $2,340)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 234000,
+        "household_size": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 2, $2,340.01 gross a month: fails (limit $2,340)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 234001,
+        "household_size": 2
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 3, $2,941.00 gross a month: passes (limit $2,941)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 294100,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 3, $2,941.01 gross a month: fails (limit $2,941)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 294101,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 3, $2,943.00 gross a month: fails (limit $2,941)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 294300,
+        "household_size": 3
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 4, $3,544.00 gross a month: passes (limit $3,544)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 354400,
+        "household_size": 4
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 4, $3,544.01 gross a month: fails (limit $3,544)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 354401,
+        "household_size": 4
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 8, $5,957.00 gross a month: passes (limit $5,957)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 595700,
+        "household_size": 8
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 8, $5,957.01 gross a month: fails (limit $5,957)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 595701,
+        "household_size": 8
+      },
+      "expect": false
+    },
+    {
+      "name": "Household of 9, $6,558.00 gross a month: passes (limit $6,558)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 655800,
+        "household_size": 9
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 9, $6,558.01 gross a month: fails (limit $6,558)",
+      "on": "2026-12-19",
+      "facts": {
+        "gross_monthly_income": 655801,
+        "household_size": 9
+      },
+      "expect": false
     }
   ],
   "origin": [

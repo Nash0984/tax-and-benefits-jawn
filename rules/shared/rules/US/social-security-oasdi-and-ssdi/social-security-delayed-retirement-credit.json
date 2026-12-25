@@ -1,0 +1,382 @@
+{
+  "format": "rule-record/1",
+  "id": "social-security-delayed-retirement-credit",
+  "title": "Social Security delayed retirement credit for starting after full retirement age",
+  "description": "months_late = max(0, min(start age months, 840) - full retirement age months). increase = 10 cents x floor(benefit x months_late x k / 24,000), where k/24 of 1 percent is the monthly percentage (k = 16 is 2/3 of 1 percent) read from the birth year.",
+  "statement": "The monthly amount added to a retired worker's old-age benefit for each month benefits start after full retirement age, up to age 70: 2/3 of 1 percent of the benefit at full retirement age per month for people born in 1943 or later, rounded down to the next 10 cents. Earlier birth years use the higher-or-lower monthly percentages in the table of 42 U.S.C. 402(w)(6) and 20 CFR 404.313(b)(2). It is zero at or before full retirement age. Full retirement age comes from social-security-full-retirement-age-by-birth-year.",
+  "program": "social-security-oasdi-and-ssdi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "birth_year",
+      "unit": "count"
+    },
+    {
+      "fact": "social_security_start_age_months",
+      "unit": "months"
+    },
+    {
+      "fact": "social_security_benefit_at_full_retirement_age",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2005-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            10,
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "social_security_benefit_at_full_retirement_age"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "op": "min",
+                                  "args": [
+                                    {
+                                      "fact": "social_security_start_age_months"
+                                    },
+                                    840
+                                  ]
+                                },
+                                {
+                                  "ref": "social-security-full-retirement-age-by-birth-year"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "birth_year"
+                                },
+                                1916
+                              ]
+                            },
+                            2,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "birth_year"
+                                    },
+                                    1924
+                                  ]
+                                },
+                                6,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "birth_year"
+                                        },
+                                        1926
+                                      ]
+                                    },
+                                    7,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "birth_year"
+                                            },
+                                            1928
+                                          ]
+                                        },
+                                        8,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "birth_year"
+                                                },
+                                                1930
+                                              ]
+                                            },
+                                            9,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "birth_year"
+                                                    },
+                                                    1932
+                                                  ]
+                                                },
+                                                10,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "birth_year"
+                                                        },
+                                                        1934
+                                                      ]
+                                                    },
+                                                    11,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "birth_year"
+                                                            },
+                                                            1936
+                                                          ]
+                                                        },
+                                                        12,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "birth_year"
+                                                                },
+                                                                1938
+                                                              ]
+                                                            },
+                                                            13,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "birth_year"
+                                                                    },
+                                                                    1940
+                                                                  ]
+                                                                },
+                                                                14,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "birth_year"
+                                                                        },
+                                                                        1942
+                                                                      ]
+                                                                    },
+                                                                    15,
+                                                                    16
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                24000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 402(w)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(w)(1)",
+          "quote": "(1) The amount of an old-age insurance benefit (other than a benefit based on a primary insurance amount determined under section 415(a)(3) of this title as in effect in December 1978 or section 415(a)(1)(C)(i) of this title as in effect thereafter) which is payable without regard to this subsection to an individual shall be increased by— (A) the applicable percentage (as determined under paragraph (6)) of such amount, multiplied by (B) the number (if any) of the increment months for such individual.",
+          "quote_sha256": "01f513a4abc806edb4b226a33db1ada623e9c8edfb7a91db552f18fd694eeefe"
+        },
+        {
+          "citation": "42 U.S.C. 402(w)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(w)(2)(A)",
+          "quote": "(A) which have elapsed after the month before the month in which such individual attained retirement age (as defined in section 416(l) of this title) or (if later) December 1970 and prior to the month in which such individual attained age 70,",
+          "quote_sha256": "9c925eb9f721898d8b93e98c52485f324bd06f281b63652a6cedc294f18b0eb6"
+        },
+        {
+          "citation": "42 U.S.C. 402(w)(6)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapII-sec402.htm",
+          "locator": "(w)(6)(D)",
+          "quote": "(D) 2/3 of 1 percent in the case of an individual who first becomes eligible for an old-age insurance benefit in a calendar year after 2004.",
+          "quote_sha256": "066fbbe063c4bf01bc751c95801935f349e153a3265f63c1c29da01521c03b63"
+        },
+        {
+          "citation": "20 CFR 404.313(b)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-20/section-404.313",
+          "locator": "(b)(1)",
+          "quote": "We then multiply the result by your benefit amount and round the answer to the next lower multiple of 10 cents (if the answer is not already a multiple of 10 cents).",
+          "quote_sha256": "874f46ed155e797e702097f1270efd7e600f1ef5d11c250c0b1afd4d390e6487"
+        },
+        {
+          "citation": "20 CFR 404.313(b)(2)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-20/section-404.313",
+          "locator": "(b)(2)",
+          "quote": "Before 1/2/1917 1 ⁄ 12 of 1% 1/2/1917—1/1/1925 1 ⁄ 4 of 1% 1/2/1925—1/1/1927 7 ⁄ 24 of 1% 1/2/1927—1/1/1929 1 ⁄ 3 of 1% 1/2/1929—1/1/1931 3 ⁄ 8 of 1% 1/2/1931—1/1/1933 5 ⁄ 12 of 1% 1/2/1933—1/1/1935 11 ⁄ 24 of 1% 1/2/1935—1/1/1937 1 ⁄ 2 of 1% 1/2/1937—1/1/1939 13 ⁄ 24 of 1% 1/2/1939—1/1/1941 7 ⁄ 12 of 1% 1/2/1941—1/1/1943 5 ⁄ 8 of 1% After 1/1/1943 2 ⁄ 3 of 1%",
+          "quote_sha256": "862d10dae9f96b3d23420314cd16d7a94ac1d854366aada284472772f424fa0f"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on govinfo.gov and eCFR",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: 42 U.S.C. 402(w)(1), (2) and (6) with the 20 CFR 404.313(b) rounding."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Born 1964, starts at 70 (36 months late): 24 percent of $1,000.00 is $240.00",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 840,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 24000
+    },
+    {
+      "name": "Born 1964, starts at 67 (full retirement age): no credit",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 804,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 0
+    },
+    {
+      "name": "Born 1964, starts at 62 (before full retirement age): no credit",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 744,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 0
+    },
+    {
+      "name": "Born 1964, starts at 68 and 4 months (16 months late): 10.67 percent rounds down to $106.60",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 820,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 10660
+    },
+    {
+      "name": "Born 1964, starts at 75: credit stops at age 70, so still $240.00",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1964,
+        "social_security_start_age_months": 900,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 24000
+    },
+    {
+      "name": "Born 1940, starts at 70 (54 months late at 7/12 of 1 percent): 31.5 percent",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1940,
+        "social_security_start_age_months": 840,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 31500
+    },
+    {
+      "name": "Born 1950, starts at 68 (24 months late): 16 percent",
+      "on": "2026-12-19",
+      "facts": {
+        "birth_year": 1950,
+        "social_security_start_age_months": 816,
+        "social_security_benefit_at_full_retirement_age": 100000
+      },
+      "expect": 16000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/social-security-oasdi-and-ssdi/social-security-delayed-retirement-credit.json",
+      "locator": "written from the statute for this repository"
+    }
+  ]
+}

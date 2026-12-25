@@ -1,27 +1,25 @@
 {
   "format": "rule-record/1",
   "id": "snap.winnings.substantial",
-  "former_ids": [
-    "snap.winnings.substantial"
-  ],
   "title": "A single-game cash prize share at or above the elderly/disabled resource limit is substantial lottery or gambling winnings",
   "statement": "A single-game cash prize share at or above the elderly/disabled resource limit is substantial lottery or gambling winnings",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "hh.single_game_cash_prize_share_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2016-12-22"
+        "from": "2019-06-14"
       },
       "status": "active",
       "logic": {
@@ -32,7 +30,7 @@
               "fact": "hh.single_game_cash_prize_share_cents"
             },
             {
-              "ref": "snap.param.resource_limit_ed"
+              "ref": "snap.param.resource-limit-ed"
             }
           ]
         }
@@ -55,17 +53,25 @@
           "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
           "url": "https://www.ecfr.gov/current/title-7/part-273",
           "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        },
+        {
+          "citation": "84 FR 15083 (April 15, 2019), final rule adding 7 CFR 273.11(r)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2019-04-15/html/2019-07194.htm",
+          "locator": "DATES",
+          "quote": "This final rule is effective June 14, 2019.",
+          "quote_sha256": "9288e92b9d94c5ec0afb249ef7019849cdda998621b832d626e65fd7c6acacb7",
+          "retrieved_at": "2026-12-12"
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2016-12-22, the earliest eCFR date, to 2019-06-14, when the final rule adding 7 CFR 273.11(r) took effect. On 2016-12-22 the text was only proposed (81 FR 86614)."
       },
       "title": "A single-game cash prize share at or above the elderly/disabled resource limit is substantial lottery or gambling winnings",
       "notes": "The elderly/disabled limit applies to all households. Only the household member's share of a shared ticket counts. Eligibility resumes when the household meets the resource and income tests (273.11(r)(1))."

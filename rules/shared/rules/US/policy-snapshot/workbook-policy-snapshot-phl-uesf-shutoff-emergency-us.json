@@ -10,32 +10,38 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2005-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
-      "value": "hasShutoffNotice eq_or_alt_field",
+      "value": "PECO: hasShutoffNotice eq true or service already off; Philadelphia Water Department: hasShutoffNotice eq true or balance gte 7500 cents",
       "legal_basis": [
         {
-          "citation": "UESF Operating Agreement; 52 Pa. Code Sec. 56.81",
-          "role": "sets"
+          "citation": "UESF, Utility Grant Program",
+          "role": "sets",
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/",
+          "locator": "Eligibility list",
+          "quote": "Have a notice of termination or be off service for PECO. ... Have a notice of termination or be behind $75 or more.",
+          "quote_sha256": "dffad85114a1f12cb880d2aa9542067022d99efa83cb815199d1693d8d36105b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The row left the second way in unnamed. UESF accepts a termination notice or service already off for PECO, and a termination notice or a balance of $75 or more for water. No source was found for the years back to 2005, so the version starts October 1, 2025."
       },
       "title": "PHL-UESF-SHUTOFF-EMERGENCY: hasShutoffNotice eq_or_alt_field",
-      "notes": "The source row names the field and the comparison but not the amount."
+      "notes": "Same test as fr-phl-uesf-shutoff-emergency, as corrected."
     }
   ],
   "origin": [

@@ -4,38 +4,91 @@
   "former_ids": [
     "workbook.smi_cy2025.2.monthly.ny"
   ],
-  "title": "NY state median income, household of 2 (monthly)",
-  "statement": "NY state median income, household of 2 (monthly)",
+  "title": "New York median income, household of 2 (monthly)",
+  "statement": "New York median income, household of 2 (monthly)",
   "program": "state-median-income",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 757100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 59, column monthlyDollars (no citation in the source row)",
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025)",
           "role": "sets",
-          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "SMI for 4-person family, row New York",
+          "quote": "New York $133,609",
+          "quote_sha256": "8d3e2000088de271a69744e063cf0febcf6e19bfece2f09eb67c0674f7a9b3e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "Footnote 1",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 52 percent for one person, 68 percent for two persons, 84 percent for three persons, 100 percent for four persons, 116 percent for five persons, and 132 percent for six persons.",
+          "quote_sha256": "2d6221806ca24c9912f365498995705f630df6c11075bc1cb2fa637913e311e9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The fiscal year 2026 value is right, but it had no end date. The fiscal year 2027 figure is added from October 1, 2026."
       },
-      "title": "NY state median income, household of 2 (monthly)",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"New York $133,609 $41,685 $54,512 $67,338 $80,165 $92,991 $105,817 ... 68 percent for two persons\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "title": "New York median income, household of 2 (monthly)",
+      "notes": "68 percent of the 4-person State median income of $133,609, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 776600,
+      "legal_basis": [
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "SMI for 4-person family, row New York",
+          "quote": "New York $137,050",
+          "quote_sha256": "4dfa65db86bce3f6923ce18b53e9049baf989314d6ad7ba415fe9022cffd27b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Footnote 1",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 52 percent for one person, 68 percent for two persons, 84 percent for three persons, 100 percent for four persons, 116 percent for five persons, and 132 percent for six persons.",
+          "quote_sha256": "2d6221806ca24c9912f365498995705f630df6c11075bc1cb2fa637913e311e9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The fiscal year 2026 value is right, but it had no end date. The fiscal year 2027 figure is added from October 1, 2026."
+      },
+      "title": "New York median income, household of 2 (monthly)",
+      "notes": "68 percent of the 4-person State median income of $137,050, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
     }
   ],
   "origin": [

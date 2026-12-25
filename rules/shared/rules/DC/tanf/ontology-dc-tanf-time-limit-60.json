@@ -4,27 +4,75 @@
   "former_ids": [
     "ontology.dc_tanf_time_limit_60"
   ],
-  "title": "DC follows the federal 60-month lifetime limit for TANF; DC does not impose a shorter state-level time limit",
-  "statement": "DC follows the federal 60-month lifetime limit for TANF; DC does not impose a shorter state-level time limit",
+  "title": "DC TANF has no 60-month cutoff through September 30, 2027. From October 1, 2027, cash assistance ends after 60 months unless the household has a hardship extension.",
+  "statement": "DC TANF has no 60-month cutoff through September 30, 2027. From October 1, 2027, cash assistance ends after 60 months unless the household has a hardship extension.",
   "program": "tanf",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "tanf_dc_time_limit_eligible",
-      "unit": "see facts.json"
+      "fact": "total_tanf_months",
+      "unit": "months"
     },
     {
-      "fact": "total_tanf_months",
-      "unit": "see facts.json"
+      "fact": "tanf_dc_time_limit_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "hardshipExemptionActive",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "tanf_dc_time_limit_eligible"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DC TANF State Plan (October 2026), Access to Benefits",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "time limit",
+          "quote": "In D.C., a TANF household may receive cash assistance for longer than the federal 60-month time limit, in accordance with D.C. statute and regulation",
+          "quote_sha256": "6aae537d2b9137778e2ac06892657664dbd39b1bf62f2b6a2d87e55509dac308",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Code 4-205.11a(a)",
+          "role": "explains",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11a",
+          "locator": "(a)",
+          "quote": "Federally-funded TANF benefits shall not be provided to any assistance unit that includes an adult who has received federally-funded TANF benefits for 60 months (whether or not consecutive) after February 28, 1997.",
+          "quote_sha256": "4e1ff60b9ff3d1cfb9180f615c62c29b7d425f9842329453114a9143049a4df4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "DC has no 60-month cutoff now: it pays longer with District funds. The cutoff starts October 1, 2027, with a hardship extension. The rule fr-dc-tanf-time-limit-60 has the same error and is not in this package."
+      },
+      "title": "DC TANF has no 60-month cutoff through September 30, 2027. From October 1, 2027, cash assistance ends after 60 months unless the household has a hardship extension.",
+      "notes": "No number of months ends eligibility in this period, so the rule requires tanf_dc_time_limit_eligible to be true at any month count. Months past 60 are paid with District funds. Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-10-01"
       },
       "status": "active",
       "logic": {
@@ -35,12 +83,20 @@
               "op": "not",
               "args": [
                 {
-                  "op": "lt",
+                  "op": "or",
                   "args": [
                     {
-                      "fact": "total_tanf_months"
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "total_tanf_months"
+                        },
+                        60
+                      ]
                     },
-                    60
+                    {
+                      "fact": "hardshipExemptionActive"
+                    }
                   ]
                 }
               ]
@@ -53,22 +109,95 @@
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 5204; 42 USC 608(a)(7)",
+          "citation": "D.C. Law 26-55, section 5062, new subsection (a-1) of D.C. Code 4-205.11a",
           "role": "sets",
-          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf"
+          "url": "https://code.dccouncil.gov/us/dc/council/laws/26-55",
+          "locator": "section 5062, subsection (a-1)",
+          "quote": "or has received federally funded and District-funded TANF benefits for 60 months (whether or not consecutive) after February 28, 1997, District-funded TANF benefits shall be provided to the assistance unit in the reduced amounts set forth in section 552(c-4)",
+          "quote_sha256": "8e50364aa7b04e667eccfbe864d6591f68499e65ac39d778e55d29d22b2b3470",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Law 26-189 (Fiscal Year 2027 Budget Support Act of 2026), section 552(c-4)(2)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189",
+          "locator": "section 552(c-4)(2)",
+          "quote": "The level of District-funded TANF assistance paid to each assistance unit receiving benefits under section 511a(a-1) shall be as follows: ... For Fiscal Year 2028 and thereafter, $0.",
+          "quote_sha256": "4f707efc992a67d01717033129b89471fcf818b7af19e35b223f855c04f06766",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Law 26-189, section 5063",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189",
+          "locator": "section 5063",
+          "quote": "is amended by striking the date \"October 1, 2026\" and inserting the date \"October 1, 2027\" in its place.",
+          "quote_sha256": "ecfcaa85e33cb25c5d9a5867800ba99465a6d11c5db5cca2965790dfb44d48db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC DHS, TANF Program Update",
+          "role": "explains",
+          "url": "https://dhs.dc.gov/page/tanf-program-update",
+          "locator": "What happens to my TANF benefits after 60 months?",
+          "quote": "Beginning October 1, 2027, if you have been receiving TANF benefits for 60 months or longer, your household will no longer be eligible for TANF benefits unless your household qualifies for a hardship extension.",
+          "quote_sha256": "31135b735d848e1802e5b6aa52e6e67d6a666511ccbd7de3b4f09c00272a6d37",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "DC has no 60-month cutoff now: it pays longer with District funds. The cutoff starts October 1, 2027, with a hardship extension. The rule fr-dc-tanf-time-limit-60 has the same error and is not in this package."
       },
-      "title": "DC follows the federal 60-month lifetime limit for TANF; DC does not impose a shorter state-level time limit",
-      "notes": "DC follows the federal 60-month lifetime limit for TANF; DC does not impose a shorter state-level time limit Decides: tanf_dc_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No cutoff at 60 months: DC pays past 60 months with local funds until Oct 1, 2027. Quote: \"In D.C., a TANF household may receive cash assistance for longer than the federal 60-month time limit, in accordance with D.C. statute and regulation; however, these additional months are funded with MOE/Separate State Program or Solely State Funded funds.\" (https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf). Value left as loaded until Graham decides."
+      "title": "DC TANF has no 60-month cutoff through September 30, 2027. From October 1, 2027, cash assistance ends after 60 months unless the household has a hardship extension.",
+      "notes": "total_tanf_months counts months already received. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "December 2026, 72 months received, marked within the limit: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "total_tanf_months": 72,
+        "tanf_dc_time_limit_eligible": true,
+        "hardshipExemptionActive": false
+      },
+      "expect": true
+    },
+    {
+      "name": "December 2026, 72 months received, marked over the limit: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "total_tanf_months": 72,
+        "tanf_dc_time_limit_eligible": false,
+        "hardshipExemptionActive": false
+      },
+      "expect": false
+    },
+    {
+      "name": "October 2027, 60 months received, no hardship, marked over the limit: consistent",
+      "on": "2027-10-01",
+      "facts": {
+        "total_tanf_months": 60,
+        "tanf_dc_time_limit_eligible": false,
+        "hardshipExemptionActive": false
+      },
+      "expect": true
+    },
+    {
+      "name": "October 2027, 59 months received, marked over the limit: conflicts with the rule",
+      "on": "2027-10-01",
+      "facts": {
+        "total_tanf_months": 59,
+        "tanf_dc_time_limit_eligible": false,
+        "hardshipExemptionActive": false
+      },
+      "expect": false
     }
   ],
   "origin": [

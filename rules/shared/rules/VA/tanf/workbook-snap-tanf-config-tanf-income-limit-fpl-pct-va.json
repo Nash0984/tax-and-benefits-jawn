@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 42,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 7, column tanfIncomePercent (no citation in the source row)",
+          "citation": "Virginia TANF Manual 305.1",
           "role": "sets",
-          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf"
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.1",
+          "quote": "If the income of the assistance unit is equal to or less than the maximum income level, income is screened at the standard of assistance, allowing income disregards when appropriate.",
+          "quote_sha256": "010f6977969978153d91835a858c2e30bb528c57575252c57fb47927a00b86cf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia sets no percent of the poverty level as its general TANF income limit. Gross income is checked against a dollar chart by unit size and locality group. The rule ontology.va-tanf-income holds the test."
       },
       "title": "Virginia tanf income limit fpl pct",
-      "notes": "Virginia uses Broad-Based Cat-El at 200% FPL. DSS administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Maximum income $966 (Group II) or $1,175 (Group III) for 3, about 43% or 53% FPL; no 42% FPL figure. Quote: \"The total gross countable income of the unit is screened at the maximum income amount. (Refer to Maximum Income Chart, Appendix 1 to Section 305.) ... Size of Assistance Unit Group II Group III ... 3 966 1,175\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf). Value left as loaded until Graham decides."
+      "notes": "Virginia uses Broad-Based Cat-El at 200% FPL. DSS administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: Virginia sets no percent of the poverty level as its general TANF income limit. Gross income is checked against a dollar chart by unit size and locality group. The rule ontology.va-tanf-income holds the test."
     }
   ],
   "origin": [

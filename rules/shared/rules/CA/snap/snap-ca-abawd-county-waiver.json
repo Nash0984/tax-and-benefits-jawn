@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ca.abawd.county-waiver-active",
+  "title": "California county has an active ABAWD time-limit waiver",
+  "statement": "California county has an active ABAWD time-limit waiver",
+  "program": "snap",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "m.county_fips",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01",
+        "to": "2026-10-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06003"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06011"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06025"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06047"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06053"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06063"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06107"] }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(f); USDA FNS California FY 2026 ABAWD waiver approvals",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-b.pdf"
+        },
+        {
+          "citation": "CDSS All County Letter 26-15",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-15.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Verified against the USDA FNS approval and CDSS All County Letter 26-15",
+        "verified_at": "2026-12-23"
+      },
+      "change": {
+        "by": "Rules Jawn",
+        "at": "2026-12-23",
+        "reason": "Represent the approved California county waiver coverage for November 2025 through October 2026."
+      },
+      "notes": "The approved counties are Alpine (06003), Colusa (06011), Imperial (06025), Merced (06047), Monterey (06053), Plumas (06063), and Tulare (06107)."
+    },
+    {
+      "effective": {
+        "from": "2026-11-01",
+        "to": "2027-10-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06011"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06025"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06031"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06047"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06053"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06063"] },
+            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06107"] }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(f); USDA FNS California FY 2027 ABAWD waiver approval",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2027.pdf"
+        },
+        {
+          "citation": "CDSS All County Letter 26-63",
+          "role": "implements",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-63.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Verified against the USDA FNS approval and CDSS All County Letter 26-63",
+        "verified_at": "2026-12-23"
+      },
+      "change": {
+        "by": "Rules Jawn",
+        "at": "2026-12-23",
+        "reason": "Represent the approved California county waiver coverage for November 2026 through October 2027."
+      },
+      "notes": "The approved counties are Colusa (06011), Imperial (06025), Kings (06031), Merced (06047), Monterey (06053), Plumas (06063), and Tulare (06107). Alpine County is no longer covered after October 31, 2026."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "U.S. Department of Agriculture, Food and Nutrition Service",
+      "path": "California FY 2026 and FY 2027 ABAWD waiver approval responses"
+    },
+    {
+      "repository": "California Department of Social Services",
+      "path": "All County Letter 26-15 and All County Letter 26-63"
+    }
+  ]
+}

@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.tanf_need_standard.7.monthly.mi"
   ],
-  "title": "MI TANF need standard, household of 7 (monthly)",
-  "statement": "MI TANF need standard, household of 7 (monthly)",
+  "title": "Michigan FIP payment standard used as the need standard, household of 7 (monthly)",
+  "statement": "Michigan FIP payment standard used as the need standard, household of 7 (monthly)",
   "program": "tanf",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 89300,
+      "value": 107200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 32, column needStandard (no citation in the source row)",
+          "citation": "Michigan DHHS Reference Tables Manual, RFT 210, FIP Monthly Assistance Payment Standard",
           "role": "sets",
-          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/MDHHS/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf"
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/210.pdf",
+          "locator": "Eligible Grantee column",
+          "quote": "(Effective 12/1/2024) ... SEVEN 1072 1072",
+          "quote_sha256": "3cb92c6b32b56968fdfb1980b396a6977177b73b99679c35cb6e5dca8c5c7251",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan DHHS Bridges Eligibility Manual, BEM 515",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/515.pdf",
+          "locator": "Needs budgeting",
+          "quote": "Need is determined to exist when budgetable income is less than the payment standard established by the department.",
+          "quote_sha256": "5cf36f08f9c0d99ae8f3e01285e881b0bf4f31aece4461310a1c01aac45b446c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $893 is not in the table. Michigan measures need against the payment standard (BEM 515), which is $1,072 for 7 with an eligible grantee."
       },
-      "title": "MI TANF need standard, household of 7 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,072 (FIP payment standard, eligible grantee, 7 persons). Quote: \"Group Size Eligible Grantee Ineligible Grantee ONE 363 187 TWO 478 325 THREE 583 498 FOUR 707 660 FIVE 822 822 SIX 981 981 SEVEN 1,072 1,072 EIGHT or more - Add $95 for each additional person\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/MDHHS/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf). Value left as loaded until Graham decides."
+      "title": "Michigan FIP payment standard used as the need standard, household of 7 (monthly)",
+      "notes": "In effect since December 1, 2024 and still the posted table on December 24, 2026. Groups whose grantee is not in the group use a lower column for sizes 1 to 4. Workbook source file: regulatory.ts."
     }
   ],
   "origin": [

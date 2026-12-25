@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.item8",
-  "former_ids": [
-    "qc.item8"
-  ],
   "title": "Item 8 code",
   "description": "1 correct, 2 overissuance, 3 underissuance, 4 ineligible",
   "statement": "1 correct, 2 overissuance, 3 underissuance, 4 ineligible",
@@ -11,24 +8,25 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "code",
   "period": "none",
   "inputs": [
     {
       "fact": "a_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "a_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "b_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -139,7 +137,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

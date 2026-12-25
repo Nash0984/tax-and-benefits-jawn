@@ -4,25 +4,30 @@
   "former_ids": [
     "ontology.ak_tanf_income_gross"
   ],
-  "title": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
-  "statement": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
+  "title": "Alaska ATAP: a unit meets the income tests when gross income is at or below the 185 percent standard and countable income is at or below the need standard (7 AAC 45.470).",
+  "statement": "Alaska ATAP: a unit meets the income tests when gross income is at or below the 185 percent standard and countable income is at or below the need standard (7 AAC 45.470).",
   "program": "tanf",
   "jurisdiction": "AK",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "gross_monthly_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_need_standard",
+      "unit": "cents"
     },
     {
       "fact": "tanf_ak_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -39,13 +44,47 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "and",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_monthly_income"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    185,
+                                    {
+                                      "fact": "tanf_need_standard"
+                                    }
+                                  ]
+                                },
+                                10000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "fact": "tanfPaymentStandard"
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "countable_income"
+                        },
+                        {
+                          "fact": "tanf_need_standard"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -59,21 +98,88 @@
       },
       "legal_basis": [
         {
-          "citation": "7 AAC 45.010; AS 47.27.005; 45 CFR 260.30",
-          "role": "sets"
+          "citation": "7 AAC 45.470(a)(2)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.470&secStart=7.45.470",
+          "locator": "(a)(2)",
+          "quote": "total nonexempt gross monthly income is equal to, or less than, the applicable 185 percent standard established in",
+          "quote_sha256": "f324cc680ecc20ab044f4d432ee82ee6912d634410c08a2aab4f9ca38e148f3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.470(c)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.470&secStart=7.45.470",
+          "locator": "(c)",
+          "quote": "The department will determine an assistance unit to be income eligible if that assistance unit's countable income is equal to, or less than, the applicable need standard in",
+          "quote_sha256": "537d8655a7e243f5bf7cc284fb5205f5218f4e64d528a453907696df51c5a89c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.470(d)",
+          "role": "explains",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.470&secStart=7.45.470",
+          "locator": "(d)",
+          "quote": "If an assistance unit's income exceeds by $.01 or more either the applicable 185-percent limit or the applicable need standard, the department will either deny the application or suspend or terminate existing ATAP benefits.",
+          "quote_sha256": "3ce57a01247d4b69b858dae96d289a40de95b4b2a61d0e1fd0e3c79751ddf41b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.520(b)",
+          "role": "explains",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.520&secStart=7.45.520",
+          "locator": "(b)",
+          "quote": "The standards set out in (a) of this section are adjusted each year by a percentage increase equal to the cost-of-living percentage increase in SSI benefits for that year.",
+          "quote_sha256": "1a72c127be48ef0e11fe787a5b27eb3d93c7a8a27c3e42222867fbaa9374cf1d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule capped gross income at the payment standard. Alaska law sets two tests: gross income at or below the 185 percent standard, then countable income at or below the need standard. The same tests now decide tanf_ak_income_eligible."
       },
-      "title": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
-      "notes": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S. Decides: tanf_ak_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income at or below the 185% standard; countable income at or below the need standard (e.g., $3,975 gross, $2,149 need, $923 max payment for 3). Quote: \"* Assistance Unit Size | | 185% Standard | Need Standard | Maximum Payment * One Caretaker Relative | Two-Parent Family * 2 | 3 | $ 3,529 | $ 1,908 | $ 821 * 3 | 4 | 3,975 | 2,149 | 923\" (http://dpaweb.hss.state.ak.us/manuals/ta/addenda/addendum_2_-_program_standards.htm). Value left as loaded until Graham decides."
+      "title": "Alaska ATAP: a unit meets the income tests when gross income is at or below the 185 percent standard and countable income is at or below the need standard (7 AAC 45.470).",
+      "notes": "tanf_need_standard is the published need standard for the unit's size and type (one caretaker and 2 children: $2,091 in 2025, $2,149 in 2026, $2,226 from January 1, 2027). The 185 percent standard is that figure times 1.85 with the cents dropped, which matches the 30 published rows checked for 2025, 2026 and 2027 ($3,975 for 3 in 2026, $4,118 in 2027). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Both tests met and income eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 397500,
+        "countable_income": 214900,
+        "tanf_need_standard": 214900,
+        "tanf_ak_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Both tests met but marked not income eligible: conflicts with the rule",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 397500,
+        "countable_income": 214900,
+        "tanf_need_standard": 214900,
+        "tanf_ak_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Gross one cent over the 185 percent standard and marked not eligible: consistent",
+      "on": "2026-12-25",
+      "facts": {
+        "gross_monthly_income": 397501,
+        "countable_income": 214900,
+        "tanf_need_standard": 214900,
+        "tanf_ak_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -1,0 +1,716 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-household.member",
+  "title": "Person is in another person's Medicaid MAGI household (42 CFR 435.603(f))",
+  "description": "Whether person Y counts in person X's Medicaid MAGI household, for household size and income.",
+  "statement": "Person X's Medicaid household always holds X and a spouse X lives with. If X files taxes and is not claimed, it also holds everyone X expects to claim. If X is claimed, it is the claimer's household: the claimer, the claimer's other dependents and the claimer's spouse at home. If X follows the non-filer rules, it holds, among those living with X, X's children under the State's age and, when X is under that age, X's parents and X's siblings under that age.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "x_expects_to_file",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_expects_to_be_claimed",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_is_spouse_or_child_of_claimer",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_claimed_by_one_parent_living_with_both_parents",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_parents_expect_to_file_jointly",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_claimer_is_non_custodial_parent",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_age",
+      "unit": "count"
+    },
+    {
+      "fact": "x_full_time_student",
+      "unit": "bool"
+    },
+    {
+      "fact": "state_elects_age_21_for_full_time_students",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_spouse_living_with_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_expects_to_claim_y",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_x_claimer",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_claimer_expects_to_claim_y",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_spouse_living_with_x_claimer",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_lives_with_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_child_of_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_parent_of_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_is_sibling_of_x",
+      "unit": "bool"
+    },
+    {
+      "fact": "y_age",
+      "unit": "count"
+    },
+    {
+      "fact": "y_full_time_student",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2017-01-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "y_is_x"
+            },
+            {
+              "fact": "y_is_spouse_living_with_x"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "ref": "medicaid.magi-household.uses-non-filer-rules"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "x_expects_to_be_claimed"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "x_expects_to_claim_y"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "x_expects_to_be_claimed"
+                        },
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "y_is_x_claimer"
+                            },
+                            {
+                              "fact": "x_claimer_expects_to_claim_y"
+                            },
+                            {
+                              "fact": "y_is_spouse_living_with_x_claimer"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "medicaid.magi-household.uses-non-filer-rules"
+                },
+                {
+                  "fact": "y_lives_with_x"
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "y_is_child_of_x"
+                        },
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "y_age"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "fact": "state_elects_age_21_for_full_time_students"
+                                    },
+                                    {
+                                      "fact": "y_full_time_student"
+                                    }
+                                  ]
+                                },
+                                21,
+                                19
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "x_age"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "fact": "state_elects_age_21_for_full_time_students"
+                                    },
+                                    {
+                                      "fact": "x_full_time_student"
+                                    }
+                                  ]
+                                },
+                                21,
+                                19
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "y_is_parent_of_x"
+                            },
+                            {
+                              "op": "and",
+                              "args": [
+                                {
+                                  "fact": "y_is_sibling_of_x"
+                                },
+                                {
+                                  "op": "lt",
+                                  "args": [
+                                    {
+                                      "fact": "y_age"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "and",
+                                          "args": [
+                                            {
+                                              "fact": "state_elects_age_21_for_full_time_students"
+                                            },
+                                            {
+                                              "fact": "y_full_time_student"
+                                            }
+                                          ]
+                                        },
+                                        21,
+                                        19
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(f)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(1)",
+          "quote": "In the case of an individual who expects to file a tax return for the taxable year in which an initial determination or renewal of eligibility is being made, and who does not expect to be claimed as a tax dependent by another taxpayer, the household consists of the taxpayer and, subject to paragraph (f)(5) of this section, all persons whom such individual expects to claim as a tax dependent.",
+          "quote_sha256": "c01cc713eca42d390f8fe60e5b6b5a01e46a36cbc170346519e7d81603899cad",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(2)",
+          "quote": "In the case of an individual who expects to be claimed as a tax dependent by another taxpayer for the taxable year in which an initial determination or renewal of eligibility is being made, the household is the household of the taxpayer claiming such individual as a tax dependent, except that the household must be determined in accordance with paragraph (f)(3) of this section in the case of",
+          "quote_sha256": "647e34d3f0bfce1ef4bf4e3ef54d1afc61647eef172ad579c3ea093c15d6263b",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(3)",
+          "quote": "In the case of individuals who do not expect to file a Federal tax return and do not expect to be claimed as a tax dependent for the taxable year in which an initial determination or renewal of eligibility is being made, or who are described in paragraph (f)(2)(i), (f)(2)(ii), or (f)(2)(iii) of this section, the household consists of the individual and, if living with the individual",
+          "quote_sha256": "4db60acba48fa05596c9c7ff3ca1779a189682075fd0d8bc95fdc4de6e4eaa66",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(3)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(3)(ii)",
+          "quote": "children under the age specified in paragraph (f)(3)(iv) of this section; and",
+          "quote_sha256": "702ea6d061ff0d262b429f6a8df79d28c37da0ab2836bf8f7c7e3c6acf3cf532",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(3)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(3)(iii)",
+          "quote": "parents and siblings under the age specified in paragraph (f)(3)(iv) of this section.",
+          "quote_sha256": "69b1cf759de81c07d0cc81ecd6dfb0cfed93342b23c2bbcbb39f5c038069d35c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "locator": "435.603(f)(4)",
+          "quote": "In the case of a married couple living together, each spouse will be included in the household of the other spouse, regardless of whether they expect to file a joint tax return under section 6013 of the Code or whether one spouse expects to be claimed as a tax dependent by the other spouse.",
+          "quote_sha256": "a009d2f4c225e6a7fa3d6a882ee90652ad5f7a6eb58951e36b8e2e916954334c",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered from the Policy Navigator household split into the shared rules repo (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "39afd7474e9459ed4756416c55c3c2dbb77aa29c699da34a5a8aa1875b3c9570"
+        }
+      },
+      "notes": "Starts on 2017-01-20, the last amendment of 42 CFR 435.603 in the eCFR history. CHIP uses the same household through 42 CFR 457.315. Under (f)(5), a person the taxpayer cannot reasonably establish as a dependent is left out: answer x_expects_to_claim_y false for them. The Navigator's split (units.py) gives everyone the primary filer, a spouse and the dependents, and does not yet follow the claimed-person and non-filer rules."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The person themself",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": true,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": true,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 30,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A filer's 8-year-old dependent (the Navigator's own test household)",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": true,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": true,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": true,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 8,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A filer's adult roommate",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": true,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 30,
+        "y_full_time_student": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Spouses filing separately still count each other",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": true,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": true,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 30,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A claimed child counts the parent who claims them",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": true,
+        "x_is_spouse_or_child_of_claimer": true,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 10,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": true,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": true,
+        "y_is_sibling_of_x": false,
+        "y_age": 30,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A claimed child counts a brother the same parent claims",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": true,
+        "x_is_spouse_or_child_of_claimer": true,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 10,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": true,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": true,
+        "y_age": 7,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A claimed child does not count an adult sibling the parent does not claim",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": true,
+        "x_is_spouse_or_child_of_claimer": true,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 10,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": true,
+        "y_age": 24,
+        "y_full_time_student": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A non-filer counts their 5-year-old at home",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": true,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 5,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A non-filer does not count their 25-year-old at home",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": true,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 25,
+        "y_full_time_student": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A child of unmarried parents counts the parent who does not claim them",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": true,
+        "x_is_spouse_or_child_of_claimer": true,
+        "x_claimed_by_one_parent_living_with_both_parents": true,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 10,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": false,
+        "y_is_parent_of_x": true,
+        "y_is_sibling_of_x": false,
+        "y_age": 30,
+        "y_full_time_student": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A 70-year-old claimed by an adult child does not count that child",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": true,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 70,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": false,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": true,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": true,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 45,
+        "y_full_time_student": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A non-filer's 20-year-old student at home, State elects age 21",
+      "on": "2026-12-31",
+      "facts": {
+        "x_expects_to_file": false,
+        "x_expects_to_be_claimed": false,
+        "x_is_spouse_or_child_of_claimer": false,
+        "x_claimed_by_one_parent_living_with_both_parents": false,
+        "x_parents_expect_to_file_jointly": false,
+        "x_claimer_is_non_custodial_parent": false,
+        "x_age": 30,
+        "x_full_time_student": false,
+        "state_elects_age_21_for_full_time_students": true,
+        "y_is_x": false,
+        "y_is_spouse_living_with_x": false,
+        "x_expects_to_claim_y": false,
+        "y_is_x_claimer": false,
+        "x_claimer_expects_to_claim_y": false,
+        "y_is_spouse_living_with_x_claimer": false,
+        "y_lives_with_x": true,
+        "y_is_child_of_x": true,
+        "y_is_parent_of_x": false,
+        "y_is_sibling_of_x": false,
+        "y_age": 20,
+        "y_full_time_student": true
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "commit": "e07684b49b2d7fef56d4e237a5137d34e70ec95c",
+      "path": "src/policy_system/units.py",
+      "locator": "partition_household_units, 3. Medicaid / CHIP MAGI Household (lines 198-201)"
+    }
+  ]
+}

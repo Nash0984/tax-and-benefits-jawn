@@ -10,34 +10,47 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2026-07-01",
+        "to": "2027-06-30"
       },
       "status": "active",
       "value": "Same Income Eligibility Guidelines as school meals: 130% FPL free, 185% FPL reduced price",
       "legal_basis": [
         {
-          "citation": "FR Doc. 2026-06842",
+          "citation": "Child Nutrition Programs: Income Eligibility Guidelines, 91 FR 17932",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "The Income Eligibility Guidelines",
+          "quote": "The following are the Income Eligibility Guidelines to be effective from July 1, 2026 through June 30, 2027. The Department's guidelines for free meals and milk, and reduced price meals were obtained by multiplying the year 2026 Federal income poverty guidelines by 1.30 and 1.85, respectively, and by rounding the result upward to the next whole dollar.",
+          "quote_sha256": "4ee1471b547b180a77a264bc1201fdb7462b4e5ccb9c5869627aaad495fe796e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Child Nutrition Programs: Income Eligibility Guidelines, 91 FR 17932",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+          "locator": "SUMMARY",
+          "quote": "These guidelines are used by schools, institutions, and facilities participating in the National School Lunch Program (and Commodity School Program), School Breakfast Program, Special Milk Program for Children, Child and Adult Care Food Program, and Summer Food Service Program",
+          "quote_sha256": "3bffe17df9a56f3731b7fd0ecc05fadcdc1aba39766e62cd152e67264f5ce025",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The percentages are right and the dates are wrong. The guidelines run July 1, 2026 through June 30, 2027."
       },
-      "title": "CACFP income eligibility (centers and Tier I homes)",
-      "notes": "At-risk afterschool meals are reimbursed at the free rate. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines (2026-27). Proof task, 2026-12-06: the source differs. Source: Same values; source period is July 1, 2026 through June 30, 2027 (row says 2026-10-01 to 2027-09-30).. Quote: \"The following are the Income Eligibility Guidelines to be effective from July 1, 2026 through June 30, 2027. The Department's guidelines for free meals and milk, and reduced price meals were obtained by multiplying the year 2026 Federal income poverty guidelines by 1.30 and 1.85, respectively\" (https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm). Value left as loaded until Graham decides."
+      "title": "CACFP income eligibility (centers and Tier I homes)"
     }
   ],
   "origin": [

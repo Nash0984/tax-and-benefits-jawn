@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "snap-gross-income-test-applies",
+  "title": "SNAP gross income standard applies unless a member is elderly or disabled",
+  "description": "has_elderly_or_disabled is the roster fact: any member aged 60 or older, or marked disabled.",
+  "statement": "True when the SNAP household must meet the gross income standard as well as the net income standard: a household with an elderly or disabled member meets the net standard only. Categorically eligible households (273.2(j)) need neither and are handled by their own rule, not here.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_elderly_or_disabled",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "has_elderly_or_disabled"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "locator": "(a)",
+          "quote": "Households which contain an elderly or disabled member shall meet the net income eligibility standards for SNAP. Households which do not contain an elderly or disabled member shall meet both the net income eligibility standards and the gross income eligibility standards for SNAP.",
+          "quote_sha256": "e7c0080c6ee7206330db977cb8286160640098ad82575ad822cd689a839ba19e"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quote read on eCFR and govinfo.gov",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "New rule: Social Security as income, from its own regulation."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Household with a member aged 66: only the net income standard applies",
+      "on": "2026-12-19",
+      "facts": {
+        "has_elderly_or_disabled": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Household with no elderly or disabled member: gross and net standards both apply",
+      "on": "2026-12-19",
+      "facts": {
+        "has_elderly_or_disabled": false
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/snap/snap-gross-income-test-applies.json",
+      "locator": "written from the regulation for this repository"
+    }
+  ]
+}

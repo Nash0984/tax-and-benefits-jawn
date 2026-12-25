@@ -9,33 +9,39 @@
   "program": "tanf",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 50,
       "legal_basis": [
         {
-          "citation": "La. R.S. 46:231.2; LAC 67:III; 45 CFR Sec. 260.30",
+          "citation": "Louisiana Department of Health, FITAP",
           "role": "sets",
-          "url": "https://ldh.la.gov/page/fitap"
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "Who is Eligible?",
+          "quote": "Standard earned income deduction of $120 for each employed member ... Time-limited deduction of $900 for six months for each employed member.",
+          "quote_sha256": "0597f7b3354b1b595966af9484a077317d858bb5b1af4b6bcc94b9bf5640e88b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Louisiana disregards no percent of earnings. Each worker gets $120 a month, dependent care costs, and $900 a month for six months in a lifetime. No rule in the repository holds these deductions yet."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Source publication: Louisiana FITAP State Plan - $900/month first 6 months (not captured here); 50% ongoing standard rate used as approximation. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $120 standard deduction plus $900 for 6 months; no 50% disregard (LAC 67:III.1229.C). Quote: \"The allowable earned income deductions are: Standard earned income deduction of $120 for each employed member ... Time-limited deduction of $900 for six months for each employed member.\" (https://ldh.la.gov/page/fitap). Value left as loaded until Graham decides."
+      "notes": "Source publication: Louisiana FITAP State Plan - $900/month first 6 months (not captured here); 50% ongoing standard rate used as approximation. Status in the source: approved. Retired 2026-12-25: Louisiana disregards no percent of earnings. Each worker gets $120 a month, dependent care costs, and $900 a month for six months in a lifetime. No rule in the repository holds these deductions yet."
     }
   ],
   "origin": [

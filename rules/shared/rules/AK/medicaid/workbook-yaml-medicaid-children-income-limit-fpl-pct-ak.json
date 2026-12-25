@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 175,
+      "value": 203,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "Alaska Division of Public Assistance, Medicaid Income Eligibility Standards",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://health.alaska.gov/media/cdeny05e/2027-medicaid-income-eligibility-standards.pdf",
+          "locator": "MAGI Medicaid Income Eligibility Standards, FPL Based, Effective 4/01/2026",
+          "quote": "Children-Under age 19 ... With Insurance ... 177% of FPL ... Children-Under age 19 ... Without Insurance ... 203% of FPL",
+          "quote_sha256": "97ccbd8b20bf5796ff15c7fb350af1a1ddbb449e69b0742fafe76c3abc4e26e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Alaska",
+          "quote": "|Alaska ⁵ |203% |203% |203% |N/A |200% |N/A |130%($) |133% |",
+          "quote_sha256": "9a80b0f76fc6f309622753b8f39998b2ff5630e825e3abcfc3c4409fdb322172",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 175 is not an Alaska limit. The limit for children under 19 without other insurance is 203 percent."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Alaska. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Children Medicaid ages 0-1 203%; ages 1-5 203%; ages 6-18 203%; Separate CHIP N/A. Quote: \"Alaska | 203% | 203% | 203% | N/A | 200% | N/A | 130%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4). Children who have other insurance are covered up to 177 percent."
     }
   ],
   "origin": [

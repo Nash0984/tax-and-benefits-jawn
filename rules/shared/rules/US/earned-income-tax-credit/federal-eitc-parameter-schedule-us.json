@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.eitc.parameter-schedule",
+  "former_ids": [
+    "federal.income_tax.eitc.2025"
+  ],
+  "title": "Federal EITC phase-in, maximum credit, and phase-out schedule (TY2025)",
+  "statement": "Complete TY2025 federal Earned Income Tax Credit schedule by qualifying child count (0, 1, 2, 3+) including earned-income limits, maximum credits, phase-in and phase-out rates, and phase-out start and end thresholds.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "0": {
+          "earnedIncomeLimit": 8490,
+          "maxCredit": 649,
+          "phaseInRate": 0.0765,
+          "phaseOutRate": 0.0765,
+          "phaseOutStart": {
+            "joint": 17730,
+            "other": 10620
+          },
+          "phaseOutEnd": {
+            "joint": 26214,
+            "other": 19104
+          }
+        },
+        "1": {
+          "earnedIncomeLimit": 12730,
+          "maxCredit": 4328,
+          "phaseInRate": 0.34,
+          "phaseOutRate": 0.1598,
+          "phaseOutStart": {
+            "joint": 30470,
+            "other": 23350
+          },
+          "phaseOutEnd": {
+            "joint": 57554,
+            "other": 50434
+          }
+        },
+        "2": {
+          "earnedIncomeLimit": 17880,
+          "maxCredit": 7152,
+          "phaseInRate": 0.4,
+          "phaseOutRate": 0.2106,
+          "phaseOutStart": {
+            "joint": 30470,
+            "other": 23350
+          },
+          "phaseOutEnd": {
+            "joint": 64430,
+            "other": 57310
+          }
+        },
+        "3": {
+          "earnedIncomeLimit": 17880,
+          "maxCredit": 8046,
+          "phaseInRate": 0.45,
+          "phaseOutRate": 0.2106,
+          "phaseOutStart": {
+            "joint": 30470,
+            "other": 23350
+          },
+          "phaseOutEnd": {
+            "joint": 68675,
+            "other": 61555
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Revenue Procedure 2024-40, section 2.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+          "quote": "For taxable years beginning in 2025, the maximum amount of credit for three or more qualifying children is $8,046.",
+          "quote_sha256": "1cd3ac46bda96b15f477a27444f6778adf13b5bb866814aa7077c7e2171e1ea7",
+          "document_sha256": "4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f",
+          "retrieved_at": "2026-10-25T04:50:42Z"
+        },
+        {
+          "citation": "IRS Revenue Procedure 2024-40, section 2.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+          "quote": "Completed phaseout amount: married filing jointly $68,675; all other filing statuses $61,555, for three or more qualifying children.",
+          "quote_sha256": "64f0b67d6e3be38277d1d9388a9905d2a93bb6e129dd53a0c7deeaa9e7797088",
+          "document_sha256": "4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f",
+          "retrieved_at": "2026-10-25T04:50:42Z"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Read from IRS Revenue Procedure 2024-40, section 2.06 (jawnarch policy-parameters)",
+        "verified_at": "2026-10-25"
+      },
+      "change": {
+        "by": "benefit-and-tax-rules v1.1.0 ingestion",
+        "at": "2026-12-11",
+        "reason": "Ingested quoted TY2025 federal EITC parameter schedule from Nash0984/jawnarch."
+      },
+      "notes": "Unit: USD per tax year."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "commit": "bf5be0220c5c25e8e4372ecf9e0d204a40f4b543",
+      "path": "lib/policy-parameters/source/data/income-tax-parameters.json",
+      "locator": "key=federal.income_tax.eitc.2025"
+    }
+  ]
+}

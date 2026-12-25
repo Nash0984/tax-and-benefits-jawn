@@ -9,16 +9,17 @@
   "program": "unemployment-insurance",
   "jurisdiction": "TX",
   "kind": "parameter",
-  "unit": "text",
-  "period": "none",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01",
-        "to": "2027-09-30"
+        "from": "2025-07-01",
+        "to": "2026-06-30"
       },
       "status": "active",
-      "value": "July 2026: $9,000; July 2025: $9,000",
+      "value": 900000,
       "legal_basis": [
         {
           "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
@@ -29,17 +30,44 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.00% 6.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.00% 6.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 900000,
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "July 2026 table, TX row: \"10-26 20 weeks or $1,500 in any qtr $9,000\" | July 2025 table: \"10-26 20 weeks or $1,500 in any qtr $9,000\"",
+          "quote_sha256": "361b77e9f26ebcb4bc08ab0323cf954461018810034421a785d8f89e74787072"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19",
+        "at": "2026-12-19",
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+      },
+      "title": "Taxable wage base (employer UI tax)",
+      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.00% 6.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "origin": [

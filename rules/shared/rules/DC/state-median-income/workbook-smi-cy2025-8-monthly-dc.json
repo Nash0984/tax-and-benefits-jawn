@@ -4,38 +4,91 @@
   "former_ids": [
     "workbook.smi_cy2025.8.monthly.dc"
   ],
-  "title": "DC state median income, household of 8 (monthly)",
-  "statement": "DC state median income, household of 8 (monthly)",
+  "title": "District of Columbia median income, household of 8 (monthly)",
+  "statement": "District of Columbia median income, household of 8 (monthly)",
   "program": "state-median-income",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 2167000,
+      "value": 2279400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 33, column monthlyDollars (no citation in the source row)",
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025)",
           "role": "sets",
-          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "SMI for 4-person family, row District of Columbia",
+          "quote": "District of Columbia $198,211",
+          "quote_sha256": "625c44ef4ed2e189fa6c83eaa81c5f6a86c6fcb670df1416b90b1d48fed76ba2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM2025-02, Attachment 4 (Feb. 27, 2025); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf",
+          "locator": "Footnote 4",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 135 percent for seven persons, 138 percent for eight persons, 141 percent for nine persons, 144 percent for 10 persons, 147 percent for 11 persons, and 150 percent for 12 persons.",
+          "quote_sha256": "bc6053c34ddfe1cb94244cd55864aa71eec25dca2b95635f463569a720d0c43f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The value did not match 138 percent of the published 4-person median income. The fiscal year 2027 figure is added from October 1, 2026."
       },
-      "title": "DC state median income, household of 8 (monthly)",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $22,794/month (4-person SMI $198,211/yr x 138%). Quote: \"District of Columbia $198,211 $160,550 $164,117 $167,685 $171,253 $174,821 $178,389 ... 138 percent for eight persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+      "title": "District of Columbia median income, household of 8 (monthly)",
+      "notes": "138 percent of the 4-person State median income of $198,211, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 2323000,
+      "legal_basis": [
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "SMI for 4-person family, row District of Columbia",
+          "quote": "District of Columbia $202,000",
+          "quote_sha256": "d1b6408ecab0392e88e9ab4301aa8b2ca260f7f5a2baeb6c2a587280d9e4ffb0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF Office of Community Services, LIHEAP IM 2026-01, Attachment 4 (Apr. 24, 2026); 45 CFR 96.85",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Footnote 4",
+          "quote": "In accordance with 45 CFR 96.85, 60 percent of each state's estimated median income for a four-person family is multiplied by the following percentages to adjust for household size for LIHEAP: 135 percent for seven persons, 138 percent for eight persons, 141 percent for nine persons, 144 percent for 10 persons, 147 percent for 11 persons, and 150 percent for 12 persons.",
+          "quote_sha256": "bc6053c34ddfe1cb94244cd55864aa71eec25dca2b95635f463569a720d0c43f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The value did not match 138 percent of the published 4-person median income. The fiscal year 2027 figure is added from October 1, 2026."
+      },
+      "title": "District of Columbia median income, household of 8 (monthly)",
+      "notes": "138 percent of the 4-person State median income of $202,000, divided by 12 and rounded to the dollar. Workbook source file: smiThresholds.ts."
     }
   ],
   "origin": [

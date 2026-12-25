@@ -10,6 +10,7 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [
@@ -18,25 +19,29 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 90,
+      "value": 30,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 8624(b)(13); COMAR 07.03.07",
+          "citation": "COMAR 07.01.04.03H(1)",
           "role": "sets",
-          "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03"
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+          "locator": "Section H, Time to Appeal, Office of Home Energy Programs (OHEP)",
+          "quote": "H. Time to Appeal — Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+          "quote_sha256": "f4be1a297882f31fc86762f26a8e481f20a74c9e2a3f907bc9cf1f95c6f2f76f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule gave 90 days, the general limit for the agency's other programs. OHEP appeals have their own 30-day limit."
       },
       "title": "OHEP (Maryland): hearingRequestDays",
-      "notes": "Hearing timeframe: 30 days from date of notice of denial (Maryland). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 30 calendar days. Quote: \"H. Time to Appeal - Office of Home Energy Programs (OHEP). With regard to OHEP appeals, the request is effective if OHEP or the Office of Administrative Hearings receives the request: (1) Within 30 calendar days of the agency mailing or delivering timely and adequate notice ...\" (https://regs.maryland.gov/us/md/exec/comar/07.01.04.03). Value left as loaded until Graham decides."
+      "notes": "Calendar days from a timely and adequate notice."
     }
   ],
   "origin": [

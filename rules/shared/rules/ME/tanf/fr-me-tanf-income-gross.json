@@ -4,21 +4,22 @@
   "former_ids": [
     "fr_me_tanf_income_gross"
   ],
-  "title": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
-  "statement": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
+  "title": "Maine TANF income test: countable income must not be more than the Standard of Need (22 M.R.S. Section 3762)",
+  "statement": "Maine TANF income test: countable income must not be more than the Standard of Need (22 M.R.S. Section 3762)",
   "program": "tanf",
   "jurisdiction": "ME",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
-      "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "fact": "tanf_standard_of_need",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,32 +33,74 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyGrossIncome"
+              "fact": "countable_income"
             },
             {
-              "fact": "tanfPaymentStandard"
+              "fact": "tanf_standard_of_need"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "10-144 CMR 601; 22 M.R.S. Sec. 3769; 45 CFR 260.30",
+          "citation": "22 M.R.S. Section 3762(3)(B)(7-F)",
           "role": "sets",
-          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html"
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "locator": "Subsection 3, paragraph B, subparagraph (7-F)",
+          "quote": "In determining financial eligibility and benefit levels for TANF applicants and TANF recipients, the department shall deduct the income less any applicable income disregards from the standard of need and may not apply any other income test;",
+          "quote_sha256": "6539a86ab9fae4b68e8217077a44bb2c3d135aa9e9c4cdd1b92a43ab62c6cbdf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. Ch. 331, Chapter IV, Section F(1)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf",
+          "locator": "Income Eligibility Tests, F(1)(a)",
+          "quote": "exceeds the\nStandard of Need there is no eligibility for TANF/PaS.",
+          "quote_sha256": "34f229ca3af12ebc55b96f91217017cdbeed4907f8c8e503c03b25a1d2eece40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. Ch. 331, Charts Appendix (TANF Rule 127A)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-08/TANF%20127A%20Rule%20Pages%20(Clean).pdf",
+          "locator": "FFY 2027, adult included",
+          "quote": "STANDARD OF NEED 512 805 1,078 1,356 1,630 1,905 2,182 2,459 276",
+          "quote_sha256": "ddb9b3188dcc01d15a6b63d32d968adadaa73ac3a3473bfabfdb6190115803fc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maine has no gross income test against the payment standard. The statute deducts income after disregards from the Standard of Need and bars any other income test. The Standard of Need for 3 with an adult is $1,052 from October 2025 and $1,078 from October 2026."
       },
-      "title": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
-      "notes": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=ME). Source: 10-144 CMR 601 (Maine DHHS). Income limit ~ 46% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No gross income test; income less disregards ($108 plus 50% of remaining earnings) is deducted from the standard of need, and no other income test may be applied. Quote: \"(7-F) ... In determining financial eligibility and benefit levels for TANF applicants and TANF recipients, the department shall deduct the income less any applicable income disregards from the standard of need and may not apply any other income test;\" (https://legislature.maine.gov/statutes/22/title22sec3762.html). Value left as loaded until Graham decides."
+      "title": "Maine TANF income test: countable income must not be more than the Standard of Need (22 M.R.S. Section 3762)",
+      "notes": "New fact tanf_standard_of_need: the dollar standard for the unit size, from the Charts Appendix. Countable income is after the $108 and 50 percent earnings disregard, child care and support deductions. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income of $1,052 equals the Standard of Need for 3",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 105200,
+        "tanf_standard_of_need": 105200
+      },
+      "expect": true
+    },
+    {
+      "name": "Countable income one cent over the Standard of Need fails",
+      "on": "2026-06-01",
+      "facts": {
+        "countable_income": 105201,
+        "tanf_standard_of_need": 105200
+      },
+      "expect": false
     }
   ],
   "origin": [

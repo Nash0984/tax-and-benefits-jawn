@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,47 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 50,
+      "value": 85,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 10, column tanfIncomePercent (no citation in the source row)",
+          "citation": "8.102.520 NMAC, income eligibility tests, subsection B (effective July 1, 2024)",
           "role": "sets",
-          "url": "https://www.srca.nm.gov/parts/title08/08.102.0500.html"
+          "url": "https://www.srca.nm.gov/parts/title08/08.102.0520.html",
+          "locator": "Subsection B, gross income test",
+          "quote": "Gross income test (eighty-five percent test): For the benefit group to be eligible, the countable gross income\navailable to the benefit group cannot exceed eighty-five percent of the federal\npoverty guidelines for the size of the benefit group.",
+          "quote_sha256": "33e672a99b9191c6dc60d073b7a27dd24fed90e7beac6aee788e71d1673fbe90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "8.102.500.8(B) NMAC, emergency amendment effective October 1, 2026",
+          "role": "sets",
+          "url": "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/0f3cff48-7b43-41a6-af47-41917b0a7de0/8.102.500emeramend.pdf",
+          "locator": "8.102.500.8 B",
+          "quote": "The total countable gross earned and unearned income of the benefit group cannot exceed eighty-five percent of the federal poverty guidelines for the size of the benefit group.",
+          "quote_sha256": "981d8905dd7eeefb7be13c5ed466f416f0f27e9d36b957f7c4dc6953b3a5de6f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NM Health Care Authority form ISD 017, October 1, 2026 to September 30, 2027",
+          "role": "explains",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/ISD-017-FPG-Form-FY-2027-10.01.26-to-09.30.2027-SNAP-and-Cash.pdf",
+          "locator": "New Mexico Works Cash, 85% FPG gross income column",
+          "quote": "3 $1,935 $2,277 3 $550",
+          "quote_sha256": "2bcc4e461ff859de45909b99c486bcb89ab5b472794c7bbbac075923640fc58a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 50 percent is not New Mexico law. The gross income limit for New Mexico Works is 85 percent of the federal poverty guidelines."
       },
       "title": "New Mexico tanf income limit fpl pct",
-      "notes": "New Mexico uses Broad-Based Cat-El at 165% FPL. HSD administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 85% FPL gross income limit; net income must also be below the standard of need. Quote: \"B. Gross income limits: The total countable gross earned and unearned income of the benefit group cannot exceed eighty-five percent of the federal poverty guidelines for the size of the benefit group.\" (https://www.srca.nm.gov/parts/title08/08.102.0500.html). Value left as loaded until Graham decides."
+      "notes": "Gross income test. A separate net income test compares countable income with the standard of need. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

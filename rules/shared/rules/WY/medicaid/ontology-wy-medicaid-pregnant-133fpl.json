@@ -4,29 +4,30 @@
   "former_ids": [
     "ontology.wy_medicaid_pregnant_133fpl"
   ],
-  "title": "Wyoming Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
-  "statement": "Wyoming Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
+  "title": "Wyoming Medicaid covers pregnant women at up to 154% of the Federal Poverty Level.",
+  "statement": "Wyoming Medicaid covers pregnant women at up to 154% of the Federal Poverty Level.",
   "program": "medicaid",
   "jurisdiction": "WY",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
-      "unit": "see facts.json"
+      "fact": "is_pregnant",
+      "unit": "bool"
     },
     {
-      "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "medicaid_wy_pregnant_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -52,7 +53,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -61,15 +62,15 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
-                            133
+                            154
                           ]
                         }
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }
@@ -83,22 +84,70 @@
       },
       "legal_basis": [
         {
-          "citation": "W.S. Sec. 42-4-103; 42 U.S.C. Sec. 1396a(a)(10)",
+          "citation": "Wyoming Medicaid Rules, Chapter 18, Medicaid Eligibility (effective May 23, 2025)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://health.wyo.gov/wp-content/uploads/2025/12/Chapter-18-1.pdf",
+          "locator": "Paragraph (ix)",
+          "quote": "A woman who is pregnant and whose family income does not exceed one hundred fifty-four percent (154%) of the FPL is eligible for Medicaid during the pregnancy",
+          "quote_sha256": "3da986e28a937c9deaf5f08d944b7cb9c98b878f16263a712b135a4f8d83774b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Wyoming",
+          "quote": "|Wyoming |200% |200% |200% |N/A |154% |N/A |45%($) |No |",
+          "quote_sha256": "64181b1b1ff72cd338105a53f648a22805c95b3e9c054d8faded4f5fad81b672",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit was 133 percent. Wyoming covers pregnant women up to 154 percent."
       },
-      "title": "Wyoming Medicaid covers pregnant women at up to 133% of the Federal Poverty Level.",
-      "notes": "Wyoming Medicaid covers pregnant women at up to 133% of the Federal Poverty Level. Decides: medicaid_wy_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Pregnant women Medicaid up to 154% FPL. Quote: \"Wyoming | 200% | 200% | 200% | N/A | 154% | N/A | 45%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Wyoming Medicaid covers pregnant women at up to 154% of the Federal Poverty Level.",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (159 percent with it). Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income exactly at 154 percent is covered",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 154000,
+        "medicaid_wy_pregnant_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Income exactly at 154 percent and not marked eligible fails the rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 154000,
+        "medicaid_wy_pregnant_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income one cent over 154 percent is outside this rule",
+      "on": "2026-06-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "is_pregnant": true,
+        "magi_income": 154001,
+        "medicaid_wy_pregnant_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

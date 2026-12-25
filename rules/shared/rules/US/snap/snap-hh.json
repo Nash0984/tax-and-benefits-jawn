@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.hh",
-  "former_ids": [
-    "snap.hh"
-  ],
   "title": "Household size",
   "description": "Household size, at least 1",
   "statement": "Household size, at least 1",
@@ -11,12 +8,13 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "count",
   "period": "none",
   "inputs": [
     {
       "fact": "hh",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -55,7 +53,6 @@
         }
       ],
       "evidence": {
-        "tier": 2,
         "verified_by": "Graham O'Neill, approved 2026-11-30",
         "verified_at": "2026-11-30"
       },

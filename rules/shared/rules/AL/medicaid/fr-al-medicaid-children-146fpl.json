@@ -1,0 +1,115 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-al-medicaid-children-146fpl",
+  "former_ids": [
+    "fr_al_medicaid_children_146fpl"
+  ],
+  "title": "Alabama Medicaid — Children Income Test (146% FPL; effective 2026-02-01)",
+  "description": "Alabama Medicaid eligibility for children is distinct from the separate ALL Kids CHIP band. The current Alabama state income guidelines effective 2026-02-01 set the Medicaid family-of-four monthly ceiling at $4,015; against the 2026 FPL of $33,000 per year this is 146% FPL (including the 5% disregard). Integer cross-multiply: 100 × magiIncome ≤ 146 × federalPovertyLevel.",
+  "statement": "Alabama Medicaid covers children whose monthly MAGI income does not exceed 146% of the Federal Poverty Level (effective 2026-02-01).",
+  "program": "medicaid",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magi_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                146,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118; Alabama Department of Public Health, ALL Kids Income Guidelines",
+          "role": "sets",
+          "url": "https://www.alabamapublichealth.gov/allkids/income.html",
+          "quote": "ALL Kids Monthly Income Guidelines Effective 2/1/2026; family size 4 Medicaid monthly income: $0–$4,015.",
+          "quote_sha256": "1a8e0ab7945c69b249d25c4641c45b10872c08812b06b1c02a41ce7a931723d0",
+          "document_sha256": "4a94ae362daa6b217b3f54a74702477f2e96d8f316278ca9ed8595891b5cd565",
+          "retrieved_at": "2026-10-25T04:05:22Z"
+        },
+        {
+          "citation": "91 FR 1797, HHS Poverty Guidelines for 2026",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+          "quote": "For the 48 contiguous States and the District of Columbia, the 2026 poverty guideline for a family of four is $33,000.",
+          "quote_sha256": "25709a193b0d5d51b41be4d214ece776112222af06e8875778b0ef76d8d99c17",
+          "document_sha256": "c47bed7fea7f8714c3fa817c25f8005ac23699befa2e72ff0eb8c4e9ceebc822",
+          "retrieved_at": "2026-10-25T04:05:22Z"
+        }
+      ],
+      "evidence": {
+        "verified_by": "jawnarch axiomData/al (ownerApprovedTier 0)",
+        "verified_at": "2026-10-25"
+      },
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing registered axiom fr_al_medicaid_children_146fpl from Nash0984/jawnarch via source_rule_corpus."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family of 4 at $4,015/mo meets 146% of $2,750/mo 2026 FPL",
+      "on": "2026-03-01",
+      "facts": {
+        "magi_income": 401500,
+        "federal_poverty_level": 275000
+      },
+      "expect": true
+    },
+    {
+      "name": "Family of 4 at $4,016/mo exceeds 146% of $2,750/mo 2026 FPL",
+      "on": "2026-03-01",
+      "facts": {
+        "magi_income": 401600,
+        "federal_poverty_level": 275000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "source/api/db/authority/sources/axiomData/al.rules.ts",
+      "locator": "axiomData/al:fr_al_medicaid_children_146fpl"
+    }
+  ]
+}

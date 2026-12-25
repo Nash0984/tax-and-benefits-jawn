@@ -1,0 +1,684 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.hs.status-answer",
+  "title": "Head Start: answer by immigration status",
+  "description": "Looks up the answer for one immigration status in Head Start. No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025. On December 11, 2026, HHS proposed a rule to add citizenship and immigration status checks to Head Start. It is proposed only, and comments are due January 11, 2027.",
+  "statement": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025. On December 11, 2026, HHS proposed a rule to add citizenship and immigration status checks to Head Start. It is proposed only, and comments are due January 11, 2027. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "program": "head-start-and-early-head-start",
+  "agency": "HHS Administration for Children and Families, Office of Head Start",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+                "role": "sets",
+                "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+                "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+                "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "91 FR 81419 (Dec. 11, 2026), 45 CFR 1306.01 (proposed)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25211.htm",
+          "quote": "However, if finalized, these proposed eligibility and verification requirements in 1306.01 related to citizenship and immigration status will only apply or be enforced as to any recipient or subrecipient contingent on the availability of SAVE to provide such a service and until any applicable court ordered injunctions are lifted.",
+          "quote_sha256": "5265e7f1497e76197a6749fd6ffefe9a3fb7cc4400c7953cc1d29d426c4a5de9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 81419 (Dec. 11, 2026), 45 CFR 1306.01 (proposed)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25211.htm",
+          "quote": "DATES: Please submit comments on this NPRM on or before January 11, 2027.",
+          "quote_sha256": "af9834990e2d2209ab23e25766d65636895033790d4c99fe2ee6e921c90fdae9",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 81419 (Dec. 11, 2026), 45 CFR 1306.01 (proposed)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25211.htm",
+          "quote": "This NPRM proposes to add citizenship and immigration status verification requirements for program recipients to the Head Start Program Performance Standards",
+          "quote_sha256": "075252eab0546708607d204f66d61746698f335bb212e1111a4bd5668a30de3d",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "State of New York v. U.S. Dep't of Justice, No. 1:25-cv-00345-MSM-PAS, Doc. 114 (D.R.I. Sept. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+          "quote": "The PRWORA Notices are declared unlawful under the APA and are ordered set aside and vacated.",
+          "quote_sha256": "a4a5a2c34d77273ae107227846ea3cbaecb734b767e2c9951747e073ae533bec",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "State of New York v. U.S. Dep't of Justice, No. 1:25-cv-00345-MSM-PAS, Doc. 114 (D.R.I. Sept. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+          "quote": "Having concluded that ED, HHS, DOL, and HUD’s PRWORA Notices are procedurally invalid",
+          "quote_sha256": "4f55d8e36ae6089a99e17d76736bdf760f93615fee95c7fdc80af9a2731cd42c",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "State of New York v. U.S. Dep't of Justice, No. 1:25-cv-00345-MSM-PAS, Doc. 114 (D.R.I. Sept. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+          "quote": "Defendants are enjoined from implementing or enforcing the PRWORA Notices or the interpretations contained therein against Plaintiffs by any other means.",
+          "quote_sha256": "318f231890a6a94b437470964ce84e0cd0107391a83ca6f7533d58c0318f956b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+          "role": "sets",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+          "quote": "The effective date of implementation and enforcement of the HHS Immigrant Directive, U.S. Dep’t of Health & Hum. Servs., Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA); Interpretation of “Federal Public Benefit,” 90 Fed. Reg. 31232 (July 14, 2025), is STAYED until the Court can resolve Plaintiffs’ Second Amended Complaint on the merits.",
+          "quote_sha256": "7e3e7943c03cfc9cf6851f4f3dc29bd0b050bcb1d5496780150ec9905fb19744",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+          "role": "sets",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+          "quote": "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+          "quote_sha256": "f858e69974a3c9513a28125301d4030f67f1d7b455c1940312dc215690c35f6a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+          "role": "sets",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+          "quote": "This preliminary injunction shall remain in effect pending further orders from this Court.",
+          "quote_sha256": "46b59e691ee06f2909e8689474c982635853d67cc1a9e1b58c4df3ed223052b6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "90 FR 31232 (July 14, 2025)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-14/html/2025-13118.htm",
+          "quote": "HHS believes Head Start is similar to a welfare benefit and will explain further below.",
+          "quote_sha256": "9d038e348cb705ca5892d2a744c05f116a81e2b5ce89169153bb2607a6ca3237",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 81598 (Dec. 11, 2026), 45 CFR parts 1301-1305",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25172.htm",
+          "quote": "HHS clarifies that this rulemaking does not establish, modify, or restrict Head Start eligibility based on immigration status. The final rule addresses the Performance Standards and does not impose an immigration- status eligibility requirement.",
+          "quote_sha256": "2c7fed59a4e5066ff7b2673f8bfdb8b82dde000573bedb50a250bf168bb36a8d",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Verification flags: Every row is Y because no rule is in force. If HHS finalizes the December 11, 2026 proposal, 45 CFR 1306.01 would require citizens, nationals or 8 U.S.C. 1641(b) qualified aliens for the child and one parent, checked through SAVE, once the injunction ends. Comments close January 11, 2027. The D.R.I. order (Sept. 21, 2026) does not mention Head Start by name. It vacates all PRWORA notices of ED, HHS, DOL and HUD. The Head Start link is the HHS notice of July 14, 2025. Its injunction covers only the plaintiff states. The W.D. Wash. stay is a preliminary injunction 'pending further orders'. I did not find a later order. Check the docket before relying on it after this date. The site says the notice was 'vacated September 21, 2026': supported. 'Blocked for Head Start since September 11, 2025': supported. federalregister.gov and courtlistener.com pages did not load through the proxy; govinfo and storage.courtlistener.com copies were used."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

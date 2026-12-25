@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-dc-wic-income-185",
+  "former_ids": [
+    "fr_dc_wic_income_185"
+  ],
+  "title": "WIC Gross Income Test — 185% FPL (DC WIC State Plan FY2026 (DC DOH))",
+  "description": "WIC income eligibility for jurisdiction DC: household gross income must not exceed 185% of the federal poverty level for the household size, per 7 CFR 246.7(d)(1). This jurisdiction uses the federal floor; it does not adopt a higher ceiling under 7 CFR 246.7(d)(2). Research basis: USDA FNS WIC Income Eligibility Guidelines FY2026 (eff. Jul 1 2025) and HHS CY2025 Poverty Guidelines (90 FR 8824), verified May 2026 — shared with seedWicStateIncomeLimits.ts. Households enrolled in SNAP, TANF, or Medicaid bypass this income test under fr_fed_wic_adjunct_eligibility. This axiom mirrors fr_fed_wic_income_185 (jurisdictionCode=US) with jurisdictionCode=DC so the DB-first engine path resolves a jurisdiction-scoped hit and the determination trace cites the administering agency plan rather than the generic statutory floor. Policy citation: 7 CFR 246.7(d)(1); 7 U.S.C. § 1786(b)(1); DC WIC State Plan FY2026 (DC DOH).",
+  "statement": "In DC, household gross income for WIC eligibility must not exceed 185% of the Federal Poverty Level unless adjunctly eligible.",
+  "program": "wic",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(d)(1); 7 U.S.C. § 1786(b)(1); DC WIC State Plan FY2026 (DC DOH)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing DC WIC 185% FPL axiom fr_dc_wic_income_185 from jawnarch / JAWNmono1."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "DC WIC passes at 185% FPL",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_monthly_income": 370000,
+        "federal_poverty_level": 200000
+      },
+      "expect": true
+    },
+    {
+      "name": "DC WIC fails above 185% FPL",
+      "on": "2026-03-01",
+      "facts": {
+        "gross_monthly_income": 370100,
+        "federal_poverty_level": 200000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "legacyFormalRules",
+      "locator": "FEDERAL_AXIOMS:fr_dc_wic_income_185"
+    }
+  ]
+}

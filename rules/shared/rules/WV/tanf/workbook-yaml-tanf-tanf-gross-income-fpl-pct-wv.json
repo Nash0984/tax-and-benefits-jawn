@@ -9,33 +9,48 @@
   "program": "tanf",
   "jurisdiction": "WV",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 35,
       "legal_basis": [
         {
-          "citation": "W. Va. Code Sec. 9-3-1; 45 CFR Sec. 260.30",
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
           "role": "sets",
-          "url": "https://bfa.wv.gov/media/40020/download?inline="
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 1: Add together the total countable gross earned income, the gross profit from self- employment, and the countable gross unearned income of the AG and any disqualified person(s). Step 2: Determine the 100% of the SON amount in Appendix A for the appropriate AG size, excluding the disqualified person(s).",
+          "quote_sha256": "08dc12876b919032296ef6a0f42dbacac73cf974f39705c2d433a5f0b5cbb0cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 4.5.3.A",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "4.5.3.A",
+          "quote": "Step 3: If the amount in Step 1 is greater than the amount in Step 2, the AG is ineligible.",
+          "quote_sha256": "480fb231ba791a80e42de207d468a97eedd0196679eb17b424d861f0758ffbd6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "West Virginia sets no percent of the poverty level for WV WORKS. Gross income is tested against the Standard of Need, a dollar table ($991 a month for three, about 44 percent of the 2026 poverty level). The rule fr-wv-tanf-income-35fpl holds the test once corrected."
       },
       "title": "TANF tanf_gross_income_fpl_pct",
-      "notes": "Source publication: West Virginia TANF State Plan (WV WORKS) - HHS ACF FY2026. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: Gross income test is 100% of the Standard of Need (dollar table), not a percent of FPL. Quote: \"Step 2: Determine the 100% of the SON amount in Appendix A for the appropriate AG size, excluding the disqualified person(s). Step 3: If the amount in Step 1 is greater than the amount in Step 2, the AG is ineligible.\" (https://bfa.wv.gov/media/40020/download?inline=). Value left as loaded until Graham decides."
+      "notes": "Source publication: West Virginia TANF State Plan (WV WORKS) - HHS ACF FY2026. Status in the source: approved. Retired 2026-12-25: West Virginia sets no percent of the poverty level for WV WORKS. Gross income is tested against the Standard of Need, a dollar table ($991 a month for three, about 44 percent of the 2026 poverty level). The rule fr-wv-tanf-income-35fpl holds the test once corrected."
     }
   ],
   "origin": [

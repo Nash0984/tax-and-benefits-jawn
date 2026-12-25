@@ -1,24 +1,22 @@
 {
   "format": "rule-record/1",
   "id": "medicaid.qc.renewal.income.magi.children",
-  "former_ids": [
-    "medicaid.qc.renewal.income.magi.children"
-  ],
   "title": "Alabama Medicaid children’s published income screen",
   "statement": "Alabama Medicaid children’s published income screen",
   "program": "medicaid",
   "jurisdiction": "AL",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
       "fact": "household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "monthly_income_dollars",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -66,7 +64,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

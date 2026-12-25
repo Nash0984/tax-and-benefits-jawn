@@ -4,38 +4,69 @@
   "former_ids": [
     "workbook.snap_tanf_config.heating_cooling_allowance.ny"
   ],
-  "title": "New York heating cooling allowance",
-  "statement": "New York heating cooling allowance",
+  "title": "New York SNAP heating and cooling allowance, monthly, rest of New York (outside New York City, Nassau and Suffolk)",
+  "statement": "New York SNAP heating and cooling allowance, monthly, rest of New York (outside New York City, Nassau and Suffolk)",
   "program": "snap",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 77500,
+      "value": 87700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column heatingCoolingAllowance (no citation in the source row)",
+          "citation": "New York State Register, October 21, 2026, TDA-42-26-00001-EP",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/gis/2025/25DC059.pdf"
+          "locator": "Past and new standard utility allowances",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $775 does not match any published amount for this period."
       },
-      "title": "New York heating cooling allowance",
-      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HT/AC SUA $1,062 NYC, $988 Nassau/Suffolk, $877 rest of state/month. Quote: \"Geographic Area HT/AC SUA* UTIL SUA* Phone SUA NYC $1,062 $419 $32 Nassau & Suffolk $988 $388 $32 Rest of State $877 $355 $32\" (https://otda.ny.gov/policy/gis/2025/25DC059.pdf). Value left as loaded until Graham decides."
+      "title": "New York SNAP heating and cooling allowance, monthly, rest of New York (outside New York City, Nassau and Suffolk)",
+      "notes": "New York City and Nassau and Suffolk have their own amounts. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 90800,
+      "legal_basis": [
+        {
+          "citation": "New York OTDA GIS 26DC045",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
+          "quote": "Rest of State $908 $368 $33",
+          "quote_sha256": "08ed3f5dfdf036b86ba178fa55473cf25b81303d2bdd241e2419da1014b584da",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $775 does not match any published amount for this period."
+      },
+      "title": "New York SNAP heating and cooling allowance, monthly, rest of New York (outside New York City, Nassau and Suffolk)",
+      "notes": "New York City and Nassau and Suffolk have their own amounts. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

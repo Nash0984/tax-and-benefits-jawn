@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l10",
-  "former_ids": [
-    "snap.l10"
-  ],
   "title": "Line 10: gross income limit",
   "description": "Gross limit for the household size",
   "statement": "Gross limit for the household size",
@@ -11,19 +8,20 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2000-01-01"
+        "from": "2025-10-01"
       },
       "status": "active",
       "logic": {
         "expr": {
           "op": "lookupAddl",
-          "table": "snap.param.gross_limit",
-          "addl": "snap.param.gross_addl",
+          "table": "snap.param.gross-limit",
+          "addl": "snap.param.gross-addl",
           "key": {
             "ref": "snap.hh"
           },
@@ -51,14 +49,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Line 10: gross income limit"
     }

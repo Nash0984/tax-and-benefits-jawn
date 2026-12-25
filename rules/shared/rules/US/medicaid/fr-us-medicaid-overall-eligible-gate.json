@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-medicaid-overall-eligible-gate",
+  "former_ids": [
+    "fr_us_medicaid_overall_eligible_gate"
+  ],
+  "title": "Medicaid Overall Eligible Determination (42 CFR § 435.910)",
+  "statement": "An individual is Medicaid-eligible when they satisfy an eligible category, the applicable income test, and state residency.",
+  "program": "medicaid",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaid_category_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "medicaid_income_ok",
+      "unit": "bool"
+    },
+    {
+      "fact": "medicaid_residency_ok",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "medicaid_category_ok"
+            },
+            {
+              "fact": "medicaid_income_ok"
+            },
+            {
+              "fact": "medicaid_residency_ok"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.910; 42 U.S.C. § 1396a(a)(10)",
+          "role": "sets"
+        }
+      ],
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_medicaid_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_medicaid_overall_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "medicaid_category_ok": true,
+        "medicaid_income_ok": true,
+        "medicaid_residency_ok": true
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_medicaid_overall_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "medicaid_category_ok": true,
+        "medicaid_income_ok": false,
+        "medicaid_residency_ok": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_medicaid_overall_eligible_gate"
+    }
+  ]
+}

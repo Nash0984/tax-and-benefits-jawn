@@ -4,11 +4,12 @@
   "former_ids": [
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.sd"
   ],
-  "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "title": "Highest income limit for children across Medicaid and CHIP, South Dakota (percent of the poverty guideline)",
+  "statement": "Highest income limit for children across Medicaid and CHIP, South Dakota (percent of the poverty guideline)",
   "program": "medicaid",
   "jurisdiction": "SD",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 200,
+      "value": 204,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "South Dakota DSS, Medicaid State Fiscal Year 2026 Report",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://dss.sd.gov/docs/medicaid/reports/2026_Medicaid_Report.pdf",
+          "locator": "South Dakota Medicaid Federal Poverty Level Limits",
+          "quote": "Children Under 19 187%* ... CHIP (Children’s Health Insurance Program) 209%* ... *These figures include the 5% mandatory disregard for MAGI groups",
+          "quote_sha256": "22b5dd679629f4eef64c326f3783e7a30eda0210c69c93f1a36949bd3137dd3b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: South Dakota",
+          "quote": "|South Dakota |182% |182% |182% |204% |133% |N/A |46%($) |133% |",
+          "quote_sha256": "24055f00883f7f96c03acc034d091a6d6af9de4eb350064541d923548ebb88dd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 200 is not a South Dakota limit. The highest limit for children is 204 percent, through CHIP."
       },
-      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - South Dakota. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 204% FPL (separate CHIP); Medicaid 182%. Quote: \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... South Dakota | 182% | 182% | 182% | 204% | 133% | N/A | 46%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+      "title": "Highest income limit for children across Medicaid and CHIP, South Dakota (percent of the poverty guideline)",
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (209 percent with it). This is the highest limit across Medicaid and CHIP. Medicaid alone stops at 182 percent, or 187 percent with the disregard; medicaid.magi-income-standards.sd holds both."
     }
   ],
   "origin": [

@@ -10,14 +10,16 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 185,
       "legal_basis": [
         {
@@ -27,16 +29,16 @@
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets 60 percent of State median income and gives no poverty percent equal to it. The equivalent differs by jurisdiction and household size. In FY 2027 Alabama's 1-person limit of $31,941 is about 200 percent of the $15,960 guideline, and DC's $63,024 is about 395 percent. The true rules are workbook.constants.liheap-smi-limit-pct.us and liheap.sixty-percent-of-state-median-income-for-household."
       },
       "title": "LIHEAP smi_60pct_fpl_equivalent_pct",
-      "notes": "sourcePublication: HHS ACF LIHEAP FY2024 SSR Table 4 (CT/MA/ME/MN/NH/NY/OR/RI/VT). Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statute sets 60 percent of SMI; no FPL equivalent stated (185% is derived). Quote: \"(i) an amount equal to 150 percent of the poverty level for such State; or (ii) an amount equal to 60 percent of the State median income;\" (https://uscode.house.gov/us/usc/t42/s8624). Value left as loaded until Graham decides."
+      "notes": "sourcePublication: HHS ACF LIHEAP FY2024 SSR Table 4 (CT/MA/ME/MN/NH/NY/OR/RI/VT). Workbook source file: liheapPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The law sets 60 percent of State median income and gives no poverty percent equal to it. The equivalent differs by jurisdiction and household size. In FY 2027 Alabama's 1-person limit of $31,941 is about 200 percent of the $15,960 guideline, and DC's $63,024 is about 395 percent. The true rules are workbook.constants.liheap-smi-limit-pct.us and liheap.sixty-percent-of-state-median-income-for-household."
     }
   ],
   "origin": [

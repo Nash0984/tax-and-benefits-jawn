@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AL",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -17,25 +18,38 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 56200,
+      "value": 58400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 33, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "citation": "Alabama TANF State Plan (renewal effective October 1, 2024), Attachment E, 1.A",
           "role": "sets",
-          "url": "https://dhr.alabama.gov/wp-content/uploads/2024/09/2024-State-Plan-TANF.pdf"
+          "url": "https://dhr.alabama.gov/wp-content/uploads/2025/08/img11062024_0003.pdf",
+          "locator": "Attachment E, Monthly Maximum Payment Standards, page 23",
+          "quote": "A. Monthly Maximum Payment Standards ... STANDARDS FOR FAMILY ASSISTANCE PROGRAM ... Assistance Payment Assistance Payment ... Unit Size Standard Unit Size Standard ... 8 $584 16 $968",
+          "quote_sha256": "a8e72275447d755f3e1232b54463cc57b65286ef2ec241a7fe2964f4d5fdd45b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama DHR, Family Assistance Program Summarized Eligibility Requirements, DHR-FAD-595 (October 2023)",
+          "role": "explains",
+          "url": "https://dhr.alabama.gov/wp-content/uploads/2023/10/DHR-FAD-595-Oct.23.pdf",
+          "locator": "FA Standards",
+          "quote": "FA STANDARDS ... FAMILY PAYMENT FAMILY PAYMENT ... SIZE STANDARDS SIZE STANDARDS ... 8 584 16 968",
+          "quote_sha256": "f84d9fdd5d646dd7e4789c468e69daa8a04ae0f8fe5bb39dbc9fc1092cc4f3af",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $562 is not in Alabama's table. The payment standard for a unit of 8 is $584, unchanged since at least October 2023."
       },
       "title": "Alabama TANF maximum benefit, household of 8",
-      "notes": "Alabama does not use Broad-Based Cat-El (standard 130% FPL). DHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $584/month. Quote: \"STANDARDS FOR FAMILY ASSISTANCE PROGRAM Assistance Unit Size Payment Standard 1 $264 2 $304 3 $344 4 $392 5 $440 6 $488 7 $536 8 $584\" (https://dhr.alabama.gov/wp-content/uploads/2024/09/2024-State-Plan-TANF.pdf). Value left as loaded until Graham decides."
+      "notes": "The two agency documents are the newest that publish the table; the agency's page still linked both in 2026. Workbook source file: federalBenefitTables.ts."
     }
   ],
   "origin": [

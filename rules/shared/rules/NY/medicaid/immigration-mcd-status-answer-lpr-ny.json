@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.ny",
+  "title": "New York: Medicaid and CHIP answer for 1 immigration status",
+  "description": "New York answer in MCD for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "New York pays for Medicaid for green card holders in the five-year wait, under the Aliessa v. Novello decision. Answer: Yes, Medicaid paid by New York during the wait. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health and Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY State of Health, Immigration Changes under H.R.1",
+                "role": "sets",
+                "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+                "quote": "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid.",
+                "quote_sha256": "6cb6cf5173b33a6e40f3d9e487cdb5ef447d3097b2bb3da7ed04a4e29941a8a6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY State of Health, Immigration Changes under H.R.1",
+          "role": "sets",
+          "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+          "quote": "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid.",
+          "quote_sha256": "6cb6cf5173b33a6e40f3d9e487cdb5ef447d3097b2bb3da7ed04a4e29941a8a6",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "NY State of Health H.R.1 sheet: Aliessa v. Novello requires state-funded Medicaid for legal immigrants in the five-year bar who meet income rules."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in New York: Yes",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in New York: the federal answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input"
+    }
+  ]
+}

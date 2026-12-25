@@ -9,24 +9,29 @@
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_175_percent",
-      "unit": "see facts.json"
+      "fact": "fpl_200_percent",
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
-    },
-    {
-      "fact": "liheap_md_arrearage_eligible",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "utility_arrearage_balance",
-      "unit": "see facts.json"
+      "unit": "cents"
+    },
+    {
+      "fact": "liheap_md_arrearage_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "received_arrearage_retirement_grant_in_past_five_years",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -46,12 +51,12 @@
                   "op": "and",
                   "args": [
                     {
-                      "op": "gt",
+                      "op": "ge",
                       "args": [
                         {
                           "fact": "utility_arrearage_balance"
                         },
-                        0
+                        30000
                       ]
                     },
                     {
@@ -61,7 +66,15 @@
                           "fact": "gross_income"
                         },
                         {
-                          "fact": "fpl_175_percent"
+                          "fact": "fpl_200_percent"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "received_arrearage_retirement_grant_in_past_five_years"
                         }
                       ]
                     }
@@ -77,22 +90,91 @@
       },
       "legal_basis": [
         {
-          "citation": "MD COMAR 07.03.20.08; 42 USC 8624(b)(5)",
+          "citation": "Maryland DHS, Office of Home Energy Programs, Frequently Asked Questions",
           "role": "sets",
-          "url": "https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions"
+          "url": "https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions",
+          "locator": "Income qualifications",
+          "quote": "Households that do not meet categorical eligibility but meet current income qualifications of 200% of the federal poverty level",
+          "quote_sha256": "78d6abecd28b180131846a7c871299003a653e3051738a1041ccb04e810f8620",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, Office of Home Energy Programs, Frequently Asked Questions",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions",
+          "locator": "Are there changes to arrearage funds?",
+          "quote": "Arrearage minimums for gas (GARA) and electric (EARA) arrearages will remain at $300.",
+          "quote_sha256": "0378a4db8a2e3523a8c85d7b9fe18f7f1a9b4c7e636f8ae9461d20f16a2b0007",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, Office of Home Energy Programs, Frequently Asked Questions",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions",
+          "locator": "Arrearage Retirement Assistance",
+          "quote": "Arrearage Retirement Assistance benefits (the grants we use to pay off past-due balances) can only be received once per Five year period.",
+          "quote_sha256": "5fc4cea942f5e820507a7df64dcec2ebec256daa19afe8b6ca6a93fc46881970",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
+          "locator": "EUSP and MEAP Guidelines table",
+          "quote": "EUSP and MEAP Guidelines - 200% FPL",
+          "quote_sha256": "97146da1235b0b00b422e3afbf02209d9fd6e7b53a0e487a7143712dee86fb9f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used 175 percent of the poverty guideline and any balance above zero. Maryland uses 200 percent, a $300 minimum balance and one grant in five years."
       },
       "title": "Arrearage retirement assistance helps eligible Maryland households reduce or eliminate past-due utility balances through structured forgiveness programs",
-      "notes": "Arrearage retirement assistance helps eligible Maryland households reduce or eliminate past-due utility balances through structured forgiveness programs Decides: liheap_md_arrearage_eligible. Modality: permission; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income limit is the MEAP/EUSP limit at 200% FPL.. Quote: \"FY27 Income Guidelines for MEAP and EUSP * Household Size | Monthly Income Limits * 1 | $2,660\" (https://dhs.maryland.gov/office-of-home-energy-programs/frequently-asked-questions). Value left as loaded until Graham decides."
+      "notes": "A past-due balance of at least $300, income at or under 200 percent of the poverty guideline, and no such grant in the past five years. Homes with a member 60 or older, under 2 or medically fragile may get one again sooner. Gas grants for 11 or more people use 60 percent of State median income. Workbook source file: stateRules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$300 owed, income at the limit, no recent grant, found eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "utility_arrearage_balance": 30000,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "received_arrearage_retirement_grant_in_past_five_years": false,
+        "liheap_md_arrearage_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "$300 owed, income at the limit, no recent grant, found not eligible breaks the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "utility_arrearage_balance": 30000,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "received_arrearage_retirement_grant_in_past_five_years": false,
+        "liheap_md_arrearage_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "$299.99 owed and found not eligible is allowed",
+      "on": "2026-12-01",
+      "facts": {
+        "utility_arrearage_balance": 29999,
+        "gross_income": 266000,
+        "fpl_200_percent": 266000,
+        "received_arrearage_retirement_grant_in_past_five_years": false,
+        "liheap_md_arrearage_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

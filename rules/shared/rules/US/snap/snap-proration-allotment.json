@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.proration.allotment",
-  "former_ids": [
-    "snap.proration.allotment"
-  ],
   "title": "Initial month: allotment issued after proration and the initial-month minimum",
   "description": "Prorated allotment, or 0 when it is under the initial-month minimum",
   "statement": "Prorated allotment, or 0 when it is under the initial-month minimum",
@@ -11,6 +8,7 @@
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [
@@ -30,7 +28,7 @@
                   "ref": "snap.proration.rounded"
                 },
                 {
-                  "ref": "snap.param.initial_month_min"
+                  "ref": "snap.param.initial-month-min"
                 }
               ]
             },
@@ -62,7 +60,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
         "verified_at": "2026-12-05"
       },
