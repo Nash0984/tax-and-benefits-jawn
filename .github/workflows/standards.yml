@@ -55,7 +55,8 @@ jobs:
       - name: Prove every rule package
         run: npm test -- tests/programCases.test.js --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
       - name: Fail if a test was skipped
-        run: "! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' \"$RUNNER_TEMP/tests.log\""
+        run: |
+          ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"
   tests:
     name: Tests
     runs-on: ubuntu-latest
@@ -75,4 +76,5 @@ jobs:
       - name: Run the browser tests
         run: npm run test:browser -- --test-reporter=spec | tee -a "$RUNNER_TEMP/tests.log"
       - name: Fail if a test was skipped
-        run: "! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' \"$RUNNER_TEMP/tests.log\""
+        run: |
+          ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"
