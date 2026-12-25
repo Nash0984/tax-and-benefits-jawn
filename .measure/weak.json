@@ -1,180 +1,95 @@
 {
- "tests/rulesEngine.test.js": [
-  "Z3 candidate evidence can expose a conflict but never turns model confidence into verified income@62"
+ "tests/medicaidExParteRenewals.test.js": [
+  "Medicaid renewal records load from PostgreSQL with verified primary quote hashes@29",
+  "Medicaid renewal input groups require in-scope, reviewed, non-conflicting rules@58",
+  "New York and NYC medically needy records carry local scope, effective dates, and verified quote hashes@121",
+  "New York and NYC medically needy rules resolve exact groups and effective income and resource limits@182",
+  "Medicaid MAGI renewal checks use only current exact-jurisdiction income packages@375"
  ],
- "tests/portfolioPolicy.test.js": [
-  "policy tests obey agency model controls and retain rejected model actions without activating policy@110"
+ "tests/agencyRegistry.test.js": [
+  "rule attribution accepts only a matching installed rule and stays separate from program roles@261"
  ],
- "tests/agencyRuntime.test.js": [
-  "runtime binds only validated synthetic profiles to exact unique hostnames@11",
-  "jurisdiction demos have distinct state scopes and keep all provider receipt disabled@54",
-  "test-data notice identifies jurisdiction context without trusting arbitrary state markup@93"
+ "tests/audit.test.js": [
+  "an untouched audit log is intact and reports its head hash@19",
+  "rewriting a row and its hash still breaks the next row@44"
  ],
- "tests/databaseInitialization.test.js": [
-  "one current agency schema creates the complete tables without migration history@8",
-  "reopening applies the same agency schema and preserves development records@31"
+ "tests/codeDelivery.test.js": [
+  "concurrent same-key sends reserve only one code and never dispatch twice@222"
  ],
- "tests/evidenceHelp.test.js": [
-  "rule help distinguishes a contradiction, a different result, and an unfinished check@5",
-  "saved record help distinguishes a match, mismatch, and missing comparison@14"
+ "tests/documentationConsistency.test.js": [
+  "repository map entry points exist and match package commands@11",
+  "current entry points do not repeat known obsolete platform assertions@22",
+  "archived instructions and service-specific restrictions have explicit scope@31",
+  "AI guide names the actual registered task identifiers@39",
+  "maintained contributor Markdown links resolve inside this repository@45"
  ],
- "tests/ieeAdapters.test.js": [
-  "income verification submissions are synthetic, minimal, and idempotent per agency@88"
+ "tests/entryExperience.test.js": [
+  "verified roles have different landings and authorized primary actions@6",
+  "entry and shared navigation apply the same program and QC permissions@35",
+  "the public agency chooser allows account-free applications and only known internal destinations@49"
  ],
- "tests/mcp.test.js": [
-  "initialize returns the protocol version, tools capability and server info@19",
-  "every tool result carries citations and ruleSetId, including refusals@212"
+ "tests/householdSizeSchema.test.js": [
+  "case schema update preserves existing rows and accepts sizes supported by policy data@9"
  ],
- "tests/navigationDestinations.test.js": [
-  "public and entry navigation keeps resident, applicant and partner paths distinct@14",
-  "directory query round trip preserves agency defaults, explicit scope and unrelated parameters@75",
-  "shared navigation follows server session capabilities rather than URL context@86",
-  "destinations render in non-empty task groups and identify the current route mode@133",
-  "every staff and administrator destination has one matching current link@152"
+ "tests/linearReplacements.test.js": [
+  "isPlainEmail stays fast on hostile input@30"
  ],
- "tests/partnerMonthlyStatusByDate.test.js": [
-  "the 2025 law applies only from 2025-07-04; earlier months use the Fiscal Responsibility Act rules@67",
-  "an exemption in force under the earlier rules still exempts that month@80"
+ "tests/incomeExtraction.test.js": [
+  "SNAP document uploads stay blocked until the agency activates a retention rule@12",
+  "income extraction adapters require vision, structured output, and a dedicated method@54",
+  "candidate schema rejects extra fields and out-of-scope model output@64"
  ],
- "tests/passwordPolicy.test.js": [
-  "the other password rules still apply at the lower minimum@49"
+ "tests/medicaidRenewalDatabaseRules.test.js": [
+  "database renewal rules cover PA and NY evidence and keep NYC inherited rules in staff review@30",
+  "changing a PostgreSQL renewal record changes the loaded rule release@207"
  ],
- "tests/postgresRuleSourceCatalogMigration.test.js": [
-  "the manual PostgreSQL catalog migration refuses to connect without database confirmation@50"
+ "tests/partnerMembership.test.js": [
+  "one-time invitations bind to a verified email and never store the code or address@17",
+  "expired, cancelled, and suspended invitations cannot grant access@54",
+  "disabling a partner account immediately removes portal authorization@84"
  ],
- "tests/snapFactErrors.test.js": [
-  "a rule file gap does not block saving the household; the case page shows it as a problem@78",
-  "a payroll record the conversion cannot work out exactly gets a 400; a malformed record stays an adapter fault@108"
+ "tests/plainLanguageLabels.test.js": [
+  "interface labels and server messages name tasks rather than workspaces@17"
  ],
- "tests/replitPreview.test.js": [
-  "local mode keeps remote hosts and iframe embedding blocked@42"
+ "tests/partners.test.js": [
+  "canonical JSON sorts keys at every level@53",
+  "a signed volunteer hours record from an approved partner with consent is accepted@95",
+  "a signed record can reference the matching active grant, but not another grant@102",
+  "a record signed with the wrong key is refused@114",
+  "changing a signed record after signing is refused@120",
+  "a partner cannot send a record type its partner type does not allow@128",
+  "a record for a person who gave no consent is refused@134",
+  "an exemption removed by Public Law 119-21 is refused with the reason@140",
+  "the same recordId cannot be sent twice@146",
+  "a correction replaces the earlier record in the monthly status@154",
+  "revoked consent stops new records@184",
+  "a suspended partner cannot send records@191",
+  "only Ed25519 partner keys are accepted@199"
  ],
- "tests/uiScreenCoverage.test.js": [
-  "every maintained HTML screen is included in the visual review matrix@16",
-  "public, applicant, partner, staff, platform administrator, owner and auth routes remain in scope@22",
-  "every explicitly mounted React auth route is represented@34"
+ "tests/postgresRateLimiter.test.js": [
+  "rate-limit cleanup logs outcomes without changing decisions or exposing client keys@32",
+  "createPostgresRateLimiter shares counts across instances, hashes keys, resets on expiry, and prunes expired rows@82",
+  "two createServer instances backed by one PostgreSQL pool share rate limits and honor trustProxy@122",
+  "stored keys need the server secret to be matched to an address@179",
+  "old rows are deleted at start and then on a timer until stopped@197",
+  "a hosted start without a server secret still starts, and says the secret is not set@221",
+  "a secret too short to protect addresses is not used@231"
  ],
- "tests/staffAuth.test.js": [
-  "the session route says who is signed in and never shows a password hash@41",
-  "a privately supplied one-time password is returned nowhere and still requires replacement@192",
-  "a reset gives a new temporary password and ends the sessions@205",
-  "a supplied reset password is not returned and remains temporary@211"
+ "tests/platformRuleSourceRegistry.test.js": [
+  "source review and transfer fields reject incomplete evidence and unsafe URLs@127",
+  "tampered platform audit log blocks source registry writes@244"
  ],
- "tests/withdrawnProgramReferenceReplay.test.js": [
-  "a withdrawn source cannot support new checks or decisions@162",
-  "staff cannot recheck or finish processing the filed renewal@271",
-  "staff cannot recheck or finish processing the filed change_report@271",
-  "a later rule-store release blocks checks for a filed renewal and a refiled correction@233"
+ "tests/programCaseRenewals.test.js": [
+  "real renewal uploads remain blocked in production without approved retention and cleanup controls@256"
  ],
- "tests/programReferenceWorkflows.test.js": [
-  "a built-in table with no recorded review drives a case result that says so@32",
-  "state LIHEAP schedules produce different results for the same one-person household income@91",
-  "federal tax and Lifeline references select independent tax-year and geographic values@133",
-  "Arkansas TEA uses the 12-month limit from Act 266 of 2023 and the flat $513 income standard@206",
-  "a renewal uses its own effective date without changing the prior case proof@513"
+ "tests/programReferenceAdmin.test.js": [
+  "caseworkers can report a rule concern, and only their agency administrator can mark it reviewed@40"
  ],
- "tests/abawdRules.test.js": [
-  "every exemption, activity and removed exemption names a law section@12",
-  "a rule marked verified names a primary source and open items stay listed@22",
-  "the effective date is the enactment date, not a state implementation date@31",
-  "every state implementation row names its source, a quote and a real date or null@35",
-  "the Indian exemption is verified and states all three definitions@52"
- ],
- "tests/agencyIsolation.test.js": [
-  "host parsing accepts exact hostnames and rejects malformed or URL-like values@369"
- ],
- "tests/api.test.js": [
-  "lists the sample queue by due date with statuses@33",
-  "publishes a source-linked cross-level program directory without requiring sign-in@48",
-  "serves the public directory page without staff authentication@59",
-  "a ready case comes with a server-side calculation and the rule set it used@73",
-  "household facts change the calculation and are written to the history@190",
-  "a case filed outside every loaded rule date reports the problem instead of a number@232",
-  "the audit log stays intact through all of the above, and tampering is caught@240",
-  "a session cannot enumerate other application numbers@281",
-  "document upload limit is enforced without losing prior files or audit events@346",
-  "an applicant can withdraw consent before using a SNAP source@413",
-  "requests that name another host are refused@444",
-  "changes that come from another website are refused@449",
-  "changes must be sent as JSON@455",
-  "pages are served with a strict content policy and cannot read outside the public folder@460",
-  "errors from the server never include internal details@473"
- ],
- "tests/calculation.test.js": [
-  "the same facts always give the same answer@79",
-  "rule sets do not overlap@149",
-  "an incomplete rule set is reported@170"
- ],
- "tests/clerkStaff.test.js": [
-  "application startup refuses to guess a staff authentication mode@17"
- ],
- "tests/consentAndLimits.test.js": [
-  "allows the limit, refuses the next hit, and starts a new window@24",
-  "keys from old windows are dropped, so memory stays bounded@38",
-  "a database made before consent expiry gives each old consent one year from its grant date@126"
- ],
- "tests/entryContinuation.test.js": [
-  "a visitor without a saved session sees no personalized continuation@5",
-  "a valid applicant session offers its existing SNAP information route@12",
-  "an account-free draft resumes without an applicant code session@22",
-  "an account-free receipt is distinguished from an agency-received application@28",
-  "a resident case and an account-free application remain separate actions@35",
-  "role continuation links remain distinct for platform, agency, partner, and resident roles@44",
-  "an invalid combined application state creates no resume link@57"
- ],
- "tests/fileStandards.test.js": [
-  "hidden, historical and generated files retain explicit accountability@23"
- ],
- "tests/homeBranding.test.js": [
-  "uses the default public-service name when no agency is selected@5",
-  "does not repeat the default name when it is also the agency name@9",
-  "combines a distinct agency name with the product name@14",
-  "uses an explicit agency brand title@18"
- ],
- "tests/documentRetentionPolicies.test.js": [
-  "retention lookup reports missing jurisdiction relationships instead of calling layers a conflict@128"
- ],
- "tests/medicaidPartnerRecords.test.js": [
-  "every Medicaid code a partner may send is defined in the rule file with a 42 CFR 435.55x citation@67",
-  "a rule file whose partner exemption names an undefined code is refused@74",
-  "work and community service hours add up to the 80 hours in 42 CFR 435.552(a)(5)@80",
-  "a Medicaid record never changes a SNAP month@111",
-  "SNAP codes are refused for Medicaid and the reverse, and partner types still apply@117",
-  "a correction must stay in the same program@124",
-  "a reviewer sees and decides only the programs they are assigned@139",
-  "an agency without Medicaid refuses Medicaid records and the Medicaid status@149",
-  "the Pennsylvania demo publishes its Medicaid partner rules and the Maryland demo does not@190"
- ],
- "tests/partnerKeyRotation.test.js": [
-  "a key that is not Ed25519, a private key and a repeated key are refused@62",
-  "a revoked key cannot be added back, and revoking twice is refused@82",
-  "a revocation needs a reason and a key that belongs to the partner@90",
-  "each key change is in the audit log with the fingerprint and without key text@108"
- ],
- "tests/partnerReview.test.js": [
-  "a database made before review existed leaves old records pending@111"
- ],
- "tests/personConsent.test.js": [
-  "the person signs in once with the code, with any spacing and case@43",
-  "revoking stops new records at once, and the audit log names the person and how it was done@121"
- ],
- "tests/postgresPaProgramStore.test.js": [
-  "the explicit PostgreSQL migration installs verified PA records once@71",
-  "the PostgreSQL owner and agency registry use the supplied shared-rule release@111",
-  "the manual migration command refuses to connect without database confirmation@122",
-  "PostgreSQL migration rows preserve the exact verified source bytes@133"
- ],
- "tests/publicJurisdictionDiscovery.test.js": [
-  "discovery keeps state and local listings in context while retaining applicable federal sources@6"
- ],
- "tests/safeReturnPath.test.js": [
-  "allows only a plain same-origin page path for sign-in return@5",
-  "rejects external, nested, encoded, and active-content destinations@11"
- ],
- "tests/snapScreeningReferenceStore.test.js": [
-  "a rule whose citations change is appended as a new version, and the old one stays readable@21"
- ],
- "tests/uiReachability.test.js": [
-  "computed imports and navigation are reported as unresolved rather than assumed connected@52"
+ "tests/specSync.test.js": [
+  "every $ref in the spec points at something that exists@40",
+  "the activity, exemption and hours limits in the spec match the rule file@47",
+  "the Medicaid activity, exemption and hours limits in the spec match the Medicaid rule file@53",
+  "every error code a partner can get is documented, and every documented code exists in the code@59",
+  "the spec lists the statuses and headers the endpoint really uses@72"
  ]
 }
