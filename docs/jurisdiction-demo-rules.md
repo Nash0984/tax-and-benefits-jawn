@@ -1,6 +1,6 @@
 # Dated jurisdiction SNAP financial demonstration
 
-Source check: November 13, 2026. The ten demo agencies are Maryland, Pennsylvania, Delaware, District of Columbia, Virginia, California, Connecticut, Massachusetts, Washington, and Oregon. They are fictional network clients with synthetic cases and separate databases—not government affiliates or state IEE connections.
+Source check: November 13, 2026, with Maryland, Pennsylvania, Connecticut and Massachusetts rechecked on December 26, 2026. The ten demo agencies are Maryland, Pennsylvania, Delaware, District of Columbia, Virginia, California, Connecticut, Massachusetts, Washington, and Oregon. They are fictional network clients with synthetic cases and separate databases—not government affiliates or state IEE connections.
 
 ## What is actually implemented
 
@@ -27,7 +27,7 @@ Source check: November 13, 2026. The ten demo agencies are Maryland, Pennsylvani
 | WA | 2026-04-01 | 2027-03-31 | $3,607 |
 | OR | 2026-03-01 | 2027-02-28 | $3,607 |
 
-When a primary table states no exact end, the demonstration conservatively bounds use at its source-check date (November 13, 2026). That boundary does **not** claim the regulation expires then. A new source review/version is needed to extend supported dates. State categorical tables do not automatically inherit federal fiscal-year dates. Household sizes over eight are not extrapolated by the new screen.
+When a primary table states no exact end, it is used only through the day its source was last checked, unless a recheck sets a last day. Maryland, Pennsylvania and Connecticut run through September 30, 2027, because SNAP income standards are adjusted each October 1 (7 CFR 273.9(a)(3)). Massachusetts runs through January 31, 2027, because its table took effect February 1, 2026 and is adjusted every year (106 CMR 364.976). These last days are set by this app and do **not** claim that the regulation expires then. A recheck is added as a new version with its own ID, because a stored table cannot be changed. The public income check uses the table in force that day and gives no amount after it ends. State categorical tables do not automatically inherit federal fiscal-year dates. Household sizes over eight are not extrapolated by the new screen.
 
 Examples of source-quality issues retained rather than silently merged:
 

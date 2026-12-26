@@ -14,7 +14,7 @@ function renderContext(data) {
   const rule = data.snapshot;
   context.replaceChildren(
     h('h3', {}, `${data.stateCode} · ${rule.id}`),
-    h('p', {}, `Table effective from ${rule.effectiveFrom}${rule.effectiveTo ? ` through ${rule.effectiveTo}` : '; no explicit end date stated'}. Source checked ${rule.reviewedOn}.`),
+    h('p', {}, `Table effective from ${rule.tableEffectiveFrom ?? rule.effectiveFrom}${rule.effectiveTo ? ` through ${rule.effectiveTo}` : '; no explicit end date stated'}. Source checked ${rule.reviewedOn}.`),
     !rule.effectiveTo ? h('p', {}, `This snapshot is usable only through the source-check date ${rule.reviewedOn}; that is an evidence boundary, not a legal expiration date.`) : null,
     h('p', { class: 'message', role: 'note' }, 'Source-checked income scope only. No agency legal approval or complete eligibility coverage is claimed.'),
     h('p', {}, rule.notes),

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { startTestServer } from './helpers/startTestServer.js';
+import { screenEligibility } from '../src/programs/eligibilityFinder.js';
 
 const jurisdictionIncomeSources = JSON.parse(
   readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'),
@@ -69,4 +70,18 @@ test('guided eligibility finder exposes data-driven state options and screens re
     body: { stateCode: 'ZZ', householdSize: 0, grossMonthlyIncome: -10 },
   });
   assert.equal(invalid.status, 400);
+});
+
+test('the public income check uses the table in force today, and gives no amount once it has ended', () => {
+  const screen = (stateCode, day) => screenEligibility({ stateCode, householdSize: 2, grossMonthlyIncome: 3000 },
+    { jurisdictionIncomeSources, clock: () => new Date(`${day}T15:00:00Z`) }).snapScreen;
+  const today = screen('MA', '2026-12-26');
+  assert.equal(today.incomeLimit, 3607);
+  assert.equal(today.effectiveFrom, '2026-02-01');
+  assert.equal(today.reviewedOn, '2026-12-26');
+  assert.equal(screen('MA', '2027-01-31').available, true);
+  const ended = screen('MA', '2027-02-01');
+  assert.equal(ended.available, false);
+  assert.equal(ended.incomeLimit, undefined);
+  assert.match(ended.reason, /No dated Massachusetts SNAP gross-income table is loaded for today/);
 });
