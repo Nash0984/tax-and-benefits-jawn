@@ -1,4 +1,6 @@
 import { h } from './shared.js';
+import { onFileWhenAsked } from './information-on-file.js';
+import { dueDateMoves } from './emergency-orders.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('p', { class: 'hint' }, hint) : null);
@@ -19,9 +21,11 @@ export function caseLifecyclePanel(view, applicant, actions) {
       h('h4', {}, request.status === 'open' ? 'Information needed' : 'Information response received'),
       h('ul', {}, request.items.map((item) => h('li', {}, item))),
       h('p', {}, `To be answered by: ${request.responsibleParty === 'staff' ? 'Agency staff' : 'Applicant'}`),
-      h('p', {}, request.dueOn ? `Due ${new Date(`${request.dueOn}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}` : 'No due date set'));
+      h('p', {}, request.dueOn ? `Due ${new Date(`${request.dueOn}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}` : 'No due date set'),
+      dueDateMoves(request.dueDateChanges));
     if (request.response) entry.append(h('p', {}, request.response.note),
       h('p', { class: 'pc-muted' }, `Received ${date(request.respondedAt)}`));
+    if (!applicant && request.onFile) entry.append(onFileWhenAsked(request, view));
     if (request.status === 'open' && (!applicant || request.responsibleParty === 'applicant')) {
       const id = `response-${request.id}`;
       const note = h('textarea', { id, class: 'input input-wide', required: true, minlength: '10', maxlength: '1500' });
@@ -35,23 +39,6 @@ export function caseLifecyclePanel(view, applicant, actions) {
       entry.append(form);
     }
     panel.append(entry);
-  }
-  if (!applicant && !pending) {
-    const items = h('textarea', { id: 'requested-items', class: 'input input-wide', required: true, maxlength: '6000' });
-    const due = h('input', { id: 'request-due', class: 'input', type: 'date' });
-    const responsible = h('select', { id: 'request-party', class: 'input' },
-      h('option', { value: 'applicant' }, 'Applicant'), h('option', { value: 'staff' }, 'Agency staff'));
-    const button = h('button', { type: 'submit', class: 'button button-secondary' }, 'Request information');
-    const form = h('form', { class: 'pc-form' },
-      field('requested-items', 'Information needed', items, 'One item per line, 3–300 characters per item. A request is not a denial or an eligibility determination.'),
-      field('request-party', 'Who needs to respond?', responsible),
-      field('request-due', 'Due date (optional)', due, 'Use the applicable program deadline. No deadline is inferred.'), button);
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      actions.requestInformation({ version: view.version, items: items.value.split('\n').map((item) => item.trim()).filter(Boolean),
-        dueOn: due.value || null, responsibleParty: responsible.value }, button);
-    });
-    panel.append(h('details', { class: 'disclosure' }, h('summary', {}, 'Request more information'), form));
   }
   if (applicant && !pending && !view.decision && ['draft', 'provided'].includes(view.state)) {
     const button = h('button', { type: 'button', class: 'button' }, 'File information for review');

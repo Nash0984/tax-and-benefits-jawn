@@ -135,9 +135,22 @@ CREATE TABLE IF NOT EXISTS program_case_information_requests (
   responsible_party TEXT NOT NULL DEFAULT 'applicant' CHECK(responsible_party IN ('applicant','staff')),
   status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','responded')),
   actor TEXT NOT NULL, requested_at TEXT NOT NULL,
-  response_json TEXT, responded_at TEXT
+  response_json TEXT, responded_at TEXT,
+  on_file_json TEXT CHECK(on_file_json IS NULL OR json_valid(on_file_json))
 );
 CREATE INDEX IF NOT EXISTS program_information_case ON program_case_information_requests(agency_id,case_id);
+CREATE TABLE IF NOT EXISTS program_case_fact_history (
+  sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  fact_name TEXT NOT NULL,
+  value_json TEXT NOT NULL CHECK(json_valid(value_json)),
+  source TEXT NOT NULL CHECK(source IN ('applicant','staff','case_evidence')),
+  evidence_id TEXT REFERENCES program_case_evidence(id),
+  recorded_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_case_fact_history_case
+  ON program_case_fact_history(agency_id,case_id,sequence);
 CREATE TABLE IF NOT EXISTS program_lifecycle_deadlines (
   id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL,
@@ -156,6 +169,52 @@ CREATE TABLE IF NOT EXISTS program_lifecycle_deadlines (
 );
 CREATE INDEX IF NOT EXISTS program_lifecycle_deadline_lookup
   ON program_lifecycle_deadlines(agency_id,package_id,event_type,effective_from,effective_to,revision);
+CREATE TABLE IF NOT EXISTS program_emergency_orders (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  issued_by TEXT NOT NULL,
+  issued_on TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  families_json TEXT NOT NULL CHECK(json_valid(families_json)),
+  jurisdiction_code TEXT,
+  kinds_json TEXT NOT NULL CHECK(json_valid(kinds_json)),
+  due_from TEXT NOT NULL,
+  due_through TEXT NOT NULL CHECK(due_through>=due_from),
+  new_due_on TEXT NOT NULL CHECK(new_due_on>due_through),
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  ended_at TEXT,
+  ended_by TEXT,
+  end_note TEXT
+);
+CREATE INDEX IF NOT EXISTS program_emergency_orders_agency ON program_emergency_orders(agency_id,ended_at,created_at);
+CREATE TABLE IF NOT EXISTS program_emergency_order_approvals (
+  order_id TEXT NOT NULL REFERENCES program_emergency_orders(id),
+  agency_id TEXT NOT NULL,
+  family_id TEXT NOT NULL,
+  reference TEXT NOT NULL,
+  approved_on TEXT NOT NULL,
+  source_url TEXT,
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY(order_id,family_id)
+);
+CREATE TABLE IF NOT EXISTS program_due_date_changes (
+  sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+  agency_id TEXT NOT NULL,
+  order_id TEXT NOT NULL REFERENCES program_emergency_orders(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  kind TEXT NOT NULL CHECK(kind IN ('renewal','change_report','information_request','review_request')),
+  subject_id TEXT NOT NULL,
+  previous_due_on TEXT NOT NULL,
+  new_due_on TEXT NOT NULL CHECK(new_due_on>previous_due_on),
+  changed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_due_date_changes_subject
+  ON program_due_date_changes(agency_id,kind,subject_id,sequence);
+CREATE INDEX IF NOT EXISTS program_due_date_changes_order ON program_due_date_changes(agency_id,order_id,kind);
 CREATE TABLE IF NOT EXISTS program_case_lifecycle_events (
   id TEXT PRIMARY KEY,
   case_id TEXT NOT NULL REFERENCES program_cases(id),

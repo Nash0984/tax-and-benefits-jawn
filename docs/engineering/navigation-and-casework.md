@@ -72,6 +72,33 @@ existing entry requirements, not broader account access.
   API remains compatible; the explicit applicant action is `/file`.
 - Information requests identify requested items, responsible party and optional
   due date. Deadlines are supplied under program policy, never inferred.
+- Staff see **Information already on file** before they can send a request, in
+  every program. `src/programs/informationOnFile.js` lists each household fact
+  with its value, source, date and status (verified, reported or not on file).
+  It reads this case only: using another program's records needs the agency's own
+  authorization. `program_case_fact_history` keeps who recorded each value and
+  when; values saved before that table existed show "Source not recorded".
+- Asking a household again for a verified fact needs a reason: incomplete,
+  inaccurate, inconsistent or outdated. Those are the words of
+  [7 CFR § 273.2(f)(8)(i)](https://www.ecfr.gov/current/title-7/section-273.2),
+  used for every program; the Medicaid limit on asking is
+  [42 CFR § 435.952(c)](https://www.ecfr.gov/current/title-42/section-435.952).
+  The request keeps a record, without amounts, of what was on file when it was sent.
+- **Emergency orders** (`/program-cases.html#emergency-orders`) records an order
+  once and moves due dates on open renewals, change reports, information requests
+  and dates to ask for a review. `src/programs/programEmergencyOrders.js` holds the
+  rules. A date never moves earlier; `program_due_date_changes` keeps each earlier
+  date with the order that moved it, and an approved notice is never rewritten.
+  Due dates given while an order is in force move too. Ending an order stops new
+  moves and leaves moved dates where they are.
+- A SNAP date waits until the federal approval is recorded, because only the Food
+  and Nutrition Service can waive a SNAP rule
+  ([7 CFR § 272.3(c)](https://www.ecfr.gov/current/title-7/section-272.3)). A
+  Medicaid review date more than 90 days after the notice waits too
+  ([42 CFR § 431.221(d)](https://www.ecfr.gov/current/title-42/section-431.221)).
+- An emergency order does not set an earliest filing date for backdated claims.
+  No program case here uses a claim filing date, and the unemployment rules in the
+  library have no case checks. Add it with the first program that needs it.
 - Saving facts does not silently answer a request. An explicit response remains
   recorded separately and requires a fresh evaluation before determination.
 - Requests are not denials. Existing request-shaped decisions are retained as

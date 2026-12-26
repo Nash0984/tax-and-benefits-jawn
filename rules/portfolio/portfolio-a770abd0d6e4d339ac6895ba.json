@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a770abd0d6e4d339ac6895ba",
+  "programCode": "ccdf_dc",
+  "jurisdictionCode": "dc",
+  "rules": [
+    {
+      "id": "fr_dc_ccdf_400fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "dc",
+      "programCode": "ccdf_dc",
+      "ruleName": "District of Columbia child care subsidy income limit to first qualify: 300% of the federal poverty level",
+      "description": "The limit is 300% of the federal poverty level. It applies from October 25, 2024.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 300 federalPovertyLevel)))",
+      "statutoryCitation": "OSSE, Child Care Subsidy Sliding Fee Scale (October 25, 2024)",
+      "effectiveDate": "2024-10-25",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. A family already in the program stays eligible up to 85% of state median income."
+      },
+      "key": "250bc1250a70478bcf913a42",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/DC/child-care-assistance-ccdf/fr-dc-ccdf-400fpl.json",
+        "sha256": "fe6c0bff9a3499b9255d2a2168cc33b4ef5528fabf20142918ee07da539accc1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
