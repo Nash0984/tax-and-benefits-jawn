@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-standards.or",
   "title": "Medicaid and CHIP MAGI income standards, Oregon (percent of the poverty guideline)",
-  "statement": "The income standards Oregon uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 185%; medicaid children 1 to 5 133%; medicaid children 6 to 18 133%; chip children 300%; medicaid pregnant women 185%; chip pregnant women not covered; medicaid parents and caretaker relatives 33%; medicaid adult group 133%.",
+  "statement": "The income standards Oregon uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 185%; medicaid children 1 to 5 133%; medicaid children 6 to 18 133%; chip children 300%; medicaid pregnant women 185%; chip pregnant women not covered; medicaid parents and caretaker relatives 33%; medicaid adult group 133%. From January 1, 2024 children under 19 are in Medicaid up to 300% and Oregon has no separate CHIP for children.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "OR",
@@ -13,7 +13,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-12-01",
+        "to": "2023-12-31"
       },
       "status": "active",
       "value": {
@@ -56,6 +57,114 @@
         }
       },
       "notes": "Groups: infants and children under 19, 42 CFR 435.118; pregnant women, 435.116; parents and other caretaker relatives, 435.110; the adult group, 435.119; separate CHIP, 42 CFR 457.310 and 457.320. A null value means CMS lists no coverage for the group (N/A or No). CMS has published no newer table as of 2026-12-12 (page read that day), so changes a jurisdiction made after December 1, 2023 are not reflected. The MAGI income test (medicaid.magi-income-at-or-under-standard) adds the 5 percentage point disregard. The older text record drive.fact-register.medicaid-and-chip-income-eligibility-levels-children-and-pregnant-wome.or holds the same row as text. Footnote 4: These data show Medicaid state plan coverage of the eligibility group for parents and other caretaker relatives. In expansion states, parents and caretaker relatives with incomes above the standard shown here may be eligible for coverage in the adult group. Some states use dollar amounts based on household size instead of percentages of the FPL as the income standard for parent and caretaker relatives. For those states, CMS converted the amount to percentages of the FPL. CMS uses the highest percentage to show the eligibility level for the group. States that use dollar amounts to make determinations are indicated by ($)."
+    },
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2024-01-01",
+        "medicaid_infants_under_1": 300,
+        "medicaid_children_1_to_5": 300,
+        "medicaid_children_6_to_18": 300,
+        "chip_children": null,
+        "medicaid_pregnant_women": 185,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 33,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Oregon State Plan Amendment OR-24-0006, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/OR-24-0006.pdf",
+          "quote": "in which the state proposed to transition its separate state Children's Health Insurance Program (S-CHIP) to a Medicaid Expansion program (M-CHIP). We approve Oregon State Plan Amendment (SPA) OR-24-0006 with an effective date of January 01, 2024.",
+          "quote_sha256": "e849ec33dd6b5e659cfb37613b040410cd1264091170b1b52bb6d2a72a36eebe",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon CHIP State Plan Amendments OR-24-0141 and OR-24-0140, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-24-0141andOR-24-0140.pdf",
+          "quote": "The only individuals remaining in the separate CHIP are those covered under the from-conception-to- end-of-pregnancy (FCEP) option.",
+          "quote_sha256": "0b60224ac98e197ad6e0c49c24782c8bae89d12e88867925d64cc4e003640122",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon CHIP State Plan Amendments OR-24-0141 and OR-24-0140, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-24-0141andOR-24-0140.pdf",
+          "quote": "Children ages 0 to 19 with family income up to 300% of the Federal Poverty Level.",
+          "quote_sha256": "7b71f1aeea3c999daf2786971e4acc8d58a36bfc5b9acf95a5efe793cb1b4535",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Oregon",
+          "quote": "The following table provides eligibility levels in each state for key coverage groups that use Modified Adjusted Gross Income (MAGI), as of December 1, 2023. ... All income standards are expressed as a percentage of the federal poverty level (FPL). |State |Children Medicaid Ages 0-1 ¹ |Children Medicaid Ages 1-5 ¹ |Children Medicaid Ages 6-18 ¹ |Children Separate CHIP ² |Pregnant Women Medicaid |Pregnant Women CHIP ³ |Adults (Medicaid) Parent/ Caretaker ⁴ |Adults (Medicaid) Expansion to Adults | |Oregon |185% |133% |133% |300% |185% |N/A |33%($) |133% |",
+          "quote_sha256": "97e2f040cea266ae9c2fb36015b6273c94d0a18137919df4e24db91fde38c938",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "CMS's table is as of December 1, 2023. Oregon then moved its children from separate CHIP into Medicaid from January 1, 2024, in amendments that CMS approved on December 5, 2025."
+      },
+      "notes": "Children under 19 are in Medicaid up to 300 percent from January 1, 2024, before the 5 point disregard. Above 133 percent (185 under age 1) the child must be uninsured. Oregon's own rule, OAR 410-200-0315, still calls that part MAGI CHIP and prints 300 and 305 percent. Only coverage from conception to the end of pregnancy stays in separate CHIP. Groups: infants and children under 19, 42 CFR 435.118; pregnant women, 435.116; parents and other caretaker relatives, 435.110; the adult group, 435.119; separate CHIP, 42 CFR 457.310 and 457.320. A null value means CMS lists no coverage for the group (N/A or No). CMS has published no newer table as of 2026-12-12 (page read that day), so changes a jurisdiction made after December 1, 2023 are not reflected. The MAGI income test (medicaid.magi-income-at-or-under-standard) adds the 5 percentage point disregard. The older text record drive.fact-register.medicaid-and-chip-income-eligibility-levels-children-and-pregnant-wome.or holds the same row as text. Footnote 4: These data show Medicaid state plan coverage of the eligibility group for parents and other caretaker relatives. In expansion states, parents and caretaker relatives with incomes above the standard shown here may be eligible for coverage in the adult group. Some states use dollar amounts based on household size instead of percentages of the FPL as the income standard for parent and caretaker relatives. For those states, CMS converted the amount to percentages of the FPL. CMS uses the highest percentage to show the eligibility level for the group. States that use dollar amounts to make determinations are indicated by ($)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oregon on 2023-12-15",
+      "on": "2023-12-15",
+      "facts": {},
+      "expect": {
+        "as_of": "2023-12-01",
+        "medicaid_infants_under_1": 185,
+        "medicaid_children_1_to_5": 133,
+        "medicaid_children_6_to_18": 133,
+        "chip_children": 300,
+        "medicaid_pregnant_women": 185,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 33,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": true
+      }
+    },
+    {
+      "name": "Oregon on 2026-12-26",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "as_of": "2024-01-01",
+        "medicaid_infants_under_1": 300,
+        "medicaid_children_1_to_5": 300,
+        "medicaid_children_6_to_18": 300,
+        "chip_children": null,
+        "medicaid_pregnant_women": 185,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 33,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": true
+      }
     }
   ],
   "origin": [

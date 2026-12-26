@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1a83027af340bdadb2ece745",
+  "programCode": "CHI_UBR",
+  "jurisdictionCode": "chi",
+  "rules": [
+    {
+      "id": "fr_chi_ubr_income_400fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_UBR",
+      "ruleName": "Chicago Utility Billing Relief income limit: 60% of state median income",
+      "description": "The limit is 60% of state median income. It applies from October 1, 2025 through September 30, 2026. This program uses the Illinois LIHEAP income limit, based on gross income in the last 30 days.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 stateMedianIncome)))",
+      "statutoryCitation": "Municipal Code of Chicago 11-12-545(d)(1); Illinois DCEO, LIHEAP income guidelines",
+      "effectiveDate": "2025-10-01",
+      "effectiveThrough": "2026-09-30",
+      "limitNotes": {
+        "application": "This program uses the Illinois LIHEAP income limit, based on gross income in the last 30 days."
+      },
+      "key": "8518c64df555b805763116f9",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/CHI/chicago-utility-billing-relief/fr-chi-ubr-income-400fpl.json",
+        "sha256": "0c9deac5c039a4a7b4d624cf6b4e1e8f1d1d0a713f1a4bcc10767893ca5b8c76"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

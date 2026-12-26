@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5b8824569516645991203d9e",
+  "programCode": "ccdf_il",
+  "jurisdictionCode": "il",
+  "rules": [
+    {
+      "id": "fr_il_ccdf_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "il",
+      "programCode": "ccdf_il",
+      "ruleName": "Illinois child care assistance income limit to first qualify: 225% of the federal poverty level",
+      "description": "The limit is 225% of the federal poverty level. It applies from July 1, 2022.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 225 federalPovertyLevel)))",
+      "statutoryCitation": "Illinois DHS, CCAP Policy Manual 01.02.01 (July 1, 2026)",
+      "effectiveDate": "2022-07-01",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. At renewal the limit is 275% of the poverty level. A family between that and 85% of state median income gets 3 more months."
+      },
+      "key": "00ef5e126a593ba1ae674f4e",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/IL/child-care-assistance-ccdf/fr-il-ccdf-185fpl.json",
+        "sha256": "d5bda2e1236779410b0399134073c012e46f312da48eba9b504247665f64434e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

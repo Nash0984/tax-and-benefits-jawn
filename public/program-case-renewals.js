@@ -3,6 +3,8 @@ import { residentFactLabel } from './residentFactWords.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
 import { packagePeriodLabel } from './program-package-period.js';
+import { onFileReminder } from './information-on-file.js';
+import { dueDateMoves } from './emergency-orders.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value
@@ -51,12 +53,13 @@ function statusPill(status) {
   return h('span', { class: 'pc-pill' }, pretty(status));
 }
 
-function deadlinePanel(deadline, label = 'Configured due date') {
+function deadlinePanel({ deadline, dueOn, dueDateChanges = [] }, label = 'Configured due date') {
   if (!deadline) return h('p', { class: 'message message-warning' },
     'No due date is configured for this program and event. Staff should confirm the applicable deadline from an approved source; none is inferred.');
-  const overdue = deadline.dueOn < new Date().toISOString().slice(0, 10);
+  const overdue = dueOn < new Date().toISOString().slice(0, 10);
   return h('div', { class: 'pc-deadline-source' },
-    h('strong', {}, `${label}: ${dateLabel(deadline.dueOn)}`),
+    h('strong', {}, `${label}: ${dateLabel(dueOn)}`),
+    dueDateMoves(dueDateChanges),
     overdue ? h('p', { class: 'message message-warning' }, 'This configured date has passed. Confirm the current program instructions with staff; this app does not infer an extension or benefit outcome.') : null,
     h('p', {}, `${deadline.citation} · Source revision ${deadline.revision}`),
     h('p', {}, deadline.sourceExcerpt),
@@ -230,6 +233,7 @@ function staffActions(report, context) {
       : null;
     const submit = h('button', { type: 'submit', class: 'button button-secondary' }, label);
     const form = h('form', { class: 'pc-form' },
+      instructions ? onFileReminder(context.view) : null,
       field(noteId, noteText, note),
       instructions ? h('div', { class: 'field' },
         h('label', { for: instructionsId }, 'Instructions the resident will see (required)'),
@@ -278,7 +282,7 @@ function correctionPanel(report, applicant) {
       : h('p', {}, applicant ? 'Staff returned this report without specific instructions. Contact the staff member who gave you access if you are unsure what to change.'
         : 'This report was returned without instructions the resident can see.'),
     applicant ? h('p', {}, `Update your ${kind} and send it back. Staff will review what you send.`) : null,
-    applicant && report.deadline ? deadlinePanel(report.deadline, `Recorded ${kind} due date`) : null,
+    applicant && report.deadline ? deadlinePanel(report, `Recorded ${kind} due date`) : null,
     applicant ? h('a', { class: 'button button-secondary', href: `#renewal-draft-${report.id}` },
       `Open your ${kind} draft`) : null);
 }
@@ -293,7 +297,7 @@ function reportCard(view, report, applicant, context) {
     renderExParteSummary(report, applicant),
     report.status === 'needs_information' ? correctionPanel(report, applicant) : null,
     h('p', { class: 'pc-muted' }, `Report version ${report.version} · Updated ${dateTime(report.updatedAt)}`),
-    applicant && report.status === 'needs_information' ? null : deadlinePanel(report.deadline),
+    applicant && report.status === 'needs_information' ? null : deadlinePanel(report),
     report.effectiveOn ? h('p', {}, `Effective date reported: ${dateLabel(report.effectiveOn)}`) : null,
     report.changeCategory ? h('p', {}, `Change type: ${pretty(report.changeCategory)}`) : null,
     report.summary ? h('p', {}, report.summary) : null,
@@ -327,6 +331,7 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
   const caseId = view.id;
   const context = {
     caseId,
+    view,
     async perform(button, task) {
       if (!button || button.disabled) return;
       const eventId = button.closest('[data-lifecycle-event]')?.dataset.lifecycleEvent;
@@ -495,6 +500,8 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
         h('span', { class: 'pc-lifecycle-queue-meta' }, `Person ${item.case.personId} · Program package ${item.case.packageId}`),
         h('span', { class: 'pc-lifecycle-queue-meta' }, `Case ${item.case.id} · Agency ${item.agencyId}`),
         h('span', { class: 'pc-lifecycle-queue-meta' }, dueText),
+        item.dueDateChanges?.length ? h('span', { class: 'pc-lifecycle-queue-meta' },
+          `Moved from ${dateLabel(item.dueDateChanges.at(-1).previousDueOn)} by ${item.dueDateChanges.at(-1).order.title}`) : null,
         item.deadline ? h('span', { class: 'pc-lifecycle-queue-meta' },
           `Source: ${item.deadline.citation} · Revision ${item.deadline.revision}`) : null);
         button.addEventListener('click', () => openCase(item.case.id, item.id));

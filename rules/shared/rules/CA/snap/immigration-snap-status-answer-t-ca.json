@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.snap.status-answer-t.ca",
+  "title": "California: SNAP answer for 1 immigration status",
+  "description": "California answer in SNAP for the statuses t. Any other status takes the federal answer.",
+  "statement": "A person with a T visa, or one who has filed or plans to file for one, can get food benefits paid by California (CFAP) until the federal government certifies them as a trafficking survivor. A certified survivor cannot get CFAP, and lost CalFresh under H.R. 1. Answer: Survivors without a federal certification, through CFAP. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: t (Trafficking survivor (T visa or HHS letter)). Any other status takes the answer of immigration.snap.status-answer.",
+  "program": "snap",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.snap.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Noncitizens who intend to file for a T visa, have filed for a T visa, or have a T visa and have not received ORR or Office of Trafficking in Persons (OTIP) certification may be eligible for CFAP through TCVAP if they meet all other eligibility criteria.",
+                "quote_sha256": "ff08d009a8975b3b3fad3a287b2370958d46798e44b22a3dd6f36e0870239423",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "explains",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "In accordance with WIC section 18945(d), a federally certified trafficking survivor is not eligible for CFAP.",
+                "quote_sha256": "899c44dea17a1ba3d2d57ddb006881ca702bce0da4039c0e1af912843fa7fccc",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.snap.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+          "quote": "Noncitizens who intend to file for a T visa, have filed for a T visa, or have a T visa and have not received ORR or Office of Trafficking in Persons (OTIP) certification may be eligible for CFAP through TCVAP if they meet all other eligibility criteria.",
+          "quote_sha256": "ff08d009a8975b3b3fad3a287b2370958d46798e44b22a3dd6f36e0870239423",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+          "role": "explains",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+          "quote": "In accordance with WIC section 18945(d), a federally certified trafficking survivor is not eligible for CFAP.",
+          "quote_sha256": "899c44dea17a1ba3d2d57ddb006881ca702bce0da4039c0e1af912843fa7fccc",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The same letter was already quoted for U visa holders, and it answers for both.",
+      "title": "California: SNAP answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Trafficking survivor (T visa or HHS letter) in California: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/snap/immigration-snap-status-answer-t-ca.json"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { primaryColorProblem } from './agencyColorContrast.js';
 import { api, h } from './shared.js';
 
 const MODES = [
@@ -190,6 +191,13 @@ export function mountAgencyBrandingEditor(root) {
       root.querySelector('#ab-agency-name')?.focus();
       return;
     }
+    const colorProblem = primaryColorProblem(clean.primaryColor);
+    if (colorProblem) {
+      notice = { kind: 'error', title: 'Choose a darker primary color', message: colorProblem };
+      render();
+      root.querySelector('#ab-primary-color')?.focus();
+      return;
+    }
     busy = true;
     render();
     try {
@@ -352,7 +360,7 @@ export function mountAgencyBrandingEditor(root) {
         field('Agency display name', nameInput, 'Shown as the organization responsible for this service.', 'ab-agency-error'),
         field('Product name', productInput, 'Optional name for the agency service or program.', 'ab-product-error')));
 
-    const primary = colorField('Primary color', 'ab-primary-color', settings.primaryColor, 'Used for the public header and primary actions.', 'primaryColor');
+    const primary = colorField('Primary color', 'ab-primary-color', settings.primaryColor, 'Used for the public header, links and primary actions. It must be dark enough to read on every page.', 'primaryColor', primaryColorProblem(settings.primaryColor));
     const accent = colorField('Accent color', 'ab-accent-color', settings.accentColor, 'Used for small identity details and emphasis.', 'accentColor');
     const colorCard = h('section', { class: 'ab-card' },
       sectionHeading('Agency colors', 'Use a recognizable palette with strong contrast for readable public pages.'),
@@ -395,7 +403,7 @@ export function mountAgencyBrandingEditor(root) {
       h('div', { class: 'ab-layout' }, formColumn, sideColumn)));
   }
 
-  function colorField(label, id, value, help, key) {
+  function colorField(label, id, value, help, key, problem = null) {
     const colorPicker = h('input', {
       id: `${id}-picker`, class: 'ab-color-swatch', type: 'color', value,
       'aria-label': `${label} picker`, disabled: busy,
@@ -404,6 +412,7 @@ export function mountAgencyBrandingEditor(root) {
     const text = h('input', {
       id, type: 'text', maxlength: '7', inputmode: 'text', autocomplete: 'off', spellcheck: 'false',
       value, pattern: '#[0-9a-fA-F]{6}', 'aria-label': `${label} hexadecimal value`, disabled: busy,
+      'aria-describedby': problem ? `${id}-hint ${id}-problem` : `${id}-hint`, 'aria-invalid': problem ? 'true' : undefined,
       oninput: (event) => {
         const candidate = event.currentTarget.value.trim();
         const valid = /^#[\da-f]{6}$/i.test(candidate);
@@ -416,13 +425,14 @@ export function mountAgencyBrandingEditor(root) {
       onblur: (event) => {
         const normalized = cleanColor(event.currentTarget.value, settings[key]);
         event.currentTarget.value = normalized;
-        event.currentTarget.setAttribute('aria-invalid', 'false');
+        event.currentTarget.setAttribute('aria-invalid', String(Boolean(problem)));
       },
     });
     return h('div', { class: 'ab-field' },
       h('label', { for: id }, label),
       h('div', { class: 'ab-color-controls' }, colorPicker, text),
-      h('span', { class: 'ab-hint' }, help));
+      h('span', { class: 'ab-hint', id: `${id}-hint` }, help),
+      problem ? h('span', { class: 'ab-field-error', id: `${id}-problem` }, problem) : null);
   }
 
   function makeLogoCard() {

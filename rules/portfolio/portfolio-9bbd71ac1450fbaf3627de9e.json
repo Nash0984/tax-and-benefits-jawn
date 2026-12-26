@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-9bbd71ac1450fbaf3627de9e",
+  "programCode": "ccdf_pa",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_ccdf_235fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "ccdf_pa",
+      "ruleName": "Pennsylvania Child Care Works income limit to first qualify: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from July 1, 2005.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code 3042.31(a) and (c)",
+      "effectiveDate": "2005-07-01",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. At renewal the limit is 235% of the poverty level or 85% of state median income, whichever is less."
+      },
+      "key": "22ec79358ba044a7b87fd423",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PA/child-care-assistance-ccdf/fr-pa-ccdf-235fpl.json",
+        "sha256": "3997f4d14003a1fc54062c0dc6000eb058f6e1cef53c58fd5c589fe5f7e2cab0"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

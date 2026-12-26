@@ -1,0 +1,171 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-ltr-am.dc",
+  "title": "District of Columbia: Medicaid answer for 2 immigration statuses",
+  "description": "District of Columbia answer in Medicaid for the statuses ltr, am. Any other status takes the federal answer.",
+  "statement": "Lawful temporary residents and Amerasians without a green card can get the DC Health Care Alliance, which DC pays for residents who cannot get Medicaid. Children under 21 and pregnant people who live here lawfully stay on Medicaid itself. Answer: Yes, through the DC Health Care Alliance. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: ltr (Lawful temporary resident (1986 legalization)); am (Amerasian). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "District of Columbia Department of Health Care Finance",
+  "jurisdiction": "DC",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9a5848b688a54d44c682f5d781cdee236500c3cdc6e429c7f37dbed6313d2142",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Children (under age 21) and pregnant individuals who are lawfully residing in the U.S. will remain eligible for Medicaid.",
+                "quote_sha256": "811181f07016de5e8975492f03aacee4afe83d58480bfdf53fd45106a8e61530",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9a5848b688a54d44c682f5d781cdee236500c3cdc6e429c7f37dbed6313d2142",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Children (under age 21) and pregnant individuals who are lawfully residing in the U.S. will remain eligible for Medicaid.",
+                "quote_sha256": "811181f07016de5e8975492f03aacee4afe83d58480bfdf53fd45106a8e61530",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Refugees, Amerasian Immigrants and Asylees (if they do not yet have a Green Card).",
+                "quote_sha256": "b7a1451041374dd5befddc089ec2a19dc844ec3b453db0d6c795931b13e90238",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCF Alliance page",
+          "role": "sets",
+          "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+          "quote": "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+          "quote_sha256": "9a5848b688a54d44c682f5d781cdee236500c3cdc6e429c7f37dbed6313d2142",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCF adult noncitizen eligibility page",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+          "quote": "Children (under age 21) and pregnant individuals who are lawfully residing in the U.S. will remain eligible for Medicaid.",
+          "quote_sha256": "811181f07016de5e8975492f03aacee4afe83d58480bfdf53fd45106a8e61530",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCF adult noncitizen eligibility page",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+          "quote": "Refugees, Amerasian Immigrants and Asylees (if they do not yet have a Green Card).",
+          "quote_sha256": "b7a1451041374dd5befddc089ec2a19dc844ec3b453db0d6c795931b13e90238",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The Alliance has no status test of its own; it takes residents whom Medicaid does not. Its income limit is lower than the one for some Medicaid groups, and adults can apply through September 30, 2027.",
+      "title": "District of Columbia: Medicaid answer for 2 immigration statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Lawful temporary resident (1986 legalization) in District of Columbia: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian in District of Columbia: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/medicaid/immigration-mcd-status-answer-ltr-am-dc.json"
+    }
+  ]
+}

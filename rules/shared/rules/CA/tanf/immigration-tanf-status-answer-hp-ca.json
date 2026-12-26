@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-hp.ca",
+  "title": "California: TANF answer for 1 immigration status",
+  "description": "California answer in TANF for the statuses hp. Any other status takes the federal answer.",
+  "statement": "Afghan and Ukrainian humanitarian parolees meet the CalWORKs noncitizen rule from the start, as every parolee does. California pays where federal money does not. Answer: Yes, CalWORKs, paid by California where federal money does not. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: hp (Afghan or Ukrainian humanitarian parolee). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+                "quote": "individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+                "quote_sha256": "651ddac3c84ec167fe2c38dffe0778c462c6d8cbac0997fbd9b12abd17c567cb",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+          "quote": "individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+          "quote_sha256": "651ddac3c84ec167fe2c38dffe0778c462c6d8cbac0997fbd9b12abd17c567cb",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The parole letter covers every person paroled under section 212(d)(5), and the earlier California record named only parolees for a year or more.",
+      "title": "California: TANF answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee in California: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/tanf/immigration-tanf-status-answer-hp-ca.json"
+    }
+  ]
+}
