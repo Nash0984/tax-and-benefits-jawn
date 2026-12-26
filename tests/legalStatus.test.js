@@ -1,0 +1,113 @@
+// Where a rule stands: final, proposed, challenged in court or stopped by a court. A lawsuit is only a label. An order
+// that covers everyone stops an answer from its own date, and staff decide.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { legalStatusFault, legalStatusOn } from '../src/rules/shared/legalStatus.js';
+import { createSharedRuleRelease, installedSharedRules, parseJurisdictionTree } from '../src/rules/shared/index.js';
+import { courtOrderGaps, ruleLegalStatuses } from '../src/programs/ruleLegalStatus.js';
+
+const step = (state, on, extra = {}) => ({ state, on, citation: `Citation for ${state}`, url: `https://agency.example.gov/${state}`, ...extra });
+const status = (...steps) => ({ checked_on: '2026-12-26', steps });
+const version = (steps) => ({
+  effective: { from: '2020-01-01' }, status: 'active', value: 100,
+  legal_basis: [{ citation: 'Rule 1', role: 'sets', url: 'https://agency.example.gov/rule', quote: 'One hundred.' }],
+  evidence: { verified_by: 'A reviewer', verified_at: '2026-12-01' }, change: { by: 'x', at: '2026-12-01', reason: 'First version.' },
+  ...(steps ? { legal_status: status(...steps) } : {}),
+});
+const tree = parseJurisdictionTree(JSON.stringify({ jurisdictions: [
+  { id: 'US', name: 'United States', type: 'federal', parents: [] }, { id: 'CO', name: 'Colorado', type: 'state', parents: ['US'] },
+] }));
+const release = (steps, id = 'test.limit') => createSharedRuleRelease([{ record: {
+  format: 'rule-record/1', id, title: 'Limit', statement: 'A limit.', program: 'housing', jurisdiction: 'US', kind: 'parameter',
+  unit: 'cents', period: 'month', versions: [version(steps)],
+}, source: { repository: 'a/b', revision: 'r', path: 'rules/US/housing/limit.json', sha256: '0'.repeat(64) } }], { revision: 'r' }, tree);
+const scope = (on) => ({ program: 'housing', jurisdiction: 'CO', on });
+
+const HISTORY = [step('proposed', '2026-02-01'), step('final', '2026-11-12'), step('challenged', '2026-11-20'),
+  step('stopped', '2026-12-11', { covers: 'everyone' })];
+
+test('the status on a day is the last step on or before it', () => {
+  const at = (day) => legalStatusOn(version(HISTORY), day);
+  assert.equal(at('2026-01-31').state, 'not_recorded');
+  assert.equal(at('2026-02-01').state, 'proposed');
+  assert.equal(at('2026-11-12').state, 'final');
+  assert.equal(at('2026-12-10').state, 'challenged');
+  assert.deepEqual(at('2026-12-11'), {
+    state: 'stopped', label: 'Stopped by a court', since: '2026-12-11', checkedOn: '2026-12-26',
+    source: { citation: 'Citation for stopped', url: 'https://agency.example.gov/stopped' }, covers: 'everyone', stopsAnswer: true,
+  });
+});
+
+test('a rule with no recorded status says so and still answers', () => {
+  const answer = release().resolve('test.limit', scope('2026-12-26'), '2026-12-26');
+  assert.equal(answer.version.value, 100);
+  assert.deepEqual(answer.legalStatus, { state: 'not_recorded', label: 'Legal status not recorded yet' });
+});
+
+test('a lawsuit changes the label and never the answer', () => {
+  const answer = release(HISTORY.slice(0, 3)).resolve('test.limit', scope('2026-12-26'), '2026-12-26');
+  assert.equal(answer.version.value, 100);
+  assert.equal(answer.legalStatus.state, 'challenged');
+});
+
+test('an order that covers everyone stops the answer from its date, and staff review it', () => {
+  const rules = release(HISTORY);
+  assert.equal(rules.resolve('test.limit', scope('2026-12-10'), '2026-12-26').version.value, 100);
+  assert.throws(() => rules.resolve('test.limit', scope('2026-12-11'), '2026-12-26'), (error) => {
+    assert.equal(error.code, 'rule_stopped_by_court');
+    assert.equal(error.details.staffReviewRequired, true);
+    assert.equal(error.details.legalStatus.since, '2026-12-11');
+    return true;
+  });
+});
+
+test('an order that covers some people keeps the answer, and a lifted order brings it back', () => {
+  const some = step('stopped', '2026-12-11', { covers: 'some', note: 'The order covers members of the plaintiff group.' });
+  const answer = release([step('final', '2026-11-12'), some]).resolve('test.limit', scope('2026-12-26'), '2026-12-26');
+  assert.equal(answer.version.value, 100);
+  assert.equal(answer.legalStatus.label, 'Stopped by a court for some people');
+  const lifted = release([...HISTORY, step('final', '2026-12-20')]);
+  assert.equal(lifted.resolve('test.limit', scope('2026-12-26'), '2026-12-26').version.value, 100);
+});
+
+test('a status that is not well formed stops the release from loading', () => {
+  const faults = [
+    { checked_on: '2026-12-26', steps: [] },
+    { checked_on: 'yesterday', steps: [step('final', '2026-01-01')] },
+    status(step('unclear', '2026-01-01')),
+    status({ ...step('final', '2026-01-01'), url: 'http://agency.example.gov' }),
+    status(step('final', '2026-02-01'), step('challenged', '2026-01-01')),
+    status(step('stopped', '2026-01-01')),
+    status(step('stopped', '2026-01-01', { covers: 'some' })),
+    status(step('final', '2026-01-01', { covers: 'everyone' })),
+  ];
+  for (const fault of faults) assert.ok(legalStatusFault({ legal_status: fault }), JSON.stringify(fault));
+  assert.equal(legalStatusFault({}), null);
+  assert.equal(legalStatusFault(version(HISTORY)), null);
+  assert.throws(() => release([step('stopped', '2026-01-01')]), { code: 'release_integrity' });
+});
+
+const pkg = { jurisdictionCode: 'CO', rules: [{ id: 'test_limit', ruleName: 'Income limit' }] };
+
+test('a case check carries the status of the library rule it was copied from, by today’s date', () => {
+  const rules = release(HISTORY, 'test-limit');
+  const statuses = ruleLegalStatuses(pkg, { on: '2026-12-01', asOf: '2026-12-26' }, rules);
+  assert.equal(statuses.test_limit.state, 'stopped');
+  assert.equal(statuses.test_limit.stopsAnswer, undefined, 'the order came after the day this case is for');
+  assert.deepEqual(courtOrderGaps(pkg, { on: '2026-12-01', asOf: '2026-12-26' }, rules), []);
+  const [gap, ...others] = courtOrderGaps(pkg, { on: '2026-12-15', asOf: '2026-12-26' }, rules);
+  assert.equal(others.length, 0);
+  assert.match(gap.criterion, /A court stopped this check: Income limit/);
+  assert.match(gap.detail, /Do not use the result/);
+});
+
+test('every case check finds its library rule, so none can miss a recorded status', async () => {
+  const { loadPortfolioCatalog } = await import('../src/rules/portfolioCatalog.js');
+  const library = new Set(installedSharedRules().list({ limit: 100_000 }).records
+    .map(({ jurisdiction, id }) => `${jurisdiction}|${id}`.toLowerCase().replaceAll('_', '-')));
+  for (const item of loadPortfolioCatalog().list().filter(({ current, usesVerifiedReferences }) => current && !usesVerifiedReferences)) {
+    for (const rule of item.rules) {
+      assert.ok([item.jurisdictionCode, 'US'].some((place) => library.has(`${place}|${rule.id}`.toLowerCase().replaceAll('_', '-'))), rule.id);
+    }
+  }
+});

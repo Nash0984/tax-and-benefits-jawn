@@ -2,10 +2,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { validRuleDate } from './dates.js';
 import { ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
+import { legalStatusOn } from './legalStatus.js';
 import { changedEntries, plainFigure, plainReason, plainRuleTitle } from './ruleChangeWords.js';
 
 export const RULE_CHANGES_FORMAT = 'rule-changes/1';
-export const RULE_CHANGE_KINDS = ['figure', 'test', 'new', 'ended'];
+export const RULE_CHANGE_KINDS = ['status', 'figure', 'test', 'new', 'ended'];
 const MAX_ENTRIES = 4;
 
 const recordKey = (record) => [record.program, record.jurisdiction, record.id].map(ruleCode).join('\n');
@@ -55,6 +56,23 @@ function describe(before, after, record) {
 }
 
 /**
+ * A new proposal, lawsuit or court order. The first time that a rule is recorded as final is not news, because it was
+ * final before anyone wrote that down.
+ */
+function legalStatusChange(was, now, on) {
+  const version = versionOn(now, on) ?? now?.versions.at(-1);
+  const after = legalStatusOn(version, on);
+  const before = legalStatusOn(versionOn(was, on) ?? was?.versions.at(-1), on);
+  if (after.state === 'not_recorded' || after.state === before.state && after.since === before.since
+    || after.state === 'final' && before.state === 'not_recorded') return null;
+  return {
+    kind: 'status', program: now.program, jurisdiction: now.jurisdiction, title: plainRuleTitle(now.title, now.jurisdiction),
+    before: before.state === 'not_recorded' ? null : before.label, after: after.label, starts: after.since, ends: null,
+    why: after.note ?? null, source: after.source, rules: [now.id],
+  };
+}
+
+/**
  * Compares two lists of rule records and returns each rule whose answer differs on the day the newer one was loaded, or
  * on a later day when a dated version starts or ends. `loadedOn` is the day this app began to use the newer rules.
  */
@@ -70,6 +88,8 @@ export function compareRuleRecords(older, newer, loadedOn) {
     const versions = [was, now].flatMap((item) => item?.versions ?? []).filter((version) => version.status === 'active');
     const later = versions.flatMap(({ effective }) => [effective?.from, validRuleDate(effective?.to) ? shiftDay(effective.to, 1) : null])
       .filter((day) => day > loadedOn);
+    const statusChange = legalStatusChange(was, now, loadedOn);
+    if (statusChange) merged.set(`status\n${key}`, statusChange);
     let previous = null;
     let listed = false;
     for (const on of [loadedOn, ...new Set(later.sort())]) {

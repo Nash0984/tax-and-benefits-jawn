@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installedSharedRules } from './release.js';
 import { validRuleDate } from './dates.js';
-import { RULE_CHANGE_KINDS, RULE_CHANGES_FORMAT } from './ruleChanges.js';
+import { easternDay, RULE_CHANGE_KINDS, RULE_CHANGES_FORMAT } from './ruleChanges.js';
 import { programDisplayName } from './ruleChangeWords.js';
 
 export const RULE_CHANGES_DIRECTORY = fileURLToPath(new URL('../../../rules/rule-changes/', import.meta.url));
@@ -30,7 +30,7 @@ const installedHistory = () => { installed ??= loadRuleChangeHistory(); return i
  * those above it, because federal changes apply there too.
  */
 export function listRuleChanges({ jurisdiction = '', program = '', kind = '', offset = 0, limit = 25 } = {}, {
-  history = installedHistory(), release = installedSharedRules(),
+  history = installedHistory(), release = installedSharedRules(), today = easternDay(new Date()),
 } = {}) {
   const applies = (id) => !jurisdiction || release.isJurisdictionWithin(id, jurisdiction) || release.isJurisdictionWithin(jurisdiction, id);
   const inPlace = history.flatMap((list) => list.changes.filter((change) => applies(change.jurisdiction))
@@ -62,6 +62,8 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
     total: matching.length, offset, limit,
     changes: matching.slice(offset, offset + limit).map((change) => ({
       ...change, program: programDisplayName(change.program), jurisdiction: { id: change.jurisdiction, name: name(change.jurisdiction) },
+      // Where the rule stands today, which can be later news than the change itself.
+      legalStatus: release.legalStatus(change.rules[0], change.jurisdiction, { on: change.starts && change.starts > today ? change.starts : today, asOf: today }),
     })),
   };
 }

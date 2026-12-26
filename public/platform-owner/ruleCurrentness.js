@@ -1,4 +1,5 @@
 import { api, h } from '/shared.js';
+import { legalStatusMark } from '/legal-status.js';
 import { labelledField, text } from './ui.js';
 
 const STATUS_LABELS = {
@@ -88,6 +89,7 @@ function ruleVersion(row) {
         isProgramReference ? null : metadata('Rule agency label', text(row.agency, 'Not recorded')),
         isProgramReference ? null : metadata('Rule source file', h('code', {}, text(row.source?.path, 'Not recorded'))),
         isProgramReference ? null : metadata('Rule release revision', h('code', {}, text(row.source?.revision, 'Not recorded')))),
+      isProgramReference ? null : legalStatusMark(row.legalStatus),
       h('p', { class: 'owner-currentness-policy-content' },
         h('strong', {}, 'Recorded value or logic'),
         h('pre', {}, ruleContent)),

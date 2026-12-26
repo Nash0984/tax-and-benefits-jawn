@@ -1,9 +1,11 @@
 // The rule changes page. The server builds the list from the rules that were loaded, so nothing here is kept by hand.
+import { legalStatusMark } from './legal-status.js';
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
 
 const PAGE_SIZE = 25;
 const KINDS = [
   ['', 'All changes'],
+  ['status', 'Legal status'],
   ['figure', 'Amounts and limits'],
   ['test', 'Tests and calculations'],
   ['new', 'New rules'],
@@ -18,6 +20,7 @@ const WITHOUT_FIGURE = new Map([
 ]);
 const WITHOUT_REASON = new Map([
   ['new', 'This rule was not in the system before.'],
+  ['status', 'The source below made this change.'],
   ['ended', 'No reason was recorded. Check the source before you rely on the old rule.'],
 ]);
 
@@ -63,7 +66,8 @@ function whatChanged(change, today) {
   const others = change.otherTitles?.length
     ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
       h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
-  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others];
+  const standing = change.legalStatus && change.kind !== 'status' ? legalStatusMark(change.legalStatus) : null;
+  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
 }
 
 function why(change) {

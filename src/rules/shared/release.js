@@ -11,6 +11,7 @@ import {
 import { validRuleDate } from './dates.js';
 import { ruleHold } from './holds.js';
 import { unsettledFields } from './unsettledFields.js';
+import { legalStatusFault, legalStatusOn } from './legalStatus.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -142,6 +143,12 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     }
   }
   records.forEach(({ record }) => references(record));
+  for (const { record } of records) {
+    for (const version of record.versions) {
+      const fault = legalStatusFault(version);
+      if (fault) fail('release_integrity', `The legal status of ${record.id} (${record.jurisdiction}) is not valid: ${fault}.`);
+    }
+  }
   const versionsById = new Map();
   for (const { record } of records) {
     const id = ruleCode(record.id).replaceAll('_', '-');
@@ -232,6 +239,11 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           fail('rule_on_hold', hold.reason,
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, source: { ...hold.source } });
         }
+        const legalStatus = legalStatusOn(candidate.version, scope.on);
+        if (legalStatus.stopsAnswer) {
+          fail('rule_stopped_by_court', `A court stopped this rule on ${legalStatus.since}. Staff must review the order and the rule that applies instead.`,
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, legalStatus });
+        }
         const sourceEvidence = inspectRuleSources(candidate.record, candidate.version);
         if (sourceEvidence.status === 'invalid') {
           fail('rule_source_invalid', 'The rule has invalid source or evidence fields.',
@@ -296,7 +308,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         { ruleId: id, jurisdiction: expired.record.jurisdiction, through: expired.version.effective.to });
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });
-    return { ...selected, history, ...reviewMark(applicable.some(({ unreviewed }) => unreviewed)),
+    return { ...selected, history, legalStatus: legalStatusOn(selected.version, asOf), ...reviewMark(applicable.some(({ unreviewed }) => unreviewed)),
       ...settingMark(applicable.some(({ appSetting }) => appSetting)) };
   }
   /** Why the rules repository retired a rule that has no version left to use, or null when it still has one. */
@@ -304,10 +316,24 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     const versions = versionsById.get(ruleCode(id).replaceAll('_', '-')) ?? [];
     return versions.length && versions.every(({ status }) => status === 'retired') ? versions.at(-1).change?.reason ?? '' : null;
   }
+  const recordsById = new Map(records.map(({ record }) => [`${ruleCode(record.jurisdiction)}\n${ruleCode(record.id).replaceAll('_', '-')}`, record]));
+  /**
+   * The legal status of a rule by its id alone, for a check that this app copied from the library. `on` is the day the
+   * check is for, and `asOf` is the day staff read it.
+   */
+  function legalStatus(id, jurisdiction, { on, asOf = on } = {}) {
+    const record = recordsById.get(`${ruleCode(jurisdiction)}\n${ruleCode(id).replaceAll('_', '-')}`);
+    const dated = (record?.versions ?? []).filter((version) => validRuleDate(version.effective?.from) && version.effective.from <= on);
+    const version = dated.find((item) => item.status === 'active' && (!item.effective.to || item.effective.to >= on)) ?? dated.at(-1);
+    const { stopsAnswer, ...status } = legalStatusOn(version, asOf);
+    // An order stops a check for the days it covers, not for a case dated before it.
+    return stopsAnswer && legalStatusOn(version, on).stopsAnswer ? { ...status, stopsAnswer } : status;
+  }
   return {
     identity,
     inspect: inspectRule,
     retirementReason,
+    legalStatus,
     resolve: resolveRule,
     withReplacements({ programs, jurisdictions, entries, provenance = null }) {
       if (!Array.isArray(programs) || !programs.length || !Array.isArray(jurisdictions)
@@ -455,6 +481,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           value: structuredClone(version.value ?? null),
           logic: structuredClone(version.logic ?? null),
           unsettled: unsettledFields(record, version),
+          legalStatus: legalStatusOn(version, asOf),
           evidence: {
             tier: version.evidence?.tier ?? null,
             verifiedAt: currentness.verifiedAt,
