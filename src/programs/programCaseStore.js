@@ -9,7 +9,8 @@ import { programLifecycle, programRequests } from './programCaseLifecycle.js';
 import { caseInputMarks, referenceMarks, validPolicyDate } from '../rules/programReferencePolicy.js';
 import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
-import { communityEngagementGap } from './communityEngagementNotice.js';
+import { staffReviewReasons } from './staffReviewReasons.js';
+import { packageDateIssue } from '../rules/packagePeriod.js';
 import { taxCreditRefundNote } from './taxCreditRefundNote.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
@@ -25,8 +26,11 @@ function validateResidentFilingPackage(packageValue, policyDate, intakePolicy) {
     throw new AppError(409, 'program_resident_filing_required', 'This SNAP package is bound when the resident files a signed application.');
   }
   if (!validPolicyDate(policyDate)) throw new AppError(400, 'invalid_policy_date', 'Choose a valid policy date.');
-  if (packageValue.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > policyDate)) {
-    throw new AppError(409, 'program_policy_not_effective', 'At least one encoding begins after that date. Choose an appropriate dated package.');
+  const dateIssue = packageDateIssue(packageValue, policyDate);
+  if (dateIssue) {
+    throw new AppError(409, 'program_policy_not_effective', dateIssue === 'ended'
+      ? 'A limit in this package ended before that date. Choose the package that covers the policy date.'
+      : 'At least one encoding begins after that date. Choose an appropriate dated package.');
   }
 }
 
@@ -167,8 +171,6 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
           && run.rule_hash === row.package_hash && run.provider_revision === currentProviderRevision,
         ...caseInputMarks(JSON.parse(run.input_json)),
         ...(run.result_json ? JSON.parse(run.result_json) : {}), errorCode: run.error_code, createdAt: run.created_at, completedAt: run.completed_at }));
-    const engagementGap = applicant ? null
-      : communityEngagementGap(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application');
     const refundNote = applicant ? null : taxCreditRefundNote(row.program_code, row.policy_date);
     const submissions = db.prepare('SELECT id,packet_hash AS packetHash,receipt_id AS receiptId,submitted_at AS submittedAt FROM program_case_submissions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
       .all(id, agencyId).map((submission) => ({ ...submission, status: 'accepted-synthetic', environment: 'synthetic', authorityReceipt: false }));
@@ -187,7 +189,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
       ...(interview ? { residentInterview: JSON.parse(interview.interview) } : {}),
       ...(intakePolicy ? { intakePolicy } : {}),
-      ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}),
+      ...(applicant ? {} : staffReviewReasons(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application')),
       ...(refundNote ? { staffNotes: [refundNote] } : {}),
       ...programLifecycle(db, agencyId, row, applicant) };
   }
