@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync, rmSync
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseJurisdictionTree } from '../src/rules/shared/jurisdictionTree.js';
+import { ruleChangeFileName, ruleChangeFileText, ruleChangeList } from '../src/rules/shared/ruleChanges.js';
 
 // Source transfer only. The application never invokes Git or downloads policy.
 // With --replace, the installed release is replaced. Records that exist only in this
@@ -74,6 +75,11 @@ const kept = replace ? JSON.parse(installed('manifest.json')).records
 for (const { entry, text } of kept) {
   if (hash(text) !== entry.sha256) throw new Error(`A kept record changed after installation: ${entry.path}`);
 }
+// Read before the files are replaced: the rule changes page needs the rules as they were.
+const previous = replace ? {
+  revision: JSON.parse(installed('release-lock.json')).revision,
+  records: JSON.parse(installed('manifest.json')).records.map(({ path }) => JSON.parse(installed(path))),
+} : null;
 const manifest = {
   format: 'jawn-shared-rule-release/1',
   repository: 'Nash0984/rules-jawn',
@@ -100,6 +106,15 @@ writeFileSync(join(destination, 'release-lock.json'), `${JSON.stringify({
     path: 'reference_data/jurisdictions.json', sha256: hash(jurisdictionText),
   },
 }, null, 2)}\n`, { flag });
+if (previous && previous.revision !== revision) {
+  const list = ruleChangeList({
+    older: previous.records, newer: manifest.records.map(({ path }) => JSON.parse(installed(path))),
+    fromRevision: previous.revision, toRevision: revision,
+  });
+  const changesDirectory = fileURLToPath(new URL('../rules/rule-changes/', import.meta.url));
+  mkdirSync(changesDirectory, { recursive: true });
+  writeFileSync(join(changesDirectory, ruleChangeFileName(list)), ruleChangeFileText(list), { flag: 'wx' });
+}
 console.log(JSON.stringify({ records: manifest.records.length, kept: kept.length,
   versions: manifest.records.reduce((n, entry) => n + entry.versions, 0),
   revision, manifestSha256: hash(text) }));

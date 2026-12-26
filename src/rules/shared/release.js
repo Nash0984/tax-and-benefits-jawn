@@ -331,6 +331,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       };
       return createSharedRuleRelease(replaced, nextIdentity, jurisdictionTree);
     },
+    jurisdictionName: (id) => jurisdictionTree.name(id),
     jurisdictionChain: (id) => jurisdictionTree.chain(id),
     isJurisdictionWithin: (descendant, ancestor) => jurisdictionTree.isWithin(descendant, ancestor),
     list({

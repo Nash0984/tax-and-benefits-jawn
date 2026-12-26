@@ -141,6 +141,27 @@ These are **policy-authoring tests**, not case evaluations or determinations.
 They do not change a case, activate policy, create a human decision or submit an
 application. Do not put personal information in fictional test inputs.
 
+## Rule changes page
+
+`/rule-changes.html` tells signed-in staff what changed in the rules, when it
+starts and why. `GET /api/shared-rules/changes` serves it with optional
+`jurisdiction`, `program`, `kind`, `offset` and `limit`. It opens at the agency's own
+jurisdiction, and it includes the places inside that jurisdiction and the federal
+rules. It holds no case data, so it needs a staff sign-in and no program assignment.
+
+- **A change** is a rule whose answer differs on the day the release was loaded, or on
+  the later day when a dated version starts. A new citation, a new note or a new
+  spelling of a fact name is not a change. An app setting that no law sets is not a
+  rule, so it is left out.
+- **The reason** is the rules library's own note, in `change.reason`.
+  `src/rules/shared/ruleChangeWords.js` leaves out sentences written for the library's
+  keepers, such as which tool asked for a figure. When nothing is left, the page says
+  that no reason was recorded.
+- **Units** are never guessed. A large number in a table with no stated unit is listed
+  as changed, without its figures.
+- The list starts with the release loaded on December 25, 2026. Earlier releases were
+  not compared.
+
 ## Remaining integration work
 
 The existing case evaluation workflow still uses its existing package adapters.
@@ -169,6 +190,12 @@ installed jurisdiction hierarchy and the records that exist only in this
 application. Corrections are made in the rules repository, never here. It is a development operation, not an application startup task.
 A replacement is reviewed as a pull request. With `PA_SHARED_RULES_STORAGE=postgres`,
 run `npm run db:migrate:pa-shared-rules` for the new manifest before starting.
+
+`--replace` also compares the new release with the installed one and writes the
+result to `rules/rule-changes/`, one file for each release. Commit that file with
+the rules. The staff page `/rule-changes.html` reads it, and a test fails when the
+newest file does not end at the installed revision. See
+[Rule changes page](#rule-changes-page).
 
 Run focused behavior checks with:
 
