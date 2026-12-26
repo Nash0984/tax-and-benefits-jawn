@@ -514,19 +514,23 @@ test('the business mileage rate follows the day the miles were driven, and has n
   assert.throws(() => release.resolve(id, on('2027-01-01')), { code: 'rule_expired' });
 });
 
-test('a rule keeps its legal status, which never changes the answer', () => {
+test('a lawsuit never changes the answer, and a court order that covers everyone stops it from its own date', () => {
   const release = installedSharedRules();
   const id = 'snap.qc.obbb-abawd-misapplication-exclusion-end';
   const on = (day) => release.resolve(id, { program: 'snap', jurisdiction: 'US', on: day }).version;
-  assert.equal(on('2026-11-18').value, '2025-11-01');
+  // The court set the first end date aside on September 17, 2026. USDA set the next one on November 19.
+  assert.equal(on('2026-09-16').value, '2025-11-01');
+  assert.deepEqual(on('2026-09-16').legal_status.steps.map(({ state }) => state), ['final', 'challenged', 'stopped']);
+  for (const day of ['2026-09-17', '2026-11-18']) assert.throws(() => on(day), { code: 'rule_stopped_by_court' });
   assert.equal(on('2026-11-19').value, '2027-04-02');
-  assert.deepEqual(on('2026-11-18').legal_status.steps.map(({ state }) => state), ['final', 'challenged', 'stopped']);
-  const rule = (extra) => {
+  const rule = (...steps) => {
     const plain = record('limit', { op: 'add', args: [100, 50] }, 'count', 'none');
-    Object.assign(plain.versions[0], extra);
+    if (steps.length) plain.versions[0].legal_status = { checked_on: '2026-12-26', steps };
     return compileSharedRules({ release: fixtureRelease([plain]), scope, targets: ['limit'], facts: {} }).smtlib;
   };
-  assert.equal(rule({ legal_status: { checked_on: '2026-12-26', steps: [{ state: 'stopped', on: '2026-12-11', covers: 'everyone' }] } }), rule({}));
+  const step = (state, extra) => ({ state, on: '2020-01-01', citation: 'Order 1', url: 'https://court.example.gov/1', ...extra });
+  assert.equal(rule(step('final'), step('challenged')), rule());
+  assert.throws(() => rule(step('stopped', { on: scope.on, covers: 'everyone' })), { code: 'rule_stopped_by_court' });
 });
 
 test('Nevada’s Medicaid pregnancy limit follows CMS’s approvals, before the 5 point disregard', () => {
