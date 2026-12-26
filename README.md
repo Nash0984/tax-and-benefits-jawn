@@ -9,7 +9,7 @@ Tax & Benefits JAWN is the application that agency staff and residents use in th
 - **Residents:** sign in with a person account, answer an adaptive interview, apply, upload documents, track a case, answer information requests, renew, and ask for a review of a decision.
 - **Eligibility rules:** SNAP benefit and income checks, work-requirement (ABAWD) status, Medicaid community engagement, and Medicaid renewals that use agency data first. A solver checks each rule, and every answer carries a citation or says it cannot confirm.
 - **Programs:** a catalog of 28 program families, dated program references, an eligibility finder, and a jurisdiction rules page.
-- **Caseworkers:** program cases, evidence, information already on file shown before staff ask for more, information requests with due dates, decisions, notices with delivery, appeals and renewals reporting. Staff roles are caseworker and admin, with a platform owner above them.
+- **Caseworkers:** program cases, evidence, information already on file shown before staff ask for more, information requests with due dates, emergency orders that move due dates on open cases, decisions, notices with delivery, appeals and renewals reporting. Staff roles are caseworker and admin, with a platform owner above them.
 - **Quality control:** released SNAP findings arrive from qc_platform and become correction work with a supervisor, an assignee and a recorded reason.
 - **Partners:** employers, food banks and clinics send signed work-hour or exemption records under a person's consent. Staff review them before they count. The format is an open API spec.
 - **Tax:** VITA screening and referral to benefits, with the person's consent.
