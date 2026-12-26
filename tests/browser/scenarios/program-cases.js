@@ -232,7 +232,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#information-on-file [role=alert]').hidden"), true, 'choosing a fact clears the message');
   await responsive('Information already on file');
   await click('Request information');
-  await wait("document.body.textContent.includes('MAGI income. What we have on file is outdated.')");
+  await wait("document.body.textContent.includes('Your household’s income, counted by tax-based (MAGI) rules. What we have on file is outdated.')");
   assert.match(await evaluate("document.querySelector('[aria-label=\"Case progress\"]').textContent"),
     /On file when this was sent.*1 verified, 0 reported but not verified, 0 not on file\. Asked again: MAGI income \(outdated\)\./);
   assert.equal(await evaluate("!!document.querySelector('#requested-items')"), false, 'one open request at a time');

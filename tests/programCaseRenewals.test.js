@@ -492,6 +492,9 @@ test('a 2027 adult Medicaid renewal tells staff that community engagement has no
     assert.equal(checked.status, 200, checked.text);
     const { result } = checked.json.evaluation;
     assert.equal(result.ruleChecks.every(({ met }) => met), true, 'the income check itself is still met');
+    const applicantView = await app.call(`/api/person/program-cases/${view.id}`, { as: person.cookie });
+    assert.ok(applicantView.json.lifecycleEvents.find(({ id }) => id === event.id).evaluation.result.ruleChecks, 'the applicant still gets the check');
+    assert.doesNotMatch(applicantView.text, /staffReviewReasons|staffNotes|community engagement/, 'the staff note is not in the applicant’s data');
     const closed = await post(app, `/api/program-cases/${view.id}/lifecycle-events/${event.id}/status`,
       { version: checked.json.version, status: 'closed', note: 'Closed so that the next report can start.' });
     assert.equal(closed.status, 200, closed.text);
@@ -505,4 +508,14 @@ test('a 2027 adult Medicaid renewal tells staff that community engagement has no
     assert.equal(reason.criterion, 'The community engagement requirement has not been checked for this NM renewal.');
     assert.match(reason.detail, /42 CFR § 435\.557\(c\)/);
   }
+
+  // A report also keeps the case's earlier checks. The note on those is for staff too.
+  const later = await createCase(app, { policyDate: '2027-01-01' });
+  const evaluated = await post(app, `/api/program-cases/${later.id}/evaluate`, { version: later.version });
+  assert.equal(evaluated.status, 200, evaluated.text);
+  assert.equal(evaluated.json.history[0].staffReviewReasons.length, 1);
+  const applicant = { as: (await personFor(app, later)).cookie };
+  const report = await post(app, `/api/person/program-cases/${later.id}/lifecycle-events`, { eventType: 'change_report' }, applicant);
+  assert.ok(report.json.prior.evaluations[0].result.ruleChecks.length, 'the applicant still gets the earlier check');
+  assert.doesNotMatch(report.text, /staffReviewReasons|community engagement/);
 });
