@@ -1,6 +1,7 @@
 import { api, h } from './shared.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
+import { packagePeriodLabel } from './program-package-period.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value
@@ -302,7 +303,7 @@ function reportCard(view, report, applicant, context) {
       reviewMarkNote(report.evaluation),
       report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`)),
       !applicant && report.evaluation.result?.staffReviewReasons?.length ? h('div', { class: 'message message-warning' },
-        h('strong', {}, 'Staff must check this before finishing the renewal'),
+        h('strong', {}, `Staff must check this before finishing the ${report.eventType === 'renewal' ? 'renewal' : 'report'}`),
         report.evaluation.result.staffReviewReasons.map((reason) => h('p', {}, `${reason.criterion} ${reason.detail}`))) : null,
       h('details', {}, h('summary', {}, 'How this rule check was recorded'), portfolioProofHelp(report.evaluation.result?.solver)),
       report.evaluation.errorCode ? h('p', { class: 'message message-warning' }, `Last check could not finish (${report.evaluation.errorCode}).`) : null) : null);
@@ -372,7 +373,7 @@ export function renderLifecycleDeadlineSettings(catalog) {
   const packages = (catalog.packages || []).filter((item) => item.current === true);
   const packageSelect = h('select', { class: 'input input-wide', required: true, id: 'lifecycle-deadline-package' },
     h('option', { value: '' }, 'Choose source package'),
-    packages.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode}`)));
+    packages.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode}${packagePeriodLabel(item, packages)}`)));
   const eventSelect = h('select', { class: 'input', required: true, id: 'lifecycle-deadline-event' },
     h('option', { value: 'renewal' }, 'Renewal'),
     h('option', { value: 'change_report' }, 'Change report'));
