@@ -1,5 +1,6 @@
 import { h } from './shared.js';
 import { evidenceHelp, reviewMarkNote, snapshotMatchLabel } from './evidence-help.js';
+import { onFileReminder } from './information-on-file.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, label), control, hint ? h('p', { class: 'hint' }, hint) : null);
@@ -198,6 +199,7 @@ function appealCard(appeal, applicant, actions) {
       : appeal.status === 'information_received'
         ? [['start_review', 'Resume staff review'], ['prepare_handoff', 'Prepare authority handoff']]
         : [['request_information', 'Request more information'], ['prepare_handoff', 'Prepare authority handoff']];
+    if (options.some(([action]) => action === 'request_information')) form.prepend(onFileReminder(actions.view()) ?? '');
     for (const [action, label] of options) {
       const button = h('button', { class: action === 'prepare_handoff' ? 'button button-secondary' : 'button',
         type: 'button' }, label);

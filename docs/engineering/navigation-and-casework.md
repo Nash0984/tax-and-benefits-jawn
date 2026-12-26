@@ -71,6 +71,18 @@ existing entry requirements, not broader account access.
   API remains compatible; the explicit applicant action is `/file`.
 - Information requests identify requested items, responsible party and optional
   due date. Deadlines are supplied under program policy, never inferred.
+- Staff see **Information already on file** before they can send a request, in
+  every program. `src/programs/informationOnFile.js` lists each household fact
+  with its value, source, date and status (verified, reported or not on file).
+  It reads this case only: using another program's records needs the agency's own
+  authorization. `program_case_fact_history` keeps who recorded each value and
+  when; values saved before that table existed show "Source not recorded".
+- Asking a household again for a verified fact needs a reason: incomplete,
+  inaccurate, inconsistent or outdated. Those are the words of
+  [7 CFR § 273.2(f)(8)(i)](https://www.ecfr.gov/current/title-7/section-273.2),
+  used for every program; the Medicaid limit on asking is
+  [42 CFR § 435.952(c)](https://www.ecfr.gov/current/title-42/section-435.952).
+  The request keeps a record, without amounts, of what was on file when it was sent.
 - Saving facts does not silently answer a request. An explicit response remains
   recorded separately and requires a fresh evaluation before determination.
 - Requests are not denials. Existing request-shaped decisions are retained as

@@ -8,6 +8,7 @@ import { exactProgramInput } from './programCaseStore.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
+import { recordFactHistory } from './informationOnFile.js';
 
 const ID = /^[A-Za-z0-9-]{3,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -234,6 +235,8 @@ export function createProgramCaseEvidence({ db, agencyId, store, environment, cl
         attestation_json=NULL,version=version+1,updated_at=? WHERE id=? AND agency_id=? AND version=?`)
         .run(JSON.stringify(facts), store.now(), caseId, agencyId, currentRow.version);
       if (caseUpdate.changes !== 1) throw reject(409, 'stale_program_case', 'The case changed; reload it before reviewing evidence.');
+      if (body.applyAssertions) recordFactHistory(db, { agencyId, caseId, before: JSON.parse(currentRow.facts_json),
+        after: record.assertions, actor, at: store.now(), source: 'case_evidence', evidenceId });
       store.audit(actor, 'program.case_evidence_reviewed', currentRow, { evidenceId, sourceType: currentItem.source_type,
         recordHash: currentItem.record_hash, status: body.status, applied: body.applyAssertions,
         noteHash: evidenceHash(reviewValue.note), factsHash: evidenceHash(facts) });

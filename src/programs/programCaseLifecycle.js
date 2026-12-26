@@ -4,6 +4,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
 import { exactProgramInput } from './programCaseStore.js';
+import { onFileRecord, requestedFacts } from './informationOnFile.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_information_request', message); };
 const validText = (value, min = 1, max = 1500) => typeof value === 'string'
@@ -17,7 +18,7 @@ export function programRequests(db, agencyId, id, applicant = false) {
       responsibleParty: item.responsible_party, status: item.status, requestedAt: item.requested_at,
       respondedAt: item.responded_at, response: response && (applicant
         ? { note: response.note, at: response.at } : response),
-      ...(!applicant ? { actor: item.actor } : {}) };
+      ...(!applicant ? { actor: item.actor, onFile: item.on_file_json ? JSON.parse(item.on_file_json) : null } : {}) };
   });
 }
 
@@ -61,16 +62,22 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     return row;
   };
   function request(id, body, user) {
-    exactProgramInput(body, ['version', 'items', 'dueOn', 'responsibleParty']);
+    exactProgramInput(body, ['version', 'items', 'facts', 'dueOn', 'responsibleParty']);
     const row = store.find(id); store.checkVersion(row, body.version);
-    if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 20
-      || body.items.some((item) => !validText(item, 3, 1500))) invalid('List 1–20 requested items, each 3–1,500 characters.');
+    if (!['applicant', 'staff'].includes(body.responsibleParty)) invalid('Choose who must respond.');
+    if (!Array.isArray(body.items) || body.items.some((item) => !validText(item, 3, 1500))) {
+      invalid('List 1–20 requested items, each 3–1,500 characters.');
+    }
+    const onFile = store.onFile(row);
+    const asked = requestedFacts(body.facts, onFile, body.responsibleParty);
+    const items = [...asked.map(({ item }) => item), ...body.items.map((item) => item.trim())];
+    if (items.length < 1 || items.length > 20) invalid('List 1–20 requested items, each 3–1,500 characters.');
     const dueOn = body.dueOn ?? null;
     if (dueOn !== null && (typeof dueOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dueOn)
       || !Number.isFinite(Date.parse(dueOn)) || new Date(dueOn).toISOString().slice(0, 10) !== dueOn)) {
       invalid('Choose a valid due date or leave it blank.');
     }
-    if (!['applicant', 'staff'].includes(body.responsibleParty)) invalid('Choose who must respond.');
+    const onFileAtRequest = onFileRecord(onFile, asked);
     const requestId = randomUUID();
     withTransaction(db, () => {
       store.checkVersion(store.find(id), body.version);
@@ -78,13 +85,14 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
         throw new AppError(409, 'program_information_pending', 'Respond to the existing request before opening another.');
       }
       db.prepare(`INSERT INTO program_case_information_requests
-        (id,case_id,agency_id,items_json,due_on,responsible_party,actor,requested_at) VALUES(?,?,?,?,?,?,?,?)`)
-        .run(requestId, id, agencyId, JSON.stringify(body.items.map((item) => item.trim())), dueOn,
-          body.responsibleParty, actorIdentifier(user), store.now());
+        (id,case_id,agency_id,items_json,due_on,responsible_party,actor,requested_at,on_file_json) VALUES(?,?,?,?,?,?,?,?,?)`)
+        .run(requestId, id, agencyId, JSON.stringify(items), dueOn,
+          body.responsibleParty, actorIdentifier(user), store.now(), JSON.stringify(onFileAtRequest));
       db.prepare("UPDATE program_cases SET state='draft',decision_json=NULL,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
         .run(store.now(), id, agencyId);
       store.audit(actorIdentifier(user), 'program.information_requested', row, {
-        requestId, itemsHash: evidenceHash(body.items), dueOn, responsibleParty: body.responsibleParty });
+        requestId, itemsHash: evidenceHash(items), dueOn, responsibleParty: body.responsibleParty,
+        onFileHash: evidenceHash(onFileAtRequest), askedAgain: asked.filter(({ reason }) => reason).map(({ name, reason }) => ({ name, reason })) });
     });
     return store.view(id);
   }
