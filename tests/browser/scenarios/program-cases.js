@@ -169,6 +169,20 @@ try {
     else assert.equal(notice, '');
   }
   await responsive('Application that needs the community engagement check');
+
+  // Staff on a tax credit case are told what the check leaves out. A case dated before tax year 2026 has no note.
+  const creditPackage = packages.find((item) => item.programCode === 'TAX_EITC' && item.current);
+  for (const [policyDate, shown] of [['2025-12-31', false], ['2026-12-26', true]]) {
+    const creditCase = await post('/api/program-cases', { packageId: creditPackage.id, policyDate });
+    await navigate(`${app.baseUrl}/program-cases.html?case=${creditCase.id}`);
+    await wait("!!document.querySelector('#decision-choice')");
+    const notes = await evaluate("[...document.querySelectorAll('.pc-staff-note')].map((note) => note.textContent)");
+    assert.equal(notes.length, shown ? 1 : 0, `the ${policyDate} case ${shown ? 'shows' : 'does not show'} the refund rule note`);
+    if (shown) assert.match(notes[0], /does not cover the IRS rule.*Do not ask for citizenship or immigration documents.*refunded portion of the Earned Income Tax Credit.*T\.D\. 10064.*26 CFR § 1\.32-4/s);
+  }
+  await responsive('Tax credit case with the refund rule note');
+  await evaluate('document.activeElement?.blur()');
+  await browser.screenshot('program-case-tax-credit-refund-note');
   assert.deepEqual(browser.exceptions, []);
   console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {
