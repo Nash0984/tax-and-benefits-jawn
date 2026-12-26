@@ -61,12 +61,17 @@ function applicantExParte(exParte) {
   };
 }
 
-// A report keeps the case's earlier checks. The notes that staff saw with them stay out of what the applicant can read.
+// What a rule check tells staff to look at or keep in mind stays out of everything the applicant's page receives.
+function applicantResult(result) {
+  if (!result) return result;
+  const { staffNotes, staffReviewReasons, ...visible } = result;
+  return visible;
+}
+
+// A report keeps the case's earlier checks.
 function applicantPrior(prior) {
-  return !prior?.evaluations ? prior : { ...prior, evaluations: prior.evaluations.map((evaluation) => {
-    const { staffNotes, ...result } = evaluation.result ?? {};
-    return { ...evaluation, result: evaluation.result ? result : evaluation.result };
-  }) };
+  return !prior?.evaluations ? prior : { ...prior, evaluations: prior.evaluations.map((evaluation) =>
+    ({ ...evaluation, result: applicantResult(evaluation.result) })) };
 }
 
 function applicantSnapshot(snapshot) {
@@ -237,8 +242,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const caseRow = store.find(row.case_id);
     let packageCurrent = false;
     try { store.currentPackage(caseRow); packageCurrent = true; } catch { /* display the old proof, but never call it current */ }
+    const result = record.result_json ? JSON.parse(record.result_json) : null;
     return { id: record.id, status: record.status, inputHash: record.input_hash, ruleHash: record.rule_hash,
-      input: JSON.parse(record.input_json), result: record.result_json ? JSON.parse(record.result_json) : null,
+      input: JSON.parse(record.input_json), result: applicant ? applicantResult(result) : result,
       errorCode: record.error_code, createdAt: record.created_at, completedAt: record.completed_at,
       ...caseInputMarks(JSON.parse(record.input_json)),
       current: record.status === 'completed'
