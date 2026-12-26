@@ -62,10 +62,14 @@ async function startApplication(t, connectionString) {
 }
 
 async function assertNoTrafficForAnHour(proxy, situation) {
-  // Let the last use finish: its connections close and its one cleanup runs.
+  // Let the last use finish: its cleanup runs and its connections close.
   await wait(500);
+  const deadline = Date.now() + 5000;
+  while (proxy.openConnections() > 0) {
+    assert.ok(Date.now() < deadline, `${situation}, a database connection stayed open.`);
+    await wait(25);
+  }
   const before = proxy.traffic();
-  assert.equal(proxy.openConnections(), 0, `${situation}, a database connection stayed open.`);
   await wait(IDLE_HOUR_MS);
   assert.deepEqual(proxy.traffic(), before, `${situation}, the idle application kept using the database.`);
 }

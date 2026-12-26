@@ -36,15 +36,25 @@ const DELETE_EXPIRED = 'DELETE FROM platform_rate_limit_windows WHERE expires_at
 
 // A window that has just ended is cleaned up a moment later, once its rows count as expired.
 const CLEANUP_DELAY_MS = 1000;
+const CLEANUP_ATTEMPTS = 3;
 
-// Rows left by an earlier process are deleted when the server starts. After that each
-// limiter cleans up after its own use. Nothing here repeats on a timer, because one query
-// every few minutes keeps a database awake that would otherwise sleep while nobody uses it.
-export async function deleteExpiredRateLimitRows({ pool, logger, clock = () => new Date() }) {
+// Rows left by an earlier process are deleted when the server starts. If some have not
+// expired yet, one more cleanup follows when the last of them has. After that each limiter
+// cleans up after its own use. Nothing here repeats on a timer, because one query every few
+// minutes keeps a database awake that would otherwise sleep while nobody uses it.
+export async function cleanUpEarlierRateLimitRows({ pool, logger, clock = () => new Date() }) {
+  const deleteExpired = () => pool.query(DELETE_EXPIRED, [clock().getTime()]);
+  const logFailure = (error) => logger.error('rate_limit.cleanup_failed', { error });
   try {
-    await pool.query(DELETE_EXPIRED, [clock().getTime()]);
+    await deleteExpired();
+    const { rows } = await pool.query('SELECT max(expires_at_ms) AS last_expiry FROM platform_rate_limit_windows');
+    if (rows[0].last_expiry === null) return;
+    const remainingMs = Math.max(0, Number(rows[0].last_expiry) - clock().getTime());
+    setTimeout(() => {
+      if (!pool.ending) deleteExpired().catch(logFailure);
+    }, remainingMs + CLEANUP_DELAY_MS).unref?.();
   } catch (error) {
-    logger.error('rate_limit.cleanup_failed', { error });
+    logFailure(error);
   }
 }
 
@@ -70,6 +80,7 @@ export function createPostgresRateLimiter({
   let callsSincePrune = 0;
   let cleanupTimer = null;
   let usedSinceScheduled = false;
+  let failedCleanups = 0;
 
   async function prune(nowMs = clock().getTime()) {
     const operationId = randomUUID();
@@ -97,6 +108,7 @@ export function createPostgresRateLimiter({
 
   // One cleanup runs after the window of the first hit has ended. Hits that arrive while it
   // is waiting get one more, so every row is deleted and the last use is followed by silence.
+  // A failed cleanup is tried again, but not forever: an outage must not become a poll.
   function scheduleCleanup() {
     if (cleanupTimer) {
       usedSinceScheduled = true;
@@ -109,7 +121,13 @@ export function createPostgresRateLimiter({
         usedSinceScheduled = false;
         scheduleCleanup();
       }
-      prune().catch(() => undefined);
+      prune().then(() => {
+        failedCleanups = 0;
+      }, () => {
+        failedCleanups += 1;
+        if (failedCleanups < CLEANUP_ATTEMPTS) scheduleCleanup();
+        else failedCleanups = 0;
+      });
     }, windowMs + CLEANUP_DELAY_MS);
     cleanupTimer.unref?.();
   }
@@ -118,6 +136,8 @@ export function createPostgresRateLimiter({
     const nowMs = clock().getTime();
     const expiresAtMs = nowMs + windowMs;
     const bucketKey = createHmac('sha256', secret?.length >= 32 ? secret : processSecret).update(String(key ?? 'unknown')).digest('hex');
+    // Scheduled first, so a row is cleaned up even when the answer to this query is lost.
+    scheduleCleanup();
     const { rows } = await pool.query(
       `INSERT INTO platform_rate_limit_windows (scope, bucket_key, window_start_ms, hit_count, expires_at_ms)
        VALUES ($1, $2, $3, 1, $4)
@@ -137,7 +157,6 @@ export function createPostgresRateLimiter({
        RETURNING window_start_ms, hit_count, expires_at_ms`,
       [scope, bucketKey, nowMs, expiresAtMs],
     );
-    scheduleCleanup();
     callsSincePrune += 1;
     if (pruneEvery > 0 && callsSincePrune >= pruneEvery) {
       callsSincePrune = 0;

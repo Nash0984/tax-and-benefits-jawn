@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseRuntimeConfig } from './config/runtimeConfig.js';
 import { createLogger, safeErrorMessage } from './observability/logger.js';
-import { deleteExpiredRateLimitRows } from './server/rateLimiter.js';
+import { cleanUpEarlierRateLimitRows } from './server/rateLimiter.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { createServer } from './server/createServer.js';
@@ -136,7 +136,7 @@ try {
     logger,
   });
 
-  await deleteExpiredRateLimitRows({ pool: platformPool, logger });
+  await cleanUpEarlierRateLimitRows({ pool: platformPool, logger });
 
   stage = 'platform_owner_check';
   const ownerClaimed = await platformOwner.hasOwner();

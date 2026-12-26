@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
 import { createServer } from '../src/server/createServer.js';
-import { createPostgresRateLimiter, deleteExpiredRateLimitRows } from '../src/server/rateLimiter.js';
+import { cleanUpEarlierRateLimitRows, createPostgresRateLimiter } from '../src/server/rateLimiter.js';
 import { parseRuntimeConfig } from '../src/config/runtimeConfig.js';
 import { clientIpForRequest } from '../src/server/httpHelpers.js';
 import { createLogger } from '../src/observability/logger.js';
@@ -194,16 +194,71 @@ test('stored keys need the server secret to be matched to an address', async () 
   assert.equal(stored.includes(unkeyed), false);
 });
 
-test('old rows are deleted at start, and a failure there is logged without stopping the server', async () => {
-  const deletes = [];
+test('rows from an earlier process are deleted at start and once more when the last has expired', async (t) => {
+  const pg = await createPostgresPlatformFixture();
+  t.after(() => pg.close());
+  const start = Date.parse('2026-12-26T12:00:00.000Z');
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let now = start;
+  const clock = () => new Date(now);
+  const logger = { error: (event) => assert.fail(event) };
+  const stored = async () => (await pg.pool.query('SELECT count(*)::int AS stored FROM platform_rate_limit_windows')).rows[0].stored;
+  await pg.pool.query(
+    `INSERT INTO platform_rate_limit_windows (scope, bucket_key, window_start_ms, hit_count, expires_at_ms)
+     VALUES ('invitations', 'ended', $1, 1, $2), ('invitations', 'running', $1, 1, $3)`,
+    [start - 60_000, start - 1, start + 40_000],
+  );
+  const queries = [];
+  const pool = { ending: false, query: (...args) => { queries.push(args[0]); return pg.pool.query(...args); } };
+
+  await cleanUpEarlierRateLimitRows({ pool, logger, clock });
+  assert.equal(await stored(), 1);
+  now = start + 41_000;
+  t.mock.timers.tick(41_000);
+  assert.equal(queries.length, 3);
+  while (await stored() > 0) await new Promise(setImmediate);
+  t.mock.timers.tick(24 * 3_600_000);
+  assert.equal(queries.length, 3, 'nothing repeats');
+
+  await cleanUpEarlierRateLimitRows({ pool, logger, clock });
+  t.mock.timers.tick(24 * 3_600_000);
+  assert.equal(queries.length, 5, 'an empty table needs no second cleanup');
+});
+
+test('a failed cleanup at start is logged without stopping the server', async () => {
   const lines = [];
   const logger = createLogger({ stdout: { write: (line) => lines.push(line) }, stderr: { write: (line) => lines.push(line) } });
-  await deleteExpiredRateLimitRows({ pool: { async query(sql) { deletes.push(sql); } }, logger });
-  assert.equal(deletes.length, 1);
-  assert.match(deletes[0], /^DELETE FROM platform_rate_limit_windows/);
-  assert.equal(lines.length, 0);
-  await deleteExpiredRateLimitRows({ pool: { async query() { throw new Error('down'); } }, logger });
+  await cleanUpEarlierRateLimitRows({ pool: { async query() { throw new Error('down'); } }, logger });
   assert.equal(lines.some((line) => line.includes('rate_limit.cleanup_failed')), true);
+});
+
+test('a failed cleanup is tried again but does not go on for ever', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let deletes = 0;
+  let down = true;
+  const pool = { ending: false, async query(sql) {
+    if (sql.startsWith('DELETE')) {
+      deletes += 1;
+      if (down) throw new Error('down');
+      return { rowCount: 1 };
+    }
+    return { rows: [{ hit_count: '1', expires_at_ms: String(Date.now() + 60_000) }] };
+  } };
+  const limiter = createPostgresRateLimiter({ pool, scope: 'sign_ins', limit: 2, windowMs: 60_000, logger: { info() {}, error() {} } });
+  const passWindows = async (count) => {
+    for (let passed = 0; passed < count; passed += 1) {
+      t.mock.timers.tick(61_000);
+      await new Promise(setImmediate);
+    }
+  };
+  await limiter.hit('203.0.113.1');
+  await passWindows(10);
+  assert.equal(deletes, 3);
+
+  down = false;
+  await limiter.hit('203.0.113.1');
+  await passWindows(10);
+  assert.equal(deletes, 4);
 });
 
 test('rows are deleted after their window ends, and an unused limiter never queries', async (t) => {
