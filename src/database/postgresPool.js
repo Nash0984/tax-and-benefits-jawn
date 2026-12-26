@@ -5,7 +5,8 @@ const { Pool } = pg;
 
 const DATABASE_POOL_OPTIONS = Object.freeze({
   max: 5,
-  connectionTimeoutMillis: 5000,
+  // A database that sleeps when idle has to wake before it accepts a connection.
+  connectionTimeoutMillis: 10_000,
   idleTimeoutMillis: 30000,
   allowExitOnIdle: false,
 });
