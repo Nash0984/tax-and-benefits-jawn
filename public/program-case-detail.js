@@ -184,6 +184,9 @@ function staffActions(view, actions, status) {
   }, submitDecision));
   const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Staff decision'),
     h('p', { class: 'pc-muted' }, 'A named-rule check never makes this decision. A staff member must explicitly record the outcome and a reason.'),
+    view.staffReviewReasons?.length ? h('div', { class: 'message message-warning pc-notice', id: 'staff-review-reasons' },
+      h('strong', {}, 'Staff must check this before deciding'),
+      view.staffReviewReasons.map((reason) => h('p', {}, `${reason.criterion} ${reason.detail}`))) : null,
     pendingInformation ? h('p', { class: 'message message-warning' }, 'Information is still outstanding. Receive and review the response before recording a determination.') : null,
     pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending case evidence'),
       h('p', {}, 'Review every pending resident and partner submission before recording a final approve or deny decision. Requesting information remains available.')) : null,

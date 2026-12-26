@@ -158,6 +158,17 @@ try {
   assert.match(await evaluate("document.querySelector('.pc-renewal-evaluation .message-warning').textContent"),
     /Staff must check this before finishing the renewal.*community engagement requirement has not been checked for this NM renewal.*435\.557\(c\)/s);
   await responsive('Renewal that needs the community engagement check');
+
+  // The same notice stands beside the staff decision on a 2027 application, and not on an earlier one.
+  for (const [policyDate, shown] of [['2026-12-31', false], ['2027-01-01', true]]) {
+    const application = await post('/api/program-cases', { packageId: selected.id, policyDate });
+    await navigate(`${app.baseUrl}/program-cases.html?case=${application.id}`);
+    await wait("!!document.querySelector('#decision-choice')");
+    const notice = await evaluate("document.querySelector('#staff-review-reasons')?.textContent ?? ''");
+    if (shown) assert.match(notice, /Staff must check this before deciding.*community engagement requirement has not been checked for this NM application.*435\.557\(c\)/s);
+    else assert.equal(notice, '');
+  }
+  await responsive('Application that needs the community engagement check');
   assert.deepEqual(browser.exceptions, []);
   console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {

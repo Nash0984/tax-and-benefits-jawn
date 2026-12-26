@@ -4,6 +4,7 @@ import { evaluateSharedRules } from '../rules/shared/index.js';
 import { reviewMark } from '../rules/shared/currentness.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
+import { communityEngagementGap, isMedicaidProgramCode } from './communityEngagementNotice.js';
 
 export const MEDICAID_EX_PARTE_RULE_ID = 'medicaid.renewal.ex-parte-sufficiency';
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -24,10 +25,6 @@ function validDate(value) {
 
 function validText(value, min, max) {
   return typeof value === 'string' && value.trim().length >= min && value.length <= max && !CONTROL_CHARS.test(value);
-}
-
-export function isMedicaidProgramCode(programCode) {
-  return typeof programCode === 'string' && /^([a-z0-9]+_)?medicaid$/i.test(programCode.trim());
 }
 
 export function assertMedicaidExParteCase(caseRow, pkg) {
@@ -159,32 +156,6 @@ function validRuleFactValue(value, unit) {
   return false;
 }
 
-// 42 CFR § 435.559(a): community engagement is a condition of eligibility for coverage furnished from this date.
-const COMMUNITY_ENGAGEMENT_STARTS = '2027-01-01';
-// These income checks cover only children under 19 (§ 435.118) or parents and caretaker relatives (§ 435.110), who are
-// not "applicable individuals" under § 435.551. Every other Medicaid income check is treated as covering adults, so a
-// package added later goes to staff until someone shows that it does not.
-const INCOME_CHECKS_WITHOUT_ADULT_COVERAGE = new Set([
-  'fr_al_medicaid_children_146fpl', 'fr_sc_medicaid_children_208fpl', 'fr_tn_medicaid_children_250fpl',
-  'fr_fl_medicaid_non_expansion_parents_26fpl', 'fr_ks_medicaid_non_expansion_parents_33fpl',
-  'fr_ms_medicaid_non_expansion_parents_27fpl', 'fr_tx_medicaid_non_expansion_parents_15fpl',
-]);
-
-/**
- * Why staff must look at a renewal that passes on income: the app does not check community engagement.
- * Returns null when the requirement cannot apply. A renewal with no recorded date is treated as one it applies to.
- */
-export function communityEngagementGap(pkg, jurisdiction, effectiveOn) {
-  if (!pkg || !isMedicaidProgramCode(pkg.programCode) || (effectiveOn && effectiveOn < COMMUNITY_ENGAGEMENT_STARTS)) return null;
-  const incomeRules = (pkg.rules ?? []).filter((rule) =>
-    rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
-  if (!incomeRules.length || incomeRules.every((rule) => INCOME_CHECKS_WITHOUT_ADULT_COVERAGE.has(rule.id))) return null;
-  return {
-    criterion: `The community engagement requirement has not been checked for this ${jurisdiction.toUpperCase()} renewal.`,
-    detail: 'This package checks income only. For adult coverage from January 1, 2027, the agency must verify at renewal that an applicable individual “has demonstrated or is deemed to have demonstrated community engagement” (42 CFR § 435.557(c)). Staff must make that check. First see whether the person is a specified excluded individual (§ 435.554) and whether CMS has given the jurisdiction an exemption (§ 435.560).',
-  };
-}
-
 function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
   const gaps = [];
   if (!pkg || !sameCode(pkg.jurisdictionCode, jurisdiction)) {
@@ -211,7 +182,7 @@ function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
       detail: pkg.executionIssue,
     });
   }
-  const engagementGap = communityEngagementGap(pkg, jurisdiction, effectiveOn);
+  const engagementGap = communityEngagementGap(pkg, jurisdiction, effectiveOn, 'renewal');
   if (engagementGap) gaps.push(engagementGap);
   if (pkg.manualRules?.length) {
     gaps.push({
