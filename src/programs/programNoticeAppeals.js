@@ -6,6 +6,7 @@ import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
+import { dueDateChanges } from './programEmergencyOrders.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -15,7 +16,7 @@ const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const parseJson = (value) => JSON.parse(value);
 
-export function createProgramNoticeAppealService({ db, agencyId, store, access }) {
+export function createProgramNoticeAppealService({ db, agencyId, store, access, emergencyOrders }) {
   const now = () => store.now();
   const staff = (user) => {
     if (!user || (!['admin', 'caseworker'].includes(user.role) && user.isPlatformOwner !== true)) {
@@ -166,6 +167,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       revisionId: r.id, revision: r.revision, schemaVersion: r.schema_version,
       status: r.status, kind: r.kind,
       title: r.title, body: r.body, appealDeadlineOn: r.appeal_deadline_on,
+      dueDateChanges: dueDateChanges(db, agencyId, 'review_request', r.id),
       deadlineSource: r.deadline_source_json ? parseJson(r.deadline_source_json) : null,
        delivery: noticeDelivery.delivery(r.id, personId ?? r.casePersonId),
       decisionId: r.decision_id, snapshotHash: r.snapshot_hash,
@@ -206,6 +208,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       noticeId: item.notice_id, noticeRevisionId: item.notice_revision_id,
       noticeTitle: item.notice_title, noticeKind: item.notice_kind,
       appealDeadlineOn: item.appeal_deadline_on,
+      dueDateChanges: dueDateChanges(db, agencyId, 'review_request', item.notice_revision_id),
       deadlineSource: item.deadline_source_json ? parseJson(item.deadline_source_json) : null,
       status: item.status, createdAt: item.created_at, updatedAt: item.updated_at,
       events, evidenceHash: item.evidence_hash,
@@ -344,7 +347,10 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       audit(row, actor, body.decision === 'approve' ? 'program.notice_approved' : 'program.notice_rejected',
         { noticeId, noticeRevisionId: current.id, revision: current.revision, snapshotHash: current.snapshot_hash,
           noteHash: evidenceHash(body.note.trim()) });
-      if (body.decision === 'approve') noticeDelivery.publishApprovedRevision(current, actor, row);
+      if (body.decision === 'approve') {
+        noticeDelivery.publishApprovedRevision(current, actor, row);
+        emergencyOrders?.applyToCase(row.id);
+      }
     });
     return noticeView(noticeId);
   }
@@ -388,6 +394,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
     const already = db.prepare(`SELECT id FROM program_case_appeals
       WHERE agency_id=? AND person_id=? AND notice_id=?`).get(agencyId, person.personId, noticeId);
     if (already) throw new AppError(409, 'program_appeal_already_filed', 'A request for review is already recorded for this notice.');
+    const moved = dueDateChanges(db, agencyId, 'review_request', notice.id);
     const snapshot = {
       schemaVersion: 'program-appeal-evidence-snapshot-v1',
       agencyId, caseId, caseReference: row.reference,
@@ -399,6 +406,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       deadline: notice.appeal_deadline_on ? {
         date: notice.appeal_deadline_on,
         source: notice.deadline_source_json ? parseJson(notice.deadline_source_json) : null,
+        ...(moved.length ? { movedTo: moved.at(-1).newDueOn, movedBy: moved.map(({ order }) => order.id) } : {}),
       } : null,
     };
     const snapshotHash = evidenceHash(snapshot);
