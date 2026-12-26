@@ -53,7 +53,7 @@ function choice(value, values) {
 
 export function createSupportWorkspace({
   db, agencyId, agencyName, clock = () => new Date(),
-  contentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
+  contentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY,
 }) {
   db.prepare('INSERT OR IGNORE INTO support_policy VALUES (1, ?)').run(JSON.stringify(DEFAULT_POLICY));
   const now = () => clock().toISOString();

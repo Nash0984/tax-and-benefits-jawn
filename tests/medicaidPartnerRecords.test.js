@@ -23,15 +23,15 @@ const keysFor = () => {
 const signed = (record, privateKey) => ({ record, signature: sign(null, Buffer.from(canonicalJson(record), 'utf8'), privateKey).toString('base64') });
 
 let counter = 0;
-const medicaidHours = (partnerId, month, activity, hours) => {
+const medicaidHours = (partnerId, month, activity, hours, issuedAt = '2027-03-10T12:00:00Z') => {
   counter += 1;
   return { schemaVersion: '1.0', recordId: `med-${counter}`, partnerId, personId: 'person-m1', program: 'medicaid', recordType: 'hours',
-    issuedAt: '2026-11-01T12:00:00Z', hours: { month, activity, hours } };
+    issuedAt, hours: { month, activity, hours } };
 };
-const medicaidDates = (partnerId, code, startsOn, endsOn) => {
+const medicaidDates = (partnerId, code, startsOn, endsOn, issuedAt = '2027-03-10T12:00:00Z') => {
   counter += 1;
   return { schemaVersion: '1.0', recordId: `med-${counter}`, partnerId, personId: 'person-m1', program: 'medicaid', recordType: 'exemption',
-    issuedAt: '2026-11-01T12:00:00Z', exemption: { code, startsOn, endsOn } };
+    issuedAt, exemption: { code, startsOn, endsOn } };
 };
 
 describe('Medicaid partner records', () => {
@@ -160,7 +160,7 @@ describe('Medicaid records on a server whose agency does not run Medicaid', () =
   let app;
   const keys = keysFor();
   before(async () => {
-    app = await startTestServer();
+    app = await startTestServer({ clock });
     await app.call('/api/admin/partners', { method: 'POST', body: { id: 'employer-9', name: 'Employer Nine', partnerType: 'employer', publicKeyPem: keys.publicKeyPem } });
     await app.call('/api/consents', { method: 'POST', body: { personId: 'person-m1', partnerId: 'employer-9' } });
   });

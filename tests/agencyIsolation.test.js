@@ -84,6 +84,8 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     publicDirectory,
     allowedHostnames: [],
     staffAuthMode: 'local',
+    clock: () => new Date('2026-11-06T15:00:00Z'),
+    trustProxy: true,
   });
   return { agencyId, hostname, hostnames, profile, server, db, uploadRoot };
 }
@@ -332,8 +334,12 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
     record,
     signature: sign(null, Buffer.from(canonicalJson(record), 'utf8'), keys.privateKey).toString('base64'),
   };
-  assert.equal((await call(alpha.hostname, '/api/partner/records', { method: 'POST', body: signedRecord })).status, 201);
-  const crossPartnerRecord = await call(beta.hostname, '/api/partner/records', { method: 'POST', body: signedRecord });
+  assert.equal((await call(alpha.hostname, '/api/partner/records', {
+    method: 'POST', headers: { 'x-forwarded-proto': 'https' }, body: signedRecord,
+  })).status, 201);
+  const crossPartnerRecord = await call(beta.hostname, '/api/partner/records', {
+    method: 'POST', headers: { 'x-forwarded-proto': 'https' }, body: signedRecord,
+  });
   assert.equal(crossPartnerRecord.status, 401);
   assert.equal(crossPartnerRecord.json.error, 'partner_not_found');
   assert.deepEqual(

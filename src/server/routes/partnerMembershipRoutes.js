@@ -1,5 +1,6 @@
 import { AppError } from '../../errors.js';
 import { normalizePartnerInvitationEmail } from '../../partners/partnerMembershipService.js';
+import { requireHttpsForExternalHost } from '../httpHelpers.js';
 
 const AGENCY_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,63}$/;
 
@@ -15,6 +16,7 @@ function verifiedRecordPartner(input) {
 export function registerPartnerMembershipRoutes({
   publicRoute, accountRoute, adminRoute, agencies, runtimeForRequest, readJson,
   getVerifiedClerkEmail, limitInvitation, limitClaim, limitSubmission, clock = () => new Date(),
+  trustProxy = false,
 }) {
   const currentRuntime = () => runtimeForRequest();
 
@@ -118,6 +120,7 @@ export function registerPartnerMembershipRoutes({
   });
 
   accountRoute('POST', '/api/partner/portal/records', async (_match, request) => {
+    requireHttpsForExternalHost(request, trustProxy);
     await limitSubmission(request);
     const runtime = currentRuntime();
     if (!runtime?.partners || !runtime.partnerMemberships) {
@@ -133,6 +136,7 @@ export function registerPartnerMembershipRoutes({
   });
 
   accountRoute('POST', '/api/partner/portal/program-evidence', async (_match, request) => {
+    requireHttpsForExternalHost(request, trustProxy);
     await limitSubmission(request);
     const runtime = currentRuntime();
     if (!runtime?.programCases || !runtime.partnerMemberships) {

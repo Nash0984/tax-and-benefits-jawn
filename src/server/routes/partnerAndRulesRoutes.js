@@ -1,6 +1,7 @@
 import { AppError } from '../../errors.js';
 import { actorIdentifier } from '../../audit/actorIdentity.js';
 import { callTool, toolList } from '../../mcp/tools.js';
+import { requireHttpsForExternalHost } from '../httpHelpers.js';
 import { registerPartnerEvaluationRoutes } from './partnerEvaluationRoutes.js';
 
 // What a partner may report for Medicaid, or null when the agency takes no Medicaid partner records.
@@ -32,6 +33,7 @@ export function registerPartnerAndRulesRoutes({
   personAuth,
   rulesContext,
   readJson,
+  trustProxy = false,
 }) {
   if (abawdRules) {
     // The same cited-rules tools the MCP server offers, over HTTP for the rules page. Read-only; nothing is stored.
@@ -90,7 +92,10 @@ export function registerPartnerAndRulesRoutes({
       return { status: 200, body: partnerApiSpec ?? {} };
     });
 
-    publicRoute('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
+    publicRoute('POST', '/api/partner/records', async (_match, request) => {
+      requireHttpsForExternalHost(request, trustProxy);
+      return { status: 201, body: partners.submitRecord(await readJson(request)) };
+    });
 
     adminRoute('GET', '/api/admin/partners', async () => ({
       status: 200, body: { ...partners.listPartners(), agencyId: currentRuntime().agencyId },

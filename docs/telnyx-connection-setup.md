@@ -89,7 +89,7 @@ can be retained. No earlier reply is backfilled.
 
 When that policy is active, the message text is encrypted with AES-256-GCM
 before it is stored in the selected agency database. The encryption key is
-`SUPPORT_CONTENT_ENCRYPTION_KEY` when configured, otherwise `SESSION_SECRET`;
+`SUPPORT_CONTENT_ENCRYPTION_KEY` (at least 32 bytes; it does not fall back to `SESSION_SECRET`);
 the per-agency key is derived with HKDF and a domain separator. Keep the chosen
 secret stable while retained replies exist: changing it makes previously stored
 content unreadable. Staff review is available only to roles named in the active

@@ -474,7 +474,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
           throw new AppError(
             409,
             'amount_mismatch',
-            `The amount does not match the calculation. The rules give ${dollars(calculation.benefit)}. To award a different amount, send the case to a supervisor with a reason.`,
+            `The amount does not match the calculation. The rules give ${dollars(calculation.benefit)}. Update the case facts and re-evaluate, or send the case to a supervisor for review.`,
             { calculated: calculation.benefit },
           );
         }
