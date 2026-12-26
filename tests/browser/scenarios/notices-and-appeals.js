@@ -92,7 +92,7 @@ try {
   await signInAs('tester');
   await navigate(page);
   await wait("document.querySelector('.pc-appeal-card .message-warning')");
-  assert.match(await text('.pc-appeal-card .message-warning'), /Yes.*42 CFR 431\.230 and 431\.231.*does not continue, stop or restart benefits/s);
+  assert.match(await text('.pc-appeal-card .message-warning'), /Answer: Yes\..*42 CFR 431\.230 and 431\.231.*does not continue, stop or restart benefits/s);
   await responsive('Staff see the continued benefits answer');
   await picture('staff-continued-benefits', '.pc-appeal-card');
   assert.deepEqual(browser.exceptions, []);

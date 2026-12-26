@@ -59,8 +59,9 @@ function noticeBodyForm(view, actions, { revise = null } = {}) {
     h('p', { class: 'pc-muted' }, `Draft type: ${kind}. This must match the current human decision.`),
     view.noticeChecklist ? h('details', { class: 'disclosure' },
       h('summary', {}, 'What this notice must say'),
-      h('p', { class: 'pc-muted' }, `A reviewer checks for each part before approving the notice. ${checklistNote(view.noticeChecklist)}`),
-      h('ul', { class: 'pc-list' }, view.noticeChecklist.parts.map((part) => h('li', {}, partLabel(part))))) : null,
+      h('div', { class: 'disclosure-body' },
+        h('p', { class: 'pc-muted' }, `A reviewer checks for each part before approving the notice. ${checklistNote(view.noticeChecklist)}`),
+        h('ul', { class: 'pc-list' }, view.noticeChecklist.parts.map((part) => h('li', {}, partLabel(part)))))) : null,
     fillSuggestion,
     field(title.id, 'Notice title', title),
     field(body.id, 'Draft notice text', body,
@@ -136,7 +137,8 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
   if (!applicant && revision.reviewNote) card.append(h('p', {}, `Staff review note: ${revision.reviewNote}`));
   if (!applicant && revision.checkedParts) card.append(h('details', { class: 'disclosure' },
     h('summary', {}, `Required parts the reviewer checked (${revision.checkedParts.length})`),
-    h('ul', { class: 'pc-list' }, revision.checkedParts.map((part) => h('li', {}, partLabel(part))))));
+    h('div', { class: 'disclosure-body' },
+      h('ul', { class: 'pc-list' }, revision.checkedParts.map((part) => h('li', {}, partLabel(part)))))));
   if (applicant) {
     card.append(h('p', { class: 'pc-muted' },
       `Made available in your account ${revision.delivery?.availableAt || 'at an unrecorded time'}. This is in-app access only, not proof of external legal service.`));
@@ -215,12 +217,13 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
 }
 
 function continuedBenefitsCard({ question, answer, countsAsYes, staffRule, citation }, applicant) {
-  const said = h('p', {}, h('strong', {}, `${question} `), continueAnswers.get(answer));
   if (applicant) {
-    return h('div', {}, said,
+    return h('div', {}, h('p', {}, h('strong', {}, `${question} `), continueAnswers.get(answer)),
       answer === 'no' ? null : h('p', { class: 'pc-muted' }, 'The agency must decide this. This request does not make benefits continue by itself.'));
   }
-  return h('div', { class: `message ${countsAsYes ? 'message-warning' : 'message-info'}` }, said,
+  return h('div', { class: `message ${countsAsYes ? 'message-warning' : 'message-info'}` },
+    h('strong', {}, 'Continued benefits'),
+    h('p', {}, `The resident was asked: “${question}” Answer: ${continueAnswers.get(answer)}.`),
     answer === 'not_answered' && countsAsYes ? h('p', {}, 'For this program, no answer counts as yes.') : null,
     h('p', {}, staffRule, citation ? ` ${citation}.` : null),
     h('p', {}, 'This app does not continue, stop or restart benefits. Staff must act on this in the system that issues them.'));
