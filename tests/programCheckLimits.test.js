@@ -34,6 +34,28 @@ async function met(pkg, ruleId, values) {
   return result.model.portfolio_check_0 === 1;
 }
 
+/**
+ * Checks each limit at its edge: met at the limit, not met one step over. One solver run takes up to 30 checks, so the
+ * facts of each check get names of their own and share a run.
+ */
+async function assertLimits(limits) {
+  for (let start = 0; start < limits.length; start += 15) {
+    const batch = limits.slice(start, start + 15);
+    const values = {};
+    const encodings = batch.flatMap(({ id, date = '2026-12-26', fact, limit, others = {} }, index) => [limit, limit + 1].map((value, step) => {
+      const rule = packageOn(id, date).encodings.find((item) => item.id === id);
+      const own = (name) => `${name}_${index}_${step}`;
+      for (const [name, amount] of Object.entries({ ...others, [fact]: value })) values[own(name)] = amount;
+      return { z3Logic: inspectPortfolioExpression(rule.z3Logic).requiredFacts
+        .reduce((logic, { name }) => logic.replaceAll(new RegExp(`\\b${name}\\b`, 'g'), own(name)), rule.z3Logic) };
+    }));
+    const { model } = await runZ3({ kind: 'portfolio', facts: { values }, rules: { encodings } });
+    for (const [index, { id, date }] of batch.entries()) {
+      assert.deepEqual([model[`portfolio_check_${index * 2}`], model[`portfolio_check_${index * 2 + 1}`]], [1, 0], `${id} on ${date}`);
+    }
+  }
+}
+
 test('a program check that reads the same facts as its shared rule gives the same answer on every date', () => {
   const found = new Map(['same', 'different', 'different_facts'].map((status) => [status, new Set()]));
   for (const pkg of current) {
@@ -93,12 +115,8 @@ test('SNAP gross income limits match the USDA chart of November 2026', async () 
     fr_nh_snap_bbce_185fpl: 200, fr_nm_snap_gross_income_165fpl: 200, fr_or_snap_gross_income_185fpl: 200,
     fr_tx_snap_gross_130fpl: 165, fr_wv_snap_gross_income_130fpl: 200,
   };
-  for (const [id, percent] of Object.entries(chart)) {
-    const pkg = packageOn(id, '2026-12-26');
-    const at = (income) => met(pkg, id, { monthlyGrossIncome: income, federalPovertyLevel: 2000 });
-    assert.equal(await at(percent * 20), true, id);
-    assert.equal(await at(percent * 20 + 1), false, id);
-  }
+  await assertLimits(Object.entries(chart).map(([id, percent]) => ({
+    id, fact: 'monthlyGrossIncome', limit: percent * 20, others: { federalPovertyLevel: 2000 } })));
   const pennsylvania = packagesWith('fr_pa_snap_gross_income_160fpl');
   assert.equal(pennsylvania.length, 2);
   for (const pkg of pennsylvania) assert.match(pkg.rules[0].ruleName, /200% of the federal poverty level/);
@@ -147,12 +165,10 @@ test('cash assistance time limits match each jurisdiction’s law or plan', asyn
     fr_ri_tanf_48_month_limit: 60, // R.I. Gen. Laws 40-5.2-10(h)
     fr_wi_tanf_lifetime_limit: 48, // Wis. Stat. 49.145(2)(n)
   };
-  for (const [id, limit] of Object.entries(months)) {
-    const pkg = packageOn(id, '2026-12-26');
-    const [fact] = inspectPortfolioExpression(pkg.encodings.find((rule) => rule.id === id).z3Logic).requiredFacts;
-    assert.equal(await met(pkg, id, { [fact.name]: limit }), true, id);
-    assert.equal(await met(pkg, id, { [fact.name]: limit + 1 }), false, id);
-  }
+  await assertLimits(Object.entries(months).map(([id, limit]) => {
+    const rule = packageOn(id, '2026-12-26').encodings.find((item) => item.id === id);
+    return { id, fact: inspectPortfolioExpression(rule.z3Logic).requiredFacts[0].name, limit };
+  }));
 });
 
 test('dollar limits change on the day the law changes them', async () => {
@@ -172,12 +188,10 @@ test('dollar limits change on the day the law changes them', async () => {
     ['fr_chi_cook_senior_freeze_income', '2027-01-01', { grossAnnualIncomeCents: 7700000 }],
     ['fr_chi_cook_senior_freeze_income', '2028-01-01', { grossAnnualIncomeCents: 7900000 }],
   ];
-  for (const [id, date, values] of cases) {
-    const pkg = packageOn(id, date);
-    const [[name, limit]] = Object.entries(values);
-    assert.equal(await met(pkg, id, values), true, `${id} on ${date}`);
-    assert.equal(await met(pkg, id, { [name]: limit + 1 }), false, `${id} on ${date}`);
-  }
+  await assertLimits(cases.map(([id, date, values]) => {
+    const [[fact, limit]] = Object.entries(values);
+    return { id, date, fact, limit };
+  }));
 });
 
 test('local and first-application income limits use the measure in force on the date', async () => {
@@ -226,11 +240,8 @@ test('child care and CHIP income limits match each jurisdiction’s table, on bo
     ['fr_az_chip_income_200fpl', '2026-12-26', 225, 'federalPovertyLevel'], // AHCCCS, February 1, 2026
     ['fr_pa_chip_income_300fpl', '2026-12-26', 314, 'federalPovertyLevel'], // Pennsylvania CHIP handbook 1.1
   ];
-  for (const [id, date, percent, measure] of limits) {
-    const pkg = packageOn(id, date);
-    assert.equal(await met(pkg, id, { monthlyGrossIncome: percent * 50, [measure]: 5000 }), true, `${id} on ${date}`);
-    assert.equal(await met(pkg, id, { monthlyGrossIncome: percent * 50 + 1, [measure]: 5000 }), false, `${id} on ${date}`);
-  }
+  await assertLimits(limits.map(([id, date, percent, measure]) => ({
+    id, date, fact: 'monthlyGrossIncome', limit: percent * 50, others: { [measure]: 5000 } })));
 });
 
 test('a child care renewal says that the first-application limit is not the renewal limit', () => {
