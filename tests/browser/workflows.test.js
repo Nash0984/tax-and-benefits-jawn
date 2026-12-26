@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { chromiumPath } from '../../scripts/browser/chromiumPath.js';
 
 const scenarios = [
+  ['agency colors', 'agency-colors.js'],
   ['AI provider settings', 'ai-provider-settings.js'],
   ['applicant consent on mobile', 'applicant-consent-mobile.js'],
   ['code delivery', 'code-delivery.js'],
