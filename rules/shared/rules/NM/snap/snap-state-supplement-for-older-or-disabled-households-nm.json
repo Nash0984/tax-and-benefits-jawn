@@ -1,0 +1,149 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state-supplement-for-older-or-disabled-households.nm",
+  "title": "New Mexico: monthly supplement for older or disabled SNAP households",
+  "statement": "The most New Mexico adds each month so that a SNAP household where everyone is 60 or older or disabled, with no pay, gets $100 in all when its federal benefit is the federal minimum or less.",
+  "program": "snap",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "household",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "every_member_is_elderly_or_disabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "every_member_gets_federal_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "hh_has_earned_income",
+      "unit": "bool"
+    },
+    {
+      "fact": "federal_snap_benefit_is_at_or_under_the_federal_minimum",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_benefit_amount",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "every_member_is_elderly_or_disabled"
+                },
+                {
+                  "fact": "every_member_gets_federal_snap"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "hh_has_earned_income"
+                    }
+                  ]
+                },
+                {
+                  "fact": "federal_snap_benefit_is_at_or_under_the_federal_minimum"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    10000,
+                    {
+                      "fact": "snap_benefit_amount"
+                    }
+                  ]
+                }
+              ]
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.139.502.8(D) NMAC (as amended March 1, 2024)",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/parts/title08/08.139.0502.html",
+          "quote": "(1) all household members qualify and receive federal SNAP program benefits; (2) all household members are elderly or disabled as defined in Subsection A of 8.139.100.7 NMAC; (3) the household does not receive any earned income; and (4) the household receives a federal SNAP program allotment amount, prior to any claim recoupment, of less than or equal to the federal minimum allotment.",
+          "quote_sha256": "c63ee1d6e5ec79ca5b41ecc2ae3fba7a83d59d63ec4cf00d41bb4d83068593cc",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Mexico Governor, Governor expands SNAP access, September 23, 2024",
+          "role": "explains",
+          "url": "https://www.hca.nm.gov/2024/09/23/governor-expands-snap-access-increases-benefits-for-new-mexicans",
+          "quote": "raising the minimum benefit from $32 to $100 per month",
+          "quote_sha256": "fcb8cbdbec5fefe7ac75c4d341f038aebd28f7d6ee70a51ac30fe6e7c2127569",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "No separate application is needed.",
+      "title": "New Mexico: monthly supplement for older or disabled SNAP households"
+    }
+  ],
+  "tests": [
+    {
+      "name": "A $25 federal benefit gets $75",
+      "on": "2026-12-26",
+      "facts": {
+        "every_member_is_elderly_or_disabled": true,
+        "every_member_gets_federal_snap": true,
+        "hh_has_earned_income": false,
+        "federal_snap_benefit_is_at_or_under_the_federal_minimum": true,
+        "snap_benefit_amount": 2500
+      },
+      "expect": 7500
+    },
+    {
+      "name": "A household with pay gets none",
+      "on": "2026-12-26",
+      "facts": {
+        "every_member_is_elderly_or_disabled": true,
+        "every_member_gets_federal_snap": true,
+        "hh_has_earned_income": true,
+        "federal_snap_benefit_is_at_or_under_the_federal_minimum": true,
+        "snap_benefit_amount": 2500
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NM/snap/snap-state-supplement-for-older-or-disabled-households-nm.json"
+    }
+  ]
+}

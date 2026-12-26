@@ -5,6 +5,8 @@ const legalBasisFields = new Set([
   'citation', 'url', 'locator', 'quote', 'quote_sha256', 'role', 'role_detail',
   'document_id', 'document_type', 'retrieved_at', 'reviewed_by', 'role_note', 'document_sha256',
 ]);
+// The rules repository says this in a version's notes when it is an app's own setting or sample, not law.
+const NO_LAW_SETS_IT = /\bno law (?:read here )?(?:sets|gives|is cited for)\b/i;
 const text = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
 
 /**
@@ -44,8 +46,10 @@ export function inspectRuleSources(record, version) {
 
   const missingLegalBasis = legalBasis.length === 0;
   const missingPrimaryQuote = version?.evidence?.tier === 0 && !hasPrimaryQuote;
-  const missingReviewEvidence = !validRuleDate(versionEvidence?.verified_at)
+  const noReviewRecorded = !validRuleDate(versionEvidence?.verified_at)
     || !text(versionEvidence?.verified_by, 2000);
+  // There is no law to review an app setting against, so it is not waiting for a review.
+  const appSetting = noReviewRecorded && NO_LAW_SETS_IT.test(version?.notes ?? '');
   return {
     status: invalidEntries ? 'invalid'
       : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
@@ -56,7 +60,8 @@ export function inspectRuleSources(record, version) {
     invalidEntries,
     missingLegalBasis,
     missingPrimaryQuote,
-    missingReviewEvidence,
+    missingReviewEvidence: noReviewRecorded && !appSetting,
+    appSetting,
     verifiedAt: validRuleDate(versionEvidence?.verified_at) ? versionEvidence.verified_at : null,
     verifiedBy: text(versionEvidence?.verified_by, 2000) ? versionEvidence.verified_by.trim() : null,
     reviewDueOn: versionEvidence?.review_due_on ?? null,

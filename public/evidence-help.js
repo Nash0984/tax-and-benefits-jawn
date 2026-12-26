@@ -45,9 +45,11 @@ export function snapshotMatchLabel(matches, fingerprint) {
   return matches ? 'The saved record matches its fingerprint.' : 'The saved record does not match its fingerprint.';
 }
 
-/** The warnings shown with any result that rests on an unreviewed rule or table, or on an earlier year's figures. */
+/** The warnings shown with any result that rests on an unreviewed rule or table, an app setting, or an earlier year's figures. */
 export const reviewMarkNote = (item) => [
   item?.reviewMark ? h('p', { class: 'message message-warning' },
     'Not yet reviewed. No review is recorded for a rule or table behind this result.') : null,
+  item?.settingMark ? h('p', { class: 'message message-warning' },
+    'App setting. This result uses a setting an app chose. No law sets it.') : null,
   item?.figuresNote ? h('p', { class: 'message message-warning' }, item.figuresNote) : null,
 ];

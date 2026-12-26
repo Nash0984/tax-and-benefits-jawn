@@ -16,42 +16,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2010-10-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, North Dakota, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2010 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL and net income less than or equal to 100 percent of the FPL.",
+          "quote_sha256": "93daee3d3a5bc6836c1600c2235b519daa6442a7fb1230dd5560b4ef54904169",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row North Dakota",
+          "quote": "|North Dakota |All households are eligible (Statement on application/ recertification forms and pamphlet) |No limit on assets |200% |",
+          "quote_sha256": "b554b983fd03495fc9f43a67861fee5daf0cdba086c017482f88da030b98166c",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| North Dakota | All households are eligible (Statement on application/ recertification forms and pamphlet) | No limit on assets | 200% |",
           "quote_sha256": "032b723c00d68dcac1faa9b0304621af0d6491a4880f569356aa82515f36f243"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.nd."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, North Dakota",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Before this only a net income limit applied."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2010-10-01",
+      "on": "2010-10-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

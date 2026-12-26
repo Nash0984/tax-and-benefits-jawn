@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ri",
+  "title": "Income tax: what a filer who is older or blind gets, Rhode Island",
+  "statement": "The Rhode Island income tax gives nothing extra for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Rhode Island tax agency",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(3)(B)(I); 2027 inflation advisory ADV 2026-24",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm",
+          "quote": "(I) Rhode Island Basic Standard Deduction. Only the Rhode Island standard deduction shall be allowed in accordance with the following table:",
+          "quote_sha256": "06bd885f498599b8dbde2e28509c7e99b74ba4d6f9501b10f20994b26e96360e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Trap: the same section still prints an \"Additional standard deduction for the aged and blind\" of $1,300 and $1,050, but that belongs to the rules for tax years before 2011. From January 1, 2011 \"and thereafter\" only the basic deduction in (c)(3)(B) applies, and it has no added amount. The 2026 and 2027 advisories list amounts by filing status only. The property tax relief credit for people 65 or older or disabled and the Social Security and pension modifications are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Rhode Island"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(3)(B)(I); 2027 inflation advisory ADV 2026-24",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm",
+          "quote": "(I) Rhode Island Basic Standard Deduction. Only the Rhode Island standard deduction shall be allowed in accordance with the following table:",
+          "quote_sha256": "06bd885f498599b8dbde2e28509c7e99b74ba4d6f9501b10f20994b26e96360e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Trap: the same section still prints an \"Additional standard deduction for the aged and blind\" of $1,300 and $1,050, but that belongs to the rules for tax years before 2011. From January 1, 2011 \"and thereafter\" only the basic deduction in (c)(3)(B) applies, and it has no added amount. The 2026 and 2027 advisories list amounts by filing status only. The property tax relief credit for people 65 or older or disabled and the Social Security and pension modifications are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Rhode Island"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    },
+    {
+      "name": "Rhode Island, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/policy-parameters/income-tax-age-65-or-blind-ri.json"
+    }
+  ]
+}

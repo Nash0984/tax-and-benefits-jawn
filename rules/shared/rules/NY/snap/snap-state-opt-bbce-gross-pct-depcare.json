@@ -15,42 +15,47 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-06-29"
+        "from": "2009-03-25"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+          "citation": "New York OTDA, 16-ADM-06 (June 2016)",
           "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "locator": "Section III",
+          "quote": "on March 25, 2009, as established in 09 ADM-06, OTDA further expanded BBCE for SNAP households that incur and are responsible for paying out-of-pocket dependent care expenses for a member of the SNAP household. OTDA expanded categorical eligibility for these households to 200% of FPL.",
+          "quote_sha256": "a292a0c3385765d3239bc12db928e72020343357dbfd834611b0e154cd31d6f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| New York | Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) | No limit on assets | 200% |",
           "quote_sha256": "78908587f79e048234f26f9e08a37e6eacff3a147d41b22d5ac5d46d2fb625f6"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce",
-          "document_type": "notice",
-          "retrieved_at": "2026-10-12",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "June 29, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one New York's own directive gives."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, New York (households with dependent care)",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Households with a member disqualified for a program violation or a work rule are not covered."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2009-03-25",
+      "on": "2009-03-25",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

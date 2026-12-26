@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ga",
+  "title": "Income tax: what a filer who is older or blind gets, Georgia",
+  "statement": "The Georgia income tax gives nothing extra for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Georgia tax agency",
+  "jurisdiction": "GA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. 48-7-27(a)(1); Employer's Withholding Tax Guide 2025, changes effective January 1, 2024",
+          "role": "sets",
+          "url": "https://dor.georgia.gov/document/document-document/2025-employers-tax-guide-updated-june-2025/download",
+          "quote": "The additional deductions for taxpayers who are over the age of 65 and/or blind were eliminated.",
+          "quote_sha256": "d9315b2ffa4be5e416f2ef20f6680c9b4d6da4bab6f7e7bbaf4e76fbeff6ed8d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The old $1,300 for age 65 and $1,300 for blindness ended after tax year 2023. The 2025 estimated tax form agrees: \"(After 12/31/23, there are no more additional $1,300 deductions for tax- payers who are age 65 or older or blind.)\" HB 463 of 2026 raises the retirement income exclusion for people 65 or older; that exclusion is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Georgia"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. 48-7-27(a)(1); Employer's Withholding Tax Guide 2025, changes effective January 1, 2024",
+          "role": "sets",
+          "url": "https://dor.georgia.gov/document/document-document/2025-employers-tax-guide-updated-june-2025/download",
+          "quote": "The additional deductions for taxpayers who are over the age of 65 and/or blind were eliminated.",
+          "quote_sha256": "d9315b2ffa4be5e416f2ef20f6680c9b4d6da4bab6f7e7bbaf4e76fbeff6ed8d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The old $1,300 for age 65 and $1,300 for blindness ended after tax year 2023. The 2025 estimated tax form agrees: \"(After 12/31/23, there are no more additional $1,300 deductions for tax- payers who are age 65 or older or blind.)\" HB 463 of 2026 raises the retirement income exclusion for people 65 or older; that exclusion is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Georgia"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Georgia, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    },
+    {
+      "name": "Georgia, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GA/policy-parameters/income-tax-age-65-or-blind-ga.json"
+    }
+  ]
+}

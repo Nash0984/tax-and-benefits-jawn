@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.md",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Maryland",
+  "statement": "The gross income and asset limits a household in Maryland must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Maryland SNAP agency",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "all households with income below 200 percent of the federal poverty guidelines",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455300,
+              "4": 550000,
+              "5": 644700,
+              "6": 739400,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland SNAP Manual Section 115, Categorical Eligibility, November 2026",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/115%20Categorical%20Eligibility/115-Categorical-Eligibility-Nov-2026.pdf",
+          "quote": "1 $2,660 2 $3,607 3 $4,553 4 $5,500 5 $6,447 6 $7,394 7 $8,340 8 $9,287 Each Additional Household Member $947",
+          "quote_sha256": "b0704a434840379ae2c198d201914ebe4712169fbdff0b52c60439044bd66541",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/115%20Categorical%20Eligibility/115-Categorical-Eligibility-Nov-2026.pdf",
+          "quote": "Categorically eligible households are not subject to the gross and net income test and do not have to meet resource limits.",
+          "quote_sha256": "d6195968978580c46ed8844262debd815933c1f0c12ed39d27b94ef700b1343e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/115%20Categorical%20Eligibility/115-Categorical-Eligibility-Nov-2026.pdf",
+          "quote": "Categorically eligible households are not subject to the gross and net income test and do not have to meet resource limits.",
+          "quote_sha256": "d6195968978580c46ed8844262debd815933c1f0c12ed39d27b94ef700b1343e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Section 115 also lists disqualified households that are not categorically eligible. A household over the limit: Section 115 examples: a household over 200 percent \"is not categorically eligible\" and is denied \"because gross income exceeds the gross income limit.\" The section read does not spell out an elderly or disabled household over 200 percent.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Maryland"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "all households with income below 200 percent of the federal poverty guidelines",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455300,
+              "4": 550000,
+              "5": 644700,
+              "6": 739400,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/snap/snap-categorical-eligibility-limits-md.json"
+    }
+  ]
+}

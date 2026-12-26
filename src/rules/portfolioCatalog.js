@@ -6,6 +6,7 @@ import { inspectPortfolioExpression } from './portfolioExpressions.js';
 import { portfolioFactMetadata } from './portfolioFactSchema.js';
 import { EARLIER_PORTFOLIO_WORKFLOWS, hasReviewedReplacement, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
+import { installedSharedRules } from './shared/release.js';
 
 const directory = fileURLToPath(new URL('../../rules/portfolio/', import.meta.url));
 const sharedDirectory = fileURLToPath(new URL('../../rules/shared/', import.meta.url));
@@ -76,6 +77,20 @@ function loadVerifiedMedicaidSourceDates(packages, manifest) {
   }
   return dates;
 }
+/**
+ * A check this app copied from an older source, which the shared rules have since retired because no law supports it.
+ * It stops running and becomes a staff item with the reason. When a package has no other check, it still runs, because
+ * an application and a staff decision both need one, and staff are told not to use its result.
+ */
+function retirementReason(rule) {
+  const reason = installedSharedRules().retirementReason(rule.id);
+  if (reason === null) return null;
+  // Leave out sentences that only point to another rule file. Staff cannot use them.
+  const plain = reason.split(/(?<=[a-z0-9)"]\.)\s+(?=[A-Z])/)
+    .filter((sentence) => !/\b[a-z]+(?:[-.][a-z0-9]+){2,}\b|\b(?:snapshot|repository|this package|its notes?)\b/.test(sentence));
+  return plain.join(' ');
+}
+
 export function loadPortfolioCatalog() {
   if (cached) return cached;
   const manifest = JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8'));
@@ -104,7 +119,15 @@ export function loadPortfolioCatalog() {
     const encodings = [];
     const manualRules = [];
     let executionIssue = null;
+    const retired = new Map(value.current && !value.referenceWorkflow
+      ? rules.map((rule) => [rule, retirementReason(rule)]).filter(([, reason]) => reason !== null) : []);
+    const stopRetired = retired.size < rules.length;
     for (const rule of rules) {
+      if (retired.has(rule)) {
+        manualRules.push({ key: rule.key, ruleName: rule.ruleName, reason: `The shared rules removed this check${stopRetired
+          ? ', so it no longer runs.' : '. Do not use its result.'} ${retired.get(rule)}`.trim() });
+        if (stopRetired) continue;
+      }
       try {
         const inspected = inspectPortfolioExpression(rule.z3Logic);
         for (const field of inspected.requiredFacts) {
@@ -128,7 +151,7 @@ export function loadPortfolioCatalog() {
     const factDefinitions = [...caseFields.values()].map((field) => ({ ...field, ...portfolioFactMetadata(field.name) }));
     const traceabilityIssues = new Set();
     if (scopeIssue) traceabilityIssues.add('Program or jurisdiction mapping needs review.');
-    if (manualRules.length) traceabilityIssues.add(`${manualRules.length} rule${manualRules.length === 1 ? '' : 's'} need staff review because the expression could not be inspected.`);
+    if (manualRules.length) traceabilityIssues.add(`${manualRules.length} rule${manualRules.length === 1 ? '' : 's'} need staff review because the app cannot settle ${manualRules.length === 1 ? 'it' : 'them'}.`);
     if (!factDefinitions.length) traceabilityIssues.add('No typed case facts are connected to this package.');
     for (const rule of rules) {
       if (!rule.description?.trim()) traceabilityIssues.add(`${rule.ruleName || rule.id}: human-readable explanation is missing.`);

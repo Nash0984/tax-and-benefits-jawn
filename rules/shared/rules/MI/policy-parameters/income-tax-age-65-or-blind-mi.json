@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.mi",
+  "title": "Income tax: what a filer who is older or blind gets, Michigan",
+  "statement": "The Michigan income tax adds to the standard deduction for a filer who is 67 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Michigan tax agency",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 67,
+        "amounts_cents": {
+          "blind_special_exemption": 340000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "MCL 206.30(3) and (9); 2025 MI-1040 instructions, lines 9b, 25 and 26",
+          "role": "sets",
+          "url": "https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction",
+          "quote": "A taxpayer born after 1946 who has reached the age of 67, is allowed a deduction against all income (including, but not limited to, retirement and pension income). This deduction is referred to as the Michigan Standard Deduction: * $20,000 for a single or married filing separate return, or * $40,000 for a married filing joint return",
+          "quote_sha256": "2db1f0014abbb27da42227e715f4fb9d944b489920b201f30f9633863ae6022d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2025. Income limit: None. The age 67 deduction is cut by the personal exemptions claimed ($5,900 each for 2026) for people born after 1952, and by some military and railroad amounts. Two amounts. (1) At 67, one deduction for the return against any income, in place of the retirement subtraction; the older spouse's age counts, and people born before 1946 use other rules. The page says born \"after 1946\"; the statute says born after 1945 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30). For 2026 to 2028 it is no longer cut by Social Security (Public Act 24 of 2025). It is fixed in statute, so it holds for 2027, and it is missing from the record. (2) Blindness, at any age, one per person and shared with deafness and disability: 2025 \"The special exemption allowance for deaf, blind, hemiplegic, paraplegic, quadriplegic, or totally and permanently disabled is $3,400\" (2025 MI-1040 booklet). The 2026 figure is not on any official page read (2026 withholding guide, 2026 MI-1040ES, 2026 forms page); a tax software help page says $3,500, unchecked. No added exemption at 65.",
+      "title": "Income tax: what a filer who is older or blind gets, Michigan"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 67,
+        "amounts_cents": {
+          "age_67_single": 2000000,
+          "age_67_married_filing_separately": 2000000,
+          "age_67_married_filing_jointly": 4000000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "MCL 206.30(3) and (9); 2025 MI-1040 instructions, lines 9b, 25 and 26",
+          "role": "sets",
+          "url": "https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction",
+          "quote": "A taxpayer born after 1946 who has reached the age of 67, is allowed a deduction against all income (including, but not limited to, retirement and pension income). This deduction is referred to as the Michigan Standard Deduction: * $20,000 for a single or married filing separate return, or * $40,000 for a married filing joint return",
+          "quote_sha256": "2db1f0014abbb27da42227e715f4fb9d944b489920b201f30f9633863ae6022d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: None. The age 67 deduction is cut by the personal exemptions claimed ($5,900 each for 2026) for people born after 1952, and by some military and railroad amounts. Two amounts. (1) At 67, one deduction for the return against any income, in place of the retirement subtraction; the older spouse's age counts, and people born before 1946 use other rules. The page says born \"after 1946\"; the statute says born after 1945 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30). For 2026 to 2028 it is no longer cut by Social Security (Public Act 24 of 2025). It is fixed in statute, so it holds for 2027, and it is missing from the record. (2) Blindness, at any age, one per person and shared with deafness and disability: 2025 \"The special exemption allowance for deaf, blind, hemiplegic, paraplegic, quadriplegic, or totally and permanently disabled is $3,400\" (2025 MI-1040 booklet). The 2026 figure is not on any official page read (2026 withholding guide, 2026 MI-1040ES, 2026 forms page); a tax software help page says $3,500, unchecked. No added exemption at 65.",
+      "title": "Income tax: what a filer who is older or blind gets, Michigan"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan, tax year 2025",
+      "on": "2025-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 67,
+        "amounts_cents": {
+          "blind_special_exemption": 340000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      }
+    },
+    {
+      "name": "Michigan, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 67,
+        "amounts_cents": {
+          "age_67_single": 2000000,
+          "age_67_married_filing_separately": 2000000,
+          "age_67_married_filing_jointly": 4000000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/policy-parameters/income-tax-age-65-or-blind-mi.json"
+    }
+  ]
+}

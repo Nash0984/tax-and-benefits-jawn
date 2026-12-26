@@ -1,0 +1,149 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ne",
+  "title": "Income tax: what a filer who is older or blind gets, Nebraska",
+  "statement": "The Nebraska income tax adds to the standard deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Nebraska tax agency",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "2027 Form 1040N-ES, page 5; 2026 Individual Income Tax booklet, line 6 chart",
+          "role": "sets",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf",
+          "quote": "• An unmarried individual (single or head of household), and 65 or older, or blind ... $2,150 65 or older, and blind ... 4,300 • Qualifying surviving spouse, and 65 or older, or blind ... $1,750",
+          "quote_sha256": "c55cac38e63317666665cb4437efe916f8aba3a16ff871e853f703a12b26037e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.14(3) (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "quote": "(3) Aged or blind. For taxable years beginning in 2026, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,650. The additional standard deduction amount is increased to $2,050 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "7267be35b55bf281b7aa9c4ce83a8ce599cca6796fa189ff79ea5b210950affe",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The 2026 booklet's chart gives the 2026 amounts: \"Single 0 $8,850 1 $10,900 2 $12,950\", so $2,050 a box, and \"Head of Household 0 $12,950 1 $15,000 2 $17,050\". The married $1,700 for 2026 is from the record; that part of the chart did not show in the text read here. Married filing separately gets a spouse's amount only when the spouse's exemption can be claimed. Not the federal amounts. Social Security and military retirement exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Nebraska"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 215000,
+          "head_of_household": 215000,
+          "married_filing_jointly": 175000,
+          "married_filing_separately": 175000,
+          "qualifying_surviving_spouse": 175000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "2027 Form 1040N-ES, page 5; 2026 Individual Income Tax booklet, line 6 chart",
+          "role": "sets",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf",
+          "quote": "• An unmarried individual (single or head of household), and 65 or older, or blind ... $2,150 65 or older, and blind ... 4,300 • Qualifying surviving spouse, and 65 or older, or blind ... $1,750",
+          "quote_sha256": "c55cac38e63317666665cb4437efe916f8aba3a16ff871e853f703a12b26037e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The 2026 booklet's chart gives the 2026 amounts: \"Single 0 $8,850 1 $10,900 2 $12,950\", so $2,050 a box, and \"Head of Household 0 $12,950 1 $15,000 2 $17,050\". The married $1,700 for 2026 is from the record; that part of the chart did not show in the text read here. Married filing separately gets a spouse's amount only when the spouse's exemption can be claimed. Not the federal amounts. Social Security and military retirement exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Nebraska"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nebraska, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Nebraska, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 215000,
+          "head_of_household": 215000,
+          "married_filing_jointly": 175000,
+          "married_filing_separately": 175000,
+          "qualifying_surviving_spouse": 175000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/policy-parameters/income-tax-age-65-or-blind-ne.json"
+    }
+  ]
+}

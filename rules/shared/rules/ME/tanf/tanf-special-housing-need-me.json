@@ -1,0 +1,83 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.special-housing-need.me",
+  "title": "Maine TANF: special housing need allowance",
+  "statement": "Up to $300 a month that Maine adds to the TANF standard of need and to the largest grant for a family whose rent, mortgage, property tax and homeowner's insurance come to at least half of its income.",
+  "program": "tanf",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-26"
+      },
+      "status": "active",
+      "value": {
+        "addition_to_standard_of_need_cents": 30000,
+        "addition_to_maximum_grant_cents": 30000,
+        "housing_costs_at_least_percent_of_income": 50,
+        "income_for_the_half_test": "basic grant plus child support (less the $50 pass-through) plus countable income",
+        "housing_costs_counted": [
+          "rent",
+          "lot rent",
+          "mortgage",
+          "property taxes",
+          "homeowner's insurance"
+        ],
+        "child_only_units_can_get_it": true
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 C.M.R. Ch. 331, Ch. IV, G(4); 22 M.R.S. 3762(3)(B)(6)",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf",
+          "quote": "d. When the amount obtained in (c) is equal to or greater than 50% subtract the TANF or PaS countable income from the Special Need Full Standard of Need. The grant amount is the deficit up to the maximum Special Need payment for the size of the assistance group.",
+          "quote_sha256": "777f09a66b0979315cb635154a95414903f4c8daeedca4f72c4531ffc0ca1b96",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "The start date is the day the rule was read; the allowance is older. The rule runs the half-of-income test once a family is eligible, so it changes the payment. It also says a person can get the allowance without a basic grant, so a family up to $300 over the standard should ask the agency.",
+      "title": "Maine TANF: special housing need allowance"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maine special housing need on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "addition_to_standard_of_need_cents": 30000,
+        "addition_to_maximum_grant_cents": 30000,
+        "housing_costs_at_least_percent_of_income": 50,
+        "income_for_the_half_test": "basic grant plus child support (less the $50 pass-through) plus countable income",
+        "housing_costs_counted": [
+          "rent",
+          "lot rent",
+          "mortgage",
+          "property taxes",
+          "homeowner's insurance"
+        ],
+        "child_only_units_can_get_it": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/tanf/tanf-special-housing-need-me.json"
+    }
+  ]
+}

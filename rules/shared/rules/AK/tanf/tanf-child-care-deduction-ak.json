@@ -1,0 +1,69 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.child-care-deduction.ak",
+  "title": "TANF: child care costs taken off a new applicant's pay, Alaska",
+  "statement": "What Alaska takes off a new applicant's pay for child care when it tests income for TANF. Up to $200 a month for each child under 2 and $175 for each child 2 or older. The screening rule tanf.screen.income-under-limit.ak leaves this out, so a family with child care costs can pass with more pay than that rule shows.",
+  "program": "tanf",
+  "agency": "Alaska TANF agency",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-26"
+      },
+      "status": "active",
+      "value": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "max_cents_under_age_2": 20000,
+        "max_cents_age_2_or_older": 17500,
+        "max_cents_incapacitated_parent": 17500,
+        "no_cap": false
+      },
+      "legal_basis": [
+        {
+          "citation": "7 AAC 45.485(a)(2)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.485&secStart=7.45.470",
+          "quote": "(A) $200 each month for each dependent child under the age of two whose needs are included in determining ATAP eligibility and payment; (B) $175 each month for each dependent child age two or older whose needs are included in determining ATAP eligibility and payment",
+          "quote_sha256": "fe88153354e4a51ff2e424fb96ead7c7556ff618a49e2a30ea7fab9ad75d1322",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "The rule read on December 26, 2026 is older than this start date, which is the day it was read; its own first day was not found. In force on the code page read December 26, 2026. Applies to countable earned income under 7 AAC 45.470(b), the need-standard test. The 185 percent gross test takes nothing off.",
+      "title": "TANF: child care costs taken off a new applicant's pay, Alaska"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska child care deduction on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "max_cents_under_age_2": 20000,
+        "max_cents_age_2_or_older": 17500,
+        "max_cents_incapacitated_parent": 17500,
+        "no_cap": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/tanf/tanf-child-care-deduction-ak.json"
+    }
+  ]
+}

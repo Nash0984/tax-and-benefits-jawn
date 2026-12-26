@@ -1,0 +1,133 @@
+{
+  "format": "rule-record/1",
+  "id": "phl.basic-systems-repair-program.income-limit-each-person-above-8",
+  "title": "Philadelphia Basic Systems Repair Program (BSRP) income limit, added for each person above 8",
+  "statement": "For a household of more than 8 people, add this amount for each person above 8 to the yearly income limit for 8.",
+  "program": "philadelphia-basic-systems-repair-program",
+  "agency": "Philadelphia Housing Development Corporation",
+  "jurisdiction": "PHL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2025-12-10"
+      },
+      "status": "active",
+      "value": 576000,
+      "legal_basis": [
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 60% column",
+          "role": "sets",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "quote": "For families/households with more than 8 persons, add for each additional person:\n$2,400 $5,500 $4,800 $5,760 $7,650 $9,550 $11,000 $11,500",
+          "quote_sha256": "3a711c0bf347ef5cdd77d114dbdc63b8d979faa8a91e3894bd72eda281efacf9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The partner portal needs this figure and the shared rules did not hold it."
+      },
+      "notes": "The program used 60 percent of area median income until December 10, 2025."
+    },
+    {
+      "effective": {
+        "from": "2025-12-11",
+        "to": "2026-03-31"
+      },
+      "status": "active",
+      "value": 955000,
+      "legal_basis": [
+        {
+          "citation": "Philadelphia City Council Resolution No. 250955, adopted December 11, 2025 (H.O.M.E. Program Statement and Budget)",
+          "role": "sets",
+          "url": "https://phila.legistar.com/LegislationDetail.aspx?FullText=1&GUID=EFAFE2C4-9D6C-4A0F-81D6-648E8C17ED8B&ID=7720192&Options=ID%7CText%7C&Search",
+          "locator": "Basic Systems Repair Program paragraph and Targeted AMI table",
+          "quote": "Eligible grant recipients shall be homeowners with household income up to 100% percent of AMI, and in owner-occupied homes which are eligible according to BSRP’s existing criteria.",
+          "quote_sha256": "8c30572c5c9f6246ac8ef1d99000b4a98b746e19064acb74f4fe2120078ee593",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PHDC, 2025 Income Eligibility Limits for Programs, 100% column",
+          "role": "sets",
+          "url": "https://phdcphila.org/wp-content/uploads/incomeguidelines/Income-Limits-tables-for-DHCD-and-PHDC-websites-2025-2026.pdf",
+          "quote": "For families/households with more than 8 persons, add for each additional person:\n$2,400 $5,500 $4,800 $5,760 $7,650 $9,550 $11,000 $11,500",
+          "quote_sha256": "3a711c0bf347ef5cdd77d114dbdc63b8d979faa8a91e3894bd72eda281efacf9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The partner portal needs this figure and the shared rules did not hold it."
+      },
+      "notes": "The start is the day City Council adopted the 100 percent limit; the program may have begun using it later."
+    },
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": 980000,
+      "legal_basis": [
+        {
+          "citation": "PHDC, Basic Systems Repair Program, Income Guidelines",
+          "role": "sets",
+          "url": "https://phdcphila.org/residents-and-landlords/home-repair-improvements/basic-systems-repair-program/",
+          "quote": "| More than 8, add per person | $9,800 |",
+          "quote_sha256": "6c8e926f12bb18b85baf20db3235dec9b1bd93eba936d8e68750a227f0a749ba",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The partner portal needs this figure and the shared rules did not hold it."
+      },
+      "notes": "The start follows the April 1 date the city used for the 2025 table; the 2026 table shows no date of its own."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2025-10-01",
+      "on": "2025-10-01",
+      "facts": {},
+      "expect": 576000
+    },
+    {
+      "name": "In force on 2025-12-11",
+      "on": "2025-12-11",
+      "facts": {},
+      "expect": 955000
+    },
+    {
+      "name": "In force on 2026-04-01",
+      "on": "2026-04-01",
+      "facts": {},
+      "expect": 980000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PHL/philadelphia-basic-systems-repair-program/phl-basic-systems-repair-program-income-limit-each-person-above-8.json"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ar",
+  "title": "Income tax: what a filer who is older or blind gets, Arkansas",
+  "statement": "The Arkansas income tax gives an added credit for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Arkansas tax agency",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 2900,
+          "age_65_special": 2900,
+          "blind": 2900,
+          "deaf": 2900
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "2025 AR1000F instructions, line 7A; 2026 withholding formula",
+          "role": "sets",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf",
+          "quote": "Any taxpayer age 65 or over not claiming a retirement income exemption on line 18 is eligible for an additional $29 (per taxpayer) tax credit. Check the box(es) marked “65 Special”. Add the number of boxes you checked on line 7A. Write the total in the box provided. Multiply the number by $29 and write amount in space provided.",
+          "quote_sha256": "4712845bd94cb2ca94827fa92da96169ba9a8ee255d2346a6e9075a8a54abe91",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Quote is from the 2025 instructions; the 2026 return is not out. The 2026 withholding formula still uses $29 for each credit (https://www.dfa.arkansas.gov/wp-content/uploads/whformula_2026.pdf). The record holds one $29 figure for 2025 and none in its 2026 version, and it doesn't show the second \"65 Special\" $29, so a person 65 or older with no retirement exemption gets $58. The $6,000 retirement exemption is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Arkansas"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arkansas, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 2900,
+          "age_65_special": 2900,
+          "blind": 2900,
+          "deaf": 2900
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/policy-parameters/income-tax-age-65-or-blind-ar.json"
+    }
+  ]
+}

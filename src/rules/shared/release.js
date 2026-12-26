@@ -6,7 +6,7 @@ import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
 import { SharedRuleError, ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 import {
-  assessRuleCurrentness, effectivePeriodsOverlap, reviewMark, RULE_CURRENTNESS_STATES,
+  assessRuleCurrentness, effectivePeriodsOverlap, reviewMark, settingMark, RULE_CURRENTNESS_STATES,
 } from './currentness.js';
 import { validRuleDate } from './dates.js';
 import { ruleHold } from './holds.js';
@@ -141,6 +141,11 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     }
   }
   records.forEach(({ record }) => references(record));
+  const versionsById = new Map();
+  for (const { record } of records) {
+    const id = ruleCode(record.id).replaceAll('_', '-');
+    versionsById.set(id, [...(versionsById.get(id) ?? []), ...record.versions]);
+  }
   const byProgram = new Map();
   for (const entry of records) {
     const program = ruleCode(entry.record.program);
@@ -244,7 +249,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           fail('rule_source_incomplete', 'The rule’s source review or effective period is unresolved. Review the source before using it.',
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, currentness });
         }
-        applicable.push({ candidate, distance, unreviewed: currentness.reviewStatus === 'not_reviewed' });
+        applicable.push({ candidate, distance, unreviewed: currentness.reviewStatus === 'not_reviewed',
+          appSetting: currentness.reviewStatus === 'app_setting' });
       } else if (unresolvedWithdrawals.length) {
         fail('rule_withdrawal_unresolved', 'This rule is marked withdrawn but has no valid withdrawal date. Review its release before proceeding.',
           { ruleId: id, jurisdiction: unresolvedWithdrawals[0].record.jurisdiction });
@@ -278,7 +284,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       }
       history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction,
         agency: next.record.agency ?? null, legalBasis: structuredClone(next.version.legal_basis),
-        authority: next.record.authority ?? null, ...reviewMark(applicable[index].unreviewed) });
+        authority: next.record.authority ?? null, ...reviewMark(applicable[index].unreviewed),
+        ...settingMark(applicable[index].appSetting) });
       if (!selected) selected = next;
       prior = next;
       index = end;
@@ -288,11 +295,18 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         { ruleId: id, jurisdiction: expired.record.jurisdiction, through: expired.version.effective.to });
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });
-    return { ...selected, history, ...reviewMark(applicable.some(({ unreviewed }) => unreviewed)) };
+    return { ...selected, history, ...reviewMark(applicable.some(({ unreviewed }) => unreviewed)),
+      ...settingMark(applicable.some(({ appSetting }) => appSetting)) };
+  }
+  /** Why the rules repository retired a rule that has no version left to use, or null when it still has one. */
+  function retirementReason(id) {
+    const versions = versionsById.get(ruleCode(id).replaceAll('_', '-')) ?? [];
+    return versions.length && versions.every(({ status }) => status === 'retired') ? versions.at(-1).change?.reason ?? '' : null;
   }
   return {
     identity,
     inspect: inspectRule,
+    retirementReason,
     resolve: resolveRule,
     withReplacements({ programs, jurisdictions, entries, provenance = null }) {
       if (!Array.isArray(programs) || !programs.length || !Array.isArray(jurisdictions)
@@ -351,6 +365,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
             incompleteSourceVersions: sourceChecks.filter((check) => check.status !== 'valid').length,
             unreviewedVersions: sourceChecks.filter((check) => check.missingReviewEvidence).length,
             ...reviewMark(sourceChecks.some((check) => check.missingReviewEvidence)),
+            ...settingMark(sourceChecks.some((check) => check.appSetting)),
             ...(record.renewalApplicability ? {
               renewalApplicability: structuredClone(record.renewalApplicability),
               inputs: structuredClone(record.inputs ?? []),
@@ -433,6 +448,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           conflicting: currentness.conflicting,
           // Marked whatever the status is, so an expired or future row says it too.
           ...reviewMark(currentness.sourceEvidence.missingReviewEvidence),
+          ...settingMark(currentness.sourceEvidence.appSetting),
           effective: structuredClone(version.effective ?? null),
           value: structuredClone(version.value ?? null),
           logic: structuredClone(version.logic ?? null),

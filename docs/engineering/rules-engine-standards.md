@@ -26,6 +26,7 @@ The platform-owner **Rules and source evidence** view lists installed rule versi
 
 - **Effective and reviewed** means the version is active for that date and the release records both a reviewer and a valid review date. It is not proof that the cited source remains controlling.
 - **In effect, not yet reviewed** means the version is active for that date and cites its source, but records no reviewer and review date. It can be used. Results carry the label.
+- **In effect, an app setting no law sets** means the shared rules say in the version's notes that an app chose the figure, such as a risk weight or a sample result. There is no law to review it against, so it is not counted as waiting for a review. Results carry `settingMark: "app setting, no law sets it"`.
 - **Review deadline reached** appears only when that rule version records an explicit review deadline; the platform does not calculate a common interval.
 - **Withdrawn** applies on and after an explicit withdrawal date. Earlier policy dates can still resolve against that immutable version.
 - **Unresolved** covers invalid source data, a review dated in the future, and missing effective starts. Draft versions are labeled separately. The resolver refuses either state instead of returning a value.

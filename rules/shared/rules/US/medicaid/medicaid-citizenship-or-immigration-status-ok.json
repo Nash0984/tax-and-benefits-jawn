@@ -1,0 +1,1816 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.citizenship-or-immigration-status-ok",
+  "title": "Medicaid citizenship or immigration status test (42 CFR 435.406)",
+  "statement": "True when a person meets the federal citizenship or immigration status test for Medicaid: a citizen or national whose citizenship is verified or who is exempt from papers, a noncitizen in a status that federal law covers and past any five-year wait, or a noncitizen who asks only for emergency care. A person still inside the time the agency gives to prove a status passes. Coverage that a jurisdiction pays for with its own money, such as California's for some statuses, is not in this federal test.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "us_citizen_or_national",
+      "unit": "bool",
+      "description": "The person is a citizen or national of the United States."
+    },
+    {
+      "fact": "citizenship_or_immigration_status_is_verified",
+      "unit": "bool",
+      "description": "The agency has verified the citizenship or immigration status that the person declared."
+    },
+    {
+      "fact": "in_the_reasonable_opportunity_period",
+      "unit": "bool",
+      "description": "The person declared a status, the agency could not verify it yet, and the time to prove it (90 days, or longer when the agency extends it) is still running."
+    },
+    {
+      "fact": "exempt_from_the_citizenship_document_rule",
+      "unit": "bool",
+      "description": "A citizen who gets SSI, has any part of Medicare, gets Social Security for a disability, is in foster care or adoption help under Title IV-B or IV-E, or was a deemed newborn."
+    },
+    {
+      "fact": "asks_only_for_emergency_medicaid",
+      "unit": "bool",
+      "description": "A noncitizen who asks only for care for an emergency medical condition, labor and delivery included."
+    },
+    {
+      "fact": "immigration_status",
+      "unit": "code",
+      "description": "The status code that immigration.mcd.status-answer lists."
+    },
+    {
+      "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out",
+      "unit": "bool",
+      "description": "The jurisdiction limits Medicaid to noncitizens with 40 quarters of work and that limit leaves this person out. False where the jurisdiction has no such limit, and false in the seven years after refugee, asylum, Cuban or Haitian entrant or similar status began, for people who get SSI, and for people with the 40 quarters."
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code",
+      "description": "The jurisdiction where the person lives."
+    },
+    {
+      "fact": "territory_covers_citizens_of_the_freely_associated_states",
+      "unit": "bool",
+      "description": "The Governor of the territory chose to cover citizens of Micronesia, the Marshall Islands and Palau. Read only in the five territories."
+    },
+    {
+      "fact": "law_gives_this_humanitarian_parolee_refugee_benefits",
+      "unit": "bool",
+      "description": "An Afghan or Ukrainian parolee whom Congress gave the same benefits as a refugee, while that lasts. Read only before October 1, 2026."
+    },
+    {
+      "fact": "five_year_wait_is_over",
+      "unit": "bool",
+      "description": "Five years have passed since the person got a qualified status, or the person entered the United States before August 22, 1996."
+    },
+    {
+      "fact": "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe",
+      "unit": "bool",
+      "description": "An American Indian born in Canada whom 8 U.S.C. 1359 covers, or a member of a federally recognized Indian tribe."
+    },
+    {
+      "fact": "lawfully_present",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person",
+      "unit": "bool",
+      "description": "A child or a pregnant or postpartum person whom the jurisdiction chose to cover with no five-year wait under 42 U.S.C. 1396b(v)(4). Read only before October 1, 2026; later the shared list answers it."
+    },
+    {
+      "fact": "lawful_permanent_resident",
+      "unit": "bool"
+    },
+    {
+      "fact": "receives_ssi",
+      "unit": "bool"
+    },
+    {
+      "fact": "counts_as_a_child_under_the_jurisdiction_medicaid_plan",
+      "unit": "bool",
+      "description": "Under 19, or under 21 where the jurisdiction covers that age as a child."
+    },
+    {
+      "fact": "pregnant_or_in_the_postpartum_coverage_period",
+      "unit": "bool",
+      "description": "Pregnant, or in the months after a pregnancy that the jurisdiction covers."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "us_citizen_or_national"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "citizenship_or_immigration_status_is_verified"
+                },
+                {
+                  "fact": "in_the_reasonable_opportunity_period"
+                },
+                {
+                  "fact": "exempt_from_the_citizenship_document_rule"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "asks_only_for_emergency_medicaid"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "lprh"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "siv"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "che"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "ref"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "asy"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "wh"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "t"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "am"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "ce"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "immigration_status"
+                                },
+                                "cofa"
+                              ]
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "not",
+                                  "args": [
+                                    {
+                                      "op": "or",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "AS"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "GU"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "MP"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "PR"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "VI"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "fact": "territory_covers_citizens_of_the_freely_associated_states"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "immigration_status"
+                                },
+                                "hp"
+                              ]
+                            },
+                            {
+                              "fact": "law_gives_this_humanitarian_parolee_refugee_benefits"
+                            },
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "lpr"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "par"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "vawa"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "fact": "five_year_wait_is_over"
+                                    },
+                                    {
+                                      "op": "not",
+                                      "args": [
+                                        {
+                                          "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "ref": "immigration.veteran-and-active-duty-exception"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe"
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "op": "or",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "immigration_status"
+                                        },
+                                        "none"
+                                      ]
+                                    },
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "immigration_status"
+                                        },
+                                        "daca"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "lawfully_present"
+                            },
+                            {
+                              "fact": "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "citizenship_or_immigration_status_is_verified"
+                        },
+                        {
+                          "fact": "in_the_reasonable_opportunity_period"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.406(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(i) The individual has made a declaration of United States citizenship, as defined in § 435.4, or an individual described in paragraph (a)(3) of this section has made such declaration on the individual's behalf, and such status is verified in accordance with paragraph (c) of this section; and",
+          "quote_sha256": "880fb436ae5e05e542bf8c9adb641bf7ab38b432442afe6b9b3f399091a54f03",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(a)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(iii) The following groups of individuals are exempt from the requirement to provide documentation to verify citizenship in paragraph (c) of this section:",
+          "quote_sha256": "744da71cf1cad9140e89c6adb4f0eaa615ce6889a13646614e5f02e130ea034f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(a)(2)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(ii) The eligibility of qualified noncitizens who are subject to the 5-year bar in 8 U.S.C. 1613 is limited to the benefits described in paragraph (b) of this section.",
+          "quote_sha256": "f68e875704d6a5ff1f07f680e9e9b50a93f64eb09ea2dfbc5f121cd332ae8f5a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(b) The agency must provide payment for the services described in § 440.255(c) of this chapter to residents of the State who otherwise meet the eligibility requirements of the State plan (except for receipt of AFDC, SSI, or State Supplementary payments) who are qualified noncitizens subject to the 5-year bar or who are non-qualified noncitizens who meet all Medicaid eligibility criteria, except non-qualified noncitizens need not present a social security number or document immigration status.",
+          "quote_sha256": "16c39eb420b9b73e6e391b6e8e345c574d02cd47250150666446ed836aab3218",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.956(a)(5)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.956",
+          "quote": "(ii) May not delay, deny, reduce or terminate benefits for an individual whom the agency determines to be otherwise eligible for Medicaid during such reasonable opportunity period, in accordance with § 435.911(c).",
+          "quote_sha256": "9dea45ab5e333075bad2e26e418b269192370cc597bd8638925dddcb35357c28",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+          "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+          "quote_sha256": "6d5bb397df9966ad15b9904b568b12136463b9c412d715ad839c28e643f213e4",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(E)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1612",
+          "quote": "With respect to eligibility for benefits for the program defined in paragraph (3)(C) (relating to the medicaid program), section 1611(a) of this title and paragraph (1) shall not apply to any individual described in subsection (a)(2)(G).",
+          "quote_sha256": "456feb6ce63e9a9dbaa763276b214323c6538f0fb7311ddfce7eddf8749ebc90",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1613(d)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "an individual described in section 1612(a)(2)(G) of this title, but only with respect to the programs specified in subsections (a)(3) and (b)(3)(C) of section 1612 of this title; or",
+          "quote_sha256": "b3b3095aa735db79a37b86cd9bb583e60451b4d1f3b67626a06f55f24e86d91d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(G)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1612",
+          "quote": "and shall not apply, at the option of the Governor of Puerto Rico, the Virgin Islands, Guam, the Northern Mariana Islands, or American Samoa as communicated to the Secretary of Health and Human Services in writing, to any individual who lawfully resides in the respective territory in accordance with such Compacts.",
+          "quote_sha256": "0900d58ba5de77a73ddefe0e7fea4498eb11b79589f98d1bad0b464e7335556e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(4)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version, at Graham O'Neill's request of December 26, 2026 (\"Yes, add both checks\")."
+      },
+      "notes": "The list of jurisdictions that cover lawfully residing children and pregnant women starts April 2, 2026, so this version asks for that as a fact. This version starts with the overall Medicaid test, and the law behind it is older.",
+      "title": "Medicaid citizenship or immigration status test (42 CFR 435.406)"
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "us_citizen_or_national"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "citizenship_or_immigration_status_is_verified"
+                },
+                {
+                  "fact": "in_the_reasonable_opportunity_period"
+                },
+                {
+                  "fact": "exempt_from_the_citizenship_document_rule"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "asks_only_for_emergency_medicaid"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "lprh"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "siv"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "che"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "immigration_status"
+                                },
+                                "cofa"
+                              ]
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "not",
+                                  "args": [
+                                    {
+                                      "op": "or",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "AS"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "GU"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "MP"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "PR"
+                                          ]
+                                        },
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "jurisdiction_code"
+                                            },
+                                            "VI"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "fact": "territory_covers_citizens_of_the_freely_associated_states"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "immigration_status"
+                                },
+                                "am"
+                              ]
+                            },
+                            {
+                              "fact": "lawful_permanent_resident"
+                            },
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "immigration_status"
+                                },
+                                "lpr"
+                              ]
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "fact": "five_year_wait_is_over"
+                                    },
+                                    {
+                                      "op": "not",
+                                      "args": [
+                                        {
+                                          "fact": "jurisdiction_work_quarters_rule_shuts_the_person_out"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "fact": "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe"
+                                },
+                                {
+                                  "ref": "immigration.veteran-and-active-duty-exception"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "jurisdiction_code"
+                                },
+                                "WA"
+                              ]
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "lpr"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "lprh"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "ref"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "asy"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "wh"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "par"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "che"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "cofa"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "ce"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "t"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "vawa"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "siv"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "am"
+                                  ]
+                                },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "immigration_status"
+                                    },
+                                    "hp"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "receives_ssi"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "op": "or",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "immigration_status"
+                                        },
+                                        "none"
+                                      ]
+                                    },
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "immigration_status"
+                                        },
+                                        "daca"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "lawfully_present"
+                            },
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "ref": "medicaid.lawfully-residing-children-covered-with-no-five-year-wait"
+                                    },
+                                    {
+                                      "fact": "counts_as_a_child_under_the_jurisdiction_medicaid_plan"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "and",
+                                  "args": [
+                                    {
+                                      "ref": "medicaid.lawfully-residing-pregnant-women-covered-with-no-five-year-wait"
+                                    },
+                                    {
+                                      "fact": "pregnant_or_in_the_postpartum_coverage_period"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "citizenship_or_immigration_status_is_verified"
+                        },
+                        {
+                          "fact": "in_the_reasonable_opportunity_period"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.406(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(i) The individual has made a declaration of United States citizenship, as defined in § 435.4, or an individual described in paragraph (a)(3) of this section has made such declaration on the individual's behalf, and such status is verified in accordance with paragraph (c) of this section; and",
+          "quote_sha256": "880fb436ae5e05e542bf8c9adb641bf7ab38b432442afe6b9b3f399091a54f03",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(a)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(iii) The following groups of individuals are exempt from the requirement to provide documentation to verify citizenship in paragraph (c) of this section:",
+          "quote_sha256": "744da71cf1cad9140e89c6adb4f0eaa615ce6889a13646614e5f02e130ea034f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(a)(2)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(ii) The eligibility of qualified noncitizens who are subject to the 5-year bar in 8 U.S.C. 1613 is limited to the benefits described in paragraph (b) of this section.",
+          "quote_sha256": "f68e875704d6a5ff1f07f680e9e9b50a93f64eb09ea2dfbc5f121cd332ae8f5a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.406(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "(b) The agency must provide payment for the services described in § 440.255(c) of this chapter to residents of the State who otherwise meet the eligibility requirements of the State plan (except for receipt of AFDC, SSI, or State Supplementary payments) who are qualified noncitizens subject to the 5-year bar or who are non-qualified noncitizens who meet all Medicaid eligibility criteria, except non-qualified noncitizens need not present a social security number or document immigration status.",
+          "quote_sha256": "16c39eb420b9b73e6e391b6e8e345c574d02cd47250150666446ed836aab3218",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.956(a)(5)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.956",
+          "quote": "(ii) May not delay, deny, reduce or terminate benefits for an individual whom the agency determines to be otherwise eligible for Medicaid during such reasonable opportunity period, in accordance with § 435.911(c).",
+          "quote_sha256": "9dea45ab5e333075bad2e26e418b269192370cc597bd8638925dddcb35357c28",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "09389ecd218738453ed2e318d153bc4d38337ac3fee79acf175f78f63e44a8a2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(4)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+          "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS SHO #26-001 (April 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "states must continue to apply the five-year waiting period to LPRs in accordance with 8 U.S.C. § 1613(a), unless an exception provided in 8 U.S.C. §§ 1613(b) or (d)(1) applies",
+          "quote_sha256": "34e30cb57fbae0cee817d1f6e2f03d0c27dc5f86a932e53ae8c727d2ba96b298",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS SHO #26-001 (April 8, 2026), Table 1, note 3",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Some states elect under their Medicaid state plan to limit eligibility of LPRs for full Medicaid benefits to LPRs who have 40 qualifying work quarters (8 U.S.C. § 1612(b)(2)(B)).",
+          "quote_sha256": "fb847e38a5b10cfd6ec183c6a954abccafdb3f6b5a15bfffe9c6be1bc1f23528",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1613(d)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "an individual described in section 1612(a)(2)(G) of this title, but only with respect to the programs specified in subsections (a)(3) and (b)(3)(C) of section 1612 of this title; or",
+          "quote_sha256": "b3b3095aa735db79a37b86cd9bb583e60451b4d1f3b67626a06f55f24e86d91d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(G)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1612",
+          "quote": "and shall not apply, at the option of the Governor of Puerto Rico, the Virgin Islands, Guam, the Northern Mariana Islands, or American Samoa as communicated to the Secretary of Health and Human Services in writing, to any individual who lawfully resides in the respective territory in accordance with such Compacts.",
+          "quote_sha256": "0900d58ba5de77a73ddefe0e7fea4498eb11b79589f98d1bad0b464e7335556e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Neighborhood House v. HHS, No. 2:26-cv-03006-TSZ (W.D. Wash. Sept. 30, 2026), Dkt. 28",
+          "role": "sets",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.367569/gov.uscourts.wawd.367569.28.0.pdf",
+          "quote": "(2) Pending further order of the Court, defendants HHS and Secretary Kennedy and all of their respective officers, agents, servants, employees, and attorneys are hereby preliminarily ENJOINED from (a) enforcing, implementing, or otherwise giving effect to the SHO Letter and the State Implementation Tool as to all qualified noncitizen SSI recipients in the State of Washington, and/or (b) terminating Medicaid healthcare funding for any qualified noncitizen SSI recipients in the State of Washington.",
+          "quote_sha256": "e6ca8cbc5a13033d5160a9e5b0e8aa412e59db0996186a39b24b4cb71f8c1ac6",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version, at Graham O'Neill's request of December 26, 2026 (\"Yes, add both checks\")."
+      },
+      "notes": "From October 1, 2026 full federal Medicaid covers only citizens, nationals, green card holders, Cuban and Haitian entrants and citizens of the freely associated states, and lawfully residing children and pregnant women where the jurisdiction chose to cover them. The Washington line rests on a preliminary court order and can end. Coverage that a jurisdiction pays for with its own money, such as California's for some statuses, is not in this federal test.",
+      "title": "Medicaid citizenship or immigration status test (42 CFR 435.406)"
+    }
+  ],
+  "tests": [
+    {
+      "name": "A citizen whose citizenship is verified",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": true,
+        "citizenship_or_immigration_status_is_verified": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A citizen still inside the time to prove it",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": true,
+        "citizenship_or_immigration_status_is_verified": false,
+        "in_the_reasonable_opportunity_period": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A citizen on Medicare needs no papers",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": true,
+        "citizenship_or_immigration_status_is_verified": false,
+        "in_the_reasonable_opportunity_period": false,
+        "exempt_from_the_citizenship_document_rule": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A citizen whose time to prove it ran out",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": true,
+        "citizenship_or_immigration_status_is_verified": false,
+        "in_the_reasonable_opportunity_period": false,
+        "exempt_from_the_citizenship_document_rule": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Emergency care only, whatever the status",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A green card holder after five years",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": true,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": true
+    },
+    {
+      "name": "A green card holder inside the five years",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": false
+    },
+    {
+      "name": "A green card holder shut out by a 40 quarters rule",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": true,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": true,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": false
+    },
+    {
+      "name": "A green card holder who is a veteran has no wait",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": true,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": true
+    },
+    {
+      "name": "A green card holder who is a member of a tribe has no wait",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": true,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": true
+    },
+    {
+      "name": "A green card holder who came as a refugee",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lprh"
+      },
+      "expect": true
+    },
+    {
+      "name": "A Cuban or Haitian entrant",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "che"
+      },
+      "expect": true
+    },
+    {
+      "name": "An Afghan or Iraqi special immigrant",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "siv"
+      },
+      "expect": true
+    },
+    {
+      "name": "A citizen of Palau in Wyoming",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "cofa"
+      },
+      "expect": true
+    },
+    {
+      "name": "A citizen of Palau in a territory that did not choose to cover them",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "PR",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "cofa",
+        "territory_covers_citizens_of_the_freely_associated_states": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A citizen of Palau in a territory that covers them",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "GU",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "cofa",
+        "territory_covers_citizens_of_the_freely_associated_states": true
+      },
+      "expect": true
+    },
+    {
+      "name": "An Amerasian with a green card",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "am",
+        "lawful_permanent_resident": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A refugee with no green card since October 1, 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "ref"
+      },
+      "expect": false
+    },
+    {
+      "name": "A refugee with no green card before October 1, 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "ref"
+      },
+      "expect": true
+    },
+    {
+      "name": "A refugee on SSI in Washington, under the court order",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": true,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WA",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "ref"
+      },
+      "expect": true
+    },
+    {
+      "name": "A refugee child where the jurisdiction covers lawfully residing children",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": true,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "FL",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "ref"
+      },
+      "expect": true
+    },
+    {
+      "name": "The same child where it does not",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": true,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "ref"
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant green card holder inside the five years where the jurisdiction covers them",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": true,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "CO",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "lpr"
+      },
+      "expect": true
+    },
+    {
+      "name": "A child with DACA",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": true,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "FL",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "daca"
+      },
+      "expect": false
+    },
+    {
+      "name": "A visa holder who is an adult",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "nim"
+      },
+      "expect": false
+    },
+    {
+      "name": "No lawful status",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": false,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "none"
+      },
+      "expect": false
+    },
+    {
+      "name": "A good status that is not verified, with no time left to prove it",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": false,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "che",
+        "in_the_reasonable_opportunity_period": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A good status still inside the time to prove it",
+      "on": "2026-12-26",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": false,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "che",
+        "in_the_reasonable_opportunity_period": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A survivor with a VAWA petition after five years, before October 1, 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": true,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "vawa"
+      },
+      "expect": true
+    },
+    {
+      "name": "A lawfully residing child whom the jurisdiction covers, before October 1, 2026",
+      "on": "2026-03-01",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": true,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "nim"
+      },
+      "expect": true
+    },
+    {
+      "name": "A Ukrainian parolee with refugee benefits, before October 1, 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "us_citizen_or_national": false,
+        "asks_only_for_emergency_medicaid": false,
+        "citizenship_or_immigration_status_is_verified": true,
+        "jurisdiction_work_quarters_rule_shuts_the_person_out": false,
+        "lawfully_present": true,
+        "counts_as_a_child_under_the_jurisdiction_medicaid_plan": false,
+        "pregnant_or_in_the_postpartum_coverage_period": false,
+        "receives_ssi": false,
+        "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person": false,
+        "jurisdiction_code": "WY",
+        "five_year_wait_is_over": false,
+        "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe": false,
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false,
+        "immigration_status": "hp",
+        "law_gives_this_humanitarian_parolee_refugee_benefits": true
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-citizenship-or-immigration-status-ok.json"
+    }
+  ]
+}

@@ -5,20 +5,44 @@
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.mn"
   ],
   "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "statement": "Minnesota's income limit for children, as a percent of the poverty guideline with the 5 point disregard: 288 under age 2 and 280 from age 2 through 18.",
   "program": "medicaid",
   "jurisdiction": "MN",
   "kind": "parameter",
   "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count",
+      "description": "The child's age in years. The answer is for children under 19."
+    }
+  ],
   "versions": [
     {
       "effective": {
         "from": "2014-01-01"
       },
       "status": "active",
-      "value": 280,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                2
+              ]
+            },
+            288,
+            280
+          ]
+        }
+      },
       "legal_basis": [
         {
           "citation": "Minnesota House Research Department, Medical Assistance (November 2014)",
@@ -60,19 +84,53 @@
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, note 10",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "Minnesota covers children up to age 2 with incomes up to 283% of the FPL.",
+          "quote_sha256": "89463a11c8f5174ab653a89edbee8d9157f134bb1548a75fce8c137889231493",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Minnesota raised the children limit to 275 percent on January 1, 2014. With the 5 point disregard that is the stored 280 percent. Only the start date changes."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age, so a caller that leaves that out is asked for it."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Limit for children 2 through 18. The percent includes the 5 point disregard; the standard itself is 275 percent. Children under 2 have a standard of 283 percent, which is 288 percent with the disregard."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota. The percent includes the 5 point disregard; the standards themselves are 283 percent under age 2 and 275 percent from age 2."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 1",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 1
+      },
+      "expect": 288
+    },
+    {
+      "name": "Age 2",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 2
+      },
+      "expect": 280
+    },
+    {
+      "name": "Age 18",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 18
+      },
+      "expect": 280
     }
   ],
   "origin": [

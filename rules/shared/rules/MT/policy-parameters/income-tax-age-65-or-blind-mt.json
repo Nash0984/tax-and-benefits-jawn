@@ -1,0 +1,216 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.mt",
+  "title": "Income tax: what a filer who is older or blind gets, Montana",
+  "statement": "The Montana income tax starts from the federal standard deduction, so it takes in the added federal amount for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Montana tax agency",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "subtraction_age_65_or_older": 566000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2120(3)(g) and (7); 2027 Publication 1; 2025 Form 2 instructions, line 6",
+          "role": "sets",
+          "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2027.pdf",
+          "quote": "The standard deduction amount used is the same as the federal amount.",
+          "quote_sha256": "05ac51c77b86b014558d5094a89520f9f7332da94cb54cf4076b8a7c18eafded",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2025. Two amounts. (1) The federal added deduction, for age and for blindness, comes in through federal taxable income. (2) Montana's own subtraction for each taxpayer 65 or older: \"for each taxpayer that has attained the age of 65, an additional subtraction of $5,500\", raised yearly for inflation; $5,660 for 2025. It is per person, for age only, with no income limit. The 2026 and 2027 Publication 1 still print $5,660, though the statute requires a new figure each year. The official 2026 Form 2 instructions were not found on the department's pages. A form-reseller copy headed 2026 says $5,810 ($11,620 for two), which matches the statute's formula as two calculators work it out; treat that as a lead only. The federal deduction of up to $6,000 a person age 65 or older (2025 to 2028) lowers federal taxable income, Montana's starting point; no department page read says how Montana treats it.",
+      "title": "Income tax: what a filer who is older or blind gets, Montana"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "federal_added_amount": {
+            "single": 205000,
+            "head_of_household": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "qualifying_surviving_spouse": 165000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2120(3)(g) and (7); 2027 Publication 1; 2025 Form 2 instructions, line 6",
+          "role": "sets",
+          "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2027.pdf",
+          "quote": "The standard deduction amount used is the same as the federal amount.",
+          "quote_sha256": "05ac51c77b86b014558d5094a89520f9f7332da94cb54cf4076b8a7c18eafded",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.14(3) (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "quote": "(3) Aged or blind. For taxable years beginning in 2026, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,650. The additional standard deduction amount is increased to $2,050 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "7267be35b55bf281b7aa9c4ce83a8ce599cca6796fa189ff79ea5b210950affe",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Two amounts. (1) The federal added deduction, for age and for blindness, comes in through federal taxable income. (2) Montana's own subtraction for each taxpayer 65 or older: \"for each taxpayer that has attained the age of 65, an additional subtraction of $5,500\", raised yearly for inflation; $5,660 for 2025. It is per person, for age only, with no income limit. The 2026 and 2027 Publication 1 still print $5,660, though the statute requires a new figure each year. The official 2026 Form 2 instructions were not found on the department's pages. A form-reseller copy headed 2026 says $5,810 ($11,620 for two), which matches the statute's formula as two calculators work it out; treat that as a lead only. The federal deduction of up to $6,000 a person age 65 or older (2025 to 2028) lowers federal taxable income, Montana's starting point; no department page read says how Montana treats it.",
+      "title": "Income tax: what a filer who is older or blind gets, Montana"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "federal_added_amount": {
+            "single": 210000,
+            "head_of_household": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "qualifying_surviving_spouse": 170000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2120(3)(g) and (7); 2027 Publication 1; 2025 Form 2 instructions, line 6",
+          "role": "sets",
+          "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2027.pdf",
+          "quote": "The standard deduction amount used is the same as the federal amount.",
+          "quote_sha256": "05ac51c77b86b014558d5094a89520f9f7332da94cb54cf4076b8a7c18eafded",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35; 26 U.S.C. 63(f)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "quote": "For taxable years beginning in 2027, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,700. The additional standard deduction amount is increased to $2,100 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "301c68a56a3150cdb9b8b46f33da3ec9c6fbd4e17289363531f00edb76a4ddb7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Two amounts. (1) The federal added deduction, for age and for blindness, comes in through federal taxable income. (2) Montana's own subtraction for each taxpayer 65 or older: \"for each taxpayer that has attained the age of 65, an additional subtraction of $5,500\", raised yearly for inflation; $5,660 for 2025. It is per person, for age only, with no income limit. The 2026 and 2027 Publication 1 still print $5,660, though the statute requires a new figure each year. The official 2026 Form 2 instructions were not found on the department's pages. A form-reseller copy headed 2026 says $5,810 ($11,620 for two), which matches the statute's formula as two calculators work it out; treat that as a lead only. The federal deduction of up to $6,000 a person age 65 or older (2025 to 2028) lowers federal taxable income, Montana's starting point; no department page read says how Montana treats it.",
+      "title": "Income tax: what a filer who is older or blind gets, Montana"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Montana, tax year 2025",
+      "on": "2025-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "subtraction_age_65_or_older": 566000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Montana, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "federal_added_amount": {
+            "single": 205000,
+            "head_of_household": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "qualifying_surviving_spouse": 165000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Montana, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "federal_added_amount": {
+            "single": 210000,
+            "head_of_household": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "qualifying_surviving_spouse": 170000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MT/policy-parameters/income-tax-age-65-or-blind-mt.json"
+    }
+  ]
+}

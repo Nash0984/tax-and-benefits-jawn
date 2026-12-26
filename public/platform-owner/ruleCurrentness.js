@@ -4,6 +4,7 @@ import { labelledField, text } from './ui.js';
 const STATUS_LABELS = {
   current: 'Effective and reviewed',
   not_reviewed: 'In effect, not yet reviewed',
+  app_setting: 'In effect, an app setting no law sets',
   review_due: 'Review deadline reached',
   withdrawn: 'Withdrawn',
   conflicting: 'Conflicting versions',
@@ -57,7 +58,9 @@ function ruleVersion(row) {
       ? `Review due ${row.evidence.reviewDueOn}`
       : row.reviewStatus === 'not_reviewed'
         ? 'Not yet reviewed'
-        : 'Source-review evidence is missing or invalid';
+        : row.reviewStatus === 'app_setting'
+          ? 'App setting. No law sets it, so there is no source to review it against'
+          : 'Source-review evidence is missing or invalid';
   const content = row.value !== null ? row.value : row.logic;
   const ruleContent = content === null || content === undefined
     ? 'No separate value or expression is recorded.'
@@ -68,7 +71,8 @@ function ruleVersion(row) {
       h('span', { class: 'owner-currentness-title' },
         `${isProgramReference ? 'Program reference' : 'Shared rule'} · ${text(row.title, row.id)} · ${row.id}`),
       h('span', { class: `owner-currentness-badge is-${row.status}` },
-        row.reviewMark && row.status !== 'not_reviewed' ? `${state} · ${row.reviewMark}` : state)),
+        [state, row.status === 'not_reviewed' ? null : row.reviewMark, row.status === 'app_setting' ? null : row.settingMark]
+          .filter(Boolean).join(' · '))),
     h('div', { class: 'owner-currentness-body' },
       h('dl', { class: 'owner-currentness-meta' },
         metadata('Program', text(row.program)),
@@ -178,7 +182,7 @@ export function ruleCurrentnessSection() {
       h('span', { class: 'owner-count' }, 'READ ONLY')),
     h('div', { class: 'owner-rule-note owner-currentness-note' },
       h('strong', {}, 'No shared review interval is assumed'),
-      h('span', {}, 'A rule is marked current only when its effective period covers the selected date and its release includes valid reviewer/date evidence. A deadline is due only when the rule records one. A rule with no review record can be used and is labelled not yet reviewed; an owner review does not itself change or publish a rule.')),
+      h('span', {}, 'A rule is marked current only when its effective period covers the selected date and its release includes valid reviewer/date evidence. A deadline is due only when the rule records one. A rule with no review record can be used and is labelled not yet reviewed. A setting an app chose, which no law sets, is labelled as an app setting. An owner review does not itself change or publish a rule.')),
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Publish shared reviewed reference tables'),
       ' · This separate publication workflow does not change the installed rule release shown here.'),

@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.nc",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, North Carolina",
+  "statement": "The gross income and asset limits a household in North Carolina must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "North Carolina SNAP agency",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All FNS units with income at or below 200 percent that were notified of TANF-funded services (printed on every application)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS 220.02.E (Change #04-2026); dollar table at FNS 360.02.A, https://policies.ncdhhs.gov/wp-content/uploads/FNS-CN-04-2026a3.pdf",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-220-Categorical-Eligibility-9.30.2026.pdf",
+          "quote": "E. Expanded (200%) Categorical Eligibility: ... 2. The income of the household is at or below the 200% maximum allowable gross income limit",
+          "quote_sha256": "2aa6f0dd8e21e016a6697123f301c392d9d3ae891af898481fff4a3d0dbfa9b4",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "North Carolina SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-220-Categorical-Eligibility-9.30.2026.pdf",
+          "quote": "Resources – The household automatically passes the resource test. Do not require additional verification of resources.",
+          "quote_sha256": "2cff4cc0af4c24e3249cb6ab267b82ed3dd621a080d37d2ade3bb849f4c41abf",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "North Carolina SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-CN-04-2026a3.pdf",
+          "quote": "3. Categorically eligible FNS units are not subject to the gross or net income eligibility standards.",
+          "quote_sha256": "4da27af1fa65fd5dc868595b14c1156e305182e378a32bd57181ace3cfce1a3f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Not available if a member is disqualified for an intentional program violation or a drug felony, if the head of household is disqualified under work rules, or at reapplication after winnings of $4,750 or more (FNS 220.03). A household over the limit: 'FNS units with a specified person ... are subject only to the net income eligibility standard' (FNS 360.04.B), with the $4,750 resource limit. Others face 130 percent gross and 100 percent net, so they are ineligible.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, North Carolina"
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Carolina limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All FNS units with income at or below 200 percent that were notified of TANF-funded services (printed on every application)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NC/snap/snap-categorical-eligibility-limits-nc.json"
+    }
+  ]
+}

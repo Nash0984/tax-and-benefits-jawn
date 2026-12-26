@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.wi",
+  "title": "Income tax: what a filer who is older or blind gets, Wisconsin",
+  "statement": "The Wisconsin income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Wisconsin tax agency",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 25000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 71.05(23)(b)3.; 2026 Form 1 instructions, line 10b",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/05/26",
+          "quote": "3. An additional exemption of $250 if the taxpayer has reached the age of 65 before the close of the taxable year to which his or her tax return relates and $250 for the taxpayer’s spouse if he or she has reached the age of 65 before the close of the taxable year to which his or her tax return relates, except if the spouse is filing separately or as a head of household.",
+          "quote_sha256": "1c7709c3ba9e83b8f0d316f4bfc28786ec20ef8578472f1f84a9a28bd70559cb",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Nothing for blindness. The 2026 instructions agree: the $250 is only for a person who also gets the $700 exemption. The $250 is fixed in statute, so it holds for 2027 unless changed; the record has no 2027 version. The retirement income subtractions ($24,000 at 67, $5,000 at 65 with low income) are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Wisconsin"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 25000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/policy-parameters/income-tax-age-65-or-blind-wi.json"
+    }
+  ]
+}

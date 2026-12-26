@@ -22,8 +22,8 @@
         "maximum_grant_each_added_person_cents": null,
         "maximum_grant_added_person_counts_from_size": null,
         "maximum_grant_other_tables_cents": null,
-        "resource_test": null,
-        "resource_limit_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
@@ -45,8 +45,6 @@
           "earned_income_flat_deduction_cents",
           "earned_income_percent_deducted",
           "maximum_grant_by_family_size_cents",
-          "resource_limit_cents",
-          "resource_test",
           "vehicles_not_counted"
         ]
       },
@@ -59,6 +57,14 @@
           "quote": "Under the TANF program benefits can only be given for a lifetime period of 60 months.",
           "quote_sha256": "6c8ea79c5a94e5fc983ef2cb96eab430cd8565a958e4f9b7f1980b8b17a5760b",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands Department of Human Services, Family Assistance Program",
+          "role": "sets",
+          "url": "https://dhs.vi.gov/family-assistance-programs",
+          "quote": "Households may have no more than $2,000 in countable resources, such as a bank account.",
+          "quote_sha256": "75bd1ccb9794e525d28426096d0087f187a33f83e614839e842a6323d1795a40",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -68,9 +74,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading found the resource limit on the agency page."
       },
-      "notes": "In effect by December 25, 2026; the true start is not shown and may be earlier. The agency page gives only the lifetime limit. No official source for the grant, resource or earnings figures was found."
+      "notes": "In effect by December 25, 2026; the true start is not shown and may be earlier. The agency page gives the lifetime limit and the $2,000 resource limit. A home or lot is not counted. No official source for the grant or the earnings figures was found."
     }
   ],
   "tests": [
@@ -84,8 +90,8 @@
         "maximum_grant_each_added_person_cents": null,
         "maximum_grant_added_person_counts_from_size": null,
         "maximum_grant_other_tables_cents": null,
-        "resource_test": null,
-        "resource_limit_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
@@ -107,8 +113,6 @@
           "earned_income_flat_deduction_cents",
           "earned_income_percent_deducted",
           "maximum_grant_by_family_size_cents",
-          "resource_limit_cents",
-          "resource_test",
           "vehicles_not_counted"
         ]
       }

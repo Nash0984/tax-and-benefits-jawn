@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.nv",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Nevada",
+  "statement": "The gross income and asset limits a household in Nevada must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Nevada SNAP agency",
+  "jurisdiction": "NV",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All SNAP households with gross income at or below 200 percent that receive the application page describing the TANF-funded class",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Eligibility and Payments Manual A-180.2 (MTL 08/26); dollars from the agency's Income Limit Charts page, https://www.dss.nv.gov/access-nv/eligibility-payments-manual/income-limit-charts",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/eligibility--payments/chapter-a-100-application-processing.pdf",
+          "quote": "Categorical eligibility will be expanded to include all SNAP households whose gross income is equal to or below 200% of Federal Poverty Level (FPL)",
+          "quote_sha256": "28b068a9c82c906719ed49867c2ebba322682e5182c2b74f8d96378a99d20cee",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nevada SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/eligibility--payments/chapter-a-100-application-processing.pdf",
+          "quote": "Households meeting categorical eligibility are not subject to the normal gross income and resource tests. Categorically eligible households are exempt from resource verification for SNAP eligibility.",
+          "quote_sha256": "ff47e238056f60c03ec15b81b16a9f63495674437f6579e47c63eeed146af9c8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nevada SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/a-600.pdf",
+          "quote": "The net income test is not applied to categorically eligible households.",
+          "quote_sha256": "a0e9d72ee5cfbaedc540ad1c75c413c0581c5175bb6e625e5ed8eafbc411a084",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Not available if a member is disqualified for an intentional program violation or as a fleeing felon, or at the first approval after a lottery or gambling disqualification (A-180). A household over the limit: Not categorically eligible: a household with an elderly or disabled member gets the net test only, plus resources; others get the 130 percent gross and 100 percent net tests, so they are ineligible (A-600, 650.2 and 660.10).",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Nevada"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nevada limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All SNAP households with gross income at or below 200 percent that receive the application page describing the TANF-funded class",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NV/snap/snap-categorical-eligibility-limits-nv.json"
+    }
+  ]
+}

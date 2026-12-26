@@ -1,0 +1,154 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.il",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Illinois",
+  "statement": "The gross income and asset limits a household in Illinois must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Illinois SNAP agency",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "Households with a qualifying member (60 or older, blind or disabled)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455400,
+              "4": 550000,
+              "5": 644700,
+              "6": 739400,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          },
+          {
+            "who": "Households with no qualifying member",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "IDHS WAG 25-03-02 (1); MR #26.26",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=21738",
+          "quote": "SNAP Maximum Gross Income Standard 200% FPL (Qualifying Member) revised text Effective 10/01/2026",
+          "quote_sha256": "5833477de08238ec3ac0b6178da0b10e6b29e16d1dcd334a0e2074a9ab24dc41",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IDHS WAG 25-03-02 (1); MR #26.26",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=21738",
+          "quote": "SNAP Maximum Gross Income Standard 165% FPL (No Qualifying Member) Revised text Effective 10/01/2026",
+          "quote_sha256": "d8e6d61c2fae42c4f91b9582e11f2f78fa2516cbf31243824d824de88b67b547",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=13639",
+          "quote": "Categorically eligible SNAP units do not have to meet the asset test.",
+          "quote_sha256": "d26bc98703d32421fce359f9fb97411efaa00484e7d7c56e3cf4dc8da0a6c777",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=13639",
+          "quote": "Categorically eligible SNAP units have to meet the Gross Monthly Income Standard, but not the Net Monthly Income Standard.",
+          "quote_sha256": "3d648f089e3620ac739e83ee58a4d5e5c195f9d210967ad4d43e0b6dcb4e08c8",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Lost if a member is disqualified for an intentional program violation or sanctioned under a work provision, or at the first reapplication after lottery or gambling winnings (PM 05-07-00). A household over the limit: 'A qualifying member unit whose gross monthly income exceeds 200% FPL is not categorically eligible and must meet the net income eligibility test and the asset test.' (PM 05-06-02; asset limit $4,750.) With no qualifying member, over 165 percent is ineligible.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Illinois"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "Households with a qualifying member (60 or older, blind or disabled)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455400,
+              "4": 550000,
+              "5": 644700,
+              "6": 739400,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          },
+          {
+            "who": "Households with no qualifying member",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/snap/snap-categorical-eligibility-limits-il.json"
+    }
+  ]
+}

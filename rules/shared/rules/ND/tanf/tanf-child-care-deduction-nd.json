@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.child-care-deduction.nd",
+  "title": "TANF: child care costs taken off a new applicant's pay, North Dakota",
+  "statement": "What North Dakota takes off a new applicant's pay for child care when it tests income for TANF. The actual out-of-pocket cost of care for paid work, if the family is not using the child care program for it. The screening rule tanf.screen.income-under-limit.nd leaves this out, so a family with child care costs can pass with more pay than that rule shows.",
+  "program": "tanf",
+  "agency": "North Dakota TANF agency",
+  "jurisdiction": "ND",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "only_if_no_ccap_payment": true,
+        "no_cap": true
+      },
+      "legal_basis": [
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-55-30-10 and 400-19-110-20",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/400_19_55_30_10.htm",
+          "quote": "The amount of allowable expenses for TANF are the actual out-of-pocket child care costs.",
+          "quote_sha256": "f51280a504f316336f8968a6e6a667e934976d5b6ef11999acfa1645f3e336eb",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Start date and change: https://www.nd.gov/dhs/policymanuals/40019/MLs/2026/TANF%20Release%2026.1%20Effective%204.1.2026.pdf , \"Policy is being changed to remove the maximum amount of out-of-pocket costs based on CCAP to allowing actual costs.\" Before April 1, 2026 the cap was the child care program's rate. The same page still carries an older line that costs above the CCAP maximum cannot be deducted, which conflicts. Comes off last, after both earnings disregards, from earned or unearned income. Not allowed when the family uses CCAP for that care.",
+      "title": "TANF: child care costs taken off a new applicant's pay, North Dakota"
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Dakota child care deduction on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "only_if_no_ccap_payment": true,
+        "no_cap": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ND/tanf/tanf-child-care-deduction-nd.json"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "former_ids": [
     "fr_chi_citykey_guardian_consent"
   ],
-  "title": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
+  "title": "Retired: CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
   "statement": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
   "program": "chicago-citykey",
   "jurisdiction": "CHI",
@@ -25,9 +25,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -55,20 +56,25 @@
       },
       "legal_basis": [
         {
-          "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
-          "role": "sets"
+          "citation": "City of Chicago ID Administrative Rules, amended May 14, 2024, section 3(e)",
+          "role": "explains",
+          "url": "https://chicityclerk.s3.us-west-2.amazonaws.com/s3fs-public-1/CityKey%20Administrative%20Rules%20Final%20w%20Signature%205-14-2024.pdf",
+          "quote": "A minor Applicant’s parent or legal guardian who submits an\nApplication on behalf of the Applicant may verify that the minor Applicant resides in the City of\nChicago",
+          "quote_sha256": "9c082916cc2935015ff2a055c7c5d152e5d4c0735621e35eecd1634cf6d27d0d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The City Clerk's rules ask for no notarized or written consent for a child under 14. A parent or legal guardian who applies for a minor proves the relationship and certifies the application."
       },
       "title": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
-      "notes": "Chicago CityKey: for applicants under age 14 (age < 14), a parent or legal guardian must provide notarized written consent (guardianConsentPresent = true OR age >= 14). Z3 encodes the implication: age < 14 -> guardianConsentPresent = true. Applicants aged 14 and older may apply independently. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Chicago CityKey: for applicants under age 14 (age < 14), a parent or legal guardian must provide notarized written consent (guardianConsentPresent = true OR age >= 14). Z3 encodes the implication: age < 14 -> guardianConsentPresent = true. Applicants aged 14 and older may apply independently. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Retired 2026-12-25: The City Clerk's rules ask for no notarized or written consent for a child under 14. A parent or legal guardian who applies for a minor proves the relationship and certifies the application."
     }
   ],
   "origin": [

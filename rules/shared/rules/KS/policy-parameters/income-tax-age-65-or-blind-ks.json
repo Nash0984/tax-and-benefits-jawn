@@ -1,0 +1,141 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ks",
+  "title": "Income tax: what a filer who is older or blind gets, Kansas",
+  "statement": "The Kansas income tax adds to the standard deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Kansas tax agency",
+  "jurisdiction": "KS",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 85000,
+          "head_of_household": 85000,
+          "married_filing_jointly": 70000,
+          "married_filing_separately": 70000,
+          "qualifying_surviving_spouse": 70000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "K.S.A. 79-32,119(b); 2026 Individual Income Tax booklet, line 4 worksheet",
+          "role": "sets",
+          "url": "https://kslegislature.gov/media/statute/079_000_0000_chapter/079_032_0000_article/079_032_0119_section/079_032_0119_k.pdf",
+          "quote": "(b) For tax year 1998, and all tax years thereafter, the additional standard deduction amount shall be as follows: Single individual and head of household filing status, $850; and married filing status, $700.",
+          "quote_sha256": "61b5fb6fae50a137699af8161b3e450de71b864d7c6dfaf0ae7ce061d7183eb0",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The statute gives the amount for \"each such deduction allowable\" under the federal code, so age and blindness each count. It agrees with the record, which had worked the figures out from the 2026 booklet's chart; this quote can replace that. The amounts have no index and cover 2027. The property tax refunds for people 65 or older are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Kansas"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 85000,
+          "head_of_household": 85000,
+          "married_filing_jointly": 70000,
+          "married_filing_separately": 70000,
+          "qualifying_surviving_spouse": 70000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "K.S.A. 79-32,119(b); 2026 Individual Income Tax booklet, line 4 worksheet",
+          "role": "sets",
+          "url": "https://kslegislature.gov/media/statute/079_000_0000_chapter/079_032_0000_article/079_032_0119_section/079_032_0119_k.pdf",
+          "quote": "(b) For tax year 1998, and all tax years thereafter, the additional standard deduction amount shall be as follows: Single individual and head of household filing status, $850; and married filing status, $700.",
+          "quote_sha256": "61b5fb6fae50a137699af8161b3e450de71b864d7c6dfaf0ae7ce061d7183eb0",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The statute gives the amount for \"each such deduction allowable\" under the federal code, so age and blindness each count. It agrees with the record, which had worked the figures out from the 2026 booklet's chart; this quote can replace that. The amounts have no index and cover 2027. The property tax refunds for people 65 or older are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Kansas"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kansas, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 85000,
+          "head_of_household": 85000,
+          "married_filing_jointly": 70000,
+          "married_filing_separately": 70000,
+          "qualifying_surviving_spouse": 70000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Kansas, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 85000,
+          "head_of_household": 85000,
+          "married_filing_jointly": 70000,
+          "married_filing_separately": 70000,
+          "qualifying_surviving_spouse": 70000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KS/policy-parameters/income-tax-age-65-or-blind-ks.json"
+    }
+  ]
+}

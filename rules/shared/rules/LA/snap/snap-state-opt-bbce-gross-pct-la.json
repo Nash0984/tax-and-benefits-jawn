@@ -16,42 +16,73 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2022-07-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Louisiana Department of Children and Family Services, news release, March 1, 2023",
+          "role": "sets",
+          "url": "https://dcfs.louisiana.gov/news/as-extra-snap-benefits-end-recipients-encouraged-to-update-info-assess-options",
+          "locator": "Broad-Based Categorical Eligibility paragraph",
+          "quote": "BBCE was then expanded on July 1, 2022, increasing the SNAP income threshold from 130% to 200% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "95522f9c574d000beb5fe200f2bef31a9559802e7e954f850b925a6194629c51",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "LAC 67:III.1987.E.4",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/louisiana/La-Admin-Code-tit-67-SS-III-1987",
+          "locator": "E.4",
+          "quote": "Broad-based categorically eligible household shall meet 200 percent of the federal poverty guidelines.",
+          "quote_sha256": "f6bd3d1110700bb30e8a314a6ac90d02a315bcbdde3e1af273b941fd89c08fe6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Louisiana",
+          "quote": "|Louisiana |All households are eligible (notice) |SNAP asset limit ³ |200% |",
+          "quote_sha256": "743cce88025ca9f43b99e8eb987d9f7749b63c21df0cd53dabff8b79d2c00697",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Louisiana | All households are eligible (notice) | SNAP asset limit3 | 200%",
+          "quote_sha256": "07d95da443998c0ae8f21cd83f7d875e63c2b5ffff768e2704a11b1379c7e3a9",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Louisiana | All households are eligible (notice) | SNAP asset limit3 | 200% |",
           "quote_sha256": "3e57fbbcf0c94f0040df324daaaaf7e96b57fde0382802d10acca495dd7dbab2"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.la."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Louisiana",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Before this the limit was 130 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2022-07-01",
+      "on": "2022-07-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

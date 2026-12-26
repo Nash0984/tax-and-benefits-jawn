@@ -1,0 +1,517 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-tps-and-5-more.ca",
+  "title": "California: Medicaid and CHIP answer for 6 immigration statuses",
+  "description": "California answer in MCD for the statuses tps, u, pasy, padj, nim, cat. Any other status takes the federal answer or its own California record.",
+  "statement": "California's Medi-Cal answer for temporary protected status, a U visa, pending asylum, a pending green card, a nonimmigrant visa and protection under the Convention Against Torture. California pays with its own money where federal money does not. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No. Any other status takes the answer of the other California records or immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services and Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted Temporary Protected Status (TPS), or pending applicants for TPS (pending applicants must have Employment Authorization) |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "bbc7019184b9ef63dbb23d355f25b989cffd0066dc6aa354aa093e6daf058a36",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Immigration Status and Changes to Medi-Cal Eligibility chart; freeze table rows \"Granted U visa\" and \"Pending Application for a U visa\"",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/isc",
+                "quote": "Applied for or granted U visa (and close family) |Survivors of Domestic Violence, Trafficking, Serious Crimes |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "dcc0b8e6edc5714f895bdcd63e587491010bef1f8298ca28a9c62a29c642bac7",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Pending application for asylum with Employment Authorization |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "74fc4374a388e05725e7661e1fb2696476f9123a2bed93f64177967131f1db20",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS status chart; freeze table; Welf. & Inst. Code 14007.5(d)(2)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/isc",
+                "quote": "Filed application for green card (I-485) |Permanently Residing Under Color of Law (PRUCOL) |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "1f8d5ea9eb23cd8c620c06191fbbca3bae67a615fbcceaba48efdbc633962e6b",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted Student Visa (e.g. F or M visa) Student Visa – Granted a student visa (e.g. F or M visa) |Yes |No |No |No |V |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "ff9cc65fc8f8a79faaef868c6703a894c0e7728614f3419fcd43c41058feb4bd",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted withholding of removal under the Convention against Torture – CAT |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "f234b3639965cd1402d5d2e4c5868396c8cad0e773ca2aada7a9ea8461a5ac28",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted Temporary Protected Status (TPS), or pending applicants for TPS (pending applicants must have Employment Authorization) |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "bbc7019184b9ef63dbb23d355f25b989cffd0066dc6aa354aa093e6daf058a36",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Immigration Status and Changes to Medi-Cal Eligibility chart; freeze table rows \"Granted U visa\" and \"Pending Application for a U visa\"",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/isc",
+          "quote": "Applied for or granted U visa (and close family) |Survivors of Domestic Violence, Trafficking, Serious Crimes |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "dcc0b8e6edc5714f895bdcd63e587491010bef1f8298ca28a9c62a29c642bac7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Pending application for asylum with Employment Authorization |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "74fc4374a388e05725e7661e1fb2696476f9123a2bed93f64177967131f1db20",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS status chart; freeze table; Welf. & Inst. Code 14007.5(d)(2)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/isc",
+          "quote": "Filed application for green card (I-485) |Permanently Residing Under Color of Law (PRUCOL) |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "1f8d5ea9eb23cd8c620c06191fbbca3bae67a615fbcceaba48efdbc633962e6b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted Student Visa (e.g. F or M visa) Student Visa – Granted a student visa (e.g. F or M visa) |Yes |No |No |No |V |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "ff9cc65fc8f8a79faaef868c6703a894c0e7728614f3419fcd43c41058feb4bd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted withholding of removal under the Convention against Torture – CAT |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "f234b3639965cd1402d5d2e4c5868396c8cad0e773ca2aada7a9ea8461a5ac28",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "S means some people: anyone under 19, pregnant people, people under 26 who were in foster care at 18, and adults already enrolled keep full Medi-Cal. People 19 or 20 also do for TPS, pending asylum with a work permit, CAT and nonimmigrant visas. Other new adult applicants get emergency and pregnancy care. From July 1, 2027 adults 19 to 59 pay a premium and get emergency dental only; DHCS will update its chart then.",
+      "title": "California: Medicaid and CHIP answer for 6 immigration statuses"
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted Temporary Protected Status (TPS), or pending applicants for TPS (pending applicants must have Employment Authorization) |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "bbc7019184b9ef63dbb23d355f25b989cffd0066dc6aa354aa093e6daf058a36",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Immigration Status and Changes to Medi-Cal Eligibility chart; freeze table rows \"Granted U visa\" and \"Pending Application for a U visa\"",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/isc",
+                "quote": "Applied for or granted U visa (and close family) |Survivors of Domestic Violence, Trafficking, Serious Crimes |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "dcc0b8e6edc5714f895bdcd63e587491010bef1f8298ca28a9c62a29c642bac7",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Pending application for asylum with Employment Authorization |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "74fc4374a388e05725e7661e1fb2696476f9123a2bed93f64177967131f1db20",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS status chart; freeze table; Welf. & Inst. Code 14007.5(d)(2)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/isc",
+                "quote": "Filed application for green card (I-485) |Permanently Residing Under Color of Law (PRUCOL) |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "1f8d5ea9eb23cd8c620c06191fbbca3bae67a615fbcceaba48efdbc633962e6b",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted Student Visa (e.g. F or M visa) Student Visa – Granted a student visa (e.g. F or M visa) |Yes |No |No |No |V |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "ff9cc65fc8f8a79faaef868c6703a894c0e7728614f3419fcd43c41058feb4bd",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "Granted withholding of removal under the Convention against Torture – CAT |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+                "quote_sha256": "f234b3639965cd1402d5d2e4c5868396c8cad0e773ca2aada7a9ea8461a5ac28",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted Temporary Protected Status (TPS), or pending applicants for TPS (pending applicants must have Employment Authorization) |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "bbc7019184b9ef63dbb23d355f25b989cffd0066dc6aa354aa093e6daf058a36",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Immigration Status and Changes to Medi-Cal Eligibility chart; freeze table rows \"Granted U visa\" and \"Pending Application for a U visa\"",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/isc",
+          "quote": "Applied for or granted U visa (and close family) |Survivors of Domestic Violence, Trafficking, Serious Crimes |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "dcc0b8e6edc5714f895bdcd63e587491010bef1f8298ca28a9c62a29c642bac7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Pending application for asylum with Employment Authorization |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "74fc4374a388e05725e7661e1fb2696476f9123a2bed93f64177967131f1db20",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS status chart; freeze table; Welf. & Inst. Code 14007.5(d)(2)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/isc",
+          "quote": "Filed application for green card (I-485) |Permanently Residing Under Color of Law (PRUCOL) |Full Medi-Cal + full Dental |Move to Fee-for-Service |(Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental |(Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "1f8d5ea9eb23cd8c620c06191fbbca3bae67a615fbcceaba48efdbc633962e6b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted Student Visa (e.g. F or M visa) Student Visa – Granted a student visa (e.g. F or M visa) |Yes |No |No |No |V |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "ff9cc65fc8f8a79faaef868c6703a894c0e7728614f3419fcd43c41058feb4bd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026 (enclosure to MEDIL I 25-27)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "Granted withholding of removal under the Convention against Torture – CAT |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+          "quote_sha256": "f234b3639965cd1402d5d2e4c5868396c8cad0e773ca2aada7a9ea8461a5ac28",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "S means some people: anyone under 19, pregnant people, people under 26 who were in foster care at 18, and adults already enrolled keep full Medi-Cal. People 19 or 20 also do for TPS, pending asylum with a work permit, CAT and nonimmigrant visas. Other new adult applicants get emergency and pregnancy care. From July 1, 2027 adults 19 to 59 pay a premium and get emergency dental only; DHCS will update its chart then.",
+      "title": "California: Medicaid and CHIP answer for 6 immigration statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "tps: S",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "u: Y",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "pasy: S",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "padj: Y",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "nim: S",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "cat: S",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "tps after July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/medicaid/immigration-mcd-status-answer-tps-and-5-more-ca.json"
+    }
+  ]
+}

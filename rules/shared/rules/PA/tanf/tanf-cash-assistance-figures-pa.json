@@ -27,7 +27,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One vehicle is not counted, whatever its value. The equity in any other vehicle counts.",
+        "vehicles_not_counted": "One vehicle is not counted if the equity in it is less than $40,000. The equity in any other vehicle, and in a vehicle worth $40,000 or more in equity, counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -58,6 +58,14 @@
         "not_found": null
       },
       "legal_basis": [
+        {
+          "citation": "Pennsylvania Cash Assistance Handbook 140.5 (revised August 28, 2020)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/140_Resources/140_5_Motor_vehicles.htm",
+          "quote": "if the equity value of that vehicle is less than $40,000.",
+          "quote_sha256": "45b267fd8d764f03fdfec73661d067782cddc5b0fbb5283e3d013b0927345616",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "55 Pa. Code ch. 183, Appendix B, Table 3",
           "role": "sets",
@@ -102,9 +110,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The regulation answers both time limit points and the vehicle rule, which this rule had left open."
+        "reason": "A second reading found the $40,000 equity test for the one vehicle."
       },
-      "notes": "February 3, 1990 is when the newest figure here began; the others are older. Each person after the sixth adds $83 in every county schedule. The linked rule holds the grant by county. Families who meet a hardship test can go on past 60 months under Extended TANF, which has no limit of its own."
+      "notes": "February 3, 1990 is when the newest figure here began; the others are older. Each person after the sixth adds $83 in every county schedule. The linked rule holds the grant by county. Families who meet a hardship test can go on past 60 months under Extended TANF, which has no limit of its own. The $40,000 vehicle test is in the handbook as revised August 28, 2020; the older regulation, 55 Pa. Code 177.21(a)(2), still prints no cap."
     }
   ],
   "tests": [
@@ -123,7 +131,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One vehicle is not counted, whatever its value. The equity in any other vehicle counts.",
+        "vehicles_not_counted": "One vehicle is not counted if the equity in it is less than $40,000. The equity in any other vehicle, and in a vehicle worth $40,000 or more in equity, counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,

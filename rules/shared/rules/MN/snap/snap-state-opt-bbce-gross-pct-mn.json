@@ -16,42 +16,73 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2022-09-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Minnesota House Research, Act Summary, Laws 2022, chapter 98 (H.F. 4065), article 9, section 1",
+          "role": "sets",
+          "url": "https://www.house.mn.gov/hrd/as/92/as098.pdf",
+          "locator": "Page 59, Article 9, section 1",
+          "quote": "Increases the SNAP gross income limit from 165 percent of the federal poverty guidelines to 200 percent of the federal poverty guidelines. ... Provides a September 1, 2022, effective date.",
+          "quote_sha256": "ace35f1fd208a7e5aa2f008640d8b4969c944b2c064752f87cac911142608fc6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 142F.101 (2026), formerly 256D.0515",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/142F.101",
+          "locator": "Whole section",
+          "quote": "SNAP households must demonstrate that their gross income is equal to or less than 200 percent of the federal poverty guidelines for the same family size.",
+          "quote_sha256": "d226415c0cce53065d2369e7147d15f6c3c024655da806b53ee3dcd494e81c48",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Minnesota",
+          "quote": "|Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% |",
+          "quote_sha256": "015e1a058355987cf6a42b6f234f653b5cdef9bfed27df05b9ba0dd9e8a049b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200%",
+          "quote_sha256": "20fbae61fed1949fd69f06432f66b4e18184f4cf02c6829a918f66e5e3ff4479",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200% |",
           "quote_sha256": "c301a3f00bd7cfe49980c1b342233677c1c4353546fc5c90c8672a9ec5d073a3"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.mn."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Minnesota",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Before this the limit was 165 percent. A USDA report gives October 2022; the Minnesota law says September 1, 2022."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2022-09-01",
+      "on": "2022-09-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

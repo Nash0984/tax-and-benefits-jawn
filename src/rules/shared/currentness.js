@@ -4,17 +4,20 @@ import { inspectRuleSources } from './sourceEvidence.js';
 export const NOT_YET_REVIEWED = 'not yet reviewed';
 /** The field to add to any output that rests on a rule or table with no recorded review. */
 export const reviewMark = (unreviewed) => (unreviewed ? { reviewMark: NOT_YET_REVIEWED } : {});
+export const APP_SETTING = 'app setting, no law sets it';
+/** The field to add to any output that rests on an app's own setting instead of a legal rule. */
+export const settingMark = (appSetting) => (appSetting ? { settingMark: APP_SETTING } : {});
 /** A sourced, in-date item answers whether or not a review is recorded. */
 export const isUsableCurrentness = (status) => status === 'current' || status === 'not_reviewed';
 
 export const RULE_CURRENTNESS_STATES = [
-  'current', 'not_reviewed', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
+  'current', 'not_reviewed', 'app_setting', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
 ];
 
 export function assessPolicyCurrentness({
   status: versionStatus, effective, asOf, effectiveOn = asOf, conflicting = false,
   sourceEvidenceStatus = 'incomplete', verifiedAt = null, verifiedBy = null,
-  reviewDueOn = null, withdrawnOn = null,
+  reviewDueOn = null, withdrawnOn = null, appSetting = false,
 } = {}) {
   let effectiveStatus = 'unknown';
   const periodStatus = () => {
@@ -37,7 +40,8 @@ export function assessPolicyCurrentness({
     ? 'unresolved'
     : validRuleDate(reviewDueOn) && reviewDueOn <= asOf
       ? 'review_due'
-      : !validRuleDate(verifiedAt) || !verifiedBy ? 'not_reviewed' : 'reviewed';
+      : appSetting ? 'app_setting'
+        : !validRuleDate(verifiedAt) || !verifiedBy ? 'not_reviewed' : 'reviewed';
 
   let status;
   if (effectiveStatus === 'withdrawn') status = 'withdrawn';
@@ -48,7 +52,7 @@ export function assessPolicyCurrentness({
   else if (effectiveStatus === 'future') status = 'future';
   else if (effectiveStatus === 'retired') status = 'retired';
   else if (reviewStatus === 'review_due') status = 'review_due';
-  else if (reviewStatus === 'not_reviewed') status = 'not_reviewed';
+  else if (reviewStatus === 'not_reviewed' || reviewStatus === 'app_setting') status = reviewStatus;
   else status = 'current';
 
   return {
@@ -61,6 +65,7 @@ export function assessPolicyCurrentness({
     reviewDueOn,
     sourceEvidenceStatus,
     ...reviewMark(reviewStatus === 'not_reviewed'),
+    ...settingMark(reviewStatus === 'app_setting'),
   };
 }
 
@@ -77,6 +82,7 @@ export function assessRuleCurrentness(record, version, { asOf, effectiveOn = asO
     verifiedBy: evidence.verifiedBy,
     reviewDueOn: evidence.reviewDueOn,
     withdrawnOn: version?.withdrawn_on,
+    appSetting: evidence.appSetting,
   });
   return { ...currentness, sourceEvidence: evidence };
 }

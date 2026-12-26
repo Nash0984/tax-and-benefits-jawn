@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.in",
+  "title": "Income tax: what a filer who is older or blind gets, Indiana",
+  "statement": "The Indiana income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Indiana tax agency",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000,
+          "age_65_or_older_low_income": 50000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "IC 6-3-1-3.5(a)(4) and (5); 2026 IT-40 booklet, Schedule 3, lines 4 and 5",
+          "role": "sets",
+          "url": "https://forms.in.gov/Download.aspx?id=17336",
+          "quote": "If you and/or your spouse (if filing a joint return) are age 65 or older, you and/or your spouse can take an additional $1,000 exemption. If you and/or your spouse (if filing a joint return) are legally blind, you and/or your spouse can take an additional $1,000 exemption.",
+          "quote_sha256": "95310ffb2d3a5c1086c141445f26a07c33b4c1b9b0a51706785825e1a2a484da",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: The added $500 needs federal adjusted gross income under $40,000, or under $20,000 when married filing separately. The $1,000 amounts have no limit. The amounts are fixed in statute with no index, so they hold for 2027 unless changed. The Unified Tax Credit for the Elderly is a separate refundable credit of up to $140 for age 65 or older with income under $10,000 and is not in the record.",
+      "title": "Income tax: what a filer who is older or blind gets, Indiana"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Indiana, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000,
+          "age_65_or_older_low_income": 50000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IN/policy-parameters/income-tax-age-65-or-blind-in.json"
+    }
+  ]
+}

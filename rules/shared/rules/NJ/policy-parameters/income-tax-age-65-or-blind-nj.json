@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.nj",
+  "title": "Income tax: what a filer who is older or blind gets, New Jersey",
+  "statement": "The New Jersey income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "New Jersey tax agency",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind_or_disabled": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 54A:3-1; Division of Taxation, Exemptions",
+          "role": "sets",
+          "url": "https://www.nj.gov/treasury/taxation/njit2.shtml",
+          "quote": "You can claim an additional $1,000 exemption if you were 65 or older on the last day of the tax year. If you are married (or in a civil union) and are filing jointly and your spouse was 65 or older on the last day of the tax year, they can claim an additional $1,000 exemption.",
+          "quote_sha256": "0c97f336f723617d28184fd8e6667538393ab2d5c10cf31ad22292e6e8022c5a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Blindness and disability share one $1,000: \"You can claim an additional $1,000 exemption if you were blind or disabled on the last day of the tax year.\" The page gives no tax year; the amounts are not indexed, so they hold for 2027 unless changed. The pension and other retirement income exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, New Jersey"
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Jersey, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind_or_disabled": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NJ/policy-parameters/income-tax-age-65-or-blind-nj.json"
+    }
+  ]
+}

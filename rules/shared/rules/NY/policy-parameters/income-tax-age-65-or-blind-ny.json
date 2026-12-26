@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ny",
+  "title": "Income tax: what a filer who is older or blind gets, New York",
+  "statement": "The New York income tax gives nothing extra for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "New York tax agency",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 614; 2026 Form IT-201 instructions, line 34",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+          "quote": "|① Single and you marked item C No |$8,000 | |② Married filing joint return |$16,050 | |③ Married filing separate return |$8,000 | |④ Head of household (with qualifying person) |$11,200 | |⑤ Qualifying surviving spouse |$16,050 |",
+          "quote_sha256": "4ae373c265c334dc761e6e4a91a954ef23fc41244c5f2f1601bd424360419176",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The 2026 table turns only on filing status and being claimed as a dependent; no added amount for age or blindness. No department page read says so outright. 2027 rests on the record's note that the deduction is not indexed. Social Security and pension exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, New York"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 614; 2026 Form IT-201 instructions, line 34",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+          "quote": "|① Single and you marked item C No |$8,000 | |② Married filing joint return |$16,050 | |③ Married filing separate return |$8,000 | |④ Head of household (with qualifying person) |$11,200 | |⑤ Qualifying surviving spouse |$16,050 |",
+          "quote_sha256": "4ae373c265c334dc761e6e4a91a954ef23fc41244c5f2f1601bd424360419176",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The 2026 table turns only on filing status and being claimed as a dependent; no added amount for age or blindness. No department page read says so outright. 2027 rests on the record's note that the deduction is not indexed. Social Security and pension exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, New York"
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    },
+    {
+      "name": "New York, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/policy-parameters/income-tax-age-65-or-blind-ny.json"
+    }
+  ]
+}

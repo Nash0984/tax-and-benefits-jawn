@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ia",
+  "title": "Income tax: what a filer who is older or blind gets, Iowa",
+  "statement": "The Iowa income tax gives an added credit for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Iowa tax agency",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 2000,
+          "blind": 2000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Code 422.12; 2026 IA 1040 expanded instructions, exemption credits",
+          "role": "sets",
+          "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits",
+          "quote": "Add the number of credits for 65 or older and blind and multiply by $20. Enter this amount on the line.",
+          "quote_sha256": "030ef6c09eb2c07037b6d22041892abffd9d4cc4b64dd7cfd47da045f065e370",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The page is the 2026 instruction year. Iowa also starts from federal taxable income, so the federal added standard deduction ($2,050 or $1,650 for 2026) is taken too, and so is the federal deduction of up to $6,000 a person age 65 or older (2025 to 2028): \"This line does not directly affect the calculation of Iowa taxable income as the deduction is already included in your federal taxable income.\" (https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/federal-total-income). The $6,000 is added back for the low-income exemption and the alternate tax. 2027 instructions are not out. The retirement income exclusion is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Iowa"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 2000,
+          "blind": 2000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IA/policy-parameters/income-tax-age-65-or-blind-ia.json"
+    }
+  ]
+}

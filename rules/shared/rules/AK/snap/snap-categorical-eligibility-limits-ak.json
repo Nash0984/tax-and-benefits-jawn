@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.ak",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Alaska",
+  "statement": "The gross income and asset limits a household in Alaska must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Alaska SNAP agency",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "all broad-based categorically eligible households, including households with an elderly or disabled member",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 332600,
+              "2": 451000,
+              "3": 569200,
+              "4": 687600,
+              "5": 806000,
+              "6": 924200,
+              "7": 1042600,
+              "8": 1161000
+            },
+            "each_additional_person_cents": 118400
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska SNAP Standards, form FSP 77 (06-4198) rev 09/26; SNAP Manual 605-6",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/wzalr0op/alaska-snap-standards.pdf",
+          "quote": "1 $2,162 $1,663 $2,744 $3,326 $371 ... 8 $7,546 $5,805 $9,577 $11,610 $385 Additional Member + $770 + $592 + $977 + $1,184 + $385",
+          "quote_sha256": "fa329b9aa4f003eb03bd96c70472e25a1cabeb102a72f9f4ad00350dc9b71ab9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alaska SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://dpaweb.hss.state.ak.us/manuals/fs/605/605-6.htm",
+          "quote": "There is no asset/resource test for broad based categorically eligible households except as noted.",
+          "quote_sha256": "9e8e6c985813921e9379537b11e8e4184515c8485efa231e56b08469b5212cdb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alaska SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://dpaweb.hss.state.ak.us/manuals/fs/605/605-6.htm",
+          "quote": "Pass a gross income test of 200% of the federal poverty level but are not required to pass a net income test.",
+          "quote_sha256": "13699d67467d8601c3086eb7aac6ce04b4a57723d583cd6db852a2a4d7666dc7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Lost when a member is disqualified (such as an intentional program violation) or the household was disqualified for substantial lottery or gambling winnings; regular resource limits then apply. A household over the limit: Elderly or disabled household: regular rules, no gross test, net test, $4,750 resource limit. Any other household is over every income limit and is not eligible.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Alaska"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "all broad-based categorically eligible households, including households with an elderly or disabled member",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 332600,
+              "2": 451000,
+              "3": 569200,
+              "4": 687600,
+              "5": 806000,
+              "6": 924200,
+              "7": 1042600,
+              "8": 1161000
+            },
+            "each_additional_person_cents": 118400
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/snap/snap-categorical-eligibility-limits-ak.json"
+    }
+  ]
+}

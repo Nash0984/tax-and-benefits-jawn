@@ -16,42 +16,65 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2024-10-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "New Mexico Health Care Authority, Register Vol. 47 No. 26 (December 10, 2024)",
+          "role": "sets",
+          "url": "https://hca.nm.gov/wp-content/uploads/HCA-Register-Vol.-47-No.-26-with-proposed-amended-NMAC-sections-12.10.24.pdf",
+          "locator": "Background",
+          "quote": "an increase to the gross monthly income Federal Poverty Limit (FPL) from 165% to 200%. ... HCA implemented this increase effective October 1, 2024.",
+          "quote_sha256": "639f5f0e0b39207234df76fb8ddebf945e2619a14069ec27fc839fcf383ee40c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "8.139.420.8 NMAC",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/nmac/nmregister/xxxvi/8.139.420amend.html",
+          "locator": "A(2)",
+          "quote": "two hundred percent FPG and the household has received a non-cash TANF/MOE funded benefit or service.",
+          "quote_sha256": "695c5337c5e9ec138c97bbb6f8e71083e61c23744c0ce837977071a908fbd67d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row New Mexico",
+          "quote": "|New Mexico |All households are eligible (brochure) |No limit on assets |200% |",
+          "quote_sha256": "4d5a345349ee414e5dea9c297d76822bd9ab66090ff2baa7e5cb3ad3b4a165b5",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| New Mexico | All households are eligible (brochure) | No limit on assets | 200% |",
           "quote_sha256": "c283555c2989b5f40e4b08f0cdb3e52aa5d5560109852719867133eb60205fb2"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.nm."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, New Mexico",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2024-10-01",
+      "on": "2024-10-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

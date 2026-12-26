@@ -1,0 +1,144 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit-without-a-qualifying-child.dc",
+  "title": "District of Columbia earned income credit for a worker without a qualifying child",
+  "statement": "The District's own credit for a worker aged 25 to 64 with no qualifying child: 7.65 percent of pay up to the federal earned income amount, less 8.48 percent of income over the District's phaseout amount.",
+  "program": "earned-income-tax-credit",
+  "agency": "District of Columbia Office of Tax and Revenue",
+  "jurisdiction": "DC",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_adjusted_gross_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        848400
+                      ]
+                    },
+                    0.0765
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "op": "max",
+                              "args": [
+                                {
+                                  "fact": "earned_income"
+                                },
+                                {
+                                  "fact": "federal_adjusted_gross_income"
+                                }
+                              ]
+                            },
+                            2328800
+                          ]
+                        }
+                      ]
+                    },
+                    0.0848
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Code 47-1806.04(f)(1)(C)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "quote": "(ii) The amount of the credit allowable to a taxpayer under subsubparagraph (i) of this subparagraph for any taxable year shall not exceed the credit percentage of the earned income amount, over the phaseout percentage of 8.48% of so much of the adjusted gross income (or, if greater, the earned income) of the taxpayer for the taxable year as exceeds the phaseout amount of $17,235, increased annually by the cost-of-living adjustment.",
+          "quote_sha256": "eabcce3d8d4dbb0140e3d6bf0567b1768cad45b42547e67f5a1b322a2a4e84ec",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 D-40 booklet, EITC Worksheet For Filers Without A Qualifying Child, Section C",
+          "role": "sets",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "quote": "If your earned income or federal adjusted gross income (fed AGI) is greater than $30,941, STOP, you cannot claim this credit. ... 6. If Line 4 is between $23,288 and $30,941 subtract $23,288 from the amount on Line 4 and enter the result here ... 7. Multiply the amount on Line 6 by 0.0848 and enter the result here",
+          "quote_sha256": "47777722fc6c4347e3e6bd50b4cbacc1df81ee532cb08c3b5bab37d3b1dd2eef",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2025. The District has not published its phaseout amount for 2026 or 2027, so there is no version for those years. The most for 2026 is $664. The worker must be 25 to 64 and have $11,950 or less of investment income; a filer with an ITIN can claim it.",
+      "title": "District of Columbia earned income credit for a worker without a qualifying child"
+    }
+  ],
+  "tests": [
+    {
+      "name": "$8,484 of pay gets the most",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 848400,
+        "federal_adjusted_gross_income": 848400
+      },
+      "expect": 64902.6
+    },
+    {
+      "name": "$31,000 of income gets nothing",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 3100000,
+        "federal_adjusted_gross_income": 3100000
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/earned-income-tax-credit/state-eitc-credit-without-a-qualifying-child-dc.json"
+    }
+  ]
+}

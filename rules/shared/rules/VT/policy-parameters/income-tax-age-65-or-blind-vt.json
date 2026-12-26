@@ -1,0 +1,141 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.vt",
+  "title": "Income tax: what a filer who is older or blind gets, Vermont",
+  "statement": "The Vermont income tax adds to the standard deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Vermont tax agency",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 125000,
+          "head_of_household": 125000,
+          "married_filing_jointly": 125000,
+          "married_filing_separately": 125000,
+          "qualifying_surviving_spouse": 125000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5811(21)(C)(iii) and (D); Department of Taxes 2026 Fall Symposium slides",
+          "role": "sets",
+          "url": "https://legislature.vt.gov/statutes/section/32/151/05811",
+          "quote": "(iii) an additional deduction of $1,000.00 for each federal deduction under 26 U.S.C. § 63(f) that the taxpayer qualified for and received; and",
+          "quote_sha256": "6ab5187d39472fc6fb5dc9cf921871fea8c3f027a0e64ccc6cfaed9389aa8b06",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2025. The 2026 amount is from the department's October 2026 slides: \"Additional Standard Deduction $1,300\" (https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf). Same for every filing status, one for each federal box (age and blindness each). It is raised yearly for inflation; 2027 is not published in anything read. The Social Security and pension exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Vermont"
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 130000,
+          "head_of_household": 130000,
+          "married_filing_jointly": 130000,
+          "married_filing_separately": 130000,
+          "qualifying_surviving_spouse": 130000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5811(21)(C)(iii) and (D); Department of Taxes 2026 Fall Symposium slides",
+          "role": "sets",
+          "url": "https://legislature.vt.gov/statutes/section/32/151/05811",
+          "quote": "(iii) an additional deduction of $1,000.00 for each federal deduction under 26 U.S.C. § 63(f) that the taxpayer qualified for and received; and",
+          "quote_sha256": "6ab5187d39472fc6fb5dc9cf921871fea8c3f027a0e64ccc6cfaed9389aa8b06",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The 2026 amount is from the department's October 2026 slides: \"Additional Standard Deduction $1,300\" (https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf). Same for every filing status, one for each federal box (age and blindness each). It is raised yearly for inflation; 2027 is not published in anything read. The Social Security and pension exclusions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Vermont"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vermont, tax year 2025",
+      "on": "2025-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 125000,
+          "head_of_household": 125000,
+          "married_filing_jointly": 125000,
+          "married_filing_separately": 125000,
+          "qualifying_surviving_spouse": 125000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Vermont, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 130000,
+          "head_of_household": 130000,
+          "married_filing_jointly": 130000,
+          "married_filing_separately": 130000,
+          "qualifying_surviving_spouse": 130000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/policy-parameters/income-tax-age-65-or-blind-vt.json"
+    }
+  ]
+}

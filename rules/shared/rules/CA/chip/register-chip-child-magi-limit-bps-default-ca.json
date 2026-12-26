@@ -5,13 +5,30 @@
     "register.chip_child_magi_limit_bps.default.ca"
   ],
   "title": "CA chip_child_magi_limit_bps (default)",
-  "statement": "CA chip_child_magi_limit_bps (default)",
+  "statement": "California's income limit for children through Medi-Cal and CHIP, as a percent of the poverty guideline with the 5 point disregard: 322 for a child under 19 in San Francisco, San Mateo or Santa Clara county, 322 anywhere for a child under 2 born to a mother in the Medi-Cal Access Program, and 266 for every other child under 19.",
   "program": "chip",
   "jurisdiction": "CA",
   "kind": "parameter",
   "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count",
+      "description": "The child's age in years. The answer is for children under 19."
+    },
+    {
+      "fact": "county_fips",
+      "unit": "code",
+      "description": "The five digit county code. San Francisco is 06075, San Mateo 06081 and Santa Clara 06085."
+    },
+    {
+      "fact": "born_to_a_mother_in_the_medi_cal_access_program",
+      "unit": "bool",
+      "description": "The child's mother was in the Medi-Cal Access Program (MCAP) at the birth. It matters only under age 2."
+    }
+  ],
   "versions": [
     {
       "effective": {
@@ -19,27 +36,131 @@
         "to": "2026-09-30"
       },
       "status": "active",
-      "value": 322,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06075"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06081"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06085"
+                  ]
+                }
+              ]
+            },
+            322,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "fact": "born_to_a_mother_in_the_medi_cal_access_program"
+                    }
+                  ]
+                },
+                322,
+                266
+              ]
+            }
+          ]
+        }
+      },
       "legal_basis": [
         {
-          "citation": "Cal. Welf. & Inst. Code Sec. 14005.26 & DHCS Children's MAGI Schedule",
+          "citation": "California DHCS, Program Income Eligibility Comparison, March 12, 2025, footnote 3 (line breaks joined)",
           "role": "sets",
           "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
-          "quote": "Medi-Cal for Kids / County Children's Health Initiative Program (CCHIP) covers children ages 0 up to 19 with family income up to 322% of the Federal Poverty Level.",
-          "quote_sha256": "aac2713394c11feb1acf8791be01b3d03a22b1d818f26e21b5983a79dbab408b"
+          "quote": "The Optional Targeted Low-Income Children’s Program (OTLICP) serves children under 19 years of age with a household MAGI up to 266% FPL.",
+          "quote_sha256": "081f1797a4cfa33f7a96a7c1f416b16161c5a41e7af976af8cc068a5d354fd24",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Program Income Eligibility Comparison, March 12, 2025, footnote 4 (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
+          "quote": "County Children’s Health Initiative Program (C-CHIP), which provides county-specific, full-scope medical, dental, mental health, and vision benefits to children under 19 years of age, with a MAGI above 266%, up to and including 322% FPL",
+          "quote_sha256": "370bae2d4dc6b9035f3ccfb4de87f7b90c71fe26be9a236716737368e653f58f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, note 6",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "The Separate CHIP in California covers certain children up to age 2 with incomes up to 317% of the FPL statewide; and it covers children up to age 19 also up to 317% of the FPL in three counties only.",
+          "quote_sha256": "efa302a5fb595485189eefeb527fbdff8f20799edb5800766c209e251c77ca38",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan, SPA CA-24-0012, Population 4",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "MCAIP provides health benefits for infants up to age two born to MCAP mothers with incomes above 261 percent of the FPL up to and including 317 percent of the FPL.",
+          "quote_sha256": "0b31a8e02d67d80c044521b3c06b1eed3f1cc0df56558b6b66da3d49bc9ad7f7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan, SPA CA-24-0012, Population 1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "CCHIP is available in Santa Clara, San Francisco, and San Mateo counties.",
+          "quote_sha256": "f0f47400f74aef198fcf72530575aa24fe9be88909fc45d4aafb1a5b79853cc5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility Division Information Letter I 26-12 (April 20, 2026)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf",
+          "quote": "CCHIP is only available in Santa Clara, San Francisco, and San Mateo counties. It provides full scope coverage to children ages 0–19 whose families have incomes between 266% and 322% of the FPL.",
+          "quote_sha256": "0b0a0dec9fb3baab41f3616d681352afa50b8b1849105cad4d031b8591216af8",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age and county, so a caller that leaves that out is asked for it."
       },
       "title": "CA chip_child_magi_limit_bps (default)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf."
+      "notes": "Unit in the source: bps. The standards themselves are 317 and 261 percent. The higher limit is for children who are uninsured and not eligible for Medi-Cal."
     },
     {
       "effective": {
@@ -47,27 +168,199 @@
         "to": "2027-09-30"
       },
       "status": "active",
-      "value": 322,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06075"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06081"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "county_fips"
+                    },
+                    "06085"
+                  ]
+                }
+              ]
+            },
+            322,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "fact": "born_to_a_mother_in_the_medi_cal_access_program"
+                    }
+                  ]
+                },
+                322,
+                266
+              ]
+            }
+          ]
+        }
+      },
       "legal_basis": [
         {
-          "citation": "Cal. Welf. & Inst. Code Sec. 14005.26 & DHCS Children's MAGI Schedule",
+          "citation": "California DHCS, Program Income Eligibility Comparison, March 12, 2025, footnote 3 (line breaks joined)",
           "role": "sets",
           "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
-          "quote": "Medi-Cal for Kids / County Children's Health Initiative Program (CCHIP) covers children ages 0 up to 19 with family income up to 322% of the Federal Poverty Level.",
-          "quote_sha256": "aac2713394c11feb1acf8791be01b3d03a22b1d818f26e21b5983a79dbab408b"
+          "quote": "The Optional Targeted Low-Income Children’s Program (OTLICP) serves children under 19 years of age with a household MAGI up to 266% FPL.",
+          "quote_sha256": "081f1797a4cfa33f7a96a7c1f416b16161c5a41e7af976af8cc068a5d354fd24",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Program Income Eligibility Comparison, March 12, 2025, footnote 4 (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
+          "quote": "County Children’s Health Initiative Program (C-CHIP), which provides county-specific, full-scope medical, dental, mental health, and vision benefits to children under 19 years of age, with a MAGI above 266%, up to and including 322% FPL",
+          "quote_sha256": "370bae2d4dc6b9035f3ccfb4de87f7b90c71fe26be9a236716737368e653f58f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, note 6",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "The Separate CHIP in California covers certain children up to age 2 with incomes up to 317% of the FPL statewide; and it covers children up to age 19 also up to 317% of the FPL in three counties only.",
+          "quote_sha256": "efa302a5fb595485189eefeb527fbdff8f20799edb5800766c209e251c77ca38",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan, SPA CA-24-0012, Population 4",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "MCAIP provides health benefits for infants up to age two born to MCAP mothers with incomes above 261 percent of the FPL up to and including 317 percent of the FPL.",
+          "quote_sha256": "0b31a8e02d67d80c044521b3c06b1eed3f1cc0df56558b6b66da3d49bc9ad7f7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan, SPA CA-24-0012, Population 1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "CCHIP is available in Santa Clara, San Francisco, and San Mateo counties.",
+          "quote_sha256": "f0f47400f74aef198fcf72530575aa24fe9be88909fc45d4aafb1a5b79853cc5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility Division Information Letter I 26-12 (April 20, 2026)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf",
+          "quote": "CCHIP is only available in Santa Clara, San Francisco, and San Mateo counties. It provides full scope coverage to children ages 0–19 whose families have incomes between 266% and 322% of the FPL.",
+          "quote_sha256": "0b0a0dec9fb3baab41f3616d681352afa50b8b1849105cad4d031b8591216af8",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age and county, so a caller that leaves that out is asked for it."
       },
       "title": "CA chip_child_magi_limit_bps (default)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf."
+      "notes": "Unit in the source: bps. The standards themselves are 317 and 261 percent. The higher limit is for children who are uninsured and not eligible for Medi-Cal."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 7 in Los Angeles",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 7,
+        "county_fips": "06037"
+      },
+      "expect": 266
+    },
+    {
+      "name": "Age 1 in Los Angeles, mother not in the program",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 1,
+        "county_fips": "06037",
+        "born_to_a_mother_in_the_medi_cal_access_program": false
+      },
+      "expect": 266
+    },
+    {
+      "name": "Age 1 in Los Angeles, mother in the program",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 1,
+        "county_fips": "06037",
+        "born_to_a_mother_in_the_medi_cal_access_program": true
+      },
+      "expect": 322
+    },
+    {
+      "name": "Age 2 in Los Angeles, mother was in the program",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 2,
+        "county_fips": "06037",
+        "born_to_a_mother_in_the_medi_cal_access_program": true
+      },
+      "expect": 266
+    },
+    {
+      "name": "Age 7 in San Mateo",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 7,
+        "county_fips": "06081"
+      },
+      "expect": 322
+    },
+    {
+      "name": "Age 18 in San Francisco",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 18,
+        "county_fips": "06075"
+      },
+      "expect": 322
+    },
+    {
+      "name": "Age 12 in Santa Clara",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 12,
+        "county_fips": "06085"
+      },
+      "expect": 322
     }
   ],
   "origin": [

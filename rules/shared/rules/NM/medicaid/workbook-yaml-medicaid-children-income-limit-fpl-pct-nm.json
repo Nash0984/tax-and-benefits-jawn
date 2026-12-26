@@ -5,20 +5,44 @@
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.nm"
   ],
   "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "statement": "New Mexico's highest income limit for uninsured children, as a percent of the poverty guideline: 300 under age 6 and 240 from age 6 through 18.",
   "program": "medicaid",
   "jurisdiction": "NM",
   "kind": "parameter",
   "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count",
+      "description": "The child's age in years. The answer is for children under 19."
+    }
+  ],
   "versions": [
     {
       "effective": {
         "from": "2014-01-01"
       },
       "status": "active",
-      "value": 300,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                6
+              ]
+            },
+            300,
+            240
+          ]
+        }
+      },
       "legal_basis": [
         {
           "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
@@ -36,19 +60,53 @@
           "quote": "State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%",
           "quote_sha256": "840a425f9e9fe24d063c780a35e8e497aafe5ef59634dc37abb844a98dc141f9",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, New Mexico",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%",
+          "quote_sha256": "3726b8d418f2f661a758ff9d456852d5867c8d4638c35588ce6c8d9ed7c76132",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "CMS lists 300 percent for New Mexico in its table of standards effective January 1, 2014, and the stored source shows the same limit now. Only the start date changes."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age, so a caller that leaves that out is asked for it."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - New Mexico. Status in the source: approved. Highest income limit for children: ages 0 to 5 with no other insurance. The percent does not include the 5 point disregard (305 percent with it)."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - New Mexico. The percent does not include the 5 point disregard (305 and 245 with it). medicaid.magi-income-standards.nm holds the same limits."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 5",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 5
+      },
+      "expect": 300
+    },
+    {
+      "name": "Age 6",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 6
+      },
+      "expect": 240
+    },
+    {
+      "name": "Age 18",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 18
+      },
+      "expect": 240
     }
   ],
   "origin": [

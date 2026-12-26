@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.md",
+  "title": "Income tax: what a filer who is older or blind gets, Maryland",
+  "statement": "The Maryland income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Maryland tax agency",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "exemption_age_65_or_older": 100000,
+          "exemption_blind": 100000,
+          "senior_tax_credit": {
+            "single": 100000,
+            "married_filing_separately": 100000,
+            "married_filing_jointly_both_65": 175000,
+            "married_filing_jointly_one_65": 100000,
+            "head_of_household": 175000,
+            "qualifying_surviving_spouse": 175000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code, Tax-General 10-211(b)(3) and (4)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&enactments=false&section=10-211",
+          "quote": "(3) an additional $1,000 if the individual, on the last day of the taxable year, is at least 65 years old; and (4) an additional $1,000 if the individual, on the last day of the taxable year, is a blind individual, as described in § 10–208(c) of this subtitle.",
+          "quote_sha256": "1e0926b6547ef560b5a91e4fcce6229edff924761e5ec9d9c66a63348b55e2d6",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: The $1,000 exemptions have no limit. The senior credit needs federal adjusted gross income of $100,000 or less, or $150,000 or less for joint filers, heads of household and surviving spouses; one dollar over loses it. The $1,000 exemptions are in the record. The senior tax credit is missing: Tax-General 10-754 (https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&enactments=false&section=10-754), \"$1,000 for an eligible taxpayer, other than an individual described under item (2) of this subsection, whose federal adjusted gross income does not exceed $100,000\". It is for age 65 or older only, does not count blindness and is nonrefundable. In a year when the September revenue estimate is more than 3.75 percent below March's, the law cuts it at higher incomes; no official page was found that says whether 2026 met that test. A dependent 65 or older gets a second $3,200. The pension exclusion is left out. 2027: same statute, no forms yet.",
+      "title": "Income tax: what a filer who is older or blind gets, Maryland"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "exemption_age_65_or_older": 100000,
+          "exemption_blind": 100000,
+          "senior_tax_credit": {
+            "single": 100000,
+            "married_filing_separately": 100000,
+            "married_filing_jointly_both_65": 175000,
+            "married_filing_jointly_one_65": 100000,
+            "head_of_household": 175000,
+            "qualifying_surviving_spouse": 175000
+          }
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/policy-parameters/income-tax-age-65-or-blind-md.json"
+    }
+  ]
+}
