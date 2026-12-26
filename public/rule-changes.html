@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rule changes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/rule-changes.css">
+</head>
+<body>
+  <a class="skip-link" href="#rule-changes-results">Skip to the list of changes</a>
+  <header class="banner"><div class="banner-inner">
+    <div class="banner-title" id="agency-title">Rule changes</div>
+    <div class="banner-tools">
+      <span id="staff-name"></span>
+      <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out">Sign out</button>
+    </div>
+  </div></header>
+  <main class="staff-page rule-changes" id="rule-changes-app" tabindex="-1">
+    <div class="rule-changes-intro">
+      <h1>What changed in the rules</h1>
+      <p>This list adds to itself each time the rules are updated. Each change shows when it starts, why it was made and where to read the source.</p>
+      <p class="section-note" id="rule-changes-updated"></p>
+    </div>
+    <form id="rule-changes-filters" class="rule-changes-filters" aria-label="Choose which changes to show">
+      <div class="field">
+        <label class="usa-label" for="change-jurisdiction">Jurisdiction</label>
+        <select class="usa-select input" id="change-jurisdiction" name="jurisdiction"></select>
+      </div>
+      <div class="field">
+        <label class="usa-label" for="change-program">Program</label>
+        <select class="usa-select input" id="change-program" name="program"></select>
+      </div>
+      <fieldset class="rule-changes-kinds">
+        <legend>Kind of change</legend>
+        <div id="change-kinds"></div>
+      </fieldset>
+    </form>
+    <p id="rule-changes-status" class="rule-changes-status" role="status"></p>
+    <div id="rule-changes-results" tabindex="-1"></div>
+    <div class="button-row" id="rule-changes-more"></div>
+  </main>
+  <script type="module" src="/rule-changes.js"></script>
+</body>
+</html>

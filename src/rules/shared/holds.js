@@ -1,8 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { ruleCode } from './errors.js';
 
-const REPORT = 'This record says that a drug felony brings no SNAP disqualification.';
-
 /**
  * Shared figures that this app will not answer with, because each is wrong for some people.
  * An entry is { id, program, jurisdiction, value, reason, source: { citation, url } }.
@@ -12,14 +10,8 @@ const REPORT = 'This record says that a drug felony brings no SNAP disqualificat
  * `place` is a jurisdiction that a wider rule answers wrongly for. The rule still answers everywhere else.
  */
 export const RULE_HOLDS = Object.freeze([
-  { id: 'snap.state.opt.drug-felony.pa', program: 'snap', jurisdiction: 'PA', value: 'No disqualification',
-    reason: `${REPORT} Pennsylvania law sets conditions: the person must meet the court’s terms, take part in any treatment the court ordered, and be tested for drugs. Staff must check those conditions.`,
-    source: { citation: '62 P.S. 432.24', url: 'https://codes.findlaw.com/pa/title-62-ps-poor-persons-and-public-welfare/pa-st-sect-62-432-24/' } },
-  { id: 'snap.state.opt.drug-felony.md', program: 'snap', jurisdiction: 'MD', value: 'No disqualification',
-    reason: `${REPORT} Maryland law sets limits: someone convicted of certain serious drug crimes while getting benefits cannot get SNAP for one year, and is then tested for two years. Staff must check the conviction and its date.`,
-    source: { citation: 'Md. Code, Human Services 5-601(c), as amended by 2017 Md. Laws ch. 792', url: 'https://mgaleg.maryland.gov/2017rs/Chapters_noln/CH_792_sb0853t.pdf' } },
   { id: 'immigration.tanf.status-answer', program: 'tanf', jurisdiction: 'US', place: 'TX',
-    reason: 'The national answer leaves out Texas’s time limits. Texas gives TANF to refugees, people granted asylum and similar groups for the first five years after they entered. Staff must check the person’s status and entry date.',
+    reason: 'Texas has its own answers for this question, and the national one is wrong for some people there. Texas gives TANF to refugees, people granted asylum and similar groups only for the first years after they entered. Staff must use the Texas records, whose ids start with immigration.tanf.status-answer and end in .tx.',
     source: { citation: 'Texas Works Handbook A-342, Chart B', url: 'https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts' } },
 ]);
 
