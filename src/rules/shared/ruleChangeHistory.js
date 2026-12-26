@@ -48,6 +48,13 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
   const days = new Map();
   for (const change of matching) days.set(change.date, (days.get(change.date) ?? 0) + 1);
   const name = release.jurisdictionName;
+  // One row can cover several rules, so each status that differs is shown once.
+  const statusesFor = (change) => {
+    const on = change.starts && change.starts > today ? change.starts : today;
+    const found = change.kind === 'status' ? [] : change.rules.map((id) => release.legalStatus(id, change.jurisdiction, { on, asOf: today }))
+      .filter((status) => status && status.state !== 'not_recorded').map(({ orderOnDay, ...status }) => status);
+    return [...new Map(found.map((status) => [JSON.stringify(status), status])).values()];
+  };
   return {
     // The list starts with the first release that was compared. Older changes were not recorded.
     startsOn: history.at(-1)?.loadedOn ?? null,
@@ -63,7 +70,7 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
     changes: matching.slice(offset, offset + limit).map((change) => ({
       ...change, program: programDisplayName(change.program), jurisdiction: { id: change.jurisdiction, name: name(change.jurisdiction) },
       // Where the rule stands today, which can be later news than the change itself.
-      legalStatus: release.legalStatus(change.rules[0], change.jurisdiction, { on: change.starts && change.starts > today ? change.starts : today, asOf: today }),
+      legalStatuses: statusesFor(change),
     })),
   };
 }

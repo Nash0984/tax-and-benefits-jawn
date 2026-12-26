@@ -102,15 +102,28 @@ test('a case check carries the status of the library rule it was copied from, by
   const rules = release(HISTORY, 'test-limit');
   const statuses = ruleLegalStatuses(pkg, { on: '2026-12-01', asOf: '2026-12-26' }, rules);
   assert.equal(statuses.test_limit.state, 'stopped');
-  assert.equal(statuses.test_limit.stopsAnswer, undefined, 'the order came after the day this case is for');
   assert.deepEqual(courtOrderGaps(pkg, { on: '2026-12-01', asOf: '2026-12-26' }, rules), []);
   const [gap, ...others] = courtOrderGaps(pkg, { on: '2026-12-15', asOf: '2026-12-26' }, rules);
   assert.equal(others.length, 0);
   assert.match(gap.criterion, /A court stopped this check: Income limit/);
   assert.match(gap.detail, /Do not use the result/);
+
+  const lifted = release([...HISTORY, step('final', '2026-12-20')], 'test-limit');
+  const [past] = courtOrderGaps(pkg, { on: '2026-12-15', asOf: '2026-12-26' }, lifted);
+  assert.match(past.detail, /status today is: Final/, 'a lifted order still covers a case dated inside it, as in a rule lookup');
+  assert.throws(() => lifted.resolve('test-limit', scope('2026-12-15'), '2026-12-26'), { code: 'rule_stopped_by_court' });
+
+  const some = release([step('final', '2026-11-12'), step('stopped', '2026-12-11', { covers: 'some', note: 'It covers members only.' })], 'test-limit');
+  assert.deepEqual(courtOrderGaps(pkg, { on: '2026-12-01', asOf: '2026-12-26' }, some), []);
+  assert.match(courtOrderGaps(pkg, { on: '2026-12-15', asOf: '2026-12-26' }, some)[0].detail, /It covers members only\. Find out whether/);
 });
 
-test('every case check finds its library rule, so none can miss a recorded status', async () => {
+test('a check with no library rule says that its status is not tracked', () => {
+  const statuses = ruleLegalStatuses({ jurisdictionCode: 'CO', rules: [{ id: 'app-own-check' }] }, { on: '2026-12-26', asOf: '2026-12-26' }, release(HISTORY));
+  assert.equal(statuses['app-own-check'].state, 'not_linked');
+});
+
+test('every case check copied from the library finds its rule there, so none can miss a recorded status', async () => {
   const { loadPortfolioCatalog } = await import('../src/rules/portfolioCatalog.js');
   const library = new Set(installedSharedRules().list({ limit: 100_000 }).records
     .map(({ jurisdiction, id }) => `${jurisdiction}|${id}`.toLowerCase().replaceAll('_', '-')));
@@ -134,6 +147,6 @@ test('staff see a status for every check on a case, and the applicant’s copy o
     const person = { as: (await app.personSignIn(issued.json.personId, issued.json.code)).cookie };
     const own = await app.call(`/api/person/program-cases/${created.json.id}`, person);
     assert.equal(own.status, 200, own.text);
-    assert.doesNotMatch(own.text, /legalStatus/);
+    assert.doesNotMatch(own.text, /legalStatus|staffReviewReasons/);
   } finally { await app.close(); }
 });

@@ -69,14 +69,14 @@ function whatChanged(change, today) {
       : h('span', { class: 'chip chip-waiting' }, 'No longer used')
     : change.kind === 'new' ? h('span', { class: 'chip chip-ready' }, 'New') : null;
   const through = change.ends ? ` through ${longDate(change.ends)}` : '';
-  const starts = change.starts
+  const starts = change.kind === 'status' ? h('span', { class: 'change-date' }, `Since ${longDate(change.starts)}`) : change.starts
     ? change.starts > today ? [h('span', { class: 'chip chip-check' }, `Starts ${longDate(change.starts)}`), through ? h('span', { class: 'change-date' }, `Runs${through}`) : null]
       : h('span', { class: 'change-date' }, `In effect since ${longDate(change.starts)}${through && `,${through}`}`) : null;
   const others = change.otherTitles?.length
     ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
       h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
   // Case results say when no status is recorded. Repeating that on every row here would bury the changes.
-  const standing = change.kind !== 'status' && !['not_recorded', undefined].includes(change.legalStatus?.state) ? legalStatusMark(change.legalStatus) : null;
+  const standing = (change.legalStatuses ?? []).map(legalStatusMark);
   return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
 }
 

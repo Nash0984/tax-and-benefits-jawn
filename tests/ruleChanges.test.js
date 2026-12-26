@@ -109,6 +109,11 @@ test('a new lawsuit or court order is listed as a change of legal status, and a 
   assert.equal(others.length, 0, 'a lawsuit changes no figure');
   assert.deepEqual([change.kind, change.before, change.after, change.starts, change.source.citation],
     ['status', 'Final', 'Challenged in court', '2026-12-20', 'Court, No. 1']);
+  assert.deepEqual(compare(recorded(final), recorded({ ...final, on: '2026-12-01' })), [], 'a yearly update is final again');
+  const order = (covers) => ({ state: 'stopped', on: '2026-12-22', citation: 'Order', url: 'https://court.example.gov/2', covers, note: 'Members only.' });
+  assert.equal(compare(recorded(final, order('some')), recorded(final, order('everyone')))[0].kind, 'status', 'a wider order is news');
+  assert.deepEqual(compare([], recorded(final, challenged)).map(({ kind }) => kind), ['status', 'new']);
+  assert.deepEqual(compare([], recorded({ ...final, state: 'proposed' })).map(({ kind }) => kind), ['status']);
 });
 
 test('a table lists only the entries that differ, and never guesses the unit of a large number', () => {

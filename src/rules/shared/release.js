@@ -319,15 +319,18 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
   const recordsById = new Map(records.map(({ record }) => [`${ruleCode(record.jurisdiction)}\n${ruleCode(record.id).replaceAll('_', '-')}`, record]));
   /**
    * The legal status of a rule by its id alone, for a check that this app copied from the library. `on` is the day the
-   * check is for, and `asOf` is the day staff read it.
+   * check is for, and `asOf` is the day staff read it. `orderOnDay` is the court order in force on the day the check is
+   * for, even when it was lifted later. Null when the library holds no such rule.
    */
   function legalStatus(id, jurisdiction, { on, asOf = on } = {}) {
     const record = recordsById.get(`${ruleCode(jurisdiction)}\n${ruleCode(id).replaceAll('_', '-')}`);
-    const dated = (record?.versions ?? []).filter((version) => validRuleDate(version.effective?.from) && version.effective.from <= on);
+    if (!record) return null;
+    const dated = record.versions.filter((version) => validRuleDate(version.effective?.from) && version.effective.from <= on)
+      .sort((a, b) => a.effective.from.localeCompare(b.effective.from));
     const version = dated.find((item) => item.status === 'active' && (!item.effective.to || item.effective.to >= on)) ?? dated.at(-1);
-    const { stopsAnswer, ...status } = legalStatusOn(version, asOf);
-    // An order stops a check for the days it covers, not for a case dated before it.
-    return stopsAnswer && legalStatusOn(version, on).stopsAnswer ? { ...status, stopsAnswer } : status;
+    const { stopsAnswer: _stopsToday, ...status } = legalStatusOn(version, asOf);
+    const then = legalStatusOn(version, on);
+    return { ...status, ...(then.stopsAnswer || then.covers === 'some' ? { orderOnDay: then } : {}) };
   }
   return {
     identity,

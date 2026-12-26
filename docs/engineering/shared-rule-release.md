@@ -180,10 +180,13 @@ status that is not well formed does not load.
   works a status out from the wording of a rule.
 
 Staff see the status beside each check on a program case, in the package's list of rules,
-on the rule changes page, and in the owner's rule review. Each case check is a copy of a
-library rule with the same id, so it takes that rule's status
-(`src/programs/ruleLegalStatus.js`). When an order stops a check on a case, the case
-lists it under what staff must settle. The applicant's copy of a case has no legal status.
+on the rule changes page, and in the owner's rule review. A case check that was copied
+from the library keeps the rule's id, so it takes that rule's status
+(`src/programs/ruleLegalStatus.js`). The app wrote 23 checks itself from published
+figures, such as 12 adult Medicaid income checks. No library rule is linked to them, and
+the screen says so. When an order covers a check on the day a case is for, the case and
+its renewals list it under what staff must settle. The applicant's copy of a case has no
+legal status and none of those reasons.
 
 ## Remaining integration work
 

@@ -61,8 +61,9 @@ function legalStatusChange(was, now, on) {
   const version = versionOn(now, on) ?? now?.versions.at(-1);
   const after = legalStatusOn(version, on);
   const before = legalStatusOn(versionOn(was, on) ?? was?.versions.at(-1), on);
-  if (after.state === 'not_recorded' || after.state === before.state && after.since === before.since
-    || after.state === 'final' && before.state === 'not_recorded') return null;
+  const same = after.state === before.state && after.since === before.since && after.covers === before.covers;
+  // Each year's version of a figure is published anew, so final after final is the ordinary yearly update.
+  if (after.state === 'not_recorded' || same || after.state === 'final' && ['not_recorded', 'final'].includes(before.state)) return null;
   return {
     kind: 'status', program: now.program, jurisdiction: now.jurisdiction, title: plainRuleTitle(now.title, now.jurisdiction),
     before: before.state === 'not_recorded' ? null : before.label, after: after.label, starts: after.since, ends: null,
@@ -117,7 +118,7 @@ export function compareRuleRecords(older, newer, loadedOn) {
       // No law sets an app's own setting, so a change to one is not a rule change.
       if (inspectRuleSources(record, told).appSetting) continue;
       // A first record of a proposal is listed once, as its legal status.
-      if (!was && statusChange) break;
+      if (!was && legalStatusOn(after, loadedOn).state === 'proposed') break;
       const kind = !after ? 'ended' : !was ? 'new' : after.logic || before?.logic ? 'test' : 'figure';
       const documented = told.change?.reason !== before?.change?.reason;
       const change = {

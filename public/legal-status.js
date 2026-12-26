@@ -10,7 +10,7 @@ const sourceLink = ({ citation, url }) => h('a', { href: url, target: '_blank', 
   h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'));
 
 export function legalStatusMark(status) {
-  if (!status || !CHIPS.has(status.state)) return h('p', { class: 'legal-status legal-status-none' }, 'Legal status not recorded yet.');
+  if (!CHIPS.has(status?.state)) return h('p', { class: 'legal-status legal-status-none' }, `${status?.label ?? 'Legal status not recorded yet'}.`);
   const steps = status.steps ?? [];
   return h('div', { class: 'legal-status' },
     h('p', {}, h('span', { class: 'visually-hidden' }, 'Legal status: '), h('span', { class: `chip ${CHIPS.get(status.state)}` }, status.label),

@@ -8,6 +8,8 @@ export const LEGAL_STATUS_LABELS = Object.freeze({
   challenged: 'Challenged in court',
   stopped: 'Stopped by a court',
   not_recorded: 'Legal status not recorded yet',
+  // For a check that this app wrote itself from published figures, so no library rule carries its status.
+  not_linked: 'Legal status not tracked, because no library rule is linked to this check',
 });
 const STATES = ['proposed', 'final', 'challenged', 'stopped'];
 const STEP_FIELDS = ['state', 'on', 'citation', 'url', 'covers', 'note'];
