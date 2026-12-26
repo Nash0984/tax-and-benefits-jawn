@@ -1,0 +1,127 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.peco-matching-energy-assistance-fund.income-at-or-below-limit",
+  "title": "PECO Matching Energy Assistance Fund (MEAF), income test",
+  "statement": "A PECO residential customer meets the MEAF income test when total household income is at or below 200 percent of the federal poverty level.",
+  "program": "peco-matching-energy-assistance-fund",
+  "agency": "PECO Energy Company",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-18"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "Residential customers whose income is at or below 200% of the FPL;",
+          "quote_sha256": "1323686bae5c25c92fc611bbddbba101d6c56848ec1bd9524c50f8e1a1f3d720",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Public Utility Commission, Order of June 16, 2022, Docket M-2018-3005795",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/pcdocs/1748763.pdf",
+          "quote": "Amend MEAF eligibility to include all customers with incomes at or below 200% of the Federal Poverty Income Guidelines and allow eligible customers to receive one MEAF grant per year.",
+          "quote_sha256": "9f6954eae9c1c465c9b9b3c242d26a5c9daf4030b72b2fd33bb7d3d5480ed89f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Public Utility Commission, Order of June 16, 2022, Docket M-2018-3005795",
+          "role": "explains",
+          "url": "https://www.puc.pa.gov/pcdocs/1748763.pdf",
+          "quote": "2019 USECP is approved and shall take effect, unless otherwise indicated, as of the filing date of its Revised 2019 USECP.",
+          "quote_sha256": "a6d9fd92eaecf49123469379217cebf510108cfc0603605870142b9c685fa746",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO, MEAF: Matching Energy Assistance Fund",
+          "role": "explains",
+          "url": "https://www.peco.com/meaf",
+          "quote": "Total household income at or below 200% of the federal poverty income guidelines",
+          "quote_sha256": "bd724ac15663e6e2ab79d6d9d652e5c0492e7d9db0d56a64c43c553c4482d9f1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "The order made the plan take effect on the day PECO filed the revised plan, July 18, 2022. Before that the limit was 175 percent of poverty and one grant in 24 months, apart from a temporary change through March 31, 2021. PECO's page prints the 2026 limits: $2,660 a month for one person and $5,500 for four. Give both amounts for the same month.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), income test"
+    }
+  ],
+  "tests": [
+    {
+      "name": "one person at $2,660 in 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 266000,
+        "federal_poverty_level": 133000
+      },
+      "expect": true
+    },
+    {
+      "name": "one person at $2,661 in 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 266100,
+        "federal_poverty_level": 133000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/peco-matching-energy-assistance-fund/pa-peco-matching-energy-assistance-fund-income-at-or-below-limit.json"
+    }
+  ]
+}
