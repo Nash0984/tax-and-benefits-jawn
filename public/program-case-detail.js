@@ -6,7 +6,7 @@ import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evide
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { noticeAppealPanels } from './program-case-notices.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
-import { reviewMarkNote, ruleEvidenceGuideLink } from './evidence-help.js';
+import { reviewMarkNote, ruleEvidenceGuideLink, staffNoteBoxes } from './evidence-help.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -351,7 +351,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
-  children.splice(1, 0, ...reviewMarkNote(view).filter(Boolean));
+  children.splice(1, 0, ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean));
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));

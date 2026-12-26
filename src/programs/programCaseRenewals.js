@@ -61,10 +61,19 @@ function applicantExParte(exParte) {
   };
 }
 
+// A report keeps the case's earlier checks. The notes that staff saw with them stay out of what the applicant can read.
+function applicantPrior(prior) {
+  return !prior?.evaluations ? prior : { ...prior, evaluations: prior.evaluations.map((evaluation) => {
+    const { staffNotes, ...result } = evaluation.result ?? {};
+    return { ...evaluation, result: evaluation.result ? result : evaluation.result };
+  }) };
+}
+
 function applicantSnapshot(snapshot) {
-  const { staffNote, submittedSnapshot, evidence, exParte, ...visible } = snapshot;
+  const { staffNote, submittedSnapshot, evidence, exParte, prior, ...visible } = snapshot;
   return {
     ...visible,
+    ...(prior === undefined ? {} : { prior: applicantPrior(prior) }),
     ...(exParte === undefined ? {} : { exParte: applicantExParte(exParte) }),
     ...(submittedSnapshot === undefined ? {} : {
       submittedSnapshot: submittedSnapshot ? applicantSnapshot(submittedSnapshot) : null,

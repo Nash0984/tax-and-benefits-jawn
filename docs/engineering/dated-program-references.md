@@ -53,6 +53,16 @@ Community engagement is a condition of eligibility for coverage furnished on or 
 - **Resident messages:** the suggested request to the resident leaves this out, because the agency must check its own information first.
 - **When it ends:** when the app can check the requirement for the person and month.
 
+## Refund rule on federal tax credits
+
+[T.D. 10064](https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the) (91 FR 85190, December 23, 2026) limits who can receive the refunded portion of the Earned Income Tax Credit, the American Opportunity Tax Credit, the Child Tax Credit and the adoption credit. The app's tax credit checks look at income, age, children and expenses, not at this. Staff see a note that says so and tells them not to ask for citizenship or immigration documents because of the rule. `src/programs/taxCreditRefundNote.js` holds the words and decides when they show.
+
+- **Which checks:** the two Earned Income Tax Credit checks, the two American Opportunity Tax Credit checks and the Child Tax Credit check, with their retired copies. The app has no adoption credit check.
+- **Where:** at the top of the case for staff, and in the rule check record. Applicants do not see it.
+- **When:** a policy date of January 1, 2026 or later, or no date. A case holds a policy date and not a tax year, so the note itself says which returns are covered: tax years ending on or after December 23, 2026 (26 CFR §§ 1.24-3(g), 1.25A-7(g) and 1.32-4(g)).
+- **Why no document check:** the taxpayer declares status on the return, under penalty of perjury (paragraph (d) of each section). The rule sets no separate duty for a return preparer to authenticate immigration documents (preamble, part G.1).
+- **In court:** Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.), and Cambridge Economic Opportunity Committee v. IRS, No. 1:26-cv-15634 (D. Mass.). Both dockets were read on December 26, 2026 and showed no ruling. The Massachusetts plaintiffs asked for a decision by January 15, 2027. Update the note when a court rules.
+
 ## Record and publish program reference reviews
 
 - **Agency:** Open **Program policy versions → Publish this agency’s reviewed tables**. An agency administrator can publish directly or use **Manage agency policy publishers** to grant or revoke this permission for an existing staff member. A grant does not give access to other administrator functions. Agency publication is limited to applicable state and local tables in the signed-in agency's own store.
