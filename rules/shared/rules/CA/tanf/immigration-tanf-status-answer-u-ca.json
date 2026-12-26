@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-u.ca",
+  "title": "California: TANF answer for 1 immigration status",
+  "description": "California answer in TANF for the statuses u. Any other status takes the federal answer.",
+  "statement": "People who have filed for or hold a U visa can get CalWORKs paid by California. Answer: Yes, CalWORKs, paid by California. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: u (U visa holder (crime survivor)). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 042-7 (added 12/17)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Eligible noncitizen trafficking, domestic violence or other serious crime victims who meet all other eligibility criteria for cash assistance shall be aided under the CalWORKs program.",
+                "quote_sha256": "51a40b2014993b42c77a55ce6886f6d5b6424f51cd1f74c932aa329199008a73",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "CDSS CalWORKs ParaRegs 042-7B (added 12/17)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "State-funded services for noncitizen victims of domestic violence or other serious crimes are available only when a request with USCIS for a U Visa has been filed.",
+                "quote_sha256": "cf7e3fda24429419c0e3803abcf3a10081385681469c9ba549a1e9dcf1cbd1ea",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS CalWORKs ParaRegs 042-7 (added 12/17)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+          "quote": "Eligible noncitizen trafficking, domestic violence or other serious crime victims who meet all other eligibility criteria for cash assistance shall be aided under the CalWORKs program.",
+          "quote_sha256": "51a40b2014993b42c77a55ce6886f6d5b6424f51cd1f74c932aa329199008a73",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CDSS CalWORKs ParaRegs 042-7B (added 12/17)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+          "quote": "State-funded services for noncitizen victims of domestic violence or other serious crimes are available only when a request with USCIS for a U Visa has been filed.",
+          "quote_sha256": "cf7e3fda24429419c0e3803abcf3a10081385681469c9ba549a1e9dcf1cbd1ea",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The national answer is a plain no, and California pays cash assistance to this group with its own money."
+      },
+      "notes": "Services for these survivors need a U visa request already filed with USCIS. The food benefit record for U visa holders in California already followed the same program.",
+      "title": "California: TANF answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "U visa holder (crime survivor) in California: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/tanf/immigration-tanf-status-answer-u-ca.json"
+    }
+  ]
+}
