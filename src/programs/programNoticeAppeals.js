@@ -2,12 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { continuedBenefitsAnswer, continuedBenefitsQuestion } from './continuedBenefits.js';
+import { noticeChecklist } from './noticeChecklist.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
-import { continuedBenefitsAnswer, continuedBenefitsQuestion } from './continuedBenefits.js';
-import { noticeChecklist } from './noticeChecklist.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -384,7 +384,8 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
         { revision: current.revision, noteHash: evidenceHash(body.note.trim()), ...(checked ? { checkedParts: checked } : {}) });
       audit(row, actor, body.decision === 'approve' ? 'program.notice_approved' : 'program.notice_rejected',
         { noticeId, noticeRevisionId: current.id, revision: current.revision, snapshotHash: current.snapshot_hash,
-          noteHash: evidenceHash(body.note.trim()), ...(checked ? { checkedParts: checked.map(({ id }) => id) } : {}) });
+          ...(checked ? { checkedParts: checked.map(({ id }) => id) } : {}),
+          noteHash: evidenceHash(body.note.trim()) });
       if (body.decision === 'approve') noticeDelivery.publishApprovedRevision(current, actor, row);
     });
     return noticeView(noticeId);
