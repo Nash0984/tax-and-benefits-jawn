@@ -66,7 +66,8 @@ function whatChanged(change, today) {
   const others = change.otherTitles?.length
     ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
       h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
-  const standing = change.legalStatus && change.kind !== 'status' ? legalStatusMark(change.legalStatus) : null;
+  // Case results say when no status is recorded. Repeating that on every row here would bury the changes.
+  const standing = change.kind !== 'status' && !['not_recorded', undefined].includes(change.legalStatus?.state) ? legalStatusMark(change.legalStatus) : null;
   return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
 }
 
@@ -132,7 +133,7 @@ function fillFilters(data) {
       .map(({ name, count: total }) => h('option', { value: name, selected: name === filters.program }, `${name} (${count(total)})`)));
   const total = Object.values(data.kinds).reduce((sum, value) => sum + value, 0);
   const focused = document.activeElement?.name === 'kind';
-  kindBox.replaceChildren(...KINDS.map(([value, label]) => h('label', { class: 'change-kind' },
+  kindBox.replaceChildren(...KINDS.filter(([value]) => value !== 'status' || data.kinds.status || filters.kind === 'status').map(([value, label]) => h('label', { class: 'change-kind' },
     h('input', { type: 'radio', name: 'kind', value, checked: value === (filters.kind ?? '') }),
     h('span', { class: 'change-kind-count' }, count(value ? data.kinds[value] : total)), h('span', {}, label))));
   if (focused) kindBox.querySelector('input:checked')?.focus();
