@@ -1,4 +1,5 @@
 import { api, h } from './shared.js';
+import { residentFactLabel } from './residentFactWords.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
@@ -168,7 +169,7 @@ function applicantForm(view, report, context) {
     category ? field(`renewal-category-${report.id}`, 'Type of change (required to submit)', category) : null,
     field(`renewal-summary-${report.id}`, 'Description (optional)', summary),
     facts.length ? h('div', { class: 'pc-field-grid' }, facts.map(({ definition, id, control }) =>
-      field(id, definition.label || definition.name.replace(/([a-z])([A-Z])/g, '$1 $2'), control,
+      field(id, residentFactLabel(definition), control,
         report.eventType === 'renewal' ? 'Confirm or update this reported fact for this program.' : 'Leave blank if this fact did not change.')))
       : h('p', { class: 'message message-warning' }, 'This source package has no applicant-editable fact fields. Staff will review any written report.'),
     h('div', { class: 'pc-actions' },

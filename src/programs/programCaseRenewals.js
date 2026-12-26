@@ -274,7 +274,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const caseRow = !applicant && snapshot.exParte ? store.find(row.case_id) : null;
     const currentDecision = caseRow?.decision_json ? JSON.parse(caseRow.decision_json) : null;
     const noticeDraftSuggestion = !applicant && snapshot.exParte
-      ? buildMedicaidRenewalNoticeDraft(caseRow, snapshot.exParte, currentDecision) : null;
+      ? buildMedicaidRenewalNoticeDraft(snapshot.exParte, currentDecision) : null;
     return { ...(applicant ? applicantSnapshot(snapshot) : snapshot),
       correctionRequest: returned?.snapshot.correctionRequest ?? null,
       evidence: evidenceRows(row.id, applicant),

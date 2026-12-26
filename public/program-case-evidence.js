@@ -1,3 +1,4 @@
+import { residentFactLabel } from './residentFactWords.js';
 import { h } from './shared.js';
 
 const evidenceText = (value) => value === undefined || value === null ? 'Not supplied' :
@@ -43,7 +44,7 @@ function residentSubmissionForm(view, actions) {
 
   const fact = h('select', { class: 'input input-wide', id: 'case-evidence-fact', required: true },
     h('option', { value: '' }, 'Choose a reported fact'),
-    fields.map((item) => h('option', { value: item.name }, item.label || item.name.replace(/([a-z])([A-Z])/g, '$1 $2'))));
+    fields.map((item) => h('option', { value: item.name }, residentFactLabel(item))));
   const valueLabel = h('label', { for: 'case-evidence-value' }, 'Your reported value');
   let value = h('input', { class: 'input input-wide', id: 'case-evidence-value', type: 'text', maxlength: '120', required: true });
   const valueField = h('div', { class: 'field' }, valueLabel, value);

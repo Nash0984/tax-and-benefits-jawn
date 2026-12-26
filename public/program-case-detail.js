@@ -1,3 +1,4 @@
+import { residentFactLabel } from './residentFactWords.js';
 import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
@@ -116,7 +117,7 @@ function factsPanel(view, applicant, actions, status) {
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
     const control = factControl(fact, value, applicant, policyParameter);
     const label = view.intakePolicy && fact.name === 'monthlyGrossIncome'
-      ? 'Reported gross income per month (whole dollars)' : fact.label || factLabel(fact.name);
+      ? 'Reported gross income per month (whole dollars)' : applicant ? residentFactLabel(fact) : fact.label || factLabel(fact.name);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${label}${originLabel}`, control,
       applicant ? `${roleHint}${missingOrigin ? ' Staff will complete this value. You can still save and file your information.' : ''} Use the stated source units.`
