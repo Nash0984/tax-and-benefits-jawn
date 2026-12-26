@@ -1,6 +1,8 @@
 // Plain words for the rule changes page. The rules library names some rules with code words, and its change notes were
 // written for the people who keep the library. Agency staff see neither.
 
+import { longDate } from './dates.js';
+
 const PROGRAM_NAMES = new Map(Object.entries({
   snap: 'SNAP', tanf: 'TANF', medicaid: 'Medicaid', chip: 'CHIP', ssi: 'SSI', wic: 'WIC', liheap: 'LIHEAP',
   'policy-parameters': 'Income tax and shared figures', 'policy-snapshot': 'Several programs', 'cross-program-enrollment': 'Several programs',
@@ -106,8 +108,6 @@ const dollars = (cents) => {
 const PERIODS = new Map([['month', ' a month'], ['year', ' a year'], ['week', ' a week'], ['day', ' a day'], ['hour', ' an hour']]);
 const shorten = (text, limit = 220) => (text.length <= limit ? text : `${text.slice(0, text.lastIndexOf(' ', limit)).replace(/[,;:.]$/, '')} …`);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-export const longDate = (value) => new Date(`${value}T00:00:00Z`)
-  .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 /** One figure the way a person says it, or null when it has no short form. */
 export function plainFigure(value, { unit = '', period = '', key = '', inTable = false } = {}) {

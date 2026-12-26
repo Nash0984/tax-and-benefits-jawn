@@ -96,6 +96,22 @@ test('a status that is not well formed stops the release from loading', () => {
   assert.throws(() => release([step('stopped', '2026-01-01')]), { code: 'release_integrity' });
 });
 
+test('the installed rules answer, stop and label as the courts left them', () => {
+  const rules = installedSharedRules();
+  const read = (id, program, on) => rules.resolve(id, { program, jurisdiction: 'US', on }, '2026-12-26');
+  const hud = read('drive.fact-register.pending-hud-proposal-on-section-214-verification.us',
+    'hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules', '2026-12-26');
+  assert.equal(hud.legalStatus.state, 'stopped');
+  assert.match(hud.version.value, /not in effect/, 'the version written after the order says what applies now');
+  const credit = read('federal.refundable-credits.eligible-to-receive-refunded-portion', 'eitc-ctc-aotc-adoption-credit', '2026-12-26');
+  assert.equal(credit.legalStatus.state, 'challenged');
+  assert.equal(credit.legalStatus.steps.filter(({ label }) => label === 'Challenged in court').length, 2);
+  // A federal court set aside the first end date on September 17, 2026. USDA set a new one on November 19.
+  assert.throws(() => read('snap.qc.obbb-abawd-misapplication-exclusion-end', 'snap', '2026-10-01'),
+    { code: 'rule_stopped_by_court', message: /September 17, 2026/ });
+  assert.equal(read('snap.qc.obbb-abawd-misapplication-exclusion-end', 'snap', '2026-12-26').version.value, '2027-04-02');
+});
+
 const pkg = { jurisdictionCode: 'CO', rules: [{ id: 'test_limit', ruleName: 'Income limit' }] };
 
 test('a case check carries the status of the library rule it was copied from, by today’s date', () => {

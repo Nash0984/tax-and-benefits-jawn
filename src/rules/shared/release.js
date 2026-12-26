@@ -8,7 +8,7 @@ import { inspectRuleSources } from './sourceEvidence.js';
 import {
   assessRuleCurrentness, effectivePeriodsOverlap, reviewMark, settingMark, RULE_CURRENTNESS_STATES,
 } from './currentness.js';
-import { validRuleDate } from './dates.js';
+import { longDate, validRuleDate } from './dates.js';
 import { ruleHold } from './holds.js';
 import { unsettledFields } from './unsettledFields.js';
 import { legalStatusFault, legalStatusOn } from './legalStatus.js';
@@ -242,7 +242,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         }
         const legalStatus = legalStatusOn(candidate.version, scope.on);
         if (legalStatus.stopsAnswer) {
-          fail('rule_stopped_by_court', `A court stopped this rule on ${legalStatus.since}. Staff must review the order and the rule that applies instead.`,
+          fail('rule_stopped_by_court', `A court stopped this rule on ${longDate(legalStatus.since)}. Staff must review the order and the rule that applies instead.`,
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, legalStatus });
         }
         const sourceEvidence = inspectRuleSources(candidate.record, candidate.version);
