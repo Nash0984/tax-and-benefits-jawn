@@ -74,11 +74,13 @@ const splitWords = (name) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
+/** The name of a fact in a message or list that a resident reads. */
+export const residentFactName = ({ name, label }) => WORDS.get(name)?.label ?? (label || splitWords(name));
+
 /** The name of a fact on a resident's form. An amount the rule keeps in cents says so. */
-export function residentFactLabel({ name, label }) {
-  const known = WORDS.get(name)?.label;
-  if (!known) return label || splitWords(name);
-  return inCents(name) ? `${known} (in cents, so $1 is 100)` : known;
+export function residentFactLabel(fact) {
+  const label = residentFactName(fact);
+  return WORDS.get(fact.name)?.label && inCents(fact.name) ? `${label} (in cents, so $1 is 100)` : label;
 }
 
 /** What to ask the resident for, or null when the resident cannot settle this fact. */

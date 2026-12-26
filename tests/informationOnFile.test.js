@@ -73,7 +73,7 @@ test('staff see each fact with its source, date and status, and only verified fa
 
   staff = ok(await ask([{ name: 'magiIncome', reason: 'outdated' }], { items: ['The names of everyone who files taxes with you.'] }));
   const [request] = staff.informationRequests;
-  assert.deepEqual(request.items, ['MAGI income. What we have on file is outdated.', 'The names of everyone who files taxes with you.']);
+  assert.deepEqual(request.items, ['Your household’s income, counted by tax-based (MAGI) rules. What we have on file is outdated.', 'The names of everyone who files taxes with you.']);
   assert.deepEqual(request.onFile.asked, [{ name: 'magiIncome', reason: 'outdated' }]);
   assert.equal(request.onFile.counts.verified, 1);
   assert.equal(JSON.stringify(request.onFile).includes('72000'), false, 'the record of what was on file holds no amounts');
