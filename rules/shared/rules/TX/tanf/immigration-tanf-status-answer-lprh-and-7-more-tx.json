@@ -1,0 +1,453 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-lprh-and-7-more.tx",
+  "title": "Texas: TANF answer for 8 immigration statuses",
+  "description": "Texas answer in TANF for the statuses lprh, ref, asy, wh, che, am, siv, t. Any other status takes the federal answer.",
+  "statement": "Texas gives TANF to refugees, asylees, people with deportation withheld, Cuban and Haitian entrants, Amerasians and Afghan and Iraqi special immigrants for the first five years after their legal date of entry, and to trafficking survivors for up to four years. After that they need a green card with 40 quarters of work, or another exception such as a military tie. Answer: Yes, for the first years after entry. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lprh (Green card holder who came as a refugee, asylee or entrant); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); che (Cuban or Haitian entrant); am (Amerasian); siv (Afghan or Iraqi special immigrant); t (Trafficking survivor (T visa or HHS letter)). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+                "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+                "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+                "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible up to four years from date of entry or until the law enforcement extension expires.",
+                "quote_sha256": "38d1a0b4ff862a42408c82f6674ad09a183e6cf3ba4f1a0b17203616e4d45698",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+          "quote_sha256": "46cebe6cbb4e37accddbaf5ac713b6134f98c3f4e19c5778b8c989520d809b71",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+          "quote_sha256": "94b735a1b0a9c26c79b9fa93fad9ea9acc32b5651441fef6be82bdec6083d0cd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+          "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "eligible up to four years from date of entry or until the law enforcement extension expires.",
+          "quote_sha256": "38d1a0b4ff862a42408c82f6674ad09a183e6cf3ba4f1a0b17203616e4d45698",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The national answer is a plain yes, and the Texas handbook limits these groups to the first years after entry."
+      },
+      "notes": "The national answer is a plain yes, because 8 U.S.C. 1612(b)(2)(A)(ii) makes every jurisdiction cover these groups for five years and leaves the time after that to the jurisdiction. Texas stops at five years.",
+      "title": "Texas: TANF answer for 8 immigration statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Refugee, no green card yet in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylee, no green card yet in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Withholding of removal in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Cuban or Haitian entrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Amerasian in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter) in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/tanf/immigration-tanf-status-answer-lprh-and-7-more-tx.json"
+    }
+  ]
+}
