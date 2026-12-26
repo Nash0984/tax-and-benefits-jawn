@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.lifetime-learning-credit.identification-rule",
+  "title": "Lifetime Learning Credit identification rule",
+  "statement": "The Social Security numbers a return needs for the Lifetime Learning Credit, from tax year 2026.",
+  "program": "lifetime-learning-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent.",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(A), as amended by P.L. 119-21 sec. 70606(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "No credit shall be allowed under subsection (a) to an individual unless the individual includes on the return of tax for the taxable year",
+          "quote_sha256": "0e50cea2e2d297921640044ecbfeb558cc98999292ea0242a16bdd4660cef9ec",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(A)(ii), as amended by P.L. 119-21 sec. 70606(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "in the case of a credit with respect to the qualified tuition and related expenses of an individual other than the taxpayer or the taxpayer's spouse, the name and social security number of such individual.",
+          "quote_sha256": "56c549b4729e43321ae1224e893b47981c2aa1e453f8c4fcbc1d4f875b73f5aa",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "P.L. 119-21 sec. 70606(c)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "The amendments made by this section shall apply to taxable years beginning after December 31, 2025.",
+          "quote_sha256": "338f9e380a6af7798c6e5045e5efb9a7ea2c5be9f70d8d7cf6208a07e2f72333",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, New Social Security number requirements for education tax credits",
+          "role": "explains",
+          "url": "https://www.irs.gov/tax-professionals/eitc-central/new-social-security-number-requirements-for-education-tax-credits",
+          "quote": "The taxpayer or their spouse (if filing jointly) and the student (if the student is a dependent) must have a valid SSN issued by the Social Security Administration before the due date of the tax return, including extensions. A valid SSN is one that is valid for employment in the United States.",
+          "quote_sha256": "ad1624714a90ab0af79a75dcabc92ee667f195684de091ef124cd79de2ee323b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, Understanding your CP321L notice",
+          "role": "explains",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp321l-notice",
+          "quote": "If you are filing a joint return, only one spouse is required to have a valid SSN. The other spouse can have an ITIN.",
+          "quote_sha256": "7eb3b599b1c919a4692e44f653edbbbab6e20fe64f9701e4c9040aee448c0f9c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The shared rules held this requirement for the American Opportunity Credit only."
+      },
+      "title": "Lifetime Learning Credit identification rule",
+      "notes": "For tax years that begin after December 31, 2025. The law asks for the school's employer identification number for the American Opportunity Credit only (section 25A(g)(1)(B))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Tax year 2026",
+      "on": "2026-12-31",
+      "facts": {},
+      "expect": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/lifetime-learning-credit/federal-lifetime-learning-credit-identification-rule.json"
+    }
+  ]
+}
