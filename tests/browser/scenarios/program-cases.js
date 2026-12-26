@@ -273,8 +273,15 @@ try {
   const lateCase = await post('/api/program-cases', { packageId: selected.id, policyDate: today });
   await post(`/api/program-cases/${lateCase.id}/information-requests`, { version: lateCase.version, items: ['A recent pay statement.'],
     dueOn: inDays(10), responsibleParty: 'applicant' });
+  // Review requests that load slowly must not draw the page again over a form someone has started.
+  const { identifier: slowRequests } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const load = window.fetch;
+    window.fetch = async (path, init) => { if (String(path) === '/api/program-case-appeals') await new Promise((done) => setTimeout(done, 700)); return load(path, init); }; })()` });
   await navigate(`${app.baseUrl}/program-cases.html#emergency-orders`);
   await wait("!!document.querySelector('#emergency-order-form')");
+  await set('order-title', 'Started before the page finished');
+  await new Promise((done) => setTimeout(done, 1200));
+  assert.equal(await evaluate("document.querySelector('#order-title')?.value"), 'Started before the page finished');
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: slowRequests });
   await evaluate("document.querySelector('.pc-order-new > summary').click()");
   for (const [id, value] of [['order-title', 'Executive Order 26-08'], ['order-issued-by', 'Governor'], ['order-issued-on', today],
     ['order-source', 'https://example.gov/orders/26-08'], ['order-reason', 'Flooding closed county offices.'],
