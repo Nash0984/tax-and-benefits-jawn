@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-91486a8f37ae3dbc2b4f65c3",
+  "programCode": "mn_snap",
+  "jurisdictionCode": "mn",
+  "rules": [
+    {
+      "id": "fr_mn_snap_gross_income_165fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "mn",
+      "programCode": "mn_snap",
+      "ruleName": "Minnesota SNAP gross income limit: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from September 1, 2022. This limit covers households that qualify through Minnesota’s broad-based categorical eligibility. Minnesota has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "Minn. Stat. 142F.101; USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2022-09-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through Minnesota’s broad-based categorical eligibility. Minnesota has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through Minnesota’s broad-based categorical eligibility. Minnesota has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "ebf6520fe70396a78eba2b50",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/MN/snap/fr-mn-snap-gross-income-165fpl.json",
+        "sha256": "7bba93fd885bd3cf93e2ead6eff5a6c7e17f19d54d3ce38ad93e5f70df43cf7f"
+      }
+    },
+    {
+      "id": "fr_mn_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "mn",
+      "programCode": "mn_snap",
+      "ruleName": "Minnesota SNAP — Resource Test Waived under BBCE",
+      "description": "Minnesota SNAP BBCE policy waives the standard resource test for households with income at or below 165% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "Minn. Stat. § 256D.024; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MN_AXIOMS"
+      ],
+      "key": "254fd8b8ce676b0312a37d50",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mn.rules.ts",
+        "sha256": "5c60b8991415e441e04db7aa14cd98d40cd9b2cdc3f5ef40d87f7cd25ed2016d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

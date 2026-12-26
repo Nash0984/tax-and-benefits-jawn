@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5288a9cd3c8e22392b4ab2ae",
+  "programCode": "la_snap",
+  "jurisdictionCode": "la",
+  "rules": [
+    {
+      "id": "fr_la_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_snap",
+      "ruleName": "Louisiana SNAP gross income limit: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from July 1, 2022. This limit covers households that qualify through Louisiana’s broad-based categorical eligibility. The regular SNAP asset limit still applies. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "LAC 67:III.1987.E.4; USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2022-07-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through Louisiana’s broad-based categorical eligibility. The regular SNAP asset limit still applies. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through Louisiana’s broad-based categorical eligibility. The regular SNAP asset limit still applies. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "5b9eacf1dfc041f5358021cb",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/LA/snap/fr-la-snap-gross-income-130fpl.json",
+        "sha256": "c44baabb35c22e8badf01923b9128d004eed36cc297d296d18ddc7099daad662"
+      }
+    },
+    {
+      "id": "fr_la_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_snap",
+      "ruleName": "Louisiana SNAP — Resource Limit ($3,000)",
+      "description": "Louisiana SNAP liquid and countable resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit. LA does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "La. R.S. § 46:321; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LA_AXIOMS"
+      ],
+      "key": "2a9e6a262b121e19b1de204f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/la.rules.ts",
+        "sha256": "484a506836f20d45c89845607e4e4e176c9f0a1bfdab6b0fad5ee5f9210e1beb"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

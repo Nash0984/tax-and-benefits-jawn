@@ -123,6 +123,11 @@ export function loadPortfolioCatalog() {
       ? rules.map((rule) => [rule, retirementReason(rule)]).filter(([, reason]) => reason !== null) : []);
     const stopRetired = retired.size < rules.length;
     for (const rule of rules) {
+      // The official sources do not settle this check, so staff decide it.
+      if (rule.staffReviewReason) {
+        manualRules.push({ key: rule.key, ruleName: rule.ruleName, reason: rule.staffReviewReason });
+        continue;
+      }
       if (retired.has(rule)) {
         manualRules.push({ key: rule.key, ruleName: rule.ruleName, reason: `The shared rules removed this check${stopRetired
           ? ', so it no longer runs.' : '. Do not use its result.'} ${retired.get(rule)}`.trim() });

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-ad7ba833dfb54e05e707bb3b",
+  "programCode": "PA_SNAP",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_snap_gross_income_160fpl",
+      "jurisdictionCode": "pa",
+      "programCode": "PA_SNAP",
+      "ruleName": "Pennsylvania SNAP gross income limit: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from October 1, 2022. This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "Pennsylvania DHS, SNAP Handbook 512.1 and Operations Memorandum 22-09-05; USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2022-10-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "29ffb62390f0b4fdbbe0e824",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PA/snap/fr-pa-snap-gross-income-160fpl.json",
+        "sha256": "57818f4f462f368a5617793c829336df5c49bfbfa7ac48a6b7b49f311185320f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

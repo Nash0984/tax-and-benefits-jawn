@@ -83,7 +83,7 @@ function packagePanel(pkg) {
     h('strong', {}, rule.ruleName || rule.key || rule.id || 'Named rule'),
     h('p', {}, rule.description || 'No description supplied.'),
     rule.statutoryCitation ? h('p', {}, h('strong', {}, 'Citation: '), rule.statutoryCitation) : null,
-    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
+    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
   const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
   return h('details', { class: 'disclosure pc-source-disclosure' },
     h('summary', {}, 'Source package, citations, and provenance'),
