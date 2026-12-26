@@ -189,6 +189,10 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal(reopened.decision, null, 'the old decision is no longer current');
   assert.equal(reopened.decisions.length, 1, 'the old decision remains in the history');
   assert.equal(reopened.facts.monthlyGrossIncome, 1800);
+  const reportedIncome = reopened.informationOnFile.facts.find(({ name }) => name === 'monthlyGrossIncome');
+  assert.equal(reportedIncome.status, 'reported');
+  assert.equal(reportedIncome.source, 'applicant');
+  assert.equal(reopened.informationOnFile.facts.some(({ name }) => /GrossLimit$/.test(name)), false, 'income limits are not asked of a household');
   assert.deepEqual(reopened.residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value, '1800');
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM resident_case_links WHERE case_key=? AND disabled_at IS NULL')
     .get(snapCase.id).count, 1, 'reusing an existing case does not duplicate its resident link');

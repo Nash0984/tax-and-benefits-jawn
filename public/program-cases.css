@@ -71,6 +71,44 @@
 .pc-technical-evidence { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .pc-technical-evidence > summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
 .pc-technical-evidence details { margin: 9px 0 0 12px; }
+.pc-on-file { container-type: inline-size; display: flex; flex-direction: column; gap: 13px; }
+.pc-on-file:focus, #filed-resident-interview:focus { outline: 2px solid var(--focus); outline-offset: 3px; }
+.pc-on-file-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pc-on-file-table th, .pc-on-file-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.pc-on-file-table thead th { background: var(--surface-soft); color: var(--ink-mid); font-size: 13px; border-bottom-color: var(--line-strong); }
+.pc-on-file-table tbody th { width: 26%; font-weight: 600; }
+.pc-on-file-date { display: block; color: var(--ink-soft); font-size: 13px; }
+.pc-on-file-note { margin-top: 5px; color: var(--warning-ink); font-size: 13px; }
+.pc-on-file-status { display: inline-block; white-space: nowrap; padding: 2px 9px; border: 1px solid; border-radius: 4px; font-size: 13px; font-weight: 700; }
+.pc-on-file-verified { background: var(--success-tint); border-color: var(--success-line); color: var(--success); }
+.pc-on-file-reported { background: var(--warning-tint); border-color: var(--warning-line); color: var(--warning-ink); }
+.pc-on-file-missing { background: var(--paper); border-color: var(--line-strong); color: var(--ink-mid); }
+.pc-on-file-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pc-on-file-ask input { width: 24px; height: 24px; margin: 0; accent-color: var(--primary); }
+.pc-on-file-ask select { max-width: 13rem; margin: 0; }
+.pc-on-file #requested-items { height: 6rem; }
+.pc-on-file-ask [hidden] { display: none; }
+.pc-on-file-reminder { font-size: 14px; }
+/* The case list beside this panel narrows it, so the panel's own width decides when rows stack. */
+@container (max-width: 640px) {
+  .pc-on-file-table thead { position: absolute; left: -9999px; }
+  .pc-on-file-table, .pc-on-file-table tbody, .pc-on-file-table tr, .pc-on-file-table th, .pc-on-file-table td { display: block; width: auto; }
+  .pc-on-file-table tr { padding: 10px 0; border-bottom: 1px solid var(--line-strong); }
+  .pc-on-file-table tbody th { width: auto; padding: 2px 0; border: 0; }
+  .pc-on-file-table td { padding: 3px 0; border: 0; }
+  .pc-on-file-table td::before { content: attr(data-label); display: block; color: var(--ink-soft); font-size: 13px; }
+}
+.pc-emergency-orders, .pc-order-list, .pc-order-card { display: flex; flex-direction: column; gap: 14px; }
+.pc-emergency-orders h2:focus { outline: 2px solid var(--focus); outline-offset: 3px; }
+.pc-order-new form { padding-top: 6px; }
+.pc-emergency-orders textarea { height: 5rem; }
+.pc-order-group { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; }
+.pc-order-group legend { padding: 0 6px; font-weight: 700; color: var(--primary-dark); }
+.pc-order-group[hidden] { display: none; }
+.pc-order-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0 14px; }
+.pc-order-checks input { flex: none; }
+.pc-order-result { display: flex; flex-direction: column; gap: 12px; }
+.pc-due-date-moved > * + * { margin-top: 8px; }
 .pc-history-manual { margin-top: 12px; }
 .pc-pre { max-height: 25rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--surface-soft); border: 1px solid var(--line); font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .pc-notice { padding: 12px 15px; }

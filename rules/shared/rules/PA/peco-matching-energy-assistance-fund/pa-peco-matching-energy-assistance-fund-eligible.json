@@ -1,0 +1,377 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.peco-matching-energy-assistance-fund.eligible",
+  "title": "PECO Matching Energy Assistance Fund (MEAF), all tests",
+  "statement": "A PECO residential customer can get a MEAF grant when income is at or below 200 percent of poverty; service is shut off or a termination notice is in hand; there was no MEAF grant in the past 12 months; the customer applies in the county where they live; and the grant, with any payment by the customer and any other grants, clears the amount on the termination notice or meets other terms that PECO agreed to. Arrearage from before the Customer Assistance Program is left out of that amount.",
+  "program": "peco-matching-energy-assistance-fund",
+  "agency": "PECO Energy Company",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "entity": "household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "utility_provider",
+      "unit": "code"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_shutoff_notice",
+      "unit": "bool"
+    },
+    {
+      "fact": "utility_service_terminated",
+      "unit": "bool"
+    },
+    {
+      "fact": "has_payment_arrangement_under_2021_puc_order",
+      "unit": "bool",
+      "description": "A long term payment arrangement under the Public Utility Commission's March 2021 order, Docket M-2020-3019244."
+    },
+    {
+      "fact": "has_received_meaf_grant",
+      "unit": "bool",
+      "description": "The customer has ever had a MEAF grant."
+    },
+    {
+      "fact": "months_since_last_meaf_grant",
+      "unit": "months"
+    },
+    {
+      "fact": "applies_for_meaf_in_county_of_residence",
+      "unit": "bool"
+    },
+    {
+      "fact": "peco_agreed_to_other_meaf_terms",
+      "unit": "bool",
+      "description": "PECO agreed that something other than clearing the whole notice is enough to stop the shutoff or restore service."
+    },
+    {
+      "fact": "utility_termination_notice_amount",
+      "unit": "cents",
+      "description": "The amount on the termination notice, without arrearage from before the Customer Assistance Program."
+    },
+    {
+      "fact": "customer_payment_toward_termination_notice",
+      "unit": "cents"
+    },
+    {
+      "fact": "other_grants_toward_termination_notice",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-02-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "utility_provider"
+                },
+                "PECO"
+              ]
+            },
+            {
+              "ref": "pa.peco-matching-energy-assistance-fund.income-at-or-below-limit"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "has_shutoff_notice"
+                },
+                {
+                  "fact": "utility_service_terminated"
+                },
+                {
+                  "fact": "has_payment_arrangement_under_2021_puc_order"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "has_received_meaf_grant"
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "months_since_last_meaf_grant"
+                    },
+                    {
+                      "ref": "pa.peco-matching-energy-assistance-fund.months-between-grants"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "applies_for_meaf_in_county_of_residence"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "peco_agreed_to_other_meaf_terms"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "utility_termination_notice_amount"
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        125000,
+                        {
+                          "fact": "customer_payment_toward_termination_notice"
+                        },
+                        {
+                          "fact": "other_grants_toward_termination_notice"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "that have not received a MEAF grant in the past 12 months; that are in imminent danger of service termination or their services have been terminated;",
+          "quote_sha256": "c13e28e09b5adc0160ca04c96d841351e7089e294bb8ffaef18898662476573d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "The grant must eliminate the total termination notice amount due, excluding pre- program arrearage (PPA), or as otherwise agreed to by PECO.",
+          "quote_sha256": "c0c1e9b8c25d41fd03973d20ae201523be71535465efd89dcf6e8107b146d18b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "the customer will be required to make a payment and/or solicit other third-party grants to satisfy the remaining total amount due before receiving the MEAF grant.",
+          "quote_sha256": "8b73f485ea8127be0f4fcabaa62f4e4b57fb47d9a27ca2abf38c26a533b149a8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "Reside within the county where they are applying for a MEAF grant;",
+          "quote_sha256": "403794ae75295eac4687bb5cd8622d0602f91855f23d7217efcfb8e01fe787bb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "excepts",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "PECO will permit customers to receive MEAF assistance even if they entered into long term payment arrangements pursuant to the Commission’s March 13, 2021 Order at Docket No. M-2020-3019244 and are no longer at risk of termination.",
+          "quote_sha256": "412c0db0b1c0f103f4aab803f8990933decae574dc340b7a1498071f9e03c165",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO compliance filing, February 26, 2025, Dockets R-2024-3046931 and R-2024-3046932",
+          "role": "changes",
+          "url": "https://www.puc.pa.gov/pcdocs/1867749.pdf",
+          "quote": "Customers are not required to bring their account balance to zero (including current charges) with the MEAF distribution.",
+          "quote_sha256": "59a3a74f7afc721231839106cc16667e82ff652aecbc403d5666157c5fb9b941",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "The plan also still says the customer must bring the account balance to zero. The February 2025 filing changed that to the amount on the termination notice, and PECO's page says the same. A customer stays eligible after using a medical certificate or entering a payment arrangement once they have applied. The agency decides, and money in the fund can run out. The 125000 cents is the largest grant.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), all tests"
+    }
+  ],
+  "tests": [
+    {
+      "name": "$1,500 notice with a $250 payment",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "$1,500 notice with a $249 payment",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 24900,
+        "other_grants_toward_termination_notice": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "grant 11 months ago",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": true,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0,
+        "months_since_last_meaf_grant": 11
+      },
+      "expect": false
+    },
+    {
+      "name": "grant 12 months ago",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": true,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0,
+        "months_since_last_meaf_grant": 12
+      },
+      "expect": true
+    },
+    {
+      "name": "income over 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 270000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "no notice and service on",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": false,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0,
+        "utility_service_terminated": false,
+        "has_payment_arrangement_under_2021_puc_order": false
+      },
+      "expect": false
+    },
+    {
+      "name": "service shut off, no notice in hand",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PECO",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": false,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0,
+        "utility_service_terminated": true
+      },
+      "expect": true
+    },
+    {
+      "name": "another utility",
+      "on": "2026-12-26",
+      "facts": {
+        "utility_provider": "PWD",
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 133000,
+        "has_shutoff_notice": true,
+        "has_received_meaf_grant": false,
+        "applies_for_meaf_in_county_of_residence": true,
+        "peco_agreed_to_other_meaf_terms": false,
+        "utility_termination_notice_amount": 150000,
+        "customer_payment_toward_termination_notice": 25000,
+        "other_grants_toward_termination_notice": 0
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/peco-matching-energy-assistance-fund/pa-peco-matching-energy-assistance-fund-eligible.json"
+    }
+  ]
+}

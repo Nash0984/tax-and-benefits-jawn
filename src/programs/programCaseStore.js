@@ -11,6 +11,7 @@ import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
 import { staffReviewReasons } from './staffReviewReasons.js';
 import { packageDateIssue } from '../rules/packagePeriod.js';
+import { informationOnFile, recordFactHistory } from './informationOnFile.js';
 import { taxCreditRefundNote } from './taxCreditRefundNote.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
@@ -118,6 +119,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       ...(datedReferenceInput ? { datedReferenceInput } : {}),
       ...(responses.length ? { informationResponses: responses } : {}) };
   };
+  function onFile(row, evidence = evidenceFor(row)) {
+    return informationOnFile(db, { agencyId, row, packageValue: catalog.get(row.package_id), evidence, at: now(),
+      parameters: intakePolicyFor(row)?.parameters ?? policies.binding(row).snapshot?.parameters });
+  }
   function list(personId, { policyReview = 'all', evidenceReview = 'all' } = {}) {
     const staff = personId === undefined;
     const scope = JSON.stringify(access?.currentCodes() ?? null);
@@ -191,6 +196,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       ...(intakePolicy ? { intakePolicy } : {}),
       ...(applicant ? {} : staffReviewReasons(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application')),
       ...(refundNote ? { staffNotes: [refundNote] } : {}),
+      ...(applicant ? {} : { informationOnFile: onFile(row) }),
       ...programLifecycle(db, agencyId, row, applicant) };
   }
   function create(body, actor, { withinTransaction = false, initialReportedFacts = {}, intakePolicy = null, personId = null } = {}) {
@@ -210,6 +216,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, casePersonId, packageValue.id, packageValue.hash,
         packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now(),
         JSON.stringify({ ...initialReportedFacts, ...intakePolicy?.parameters }));
+      recordFactHistory(db, { agencyId, caseId: id, after: initialReportedFacts, actor, at: now(), source: 'applicant' });
       audit(actor, 'program.case_created', find(id), { packageId: packageValue.id, packageHash: packageValue.hash,
         environment: 'synthetic', ...(intakePolicy ? { intakePolicyHash: evidenceHash(intakePolicy) } : {}) });
       const policy = packageValue.caseWorkflow === 'snap-benefit' ? null : policies.select(packageValue.id, body.policyDate);
@@ -254,6 +261,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         version=version+1,updated_at=? WHERE id=? AND agency_id=? AND version=?`)
         .run(packageValue.id, packageValue.hash, packageValue.programCode, packageValue.jurisdictionCode,
           policyDate, JSON.stringify(nextFacts), now(), id, agencyId, row.version);
+      recordFactHistory(db, { agencyId, caseId: id, before: JSON.parse(row.facts_json), after: initialReportedFacts,
+        restated: Object.keys(initialReportedFacts), actor, at: now(), source: 'applicant' });
       const reopened = find(id);
       if (selectedPolicy) policies.bind(reopened, selectedPolicy.id, actor);
       else db.prepare('DELETE FROM program_case_policy_bindings WHERE case_id=? AND agency_id=?').run(id, agencyId);
@@ -309,12 +318,14 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       checkVersion(find(id), body.version);
       db.prepare("UPDATE program_cases SET facts_json=?,version=version+1,state='draft',decision_json=NULL,attestation_json=NULL,updated_at=? WHERE id=? AND agency_id=?")
         .run(JSON.stringify(factsToSave), now(), id, agencyId);
+      recordFactHistory(db, { agencyId, caseId: id, before: JSON.parse(row.facts_json), after: factsToSave,
+        exclude: parameters, actor, at: now() });
       audit(actor, 'program.facts_saved', row, { beforeHash: evidenceHash(JSON.parse(row.facts_json)), afterHash: evidenceHash(factsToSave),
         invalidatedDecision: Boolean(row.decision_json), retainedPriorEvaluations: true });
     });
     return view(id);
   }
-  return { find, findResidentCase, currentPackage, checkVersion, audit, list, view, create, reopenForResidentFiling, saveFacts, evidenceFor, input,
+  return { find, findResidentCase, currentPackage, checkVersion, audit, list, view, create, reopenForResidentFiling, saveFacts, evidenceFor, input, onFile,
     referenceInput: policies.referenceInput, now,
     hasPendingInformation: (row) => programRequests(db, agencyId, row.id).some(({ status }) => status === 'open') };
 }

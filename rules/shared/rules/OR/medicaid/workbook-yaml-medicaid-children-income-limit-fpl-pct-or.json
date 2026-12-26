@@ -15,7 +15,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2014-01-01"
+        "from": "2014-01-01",
+        "to": "2023-12-31"
       },
       "status": "active",
       "value": 305,
@@ -64,6 +65,73 @@
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
       "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Oregon. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Oregon | 185% | 133% | 133% | 300% | 185% | N/A | 33%($) | 133% ... The MAGI-based rules generally include adjusting an indi\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Limit for children under 19 through CHIP. The percent includes the 5 point disregard; the standard itself is 300 percent."
+    },
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "value": 305,
+      "legal_basis": [
+        {
+          "citation": "Oregon State Plan Amendment OR-24-0006, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/OR-24-0006.pdf",
+          "quote": "in which the state proposed to transition its separate state Children's Health Insurance Program (S-CHIP) to a Medicaid Expansion program (M-CHIP). We approve Oregon State Plan Amendment (SPA) OR-24-0006 with an effective date of January 01, 2024.",
+          "quote_sha256": "e849ec33dd6b5e659cfb37613b040410cd1264091170b1b52bb6d2a72a36eebe",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon CHIP State Plan Amendments OR-24-0141 and OR-24-0140, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-24-0141andOR-24-0140.pdf",
+          "quote": "The only individuals remaining in the separate CHIP are those covered under the from-conception-to- end-of-pregnancy (FCEP) option.",
+          "quote_sha256": "0b60224ac98e197ad6e0c49c24782c8bae89d12e88867925d64cc4e003640122",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon CHIP State Plan Amendments OR-24-0141 and OR-24-0140, approved December 5, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-24-0141andOR-24-0140.pdf",
+          "quote": "Children ages 0 to 19 with family income up to 300% of the Federal Poverty Level.",
+          "quote_sha256": "7b71f1aeea3c999daf2786971e4acc8d58a36bfc5b9acf95a5efe793cb1b4535",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Oregon",
+          "quote": "Oregon 185 133–300 133 133–300 133 100–300 – 185 185",
+          "quote_sha256": "d6763c5b230a50457d0486de1d781ae359a057621b381edccad2571852fce3b5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "CMS's table is as of December 1, 2023. Oregon then moved its children from separate CHIP into Medicaid from January 1, 2024, in amendments that CMS approved on December 5, 2025. The figure does not change."
+      },
+      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
+      "notes": "Limit for children under 19 in Medicaid. The percent includes the 5 point disregard; the standard itself is 300 percent. Until December 31, 2023 the children above 133 percent (185 under age 1) were in separate CHIP."
     }
   ],
   "origin": [

@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.peco-matching-energy-assistance-fund.agency-by-county",
+  "title": "PECO Matching Energy Assistance Fund (MEAF), agency by county",
+  "statement": "The agency that takes MEAF applications in each county PECO serves. A customer applies in the county where they live.",
+  "program": "peco-matching-energy-assistance-fund",
+  "agency": "PECO Energy Company",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-12",
+        "to": "2026-12-25"
+      },
+      "status": "active",
+      "value": {
+        "Bucks": "Bucks County Opportunity Council, Inc.",
+        "Chester": "Human Services, Inc.",
+        "Delaware": "Community Action Agency of Delaware County",
+        "Montgomery": "Community Action Development Commission",
+        "Philadelphia": "Utility Emergency Services Fund"
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "PECO has established MEAF intake sites in 5 counties within its service territory.",
+          "quote_sha256": "c3dd9a0f33cc985478f6b290c6825da42f8c117289341ab43e4c2c2e9b42d167",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "From Addendum A of the plan. The true start may be earlier. The plan writes the Montgomery County agency as Montgomery County Community Action Agency Development Commission.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), agency by county"
+    },
+    {
+      "effective": {
+        "from": "2026-12-26"
+      },
+      "status": "active",
+      "value": {
+        "Bucks": "Bucks County Opportunity Council, Inc.",
+        "Chester": "Human Services, Inc.",
+        "Delaware": "Community Action Agency of Delaware County",
+        "Montgomery": "Community Action Development Commission",
+        "Philadelphia": "Utility Emergency Services Fund",
+        "York": "Mason-Dixon Community Services, Inc."
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO, MEAF: Matching Energy Assistance Fund",
+          "role": "sets",
+          "url": "https://www.peco.com/meaf",
+          "quote": "Should apply at the MEAF agency in their county (see locations below)",
+          "quote_sha256": "90c348f87872348f7433b0645853fa8801087bea9e321c5ad5b8e1683ae111b8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO, MEAF: Matching Energy Assistance Fund",
+          "role": "sets",
+          "url": "https://www.peco.com/meaf",
+          "quote": "Mason-Dixon Community Services, Inc.",
+          "quote_sha256": "f2b56841f1199c83241554139c01c0013c5143bdc32034a97936588fafdc277b",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "PECO's page, read December 26, 2026, also lists York County. The day it was added is not shown.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), agency by county"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-06-01",
+      "on": "2026-06-01",
+      "facts": {},
+      "expect": {
+        "Bucks": "Bucks County Opportunity Council, Inc.",
+        "Chester": "Human Services, Inc.",
+        "Delaware": "Community Action Agency of Delaware County",
+        "Montgomery": "Community Action Development Commission",
+        "Philadelphia": "Utility Emergency Services Fund"
+      }
+    },
+    {
+      "name": "In force on 2026-12-26",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "Bucks": "Bucks County Opportunity Council, Inc.",
+        "Chester": "Human Services, Inc.",
+        "Delaware": "Community Action Agency of Delaware County",
+        "Montgomery": "Community Action Development Commission",
+        "Philadelphia": "Utility Emergency Services Fund",
+        "York": "Mason-Dixon Community Services, Inc."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/peco-matching-energy-assistance-fund/pa-peco-matching-energy-assistance-fund-agency-by-county.json"
+    }
+  ]
+}
