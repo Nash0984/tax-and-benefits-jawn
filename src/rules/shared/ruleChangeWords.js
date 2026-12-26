@@ -14,6 +14,15 @@ const PROGRAM_NAMES = new Map(Object.entries({
   'hud-housing-choice-voucher': 'Housing Choice Voucher (Section 8)', 'hud-public-housing': 'Public housing',
   'hud-project-based-section-8-section-202-and-section-811': 'Project-based Section 8, Section 202 and Section 811',
   'federal-poverty-guidelines-used-by-medicaid-chip-msp-lis-marketplace': 'Federal poverty guidelines',
+  'earned-income-tax-credit': 'Earned Income Tax Credit', 'child-tax-credit': 'Child Tax Credit',
+  'child-tax-credit-and-credit-for-other-dependents': 'Child Tax Credit and Credit for Other Dependents',
+  'american-opportunity-tax-credit': 'American Opportunity Tax Credit', 'lifetime-learning-credit': 'Lifetime Learning Credit',
+  'child-and-dependent-care-credit': 'Child and Dependent Care Credit', 'medicare-savings-programs': 'Medicare Savings Programs',
+  'national-school-lunch-program': 'National School Lunch Program', 'school-breakfast-program': 'School Breakfast Program',
+  'summer-food-service-program': 'Summer Food Service Program', 'special-milk-program': 'Special Milk Program',
+  'child-and-adult-care-food-program': 'Child and Adult Care Food Program', 'head-start-and-early-head-start': 'Head Start and Early Head Start',
+  'weatherization-assistance-program': 'Weatherization Assistance Program', 'basic-health-program': 'Basic Health Program',
+  'community-eligibility-provision': 'Community Eligibility Provision', 'volunteer-income-tax-assistance': 'Volunteer Income Tax Assistance (VITA)',
   'tax-pa40': 'Pennsylvania income tax', 'eitc-ctc-aotc-adoption-credit': 'Tax credits', 'tax-credits-vita': 'Tax credits',
   'refundable-tax-credits-qualified-alien-proposed-rule': 'Refundable tax credits', 'saver-s-credit': 'Saver’s Credit',
   'saver-s-credit-and-saver-s-match': 'Saver’s Credit and Saver’s Match', 'medicaid-tanf-snap': 'Medicaid, TANF and SNAP',
@@ -86,6 +95,7 @@ export function plainRuleTitle(title, jurisdiction) {
   text = text.replace(CODE_WORD, (code) => (/^(?:[a-z]\.){2,}|\.(?:gov|org|com)|^U\.S/i.test(code) ? code : wordsOf(code)));
   text = text.replace(/\b(gte|lte)\b/g, (word) => WORDS.get(word)).replace(/\bhas (?=broad-based)/, '')
     .replace(/\s+([,.;:)])/g, '$1').replace(/\s{2,}/g, ' ').trim().replace(/[:,;]$/, '');
+  text = text.replace(/\b(?:ssi|snap|tanf|wic|eitc|liheap|ccdf|abawd|magi|chip)\b/g, (word) => WORDS.get(word));
   return capital(text.replace(/^Tax (?=Child Tax Credit|EITC)/i, ''));
 }
 

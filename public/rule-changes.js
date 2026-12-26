@@ -38,6 +38,10 @@ const filters = Object.fromEntries(new URLSearchParams(window.location.search));
 let latestRequest = 0;
 
 function figures(before, after) {
+  if (before && after && before.length + after.length > 60) {
+    return h('p', {}, h('span', { class: 'change-was' }, `Was: ${before}`), h('span', { class: 'change-was' }, h('strong', {}, 'Now: '), after));
+  }
+  if (after && after.length > 60) return h('p', {}, after);
   if (before && after) {
     return h('p', { class: 'change-figures' },
       h('span', { class: 'change-before' }, h('span', { class: 'visually-hidden' }, 'From '), before),
@@ -45,13 +49,18 @@ function figures(before, after) {
       h('strong', {}, h('span', { class: 'visually-hidden' }, 'to '), after));
   }
   if (after) return h('p', { class: 'change-figures' }, h('strong', {}, after));
-  return before ? h('p', { class: 'change-figures' }, h('span', { class: 'change-before' }, `Was ${before}`)) : null;
+  return before ? h('p', before.length > 60 ? {} : { class: 'change-figures' }, h('span', { class: 'change-before' }, `Was ${before}`)) : null;
+}
+
+function entryText({ before, after }) {
+  if (!before || !after) return 'changed';
+  // Two sentences side by side are hard to compare, so long text goes on its own lines.
+  if (before.length + after.length > 60) return [h('span', { class: 'change-was' }, `Was: ${before}`), h('span', { class: 'change-was' }, h('strong', {}, 'Now: '), after)];
+  return [before, h('span', { 'aria-hidden': 'true' }, ' → '), h('span', { class: 'visually-hidden' }, ' to '), h('strong', {}, after)];
 }
 
 function whatChanged(change, today) {
-  const entries = (change.entries ?? []).map((entry) => h('li', {}, h('span', { class: 'change-field' }, `${entry.field}: `),
-    entry.before && entry.after ? [entry.before, h('span', { 'aria-hidden': 'true' }, ' → '), h('span', { class: 'visually-hidden' }, ' to '), h('strong', {}, entry.after)]
-      : 'changed'));
+  const entries = (change.entries ?? []).map((entry) => h('li', {}, h('span', { class: 'change-field' }, `${entry.field}: `), entryText(entry)));
   const shown = entries.length
     ? [h('ul', { class: 'change-entries' }, entries), change.moreEntries ? h('p', { class: 'section-note' }, `${count(change.moreEntries)} more figures changed.`) : null]
     : figures(change.before, change.after) ?? h('p', {}, WITHOUT_FIGURE.get(change.kind));
