@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_il_liheap_60smi"
   ],
-  "title": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
-  "statement": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
+  "title": "IL LIHEAP Income Test - 60% State Median Income (150% FPL for the Largest Households)",
+  "statement": "IL LIHEAP Income Test - 60% State Median Income (150% FPL for the Largest Households)",
   "program": "liheap",
   "jurisdiction": "IL",
   "kind": "test",
@@ -20,33 +20,98 @@
     {
       "fact": "smi_monthly",
       "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01",
+        "to": "2025-09-30"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                100,
                 {
-                  "fact": "gross_income"
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    11
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        60,
+                        {
+                          "fact": "smi_monthly"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                60,
                 {
-                  "fact": "smi_monthly"
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    11
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        150,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -55,24 +120,221 @@
       },
       "legal_basis": [
         {
-          "citation": "305 ILCS 20/4; IL DCEO LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "citation": "IL LIHEAP Model Plan, FFY 2025 (10/01/2024 to 09/30/2025), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/profiles/Illinois.htm",
-          "quote": "LIHEAP Income Eligibility Level Heating: 60% State Median Income Crisis: 60% State Median Income (15+ households at 150% Federal Poverty Level)",
-          "quote_sha256": "43b27ae138624d73e6479bc73328230f751418eec54238a8b5ceede1c1d567cb"
+          "url": "https://liheapch.acf.gov/docs/2025/state-plans/IL_Plan_2025.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2024 to 09/30/2025 ... 2.1 Designate the income eligibility threshold used for the heating component: ... 1 11 State Median Income 60.00% 2 15 HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "923ca973ccc4871b053e4fd162edc6e2de9a6dbef6bccc9212977cbfd1a52d20",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used 60 percent of State median income for every household. The plans use 150 percent of the poverty guideline above 11 people in FFY 2025 and above 12 people since. The limit started October 1, 2024; before that Illinois used 200 percent of the poverty guideline for most households."
       },
-      "title": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
-      "notes": "Illinois Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Illinois State Median Income (SMI) for the household size. The IL Department of Commerce and Economic Opportunity (DCEO) LIHEAP page explicitly states eligibility at \"at or below the 60% state median income.\" Illinois has adopted the 60% SMI alternative per 305 ILCS 20/4 (Energy Assistance Act Sec. 4) and the IL DCEO LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). SMI values from the HHS ACF FFY2026 IL 60% SMI table (liheapch.acf.gov). Illinois SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,678/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_IL). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "IL LIHEAP Income Test - 60% State Median Income (150% FPL for the Largest Households)",
+      "notes": "Workbook source file: state-energy.rules.ts. Monthly figures in cents. 60 percent of State median income for 1 to 11 people, and 150 percent of the poverty guideline for larger households."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    12
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        60,
+                        {
+                          "fact": "smi_monthly"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    12
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        150,
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IL LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/IL_Plan_2026.pdf",
+          "locator": "Report period and section 2",
+          "quote": "Report Period: 10/01/2025 to 09/30/2026 ... the LIHEAP income guidelines will be set at 60% State Median Income. However, for households larger than 12 members, the 150% will be set as the maximum income eligibility criteria.",
+          "quote_sha256": "1f3c4878df7f0e6516ad369a713902689e6025a8996c3a37672e22b6b82b790d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IL LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/IL_Plan_2027.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.1 Designate the income eligibility threshold used for the heating component: ... 1 12 State Median Income 60.00% 2 15 HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "c203907873aaa576778061a2004db5a453f6d99ddc551dcd5c0e0873e15d2075",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Illinois i |60 SMI | |60 SMI |200 FPG |",
+          "quote_sha256": "386e46ea50af8f2c03f219df2af08958c7ff190957d7ad2b11d756b2f479b7a3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used 60 percent of State median income for every household. The plans use 150 percent of the poverty guideline above 11 people in FFY 2025 and above 12 people since. The limit started October 1, 2024; before that Illinois used 200 percent of the poverty guideline for most households."
+      },
+      "title": "IL LIHEAP Income Test - 60% State Median Income (150% FPL for the Largest Households)",
+      "notes": "Workbook source file: state-energy.rules.ts. Monthly figures in cents. 60 percent of State median income for 1 to 12 people, and 150 percent of the poverty guideline for larger households."
+    }
+  ],
+  "tests": [
+    {
+      "name": "11 people at 60 percent of a $10,000 monthly State median income",
+      "on": "2025-03-03",
+      "facts": {
+        "household_size": 11,
+        "gross_income": 600000,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": true
+    },
+    {
+      "name": "11 people one cent over",
+      "on": "2025-03-03",
+      "facts": {
+        "household_size": 11,
+        "gross_income": 600001,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": false
+    },
+    {
+      "name": "12 people at 60 percent of a $10,000 monthly State median income",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 12,
+        "gross_income": 600000,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": true
+    },
+    {
+      "name": "12 people one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 12,
+        "gross_income": 600001,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": false
+    },
+    {
+      "name": "13 people at 150 percent of a $5,000 monthly guideline",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 13,
+        "gross_income": 750000,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": true
+    },
+    {
+      "name": "13 people one cent over",
+      "on": "2026-12-01",
+      "facts": {
+        "household_size": 13,
+        "gross_income": 750001,
+        "smi_monthly": 1000000,
+        "federal_poverty_level": 500000
+      },
+      "expect": false
     }
   ],
   "origin": [

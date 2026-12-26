@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.mn"
   ],
-  "title": "Minnesota SNAP heatingCoolingCents",
-  "statement": "Minnesota SNAP heatingCoolingCents",
+  "title": "Minnesota SNAP heating and cooling allowance, monthly",
+  "statement": "Minnesota SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "MN",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 66700,
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec. 256D.051; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Minnesota | 667 | 0 | 235 | 0 | 0 | 0 | 0 | 62 | 0",
-          "quote_sha256": "fe835450c320b450361e5a913420396f6e952fc26e75dcc029b319f9011be0d7"
+          "locator": "Minnesota",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Minnesota | 667 | 0 | 235 | 0 | 0 | 0 | 0 | 62 | 0",
+          "quote_sha256": "065eade9ca5cf6663e9497d746adbc89f2ee82efe2b98ab5aba87bcfa6c3be47",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $667 is right from October 1, 2025 to September 30, 2026. The amount changed to $690 on October 1, 2026."
       },
-      "title": "Minnesota SNAP heatingCoolingCents",
-      "notes": "notes: Minnesota uses Broad-Based Cat-El at 165% FPL. MN uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Minnesota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 69000,
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS, Combined Manual 0018.15.09",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_00181509",
+          "locator": "Utility Deductions, SNAP",
+          "quote": "UTILITY DEDUCTIONS ... ISSUE DATE: 10/2026 ... Allow the Heat/Air Standard Utility Deduction of $690 for units that meet one of the following criteria:",
+          "quote_sha256": "51bd7912f2c2cd39d97580f8eb798ea4475d622a220875d51116882bdebd12a3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $667 is right from October 1, 2025 to September 30, 2026. The amount changed to $690 on October 1, 2026."
+      },
+      "title": "Minnesota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The amount is in the October 2026 issue of the manual section."
     }
   ],
   "origin": [

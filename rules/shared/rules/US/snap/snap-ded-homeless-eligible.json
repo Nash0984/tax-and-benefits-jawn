@@ -26,7 +26,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2016-12-22"
+        "from": "2002-10-01",
+        "to": "2018-12-19"
       },
       "status": "active",
       "logic": {
@@ -49,35 +50,107 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(d)(6)(i)",
+          "citation": "7 U.S.C. 2014, notes on Pub. L. 107-171 sec. 4105 and effective date",
           "role": "sets",
-          "quote": "to households in which all members are homeless individuals but are not receiving free shelter throughout the month",
-          "quote_sha256": "d093f3ba29b3c7a956559a8cdb03a0f47727f4b54a154ac9f8295a67d8e516a9"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "\"In lieu of the deduction provided under subparagraph (A), a State agency may elect to allow a household in which all members are homeless individuals, but that is not receiving free shelter throughout the month, to receive a deduction of $143 per month.\" ... Amendment by sections 4101–4107 and 4112(b)(2) of Pub. L. 107–171 effective Oct. 1, 2002",
+          "quote_sha256": "3a996d5aec4c7de7b56f74a97561b1159b70a431c90d05351ee993d4a330ddc1",
+          "retrieved_at": "2026-12-25"
         },
         {
-          "citation": "7 CFR Part 273",
-          "role": "implements",
-          "role_detail": "implements_requirement",
-          "document_id": "ecfr-7cfr-273",
-          "document_type": "regulation",
-          "retrieved_at": "2026-10-07",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
-          "url": "https://www.ecfr.gov/current/title-7/part-273",
-          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+          "citation": "7 CFR 273.9(d)(6)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "locator": "(d)(6)(i)",
+          "quote": "A State agency may provide a standard homeless shelter deduction of $143 a month to households in which all members are homeless individuals but are not receiving free shelter throughout the month.",
+          "quote_sha256": "c7c3c5df8dcb3c9922cad46ed155d188e327f85036bced17776aa8eb950485e7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The note calls the deduction an agency option. That ended on December 20, 2018: the law now says the agency shall allow it, and USDA calls the change self-executing. The regulation text still says \"may\" and has not been updated. The test itself is the same in both periods."
       },
       "title": "Standard homeless shelter deduction: all members homeless and not receiving free shelter throughout the month",
-      "notes": "A State option (State plan entry). Household receiving it cannot also claim (d)(6)(ii) or (iii) costs, but may claim verified actual costs instead if higher."
+      "notes": "In this period each agency chose whether to give the deduction. A similar choice existed from 1996."
+    },
+    {
+      "effective": {
+        "from": "2018-12-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh.all_members_homeless"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hh.free_shelter_throughout_month"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2014(e)(6)(D)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/119-120/t7/s2014",
+          "locator": "(e)(6)(D)(i)",
+          "quote": "The State agency shall allow a deduction of $143 a month for households",
+          "quote_sha256": "40d6771f2577a8020bce241d2692c44c1522a6f9b059717e61185114765ef4e2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2014(e)(6)(D)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/119-120/t7/s2014",
+          "locator": "(e)(6)(D)(i)(II)",
+          "quote": "that are not receiving free shelter throughout the month; and",
+          "quote_sha256": "9785cd10dc17c77f0a39c3d608dc550df00f1e18b80eecb27e89483e438c1525",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS information memorandum, SNAP provisions of the Agriculture Improvement Act of 2018, Section 4004",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-ProvAgAct2018.pdf",
+          "locator": "Section 4004",
+          "quote": "On December 20, 2018, the Supplemental Nutrition Assistance Program (SNAP) was reauthorized as part of the Agriculture Improvement Act of 2018",
+          "quote_sha256": "3a4af3e067cb89346450ccfc29e5ce80e3a060a181ba26f999e2eb45a8dcd253",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS information memorandum, SNAP provisions of the Agriculture Improvement Act of 2018, Section 4004",
+          "role": "explains",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-ProvAgAct2018.pdf",
+          "locator": "Section 4004",
+          "quote": "This provision is self-executing.",
+          "quote_sha256": "758f35e3be230841788ae3a00f31f7011820f0de2f5d1c2581a4bda15502bf81",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The note calls the deduction an agency option. That ended on December 20, 2018: the law now says the agency shall allow it, and USDA calls the change self-executing. The regulation text still says \"may\" and has not been updated. The test itself is the same in both periods."
+      },
+      "title": "Standard homeless shelter deduction: all members homeless and not receiving free shelter throughout the month",
+      "notes": "Every agency must give this deduction. The household may choose the excess shelter deduction instead, and then does not get this one. An agency may still refuse it to households with extremely low shelter costs. The amount is in snap.param.homeless-ded."
     }
   ],
   "origin": [

@@ -34,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1989-01-01"
       },
       "status": "active",
       "logic": {
@@ -84,6 +84,15 @@
           "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
           "quote": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
           "quote_sha256": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3"
+        },
+        {
+          "citation": "20 CFR 416.1205(c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/cfr/text/20/416.1205",
+          "locator": "Table: effective date, individual, individual and spouse",
+          "quote": "Jan. 1, 1989 2,000 $3,000",
+          "quote_sha256": "72878b9919a77fd8a78098e98ccf3dc3180a96a2ca230113afc143e9c181532a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -93,12 +102,13 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
+        "reason": "The start date was borrowed from another table (October 1, 2025). The $2,000 and $3,000 limits have applied since January 1, 1989."
       },
       "title": "A couple cannot have more than $3,000 in countable resources",
-      "notes": "Workbook source file: baseRules.ts."
+      "notes": "Workbook source file: baseRules.ts. Starts January 1, 1989, the date in the regulation. Lower limits applied before that."
     }
   ],
+  "tests": [],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

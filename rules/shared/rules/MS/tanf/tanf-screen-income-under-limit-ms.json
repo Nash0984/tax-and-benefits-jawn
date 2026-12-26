@@ -1,0 +1,180 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ms",
+  "title": "Mississippi TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes both Mississippi tests: gross income at or under 185 percent of the need standard, then earnings less $90 plus unearned income under the need standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.gross-income-limit.ms"
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            9000
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.standard-of-need.ms"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi TANF Policy Manual, Chapter 6",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 6, General Principles",
+          "quote": "2. If the income equals or is less than the gross standard, net income is tested against 100% of the standard of need for the size family involved.",
+          "quote_sha256": "4f8a754016ff47abd948bd85e08b4bea3c0e9929d6d9c2be5c4e54a0fae7b492",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, Chapter 4, Earned Income Disregards",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 4",
+          "quote": "2. Standard $90 deduction for work expenses",
+          "quote_sha256": "306f9f1103c978c0de91081a623de023fc488c2ddcb6012fec2993664765ec87",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, Chapter 6, Amount of Benefit",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 6, Computing Benefit",
+          "quote": "1. The budgetary deficit, which is secured by subtracting the net income from the requirements of the budget group.",
+          "quote_sha256": "aa688d15e34f06a3d6e8f6b5f4a56eca108c7ec5f2821180c163682be31bd8d3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The present rule fr-ms-tanf-income-22fpl holds only the first test. Net income must leave a deficit, so equal is not enough. The $90 is taken once; the manual does not say here whether a second worker gets another. An adult who finds a job of 35 hours a week within 30 days of approval can have all pay left out for 6 months."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $670.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 67099,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $671.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 67100,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $449.99 a month and $100.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 44999,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and one child earning $450.00 and $100.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 45000,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/tanf/tanf-screen-income-under-limit-ms.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

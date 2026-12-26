@@ -3,7 +3,7 @@
   "id": "federal.dependents.qualifying-relative",
   "title": "Qualifying relative of the filer (26 U.S.C. 152(d))",
   "description": "The relationship or household, gross income, support, not-a-qualifying-child and citizenship tests for one person.",
-  "statement": "A person is the filer's qualifying relative when they are not anyone's qualifying child, are a listed relative or lived with the filer as a member of the household all year, had gross income under $5,300 in 2026, got over half their support from the filer, and are a U.S. citizen, national or resident of the U.S., Canada or Mexico.",
+  "statement": "A person is the filer's qualifying relative when they are not anyone's qualifying child, are a listed relative or lived with the filer as a member of the household all year, had gross income under $5,300 in 2026 or $5,500 in 2027, got over half their support from the filer, and are a U.S. citizen, national or resident of the U.S., Canada or Mexico.",
   "program": "tax-credits",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -234,6 +234,197 @@
         }
       },
       "notes": "The one rule here that no repo ran before: the screening tool only named a possible qualifying relative. relationship uses the codes of federal.dependents.qualifying-child; other_relative means a stepparent, aunt, uncle or in-law (152(d)(2)(D), (F) and (G)). A cousin is not a listed relative and counts only through the household test. Leaves out multiple support agreements (152(d)(3)) and children of divorced parents (152(e))."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "qualifying_child_of_any_taxpayer"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "child"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "descendant"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "sibling"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "sibling_descendant"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "parent"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "other_relative"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "relationship"
+                        },
+                        "not_related"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "months_lived_with_filer"
+                        },
+                        12
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "was_spouse_during_year"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "gross_income"
+                },
+                {
+                  "ref": "federal.dependents.qualifying-relative-gross-income-limit"
+                }
+              ]
+            },
+            {
+              "fact": "filer_provided_over_half_support"
+            },
+            {
+              "fact": "citizen_national_or_resident_of_us_canada_or_mexico"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 152(d)(1)(B); Rev. Proc. 2026-35, section 3.25",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.25",
+          "quote": "For taxable years beginning in 2027, the exemption amount referred to in § 152(d)(1)(B) is $5,500.",
+          "quote_sha256": "31d18717e3f00c90b795642139aaab3e1cc0e8059f7aba35d7b5f19240c1ef3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(1)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s152",
+          "locator": "152(d)(1)(B)",
+          "quote": "whose gross income for the calendar year in which such taxable year begins is less than the exemption amount (as defined in section 151(d)),",
+          "quote_sha256": "74350429381e3373c8edab2c44b5dff3200d8eab5325395cae987245babb0d2c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(1)(C)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s152",
+          "locator": "152(d)(1)(C)",
+          "quote": "with respect to whom the taxpayer provides over one-half of the individual’s support for the calendar year in which such taxable year begins, and",
+          "quote_sha256": "1b37725bc669f909498a79de4b94d065d9857ff097148761bab5090eb367befe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(1)(D)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s152",
+          "locator": "152(d)(1)(D)",
+          "quote": "who is not a qualifying child of such taxpayer or of any other taxpayer for any taxable year beginning in the calendar year in which such taxable year begins.",
+          "quote_sha256": "f12053d64da57b26d9f68b31aebf809dd91e8bfd11bfe9e5a659179378282acb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 152(d)(2)(H)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s152",
+          "locator": "152(d)(2)(H)",
+          "quote": "has the same principal place of abode as the taxpayer and is a member of the taxpayer’s household.",
+          "quote_sha256": "9da4d13178358dbb87fcdf729b7fa41e87363f852f1cd113e5ffe8e87883b5db",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The tests are the same in 2027 and read the $5,500 gross income limit."
+      },
+      "notes": "Tax year 2027. relationship uses the codes of federal.dependents.qualifying-child; other_relative means a stepparent, aunt, uncle or in-law (152(d)(2)(D), (F) and (G)). A cousin is not a listed relative and counts only through the household test. Leaves out multiple support agreements (152(d)(3)) and children of divorced parents (152(e))."
     }
   ],
   "tests": [
@@ -317,6 +508,48 @@
         "qualifying_child_of_any_taxpayer": false,
         "gross_income": 300000,
         "filer_provided_over_half_support": false,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Hand-worked, tax year 2027: a mother with $5,400 of income whom the filer supports: over the 2026 limit, under the 2027 limit",
+      "on": "2027-12-31",
+      "facts": {
+        "relationship": "parent",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 540000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Hand-worked, tax year 2027: gross income of exactly $5,500 is not under the limit",
+      "on": "2027-12-31",
+      "facts": {
+        "relationship": "parent",
+        "months_lived_with_filer": 0,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 550000,
+        "filer_provided_over_half_support": true,
+        "citizen_national_or_resident_of_us_canada_or_mexico": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Hand-worked, tax year 2027: a friend with $3,000 of income who lived with the filer 11 months",
+      "on": "2027-12-31",
+      "facts": {
+        "relationship": "not_related",
+        "months_lived_with_filer": 11,
+        "was_spouse_during_year": false,
+        "qualifying_child_of_any_taxpayer": false,
+        "gross_income": 300000,
+        "filer_provided_over_half_support": true,
         "citizen_national_or_resident_of_us_canada_or_mexico": true
       },
       "expect": false

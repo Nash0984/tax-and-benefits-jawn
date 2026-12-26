@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1981-08-13"
       },
       "status": "active",
       "logic": {
@@ -56,6 +56,51 @@
       },
       "legal_basis": [
         {
+          "citation": "Pub. L. 97-35, section 803(a), 95 Stat. 357, amending 42 U.S.C. 1758(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-95/pdf/STATUTE-95-Pg357.pdf",
+          "locator": "section 803(a)(1)",
+          "quote": "The income guidelines for determining eligibility for reduced-price lunches for any school year shall be 185 percent of the applicable family-size income levels",
+          "quote_sha256": "cc1228d88a4b06828032f2f25cfe35448872ddedd9db8dc5de171b2e14b6ee63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1758, effective date of 1981 amendment",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1758",
+          "locator": "Effective Date of 1981 Amendment",
+          "quote": "Amendment by sections 803(a), (b) and 811 of Pub. L. 97–35 effective Aug. 13, 1981 , and Sept. 1, 1981 , respectively",
+          "quote_sha256": "68292e63e23104ed030d0bda6dbae42261413bc06137882df15f3d84bf365308",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1786(d)(2)(A)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1786&num=0&edition=prelim",
+          "locator": "(d)(2)(A)(i)",
+          "quote": "is a member of a family with an income that is less than the maximum income limit prescribed under section 1758(b) of this title for free and reduced price meals;",
+          "quote_sha256": "ddcdb472f127d102891e8812ab5924e9d6fd9279a2a4646789c74c8dcf9bca2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1786(d)(2) as it read before November 10, 1989",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1786&num=0&edition=prelim",
+          "locator": "1989 amendment note",
+          "quote": "Persons at nutritional risk shall be eligible for the program only if they are members of families that satisfy the income standards prescribed for free and reduced-price school meals under section 1758 of this title",
+          "quote_sha256": "29b3c461057a493aadb405b9b12e1c7ede21a3e76c36e151d95354612d649560",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Economic Research Service, History of the WIC Program",
+          "role": "explains",
+          "url": "https://www.ers.usda.gov/media/12872/chapter-ii-history-of-the-wic-program.pdf?v=92529",
+          "locator": "1981",
+          "quote": "the maximum income level for WIC was also lowered to 185 percent of poverty.",
+          "quote_sha256": "9195a3d9b311fccbae370319d38a0e2c357dc9254f7415225df73e82893725d2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 246.7(d)(1); 7 U.S.C. Sec. 1786(b)(1)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
@@ -64,16 +109,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "WIC uses the income limit for reduced price school meals. The 1981 budget law lowered that limit from 195 to 185 percent of poverty, effective August 13, 1981, and that lowered the WIC limit too."
       },
       "title": "WIC Gross Income Test - 185% FPL",
-      "notes": "Household gross income must not exceed 185% of the federal poverty level. Program covers pregnant women, breastfeeding women up to 1 year postpartum, non-breastfeeding women up to 6 months postpartum, infants, and children up to age 5. Households enrolled in SNAP, TANF, or Medicaid bypass this income test entirely under the adjunct eligibility rule - see fr_fed_wic_adjunct_eligibility (7 CFR 246.7(d)(2)(vi)(A)(1)-(3)); gap W-1 resolved by Task #3743. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Household gross income must not exceed 185% of the federal poverty level. Program covers pregnant women, breastfeeding women up to 1 year postpartum, non-breastfeeding women up to 6 months postpartum, infants, and children up to age 5. Households enrolled in SNAP, TANF, or Medicaid bypass this income test entirely under the adjunct eligibility rule - see fr_fed_wic_adjunct_eligibility (7 CFR 246.7(d)(2)(vi)(A)(1)-(3)); gap W-1 resolved by Task #3743. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). 185 percent is the federal maximum, and a WIC agency may choose a lower limit down to 100 percent. The test applies to people who are not already income eligible through SNAP, TANF or Medicaid. The dollar limits change each July 1."
     }
   ],
   "origin": [

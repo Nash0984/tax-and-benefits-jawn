@@ -15,11 +15,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "value": "FPL",
       "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "Alaska row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... Alaska 2004 150 FPG 150 FPG 60 SMI",
+          "quote_sha256": "133bb00d964f494822d495ffae01055a330cffdb545baa3d97639c77567634e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Alaska |150 FPG | |150 FPG |200 FPG |",
+          "quote_sha256": "519be4063ad5fc9ab3b61321181b89e1f623f2d39074f692959242ecc19ffdc5",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "7 AAC 15.010",
           "role": "sets",
@@ -28,16 +46,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FY 2004 table already uses the poverty guideline for Alaska, and so does every later table. No earlier table was found."
       },
       "title": "Alaska Heating Assistance Program (AHAP): income limit basis",
-      "notes": "stateDisplayName: Alaska Heating Assistance Program (AHAP). applicationSeason: October - April. components: AHAP Heating Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "stateDisplayName: Alaska Heating Assistance Program (AHAP). applicationSeason: October - April. components: AHAP Heating Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. Every yearly table since then gives a percent of the poverty guideline."
     }
   ],
   "origin": [

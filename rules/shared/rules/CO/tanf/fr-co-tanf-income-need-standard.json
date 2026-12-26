@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,6 +59,23 @@
           "quote": "If the net countable income equals or exceeds the need standard, the assistance unit is not eligible for Colorado Works basic cash assistance.",
           "quote_sha256": "76cd5b224c1349c48f0e6a793c403d416e1a0b20dedc0bd77a61c439a9fba084",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "9 CCR 2503-6, 3.606.1.H",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "quote": "To be eligible for Colorado Works basic cash assistance, the countable gross earned and unearned income together shall not exceed the need standard for the household size after disregards have been applied in accordance with section 3.606.2.",
+          "quote_sha256": "8abab436c53ec6e49280d77f068e26ad6e2a9b0a1f8267a5f19aacef2fae0b57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Colorado Gross Income 185% of Need Standard\nNet Income 100% of Need Standard",
+          "quote_sha256": "45fa214dcc3f58ffc58b64ae13b937129538f47e9a94911409f122ee7e853d2f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -68,10 +85,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The test uses income after disregards against the need standard ($421 for one caretaker and 2 children), not gross income against the payment standard."
+        "reason": "HHS shows the need standard test in force on July 1, 2000."
       },
       "title": "Colorado Works - Countable Income Test Against the Need Standard (9 CCR 2503-6, 3.606.1)",
-      "notes": "countable_income is income after the disregards ($90 of earnings at application). The need standard is $421 for one caretaker and 2 children. It is a different figure from the grant standard ($620). At exact equality the two passages differ; the calculation step, which says equal income is not eligible, is used. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts."
+      "notes": "countable_income is income after the disregards ($90 of earnings at application). The need standard is $421 for one caretaker and 2 children. It is a different figure from the grant standard ($620). At exact equality the two passages differ; the calculation step, which says equal income is not eligible, is used. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. In effect by July 1, 2000; the true start is not shown and may be earlier. The need standard is held as a fact."
     }
   ],
   "tests": [

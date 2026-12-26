@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: New Jersey",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... New Jersey 194% 142% 142% 350% 194% 200% 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "54e14bfed162412919c9a91808a9f3a1ee5ec7954bf3b81de1f742ca3d78110b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: New Jersey",
+          "quote": "New Jersey 194 – 142 – 142 107–142 350 – 194; 200",
+          "quote_sha256": "38f2c42edadf00ecf8154728219a3d9b5b1670f5497ed9b0b12d38ae87c9ada5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "N.J. Admin. Code Sec. 10:78-1.1; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
           "role": "sets",
           "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/children/",
@@ -63,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.chip-income-limit.fpl-pct.nj). Only the start date changes."
       },
       "title": "New Jersey FamilyCare - CHIP Income Test (355% FPL; N.J. Admin. Code Sec. 10:78-1.1)",
-      "notes": "New Jersey FamilyCare (combined Medicaid/CHIP) covers children under 19 in households with income up to 355% of the Federal Poverty Level per the NJ CHIP State Plan. NJ FamilyCare is a joint Medicaid/CHIP program administered by NJ DMAHS. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 355 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "New Jersey FamilyCare (combined Medicaid/CHIP) covers children under 19 in households with income up to 355% of the Federal Poverty Level per the NJ CHIP State Plan. NJ FamilyCare is a joint Medicaid/CHIP program administered by NJ DMAHS. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 355 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Limit for children under 19 in CHIP. The percent includes the 5 point disregard; the standard itself is 350 percent."
     }
   ],
   "origin": [

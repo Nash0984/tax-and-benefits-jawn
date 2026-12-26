@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2002-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,35 @@
       },
       "legal_basis": [
         {
-          "citation": "IRC Sec. 25B(c)",
+          "citation": "26 U.S.C. 25B(c)(1)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm",
+          "locator": "(c)(1)",
           "quote": "The term \"eligible individual\" means any individual if such individual has attained the age of 18 as of the close of the taxable year.",
-          "quote_sha256": "9b117b65b03e793e7e9b2adf0255adf947aca7283f51aa00642eae0b68a55cdb"
+          "quote_sha256": "9b117b65b03e793e7e9b2adf0255adf947aca7283f51aa00642eae0b68a55cdb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Note under 26 U.S.C. 25B",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm",
+          "locator": "Effective Date",
+          "quote": "Amendment by section 618(b)(1) of Pub. L. 107–16 applicable to taxable years beginning after Dec. 31, 2001, see section 618(d) of Pub. L. 107–16,",
+          "quote_sha256": "add887ec7d7b0be7e3159d3d4b7b5690b9bf7ade2fb4d9cef73f1e2c8a5bd5ca",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Section 618 of Pub. L. 107-16 created the credit for taxable years beginning after December 31, 2001. A dependent or a full time student cannot take it either; this rule tests age only."
       },
       "title": "Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c))",
-      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 18 by the end of the year has been needed since the credit began with taxable year 2002."
     }
   ],
   "origin": [

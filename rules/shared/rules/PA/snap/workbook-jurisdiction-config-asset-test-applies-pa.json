@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-04-27"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 5, column assetTest (no citation in the source row)",
+          "citation": "Pennsylvania Department of Human Services, Operations Memorandum 15-04-03 (April 22, 2015)",
           "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2015-10/SNAP/OPS_150403.pdf",
+          "locator": "Discussion",
+          "quote": "Effective April 27,2015, policy and system changes will take effect to remove the resource test for all expanded categorically eligible households.",
+          "quote_sha256": "b62cc223c7ce36fa6b059a2a5a4dbe4210c2796081e5268c401015c92f85f688",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "77373130ce10500481dc9bc2b8cd51585550ec3fc82decf80c5ab4641a6935e3"
+          "locator": "States chart, row Pennsylvania",
+          "quote": "|Pennsylvania |All households are eligible (pamphlet) |No limit on assets |200% |",
+          "quote_sha256": "e21e2daa899322ddb5fac16c24b772ce4a73f2c633b773497b08379b8fdcecd9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Pennsylvania dropped the asset test for these households on April 27, 2015. The start moves from October 1, 2025."
       },
       "title": "PA SNAP asset test applies",
-      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. Asset limits of $5,500 and $9,000 applied from June 1, 2012 until this date. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

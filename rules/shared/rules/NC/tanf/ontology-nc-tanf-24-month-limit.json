@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.nc_tanf_24_month_limit"
   ],
-  "title": "North Carolina Work First imposes a 24-month state time limit on TANF assistance within any 60-month period.",
-  "statement": "North Carolina Work First imposes a 24-month state time limit on TANF assistance within any 60-month period.",
+  "title": "North Carolina Work First limits a family in the employment program to 24 months of cash assistance, followed by 36 months of ineligibility.",
+  "statement": "North Carolina Work First limits a family in the employment program to 24 months of cash assistance, followed by 36 months of ineligibility.",
   "program": "tanf",
   "jurisdiction": "NC",
   "kind": "test",
@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-01"
       },
       "status": "active",
       "logic": {
@@ -54,24 +54,33 @@
       },
       "legal_basis": [
         {
-          "citation": "NCGS Sec. 108A-27.7; 42 U.S.C. Sec. 608(a)(7)",
+          "citation": "N.C. Gen. Stat. 108A-27.1(a)",
           "role": "sets",
-          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_108A/GS_108A-27.1.pdf",
+          "url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.1.html",
           "quote": "any cash assistance provided to a person or family in the employment program shall only be provided for a cumulative total of 24 months. After having received cash assistance for 24 months, the person or the family may reapply for cash assistance, but not until after 36 months from the last month the person or the family received cash assistance.",
-          "quote_sha256": "41554bf9ff83b7437ee0ff8dd908b3120128327bbea0ca40505b7601ab429240"
+          "quote_sha256": "41554bf9ff83b7437ee0ff8dd908b3120128327bbea0ca40505b7601ab429240",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual 105",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-105_11.04.2026_ADA.pdf",
+          "quote": "North Carolina began counting cases on the 24-month time clock effective August 1996 .",
+          "quote_sha256": "7a474ac414ba1dd1efaea54c903493a246316cc0243ff4703c213da0630a7517",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The manual starts the 24 month clock in August 1996. The statute that now holds the limit followed in 1997. The law has no 60 month window: it is 24 months, then 36 months off, so the title says that."
       },
-      "title": "North Carolina Work First imposes a 24-month state time limit on TANF assistance within any 60-month period.",
-      "notes": "North Carolina Work First imposes a 24-month state time limit on TANF assistance within any 60-month period. Decides: tanf_nc_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "North Carolina Work First limits a family in the employment program to 24 months of cash assistance, followed by 36 months of ineligibility.",
+      "notes": "North Carolina Work First imposes a 24-month state time limit on TANF assistance within any 60-month period. Decides: tanf_nc_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The 24 month limit applies to families in the employment program, and a family may come back after 36 months off."
     }
   ],
   "origin": [

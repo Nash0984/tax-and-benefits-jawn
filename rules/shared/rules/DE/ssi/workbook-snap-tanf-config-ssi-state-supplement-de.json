@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.de"
   ],
-  "title": "Delaware ssi state supplement",
-  "statement": "Delaware ssi state supplement",
+  "title": "Delaware SSI State supplement, individual living independently",
+  "statement": "Delaware SSI State supplement, individual living independently",
   "program": "ssi",
   "jurisdiction": "DE",
   "kind": "parameter",
@@ -15,30 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-01-01"
       },
       "status": "active",
       "value": 0,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 20, column stateSupplementSSI (no citation in the source row)",
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2011",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2011/de.html",
+          "quote": "|Certified adult residential care facility |A |814.00 |1,459.00 |140.00 |448.00 |",
+          "quote_sha256": "d240e1aae4813f6c0959f20b6b8b039923978319d11ffcadd466ba06ee55901c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.058, payment levels for Delaware, January 2026",
           "role": "sets",
           "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
-          "quote": "| A | A | All | 994.00 | 140.00 | 1134.00 | | Z | All | 994.00 | 0.00 | 994.00 |",
-          "quote_sha256": "8ec2f46db1ace3e664622b7b50515a74aa9e33aa15c246d71020d1def3e11654"
+          "quote": "| Z | All | 994.00 | 0.00 | 994.00 |",
+          "quote_sha256": "df19cd42a16086e674767b27a1e5f924ae051c6bd9150d5696b96cbda3ce5d5c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Delaware paid $5 a month to people living independently in January 2004. By January 2011 it paid only people in certified residential care, so a person living independently gets $0. The title now says so."
       },
-      "title": "Delaware ssi state supplement",
-      "notes": "Delaware uses Broad-Based Cat-El at 200% FPL. DHSS DSS administers SNAP. No SSI state supplement. DE TANF income limit 17% FPL per DE DHSS DSS TANF policy. Payment schedule @verified 2026-05-27 from DE DHSS DSS TANF Policy Manual (TANF State Plan FY2023-2026). Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Delaware SSI State supplement, individual living independently",
+      "notes": "Delaware uses Broad-Based Cat-El at 200% FPL. DHSS DSS administers SNAP. No SSI state supplement. DE TANF income limit 17% FPL per DE DHSS DSS TANF policy. Payment schedule @verified 2026-05-27 from DE DHSS DSS TANF Policy Manual (TANF State Plan FY2023-2026). Task #6210. Workbook source file: federalBenefitTables.ts. In effect by January 1, 2011; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

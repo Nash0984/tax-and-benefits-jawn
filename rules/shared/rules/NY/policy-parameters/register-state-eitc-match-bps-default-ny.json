@@ -68,6 +68,42 @@
       },
       "title": "NY state_eitc_match_bps (default)",
       "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/pit/credits/earned_income_credit.htm."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 30,
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "quote": "(vii) thirty percent for taxable years beginning in two thousand three and thereafter.",
+          "quote_sha256": "61bd28a4731b64941004036a9e7980e409b9044a0426c27584b076c39245481c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "title": "NY state_eitc_match_bps (default)",
+      "notes": "The credit is reduced by the household credit of Tax Law 606(b)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 30
     }
   ],
   "origin": [

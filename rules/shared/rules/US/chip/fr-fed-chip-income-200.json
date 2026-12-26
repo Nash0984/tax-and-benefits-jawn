@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_fed_chip_income_200"
   ],
-  "title": "fr_fed_chip_income_200",
-  "statement": "fr_fed_chip_income_200",
+  "title": "CHIP income test, 200% of the federal poverty level",
+  "statement": "CHIP income test, 200% of the federal poverty level",
   "program": "chip",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-10-01"
       },
       "status": "active",
       "logic": {
@@ -56,6 +56,24 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 1397jj(c)(4)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1397jj/",
+          "locator": "Subsection (c)(4)",
+          "quote": "The term “low-income child” means a child whose family income is at or below 200 percent of the poverty line for a family of the size involved.",
+          "quote_sha256": "e9d657bea4efcfc467e66dbc58317c7e1b48ad5ea9da4f4d85b9b8711449ab06",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1397aa(d)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1397aa/",
+          "locator": "Subsection (d)",
+          "quote": "No State is eligible for payments under section 1397ee of this title for child health assistance for coverage provided for periods beginning before October 1, 1997.",
+          "quote_sha256": "424fd35a765c97e1651d3f2e39d144c221840457246c8308ca386051c2433401",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 CFR 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
@@ -64,16 +82,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 200 percent test has been in the CHIP law since coverage began on October 1, 1997."
       },
-      "title": "fr_fed_chip_income_200",
-      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "CHIP income test, 200% of the federal poverty level",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). 200 percent is one of the federal tests, not a ceiling for every jurisdiction. A jurisdiction whose Medicaid limit was already high may go 50 points above it, and many cover children well above 200 percent. The 5 point disregard is not included."
     }
   ],
   "origin": [

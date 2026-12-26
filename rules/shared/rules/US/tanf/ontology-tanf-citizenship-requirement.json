@@ -30,9 +30,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-22",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -67,24 +68,25 @@
       },
       "legal_basis": [
         {
-          "citation": "8 USC 1612",
+          "citation": "8 U.S.C. 1613(a)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap14-subchapI-sec1613.htm",
           "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien's entry into the United States",
-          "quote_sha256": "f8fffaf894bec63def24d3ee4cec2b137acbeb90238a713541fdc201a193483c"
+          "quote_sha256": "f8fffaf894bec63def24d3ee4cec2b137acbeb90238a713541fdc201a193483c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "It never applies the five year bar it describes, and it leaves out the people the bar does not reach. immigration.tanf.status-answer holds the true test."
       },
       "title": "Qualified aliens are not eligible for TANF for 5 years after entry",
-      "notes": "Qualified aliens are not eligible for TANF for 5 years after entry Decides: tanf_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Qualified aliens are not eligible for TANF for 5 years after entry Decides: tanf_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The five year bar covers people who entered on or after August 22, 1996, the day the welfare law was signed. Retired 2026-12-25: It never applies the five year bar it describes, and it leaves out the people the bar does not reach. immigration.tanf.status-answer holds the true test."
     }
   ],
   "origin": [

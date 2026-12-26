@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.broad-based-categorical-eligibility-asset-test-lifted",
+  "title": "SNAP asset test is lifted for the household under broad-based categorical eligibility",
+  "statement": "True when the household lives where broad-based categorical eligibility lifts the SNAP asset test, from its jurisdiction code. It is about the jurisdiction. The household must still qualify for the option, and one with a disqualified member may face the regular asset limits. A code with no SNAP program gets no answer.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-12-29"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "snap.param.broad-based-categorical-eligibility-asset-test-lifted-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart, page updated November 18, 2026",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "rows with no limit on assets",
+          "quote": "|Alabama |All households are eligible (brochure) |No limit on assets |130% | ... |Alaska |All households are eligible (Support for you and your family notice) |No limit on assets |200% | ... |Arizona |All households are eligible (referral on application) |No limit on assets |200% | ... |California |All households are eligible (pamphlet) |No limit on assets |200% | ... |Colorado |All households are eligible (notice on application) |No limit on assets |200% | ... |Connecticut |All households are eligible (Help for People in Need brochure) |No limit on assets |200% | ... |Delaware |All households are eligible (application refers to pregnancy prevention hotline) |No limit on assets |200% | ... |District of Columbia |All households are eligible (brochure) |No limit on assets |200% | ... |Florida |All households are eligible (notice) |No limit on assets |200% | ... |Georgia |All households are eligible (TANF Community Outreach Services brochure) |No limit on assets |130% | ... |Guam |All households are eligible (brochure) |No limit on assets |165% | ... |Hawaii |All households are eligible (brochure) |No limit on assets |200% | ... |Illinois |All households are eligible (guide to services brochure) |No limit on assets |165% | ... |Iowa |All households are eligible (notice of eligibility and brochure) |No limit on assets |160% | ... |Kentucky |All households are eligible (resource guide) |No limit on assets |200% | ... |Maine |All households are eligible (resource guide) |No limit on assets |200% | ... |Maryland |All households are eligible (referral to services on application) |No limit on assets |200% | ... |Massachusetts |All households are eligible (brochure) |No limit on assets |200% | ... |Michigan |All households are eligible (language on application and notice) |No limit on assets |200% | ... |Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% | ... |Montana |All households are eligible (brochure) |No limit on assets |200% | ... |Nevada |All households are eligible (pregnancy prevention information on application) |No limit on assets |200% | ... |New Hampshire |All households are eligible (brochure) |No limit on assets |200% | ... |New Jersey |All households are eligible (brochure) |No limit on assets |185% | ... |New Mexico |All households are eligible (brochure) |No limit on assets |200% | ... |New York |Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |200% | ... |New York |Households with earned income are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |150% | ... |North Carolina |All households are eligible (statement on application/recertification forms) |No limit on assets |200% | ... |North Dakota |All households are eligible (Statement on application/ recertification forms and pamphlet) |No limit on assets |200% | ... |Ohio |All households are eligible (Ohio Benefit Bank info on approval notice) |No limit on assets |130% | ... |Oklahoma |All households are eligible (2-1-1 number for information and referral to community services) |No limit on assets |130% | ... |Oregon |All households are eligible (pamphlet) |No limit on assets |200% | ... |Pennsylvania |All households are eligible (pamphlet) |No limit on assets |200% | ... |Rhode Island |All households are eligible (publication) |No limit on assets |185% | ... |South Carolina |All households are eligible (pamphlet) |No limit on assets |130% | ... |Vermont |All households are eligible (notice with language on website for services) |No limit on assets |185% | ... |Virgin Islands |All households are eligible (brochure) |No limit on assets |200% | ... |Virginia |All households are eligible (brochure) |No limit on assets |200% | ... |Washington |All households are eligible (Info and Referral Services provided on approval letter) |No limit on assets |200% | ... |West Virginia |All households are eligible (Information and Referral Services program brochure) |No limit on assets |200% | ... |Wisconsin |All households are eligible (Job Net Services language on approval and change notices) |No limit on assets |200% |",
+          "quote_sha256": "bce17967b81433b515b469ca3d02b6e50f7dc817ce0ce36e6e8c3802272a8df7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart, page updated November 18, 2026",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "rows with an asset limit, and the page date",
+          "quote": "|States (44) |TANF/MOE Program Description |Asset Limit of TANF/MOE Program |Gross Income Limit of TANF/MOE Program ¹ | ... |Arkansas |All elderly or disabled households are eligible (brochure) |$5,500 ² |165% | |Arkansas |All non-elderly or disabled households are eligible (brochure) |$5,500 ² |130% | ... |Louisiana |All households are eligible (notice) |SNAP asset limit ³ |200% | ... |Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165% | ... |Texas |All households are eligible (info on various services provided on application) |Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) |165% | ... Page updated: November 18, 2026",
+          "quote_sha256": "a96dbb6ae548fb590e50e3a4902f65dc95798670333a5ed0e7acd2f88cbb558e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SNAP asset test is lifted for the household under broad-based categorical eligibility",
+      "notes": "It reads the table by jurisdiction, which begins December 29, 2025."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska: no asset limit",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AK"
+      },
+      "expect": true
+    },
+    {
+      "name": "Chicago uses the answer for Illinois",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CHI"
+      },
+      "expect": true
+    },
+    {
+      "name": "Texas keeps a $5,000 limit",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": false
+    },
+    {
+      "name": "South Dakota does not use the option",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "SD"
+      },
+      "expect": false
+    },
+    {
+      "name": "Louisiana before the change",
+      "on": "2026-11-14",
+      "facts": {
+        "jurisdiction_code": "LA"
+      },
+      "expect": true
+    },
+    {
+      "name": "Louisiana after the change",
+      "on": "2026-11-15",
+      "facts": {
+        "jurisdiction_code": "LA"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-broad-based-categorical-eligibility-asset-test-lifted.json"
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.ia"
   ],
-  "title": "Iowa SNAP heatingCoolingCents",
-  "statement": "Iowa SNAP heatingCoolingCents",
+  "title": "Iowa SNAP heating and cooling allowance, monthly",
+  "statement": "Iowa SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "IA",
   "kind": "parameter",
@@ -15,30 +15,33 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 55400,
       "legal_basis": [
         {
-          "citation": "441 IAC 65; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Iowa | 554 | 292 | 0 | 0 | 0 | 0 | 0 | 36 | 4",
-          "quote_sha256": "9d98b913117d6e02c8c076afeee19f9149e4e80dade35430033f38e511d2fa36"
+          "locator": "Iowa",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Iowa | 554 | 292 | 0 | 0 | 0 | 0 | 0 | 36 | 4",
+          "quote_sha256": "ea5bc10c0e38b5249bf27291f32717061658d5a5aa12cb4e748ad8b887a2666d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $554 is right, but USDA's table ends it on September 30, 2026. No official amount from October 1, 2026 was found. Iowa's manual still shows the old amounts and was last revised February 13, 2026."
       },
-      "title": "Iowa SNAP heatingCoolingCents",
-      "notes": "notes: Iowa uses Broad-Based Cat-El at 160% FPL. IA uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Iowa SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026. No later amount was found in an official source on 2026-12-25, so this rule has no answer from 2026-10-01."
     }
   ],
   "origin": [

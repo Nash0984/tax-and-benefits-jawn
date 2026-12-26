@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -49,6 +49,24 @@
       },
       "legal_basis": [
         {
+          "citation": "42 CFR 435.603(a)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (a)(2)",
+          "quote": "Effective January 1, 2014, the agency must apply the financial methodologies set forth in this section in determining the financial eligibility of all individuals for Medicaid",
+          "quote_sha256": "54602d515eb982d0c7da036d69102e60f4cf59aa3593b0982e1c846dd50f7d35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(g)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (g)(1)",
+          "quote": "In the case of individuals whose financial eligibility for Medicaid is determined in accordance with this section, the agency must not— (1) Apply any assets or resources test",
+          "quote_sha256": "b18495808979a8dabab9ce82c5736aa56be2b4e6cfcdddedc05f2b21c5c44b9c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 CFR 435.603(g)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-435.603",
@@ -57,16 +75,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "42 CFR 435.603 states that these financial rules apply from January 1, 2014."
       },
       "title": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods",
-      "notes": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods Decides: medicaid_asset_test_exempt. Modality: prohibition; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods Decides: medicaid_asset_test_exempt. Modality: prohibition; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Groups based on age 65, blindness or disability are outside this rule."
     }
   ],
   "origin": [

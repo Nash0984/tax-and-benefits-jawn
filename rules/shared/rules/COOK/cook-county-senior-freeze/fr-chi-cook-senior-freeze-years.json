@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1994-01-01"
       },
       "status": "active",
       "logic": {
@@ -40,21 +40,39 @@
           "citation": "35 ILCS 200/15-172(c)",
           "role": "sets",
           "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+          "locator": "(c)",
+          "quote": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year,",
+          "quote_sha256": "678d67234bddffc08b6c9475c73fe23964d582ae59ce301d013d375d160c45c8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois Department of Revenue, FY 2026 Property Tax Study",
+          "role": "explains",
+          "url": "https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7037RSGAEmail15797RSGAAttachProperty%20Tax%20Study%202026%20N0626.pdf",
+          "locator": "Low-income Senior Citizens Assessment Freeze Homestead Exemption",
+          "quote": "is available for persons who are 65 years of age or older during the assessment year, meet the qualifying total household income threshold, owned and occupied the residence on January 1 of the current and prior assessment year,",
+          "quote_sha256": "63677bd89c15b0c77bc6216808d2d911ac0a99661bc909cd127a96f992ee935c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 200/15-172(c)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
           "quote": "\"Base year\" means the taxable year prior to the taxable year for which the applicant first qualifies and applies for the exemption provided that in the prior taxable year the property was improved with a permanent structure that was occupied as a residence by the applicant who was liable for paying real property taxes on the property...",
           "quote_sha256": "7695ec3e0ec73efe5832bcaee66f668c527a44e3b4c5ab7ca48c2c59dc4d5552"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute begins the freeze in taxable year 1994, and the Department of Revenue states the two January 1 dates that make up the one year test."
       },
       "title": "Cook County Senior Freeze - Residency Duration Test (35 ILCS 200/15-172(c))",
-      "notes": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence >= 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence >= 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The applicant must have owned and lived in the home on January 1 of both the taxable year and the year before, which is one full year, since taxable year 1994."
     }
   ],
   "origin": [

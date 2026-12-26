@@ -1,0 +1,159 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.minimum-allotment",
+  "title": "SNAP minimum allotment where the household lives",
+  "statement": "Lowest monthly benefit for an eligible household of 1 or 2, using the amount for the household's area.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "alaska_allotment_area",
+      "unit": "code"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "snap.benefit-area"
+                },
+                "48-states-and-dc"
+              ]
+            },
+            {
+              "ref": "snap.param.min-benefit"
+            },
+            {
+              "op": "geoLookup",
+              "table": "snap.param.minimum-allotment-outside-48-states",
+              "levels": [
+                "state"
+              ],
+              "keys": {
+                "state": {
+                  "ref": "snap.allotment-area"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Page 1; page 5, minimum allotments",
+          "quote": "the COLAs are effective as of October 1, 2025. ... The minimum benefit for the 48 States and D.C. will increase to $24.",
+          "quote_sha256": "b424fec2a538be59e058818b516f714477d9799e313d923c267dd3efd369bc82",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule picks the minimum allotment from two yearly tables. Both tables begin on October 1, 2025, so the rule cannot answer for an earlier day."
+      },
+      "title": "SNAP minimum allotment where the household lives",
+      "notes": "It reads yearly tables that begin October 1, 2025."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "PA"
+      },
+      "expect": 2500
+    },
+    {
+      "name": "Hawaii, September 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "jurisdiction_code": "HI"
+      },
+      "expect": 4100
+    },
+    {
+      "name": "Hawaii, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "HI"
+      },
+      "expect": 4000
+    },
+    {
+      "name": "Alaska rural 2, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-2"
+      },
+      "expect": 4900
+    },
+    {
+      "name": "Guam, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "GU"
+      },
+      "expect": 3600
+    },
+    {
+      "name": "Virgin Islands, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "VI"
+      },
+      "expect": 3200
+    },
+    {
+      "name": "Alaska urban, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-urban"
+      },
+      "expect": 3100
+    },
+    {
+      "name": "Alaska rural 1, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-1"
+      },
+      "expect": 4000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-minimum-allotment.json"
+    }
+  ]
+}

@@ -68,6 +68,49 @@
       },
       "title": "PA pa1000_max_base_rebate_cents (default)",
       "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "Taxpayer Relief Act sec. 1304(a)(2)(i) (53 P.S. 6926.1304), as amended by Act 7 of 2023",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?ActNum=0007&SessInd=0&SessYr=2023&iFrame=true&txtType=HTM",
+          "quote": "(i) The base amount of any claim for property tax rebate for real property taxes due and payable during calendar year [2006] 2023 and thereafter shall be determined in accordance with the following schedule: ... $ 0 - $ 8,000 ... [$650] $1,000",
+          "quote_sha256": "f52b1aba6a27b0e2afda20be03c9693618bf95db0b335208dee7e5d897b3c163",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue notice, 56 Pa.B. 4456 (July 25, 2026), Doc. No. 26-1061",
+          "role": "explains",
+          "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-30/1061.html",
+          "quote": "|$0—$8,900 |$1,000 |",
+          "quote_sha256": "30c9182787ed0cda183903fbc988ac8d08b8d8c60a8b3071687c903e05a0a956",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets the $1,000 top rebate for 2023 and thereafter. Only the income limits rise each year."
+      },
+      "title": "PA pa1000_max_base_rebate_cents (default)"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 100000
     }
   ],
   "origin": [

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,52 @@
       },
       "legal_basis": [
         {
-          "citation": "DE DHSS DSS LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "DE LIHEAP Model Plan, FFY 2023 (10/01/2022 to 09/30/2023), revision 2, as filed with HHS",
           "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files/webfiles/docs/2023/state-plans/DE_Plan_2023.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2022 to 09/30/2023 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "e91216595204ec832b7b5f7266a64b40878db2341888f5f228af98f6807ee54c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DE LIHEAP Model Plan, FFY 2022 (10/01/2021 to 09/30/2022), as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/DE_Plan_2022.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2021 to 09/30/2022 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 200.00% 2 8 State Median Income 60.00% 3 9 State Median Income 60.00% 4 10 State Median Income 60.00% 5 11 State Median Income 60.00% 6 12 State Median Income 60.00% 7 13 State Median Income 60.00% 8 14 State Median Income 60.00% 9 15 State Median Income 60.00% 10 1 HHS Poverty Guidelines 200.00% 11 2 HHS Poverty Guidelines 200.00% 12 3 HHS Poverty Guidelines 200.00% 13 4 HHS Poverty Guidelines 200.00% 14 5 HHS Poverty Guidelines 200.00% 15 6 HHS Poverty Guidelines 200.00% 16 7 HHS Poverty Guidelines 200.00%",
+          "quote_sha256": "08a3fe0891a4cec83ae79422b7d6e259b6eb6dbcf470411a7903614cc51aa936",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Delaware |60 SMI |60 SMI |60 SMI |60 SMI |",
+          "quote_sha256": "371e35b0386c59ed277b0558a54b87016373589939d0c87aab6111fd21bb9fd1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DE DHSS DSS LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/profiles/Delaware.htm",
           "quote": "LIHEAP Income Eligibility Level Heating, Cooling, Crisis, & Weatherization: 60% State Median Income",
-          "quote_sha256": "5d93b888a087f494ea357bfabfae1e7b0e680de11015545df0512696116c6235"
+          "quote_sha256": "5d93b888a087f494ea357bfabfae1e7b0e680de11015545df0512696116c6235",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.liheap-config.income-limit-pct.de). Only the start date changes."
       },
       "title": "DE LIHEAP Income Test - 60% State Median Income (DE DHSS DSS LIHEAP State Plan CY2025)",
-      "notes": "Delaware Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Delaware State Median Income (SMI) for the household size. Delaware DHSS DSS adopted the 60% SMI alternative per DE DHSS DSS LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). Both heating and cooling components available; relatively small program due to state size. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Delaware Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Delaware State Median Income (SMI) for the household size. Delaware DHSS DSS adopted the 60% SMI alternative per DE DHSS DSS LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). Both heating and cooling components available; relatively small program due to state size. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The FFY 2022 plan gives 200 percent of the poverty guideline for heating in households of up to 7 people."
     }
   ],
   "origin": [

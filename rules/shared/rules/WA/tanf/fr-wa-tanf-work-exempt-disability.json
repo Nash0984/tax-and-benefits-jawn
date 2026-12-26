@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2006-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,20 +59,30 @@
           "role": "sets",
           "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0350",
           "quote": "(ii) Your disability is a severe and chronic mental, physical, emotional, or cognitive impairment that prevents you from participating in work activities for more than 10 hours a week and is expected to last at least 12 months.",
-          "quote_sha256": "d95d6f2920202d3c6eb5e9549bd4d3623920bbb44a934fdc444df05032cbc83e"
+          "quote_sha256": "d95d6f2920202d3c6eb5e9549bd4d3623920bbb44a934fdc444df05032cbc83e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table III.B.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table III.B.1",
+          "quote": "Washington No exemption Yes Yes 55 No exemption",
+          "quote_sha256": "5777066635431f3ab37ad57ee4be0e93253040f45073d5005ea87076cc0de608",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows an exemption for an ill or incapacitated adult on July 1, 2006. The 2000 table shows none."
       },
       "title": "Washington WorkFirst - Work Exemption: Certified Disability (WAC 388-310-1600(1)(a))",
-      "notes": "Washington WorkFirst exempts an adult participant from WorkFirst activity requirements when a certified physical or mental disability is documented by a licensed medical professional and verified by DSHS (WAC 388-310-1600(1)(a)). Verification may include Social Security disability determinations or DSHS-approved medical assessments. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Washington WorkFirst exempts an adult participant from WorkFirst activity requirements when a certified physical or mental disability is documented by a licensed medical professional and verified by DSHS (WAC 388-310-1600(1)(a)). Verification may include Social Security disability determinations or DSHS-approved medical assessments. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2006; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

@@ -41,6 +41,43 @@
       },
       "title": "FUTA taxable wage base per employee",
       "notes": "Unchanged; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3306 LII text."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 700000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 3306(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s3306",
+          "locator": "3306(b)(1)",
+          "quote": "equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
+          "quote_sha256": "706b8ba453b0f50aa27a41031ef77720e31300597e292a2ed0f49bded9a70726",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "FUTA taxable wage base per employee",
+      "notes": "The $7,000 is for each calendar year. No end date because the law has none."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 700000
     }
   ],
   "origin": [

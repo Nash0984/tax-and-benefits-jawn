@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.la",
-  "title": "Louisiana earned income credit for tax year 2026",
-  "statement": "The Louisiana earned income tax credit for tax year 2026, in cents: 5 percent of the federal credit (tax years 2019 through 2030). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Louisiana earned income credit for tax years 2026 to 2030",
+  "statement": "The Louisiana earned income tax credit for tax years 2026 to 2030, in cents: 5 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Louisiana Department of Revenue",
   "jurisdiction": "LA",
@@ -65,12 +65,65 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2030-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 5,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "La. R.S. 47:297.8(A)(2)",
+          "role": "sets",
+          "url": "https://www.legis.la.gov/legis/Law.aspx?d=453085",
+          "quote": "For tax years beginning on or after January 1, 2019, through December 31, 2030, there shall be a credit against the tax imposed by this Chapter for individuals in an amount equal to five percent of the federal earned income tax credit for which the individual is eligible for the taxable year under Section 32 of the Internal Revenue Code.",
+          "quote_sha256": "7a1c18b45566bff153c17720c08deb6225293d5e209cacbdb92a61ab60d6bcc3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "La. R.S. 47:297.8(B)",
+          "role": "sets",
+          "url": "https://www.legis.la.gov/legis/Law.aspx?d=453085",
+          "quote": "If the credit against Louisiana income tax for resident individuals exceeds the amount of such individual's tax liability for the taxable year, then such excess tax credit shall constitute an overpayment from the current collections of the taxes imposed under this Part.",
+          "quote_sha256": "6186fd3bf7c3c14bd0a7680ed9bd89c466c066599155b6a77783a3e4d216d017",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets 5 percent through tax year 2030."
+      },
+      "notes": "The law sets 5 percent through tax year 2030 and 3.5 percent after that."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $100",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 10000
+    },
+    {
+      "name": "$2,000 federal credit: $100 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

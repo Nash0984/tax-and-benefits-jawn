@@ -15,11 +15,47 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 138,
       "legal_basis": [
+        {
+          "citation": "Minn. Stat. 256B.056, subd. 4(c) (2014)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2014/cite/256B.056",
+          "locator": "Subdivision 4(c)",
+          "quote": "To be eligible for medical assistance under section 256B.055, subdivision 15, a person may have an income up to 133 percent of federal poverty guidelines for the household size.",
+          "quote_sha256": "389af90153ff41e33bbbda4519c708637fcec7cd4a26198e400f8e7528346295",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota House Research Department, Medical Assistance (November 2014)",
+          "role": "explains",
+          "url": "https://www.lrl.mn.gov/docs/2014/other/141069.pdf",
+          "locator": "Recent changes in income limits",
+          "quote": "Effective January 1, 2014, the income limit for adults without children, parents and caretakers, and children 19 through 20 was increased to 133 percent of FPG",
+          "quote_sha256": "d7c8fd2dea4055f36caa8b44507f26c56b32a5b912a4433ca817bab3615bcd6f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Minnesota",
+          "quote": "Minnesota 133 133",
+          "quote_sha256": "ab7a7745b5d0b584d0fd176fc31d4341ebf3ceb4f5ee03193fa34ed00d0e75c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR 435.119",
           "role": "sets",
@@ -27,15 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Minnesota statute sets 133 percent, and the House research brief gives January 1, 2014 as the date it took effect. The CMS table shows 200 percent because it counts MinnesotaCare."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11 ... 11. Adults with incomes from above 133% and up to 200% of the FPL are covered through BHP.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11 ... 11. Adults with incomes from above 133% and up to 200% of the FPL are covered through BHP.\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Medical Assistance limit for adults 19 to 64. The percent includes the 5 point disregard; the standard itself is 133 percent. MinnesotaCare covers adults above this limit and is a separate program."
     }
   ],
   "origin": [

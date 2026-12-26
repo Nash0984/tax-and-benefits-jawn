@@ -22,7 +22,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-01-01",
+        "to": "2020-12-31"
       },
       "status": "active",
       "logic": {
@@ -38,24 +39,132 @@
       },
       "legal_basis": [
         {
-          "citation": "IRC Sec. 21(c); IRC Sec. 21(a)(2)",
+          "citation": "26 U.S.C. 21(c)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
-          "quote": "(c) Dollar limit on amount creditable The amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed - (1) $3,000 if there is 1 qualifying individual with respect to the taxpayer for such taxable year, or (2) $6,000 if there are 2 or more qualifying individuals with respect to the taxpayer for such taxable year.",
-          "quote_sha256": "4130fc25fb025ac02eeff551c9d90c2e41c5b4db72af0c0ab760d9f3944d6891"
+          "locator": "(c)",
+          "quote": "The amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed— (1) $3,000 if there is 1 qualifying individual with respect to the taxpayer for such taxable year, or (2) $6,000 if there are 2 or more qualifying individuals with respect to the taxpayer for such taxable year.",
+          "quote_sha256": "5809527e360d1e014b983cfb7de1868c5671e7cb9f5570f1a3f16914c98089c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 107-16, sec. 204(c), note under 26 U.S.C. 21",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "locator": "Effective Date of 2001 Amendment",
+          "quote": "\"The amendments made by this section [amending this section] shall apply to taxable years beginning after December 31, 2002.\"",
+          "quote_sha256": "448276578754e1d56ccf6a1294a8d81092e329f671b9a2f86c37c1d4d6a2a7f9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $6,000 limit has applied since taxable year 2003, except for 2021, when Congress raised it to $16,000 for that year only. The test only shows whether expenses are within the limit; expenses over it do not end the credit, they are just not counted. With one qualifying person the limit is $3,000."
       },
       "title": "CDCC Qualifying Expense Cap (IRC Sec. 21)",
-      "notes": "Child and Dependent Care Credit: qualifying expenses capped at $3,000 for one qualifying person and $6,000 for two or more. Rate: 35% at AGI <= $15,000, decreasing 1 percentage point per $2,000 above $15,000, with 20% floor for any AGI. Non-refundable credit; must have earned income. TY2024 (no TCJA change). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: federal-baseline.rules.ts. $6,000 for two or more qualifying persons, from taxable year 2003."
+    },
+    {
+      "effective": {
+        "from": "2021-01-01",
+        "to": "2021-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "qualifyingExpenses"
+            },
+            1600000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 21(g)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "locator": "(g)(2)",
+          "quote": "(2) Increase in dollar limit on amount creditable Subsection (c) shall be applied— (A) by substituting \"$8,000\" for \"$3,000\" in paragraph (1) thereof, and (B) by substituting \"$16,000\" for \"$6,000\" in paragraph (2) thereof.",
+          "quote_sha256": "1f29a771e4b257fa8f6e5e8138a676e2a401bbc7bf4572270db3da6d7d809eca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 117-2, sec. 9631(d), note under 26 U.S.C. 21",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "locator": "Effective Date of 2021 Amendment",
+          "quote": "shall apply to taxable years beginning after December 31, 2020.",
+          "quote_sha256": "ddee9190235a1bbc86dbc6caa731b3a7b711b48b432269f43ac589b1a57e4ecd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $6,000 limit has applied since taxable year 2003, except for 2021, when Congress raised it to $16,000 for that year only. The test only shows whether expenses are within the limit; expenses over it do not end the credit, they are just not counted. With one qualifying person the limit is $3,000."
+      },
+      "title": "CDCC Qualifying Expense Cap (IRC Sec. 21)",
+      "notes": "Workbook source file: federal-baseline.rules.ts. $16,000 for two or more qualifying persons, for taxable year 2021 only."
+    },
+    {
+      "effective": {
+        "from": "2022-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "qualifyingExpenses"
+            },
+            600000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 21(c)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "locator": "(c)",
+          "quote": "The amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed— (1) $3,000 if there is 1 qualifying individual with respect to the taxpayer for such taxable year, or (2) $6,000 if there are 2 or more qualifying individuals with respect to the taxpayer for such taxable year.",
+          "quote_sha256": "5809527e360d1e014b983cfb7de1868c5671e7cb9f5570f1a3f16914c98089c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 21(g)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "locator": "(g)(2)",
+          "quote": "(2) Increase in dollar limit on amount creditable Subsection (c) shall be applied— (A) by substituting \"$8,000\" for \"$3,000\" in paragraph (1) thereof, and (B) by substituting \"$16,000\" for \"$6,000\" in paragraph (2) thereof.",
+          "quote_sha256": "1f29a771e4b257fa8f6e5e8138a676e2a401bbc7bf4572270db3da6d7d809eca",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $6,000 limit has applied since taxable year 2003, except for 2021, when Congress raised it to $16,000 for that year only. The test only shows whether expenses are within the limit; expenses over it do not end the credit, they are just not counted. With one qualifying person the limit is $3,000."
+      },
+      "title": "CDCC Qualifying Expense Cap (IRC Sec. 21)",
+      "notes": "Workbook source file: federal-baseline.rules.ts. $6,000 for two or more qualifying persons again after the one year increase for 2021."
     }
   ],
   "origin": [

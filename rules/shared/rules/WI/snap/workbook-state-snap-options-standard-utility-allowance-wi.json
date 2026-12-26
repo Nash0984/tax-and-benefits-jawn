@@ -16,16 +16,17 @@
     {
       "effective": {
         "from": "2025-10-01",
-        "to": "2026-09-30"
+        "to": "2026-04-30"
       },
       "status": "active",
-      "value": 43600,
+      "value": 38500,
       "legal_basis": [
         {
-          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "citation": "Wisconsin DHS, DMS Operations Memo 25-13 (September 16, 2025), Table 3",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "locator": "Wisconsin",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf",
+          "quote": "LUA $385 Non-heat electric with at least one other qualifying expense",
+          "quote_sha256": "262e09c21eceeea0a68c2bd93333821dc1e366ddc5c9289b0c386f63b0966c82",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -36,10 +37,45 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $385 does not match any published amount for this period."
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
       },
-      "title": "Wisconsin SNAP limited utility allowance, monthly",
-      "notes": "Workbook source file: seedStateSnapOptions.ts."
+      "title": "Wisconsin SNAP limited utility allowance, monthly"
+    },
+    {
+      "effective": {
+        "from": "2026-05-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 43600,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "$385 $436 Non-heat electric with at least one other qualifying expense",
+          "quote_sha256": "054a7c2e020d9e75dfddc38b17a223a33dc73f2379530e66fb18b39b771b0833",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "The effective date of Wisconsin’s updated SUA amounts is May 1, 2026.",
+          "quote_sha256": "6cae2c193e6a811840301a120c887df01140b652ae1ec8bee595c4362bc1908d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
+      },
+      "title": "Wisconsin SNAP limited utility allowance, monthly"
     },
     {
       "effective": {
@@ -49,9 +85,11 @@
       "value": 46600,
       "legal_basis": [
         {
-          "citation": "Wisconsin DHS, DMS Operations Memo 26-32",
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-32 (September 16, 2026), Table 3",
           "role": "sets",
           "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf",
+          "quote": "LUA $466 Non-heat electric with at least one other qualifying expense",
+          "quote_sha256": "0e70b11f8b672e03569453f1a6237401c68869f7e9f643076009d3dfe528b851",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -62,10 +100,29 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $385 does not match any published amount for this period."
+        "reason": "The source now carries its exact words."
       },
-      "title": "Wisconsin SNAP limited utility allowance, monthly",
-      "notes": "Workbook source file: seedStateSnapOptions.ts."
+      "title": "Wisconsin SNAP limited utility allowance, monthly"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Before May 1, 2026",
+      "on": "2026-04-30",
+      "facts": {},
+      "expect": 38500
+    },
+    {
+      "name": "From May 1, 2026",
+      "on": "2026-05-01",
+      "facts": {},
+      "expect": 43600
+    },
+    {
+      "name": "From October 1, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": 46600
     }
   ],
   "origin": [

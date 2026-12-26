@@ -1,0 +1,294 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.nh",
+  "title": "New Hampshire FANF payment standard",
+  "statement": "The monthly payment standard that net income must be under, in cents: $1,366 for three people from March 1, 2026. New Hampshire law sets it at 60 percent of the federal poverty guidelines, so it changes each March.",
+  "program": "tanf",
+  "agency": "New Hampshire Department of Health and Human Services",
+  "jurisdiction": "NH",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            79800,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                108200,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    136600,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        165000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            193400,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                221800,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    250200,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        278600,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            307000,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                335400,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        11
+                                                      ]
+                                                    },
+                                                    363800,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            12
+                                                          ]
+                                                        },
+                                                        392200,
+                                                        {
+                                                          "op": "add",
+                                                          "args": [
+                                                            392200,
+                                                            {
+                                                              "op": "mul",
+                                                              "args": [
+                                                                28400,
+                                                                {
+                                                                  "op": "sub",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    12
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Hampshire DHHS State Release SR 26-03",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sr_htm/html/sr_26-03_dated_03_26.htm",
+          "locator": "FANF Payment Standard",
+          "quote": "|Group Size |2026 60% FPG |\n| --- | --- |\n|1 |$798 |\n|2 |$1,082 |\n|3 |$1,366 |\n|4 |$1,650 |\n|5 |$1,934 |\n|6 |$2,218 |\n|7 |$2,502 |\n|8 |$2,786 |\n|9 |$3,070 |\n|10 |$3,354 |\n|11 |$3,638 |\n|12 |$3,922 |\n|For each additional member, add |$284 |",
+          "quote_sha256": "bc85093c8c534540f23794d207966d55633253b6aad38dfa30c6eecc6c19a2d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire DHHS State Release SR 26-03",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sr_htm/html/sr_26-03_dated_03_26.htm",
+          "locator": "Summary",
+          "quote": "These increases are effective March 1, 2026, and are based upon the federal poverty guidelines (FPGs) published in the _Federal Register_ , dated January 15, 2026 (91 FR 1797).",
+          "quote_sha256": "5bbf1a20627c4dff9db40d11f1b69bb6976de042ff2b5ed85f11226357d1dd2b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RSA 167:77-g",
+          "role": "sets",
+          "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm",
+          "locator": "167:77-g",
+          "quote": "The maximum monthly cash benefit under this subdivision shall be equal to 60 percent of the federal poverty guidelines",
+          "quote_sha256": "02a07dc4629791ff082ad8eaeecd9112b7f5dcb863a7643dc5c3af53e5ad680b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "Look for a new table in March 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $1,366",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 136600
+    },
+    {
+      "name": "Fourteen people: $3,922 plus 2 times $284",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 14
+      },
+      "expect": 449000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NH/tanf/tanf-payment-standard-nh.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

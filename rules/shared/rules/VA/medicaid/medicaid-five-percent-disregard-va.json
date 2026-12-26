@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.va.five-percent-disregard",
+  "title": "Virginia MAGI 5 percent income disregard by household size",
+  "statement": "Virginia subtracts a whole-dollar monthly amount, equal to 5 percent of the poverty guideline rounded up, by household size. Key 9 is the amount added for each person over eight.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-13"
+      },
+      "status": "active",
+      "value": {
+        "1": 6700,
+        "2": 9100,
+        "3": 11400,
+        "4": 13800,
+        "5": 16200,
+        "6": 18500,
+        "7": 20900,
+        "8": 23300,
+        "9": 2400
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts, 5% Federal Poverty Level (FPL) Income Disregard Amounts, All Localities (effective January 13, 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "document_type": "manual",
+          "quote": "5% Federal Poverty Level (FPL) Income Disregard Amounts - All Localities ... Effective Date : January 13, 2026 ... 1 $67 ... 2 $91 ... 3 $114 ... 4 $138 ... 5 $162 ... 6 $185 ... 7 $209 ... 8 $233 ... Each additional, add $24",
+          "quote_sha256": "6d3394d3d767567e6202acc030d4bd4c2d2386c24cfd415ddb9ba6b0364332e6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked manual chart",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia publishes the disregard in whole dollars, so the exact 5 percent ($90.17 for two people) was up to a dollar too low."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Virginia Department of Medical Assistance Services",
+      "path": "Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts",
+      "locator": "5% FPL Income Disregard Amounts"
+    }
+  ]
+}

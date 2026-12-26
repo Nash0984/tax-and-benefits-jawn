@@ -19,27 +19,29 @@
         "to": "2027-12-31"
       },
       "status": "active",
-      "value": "Up to $5.80 per generic and $14.40 per brand; QMB duals no more than $4.90",
+      "value": "Full-benefit duals at or below 100 percent FPL: $1.65 generic, $5.00 brand; others: $5.80 generic, $14.40 brand; institutionalized or HCBS duals $0",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1395w-114(a)(1)(D)",
+          "citation": "42 U.S.C. 1395w-114(a)(1)(D); CMS memo, Calendar Year 2027 Resource and Cost-Sharing Limits for Low-Income Subsidy (November 5, 2026)",
           "role": "sets",
-          "url": "https://www.medicare.gov/basics/costs/help/drug-costs",
-          "quote": "Up to $5.80 for each generic drug ... Up to $14.40 for each brand-name drug ... If you also get full Medicaid coverage and are in the Qualified Medicare Beneficiary (QMB) program, ... you'll pay no more than $4.90 for each covered drug.",
-          "quote_sha256": "9e6a8d7e2bcbe9d67c6c3e40c16dc47aaddcce7eb320850dc154dcce3268bf24"
+          "url": "https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf",
+          "locator": "Table 2",
+          "quote": "Full-Benefit Dual Eligible Beneficiaries with income ≤ 100% FPL $0 $1.65 $5.00 Full-Benefit Dual Eligible Beneficiaries with income between 100% and 150% FPL $0 $5.80 $14.40",
+          "quote_sha256": "346f7ce4b528af5a4e7377df4fa735c3d5b6a47477f969d233cd1da997ad9cd5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $4.90 is the 2026 brand copayment. CMS set $5.00 for 2027, and $1.65 for generics, for full-benefit duals at or below 100 percent of the poverty level."
       },
       "title": "LIS maximum copayments, 2027",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicare.gov, Help with drug costs."
+      "notes": "Read from the CMS memo for calendar year 2027. The file name on the CMS site says 2026."
     }
   ],
   "origin": [

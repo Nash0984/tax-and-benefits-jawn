@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2017-09-01"
       },
       "status": "active",
       "logic": {
@@ -60,7 +60,7 @@
         },
         {
           "citation": "Mississippi TANF State Plan, 18 Miss. Admin. Code Part 19",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000566c.pdf",
           "locator": "Work requirements",
           "quote": "Work eligible individuals may not receive assistance under the program for more than 24 months (whether or not consecutive), unless they are engaged in allowable work program activities.",
@@ -69,11 +69,20 @@
         },
         {
           "citation": "Mississippi DHS, TANF Work Program page",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.mdhs.ms.gov/workforce/twp",
           "locator": "TANF Time Limits",
           "quote": "A family with an adult included in the TANF grant can only receive TANF benefits for a lifetime maximum of 60 months.",
           "quote_sha256": "f59f9fee6cd30c33bde58d44e88baf8daab11492d90e55cb2c1c9a4b22ca8a1f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, Volume III, Chapter 3, Time Limits",
+          "role": "explains",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Page 3051",
+          "quote": "Revised 09-01-17 ... because the family has received benefits for 24 months and the adult(s) is not participating in an allowable work activity",
+          "quote_sha256": "dbb02abc88adf25ea91515b4fac0651b7ac270c441c808f81b312c63f4277935",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -84,10 +93,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 24-month limit does not apply to every family. It applies to a work eligible adult who is not in an approved work activity. Others have the 60-month limit."
+        "reason": "The oldest manual page read that carries the 24 month rule is dated September 1, 2017."
       },
       "title": "Mississippi TANF time limit: 60 months, cut to 24 months for a work eligible adult who is not in an approved work activity",
-      "notes": "tanf_work_requirement_met means assigned to and taking part in an approved work activity, or exempt from the work requirement. The manual keeps two counters: the 24-month counter stops in months with an assigned activity. Workbook source file: ms.rules.ts."
+      "notes": "tanf_work_requirement_met means assigned to and taking part in an approved work activity, or exempt from the work requirement. The manual keeps two counters: the 24-month counter stops in months with an assigned activity. Workbook source file: ms.rules.ts. In effect by September 1, 2017; the true start is not shown and may be earlier. The 60 month limit counts from October 1, 1996."
     }
   ],
   "tests": [

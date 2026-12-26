@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.il",
-  "title": "Illinois earned income credit for tax year 2026",
-  "statement": "The Illinois earned income tax credit for tax year 2026, in cents: 20 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Illinois also allows the credit to filers 18 to 24 and 65 and older, and to ITIN filers, at the federal amount they would get without those federal limits (35 ILCS 5/212(b-5) to (b-15)); an app passes that amount as federal_eitc.",
+  "title": "Illinois earned income credit for tax years 2026 and later",
+  "statement": "The Illinois earned income tax credit for tax years 2026 and later, in cents: 20 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Illinois also allows the credit to filers 18 to 24 and 65 and older, and to ITIN filers, at the federal amount they would get without those federal limits (35 ILCS 5/212(b-5) to (b-15)); an app passes that amount as federal_eitc.",
   "program": "earned-income-tax-credit",
   "agency": "Illinois Department of Revenue",
   "jurisdiction": "IL",
@@ -67,6 +67,50 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Illinois also allows the credit to filers 18 to 24 and 65 and older, and to ITIN filers, at the federal amount they would get without those federal limits (35 ILCS 5/212(b-5) to (b-15)); an app passes that amount as federal_eitc."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 20,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/212(a)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K212",
+          "quote": "(vi) 20% of the federal tax credit for each taxable year beginning on or after January 1, 2023.",
+          "quote_sha256": "e13800d6818db5481e8d94563d951c938b6873f2ff5e382b124f609b099ca4a4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 5/212(b)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K212",
+          "quote": "For each taxable year beginning on or after January 1, 2003, if the amount of the credit exceeds the income tax liability for the applicable tax year, then the excess credit shall be refunded to the taxpayer.",
+          "quote_sha256": "eb2c640e8b9eda619f7414d6a83c40d4a0e29106b29d9debd134072c4bfd0f2f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The copy of the law read was saved on September 23, 2026."
     }
   ],
   "tests": [
@@ -77,6 +121,14 @@
         "federal_eitc": 100000
       },
       "expect": 20000
+    },
+    {
+      "name": "$2,000 federal credit: $400 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 40000
     }
   ],
   "origin": [

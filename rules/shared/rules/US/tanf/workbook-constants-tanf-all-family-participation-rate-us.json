@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2001-10-01"
       },
       "status": "active",
       "value": 50,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 46 (no citation in the source row)",
+          "citation": "42 U.S.C. 607(a)(1)",
           "role": "sets",
-          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0407.htm",
-          "quote": "(1) ... shall achieve the minimum participation rate specified in the following table for the fiscal year with respect to all families ... | 2002 or thereafter | 50. |",
-          "quote_sha256": "ac3b9d78a2d193fdc8286dd264a0c5e0c31f400d0a0f86730ca42a3bd4d62119"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(a)(1)",
+          "quote": "shall achieve the minimum participation rate specified in the following table for the fiscal year with respect to all families receiving assistance",
+          "quote_sha256": "74e8484e8fb1ac83f2e28f2b5c8078341ae6536ddb4bc0f81e92717ba684bf22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(a)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(a)(1) table",
+          "quote": "| 2002 or thereafter | 50. |",
+          "quote_sha256": "1da79200dc7c40aa380043bc2b4fd4fe829156aa9c680d75836949e021882275",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law phased the rate in from 25 percent (fiscal year 1997) to 50 percent (fiscal year 2002 and after), so the 50 percent figure starts October 1, 2001."
       },
       "title": "TANF_ALL_FAMILY_PARTICIPATION_RATE",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The table sets 50 percent for fiscal year 2002 and after, and fiscal year 2002 began October 1, 2001."
     }
   ],
   "origin": [

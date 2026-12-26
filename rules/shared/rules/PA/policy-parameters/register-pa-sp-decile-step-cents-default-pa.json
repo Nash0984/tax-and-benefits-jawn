@@ -68,6 +68,50 @@
       },
       "title": "PA pa_sp_decile_step_cents (default)",
       "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 25000,
+      "legal_basis": [
+        {
+          "citation": "Tax Reform Code sec. 304(d)(2) (72 P.S. 7304)",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002.&chpt=003.&subchpt=000.&sctn=004.&subsctn=000.",
+          "quote": "(i) Ninety per cent if not in excess of two hundred fifty dollars ($250). (ii) Eighty per cent if not in excess of five hundred dollars ($500). (iii) Seventy per cent if not in excess of seven hundred fifty dollars ($750).",
+          "quote_sha256": "37080baddaacec6210e0834f089003f372fe3b0a6faafc615ab61b37bcae00ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Personal Income Tax Guide, Tax Forgiveness",
+          "role": "explains",
+          "url": "https://pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness",
+          "quote": "Eligibility Income Tables for Tax Years 2004 and later for Unmarried, Separated, or Deceased Taxpayers.",
+          "quote_sha256": "070d2058d1450b3145c8cd18fb9e6c7acd3131d5480dfd7f95cc8b4c26998856",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this figure with no end year, so it holds for tax year 2027."
+      },
+      "title": "PA pa_sp_decile_step_cents (default)",
+      "notes": "The copy of the law read is dated May 8, 2025. The agency's current tables use the same amounts for tax years 2004 and later."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 25000
     }
   ],
   "origin": [

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,49 @@
       },
       "legal_basis": [
         {
-          "citation": "OAC Sec. 5101:2-16-41; OH ODJFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "citation": "Ohio, Child Care Manual Transmittal Letter 165 (Oct. 26, 2023)",
           "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1729025592/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2023/CCMTL_165.pdf",
+          "quote": "Updated initial eligibility to one hundred forty-five percent of the FPL. ... The Ohio Benefits integrated eligibility system was updated on October 1, 2023, to implement the new initial income eligibility standards.",
+          "quote_sha256": "665157aa20704da83976159747ecb1b3ae498ac96e43f2b6a33715899517c841",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio, Child Care Manual Procedure Letter 168-A (Oct. 2023)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1729022328/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2023/CCMPL_168A.pdf",
+          "quote": "All applications, recertifications and case updates that are effective on or after October 1, 2023, are based on these new standards.",
+          "quote_sha256": "f3b9a2e0615d2098300bbad11d0e6c02841ef0b8d0b0870749240c6d5124476f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Adm. Code 5180:6-1-02",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5180%3A6-1-02",
+          "quote": "Initially, a caretaker may be eligible for PFCC if the family's gross monthly income is at or below one hundred forty-five per cent of the federal poverty level (FPL).",
+          "quote_sha256": "e458b5d2a5de68ea6dcd030759375636fbea6ed86bf6d8f77ee2211ad1f3808b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OAC Sec. 5101:2-16-41; OH ODJFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "role": "explains",
           "url": "https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/Tuesday%20Times/2026/8-August/PL_45.pdf",
           "quote": "PFCC Initial Intake (145% or below)",
-          "quote_sha256": "df82dcbd54256e4b31920c43d54ec2bde411441099a6cc68d57626c23932265c"
+          "quote_sha256": "df82dcbd54256e4b31920c43d54ec2bde411441099a6cc68d57626c23932265c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (workbook.ccdf-config.income-limit-pct.oh). Only the start date changes."
       },
       "title": "OH CCDF Income Test - 145% FPL @source-cited (OAC Sec. 5101:2-16-41)",
-      "notes": "Ohio Child Care Assistance Program (CCDF): household gross monthly income must not exceed 145% of the Federal Poverty Level for the household size. @source-cited - derived from OAC Sec. 5101:2-16-41 and the OH ODJFS CCDF State Plan FY2024-2025. County DJFS offices administer locally. Verify FY2026 ODJFS schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 145 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Ohio Child Care Assistance Program (CCDF): household gross monthly income must not exceed 145% of the Federal Poverty Level for the household size. @source-cited - derived from OAC Sec. 5101:2-16-41 and the OH ODJFS CCDF State Plan FY2024-2025. County DJFS offices administer locally. Verify FY2026 ODJFS schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 145 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is 150 percent for a child with special needs and 300 percent to stay in."
     }
   ],
   "origin": [

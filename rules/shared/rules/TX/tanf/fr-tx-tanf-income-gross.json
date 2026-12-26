@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -104,11 +104,20 @@
         },
         {
           "citation": "Texas Works Handbook C-111 (effective October 1, 2026)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
           "locator": "Family size 3",
           "quote": "| 3 | $518 | $130 | $267 | $751 | $188 | $388 |",
           "quote_sha256": "2635f59ab57d31132ae7b4a008c1a597e7f0c8a372e10b01ff53fdc522b97e34",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Texas Net Income Net Income ... 100% of Budgetary Needs Standard ¹ ... 100% of Recognizable Needs",
+          "quote_sha256": "6ab3545a8ed48e954888d909182a4ec193d99182cd8690a1edf7801ba4f538e0",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -119,10 +128,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Texas does not compare gross income with the payment standard. New applicants' net income must be below the budgetary needs amount, and every household's income after deductions must be below the recognizable needs amount."
+        "reason": "HHS shows both tests on July 1, 2000."
       },
       "title": "Texas TANF - Budgetary Needs and Recognizable Needs Tests (Texas Works Handbook A-1341)",
-      "notes": "New facts: txNetIncomeForBudgetaryNeedsTest (income after the $120 work expense and care costs), txBudgetaryNeeds and txRecognizableNeeds (from handbook C-111: $751 and $188 for one caretaker with two children, the same in 2025 and 2026). countable_income is after all deductions. New applicants must also pass Part A of the second test, with one-third of earnings left out. Workbook source file: tx.rules.ts."
+      "notes": "New facts: txNetIncomeForBudgetaryNeedsTest (income after the $120 work expense and care costs), txBudgetaryNeeds and txRecognizableNeeds (from handbook C-111: $751 and $188 for one caretaker with two children, the same in 2025 and 2026). countable_income is after all deductions. New applicants must also pass Part A of the second test, with one-third of earnings left out. Workbook source file: tx.rules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

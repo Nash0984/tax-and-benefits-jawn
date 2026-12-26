@@ -1,9 +1,9 @@
 {
   "format": "rule-record/1",
   "id": "federal.income-tax.married-filing-separately-35-percent-bracket-top",
-  "title": "Top of the 35% bracket for married filing separately, tax year 2026",
-  "description": "Married filing separately uses the single brackets up to $256,225; its 35% bracket ends at $384,350.",
-  "statement": "For a married person filing separately in 2026, the 35% rate applies to taxable income over $256,225 but not over $384,350, and 37% applies above $384,350.",
+  "title": "Top of the 35% bracket for married filing separately, tax years 2026 and 2027",
+  "description": "Married filing separately uses the single brackets up to $256,225 in 2026 and $264,550 in 2027; its 35% bracket ends at $384,350 in 2026 and $396,825 in 2027.",
+  "statement": "For a married person filing separately, the 35% rate applies to taxable income over $256,225 but not over $384,350 in 2026, and over $264,550 but not over $396,825 in 2027. 37% applies above that.",
   "program": "policy-parameters",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -44,6 +44,35 @@
         }
       },
       "notes": "The quote is the row text as the PDF reads. The other Table 4 rows match Table 3 (unmarried individuals) up to $256,225, so the tax rule reads the single bracket figures for them."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 39682500,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1(j)(2)(D); Rev. Proc. 2026-35, section 3.01, Table 4",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 4",
+          "quote": "Over $264,550 but not over $396,825 $60,349.00 plus 35% of the excess over $264,550",
+          "quote_sha256": "5badbefbdf17d625d998cdd8f6b0f2e778c213ebc42abf7fa0b56626aa49d69f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The IRS published the tax year 2027 brackets on November 5, 2026."
+      },
+      "notes": "Tax year 2027. The other Table 4 rows match Table 3 (unmarried individuals) up to $264,550."
     }
   ],
   "origin": [

@@ -22,7 +22,7 @@ test('current Medicaid MAGI packages expose only dates backed by verified shared
     ['DC', '2026-01-01'],
     ['IN', '2015-02-01'],
     ['MI', '2014-04-01'],
-    ['NM', '2020-02-01'],
+    ['NM', '2014-01-01'],
     ['UT', '2020-01-01'],
     ['VA', '2019-01-01'],
     ['US', '2014-01-01'],

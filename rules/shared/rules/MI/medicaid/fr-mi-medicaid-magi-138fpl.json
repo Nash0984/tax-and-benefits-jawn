@@ -9,16 +9,17 @@
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -69,14 +70,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against the Michigan Healthy Michigan Plan and CMS annual report",
         "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Verified against the Michigan Healthy Michigan Plan and CMS annual report",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the documented April 1, 2014 adult-group start date and confirmed the current income standard."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-16): first effective day changes from 2025-10-01 to 2014-04-01. Corrected the unsupported fiscal-year placeholder to the documented April 1, 2014 adult-group start date and confirmed the current income standard."
       },
       "title": "Michigan Medicaid - MAGI Income Test (138% FPL; MCL 400.106)",
       "notes": "Michigan's Healthy Michigan Plan covers adults ages 19-64 at or below 133% FPL, plus the federal 5-point disregard. The Michigan program and CMS report identify April 1, 2014 as the expansion start date."

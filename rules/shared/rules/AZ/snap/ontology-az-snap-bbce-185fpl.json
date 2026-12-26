@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.az_snap_bbce_185fpl"
   ],
-  "title": "Arizona SNAP gross income limit: 200 percent of poverty under broad-based categorical eligibility, with no asset limit",
-  "statement": "Arizona SNAP gross income limit: 200 percent of poverty under broad-based categorical eligibility, with no asset limit",
+  "title": "Arizona SNAP gross income limit under broad-based categorical eligibility: 185 percent of poverty until February 28, 2026, then 200 percent",
+  "statement": "Arizona SNAP gross income limit under broad-based categorical eligibility: 185 percent of poverty until February 28, 2026, then 200 percent",
   "program": "snap",
   "jurisdiction": "AZ",
   "kind": "test",
@@ -29,7 +29,83 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2007-06-01",
+        "to": "2026-02-28"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "fact": "gross_monthly_income"
+                        },
+                        100
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "fact": "federal_poverty_level"
+                        },
+                        185
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_az_gross_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Arizona, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date June 01, 2007 Eligibility Criteria Households with gross income less than or equal to 185 percent of the FPL",
+          "quote_sha256": "cad013d72427e3b5c02748dc028309e81293b32dd4a7f101e7a3512928dc3017",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Broad-Based Categorical Eligibility, States chart, page updated December 29, 2025 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260325000000/https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Arizona",
+          "quote": "| Arizona | All households are eligible (referral on application) | No limit on assets | 185% |",
+          "quote_sha256": "d1b91d86c1308de2516a2d09588c2d3770cc097252a62f77c6f205b0eafdb73b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Arizona used 185 percent from June 1, 2007 to February 28, 2026. Its policy manual sets 200 percent from March 1, 2026. A city slide deck says March 2026 was at 130 percent and 200 began April 1; the agency manual is followed."
+      },
+      "title": "Arizona SNAP gross income limit under broad-based categorical eligibility: 185 percent of poverty until February 28, 2026, then 200 percent",
+      "notes": "Workbook source file: stateRules.ts. The limit was 185 percent of poverty in this period."
+    },
+    {
+      "effective": {
+        "from": "2026-03-01"
       },
       "status": "active",
       "logic": {
@@ -72,11 +148,21 @@
       },
       "legal_basis": [
         {
-          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "citation": "Arizona DES, Cash and Nutrition Assistance Policy Manual, FAA6, NA 200% of the Federal Poverty Level",
           "role": "sets",
+          "url": "https://dbmefaapolicy.azdes.gov/FAA6/NA_200__of_the_Federal_Poverty_Level.html",
+          "locator": "Opening list",
+          "quote": "200% of the current Federal Poverty Level (FPL) is used for all of the following: ... Effective 03/01/2026, the maximum gross monthly income of categorically eligible NA budgetary units.",
+          "quote_sha256": "33b45a1b11e584e2c188abcf9a47ebf9034cc7db6757b8503f5c4bc924058d49",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Arizona | All households are eligible (referral on application) | No limit on assets | 200%",
-          "quote_sha256": "286b43fa573ab63035f564cb82a5ffb4da2fa022aad8cdc993271537a6387104",
+          "locator": "States chart, row Arizona",
+          "quote": "|Arizona |All households are eligible (referral on application) |No limit on assets |200% |",
+          "quote_sha256": "dd2b0941b3c7cc8e30ec88962217073d60d9b66a8ebcfc0c5012b0360f911c2f",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -87,10 +173,52 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit is 200 percent of poverty."
+        "reason": "Arizona used 185 percent from June 1, 2007 to February 28, 2026. Its policy manual sets 200 percent from March 1, 2026. A city slide deck says March 2026 was at 130 percent and 200 began April 1; the agency manual is followed."
       },
-      "title": "Arizona SNAP gross income limit: 200 percent of poverty under broad-based categorical eligibility, with no asset limit",
-      "notes": "Workbook source file: stateRules.ts."
+      "title": "Arizona SNAP gross income limit under broad-based categorical eligibility: 185 percent of poverty until February 28, 2026, then 200 percent",
+      "notes": "Workbook source file: stateRules.ts. The limit rose from 185 to 200 percent of poverty with March 2026 benefits."
+    }
+  ],
+  "tests": [
+    {
+      "name": "At 185 percent and not treated as eligible: breaks the rule",
+      "on": "2026-02-28",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 185000,
+        "snap_az_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Just over 185 percent in February 2026: the rule does not apply",
+      "on": "2026-02-28",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 185001,
+        "snap_az_gross_income_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "At 200 percent in March 2026 and not treated as eligible: breaks the rule",
+      "on": "2026-03-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "snap_az_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Just over 200 percent in March 2026: the rule does not apply",
+      "on": "2026-03-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200001,
+        "snap_az_gross_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

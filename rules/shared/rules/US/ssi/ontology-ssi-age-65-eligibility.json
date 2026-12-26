@@ -23,6 +23,10 @@
       "unit": "cents"
     },
     {
+      "fact": "eligible_couple",
+      "unit": "bool"
+    },
+    {
       "fact": "ssi_age_eligible",
       "unit": "bool"
     }
@@ -30,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1989-01-01"
       },
       "status": "active",
       "logic": {
@@ -58,7 +62,16 @@
                         {
                           "fact": "countable_resources"
                         },
-                        200000
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "eligible_couple"
+                            },
+                            300000,
+                            200000
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -78,19 +91,74 @@
           "url": "https://www.ecfr.gov/current/title-20/section-416.202",
           "quote": "You are eligible for SSI benefits if you meet all of the following requirements: (a) You are - (1) Aged 65 or older (subpart H); (2) Blind (subpart I); or (3) Disabled (subpart I).",
           "quote_sha256": "63dcdcd03d0ada7919337d77389fbca899fd77ce5d32854f2943ad4e689f98c8"
+        },
+        {
+          "citation": "20 CFR 416.1205(c)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/cfr/text/20/416.1205",
+          "locator": "Table: effective date, individual, individual and spouse",
+          "quote": "Jan. 1, 1989 2,000 $3,000",
+          "quote_sha256": "72878b9919a77fd8a78098e98ccf3dc3180a96a2ca230113afc143e9c181532a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The start date was borrowed from another table (October 1, 2025). The $2,000 and $3,000 limits have applied since January 1, 1989. The rule also used the $2,000 limit for couples; a couple has $3,000."
       },
       "title": "Individuals aged 65 or older are categorically eligible for SSI without a disability determination, subject to income and resource limits",
-      "notes": "Individuals aged 65 or older are categorically eligible for SSI without a disability determination, subject to income and resource limits Decides: ssi_age_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Individuals aged 65 or older are categorically eligible for SSI without a disability determination, subject to income and resource limits Decides: ssi_age_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Starts January 1, 1989, the date in the regulation. Lower limits applied before that."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One person with $2,000, marked not eligible: wrong",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 65,
+        "countable_resources": 200000,
+        "eligible_couple": false,
+        "ssi_age_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "One person one cent over, marked not eligible: right",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 65,
+        "countable_resources": 200001,
+        "eligible_couple": false,
+        "ssi_age_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Couple with $3,000, marked not eligible: wrong",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 65,
+        "countable_resources": 300000,
+        "eligible_couple": true,
+        "ssi_age_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Couple one cent over, marked not eligible: right",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 65,
+        "countable_resources": 300001,
+        "eligible_couple": true,
+        "ssi_age_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

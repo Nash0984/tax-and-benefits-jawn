@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.co",
-  "title": "Colorado earned income credit for tax year 2026",
-  "statement": "The Colorado earned income tax credit for tax year 2026, in cents: 25 percent of the federal credit for 2026, which can rise by 5 to 25 points under the revenue test of (3.5)(c). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. 25 percent is the floor for 2026. Section 39-22-123.5(3.5)(c) raises it by 5 to 25 percentage points when the December revenue forecast's estimated adjustment factor is 3 percent or more; the rate that applies for 2026 was not read here, so this rule may understate.",
+  "title": "Colorado earned income credit for tax years 2026 and 2027",
+  "statement": "The Colorado earned income tax credit for tax years 2026 and 2027, in cents: 25 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. The law raises the 25 percent by 5 to 25 points in a year when the December revenue forecast is strong enough (section 39-22-123.5(3.5)(c)). The December 2025 and December 2026 forecasts were not, so both years stay at 25 percent.",
   "program": "earned-income-tax-credit",
   "agency": "Colorado Department of Revenue",
   "jurisdiction": "CO",
@@ -65,12 +65,81 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. 25 percent is the floor for 2026. Section 39-22-123.5(3.5)(c) raises it by 5 to 25 percentage points when the December revenue forecast's estimated adjustment factor is 3 percent or more; the rate that applies for 2026 was not read here, so this rule may understate."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 25,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-123.5(2)(d)(II)(C), as enacted by HB24-1134 (small capitals and line breaks joined)",
+          "role": "sets",
+          "url": "https://leg.colorado.gov/laws/session-laws/1188/download",
+          "quote": "(C) FOR INCOME TAX YEARS COMMENCING ON OR AFTER JANUARY 1, 2026, TWENTY-FIVE PERCENT OF THE FEDERAL CREDIT THAT THE RESIDENT INDIVIDUAL CLAIMED ON THE RESIDENT INDIVIDUAL'S FEDERAL TAX RETURN FOR THE SAME TAX YEAR.",
+          "quote_sha256": "f6cf73d9347b248a25d772f34d843ff19bfb0e32fd0af4a177b82a74e421206d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Legislative Council Staff, December 2026 Economic and Revenue Forecast, on the expanded earned income credit and the family affordability credit",
+          "role": "explains",
+          "url": "https://content.leg.colorado.gov/sites/default/files/dec2026-forecast-for-web-accessible_1.pdf",
+          "quote": "Based on the December 2026 OSPB forecast, both credits will be unavailable for tax year 2027. The same result would occur if the availability of the credits depended on this December 2026 LCS forecast instead.",
+          "quote_sha256": "6ffa36b2a799b3e3d9ce23c9a9338519aa3ac9a2f125a3172ea2513db2fb4976",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Department of Revenue, Income Tax Topics: Earned Income Tax Credit, credit percentages",
+          "role": "explains",
+          "url": "https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit",
+          "quote": "| 2026 and later | 25% |",
+          "quote_sha256": "420d8ad3dd6fba6bc5087cd0c1685c1ced9ffded1b0e62f8f57a59378812a41b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "C.R.S. 39-22-123.5(4) (line breaks joined)",
+          "role": "sets",
+          "locator": "39-22-123.5(4)",
+          "quote": "(4) The amount of the credit allowed under this section that exceeds the resident individual's income taxes due is refunded to the individual.",
+          "quote_sha256": "772d98b5a535afcd083b8ee1da9b101dafd011ab278df45d00cfc12d0cb5cb6f",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The December 2026 forecast keeps the 25 percent for tax year 2027."
+      },
+      "notes": "The law raises the 25 percent by 5 to 25 points when the December revenue forecast is strong enough. The December 2026 forecast is not, so tax year 2027 stays at 25 percent. HB26-1289 changes who can claim from January 1, 2028 and leaves the percent alone."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: at least $500",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 50000
+    },
+    {
+      "name": "$2,000 federal credit: $500 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

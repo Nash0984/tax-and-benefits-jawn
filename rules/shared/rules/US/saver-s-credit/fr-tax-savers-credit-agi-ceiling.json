@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_tax_savers_credit_agi_ceiling"
   ],
-  "title": "Retirement Savings Contributions Credit AGI Ceiling (IRC Sec. 25B(b)(1)) - MFJ $79,000",
-  "statement": "Retirement Savings Contributions Credit AGI Ceiling (IRC Sec. 25B(b)(1)) - MFJ $79,000",
+  "title": "Saver's Credit income limit, joint return",
+  "statement": "Saver's Credit income limit, joint return",
   "program": "saver-s-credit",
   "jurisdiction": "US",
   "kind": "test",
@@ -21,7 +21,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
@@ -37,24 +38,115 @@
       },
       "legal_basis": [
         {
-          "citation": "IRC Sec. 25B(b)(1); Rev. Proc. 2024-40, Sec. 3.13",
+          "citation": "IRS Notice 2024-80",
           "role": "sets",
           "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
-          "quote": "...the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $76,500 to $79,000.",
-          "quote_sha256": "a75a922ad5471848deff0cf7496a22bb61f2939965240cdac63dd1ba7a5158ef"
+          "locator": "Retirement savings contributions credit",
+          "quote": "the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $76,500 to $79,000.",
+          "quote_sha256": "e2be5f5438f51fdc0f6a22558ab9333a7eee4f12e046fcf78a98a628f878cc9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Notice 2025-67",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "locator": "Retirement savings contributions credit",
+          "quote": "the amounts for 2026 are as follows: ... the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $79,000 to $80,500.",
+          "quote_sha256": "7cba8d0898612ec8803af8ea955365ba32863608b0f43cb5847afa73a36e1634",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$79,000 is the joint return limit for tax year 2025, so it starts January 1, 2025 and ends December 31, 2025. The limit is $80,500 for 2026 and $83,000 for 2027. The rule covers joint returns only."
       },
-      "title": "Retirement Savings Contributions Credit AGI Ceiling (IRC Sec. 25B(b)(1)) - MFJ $79,000",
-      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Saver's Credit income limit, joint return",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Joint return limit for tax year 2025."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjusted_gross_income"
+            },
+            8050000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Notice 2025-67",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "locator": "Retirement savings contributions credit",
+          "quote": "the amounts for 2026 are as follows: ... the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $79,000 to $80,500.",
+          "quote_sha256": "7cba8d0898612ec8803af8ea955365ba32863608b0f43cb5847afa73a36e1634",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$79,000 is the joint return limit for tax year 2025, so it starts January 1, 2025 and ends December 31, 2025. The limit is $80,500 for 2026 and $83,000 for 2027. The rule covers joint returns only."
+      },
+      "title": "Saver's Credit income limit, joint return",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Joint return limit for tax year 2026."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjusted_gross_income"
+            },
+            8300000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Notice 2026-66",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "locator": "Saver's Credit and footnote 2",
+          "quote": "the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $80,500 to $83,000. ... However, the Saver’s Credit continues to be available after December 31, 2026, with respect to contributions made to ABLE accounts described in section 529A.",
+          "quote_sha256": "4129f9ebef2a089a49acf99c2ece40cf70ffded4eef7d81d50b13f1aa84ef674",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$79,000 is the joint return limit for tax year 2025, so it starts January 1, 2025 and ends December 31, 2025. The limit is $80,500 for 2026 and $83,000 for 2027. The rule covers joint returns only."
+      },
+      "title": "Saver's Credit income limit, joint return",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Joint return limit for tax year 2027. From 2027 the credit covers only contributions to ABLE accounts; retirement savings get the Saver's Match instead."
     }
   ],
   "origin": [

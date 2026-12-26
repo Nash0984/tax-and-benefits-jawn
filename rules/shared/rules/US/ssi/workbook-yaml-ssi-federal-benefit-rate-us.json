@@ -41,6 +41,52 @@
       },
       "title": "SSI federal_benefit_rate",
       "notes": "Source publication: SSA COLA Notice CY2026 (ssa.gov/cola/automatic.htm) - 2.8% COLA effective Jan 1, 2026. Status in the source: approved."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 102900,
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1382f; Social Security Administration notice, FR Doc. 2026-21796 (Oct. 26, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "locator": "Supplementary Information, item (1)",
+          "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse",
+          "quote_sha256": "7aa4814cb5e252fe8ac121e72a12b978431ebb88912c1cdecc5f5b048ba69a43",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, SSI Federal Payment Amounts",
+          "role": "explains",
+          "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+          "quote": "| 2027 | 3.6% | 1,029.00 | 1,544.00 |",
+          "quote_sha256": "88dae952a9b494fb91ba492e23c08a5aa8e8df3431472edd813a30755849e15f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "SSA set the 2027 rate in October 2026."
+      },
+      "title": "SSI federal_benefit_rate",
+      "notes": "Individual rate for months in 2027. The January 2027 payment is paid on December 31, 2026. The couple rate is $1,544."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 102900
     }
   ],
   "origin": [

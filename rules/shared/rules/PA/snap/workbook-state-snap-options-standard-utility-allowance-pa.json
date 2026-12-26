@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.standard_utility_allowance.pa"
   ],
-  "title": "Pennsylvania SNAP suaCents",
-  "statement": "Pennsylvania SNAP suaCents",
+  "title": "Pennsylvania SNAP limited utility allowance, monthly",
+  "statement": "Pennsylvania SNAP limited utility allowance, monthly",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 48800,
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 501.7; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nPennsylvania | 857 | 488 | 128 | 128 | 128 | 128 | 128 | 107 | 0",
-          "quote_sha256": "b40b4a1f900b6bcd3dc6c3be56f0d1c2bef2c362c1e16c1a014583a233ae6d9f"
+          "locator": "Pennsylvania",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Pennsylvania | 857 | 488 | 128 | 128 | 128 | 128 | 128 | 107 | 0",
+          "quote_sha256": "a4da6f2727c6c4945cb3bc0a6688ded297e7f2062a055338de20af9c07d999c5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $488 is right from October 1, 2025 to September 30, 2026. The amount changed to $505 on October 1, 2026."
       },
-      "title": "Pennsylvania SNAP suaCents",
-      "notes": "notes: Pennsylvania uses Broad-Based Cat-El at 200% FPL. DHS administers SNAP. SSI state supplement for aged/blind/disabled. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Pennsylvania SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 50500,
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania DHS, SNAP Handbook chapter 560, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2026",
+          "quote": "Appendix A: Tables of Maximum Allowable Deductions ... Effective: October 1, 2026 ... | Heating | Non-heating | Limited | Homeless | ... | 1–3 | $217 | $887 | $505 | $132 | $206 | Actual cost | $769 | $111 |",
+          "quote_sha256": "296426bb27365be03f4935d1614dd6d9c18002453e7decfbe48f2d5349469d9c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $488 is right from October 1, 2025 to September 30, 2026. The amount changed to $505 on October 1, 2026."
+      },
+      "title": "Pennsylvania SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

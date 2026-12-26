@@ -38,7 +38,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-12-30"
       },
       "status": "active",
       "logic": {
@@ -71,17 +71,49 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 246.2",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/part-246",
+          "locator": "246.2",
+          "quote": "Categorical eligibility means persons who meet the definitions of pregnant women, breastfeeding women, postpartum women, or infants or children. ... Children means persons who have had their first birthday but have not yet attained their fifth birthday.",
+          "quote_sha256": "add417de22e738414b866ee16918fb7354087691ca96288835f8f4918013d0af",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.2, as published at 44 FR 44422",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-07-27/pdf/FR-1979-07-27.pdf",
+          "locator": "246.2",
+          "quote": "“Breastfeeding women” means women up to one year postpartum who are breastfeeding their infants. ... “Postpartum women” means women up to six months after termination of pregnancy.",
+          "quote_sha256": "5c9926ac532f915157e26777001a76a55a10aefc2e45661c12cda94b8962d559",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "44 FR 44422, July 27, 1979, WIC final rule",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-07-27/pdf/FR-1979-07-27.pdf",
+          "locator": "EFFECTIVE DATE",
+          "quote": "EFFECTIVE DATE: The regulations must be implemented by December 30,1979",
+          "quote_sha256": "37a81f9eb408665485f6989adf4d16b3dd3091e9c256ca02112bdf8dfc724628",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 246.7(b); 42 U.S.C. § 1786",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-246.7"
         }
       ],
-      "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-18",
-        "reason": "Imported missing WIC participant category axiom fr_fed_wic_participant_category from Nash0984/JAWNmono1 engine/z3/wicRules.ts."
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
-      "title": "WIC Participant Category Requirement"
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1979 WIC rule already set this, and it told agencies to put the rule in place by December 30, 1979. The regulation was rewritten in 1985 and still says the same. The five groups were checked against 7 CFR 246.2."
+      },
+      "title": "WIC Participant Category Requirement",
+      "notes": "Postpartum means up to six months after the pregnancy ends, and breastfeeding means up to one year after the birth. A child must be under age 5."
     }
   ],
   "tests": [

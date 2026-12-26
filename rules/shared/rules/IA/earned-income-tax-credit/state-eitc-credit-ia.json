@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ia",
-  "title": "Iowa earned income credit for tax year 2026",
-  "statement": "The Iowa earned income tax credit for tax year 2026, in cents: 15 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Quoted from the Department of Revenue's rule, which says it implements Iowa Code 422.12B; the Code section itself was not read.",
+  "title": "Iowa earned income credit for tax years 2026 and later",
+  "statement": "The Iowa earned income tax credit for tax years 2026 and later, in cents: 15 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Iowa Department of Revenue",
   "jurisdiction": "IA",
@@ -57,12 +57,63 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Quoted from the Department of Revenue's rule, which says it implements Iowa Code 422.12B; the Code section itself was not read."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 15,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Code 422.12B(1)(a)(2)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/code/422.12B.pdf",
+          "quote": "(2) For tax years beginning on or after January 1, 2014, fifteen percent.",
+          "quote_sha256": "47a16a540ad3a197e26d6cb27f188ed5cd188febe5b9dd387eed6c309d34f32e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Code 422.12B(1)(b)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/code/422.12B.pdf",
+          "quote": "Any credit in excess of the tax liability is refundable.",
+          "quote_sha256": "89239e1cfc58ded23234e30a1d4ce69d0a248ff0f8cf26507d4eddc915224d51",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $300",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 30000
+    },
+    {
+      "name": "$2,000 federal credit: $300 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

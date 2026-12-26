@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,52 @@
       },
       "legal_basis": [
         {
-          "citation": "OH HEAP Program Guidelines FFY2026; ORC Sec. 122.85; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "OH LIHEAP Model Plan, FFY 2019 (10/01/2018 to 09/30/2019), as filed with HHS",
           "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/OH_Plan_2019.pdf",
+          "locator": "Report period and explanation of item 2.1",
+          "quote": "Report Period: 10/01/2018 to 09/30/2019 ... Households must be at or below 175% of the Federal Poverty Level in order to be determined eligible.",
+          "quote_sha256": "747d2432aa05f1bf4f192bdfcc07da0eb85f4ea42c857eec0af1537f41f7acff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OH LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/OH_Plan_2027.pdf",
+          "locator": "Section 4, item 4.2",
+          "quote": "Eligibility Threshold: Households must be at or below 175% of the Federal Poverty Guidelines (FPG) for households up to eight, and 60% State Median Income",
+          "quote_sha256": "6054e813af605548acfc8192390adf847b88a19679a0915bff020de9d824e4f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Ohio i |175 FPG | |175 FPG |200 FPG |",
+          "quote_sha256": "3a6e09e5309a00f78b3185c424a922b69840b1d778f5fb0d7d5915aa4e3734b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OH HEAP Program Guidelines FFY2026; ORC Sec. 122.85; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "explains",
           "url": "https://jfs.ohio.gov/public-assistance/energy-and-community-assistance/home-energy-assistance-program-heap",
           "quote": "Ohioans with a household size of eight or less, and income at or below 175 percent of the federal poverty guidelines, are eligible for the program. For July 2026-May 2027, the income levels are:",
-          "quote_sha256": "049f87b667f8972fed3c6567bcd140b1f89f10aa892a52cf9195d03aad54be2f"
+          "quote_sha256": "049f87b667f8972fed3c6567bcd140b1f89f10aa892a52cf9195d03aad54be2f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.energy-programs.income-limit-pct.oh). Only the start date changes."
       },
       "title": "OH HEAP Income Test - 175% FPG (OH HEAP Program Guidelines FFY2026; ORC Sec. 122.85)",
-      "notes": "Ohio Home Energy Assistance Program (HEAP/LIHEAP): household gross monthly income must not exceed 175% of the Federal Poverty Guidelines (FPG) for the household size. Ohio uses 175% FPG - above the 150% FPL federal floor (42 U.S.C. Sec. 8624(b)(2)). FPG is the Ohio-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value as FPL). Ohio Development Services Agency administers HEAP; a crisis component is available for utility shut-off situations. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 175 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6231. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Ohio Home Energy Assistance Program (HEAP/LIHEAP): household gross monthly income must not exceed 175% of the Federal Poverty Guidelines (FPG) for the household size. Ohio uses 175% FPG - above the 150% FPL federal floor (42 U.S.C. Sec. 8624(b)(2)). FPG is the Ohio-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value as FPL). Ohio Development Services Agency administers HEAP; a crisis component is available for utility shut-off situations. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 175 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6231. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by October 1, 2018; the true start is not shown and may be earlier. The FY 2014 table also gives 175 percent, but the plans and tables between then and FFY 2018 list 60 percent of State median income as its nearest match. Larger households use 60 percent of State median income (9 or more people in the FFY 2027 plan)."
     }
   ],
   "origin": [

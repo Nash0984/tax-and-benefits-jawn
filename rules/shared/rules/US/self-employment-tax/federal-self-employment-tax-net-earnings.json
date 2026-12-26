@@ -1,0 +1,148 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.net-earnings",
+  "title": "Self-employment tax: net earnings, other than church employee income",
+  "statement": "Net profit for the year times 92.35 percent. The answer is 0 when that is below $400, which includes a loss.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "op": "pct",
+                  "of": {
+                    "fact": "self_employment_net_profit"
+                  },
+                  "rate": {
+                    "ref": "federal.self-employment-tax.share-of-net-profit-taxed"
+                  },
+                  "mode": "half-up"
+                },
+                {
+                  "ref": "federal.self-employment-tax.smallest-net-earnings-taxed"
+                }
+              ]
+            },
+            0,
+            {
+              "op": "pct",
+              "of": {
+                "fact": "self_employment_net_profit"
+              },
+              "rate": {
+                "ref": "federal.self-employment-tax.share-of-net-profit-taxed"
+              },
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1402(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "means the gross income derived by an individual from any trade or business carried on by such individual, less the deductions allowed by this subtitle which are attributable to such trade or business",
+          "quote_sha256": "ee34a6c6ffd4edad8af1f83ef09f9e1bf343f4d6afcd46f44b65ea1196762304",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1402(a)(12)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "one-half of the sum of the rates imposed by subsections (a) and (b) of section 1401 for such year (determined without regard to the rate imposed under paragraph (2) of section 1401(b));",
+          "quote_sha256": "ffa134d9562103d1312579c98692dd0ac70962088c5f6daf105b1bcfe5c37904",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Schedule SE (Form 1040) 2026, line 4a",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf",
+          "quote": "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3",
+          "quote_sha256": "f15c95ebef5e5709db0befd68870ca09601cf0c9e5ec16c24935ba147f60235b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1402(b)(2)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "the net earnings from self-employment, if such net earnings for the taxable year are less than $400.",
+          "quote_sha256": "246ebda95f3eb9cc4a992fc100bb5f2c433781b6785f969c33e20e4920ced6ed",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax: net earnings, other than church employee income",
+      "notes": "Use a day in the calendar year in which the tax year begins. Add profit and loss from every business first. The farm and nonfarm optional methods are not included. Amounts are rounded to the cent before the $400 test, the way the IRS figures its $108.28 church employee threshold."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$10,000 net profit: $9,235 net earnings",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000
+      },
+      "expect": 923500
+    },
+    {
+      "name": "$433.12 net profit: $399.99, below the $400 floor",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 43312
+      },
+      "expect": 0
+    },
+    {
+      "name": "$433.13 net profit: exactly $400",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 43313
+      },
+      "expect": 40000
+    },
+    {
+      "name": "A $5,000 loss: nothing",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": -500000
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-net-earnings.json"
+    }
+  ]
+}

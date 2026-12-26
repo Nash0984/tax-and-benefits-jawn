@@ -422,7 +422,7 @@ export function createServer({
   publicRoute('GET', '/api/finder/options', async () => ({ status: 200, body: getFinderOptions({ jurisdictionIncomeSources }) }));
   publicRoute('POST', '/api/finder/screen', async (_match, request) => ({
     status: 200,
-    body: screenEligibility(await readJson(request), { jurisdictionIncomeSources }),
+    body: screenEligibility(await readJson(request), { jurisdictionIncomeSources, clock }),
   }));
 
   registerApplicantRoutes({

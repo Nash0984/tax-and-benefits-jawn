@@ -83,6 +83,44 @@
       },
       "title": "US actc_earned_income_floor_cents (default)",
       "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s24."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 250000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(6)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(h)(6)",
+          "quote": "Subsection (d)(1)(B)(i) shall be applied by substituting “$2,500” for “$3,000”.",
+          "quote_sha256": "72219bd79a3237fb2ae534a33e1291ecc7f4b5e8b90c1e0c6f9091a299dd89dc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(1)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(h)(1)",
+          "quote": "In the case of a taxable year beginning after December 31, 2017, this section shall be applied as provided in paragraphs (2) through (7).",
+          "quote_sha256": "ba3e169e798a5ba9ed47c60fd78215632d2a144de72ede6663f6d637dd7739fd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets $2,500 with no end date, and the inflation adjustment in 24(i) does not reach it. It is the same in 2027 and after."
+      },
+      "title": "US actc_earned_income_floor_cents (default)",
+      "notes": "No end date because the law has none."
     }
   ],
   "origin": [

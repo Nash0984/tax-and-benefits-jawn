@@ -68,6 +68,50 @@
       },
       "title": "Missouri Working Family Tax Credit: amount or percent",
       "notes": "Statute caps the percentage at 20; refundability not read in the fetched text. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://revisor.mo.gov/main/OneSection.aspx?section=143.177)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "20% of federal EITC",
+      "legal_basis": [
+        {
+          "citation": "RSMo 143.177.3(2)",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=143.177",
+          "quote": "Any increase in the percentage that may be claimed as a tax credit shall take effect on January first of a calendar year and such percentage shall continue in effect until the next percentage increase occurs.",
+          "quote_sha256": "8821b2f6173ac9c478968afe20244d104f2ef992308df625163c2aff57e4f4a7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri Department of Revenue, Working Family Tax Credit questions and answers",
+          "role": "sets",
+          "url": "https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html",
+          "quote": "20% for tax year 2024 and forward",
+          "quote_sha256": "3978adb7e7da1271effc0f426163759f577bcdf924cb91e327a39d1e5cae9e34",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The percent reached its legal top of 20 in tax year 2024 and stays in effect."
+      },
+      "title": "Missouri Working Family Tax Credit: amount or percent",
+      "notes": "The law caps the percent at 20 and uses the federal credit as it stood on January 1, 2021. The credit is not refundable."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "20% of federal EITC"
     }
   ],
   "origin": [

@@ -1,0 +1,221 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ak",
+  "title": "Alaska TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes both Alaska tests: gross income at or under the 185 percent standard, then income after $90 for each worker at or under the need standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Alaska Division of Public Assistance",
+  "jurisdiction": "AK",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    },
+    {
+      "fact": "tanf_both_parents_able_to_work",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.gross-income-limit.ak"
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                9000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.standard-of-need.ak"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 AAC 45.470(a)(2)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.485&secStart=7.45.470",
+          "locator": "subsection (a)(2)",
+          "quote": "total nonexempt gross monthly income is equal to, or less than, the applicable 185 percent standard established in",
+          "quote_sha256": "f324cc680ecc20ab044f4d432ee82ee6912d634410c08a2aab4f9ca38e148f3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.470(c)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.485&secStart=7.45.470",
+          "locator": "subsection (c)",
+          "quote": "The department will determine an assistance unit to be income eligible if that assistance unit's countable income is equal to, or less than, the applicable need standard in",
+          "quote_sha256": "537d8655a7e243f5bf7cc284fb5205f5218f4e64d528a453907696df51c5a89c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.480(a)(1)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.480&secStart=7.45.480",
+          "locator": "subsection (a)(1)",
+          "quote": "the department will (1) deduct $90 from the total gross monthly earned income",
+          "quote_sha256": "bfac4998ad03fbe99c1caee9d588a9ca6a3a845ef99cb6a3b6c10969de7eeef4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.480(a)(1)(B)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.480&secStart=7.45.480",
+          "locator": "subsection (a)(1)(B)",
+          "quote": "of an individual if that individual has not received ATAP benefits in the state in any of the four months immediately preceding that individual's current eligibility for assistance under this chapter",
+          "quote_sha256": "9dbbe6e87108d3788fc1354e1dce64460377f0d809779fb4f295547f3902e08a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "Starts with the first year of standards held here; the test itself is older. A person who got ATAP in the last 4 months gets $150 and 33 percent of the rest off in place of $90. Child care costs up to $200 a child also come off."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One caretaker and two children earning $2,316.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 231600,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One caretaker and two children earning $2,316.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 231601,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Two parents who can both work, one of them working, and two children earning $2,316.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 4,
+        "tanf_monthly_gross_earned_income": 231600,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Two parents who can both work, one of them working, and two children earning $2,316.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 4,
+        "tanf_monthly_gross_earned_income": 231601,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/tanf/tanf-screen-income-under-limit-ak.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

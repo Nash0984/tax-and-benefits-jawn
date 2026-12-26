@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1982-09-08"
       },
       "status": "active",
       "logic": {
@@ -98,6 +98,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Pub. L. 97-253, section 170 (September 8, 1982), 96 Stat. 780",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-96/pdf/STATUTE-96-Pg763.pdf",
+          "locator": "Section 170",
+          "quote": "has gross income that is less than $150 per month; or ... is a destitute migrant or a seasonal farmworker household ... has liquid resources that do not exceed $100",
+          "quote_sha256": "7ba134f75fecbeae433dee7092908586b7872d00670952b6950a81d56ac1f584",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2020(e)(9), notes on Pub. L. 97-253",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2020.htm",
+          "locator": "Amendments, 1982; Effective Date of 1982 Amendment",
+          "quote": "Subsec. (e)(9). Pub. L. 97–253, §170, added par. (9). ... Amendments by sections 166 to 174, 189(b)(2), and 190(c)(1) of Pub. L. 97–253 effective Sept. 8, 1982",
+          "quote_sha256": "f61feec6a5686545efa10c9545ecfcc20f58bd843b48af60dc78af57c6673068",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.2(i)(1)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)",
@@ -113,10 +131,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The test passed a household that met either the income or the asset limit. The rule needs both, and the formula compared dollars with cents."
+        "reason": "The $150 income and $100 cash limits came in with the 1982 law, effective September 8, 1982, and have not changed."
       },
       "title": "Michigan expedited SNAP: gross income under $150 and liquid assets of $100 or less, or a destitute migrant or seasonal farmworker household with liquid assets of $100 or less",
-      "notes": "A household whose income and liquid assets together are less than its rent or mortgage and utilities also gets expedited service. This rule does not test that. Workbook source file: stateRules.ts."
+      "notes": "A household whose income and liquid assets together are less than its rent or mortgage and utilities also gets expedited service. This rule does not test that. Workbook source file: stateRules.ts. Federal law sets these amounts for every jurisdiction."
     }
   ],
   "tests": [
@@ -130,6 +148,17 @@
         "is_migrant_farmworker": false
       },
       "expect": true
+    },
+    {
+      "name": "$140 income and no assets, not marked for expedited service: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 14000,
+        "liquid_assets": 0,
+        "expedited_eligible": false,
+        "is_migrant_farmworker": false
+      },
+      "expect": false
     }
   ],
   "origin": [

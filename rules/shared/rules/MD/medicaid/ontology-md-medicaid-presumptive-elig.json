@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.md_medicaid_presumptive_elig"
   ],
-  "title": "Hospital-based presumptive eligibility allows qualified hospitals to grant temporary Medicaid coverage for all eligibility groups pending full application determination",
-  "statement": "Hospital-based presumptive eligibility allows qualified hospitals to grant temporary Medicaid coverage for all eligibility groups pending full application determination",
+  "title": "Hospital presumptive eligibility lets qualified Maryland hospitals grant temporary Medicaid coverage to pregnant women, children, parents, adults and former foster care youth pending a full application",
+  "statement": "Hospital presumptive eligibility lets qualified Maryland hospitals grant temporary Medicaid coverage to pregnant women, children, parents, adults and former foster care youth pending a full application",
   "program": "medicaid",
   "jurisdiction": "MD",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -72,6 +72,24 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS approval of Maryland SPA 14-0006-MM7, Hospital Presumptive Eligibility",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/MD/MD-14-0006-MM7.pdf",
+          "locator": "Approval letter",
+          "quote": "This SPA attests that the State of Maryland is providing Medicaid coverage for individuals determined presumptively eligible under 42 CFR 435.1110. ... The effective date for this amendment is January 1, 2014.",
+          "quote_sha256": "c403300310923aaa148a668edc2fb880cb4b27e7c8eb64cfe5cd73ad2a394bc5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.1110",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.1110",
+          "locator": "Paragraph (a)",
+          "quote": "The agency must provide Medicaid during a presumptive eligibility period to individuals who are determined by a qualified hospital",
+          "quote_sha256": "56c76b99e66b5251e4a944a676daece2738940176a58390dd943ff61b1b67f2c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "MD COMAR 10.09.24.06-1; 42 CFR 435.1110",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-435.1110",
@@ -80,16 +98,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the Maryland hospital presumptive eligibility amendment effective January 1, 2014. The title said all eligibility groups, but the state plan leaves out groups based on age 65, blindness and disability. The regulation is COMAR 10.09.91, not 10.09.24.06-1."
       },
-      "title": "Hospital-based presumptive eligibility allows qualified hospitals to grant temporary Medicaid coverage for all eligibility groups pending full application determination",
-      "notes": "Hospital-based presumptive eligibility allows qualified hospitals to grant temporary Medicaid coverage for all eligibility groups pending full application determination Decides: medicaid_md_presumptive_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Hospital presumptive eligibility lets qualified Maryland hospitals grant temporary Medicaid coverage to pregnant women, children, parents, adults and former foster care youth pending a full application",
+      "notes": "Hospital-based presumptive eligibility allows qualified hospitals to grant temporary Medicaid coverage for all eligibility groups pending full application determination Decides: medicaid_md_presumptive_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Covers pregnant women, children, parents and caretaker relatives, adults and former foster care youth. The Maryland regulation, COMAR 10.09.91, put it in practice from October 1, 2014."
     }
   ],
   "origin": [

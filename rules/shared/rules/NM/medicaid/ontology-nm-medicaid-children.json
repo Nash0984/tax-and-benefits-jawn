@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -160,8 +160,34 @@
       },
       "legal_basis": [
         {
-          "citation": "New Mexico HCA, MAD 222, Women, Children, & Family Medicaid Categories (revised 4/1/2026)",
+          "citation": "CMS approval of New Mexico SPA NM-13-0022-MM1 and state plan page S30",
           "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/NM/NM-13-0022-MM2.pdf",
+          "locator": "Approval letter; page S30",
+          "quote": "Transmittal Number 13-22 is approved with an effective date of January 1, 2014, as requested. ... Enter the amount of the maximum income standard: 240 % FPL ... Enter the amount of the maximum income standard: 190 % FPL",
+          "quote_sha256": "ec4e9fd4a6a524f66d4c854a472d7664c6643ed504f0c02f62a435a0468dc96c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: New Mexico",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... New Mexico 300% 300% 240% N/A 250% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "7bfd80cacbed4685802cedf8e9179f80658a7e686c1e2f01f65a29ff445d1cc0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "8.295.400 NMAC",
+          "role": "explains",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/FileLinks/c0a3107f2ddd426e88c112b4e1a97176/8.295.400_Recipient_Requirements.pdf",
+          "quote": "(1) if the child in the assistance unit is under the age of six and the assistance unit and budget group’s countable income is between 240 and 300 percent of FPL",
+          "quote_sha256": "d9775d04a3ad565d6ec8845a16a1c90ade45c24dcad2c274e1887282555f5e5c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Mexico HCA, MAD 222, Women, Children, & Family Medicaid Categories (revised 4/1/2026)",
+          "role": "explains",
           "url": "https://www.hca.nm.gov/sites/default/files/wp/MAD-222-Final-2026.pdf",
           "locator": "Categories 420, 421 - Children's Health Insurance Program (CHIP)",
           "quote": "No other health insurance ... Income must be under the following FPL: ... 420 Children 0 – 5, 240% - 300% ... 421 Children 6 – 18, 190% - 240%",
@@ -185,10 +211,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule tested 240 percent for every child. Children aged 0 to 5 are covered up to 300 percent, and the higher limits (240 to 300 and 190 to 240 percent) need the child to have no other insurance."
+        "reason": "The approved state plan gives 240 and 190 percent, and the CMS table gives 300 and 240 percent, all effective January 1, 2014. Only the start date changes."
       },
       "title": "New Mexico Medicaid covers uninsured children under 19 with family income up to 240% FPL, and uninsured children 0-5 up to 300% FPL; children with other insurance qualify up to 190% (ages 6-18) or 240% (ages 0-5)",
-      "notes": "The percents do not include the 5-point disregard; New Mexico applies it to categories 402 and 403 only when the child has other insurance. Workbook source file: stateRules.ts."
+      "notes": "The percents do not include the 5-point disregard; New Mexico applies it to categories 402 and 403 only when the child has other insurance. Workbook source file: stateRules.ts. Children with other insurance stop at 240 percent under age 6 and 190 percent from age 6. Uninsured children stop at 300 percent under age 6 and 240 percent from age 6. The percents do not include the 5 point disregard."
     }
   ],
   "tests": [

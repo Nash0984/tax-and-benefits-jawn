@@ -1,0 +1,206 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.vt",
+  "title": "Vermont Reach Up (TANF) screening income test",
+  "statement": "True when an applicant's monthly income passes Vermont's test: gross earnings less $350 and 25 percent of the rest for each worker, plus unearned income, under the maximum benefit for the family, its housing cost and its county. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Vermont Department for Children and Families, Economic Services Division",
+  "jurisdiction": "VT",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "shelter_costs",
+      "unit": "cents"
+    },
+    {
+      "fact": "vermont_chittenden_county",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-08-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    75,
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                35000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "ref": "tanf.payment-standard.vt"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Vermont Reach Up Eligibility Rules, Rule 2252.3 (08/01/2024, 23-28)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules/2200-Reach-Up.pdf",
+          "locator": "2252.3(a)",
+          "quote": "a. The Department shall disregard the first $350.00 per month of the total unsubsidized or subsidized earned income of each eligible Reach Up household member plus 25 percent of the balance remaining.",
+          "quote_sha256": "2dcd5e5f17224b35951d726fac80f5672b835784c2bc47a4e431305f88498aee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "Calculating Benefit Amount",
+          "quote": "2. If the net income is more than the maximum benefit, the household is not eligible for Reach Up. Deny or close the benefit.",
+          "quote_sha256": "8a765268ac0bf6787f8089fc3cb3dd3e388b7d47333d579e2f313909c78006d2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Policies%20Procedures%20Guidance/ESD-Procedure-P2230A.pdf",
+          "locator": "Calculating Benefit Amount",
+          "quote": "3. If the net income is less than the maximum benefit, drop the cents. The household is eligible for this monthly benefit.",
+          "quote_sha256": "2ebbe04bd2c8b17a674c8942ccd2dd3199ebd50d9f19a539130c546e4f285d03",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "Written so that income must be under the maximum benefit; the procedure does not say what happens when they are equal, where the benefit would be zero. No child care deduction is needed: the program pays for care another way."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people outside Chittenden County paying $900 for housing earning $1,491.33 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 149133,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 90000,
+        "vermont_chittenden_county": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people outside Chittenden County paying $900 for housing earning $1,491.34 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 149134,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 90000,
+        "vermont_chittenden_county": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people who pay nothing for housing earning $1,167.33 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 116733,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 0,
+        "vermont_chittenden_county": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people who pay nothing for housing earning $1,167.34 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 116734,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 0,
+        "vermont_chittenden_county": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/tanf/tanf-screen-income-under-limit-vt.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

@@ -15,30 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 196,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "citation": "Missouri DSS, MO HealthNet manual 1850.010.00",
           "role": "sets",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1850-000-00/1850-010-00/",
+          "quote": "Effective January 1, 2014, the Patient Protection and Affordable Care Act (PPACA) of 2010 requires Family MO HealthNet programs to use Modified Adjusted Gross Income (MAGI) methodology. To reflect the PPACA requirement to remove income disregards from all Family MO HealthNet programs, the Federal Poverty Level (FPL) increased for MPW from 185% to 196%.",
+          "quote_sha256": "acae6e75efc40e251bb4fa55045465018ab65c068a400d10496b4a5a0ae46420",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(IV); 42 CFR 435.116",
+          "role": "explains",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
           "quote": "Missouri | 196% | 150% | 150% | 300% | 196% | 300% | 15%($) | 133%",
-          "quote_sha256": "2d183f5fd4bdf1326284443c265dd4b5abc9f940238a3decaab769d7a855000d"
+          "quote_sha256": "2d183f5fd4bdf1326284443c265dd4b5abc9f940238a3decaab769d7a855000d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Missouri manual says the limit went from 185 to 196 percent with the change of January 1, 2014. The CMS table for that date shows 205 percent because it rests on information from September 2013."
       },
       "title": "MEDICAID medicaid.pregnant_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Missouri. Status in the source: approved."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Missouri. Status in the source: approved. The percent does not include the 5 point disregard (201 percent with it)."
     }
   ],
   "origin": [

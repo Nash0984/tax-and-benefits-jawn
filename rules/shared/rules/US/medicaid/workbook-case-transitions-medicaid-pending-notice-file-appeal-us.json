@@ -16,30 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-03-23"
       },
       "status": "active",
       "value": "pending_notice -> FILE_APPEAL -> appeal",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 94 (no citation in the source row)",
+          "citation": "42 CFR 431.220(a)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/section-431.220",
-          "quote": "The State agency must grant an opportunity for a hearing to the following: (1) Any individual who requests it because he or she believes the agency has taken an action erroneously, denied his or her claim for eligibility or for covered benefits or services...",
-          "quote_sha256": "fc3c5fd448e803c8c06d387c056dcc71e2dd05fe5da64fae4babf66132f63010"
+          "url": "https://www.ecfr.gov/current/title-42/section-431.220",
+          "locator": "431.220(a)",
+          "quote": "The State agency must grant an opportunity for a hearing to the following:",
+          "quote_sha256": "198cf04ef9870342e3dfbf051efe961990c92891ae11c1e639d74033983c588e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 431.220(a), as published at 44 FR 17932",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-03-23/pdf/FR-1979-03-23.pdf",
+          "locator": "431.220(a)",
+          "quote": "The agency must grant an opportunity for a hearing to:",
+          "quote_sha256": "b52b2b6bfaf128645c50599c3a16d3ac900b99650c4b449d005cdaae5fa42f91",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "44 FR 17926, March 23, 1979, Medicaid rules moved into 42 CFR",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-03-23/pdf/FR-1979-03-23.pdf",
+          "locator": "SUMMARY and EFFECTIVE",
+          "quote": "These regulations redesignate and clarify, without substantive change, policies contained in 45 CFR Parts 205, 206, and 208 as they apply to the Medicaid program ... EFFECTIVE: March 23, 1979.",
+          "quote_sha256": "d944a8d528026946a35b2450c4251e771cfa4917fdd09d1c985c30e8c41c3601",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Medicaid rule was published March 23, 1979 and effective that day. It moved an older rule from 45 CFR into 42 CFR without substantive change, so the rule itself is older. The eCFR source note prints the publication date as March 29, 1979, but the page is in the March 23 issue."
       },
       "title": "Case moves from pending_notice to appeal on FILE_APPEAL",
-      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. In effect by March 23, 1979; the true start is not shown and may be earlier. The step names are the app's own. The law behind the step is the right to a hearing."
     }
   ],
   "origin": [

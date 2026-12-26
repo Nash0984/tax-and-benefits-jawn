@@ -68,6 +68,58 @@
       },
       "title": "NYC nyc_eitc_ramp_slope_ppm (default)",
       "notes": "Unit in the source: ppm. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.tax.ny.gov/forms/current-forms/it/it215i.htm."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 0.002,
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 1310(f)(1)(B), which N.Y.C. Admin. Code 11-1706(d) follows (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/1310",
+          "quote": "(B) thirty percent reduced by the product of two-tenths of a percentage point (0.002) and the amount of the taxpayer's adjusted gross income for such taxable year in excess of $4,999, where such taxpayer's adjusted gross income for such taxable year is equal to or greater than $5,000 and less than $7,500;",
+          "quote_sha256": "5abe1462d99ccc4a70a756f91617413b4560fa9217412585365385ed4b49c5ed",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 1310(f)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/1310",
+          "quote": "for taxable years beginning after two thousand twenty-one, a credit against the city personal income tax equal to a percentage, determined pursuant to subparagraphs (A) through (I) of this paragraph, of the earned income credit allowed under section thirty-two of the internal revenue code for the same taxable year.",
+          "quote_sha256": "2c8dbc01cf64480372b03bfd314b7aea244a5daacb77a18cf9636a5ecba12b56",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York State Department of Taxation and Finance, 2026 Form IT-215-I, NYC EIC rate worksheet, line 4",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/forms/current-forms/it/it215i.htm",
+          "quote": "Multiply line 3 by 0.00002 (round the result to four decimal places).",
+          "quote_sha256": "d1ff74310b81833a7f7b6a061a6b36d65598751e9857544523090522547d2bbe",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this figure with no end year, so it holds for tax year 2027."
+      },
+      "title": "NYC nyc_eitc_ramp_slope_ppm (default)",
+      "notes": "The form takes 0.00002 (0.002 percent) for each dollar over the band start, so the rate falls 5 points across $2,500. The law starts these percents with tax year 2022 and sets no end year or inflation change."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 0.002
     }
   ],
   "origin": [

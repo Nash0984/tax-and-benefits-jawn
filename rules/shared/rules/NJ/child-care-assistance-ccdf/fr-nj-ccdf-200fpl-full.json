@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-07-24"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,33 @@
       },
       "legal_basis": [
         {
-          "citation": "N.J.A.C. 10:15-1.2; NJ DHS Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "citation": "N.J.A.C. 10:15, chapter notes and admission priority rule",
           "role": "sets",
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_15%20CHILD%20CARE%20SERVICES.PDF",
+          "quote": "Effective: July 24, 2023. ... For initial program entry, the maximum annual gross income of the family shall not exceed 200 percent of the Federal Poverty Level",
+          "quote_sha256": "e9dd114b495fac1e016b9519a6c50d8ab8ea03ba883908aaa690b83941df30e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.A.C. 10:15-1.2; NJ DHS Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "explains",
           "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf",
           "quote": "The data in Table 1 is based on FY 2025-2027 State CCDF Plans submitted to the Office of Child Care in 2024. ... Table 1. Initial Income eligibility limit in dollars and as percentage of State Median Income (SMI) ... New Jersey | 42% | $4,303 | 40% | $5,200 |",
-          "quote_sha256": "3d4850324e3c0cb724ce3060d910b58c85196c9f986ec1af25b3679114f3aa1e"
+          "quote_sha256": "3d4850324e3c0cb724ce3060d910b58c85196c9f986ec1af25b3679114f3aa1e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (workbook.ccdf-config.income-limit-pct.nj). Only the start date changes."
       },
       "title": "NJ CCDF Income Test - 200% FPL (N.J.A.C. 10:15-1.2; NJ DHS CCDF State Plan FY2024-2025)",
-      "notes": "New Jersey Child Care Assistance (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. Source-verified against N.J.A.C. 10:15-1.2 and the NJ DHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). The 200% FPL limit is subject to the 85% SMI federal ceiling (45 CFR 98.20), which is enforced at runtime by calculateCCDFEligibility. NJ DHS administers through county boards of social services. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_nj_ccdf_200fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "New Jersey Child Care Assistance (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. Source-verified against N.J.A.C. 10:15-1.2 and the NJ DHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). The 200% FPL limit is subject to the 85% SMI federal ceiling (45 CFR 98.20), which is enforced at runtime by calculateCCDFEligibility. NJ DHS administers through county boards of social services. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_nj_ccdf_200fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by July 24, 2023; the true start is not shown and may be earlier. Families may stay in until income passes 250 percent."
     }
   ],
   "origin": [

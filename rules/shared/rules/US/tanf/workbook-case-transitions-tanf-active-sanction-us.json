@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "value": "active -> SANCTION -> sanctioned",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 47 (no citation in the source row)",
+          "citation": "42 U.S.C. 607(e)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-45/section-261.14",
-          "quote": "If an individual refuses to engage in work required under section 407 of the Act, the State must reduce or terminate the amount of assistance payable to the family, subject to any good cause or other exceptions the State may establish.",
-          "quote_sha256": "287f3b4f781365a0b3503eefb7eae5e7a7baae640d795326b4e0d43e3073e5d1"
+          "url": "https://www.law.cornell.edu/uscode/text/42/607",
+          "locator": "607(e)(1)",
+          "quote": "refuses to engage in work required in accordance with this section, the State shall— (A) reduce the amount of assistance otherwise payable to the family pro rata (or more, at the option of the State ) with respect to any period during a month in which the individual so refuses; or (B) terminate such assistance",
+          "quote_sha256": "b88cbce2a52311c5e4676d4f07a0c10e5364d79f87800ba63a1370e64acada93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 601 note, Pub. L. 104-193, section 116(a)(1)",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/601",
+          "locator": "Effective Date",
+          "quote": "this title and the amendments made by this title shall take effect on July 1, 1997 .",
+          "quote_sha256": "ad8450324e28dbb97cda07deee8af8607e5d4e671a31ca6e4975113de8e28b26",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1996 welfare law set this and took effect July 1, 1997. The stored source, 45 CFR 261.14, only repeated the statute and was removed effective September 29, 2026, so the statute is cited here."
       },
       "title": "Case moves from active to sanctioned on SANCTION",
-      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. Good cause and other exceptions apply. A jurisdiction could start TANF earlier than July 1, 1997. The step names are the app's own."
     }
   ],
   "origin": [

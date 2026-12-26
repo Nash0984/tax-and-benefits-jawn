@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1974-01-01"
       },
       "status": "active",
       "logic": {
@@ -44,24 +44,86 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 1381, effective date note (Pub. L. 92-603 sec. 301)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVI-sec1381.htm",
+          "quote": "Pub. L. 92–603, title III, §301, Oct. 30, 1972, 86 Stat. 1465, provided that this section is effective Jan. 1, 1974.",
+          "quote_sha256": "65abcdc649602f36fe640d0fb8a1b2b93a7a24623fbfb9c36cb98ac299ccfc86",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1100",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1100",
+          "quote": "Generally, the more income you have the less your benefit will be. If you have too much income, you are not eligible for a benefit.",
+          "quote_sha256": "44d79c78b48adf40dd69d9926755c283a4402473828b3caa1aa96df44be5445f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVI-partA-sec1382.htm",
+          "quote": "other than income excluded pursuant to section 1382a(b) of this title, is at a rate of not more than",
+          "quote_sha256": "aee02389d8a0ceb74977b1df88be5a6b7b0d9610bfeeefb5f71a91b413a3d94a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "20 CFR 416.1100; 42 U.S.C. Sec. 1382(a)(1)(A)",
           "role": "sets",
           "url": "https://www.ssa.gov/OACT/ssir/SSI25/ssi2025.pdf",
           "quote": "If an individual's income or resources go above the limit, the person may not qualify for SSI assistance. The countable income limits for individuals and couples are equal to their respective Federal benefit rates (FBR) and generally increase annually according to changes in the cost of living.",
           "quote_sha256": "7da51235a57a7f92044bf6b3aea557a2a56787050616d012c9dfcd6b0abdfea3"
+        },
+        {
+          "citation": "20 CFR 416.1323(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "locator": "(a)",
+          "quote": "equals or exceeds the amount of benefits otherwise payable for such month",
+          "quote_sha256": "71fae3e53137f8e696ebd4f86e8c348830d6d0c734f03b5b12fb7a6075a83b6c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1323(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "locator": "(b)",
+          "quote": "with the first month in which a recipient's monthly countable income becomes less than the applicable Federal benefit rate",
+          "quote_sha256": "d9db0d1472bb3881ca1b11633b885b0adf0d7e98c90117c5e779b570ed0bd795",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Settled what happens at exactly the rate, from 20 CFR 416.1323. The test already said \"less than\"."
       },
       "title": "SSI Countable Income Test - Federal Benefit Rate",
-      "notes": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple - FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR Sec. 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100-416.1124 governs income counting. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple - FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR Sec. 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100-416.1124 governs income counting. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). A person whose countable income exactly equals the rate gets no payment: the statute says \"not more than\" the rate, but the benefit is then zero, and 20 CFR 416.1323 stops payments when countable income equals or exceeds it and restarts them when it is less."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income exactly at the rate: no payment",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_monthly_income": 99400,
+        "federal_benefit_rate": 99400
+      },
+      "expect": false
+    },
+    {
+      "name": "One dollar under the rate: a payment is due",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_monthly_income": 99300,
+        "federal_benefit_rate": 99400
+      },
+      "expect": true
     }
   ],
   "origin": [

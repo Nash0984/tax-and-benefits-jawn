@@ -69,6 +69,44 @@
       },
       "title": "US vita_schedule_c_expense_cap (default)",
       "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://apps.irs.gov/app/vita/content/09s/09_99_005.jsp?level=."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 5000000,
+      "legal_basis": [
+        {
+          "citation": "IRS Publication 4012 (Rev. 10-2026), Schedule C",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p4012.pdf",
+          "locator": "Tab D, Schedule C Menu",
+          "quote": "Businesses with inventory, employees, contract labor, depreciation, individual asset purchases exceeding $2,500, business use of the home, expenses over $50,000 or a net loss are Out of Scope.",
+          "quote_sha256": "c3f9f6840a8f18f0e066bac31a7f43ce394770bc9d630f17330ccba8c83c3ef4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The IRS guide volunteers use in 2027, for tax year 2026 returns, keeps the $50,000 limit."
+      },
+      "title": "US vita_schedule_c_expense_cap (default)",
+      "notes": "Covers returns prepared at VITA and TCE sites in calendar year 2027. The guide for tax year 2027 returns comes out in the fall of 2027, so check it then."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 5000000
     }
   ],
   "origin": [

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -74,11 +74,20 @@
         },
         {
           "citation": "Nevada Eligibility and Payments Manual C-140, TANF Need Standards Chart",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/eligibility/eligibility--payments/chapter-c_140.pdf",
           "locator": "140.1",
           "quote": "3 $2,960 $1,708 $386 $6,261 $538",
           "quote_sha256": "ebee02a834629d0b4e17a4086586dc29ed28542b3f02f6ed7ffdd0eec90f7e47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Nevada Gross income 130% of the 2019 Federal Poverty Guidelines",
+          "quote_sha256": "e0a05c1aa462a4e93f8b48900d5770cbcf76c1299b6e1b9646f10176f24d25b4",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -89,10 +98,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored 37 percent is not a Nevada test. Nevada compares an applicant household's gross income with 130 percent of the federal poverty level ($2,960 a month for three)."
+        "reason": "HHS shows the 130 percent test on July 1, 2019."
       },
       "title": "Nevada TANF - Gross Income Test for Applicants (130% FPL; DSS Eligibility and Payments Manual A-650.2)",
-      "notes": "Applies to applicant households in the application month, not to families already receiving. Non-needy caretaker (NNCT) cases use 275 percent. Workbook source file: nv.rules.ts."
+      "notes": "Applies to applicant households in the application month, not to families already receiving. Non-needy caretaker (NNCT) cases use 275 percent. Workbook source file: nv.rules.ts. In effect by July 1, 2019; the true start is not shown and may be earlier. It was 185 percent of the need standard in July 2006, and the 2010 table already lists 130 percent."
     }
   ],
   "tests": [

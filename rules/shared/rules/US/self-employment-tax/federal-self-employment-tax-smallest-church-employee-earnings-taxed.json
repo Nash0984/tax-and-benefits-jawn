@@ -1,0 +1,48 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.smallest-church-employee-earnings-taxed",
+  "title": "Self-employment tax: smallest church employee earnings taxed",
+  "statement": "For church employee income the floor is $100 for the year, not $400.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": 10000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1402(j)(2)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "In applying paragraph (2) of subsection (b) to church employee income, “$100” shall be substituted for “$400”.",
+          "quote_sha256": "2060fec03d0241788494920f2b38e84895136e475f3c487359a57957e23675f2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax: smallest church employee earnings taxed"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-smallest-church-employee-earnings-taxed.json"
+    }
+  ]
+}

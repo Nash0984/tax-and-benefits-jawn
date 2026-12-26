@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -90,6 +90,42 @@
       },
       "legal_basis": [
         {
+          "citation": "Washington HCA, Apple Health income and resource standards, January 2014",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards-20140101.pdf",
+          "locator": "Table headed January 1, 2014 Changes",
+          "quote": "312% FPL CHIP T2 (N13/N33) $30 mo/premium",
+          "quote_sha256": "546eb6293a528e0bf300c2f9cb1a64938a40e42c6bcdec3ab9e4ff370a56abde",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington Senate Bill Report, SB 6304 (2018)",
+          "role": "explains",
+          "url": "https://lawfilesext.leg.wa.gov/biennium/2017-18/Htm/Bill%20Reports/Senate/6304%20SBA%20HLTC%2018.htm",
+          "locator": "Background",
+          "quote": "the Health Care Authority began implementing the MAGI methodology for the state's Program which expanded the maximum income eligibility for children to 312 percent of the federal poverty level (FPL)",
+          "quote_sha256": "202bcf051b406ed927fdc373644e128586f31c537be3882fcbcbef794a6d7e1e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 457.315(a)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.315",
+          "locator": "Paragraph (a)",
+          "quote": "Effective January 1, 2014, the State must apply the financial methodologies set forth in paragraphs (b) through (i) of § 435.603 of this chapter in determining the financial eligibility of all individuals for CHIP.",
+          "quote_sha256": "f52e653868279d5b5c9f25151398f8953f9fdbc6040477c32e96015682c4af75",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Washington",
+          "quote": "Washington 210 – 210 – 210 – 312 210 210",
+          "quote_sha256": "0a01d9227d4c3612562990150c8e8d3df6da65c9f37acf2902268392da11e5c4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "RCW 74.09.470; 42 U.S.C. Sec. 1396a(a)(10)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -98,16 +134,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Washington agency chart for January 1, 2014 shows CHIP to 312 percent. An early CMS table shows 300 percent because it used information from September 2013; the CMS table for April 1, 2014 shows 312."
       },
       "title": "Washington Apple Health covers children under 19 at up to 312% of the Federal Poverty Level.",
-      "notes": "Washington Apple Health covers children under 19 at up to 312% of the Federal Poverty Level. Decides: medicaid_wa_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Washington Apple Health covers children under 19 at up to 312% of the Federal Poverty Level. Decides: medicaid_wa_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Limit for children under 19, with a premium above 210 percent. The percent does not include the 5 point disregard (317 percent with it)."
     }
   ],
   "origin": [

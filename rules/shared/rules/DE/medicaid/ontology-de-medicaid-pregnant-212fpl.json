@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -67,6 +67,33 @@
       },
       "legal_basis": [
         {
+          "citation": "Delaware Medicaid State Plan, page S28, Pregnant Women (TN 13-0005)",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/11/2026/06/MAGI-Eligibility-and-Benefits-State-Plan-Amendments.pdf",
+          "locator": "Page S28",
+          "quote": "The amount of the maximum income standard is: 212 % FPL ... TN No. 13-0005 MM Approval Date: 12/06/2013 Effective Date: 01/01/2014",
+          "quote_sha256": "4d656664b870ae004ad52dbdd9f4b80532153f819ed18280281110989636fcdf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards, based on decisions as of April 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140801000000/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Delaware",
+          "quote": "based on state decisions as of April 1, 2014 ... Delaware 212% 142% 133% 212% (1-18) 212% N/A 133% 133% Y",
+          "quote_sha256": "f6c108f54dbb5925829b65194bcde47c5e99ddcf58d2b0198ae8838e1a6e06f7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Delaware",
+          "quote": "Delaware 212 194–212 142 – 133 110–133 212 ⁶ – 212",
+          "quote_sha256": "505c8042cd6da55d6002a1b5254235410e161accaed3225a83393d9b994cd61c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "16 Del. Admin. Code Sec. 14000; 42 U.S.C. Sec. 1396a(a)(10)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -75,16 +102,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The approved Delaware state plan page gives 212 percent effective January 1, 2014. The first CMS table shows 209 percent because it used information from September 2013; its April 1, 2014 table shows 212."
       },
       "title": "Delaware Medicaid covers pregnant women at up to 212% of the Federal Poverty Level.",
-      "notes": "Delaware Medicaid covers pregnant women at up to 212% of the Federal Poverty Level. Decides: medicaid_de_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Delaware Medicaid covers pregnant women at up to 212% of the Federal Poverty Level. Decides: medicaid_de_pregnant_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The percent does not include the 5 point disregard (217 percent with it)."
     }
   ],
   "origin": [

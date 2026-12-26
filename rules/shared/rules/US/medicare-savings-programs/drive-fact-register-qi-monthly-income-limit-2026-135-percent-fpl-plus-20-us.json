@@ -15,31 +15,57 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "status": "active",
       "value": "Individual $1,816; couple $2,455 (48 states and DC); Alaska $2,265 and $3,064; Hawaii $2,086 and $2,821",
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396d(p)(3)",
+          "citation": "42 U.S.C. 1396a(a)(10)(E)(iv)",
           "role": "sets",
           "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
           "quote": "All States except Alaska and Hawaii | $1,816.00 | $2,455.00 ... Alaska | $2,265.00 | $3,064.00 ... Hawaii | $2,086.00 | $2,821.00",
           "quote_sha256": "785eb68c696de9b881741daa26fe14b3b250f6f56bdf133d7bc144e33361978c"
+        },
+        {
+          "citation": "42 U.S.C. 1396a(a)(10)(E)(iv)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t42/s1396a",
+          "locator": "1396a(a)(10)(E)(iv)",
+          "quote": "is at least 120 percent, but less than 135 percent, of the official poverty line (referred to in such section) for a family of the size involved",
+          "quote_sha256": "4b1094cd2040ad5d9b477c7a12fce1369212e5d302bedb0c593b24ceabfe84d1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1396d(p)(2)(D)(ii)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t42/s1396d",
+          "locator": "1396d(p)(2)(D)(ii)",
+          "quote": "the term “transition month” means each month in a year through the month following the month in which the annual revision of the official poverty line, referred to in subparagraph (A), is published.",
+          "quote_sha256": "0c92f4da25e3e193e8ecbab60fdb85f4e11077edb87af60b4a69e206fdf330eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMCS Informational Bulletin, 2027 SSI and Spousal Impoverishment Standards (November 24, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Footnote 4",
+          "quote": "Early in the calendar year following the publication of the new federal poverty levels, CMS publishes an annual informational bulletin which includes the Dual Eligible Standards chart for each calendar year.",
+          "quote_sha256": "0692c9027cfb418c4797ab5bd43628a60c0becbb3cfcee8aa5f7af0b74920ad6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is a percent of the official poverty line, so the 2026 limit stays in use until the 2027 poverty line is published, usually in the middle of January. The citation now names the paragraph that sets this limit."
       },
       "title": "QI monthly income limit, 2026 (135 percent FPL plus $20)",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+      "notes": "When the 2027 limits are published, end this version the day before they take effect and add the new figure. Until the month after the new poverty line comes out, the yearly Social Security increase is not counted as income (42 U.S.C. 1396d(p)(2)(D)). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
     }
   ],
   "origin": [

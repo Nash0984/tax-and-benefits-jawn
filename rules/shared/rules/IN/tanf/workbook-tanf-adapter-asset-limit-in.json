@@ -15,30 +15,31 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-07-01"
       },
       "status": "active",
       "value": 100000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 6, column assetLimit (no citation in the source row)",
+          "citation": "Indiana SNAP and TANF Policy Manual 3005.10.00",
           "role": "sets",
           "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
           "quote": "3005.10.00 RESOURCE LIMITS (C) As of 7/1/2022: The resource limit is $1000 for applicants. For recipients, the resource limit is $10,000.",
-          "quote_sha256": "79876a9bf53c27d667dc4e230567622589a25148670d7f36975ae04eb849a2fd"
+          "quote_sha256": "79876a9bf53c27d667dc4e230567622589a25148670d7f36975ae04eb849a2fd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The manual gives July 1, 2022 as the date of the present pair of limits, $1,000 at application and $10,000 for recipients. The $1,000 applicant figure also appears in earlier HHS tables."
       },
       "title": "IN TANF: assetLimit",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. This is the limit at application; a family already receiving assistance may hold $10,000."
     }
   ],
   "origin": [

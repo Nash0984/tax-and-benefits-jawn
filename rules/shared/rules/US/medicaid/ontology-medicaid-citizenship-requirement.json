@@ -15,7 +15,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "medicaid_citizenship_eligible",
+      "fact": "us_citizen",
       "unit": "bool"
     },
     {
@@ -23,18 +23,23 @@
       "unit": "bool"
     },
     {
+      "fact": "lawful_permanent_resident",
+      "unit": "bool"
+    },
+    {
       "fact": "qualified_alien_years",
       "unit": "count"
     },
     {
-      "fact": "us_citizen",
+      "fact": "medicaid_citizenship_eligible",
       "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-22",
+        "to": "2026-09-30"
       },
       "status": "active",
       "logic": {
@@ -79,24 +84,164 @@
       },
       "legal_basis": [
         {
-          "citation": "42 CFR 435.406",
+          "citation": "8 U.S.C. 1613(a)",
           "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+          "locator": "Subsection (a)",
+          "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+          "quote_sha256": "6d5bb397df9966ad15b9904b568b12136463b9c412d715ad839c28e643f213e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.406(a)",
+          "role": "explains",
           "url": "https://www.ecfr.gov/current/title-42/section-435.406",
-          "quote": "The agency must provide payment for the services described in Sec. 440.255(c) of this chapter to residents of the State who ... are qualified noncitizens subject to the 5-year bar or who are non-qualified noncitizens ...",
-          "quote_sha256": "da3d610bfe311d3676655e8c0a42a8e2664ea1707179749f5f77b829cd6dac41"
+          "locator": "Paragraph (a)",
+          "quote": "The agency must provide Medicaid to otherwise eligible individuals who are— (1) Citizens and nationals of the United States",
+          "quote_sha256": "6fdfac32b8aa16a677a9280b2961c5d1c7dec0b961c72ada8c4ede7fcf55bafa",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The five year rule dates from August 22, 1996. From October 1, 2026 federal law no longer pays for every qualified status after five years, only for green card holders, Cuban and Haitian entrants and Compact migrants, so the old test is too wide."
       },
       "title": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens",
-      "notes": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens Decides: medicaid_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: baseRules.ts. Refugees, asylees, veterans and some others had no five year wait; the record immigration.mcd.status-answer gives the answer for each status."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "us_citizen"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "qualified_alien"
+                        },
+                        {
+                          "fact": "lawful_permanent_resident"
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "qualified_alien_years"
+                            },
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_citizenship_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Pub. L. 119-21, sec. 71109(a)",
+          "role": "sets",
+          "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf",
+          "locator": "Section 71109",
+          "quote": "beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is ... an alien lawfully admitted for permanent residence",
+          "quote_sha256": "65718ca744708e0520b56fd8ab7b385514cdb822e243e79234b7b5deee7a1b44",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, State Health Official letter 26-001 (April 8, 2026)",
+          "role": "explains",
+          "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/AID/sho26001.pdf",
+          "quote": "states must continue to apply the five-year waiting period to LPRs in accordance with 8 U.S.C. § 1613(a), unless an exception provided in 8 U.S.C. §§ 1613(b) or (d)(1) applies",
+          "quote_sha256": "34e30cb57fbae0cee817d1f6e2f03d0c27dc5f86a932e53ae8c727d2ba96b298",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The five year rule dates from August 22, 1996. From October 1, 2026 federal law no longer pays for every qualified status after five years, only for green card holders, Cuban and Haitian entrants and Compact migrants, so the old test is too wide."
+      },
+      "title": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens",
+      "notes": "Workbook source file: baseRules.ts. Citizens, and green card holders after five years. Cuban and Haitian entrants and Compact of Free Association migrants are also covered with no wait; the record immigration.mcd.status-answer gives the answer for each status."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A green card holder with 5 years meets the test, so a denial breaks the rule",
+      "on": "2026-11-01",
+      "facts": {
+        "us_citizen": false,
+        "qualified_alien": true,
+        "medicaid_citizenship_eligible": false,
+        "lawful_permanent_resident": true,
+        "qualified_alien_years": 5
+      },
+      "expect": false
+    },
+    {
+      "name": "A green card holder with 4 years is not required to be covered",
+      "on": "2026-11-01",
+      "facts": {
+        "us_citizen": false,
+        "qualified_alien": true,
+        "medicaid_citizenship_eligible": false,
+        "lawful_permanent_resident": true,
+        "qualified_alien_years": 4
+      },
+      "expect": true
+    },
+    {
+      "name": "Another qualified status with 5 years no longer meets the test from October 2026",
+      "on": "2026-11-01",
+      "facts": {
+        "us_citizen": false,
+        "qualified_alien": true,
+        "medicaid_citizenship_eligible": false,
+        "lawful_permanent_resident": false,
+        "qualified_alien_years": 5
+      },
+      "expect": true
+    },
+    {
+      "name": "The same status met the test before October 2026",
+      "on": "2026-09-01",
+      "facts": {
+        "us_citizen": false,
+        "qualified_alien": true,
+        "medicaid_citizenship_eligible": false,
+        "lawful_permanent_resident": false,
+        "qualified_alien_years": 5
+      },
+      "expect": false
     }
   ],
   "origin": [

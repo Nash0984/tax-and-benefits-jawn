@@ -15,7 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-07-01"
       },
       "status": "active",
       "value": 66.67,
@@ -28,6 +28,24 @@
           "quote": "When determining the eligibility of on-going recipients and the level of benefits to which a family is eligible to receive, a $160 work expense deduction is applied and then an additional two thirds of remaining earned income is deducted to compute countable earned income.",
           "quote_sha256": "cb950da1feba90d85d957dd9a54acdb77d48294f6b4d6b427e28b7aed8c6d656",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table L4",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table L4",
+          "quote": "D.C. $90 in all months, plus $30 in first 12 ... **$160 and 66.7% of remainder in**",
+          "quote_sha256": "46506853883ba581a9897a6f0ff4bedb7339a399bff94fd3767e9bc86e4d1172",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table II.A.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table II.A.1",
+          "quote": "D.C. $160 and 66.7% of remainder",
+          "quote_sha256": "4ca8b789d58be70e8b70ca70ed68e8856b13bc0b7feed325d3581b7c83d8e6bc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -37,10 +55,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The disregard is two-thirds of the earnings left after $160. The stored 50 percent was a placeholder."
+        "reason": "HHS shows $160 and two thirds of the rest from its 2004 column on."
       },
       "title": "TANF tanf_eid_gross_earned_pct",
-      "notes": "Two-thirds of the earnings left after the first $160, rounded to two decimals. Use ontology.dc-tanf-earned-income-disregard where the exact fraction matters. Applicants get only the $160 in the first eligibility test."
+      "notes": "Two-thirds of the earnings left after the first $160, rounded to two decimals. Use ontology.dc-tanf-earned-income-disregard where the exact fraction matters. Applicants get only the $160 in the first eligibility test. In effect by July 1, 2004; the true start is not shown and may be earlier. The HHS table lists 1996, 2004, 2011 and 2019 and shows this disregard in each year from 2004."
     }
   ],
   "origin": [

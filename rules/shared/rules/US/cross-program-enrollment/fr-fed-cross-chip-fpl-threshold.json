@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-10-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 1397jj(c)(4)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1397jj",
+          "locator": "1397jj(c)(4)",
+          "quote": "means a child whose family income is at or below 200 percent of the poverty line for a family of the size involved.",
+          "quote_sha256": "4cf2726bb1dab3c473aaa723bc4a29b39d65f37cd32d9f3b6e2e540d867d1052",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1397aa(d)",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1397aa",
+          "locator": "1397aa(d)",
+          "quote": "No State is eligible for payments under section 1397ee of this title for child health assistance for coverage provided for periods beginning before October 1, 1997",
+          "quote_sha256": "43eb31b7d049539b871a7a2dbd949ebb5775962ed47ac0167bd86f7e9eb0ce9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)(i)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The CHIP law defines a low income child as one at or below 200 percent of poverty, and coverage could begin October 1, 1997. The stored note calls 200 percent a minimum, which the law does not say."
       },
       "title": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL)",
-      "notes": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl <= 200 and childrenUnder19 >= 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i) (minimum CHIP income level). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl <= 200 and childrenUnder19 >= 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i) (minimum CHIP income level). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). This is the federal definition of a low income child. It is not a floor. Many jurisdictions cover children at higher incomes and some use lower limits, so check the jurisdiction's own CHIP limit before telling a family no."
     }
   ],
   "origin": [

@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.medicare-part",
+  "title": "Self-employment tax: Medicare part",
+  "statement": "2.9 percent of all self-employment income, with no upper limit.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    },
+    {
+      "fact": "church_employee_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "ref": "federal.self-employment-tax.self-employment-income"
+          },
+          "rate": {
+            "ref": "federal.self-employment-tax.medicare-rate"
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1401(b)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "a tax equal to 2.9 percent of the amount of the self-employment income for such taxable year.",
+          "quote_sha256": "fe27cab249386d666013e25e2f6aff9d8bcbce5311389ece78bf5e1350f5b32e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax: Medicare part",
+      "notes": "The extra 0.9 percent for high earners is a separate rule: federal.additional-medicare-tax.on-self-employment-income."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$10,000 net profit",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0
+      },
+      "expect": 26782
+    },
+    {
+      "name": "$300,000 net profit: no cap",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 30000000,
+        "church_employee_income": 0
+      },
+      "expect": 803445
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-medicare-part.json"
+    }
+  ]
+}

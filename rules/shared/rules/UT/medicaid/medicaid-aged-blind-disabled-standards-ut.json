@@ -1,0 +1,315 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ut",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Utah",
+  "statement": "Utah's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. An SSI recipient qualifies under the same rules but applies to the agency for Medicaid. The poverty level group reaches 100 percent of the poverty guideline, with resources up to $2,000, or $3,000 for a couple. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $1,330 a month, or $1,804 for a couple, with resources up to $2,000, or $3,000 for a couple. Also ignored, beyond the usual SSI exclusions: health insurance premiums and some medical bills.",
+  "program": "medicaid",
+  "agency": "Utah Department of Health and Human Services",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums and some medical bills."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Utah",
+          "quote": "|Utah |SSI |X |",
+          "quote_sha256": "66ac21f3dc052e14a5bc1d8b9372859b462fdc74968fa0751028fd5c4fbc0d3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, the Commonwealth of the Northern Mariana Islands (NMI) and eight States are SSI Criteria States.",
+          "quote_sha256": "e43a0f77c6fb6fb768d3d38624d6e84924be9dce44855b591800addd8e76081f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy 443-2",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/400_Income_and_Household_Requirments/443-2__100__FPL_Group_or_Spenddown_Program_for_the_Aged,_Blind_or_Disabled.htm",
+          "quote": "Aged and disabled people with countable income equal to or below 100% of the FPL qualify for the aged and disabled FPL Medicaid group.",
+          "quote_sha256": "2c7f7f595d2248178fc6c61a9316d27ad6aef17182db3322d94eca2907c73e16",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R414-305-3",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/Rule/976/51/7247/R414-305",
+          "quote": "the resource limit for aged, blind or disabled Medicaid is $2,000 for a one-person household and $3,000 for a two-person household.",
+          "quote_sha256": "adbdb425e4ff92e459e54c602a9977a732889a6e68b4a7e211ab8ac8679edb3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "quote": "Full SSI for Single living alone: $994 (No State Supplement)",
+          "quote_sha256": "7c34822f31429a04f091e20af28847d9e6261af871bbc0f513dc0eec78e353ca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "quote": "Full SSI for Couple living alone: $1,491 (+$5.60 State Supplement)",
+          "quote_sha256": "fe009a1dc4573032783ff2eaa7ec5acc5f4187b445e5eabd65fd0f9b1cc4b8ee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "locator": "Aged, blind, disabled, medically needy column, household of one",
+          "quote": "| **1** | $438 | $1,849 | $1,769 | $382 | $2,461 | $1,995 | $2,660 | $1,769 | $3,325 | $1,330 | $1,330 | $1,596 | $1,796 | $2,660 | $67 |",
+          "quote_sha256": "d715d57f5916d5cbcc413cf56372ca773d2cdc4b2b330769c84470c48470b428",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "locator": "Aged, blind, disabled, medically needy column, household of two",
+          "quote": "| **2** | $544 | $2,507 | $2,399 | $468 | $3,337 | $2,705 | $3,607 | $2,399 | $4,509 | $1,804 | $1,804 | $2,164 | $2,435 | $3,607 | $91 |",
+          "quote_sha256": "b9d95946da39f6773df0df2105007845925280cf70292902260e105db5ccb750",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R414-305",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/Rule/976/51/7247/R414-305",
+          "quote": "The medically needy resource limit is $2,000 for a one-person household, $3,000 for a two-person household and $25 for each additional household member.",
+          "quote_sha256": "0af56ab87d85918d2cac8f5cc4fa619434b5bf9f4becb458bbbf9b2855197259",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid Programs Summary, January 2026",
+          "role": "explains",
+          "url": "https://medicaid-documents.dhhs.utah.gov/Documents/pdfs/Updated---Utah%20Medicaid%20Programs%20Summary%20Jan%202026.pdf",
+          "quote": "health insurance premiums, and some medical bills",
+          "quote_sha256": "5581d3f95c4621cb5f7ed3e6aaa0171c61da95ab2cb027e4d8d910bf818eb58f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The medically needy level is 100 percent of the poverty guideline: $1,330 for one person and $1,804 for two from March 1, 2026. A blind person uses the blind medically needy program at the same level, with no spend down at or below it. A couple's SSI may carry a $5.60 Utah supplement, which is not in the stored amount."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums and some medical bills."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Utah",
+          "quote": "|Utah |SSI |X |",
+          "quote_sha256": "66ac21f3dc052e14a5bc1d8b9372859b462fdc74968fa0751028fd5c4fbc0d3a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, the Commonwealth of the Northern Mariana Islands (NMI) and eight States are SSI Criteria States.",
+          "quote_sha256": "e43a0f77c6fb6fb768d3d38624d6e84924be9dce44855b591800addd8e76081f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy 443-2",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/400_Income_and_Household_Requirments/443-2__100__FPL_Group_or_Spenddown_Program_for_the_Aged,_Blind_or_Disabled.htm",
+          "quote": "Aged and disabled people with countable income equal to or below 100% of the FPL qualify for the aged and disabled FPL Medicaid group.",
+          "quote_sha256": "2c7f7f595d2248178fc6c61a9316d27ad6aef17182db3322d94eca2907c73e16",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R414-305-3",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/Rule/976/51/7247/R414-305",
+          "quote": "the resource limit for aged, blind or disabled Medicaid is $2,000 for a one-person household and $3,000 for a two-person household.",
+          "quote_sha256": "adbdb425e4ff92e459e54c602a9977a732889a6e68b4a7e211ab8ac8679edb3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Individual 1,029.00",
+          "quote_sha256": "f0456a16cf8d53ecf521660078056417a8662c875691e6b4e9d39a4ea521a19b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,544.00",
+          "quote_sha256": "465617b1c9f31d4e353fda50c90e94a7f67909d6cd882e42ce56aba73bce1638",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "States must update their standards in accordance with this information for the changes that become effective on January 1, 2027.",
+          "quote_sha256": "282aa0097e514e25888b2ba6031cb6573ef81ecb2c616a6d575340bfabb37e79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "locator": "Aged, blind, disabled, medically needy column, household of one",
+          "quote": "| **1** | $438 | $1,849 | $1,769 | $382 | $2,461 | $1,995 | $2,660 | $1,769 | $3,325 | $1,330 | $1,330 | $1,596 | $1,796 | $2,660 | $67 |",
+          "quote_sha256": "d715d57f5916d5cbcc413cf56372ca773d2cdc4b2b330769c84470c48470b428",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid policy, Table VII, March 1, 2026",
+          "role": "sets",
+          "url": "https://oepmanuals.dhhs.utah.gov/Tables/TABLE_VII_-_Income_Limits_for_Medical_&_Medicare_Cost-Sharing_Programs.htm",
+          "locator": "Aged, blind, disabled, medically needy column, household of two",
+          "quote": "| **2** | $544 | $2,507 | $2,399 | $468 | $3,337 | $2,705 | $3,607 | $2,399 | $4,509 | $1,804 | $1,804 | $2,164 | $2,435 | $3,607 | $91 |",
+          "quote_sha256": "b9d95946da39f6773df0df2105007845925280cf70292902260e105db5ccb750",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R414-305",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/Rule/976/51/7247/R414-305",
+          "quote": "The medically needy resource limit is $2,000 for a one-person household, $3,000 for a two-person household and $25 for each additional household member.",
+          "quote_sha256": "0af56ab87d85918d2cac8f5cc4fa619434b5bf9f4becb458bbbf9b2855197259",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Medicaid Programs Summary, January 2026",
+          "role": "explains",
+          "url": "https://medicaid-documents.dhhs.utah.gov/Documents/pdfs/Updated---Utah%20Medicaid%20Programs%20Summary%20Jan%202026.pdf",
+          "quote": "health insurance premiums, and some medical bills",
+          "quote_sha256": "5581d3f95c4621cb5f7ed3e6aaa0171c61da95ab2cb027e4d8d910bf818eb58f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The 2027 amounts are the SSI rates CMS told each agency to use from January 1, 2027. The medically needy level stays at the March 2026 amount until the agency changes it in March 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums and some medical bills."
+      }
+    },
+    {
+      "name": "Utah on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums and some medical bills."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/medicaid/medicaid-aged-blind-disabled-standards-ut.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

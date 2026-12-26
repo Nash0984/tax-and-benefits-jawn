@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ssi_disability_requirement"
   ],
-  "title": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
-  "statement": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
+  "title": "SSI disability means being unable to do substantial gainful activity because of a medical condition expected to last at least 12 months or result in death, with earnings at or below the monthly limit for people who are not blind",
+  "statement": "SSI disability means being unable to do substantial gainful activity because of a medical condition expected to last at least 12 months or result in death, with earnings at or below the monthly limit for people who are not blind",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
@@ -15,11 +15,15 @@
   "period": "none",
   "inputs": [
     {
+      "fact": "medically_determinable_impairment",
+      "unit": "bool"
+    },
+    {
       "fact": "impairment_duration",
       "unit": "months"
     },
     {
-      "fact": "medically_determinable_impairment",
+      "fact": "terminal_prognosis",
       "unit": "bool"
     },
     {
@@ -29,16 +33,13 @@
     {
       "fact": "ssi_disability_eligible",
       "unit": "bool"
-    },
-    {
-      "fact": "terminal_prognosis",
-      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
@@ -77,7 +78,7 @@
                         {
                           "fact": "sga_earnings"
                         },
-                        159000
+                        162000
                       ]
                     }
                   ]
@@ -92,24 +93,240 @@
       },
       "legal_basis": [
         {
-          "citation": "20 CFR 416.901; 42 USC 1382c(a)(3)",
+          "citation": "90 FR (Nov. 3, 2025), FR Doc. 2025-19763, Cost-of-Living Increase and Other Determinations for 2026",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-20/section-416.905#p-416.905(a)",
-          "quote": "The law defines disability as the inability to do any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than 12 months.",
-          "quote_sha256": "60d5b3cb72d6accdf2b0e8b83a290d8f64dc745c7c194c6b31473fcc707738ef"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $1,690 exceeds the current amount of $1,620, the monthly SGA amount for non-blind individuals with a",
+          "quote_sha256": "32f674dd9982d42a1fb9ff80f9ea47a0494ce35d3e83e0093282bd018f38d779",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382c",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVI-partA-sec1382c.htm",
+          "quote": "which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than twelve months.",
+          "quote_sha256": "198bbefc7f8f33f7144f28462dc9a6afa656f9f9c9e3ca2014337e1107b6a195",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored earnings limit of $1,590 a month is not the figure for any of these years. It was $1,620 for 2025, is $1,690 for 2026 and will be $1,770 for 2027. The disability test itself has applied since January 1, 1974, but the limit in it changes each January, so the versions start when each figure did."
       },
-      "title": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
-      "notes": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death Decides: ssi_disability_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "SSI disability means being unable to do substantial gainful activity because of a medical condition expected to last at least 12 months or result in death, with earnings at or below the monthly limit for people who are not blind",
+      "notes": "Workbook source file: stateRules.ts. Earlier years had lower figures."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "medically_determinable_impairment"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "impairment_duration"
+                            },
+                            12
+                          ]
+                        },
+                        {
+                          "fact": "terminal_prognosis"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "sga_earnings"
+                        },
+                        169000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_disability_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "90 FR (Nov. 3, 2025), FR Doc. 2025-19763, Cost-of-Living Increase and Other Determinations for 2026",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm",
+          "quote": "Because $1,690 exceeds the current amount of $1,620, the monthly SGA amount for non-blind individuals with a",
+          "quote_sha256": "32f674dd9982d42a1fb9ff80f9ea47a0494ce35d3e83e0093282bd018f38d779",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382c",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVI-partA-sec1382c.htm",
+          "quote": "which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than twelve months.",
+          "quote_sha256": "198bbefc7f8f33f7144f28462dc9a6afa656f9f9c9e3ca2014337e1107b6a195",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored earnings limit of $1,590 a month is not the figure for any of these years. It was $1,620 for 2025, is $1,690 for 2026 and will be $1,770 for 2027. The disability test itself has applied since January 1, 1974, but the limit in it changes each January, so the versions start when each figure did."
+      },
+      "title": "SSI disability means being unable to do substantial gainful activity because of a medical condition expected to last at least 12 months or result in death, with earnings at or below the monthly limit for people who are not blind",
+      "notes": "Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "medically_determinable_impairment"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "impairment_duration"
+                            },
+                            12
+                          ]
+                        },
+                        {
+                          "fact": "terminal_prognosis"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "sga_earnings"
+                        },
+                        177000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_disability_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "91 FR (Oct. 26, 2026), FR Doc. 2026-21796, Cost-of-Living Increase and Other Determinations for 2027",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "Because $1,770 exceeds the current amount of $1,690, the monthly SGA amount for non-blind individuals with a",
+          "quote_sha256": "1482581941c09525ed3f6dc53c3c506b5839f8d65c09349806b6b4afd64d0ff9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382c",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVI-partA-sec1382c.htm",
+          "quote": "which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than twelve months.",
+          "quote_sha256": "198bbefc7f8f33f7144f28462dc9a6afa656f9f9c9e3ca2014337e1107b6a195",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored earnings limit of $1,590 a month is not the figure for any of these years. It was $1,620 for 2025, is $1,690 for 2026 and will be $1,770 for 2027. The disability test itself has applied since January 1, 1974, but the limit in it changes each January, so the versions start when each figure did."
+      },
+      "title": "SSI disability means being unable to do substantial gainful activity because of a medical condition expected to last at least 12 months or result in death, with earnings at or below the monthly limit for people who are not blind",
+      "notes": "Workbook source file: stateRules.ts. A yearly figure."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Earnings of $1,690 in 2026, marked not eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "medically_determinable_impairment": true,
+        "impairment_duration": 12,
+        "terminal_prognosis": false,
+        "sga_earnings": 169000,
+        "ssi_disability_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Earnings of $1,691 in 2026, marked not eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "medically_determinable_impairment": true,
+        "impairment_duration": 12,
+        "terminal_prognosis": false,
+        "sga_earnings": 169100,
+        "ssi_disability_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Earnings of $1,770 in 2027, marked not eligible",
+      "on": "2027-01-01",
+      "facts": {
+        "medically_determinable_impairment": true,
+        "impairment_duration": 12,
+        "terminal_prognosis": false,
+        "sga_earnings": 177000,
+        "ssi_disability_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

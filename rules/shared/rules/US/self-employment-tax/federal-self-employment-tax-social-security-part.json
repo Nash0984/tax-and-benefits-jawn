@@ -1,0 +1,176 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.social-security-part",
+  "title": "Self-employment tax: Social Security part",
+  "statement": "12.4 percent of self-employment income, up to the yearly Social Security wage base less wages already taxed. Wages are counted first.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    },
+    {
+      "fact": "church_employee_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "social_security_wages",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "min",
+            "args": [
+              {
+                "ref": "federal.self-employment-tax.self-employment-income"
+              },
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "ref": "drive.fact-register.oasdi-contribution-and-benefit-base-taxable-maximum.us"
+                      },
+                      {
+                        "fact": "social_security_wages"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": {
+            "ref": "federal.self-employment-tax.social-security-rate"
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1401(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "a tax equal to 12.4 percent of the amount of the self-employment income for such taxable year.",
+          "quote_sha256": "a976c1f1ce268e4b685868e94e0fd791e8cc3bbcf05a6ffaf6339753000526fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1402(b)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "that part of the net earnings from self-employment which is in excess of (i) an amount equal to the contribution and benefit base (as determined under section 230 of the Social Security Act) which is effective for the calendar year in which such taxable year begins, minus (ii) the amount of the wages paid to such individual during such taxable years; or",
+          "quote_sha256": "2515b3b56636613c319b70e071599efa6e95b80af3676503ef50f7e5c536e138",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax: Social Security part",
+      "notes": "Use a day in the calendar year in which the tax year begins. The yearly wage base comes from the shared Social Security rule: $176,100 for 2025, $184,500 for 2026 and $192,300 for 2027. social_security_wages is the total of boxes 3 and 7 of every Form W-2, railroad retirement tier 1 pay, unreported tips and wages on Form 8919."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2025: $200,000 net profit, capped at $176,100",
+      "on": "2025-06-30",
+      "facts": {
+        "self_employment_net_profit": 20000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 2183640
+    },
+    {
+      "name": "2026: $200,000 net profit, capped at $184,500",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 20000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 2287800
+    },
+    {
+      "name": "2027: $300,000 net profit, capped at $192,300",
+      "on": "2027-06-30",
+      "facts": {
+        "self_employment_net_profit": 30000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 2384520
+    },
+    {
+      "name": "2026: wages of $184,499 leave $1 of room",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 18449900
+      },
+      "expect": 12
+    },
+    {
+      "name": "2026: wages of $184,500 leave no room",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 18450000
+      },
+      "expect": 0
+    },
+    {
+      "name": "2026: wages over the base",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 20000000
+      },
+      "expect": 0
+    },
+    {
+      "name": "2026: $180,000 of wages and $10,000 net profit: only $4,500 is taxed",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 18000000
+      },
+      "expect": 55800
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-social-security-part.json"
+    }
+  ]
+}

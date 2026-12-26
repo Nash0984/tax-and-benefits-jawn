@@ -1,0 +1,251 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.ny",
+  "title": "New York public assistance standard of need",
+  "statement": "The monthly standard of need for a family with a child, in cents: the basic allowance, the two home energy allowances, and the rent the family pays up to the maximum for its district and size. Three people in New York City with rent of $400 or more: $789. `new_york_social_services_district` is the district name in lower case with no spaces or punctuation (newyorkcity, stlawrence, erie).",
+  "program": "tanf",
+  "agency": "New York State Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "shelter_costs",
+      "unit": "cents"
+    },
+    {
+      "fact": "new_york_social_services_district",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                18310,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    29150,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        38900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            50170,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                61870,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    71420,
+                                    {
+                                      "op": "add",
+                                      "args": [
+                                        71420,
+                                        {
+                                          "op": "mul",
+                                          "args": [
+                                            9750,
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                6
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "shelter_costs"
+                },
+                {
+                  "ref": "tanf.shelter-allowance-maximum.ny"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Social Services Law 131-a(3)(a-4)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
+          "locator": "(3)(a-4)",
+          "quote": "Number of Persons in Household\nOne Two Three Four Five Six\n$158 $252 $336 $433 $534 $617\nFor each additional person in the household there shall be added an\nadditional amount of eighty-five dollars monthly.",
+          "quote_sha256": "8da3e6fe4031f9107c76f3c807f51b1e6768665091813f5c8fc8ad491c622335",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Social Services Law 131-a(3-c)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
+          "locator": "(3-c)",
+          "quote": "$14.10 $22.50 $30.00 $38.70 $47.70 $55.20\nFor each additional needy person in the household, there shall be added\nan additional amount of seven dollars and fifty cents.",
+          "quote_sha256": "8c7f64f52383dcef6cec420c8d4f83a8095973fb6d4ec741eb126d8b347a6aff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Social Services Law 131-a(3-d)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
+          "locator": "(3-d)",
+          "quote": "$11 $17 $23 $30 $37 $42  \nFor each additional needy person in the household, there shall be added  \nan additional amount of five dollars monthly.",
+          "quote_sha256": "915f81c9ea1db3844fb8655b676d4dbd3c8dbb96c98869885a237e592a9405b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York State TANF State Plan 2024-2026, Attachment E",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/tanf/TANF-State-Plan-2024-2026.pdf",
+          "locator": "Attachment E",
+          "quote": "the shelter allowance as paid, but not to exceed the maximum allowance set forth in section 352.3 of this Part;",
+          "quote_sha256": "79ee2e2323a1d69a7befc135b93ebfd17d42c12ccc947d11c140527cc42fa2ea",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "The three allowances add to $389 for three people. shelter_costs is the rent the family pays a month. A family that pays for its own heat gets a fuel allowance on top ($54 to $186 a month by fuel, district and size), not included here, so the true standard can be higher. Pregnancy and restaurant allowances are also left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in New York City, rent $1,200: $389 plus $400",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "shelter_costs": 120000,
+        "new_york_social_services_district": "newyorkcity"
+      },
+      "expect": 78900
+    },
+    {
+      "name": "Two people in Erie County, rent $100: $291.50 plus $100",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "shelter_costs": 10000,
+        "new_york_social_services_district": "erie"
+      },
+      "expect": 39150
+    },
+    {
+      "name": "Eight people in New York City, rent $2,000: $1,455.20",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8,
+        "shelter_costs": 200000,
+        "new_york_social_services_district": "newyorkcity"
+      },
+      "expect": 145520
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/tanf/tanf-standard-of-need-ny.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

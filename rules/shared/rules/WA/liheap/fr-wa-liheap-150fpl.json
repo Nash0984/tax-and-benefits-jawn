@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2020-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,52 @@
       },
       "legal_basis": [
         {
-          "citation": "WA Commerce LIHEAP State Plan CY2026; RCW 70.164; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "WA LIHEAP Model Plan, FFY 2021 (10/01/2020 to 09/30/2021), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/WA_Plan_2021.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2020 to 09/30/2021 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "88c3e02e9a28082f5af60acf765dde6896f502cc4d8ec093f2f0e4644a962149",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WA LIHEAP Model Plan, FFY 2020 (10/01/2019 to 09/30/2020), revision 1, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/WA_Plan_2020.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2019 to 09/30/2020 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 125.00%",
+          "quote_sha256": "79725b7159ea9b18577b13072ac045517904c4721a572279d46c8fe0bbfbcdcb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
           "role": "sets",
           "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Washington |150 FPG | |150 FPG |200 FPG |",
+          "quote_sha256": "167e07ca5042aa22a5f99b75ac527e9f425de4d82c6dcd76551e5da16a4f84c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WA Commerce LIHEAP State Plan CY2026; RCW 70.164; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
           "quote": "The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... Washington | 150 FPG | | 150 FPG | 200 FPG |",
-          "quote_sha256": "35329409d70940173ec0b9dbb36921f8341d4521aeb4a8b21062a9383e9c8652"
+          "quote_sha256": "35329409d70940173ec0b9dbb36921f8341d4521aeb4a8b21062a9383e9c8652",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.liheap-config.income-limit-pct.wa). Only the start date changes."
       },
       "title": "WA LIHEAP Income Test - 150% FPL (WA Commerce LIHEAP State Plan CY2026; RCW 70.164)",
-      "notes": "Washington Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Washington uses the federal-ceiling approach (150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. Department of Commerce administers through county-level Community Action Agencies; a weatherization linkage program is also available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Washington Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Washington uses the federal-ceiling approach (150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. Department of Commerce administers through county-level Community Action Agencies; a weatherization linkage program is also available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit was 125 percent in the plan for the year before."
     }
   ],
   "origin": [

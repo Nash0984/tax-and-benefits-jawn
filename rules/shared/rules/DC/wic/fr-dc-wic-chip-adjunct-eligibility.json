@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1998-10-01"
       },
       "status": "active",
       "logic": {
@@ -48,6 +48,33 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)(1)",
+          "quote": "Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+          "quote_sha256": "5f53b442c45c50b7f524949ed959decae1233fd049abceb00b9a2a3cd78d338d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "District of Columbia title XXI state plan, section 1.4",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/DC/DCCurrentStatePlan.pdf",
+          "locator": "1.4",
+          "quote": "Implementation date: Initial plan October 1, 1998",
+          "quote_sha256": "d7f7eeedffba21eb0383d4403217b67ed380dd13dbcb5bbf449fc56a2e148e24",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "District of Columbia CHIP annual report, FY2021",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/downloads/dc-2021chipannualreport.pdf",
+          "locator": "Part 3",
+          "quote": "CHIP covers approximately 16,000 children under a Medicaid expansion.",
+          "quote_sha256": "5da61c74bb36e14db9685026a393ad1f7726029757afbd56b68ff94bcbae4cb2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "DCMR Title 29 Sec. 6200; DC WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
           "role": "sets",
           "url": "https://dchealth.dc.gov/service/apply-wic",
@@ -56,16 +83,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Federal WIC rules accept anyone with Medicaid as income eligible, and have since 1990. DC runs CHIP as a Medicaid expansion that began October 1, 1998, so the rule for CHIP children begins that day."
       },
       "title": "DC WIC CHIP Adjunct Eligibility - DC Healthy Families Enrollment Bypasses Income Test",
-      "notes": "DC WIC State Plan and DCMR Title 29 Sec. 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "DC WIC State Plan and DCMR Title 29 Sec. 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). CHIP in DC is a Medicaid expansion, so a child on CHIP has Medicaid and meets the WIC income test that way."
     }
   ],
   "origin": [

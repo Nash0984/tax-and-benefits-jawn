@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1990-02-01"
       },
       "status": "active",
       "logic": {
@@ -62,15 +62,56 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 246.7(c)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(c)(1)",
+          "quote": "(ii) Meet the income criteria specified in paragraph (d) of this section. (iii) Meet the nutritional risk criteria specified in paragraph (e) of this section.",
+          "quote_sha256": "a08d10b7986c6a7ccdb610dd26876ae62b651b654be9a79d165fec6891b1ad72",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)",
+          "quote": "The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is:",
+          "quote_sha256": "29ad5a2c435e1325c9251497d9019d8f51053c39886c19e355b97749b1673a7f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 FR 3385, February 1, 1990",
+          "role": "sets",
+          "url": "https://archives.federalregister.gov/issue_slice/1990/2/1/3385-3400.pdf",
+          "locator": "SUMMARY",
+          "quote": "Second, it implements the portion of the statute which requires that recipients of food stamps, or assistance under Aid to Families with Dependent Children (AFDC) or Medicaid, be considered adjunctively (i.e., automatically) income-eligible for WIC",
+          "quote_sha256": "fbff2b0f7094401b8b33d86be62f431573930dd7b81277cf08f72bbd7584d000",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 FR 3385, February 1, 1990",
+          "role": "explains",
+          "url": "https://archives.federalregister.gov/issue_slice/1990/2/1/3385-3400.pdf",
+          "locator": "EFFECTIVE DATES",
+          "quote": "EFFECTIVE DATES: February 1,1990.",
+          "quote_sha256": "5ffef05eb7d4d690fc561ceaa61de1d185faefdad39d975dcf3c147d1eef2a97",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR § 246.7; 42 U.S.C. § 1786(b)(7)",
           "role": "sets"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported missing federal overall eligibility gate fr_us_wic_overall_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule combines four tests, and the newest part is the shortcut through another program. USDA put that in the regulation effective February 1, 1990, after the law of November 10, 1989. The applicant must also live in the jurisdiction, which this record does not test."
+      },
+      "notes": "The category, income and nutritional risk tests are older. The form with the shortcut through SNAP, TANF or Medicaid starts here. Agencies had until June 1, 1990 to use the shortcut."
     }
   ],
   "tests": [

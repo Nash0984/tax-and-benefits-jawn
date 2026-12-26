@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -77,11 +77,20 @@
         },
         {
           "citation": "Montana TANF 001, Monthly Income Standards",
-          "role": "explains",
+          "role": "sets",
           "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf",
           "locator": "Gross Monthly Income Standards and Benefit Standards",
           "quote": "3 1465 ... 3 622",
           "quote_sha256": "5cf9581f7f300a462df4ac8902d565bf8137a7b622ba82397a768cd1a91483eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Montana Gross income 100% of Gross Monthly Income Standard ... Net income 100% of Benefit Standard",
+          "quote_sha256": "04f8bcbdbc9099e1f21f5af8fcdcc9eb4bc27984e35faf1fa0f684fd1d3531a5",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -92,10 +101,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Montana does not test gross income against the payment standard. It tests gross income against the Gross Monthly Income Standard ($1,465 for 3) and countable income against the Benefit Standard ($622 for 3). The payment standard ($725 for 3) only sets the grant."
+        "reason": "HHS shows both tests on July 1, 2019."
       },
       "title": "Montana TANF income tests: gross income below the Gross Monthly Income Standard and countable income below the Benefit Standard",
-      "notes": "New facts: tanf_gross_income_limit and tanf_benefit_standard, both from TANF 001 for the household size. The draft 2027 to 2029 plan keeps the same standards. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts."
+      "notes": "New facts: tanf_gross_income_limit and tanf_benefit_standard, both from TANF 001 for the household size. The draft 2027 to 2029 plan keeps the same standards. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. In effect by July 1, 2019; the true start is not shown and may be earlier. In July 2010 the gross test was 185 percent of the net monthly income standard."
     }
   ],
   "tests": [

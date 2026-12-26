@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-11-22"
       },
       "status": "active",
       "logic": {
@@ -66,6 +66,22 @@
       },
       "legal_basis": [
         {
+          "citation": "7 U.S.C. 2015(o), notes on Pub. L. 104-193 sec. 824(a) and (b) (Aug. 22, 1996)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "Subsec. (o). Pub. L. 104–193, §824(a), added subsec. (o). ... does not include, with respect to a State, any period before the earlier of— ... the date that is 3 months after the date of enactment of this Act [Aug. 22, 1996].",
+          "quote_sha256": "1052fc167548965c44285e9a13764baa4585f5721bfb38b7bede5ab8a206dd03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.24(f)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+          "quote": "On the request of a State agency, FNS may waive the time limit for a group of individuals in the State if we determine that the area in which the individuals reside:",
+          "quote_sha256": "1289d1db312d9871c0fdd37482961270fa65c314c07f657c7ab2f61ef893e52e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.24(f)(1); 7 U.S.C. Sec. 2015(o)(4)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(f)(1)",
@@ -74,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The power to waive the time limit for an area came with the time limit in the 1996 law. The 2025 law changed which areas qualify, and a waived area still means no time limit."
       },
       "title": "SNAP ABAWD Area Waiver Chaining - Waived Area + ABAWD Definition -> Time-Limit Exempt (7 CFR 273.24(f))",
-      "notes": "When FNS has approved an ABAWD area waiver for the jurisdiction (areaWaiverActive) and the individual meets the ABAWD definition (age 18-64, no dependent children, physically and mentally fit for employment - meetsAbawdDefinition), the individual is automatically exempt from the 3-month time limit in any 36-month period (abawdTimeExempt). The waiver applies to all ABAWD-definition individuals in the area; individuals who do not meet the ABAWD definition are not subject to the time limit in the first place and fall outside this chain. Exercises nested implication: (=> areaWaiverActive (=> meetsAbawdDefinition abawdTimeExempt)). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "When FNS has approved an ABAWD area waiver for the jurisdiction (areaWaiverActive) and the individual meets the ABAWD definition (age 18-64, no dependent children, physically and mentally fit for employment - meetsAbawdDefinition), the individual is automatically exempt from the 3-month time limit in any 36-month period (abawdTimeExempt). The waiver applies to all ABAWD-definition individuals in the area; individuals who do not meet the ABAWD definition are not subject to the time limit in the first place and fall outside this chain. Exercises nested implication: (=> areaWaiverActive (=> meetsAbawdDefinition abawdTimeExempt)). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The law was signed August 22, 1996 and the three year count began no later than November 22, 1996."
     }
   ],
   "origin": [

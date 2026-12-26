@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.nm_medicaid_expansion"
   ],
-  "title": "New Mexico Medicaid (Centennial Care) covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
-  "statement": "New Mexico Medicaid (Centennial Care) covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
+  "title": "New Mexico Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
+  "statement": "New Mexico Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
   "program": "medicaid",
   "jurisdiction": "NM",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -87,6 +87,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: New Mexico",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... New Mexico 300% 300% 240% N/A 250% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "7bfd80cacbed4685802cedf8e9179f80658a7e686c1e2f01f65a29ff445d1cc0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: New Mexico",
+          "quote": "New Mexico 34 133",
+          "quote_sha256": "14d96e5e9c6500f475ff141fd5a0a1c85de16b5fd9c6098d23a17cb18385189d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "NMAC 8.200.400.8; 42 USC 1396a(a)(10)(A)(i)(VIII)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -95,16 +122,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS shows New Mexico covering other adults at 133 percent from January 1, 2014, and MACPAC shows the same level for 2026. With the 5 point disregard that is 138 percent. Only the start date changes. The title drops the old plan name Centennial Care, which is not part of the limit."
       },
-      "title": "New Mexico Medicaid (Centennial Care) covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
-      "notes": "New Mexico Medicaid (Centennial Care) covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion Decides: medicaid_nm_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Mexico Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion",
+      "notes": "New Mexico Medicaid (Centennial Care) covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA Medicaid expansion Decides: medicaid_nm_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

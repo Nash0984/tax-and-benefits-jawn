@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-03-01"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 16, column assetTest (no citation in the source row)",
+          "citation": "Michigan Department of Health and Human Services, BPB 2024-005 (issued February 2, 2024)",
           "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/exf/BP/Public/BPB/2024-005.pdf",
+          "locator": "Page 1",
+          "quote": "March 1, 2024. ... FAP groups that are categorically eligible no longer have an asset requirement.",
+          "quote_sha256": "30842a237f0e81a417faf69f86d28d1e1ec0553584810ac1ebe61ab04dc22deb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Michigan | All households are eligible (language on application and notice) | No limit on assets | 200%",
-          "quote_sha256": "3fd30780e6b4c8a7c4a20a401b557952f29b2cf62ecf80ca1a217d54c007891f"
+          "locator": "States chart, row Michigan",
+          "quote": "|Michigan |All households are eligible (language on application and notice) |No limit on assets |200% |",
+          "quote_sha256": "f33964d38dba1f50f70fec8317f60db18c1c31a6dbb8e4e66b9e3736abe84c16",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Michigan dropped the asset test for these households on March 1, 2024. The start moves from October 1, 2025."
       },
       "title": "MI SNAP asset test applies",
-      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. A $15,000 asset limit applied before this. A USDA report gives July 2023, when the law was signed; the agency bulletin applies the change from March 1, 2024. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

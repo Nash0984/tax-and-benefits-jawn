@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.nj",
-  "title": "New Jersey earned income credit for tax year 2026",
-  "statement": "The New Jersey Earned Income Tax Credit for tax year 2026, in cents: 40 percent of the federal credit. It is refundable (the excess is an overpayment). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. New Jersey also gives the credit at the childless federal amount to residents 18 and older who miss only the federal age limits; an app passes that amount as federal_eitc.",
+  "title": "New Jersey earned income credit for tax years 2026 and later",
+  "statement": "The New Jersey Earned Income Tax Credit for tax years 2026 and later, in cents: 40 percent of the federal credit. It is refundable (the excess is an overpayment). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. New Jersey also gives the credit at the childless federal amount to residents 18 and older who miss only the federal age limits; an app passes that amount as federal_eitc.",
   "program": "earned-income-tax-credit",
   "agency": "New Jersey Division of Taxation",
   "jurisdiction": "NJ",
@@ -65,6 +65,50 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. New Jersey also gives the credit at the childless federal amount to residents 18 and older who miss only the federal age limits; an app passes that amount as federal_eitc."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 40,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 54A:4-7a.(2)(l)",
+          "role": "sets",
+          "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1/53625/53667",
+          "quote": "(l) 40% for taxable years beginning on or after January 1, 2020.",
+          "quote_sha256": "905c26e73484d0caf7f5e89785ae3424184e0a979adb0654705fdd1093de3f40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-7c.",
+          "role": "sets",
+          "locator": "54A:4-7c.",
+          "quote": "If the credit exceeds the amount of tax otherwise due, that amount of excess shall be an overpayment for the purposes of N.J.S.54A:9-7;",
+          "quote_sha256": "3132131fb326f29fabda0c1fbf240bc842e2b69054bec995d46100ebd97a2ed8",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "Bills to raise it (S3797, A5807) had not become law on December 25, 2026."
     }
   ],
   "tests": [
@@ -75,6 +119,14 @@
         "federal_eitc": 300000
       },
       "expect": 120000
+    },
+    {
+      "name": "$2,000 federal credit: $800 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 80000
     }
   ],
   "origin": [

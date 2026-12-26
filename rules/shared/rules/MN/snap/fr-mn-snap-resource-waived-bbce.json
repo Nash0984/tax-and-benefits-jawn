@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2010-11-01"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,53 @@
       },
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec. 256D.024; 7 CFR 273.2(j)(2)(i)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200%",
-          "quote_sha256": "e8b12e2b565a9be142518cd723a3086492ed794bb74d3d589e52a6ea14538fac"
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Minnesota, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date November 01, 2010 Eligibility Criteria Households with gross income less than or equal to 165 percent of the FPL",
+          "quote_sha256": "c67b53121c87fa24c7cde093e54b12e03e90b48da3c361b07b31b9dca5367969",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Minnesota, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Total assets less than or equal to $7,000 for all households.",
+          "quote_sha256": "835a837a45eea5b12aa6e6b9a65967e178f2ab6e0dfbe771e3561e785edf50b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Section IV.C, Broad-Based Categorical Eligibility",
+          "quote": "38 States have no asset test. Only Idaho, Michigan, Nebraska, Pennsylvania, and Texas have an asset test.",
+          "quote_sha256": "3eb8cdfc39d6383cdcf01f8d0e43a2dd44e1784258fed5902d8e09303597d786",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Minnesota",
+          "quote": "|Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% |",
+          "quote_sha256": "015e1a058355987cf6a42b6f234f653b5cdef9bfed27df05b9ba0dd9e8a049b1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Minnesota dropped the asset limit for these households on November 1, 2010. The start moves from October 1, 2025. The old note gave an income limit that no longer applies and is replaced."
       },
       "title": "Minnesota SNAP - Resource Test Waived under BBCE",
-      "notes": "Minnesota SNAP BBCE policy waives the standard resource test for households with income at or below 165% FPL. Encoded as a formal axiom for audit completeness. Workbook source file: mn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Workbook source file: mn.rules.ts. A $7,000 asset limit applied under the option until this date. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

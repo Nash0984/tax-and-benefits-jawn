@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.sd"
   ],
-  "title": "South Dakota SNAP heatingCoolingCents",
-  "statement": "South Dakota SNAP heatingCoolingCents",
+  "title": "South Dakota SNAP heating and cooling allowance, monthly",
+  "statement": "South Dakota SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "SD",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 95000,
       "legal_basis": [
         {
-          "citation": "ARSD 67:14:31; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nSouth Dakota | 950 | 265 | 109 | 109 | 109 | 109 | 109 | 60 | 14",
-          "quote_sha256": "2376d2be44ae295b7762efbd2e06b9ca9e9bf646e05825ce2ed2c5d4d0f7168d"
+          "locator": "South Dakota",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... South Dakota | 950 | 265 | 109 | 109 | 109 | 109 | 109 | 60 | 14",
+          "quote_sha256": "758beaba1241c40f9fc1030dbb8e4468acbe97619c5a5f6947aec0fe19512551",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $950 is right from October 1, 2025 to September 30, 2026. The amount changed to $984 on October 1, 2026."
       },
-      "title": "South Dakota SNAP heatingCoolingCents",
-      "notes": "notes: South Dakota uses standard federal SNAP rules without Broad-Based Cat-El. HC reflects high northern heating costs. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "South Dakota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 98400,
+      "legal_basis": [
+        {
+          "citation": "South Dakota DSS, SNAP Policy and Procedure Manual (December 2026), section 10410",
+          "role": "sets",
+          "url": "https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf",
+          "locator": "10410 to 10414",
+          "quote": "The Standard Deduction amounts as of 10/1/2026 are: ... 10411 STANDARD UTILITY ALLOWANCE (SUA): $984 The standard utility allowance (SUA) will be available to households that incur either heating or cooling costs separate and apart from their rent/mortgage",
+          "quote_sha256": "3154281dc440cb05658a1d58820c458975e909b273fcebb9a70595aeb969b304",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $950 is right from October 1, 2025 to September 30, 2026. The amount changed to $984 on October 1, 2026."
+      },
+      "title": "South Dakota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The manual gives this amount without its own date. It stands beside the other deductions dated October 1, 2026."
     }
   ],
   "origin": [

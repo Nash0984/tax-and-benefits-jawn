@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1975-01-01"
       },
       "status": "active",
       "logic": {
@@ -38,24 +38,35 @@
       },
       "legal_basis": [
         {
-          "citation": "IRC Sec. 32(a)(1); Rev. Proc. 2024-40, Sec. 3.12",
+          "citation": "Pub. L. 94-12, sec. 209(b), note under 26 U.S.C. 32",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2011-title26/html/USCODE-2011-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "Effective and Termination Dates of 1975 Amendments",
+          "quote": "“The amendments made by section 204 [enacting this section and amending sections 6201 and 6401 of this title] shall apply to taxable years beginning after December 31, 1974.”",
+          "quote_sha256": "81f31f89e3ea038e96d592e27412af01ee83437164493dbbdb4ad88eacc6a180",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(a)(1)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(a)(1)",
           "quote": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer's earned income for the taxable year as does not exceed the earned income amount.",
-          "quote_sha256": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313"
+          "quote_sha256": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit was created for taxable years beginning after December 31, 1974, and has always been figured on earned income."
       },
       "title": "EITC Positive Earned Income Requirement (IRC Sec. 32(a)(1))",
-      "notes": "Earned Income Tax Credit: the filer must have at least $1 of earned income. Earned income includes wages, salaries, tips, and net self-employment income. Investment income alone does not qualify. Threshold is in integer cents (1 cent = minimum). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Earned Income Tax Credit: the filer must have at least $1 of earned income. Earned income includes wages, salaries, tips, and net self-employment income. Investment income alone does not qualify. Threshold is in integer cents (1 cent = minimum). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has been a percent of earned income since taxable year 1975, so a filer with none gets no credit."
     }
   ],
   "origin": [

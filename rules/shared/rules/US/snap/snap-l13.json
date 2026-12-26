@@ -11,6 +11,12 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
   "versions": [
     {
       "effective": {
@@ -19,12 +25,42 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "lookup",
-          "table": "snap.param.std-ded",
-          "key": {
-            "ref": "snap.hh"
-          },
-          "clamp": 6
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "snap.benefit-area"
+                },
+                "48-states-and-dc"
+              ]
+            },
+            {
+              "op": "lookup",
+              "table": "snap.param.std-ded",
+              "key": {
+                "ref": "snap.hh"
+              },
+              "clamp": 6
+            },
+            {
+              "op": "geoLookup",
+              "table": "snap.param.standard-deduction-outside-48-states",
+              "levels": [
+                "state"
+              ],
+              "keys": {
+                "state": {
+                  "ref": "snap.benefit-area"
+                }
+              },
+              "subKey": {
+                "ref": "snap.hh"
+              },
+              "clamp": 6
+            }
+          ]
         }
       },
       "legal_basis": [
@@ -52,11 +88,67 @@
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged."
       },
       "title": "Line 13: standard deduction"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, 3 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 3,
+        "jurisdiction_code": "PA"
+      },
+      "expect": 21700
+    },
+    {
+      "name": "Alaska, 5 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 5,
+        "jurisdiction_code": "AK"
+      },
+      "expect": 37100
+    },
+    {
+      "name": "Alaska, 6 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 6,
+        "jurisdiction_code": "AK"
+      },
+      "expect": 38500
+    },
+    {
+      "name": "Hawaii, 9 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 9,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 35400
+    },
+    {
+      "name": "Guam, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "GU"
+      },
+      "expect": 45700
+    },
+    {
+      "name": "Virgin Islands, 3 people, September 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "hh": 3,
+        "jurisdiction_code": "VI"
+      },
+      "expect": 18500
     }
   ],
   "origin": [

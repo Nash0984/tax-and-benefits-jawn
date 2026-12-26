@@ -15,30 +15,96 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01",
+        "to": "2024-02-29"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Arizona",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Arizona 147% 141% 133% 200% (closed) 156% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "758b8927d4f338feeb6539b566e07a14b0196a98a109a82cbe9fb93f5af15817",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "role": "explains",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
           "quote": "Arizona | 147% | 141% | 133% | 200% | 156% | N/A | 106% | 133%",
-          "quote_sha256": "782da22b1fec3efb2e94795b3b9a4ff7f9169a34d0bb7b3d61cee757292dd836"
+          "quote_sha256": "782da22b1fec3efb2e94795b3b9a4ff7f9169a34d0bb7b3d61cee757292dd836",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Arizona raised the KidsCare limit from 200 to 225 percent on March 1, 2024, so the stored 200 percent is out of date. The CMS web table still shows 200 because it dates from December 2023."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Arizona. Status in the source: approved."
+      "notes": "Highest income limit for children, through KidsCare. KidsCare took no new applications when this period began. The percent does not include the 5 point disregard."
+    },
+    {
+      "effective": {
+        "from": "2024-03-01"
+      },
+      "status": "active",
+      "value": 225,
+      "legal_basis": [
+        {
+          "citation": "AHCCCS, Fact Sheet: KidsCare Expansion",
+          "role": "sets",
+          "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf",
+          "quote": "Arizona increased the KidsCare income eligibility limit to ... 225% of the federal poverty level (FPL) ... , up from 200% FPL. ... may enroll beginning March 1, 2024",
+          "quote_sha256": "1c4dd54b86d03b22fde1c30f37aff8e4fb34216e61db2192363490465e41416d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Requirements, February 1, 2026",
+          "role": "explains",
+          "url": "https://www.azahcccs.gov/Members/Downloads/EligibilityRequirements.pdf",
+          "locator": "KidsCare Children Under Age 19",
+          "quote": "225% FPL ... 1 $2,993.00 ... 2 $4,058.00 ... 3 $5,123.00 ... 4 $6,188.00",
+          "quote_sha256": "e8a0e92bfeecb8e3855de3e5b69fccbebe90c46a37dec56c1c509a38d5e1e351",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS, Fact Sheet: KidsCare Expansion & Parents as Paid Caregivers (updated 2/16/24)",
+          "role": "explains",
+          "url": "https://www.azahcccs.gov/shared/Downloads/News/2024/FactSheet_KidsCareExpansion_ParentsAsPaidCaregivers.pdf",
+          "locator": "Effective Dates",
+          "quote": "may enroll beginning March 1, 2024",
+          "quote_sha256": "627f58b119b1c3f808b2437d720884c2ef79cb7a1d4a91c9dc237380fa662f8d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Arizona",
+          "quote": "Arizona 147 – 141 – 133 104–133 225 – 156",
+          "quote_sha256": "8caf257cc906daf22db00f9906cb07543303d2d25e4adb87886cc2718c2ce8a0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Arizona raised the KidsCare limit from 200 to 225 percent on March 1, 2024, so the stored 200 percent is out of date. The CMS web table still shows 200 because it dates from December 2023."
+      },
+      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
+      "notes": "Highest income limit for children, through KidsCare. The percent does not include the 5 point disregard."
     }
   ],
   "origin": [

@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,11 +70,20 @@
         },
         {
           "citation": "Wyoming DFS POWER rules, maximum payment test",
-          "role": "explains",
+          "role": "sets",
           "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
           "locator": "maximum payment test, (B)(II)",
           "quote": "(II) The $600 or $1200 earn ed income disregard is deducted.",
           "quote_sha256": "a1dae3c376665d725b034351612f38e836b4ce108fb1c47896d3bd7622608307",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table II.A.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table II.A.2",
+          "quote": "Wyoming Maximum Benefit minus net income",
+          "quote_sha256": "1a02884e4c310ade4aa1e8ff2e00c32b0844633f5b909e6f454211400e6bfc7d",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -85,10 +94,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Wyoming compares income after the $600 or $1,200 earnings disregard, not gross income, and it must be less than the maximum payment, not equal to it."
+        "reason": "HHS shows the grant as the maximum benefit less net income on July 1, 2000."
       },
       "title": "Wyoming POWER: income after the earnings disregard must be less than the maximum payment for the unit size.",
-      "notes": "tanfPaymentStandard is the maximum payment for the unit size and shelter status. Workbook source file: stateRules.ts."
+      "notes": "tanfPaymentStandard is the maximum payment for the unit size and shelter status. Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

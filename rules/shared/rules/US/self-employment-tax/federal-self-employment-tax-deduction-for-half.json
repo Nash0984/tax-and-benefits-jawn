@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.deduction-for-half",
+  "title": "Income tax deduction for half of self-employment tax",
+  "statement": "Half of the self-employment tax owed comes off income for federal income tax. The extra 0.9 percent Medicare tax is not part of it.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    },
+    {
+      "fact": "church_employee_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "social_security_wages",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "ref": "federal.self-employment-tax.tax-owed"
+          },
+          "rate": 50,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 164(f)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/164",
+          "quote": "there shall be allowed as a deduction for the taxable year an amount equal to one-half of the taxes imposed by section 1401 (other than the taxes imposed by section 1401(b)(2)) for such taxable year.",
+          "quote_sha256": "11192389e1759d93209d12692193d895aa8c00b858679f008cd02b9beaa9e15e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Income tax deduction for half of self-employment tax",
+      "notes": "This is line 13 of Schedule SE."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026: $10,000 net profit",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 70648
+    },
+    {
+      "name": "Below the floor: nothing to deduct",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 43312,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-deduction-for-half.json"
+    }
+  ]
+}

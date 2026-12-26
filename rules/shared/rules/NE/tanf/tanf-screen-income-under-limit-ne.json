@@ -1,0 +1,131 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ne",
+  "title": "Nebraska ADC (TANF) screening income test",
+  "statement": "True when a new applicant's monthly earnings pass Nebraska's application test: gross earnings less 20 percent, under the standard of need. The rule tests earnings only. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Nebraska Department of Health and Human Services",
+  "jurisdiction": "NE",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                80,
+                {
+                  "fact": "tanf_monthly_gross_earned_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "ref": "tanf.standard-of-need.ne"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "468 NAC 3-001(A)",
+          "role": "sets",
+          "url": "https://govdocs.nebraska.gov/epubs/H8034/R468.0003-2022.pdf",
+          "locator": "3-001(A)",
+          "quote": "(ii) Subtract 20 percent of total gross earned income; (iii) Subtract child care expense paid out of pocket; (iv) The result after step iii is the net, or countable, earned income; (v) Compare the net earned income to the appropriate standard of need for the unit size; (vi) If the net earned income is less than the appropriate standard of need, proceed to #B to calculate payment amount.",
+          "quote_sha256": "12a30250fd421316d2a0db5db88d9f7e1240abf30e1234f13969daaf470e0562",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "468 NAC 3-001(A)",
+          "role": "sets",
+          "url": "https://govdocs.nebraska.gov/epubs/H8034/R468.0003-2022.pdf",
+          "locator": "3-001(A)",
+          "quote": "If the net earned income is greater than or equal to the standard of need, deny the application unless adding a financially responsible individual to an existing Aid to Dependent Children unit.",
+          "quote_sha256": "b6b0f66596b94f5bfa5af6667a94f68d461851dcf340bc4fa6c13ade683bd0e3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The rule text reads earnings only, so unearned income is not a fact here; the regulation text read does not show the step where unearned income comes off. After this test the grant is figured with 50 percent of pay left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $1,333.74 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 133374
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $1,333.75 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 133375
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and four children earning $1,758.74 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 5,
+        "tanf_monthly_gross_earned_income": 175874
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and four children earning $1,758.75 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 5,
+        "tanf_monthly_gross_earned_income": 175875
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/tanf/tanf-screen-income-under-limit-ne.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

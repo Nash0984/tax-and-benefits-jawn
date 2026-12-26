@@ -1,0 +1,189 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.ri",
+  "title": "Rhode Island RI Works payment standard",
+  "statement": "The monthly payment standard that countable income must be under, in cents: $865 for three people, or $800 in subsidized housing.",
+  "program": "tanf",
+  "agency": "Rhode Island Department of Human Services",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                51000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    70100,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        86500,
+                        {
+                          "op": "add",
+                          "args": [
+                            86500,
+                            {
+                              "op": "mul",
+                              "args": [
+                                12500,
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    3
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "tanf_lower_housing_standard_applies"
+                },
+                6500,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-11(e)",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm",
+          "locator": "subsection (e)",
+          "quote": "**(e)** The payment standard is equal to the sum of the following: five hundred ten dollars\n($510) (four hundred forty-five dollars ($445) for a family residing in subsidized\nhousing) for the first person; one hundred ninety-one dollars ($191) for the second\nperson; one hundred sixty-four dollars ($164) for the third person; and one hundred\ntwenty-five dollars ($125) for each additional person.",
+          "quote_sha256": "e8167c531f035958b93a8b01083102f9c92cbc9ec9c978d1efb9825e50818110",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "P.L. 2024, ch. 117, art. 11, section 6",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/PublicLaws/law24/law24117-11.htm",
+          "locator": "Section 6",
+          "quote": "The remainder of this article shall |\n| take effect July 1, 2024. |",
+          "quote_sha256": "970d4aa85eb92f36d1c70f10f39ed29da905d059b25e8b2aa67efd7c5e70405d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "218-RICR-20-00-2, section 2.18.1",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12196/download?language=en",
+          "locator": "Cash Assistance Monthly Standard",
+          "quote": "1 $510.00 $255.00\n2 $701.00 $350.50\n3 $865.00 $432.50\n4 $990.00 $495.00\n5 $1115.00 $557.50\n6 $1,240.00 $620.00\n7 $1,365.00 $682.50\n8 $1,490.00 $745.00",
+          "quote_sha256": "eb13b911fc95685f1798b2955ef56a7b3158cd6f75ac0e1fdc2d0407105d5d41",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "tanf_lower_housing_standard_applies is true when the family lives in subsidized housing, where the rent is held to a percent of income."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $865",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 86500
+    },
+    {
+      "name": "Three people in subsidized housing: $800",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": 80000
+    },
+    {
+      "name": "Fifteen people: $2,365, as the regulation prints",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 15,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 236500
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/tanf/tanf-payment-standard-ri.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

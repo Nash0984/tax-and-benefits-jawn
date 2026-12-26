@@ -1,0 +1,156 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.il",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Illinois",
+  "statement": "Illinois' Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. People who are 65 or older, blind, or disabled qualify with countable income up to 100 percent of the poverty guideline and resources up to $17,500 for one person or a couple. A person with more income can spend down to $1,330 a month, or $1,803 for a couple, with resources up to $17,500 for one person or a couple. Also ignored, beyond the usual SSI exclusions: $25 a month in place of the $20 SSI exclusion, and another $25 for a spouse who has or asks for AABD Medical.",
+  "program": "medicaid",
+  "agency": "Illinois Department of Human Services",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 1750000,
+        "poverty_level_group_resource_limit_couple_cents": 1750000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180300,
+        "medically_needy_resource_individual_cents": 1750000,
+        "medically_needy_resource_couple_cents": 1750000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$25 a month in place of the $20 SSI exclusion, and another $25 for a spouse who has or asks for AABD Medical."
+      },
+      "legal_basis": [
+        {
+          "citation": "Illinois DHS WAG 25-03-02 (2), Medical FPLs",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=21741",
+          "locator": "AABD Medical table. First column: AABD 100% FPL",
+          "quote": "|1 |$ 1,330 |$2,660 |$ 1,330 |$ 1,331 - 1,595 |$ 1,596 - 1,794 |$ 4,655 | |2 |1,803 |3,606 |1,803 |1,804 - 2,163 |2,164 - 2,433 |6,311 |",
+          "quote_sha256": "f4141cac2b4be5fb4388c825e3fa3c157718e83c27dd672dd7d2f3d35ef2fdbb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS WAG 25-03-02 (2), Resources",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=21741",
+          "quote": "|AABD Medical |$17,500 |$17,500 |NA |",
+          "quote_sha256": "400a3a1a01fdbbb8db88d98ec2150403d1d89444b7eae19fea2587c93f9fcaf8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS PM 08-02-01",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=15350",
+          "quote": "the first $25 of earned or unearned income is exempt, except for contributions, and SSI on MANG cases.",
+          "quote_sha256": "ed49017bd33c3e0c65f85f974416505d13e819c1a5b51b30647f12d29cbf1a04",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "89 Ill. Adm. Code 120.10(d)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-89-SS-120.10",
+          "quote": "For AABD MANG, if a person's countable nonexempt income is greater than the applicable MANG standard and/or countable nonexempt resources are over the applicable resource disregard, the person must meet the spenddown obligation",
+          "quote_sha256": "c8f30b6d16dd079094e46c5e3ba85ae21c82ad08e6757a0d72dac583fc7d2fec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS PM I-03-00",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=12277",
+          "quote": "A person who is aged (at least 65 years old) or blind or has a disability may qualify for AABD Medical",
+          "quote_sha256": "d6831d7743927ad5b4f007cf2120c4cdbaf68763e304392b67134df433bb6645",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS MR #23.38",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/page.aspX?item=149095",
+          "quote": "Effective 05/12/2023, the AABD medical resource limit has been increased to $17,500 for non-MAGI programs.",
+          "quote_sha256": "d99934f65ef4789bd36c884b4785b3d4c0d194a3dfc3b2db9a8b42ba45dcf59f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS MR #26.11",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/Page.aspx?item=177031",
+          "quote": "The mass change will occur in March, effective April 2026.",
+          "quote_sha256": "484f0e2ccaddb7550590aae06da1c4d33b06d99f08ff69aa8ee93452f0d792ef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Illinois",
+          "quote": "|Illinois |209(b) |X |",
+          "quote_sha256": "84b7799e8fa33a515b7c61478114c031466686462fafa8e477ccef3f416dda90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Illinois uses one AABD Medical standard for everyone, 100 percent of poverty, and spends down to the same amount. There is no separate limit at the SSI rate, so those entries are empty. The $17,500 resource limit is for the household, whatever its size, and dates from May 12, 2023. The dollar amounts for the spend down are 100 percent of the 2026 guideline from April 1, 2026, and change when the agency adopts a new guideline. A limit stated as a percent of the poverty guideline has no yearly version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 1750000,
+        "poverty_level_group_resource_limit_couple_cents": 1750000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180300,
+        "medically_needy_resource_individual_cents": 1750000,
+        "medically_needy_resource_couple_cents": 1750000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$25 a month in place of the $20 SSI exclusion, and another $25 for a spouse who has or asks for AABD Medical."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/medicaid/medicaid-aged-blind-disabled-standards-il.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

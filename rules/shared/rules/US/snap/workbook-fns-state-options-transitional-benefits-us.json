@@ -16,30 +16,31 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2002-10-01"
       },
       "status": "active",
-      "value": "States may provide transitional SNAP benefits for up to 5 months to households leaving TANF, calculated using the TANF benefit amount.",
+      "value": "An agency may give transitional SNAP benefits for up to 5 months to a household that leaves TANF. The amount is what the household got in SNAP the month before TANF ended, adjusted for the lost TANF income.",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail, row 11, column value_description (no citation in the source row)",
+          "citation": "7 U.S.C. 2020(s) and note on Pub. L. 107-171 sec. 4115(a)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.27#p-273.27(a)",
-          "quote": "When a household leaves TANF, MOE, or a SFCA program, a State agency that has elected this option shall freeze the household's benefit allotment for up to 5 months after making an adjustment for the loss of TANF, MOE, or the SFCA.",
-          "quote_sha256": "6f4598ff87e6ffa1313511ce448c8e886844de8141baadf9538457920511afd3"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title7/html/USCODE-2023-title7-chap51-sec2020.htm",
+          "quote": "a household may receive transitional supplemental nutrition assistance program benefits for a period of not more than 5 months after the date on which cash assistance is terminated. ... equal to the allotment received in the month immediately preceding the date on which cash assistance was terminated ... Amendment by sections 4115(a) and 4116(a) of Pub. L. 107–171 effective Oct. 1, 2002",
+          "quote_sha256": "4b4643feb6f0058e0e731878d2ecdc07663bf9266ab0d86dbe0176f9098720d3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The five month choice began October 1, 2002. The stored text says the benefit is worked out from the TANF amount. The law freezes the SNAP amount from the month before TANF ended and adjusts it for the lost TANF."
       },
       "title": "Transitional SNAP Benefits",
-      "notes": "option_name: Transitional SNAP Benefits. eligibility_impact: Continues SNAP for up to 5 months after TANF exit without reapplication. benefit_impact: Benefit based on TANF grant amount; may differ from standard calculation. Workbook source file: seedFnsStateOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedFnsStateOptions.ts. A three month version existed under an earlier rule."
     }
   ],
   "origin": [

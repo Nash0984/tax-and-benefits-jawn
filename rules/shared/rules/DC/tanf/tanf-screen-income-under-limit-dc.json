@@ -1,0 +1,165 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.dc",
+  "title": "District of Columbia TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes the District's test: gross earnings less $160, plus unearned income, at or under the payment level for the family. For three people that is $963 of earnings. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "District of Columbia Department of Human Services",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        16000
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_monthly_unearned_income"
+                }
+              ]
+            },
+            {
+              "ref": "tanf.payment-standard.dc"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DC TANF State Plan (October 2026), Benefit Calculation",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "Benefit Calculation",
+          "quote": "For applicants, D.C. disregards on a monthly\nbasis, the first $160 of earnings for work expenses.",
+          "quote_sha256": "6146c1be61bfbc48b55ecdbbd6136f8a5ddeb45ca23b3a90820b6a278d5c1622",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC TANF State Plan (October 2026), Benefit Calculation",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+          "locator": "Benefit Calculation",
+          "quote": "If the applicant’s remaining countable income\nexceeds D.C.’s maximum payment level, the applicant is ineligible for\nbenefits.",
+          "quote_sha256": "6ebd2d8bf786f33cc449aac3b55eb5c3dd2e7ad0ff684f741f87f1176f622983",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC DHS, Income Limits and Maximum Monthly TANF Benefit Amounts",
+          "role": "explains",
+          "url": "https://dhs.dc.gov/service/tanf-district-families",
+          "locator": "Maximum Monthly Earnings at Application column",
+          "quote": "|3 |$803 |$963 |",
+          "quote_sha256": "dcb1cc902f4b6d228cd6ccc2fad3fa65a0f901314807da97831d3fefcd3ad3db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Code 4-205.11(a)(3)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11",
+          "locator": "(a)(3)",
+          "quote": "(3) For initial applicants, determine whether the monthly income, after disregards allowed under paragraph (1) or (2) of this section, exceeds the standard of assistance. If so, the family is ineligible for assistance;",
+          "quote_sha256": "4703c68ee4699fed3d165bb2688f378494480bf106fa799a9858035b2c322afd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The $160 is taken once: the agency prints one earnings limit for each family size, $160 over the payment level. Child care adds $175 a month for each child 2 or older and $200 for each younger child. D.C. Code 4-205.10(a) also says a family whose gross income is over the standard of assistance is not eligible; the agency does not apply that to earnings under its printed limits, and its printed limits are used here."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $963.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 96300,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $963.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 96301,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $589.00 a month and $200.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 58900,
+        "tanf_monthly_unearned_income": 20000
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and one child earning $589.01 and $200.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 58901,
+        "tanf_monthly_unearned_income": 20000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/tanf/tanf-screen-income-under-limit-dc.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

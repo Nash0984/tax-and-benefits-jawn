@@ -25,7 +25,8 @@ test('all ten jurisdiction snapshots cover the actual sample application dates w
     for (const sample of fixtures) {
       assert.equal(rules.describe(sample.appliedOn).status, 'source_matched', `${profile.stateCode} ${sample.appliedOn}`);
     }
-    assert.equal(db.prepare('SELECT count(*) AS n FROM jurisdiction_income_sources').get().n, 1);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM jurisdiction_income_sources').get().n,
+      pack.snapshots.filter(({ stateCode }) => stateCode === profile.stateCode).length);
   }
   const mdRules = service(t, 'MD').rules;
   const md = mdRules.screen(scenario);
@@ -45,7 +46,8 @@ test('state source periods do not inherit federal fiscal dates or extrapolate mi
   assert.equal(md.forDate('2026-09-30'), null);
   assert.ok(md.forDate('2026-10-01'));
   assert.ok(md.forDate('2026-11-13'));
-  assert.equal(md.forDate('2026-11-14'), null, 'unknown end dates are evidence-bounded, not assumed to last a year');
+  const ca = service(t, 'CA').rules;
+  assert.equal(ca.forDate('2027-10-01'), null);
   const wa = service(t, 'WA').rules;
   assert.ok(wa.forDate('2027-03-31'));
   assert.equal(wa.forDate('2027-04-01'), null);
@@ -59,6 +61,52 @@ test('state source periods do not inherit federal fiscal dates or extrapolate mi
   assert.throws(() => noIncrementRules.screen({ ...scenario, householdSize: 9 }), /does not support an income amount/);
   assert.throws(() => md.screen({ ...scenario, stateCode: 'PA' }), /whole-dollar income/);
   assert.throws(() => md.screen({ ...scenario, grossMonthlyIncome: '3608' }), /whole-dollar income/);
+});
+
+test('the four rechecked tables carry on with the same amounts and stop on their own last day', (t) => {
+  const lastDays = { MD: '2027-09-30', PA: '2027-09-30', CT: '2027-09-30', MA: '2027-01-31' };
+  for (const [stateCode, lastDay] of Object.entries(lastDays)) {
+    const { rules } = service(t, stateCode);
+    const before = rules.forDate('2026-11-13');
+    const after = rules.forDate('2026-11-14');
+    assert.notEqual(after.id, before.id, 'a stored table is never rewritten');
+    assert.equal(before.reviewedOn, '2026-11-13');
+    assert.equal(after.reviewedOn, '2026-12-26');
+    assert.deepEqual(after.grossMonthlyBySize, before.grossMonthlyBySize);
+    assert.equal(after.eachAdditionalMember, before.eachAdditionalMember);
+    assert.equal(after.tableEffectiveFrom, before.effectiveFrom);
+    assert.equal(rules.forDate(lastDay).id, after.id);
+    const [year, month, day] = lastDay.split('-').map(Number);
+    const next = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+    assert.equal(rules.forDate(next), null, `${stateCode} has no table after ${lastDay}`);
+  }
+});
+
+test('a table with no end day is supported only through the day it was last checked', (t) => {
+  const openEnded = structuredClone(pack);
+  openEnded.snapshots = openEnded.snapshots.filter(({ id }) => id === 'md-snap-categorical-2026-oct');
+  const byPack = service(t, 'MD', openEnded).rules;
+  assert.ok(byPack.forDate('2026-11-13'));
+  assert.equal(byPack.forDate('2026-11-14'), null);
+  openEnded.snapshots[0] = { ...openEnded.snapshots[0], reviewedOn: '2026-12-26' };
+  const byTable = service(t, 'MD', openEnded).rules;
+  assert.ok(byTable.forDate('2026-12-26'));
+  assert.equal(byTable.forDate('2026-12-27'), null);
+  for (const wrong of [{ reviewedOn: '2026-02-30' }, { tableEffectiveFrom: '2026-10-02' }]) {
+    const changed = structuredClone(openEnded);
+    Object.assign(changed.snapshots[0], wrong);
+    assert.throws(() => validateJurisdictionIncomeSources(changed), /Invalid dated jurisdiction income source package/);
+  }
+});
+
+test('an agency that already stored the November tables starts with the rechecked ones added', (t) => {
+  const db = openDatabase(':memory:');
+  t.after(() => db.close());
+  const start = (sourcePack) => createJurisdictionIncomeRules({ db, agencyId: 'test-demo', stateCode: 'MA', sourcePack, clock });
+  const november = structuredClone(pack);
+  november.snapshots = november.snapshots.filter(({ reviewedOn }) => reviewedOn === undefined);
+  assert.equal(start(november).forDate('2026-12-26'), null);
+  assert.equal(start(pack).screen({ ...scenario, applicationDate: '2026-12-26' }).incomeLimit, 3607);
 });
 
 test('jurisdiction and program codes match regardless of casing', (t) => {

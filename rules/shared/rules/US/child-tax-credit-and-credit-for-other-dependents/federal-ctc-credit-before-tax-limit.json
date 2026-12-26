@@ -1,9 +1,9 @@
 {
   "format": "rule-record/1",
   "id": "federal.ctc.credit-before-tax-limit",
-  "title": "Child Tax Credit and credit for other dependents before the tax limit, tax year 2026",
-  "description": "$2,200 for each qualifying child under 17 and $500 for each other dependent, less $50 for each $1,000 (or part) of modified adjusted gross income over $200,000 ($400,000 for a joint return).",
-  "statement": "The credit is $2,200 for each qualifying child under 17 plus $500 for each other dependent. It goes down $50 for each $1,000, or part of $1,000, of modified adjusted gross income over $400,000 on a joint return or $200,000 otherwise.",
+  "title": "Child Tax Credit and credit for other dependents before the tax limit, tax years 2026 and 2027",
+  "description": "$2,200 in 2026, or $2,300 in 2027, for each qualifying child under 17 and $500 for each other dependent, less $50 for each $1,000 (or part) of modified adjusted gross income over $200,000 ($400,000 for a joint return).",
+  "statement": "The credit is $2,200 in tax year 2026, or $2,300 in tax year 2027, for each qualifying child under 17 plus $500 for each other dependent. It goes down $50 for each $1,000, or part of $1,000, of modified adjusted gross income over $400,000 on a joint return or $200,000 otherwise.",
   "program": "child-tax-credit-and-credit-for-other-dependents",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -171,6 +171,153 @@
         }
       },
       "notes": "The $50 for each $1,000 is written into the logic because the repo's figure for it (workbook.yaml.tax-ctc-ctc-phaseout-rate-cents-per-1k-dollars.us) is stored as text. The $500 figure (drive.fact-register.credit-for-other-dependents-nonrefundable.us) starts 2026-10-25 in the repo, so tests read it on 2026-12-31."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "register.ctc-max-per-child-cents.default.us"
+                        },
+                        {
+                          "fact": "ctc_qualifying_children"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "drive.fact-register.credit-for-other-dependents-nonrefundable.us"
+                        },
+                        {
+                          "fact": "other_dependents"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    5000,
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "add",
+                          "args": [
+                            {
+                              "op": "max",
+                              "args": [
+                                0,
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "modified_adjusted_gross_income"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "filing_status"
+                                            },
+                                            "married_filing_jointly"
+                                          ]
+                                        },
+                                        {
+                                          "ref": "workbook.yaml.tax-ctc-ctc-phaseout-start-joint-cents.us"
+                                        },
+                                        {
+                                          "ref": "workbook.yaml.tax-ctc-ctc-phaseout-start-single-cents.us"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            99999
+                          ]
+                        },
+                        100000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.05(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.05(1)",
+          "quote": "For taxable years beginning in 2027, the maximum amount of the credit allowed under § 24(a) is $2,300.",
+          "quote_sha256": "aa248faabcb0adc87c94b91aa06f67299460613cc7932879453c97f73cd49122",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(4)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(h)(4)(A)",
+          "quote": "The credit determined under subsection (a) (after the application of paragraph (2)) shall be increased by $500 for each dependent of the taxpayer (as defined in section 152) other than a qualifying child described in subsection (c).",
+          "quote_sha256": "ac66a183dc387fd42e1541333d94254ed2f079c05435523f5c20ca544041a9d6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(b)(1)",
+          "quote": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer’s modified adjusted gross income exceeds the threshold amount.",
+          "quote_sha256": "19ad57736ae000efa248882d7bd2453e38effd9ad4f380b0f17b1c01b4058362",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(3)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(h)(3)",
+          "quote": "the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).",
+          "quote_sha256": "ddcae361efc974a1e5e9aba84da0775c47fdc3e2b7965ae1ffdb88287bd5c56d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula is the same in 2027 and now reads $2,300 for each qualifying child."
+      },
+      "notes": "Tax year 2027. The $500, the $50 for each $1,000 and the $200,000 and $400,000 thresholds are set by statute and did not change."
     }
   ],
   "tests": [
@@ -294,6 +441,39 @@
         "filing_status": "single"
       },
       "expect": 165000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household, 2 children: 2 times $2,300",
+      "on": "2027-12-31",
+      "facts": {
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0,
+        "modified_adjusted_gross_income": 4500000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 460000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: one child and one other dependent: $2,300 plus $500",
+      "on": "2027-12-31",
+      "facts": {
+        "ctc_qualifying_children": 1,
+        "other_dependents": 1,
+        "modified_adjusted_gross_income": 6000000,
+        "filing_status": "single"
+      },
+      "expect": 280000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: joint return $1 over $400,000 with 2 children loses $50",
+      "on": "2027-12-31",
+      "facts": {
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0,
+        "modified_adjusted_gross_income": 40000100,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 455000
     }
   ],
   "origin": [

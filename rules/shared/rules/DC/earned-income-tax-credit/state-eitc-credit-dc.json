@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.dc",
-  "title": "District of Columbia earned income credit for tax year 2026",
-  "statement": "The District earned income tax credit for tax year 2026, in cents: 85 percent of the federal credit with a qualifying child (tax years 2026 to 2028). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. For filers with a qualifying child only. The District's credit for filers without a qualifying child follows its own schedule (47-1806.04(f)(1)(C)) and is not held here, so state-eitc.credit-amount gives the District only when eitc_qualifying_children is 1 or more.",
+  "title": "District of Columbia earned income credit for tax years 2026 to 2028",
+  "statement": "The District earned income tax credit for tax years 2026 to 2028, in cents: 85 percent of the federal credit with a qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. For filers with a qualifying child only. The District's credit for filers without a qualifying child follows its own schedule (47-1806.04(f)(1)(C)) and is not held here, so state-eitc.credit-amount gives the District only when eitc_qualifying_children is 1 or more.",
   "program": "earned-income-tax-credit",
   "agency": "District of Columbia Office of Tax and Revenue",
   "jurisdiction": "DC",
@@ -67,6 +67,60 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. For filers with a qualifying child only. The District's credit for filers without a qualifying child follows its own schedule (47-1806.04(f)(1)(C)) and is not held here, so state-eitc.credit-amount gives the District only when eitc_qualifying_children is 1 or more."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2028-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 85,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Code 47-1806.04(f)(1)(B-2)(ii), as amended by D.C. Law 26-189",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "quote": "(ii) If a return is filed for a full calendar or fiscal year beginning after December 31, 2025, but before January 1, 2029, an individual with a qualifying child who is allowed an earned income tax credit under § 32 of the Internal Revenue Code of 1986 shall be allowed a credit against the tax imposed by this chapter for the taxable year in an amount equal to 85% of the earned income tax credit allowed under § 32 of the Internal Revenue Code of 1986.",
+          "quote_sha256": "91bc408274dde72bb5fa08ddec2b85e8e884efb3d6961de2068b03bb5f596e4d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Office of Tax and Revenue, Notice of Oct. 1, 2026, Tax Changes",
+          "role": "explains",
+          "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+          "quote": "For tax years 2026 through 2028, eligible taxpayers with a qualifying child may receive a District Earned Income Tax Credit equal to 85% of the federal Earned Income Tax Credit.",
+          "quote_sha256": "5df2cc4f2e42571735ea71b0a2b5abffeb88652a696a0974edc6a1ecbad4fa16",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Code 47-1806.04(f)(3)(A)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "locator": "47-1806.04(f)(3)(A)",
+          "quote": "(3) (A) The credit allowed under this subsection shall be refundable to the individual claiming the credit.",
+          "quote_sha256": "4b216dbb835cb7bb3941c068de5f0c8d7a4b6d96d2701677702cf2b5083fa279",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets 85 percent for tax years 2026 through 2028."
+      },
+      "notes": "The law sets 85 percent for tax years 2026 through 2028 and 100 percent from tax year 2029. For filers with a qualifying child only."
     }
   ],
   "tests": [
@@ -77,6 +131,14 @@
         "federal_eitc": 400000
       },
       "expect": 340000
+    },
+    {
+      "name": "$2,000 federal credit: $1,700 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 170000
     }
   ],
   "origin": [

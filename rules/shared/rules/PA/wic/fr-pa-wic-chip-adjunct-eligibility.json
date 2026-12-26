@@ -49,21 +49,35 @@
       },
       "legal_basis": [
         {
-          "citation": "Pennsylvania WIC Policy Manual, Policy 3.06, Program Eligibility, Section C.5.h (effective June 23, 2025)",
-          "url": "https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf",
-          "locator": "Section C.5.h",
-          "quote": "Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.",
+          "citation": "Pennsylvania WIC Policy 3.06, Program Eligibility",
           "role": "sets",
-          "quote_sha256": "bf8217b4fa3289079d39181868fe3f31779b06905b73929bcdb8a62151a25d8e"
+          "url": "https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf",
+          "locator": "C.5.h",
+          "quote": "Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.",
+          "quote_sha256": "bf8217b4fa3289079d39181868fe3f31779b06905b73929bcdb8a62151a25d8e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania WIC Policy 3.06, Program Eligibility",
+          "role": "explains",
+          "url": "https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf",
+          "locator": "page header",
+          "quote": "State Effective Date: June 23, 2025",
+          "quote_sha256": "ba6d216795c545cb20478911a7d16edaedfdf2b9a3026f9d552ecc35d304c527",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Replit Agent",
-        "at": "2026-12-09",
-        "reason": "Correct the false CHIP adjunct claim and align this check with Pennsylvania WIC Policy 3.06, Sections C.5.h–i."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The policy text and its effective date both match the record."
       },
       "title": "Pennsylvania WIC CHIP Non-Adjunct Eligibility - CHIP Does Not Establish Income Eligibility",
-      "notes": "Pennsylvania WIC Policy 3.06, Section C.5.h, lists SNAP, MA, LIHEAP, and TANF as adjunctive income-eligibility pathways and expressly excludes CHIP. Section C.5.i requires traditional income screening when the applicant is not adjunctively income eligible or adjunct eligibility cannot be substantiated. This record checks the implication CHIP enrollment -> independently established traditional WIC income eligibility; it does not grant eligibility based on CHIP. The wicIncomeEligible input must be based on traditional income-screening evidence and must not be set true because chipEnrolled is true. Passing this check does not determine overall WIC eligibility, categorical eligibility, or nutritional risk."
+      "notes": "Pennsylvania WIC Policy 3.06, Section C.5.h, lists SNAP, MA, LIHEAP, and TANF as adjunctive income-eligibility pathways and expressly excludes CHIP. Section C.5.i requires traditional income screening when the applicant is not adjunctively income eligible or adjunct eligibility cannot be substantiated. This record checks the implication CHIP enrollment -> independently established traditional WIC income eligibility; it does not grant eligibility based on CHIP. The wicIncomeEligible input must be based on traditional income-screening evidence and must not be set true because chipEnrolled is true. Passing this check does not determine overall WIC eligibility, categorical eligibility, or nutritional risk. June 23, 2025 is the effective date of the policy version that holds this sentence. An earlier version may have said the same."
     }
   ],
   "origin": [

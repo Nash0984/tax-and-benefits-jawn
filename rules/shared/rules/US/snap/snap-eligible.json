@@ -128,7 +128,8 @@
         "rent": 80000,
         "util": 0,
         "homeless": false,
-        "homeless_actual": false
+        "homeless_actual": false,
+        "jurisdiction_code": "PA"
       },
       "expect": true
     },
@@ -147,7 +148,70 @@
         "rent": 80000,
         "util": 0,
         "homeless": false,
-        "homeless_actual": false
+        "homeless_actual": false,
+        "jurisdiction_code": "PA"
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska, 4 people one cent over the gross limit of $4,469",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "earned": 446901,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 0,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-urban"
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska, 4 people at $3,600, over the 48-State limit but within Alaska's",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "earned": 360000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 0,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-urban"
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania, 4 people at $3,600, over the 48-State limit",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "earned": 360000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 0,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "PA"
       },
       "expect": false
     }

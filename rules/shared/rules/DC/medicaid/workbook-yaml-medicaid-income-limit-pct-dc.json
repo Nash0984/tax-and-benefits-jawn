@@ -15,27 +15,80 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "value": 215,
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR 435.119; D.C. Code Sec. 4-1345",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: District of Columbia",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... District of Columbia 319% 319% 319% N/A 319% N/A 216% 210% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "f54fd7c38a641d2ecb45a9ebd554454f4b9473926ae2a5a0e1bb4279e94328fa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DC DHCF, Medicaid Director Letter 25-02",
+          "role": "sets",
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/publication/attachments/MDL_25-02-Medicaid_PCR_and_CA_Income_Change_Eff_01_01_26_1.pdf",
+          "locator": "Page 2, table",
+          "quote": "Current Childless Adult (Ending 12/31/2025) ... 210% + 5% disregard",
+          "quote_sha256": "31ba8193fad1cd7e795df0431df3914bc1acf06874100d70e6f94fa730e57131",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 215 percent ended December 31, 2025. The District lowered the adult limit to 138 percent from January 1, 2026. The 215 percent limit dates from January 1, 2014."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - District of Columbia (215% FPL - above federal ACA floor). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"District of Columbia | 319% | 319% | 319% | N/A | 319% | N/A | 216% | 210% 7\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Limit for childless adults. The percent includes the 5 point disregard; the standard itself was 210 percent. Parents and caretaker relatives had a limit of 221 percent."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": 138,
+      "legal_basis": [
+        {
+          "citation": "DC DHCF, Medicaid Director Letter 25-02",
+          "role": "sets",
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/publication/attachments/MDL_25-02-Medicaid_PCR_and_CA_Income_Change_Eff_01_01_26_1.pdf",
+          "locator": "Page 1",
+          "quote": "Effective January 1, 2026, the income limits for PCRs and Childless Adults will be reduced to 138% of the Federal Poverty Limit (FPL).",
+          "quote_sha256": "153136a1c63069c491aeed975f43b39054d616dc2eab5676e35b4249295c6fcb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: District of Columbia",
+          "quote": "District of Columbia 133 133",
+          "quote_sha256": "2404ef14d721d4958bf388dbf83228750b9bf032416b7ab77f1bfce2618d788a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 215 percent ended December 31, 2025. The District lowered the adult limit to 138 percent from January 1, 2026. The 215 percent limit dates from January 1, 2014."
+      },
+      "title": "MEDICAID income_limit_pct",
+      "notes": "Limit for childless adults and for parents and caretaker relatives. The percent includes the 5 point disregard."
     }
   ],
   "origin": [

@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2001-10-01"
       },
       "status": "active",
       "logic": {
@@ -67,6 +67,24 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 607(a)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(a)(1)",
+          "quote": "shall achieve the minimum participation rate specified in the following table for the fiscal year with respect to all families receiving assistance",
+          "quote_sha256": "74e8484e8fb1ac83f2e28f2b5c8078341ae6536ddb4bc0f81e92717ba684bf22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(a)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(a)(1) table",
+          "quote": "| 2002 or thereafter | 50. |",
+          "quote_sha256": "1da79200dc7c40aa380043bc2b4fd4fe829156aa9c680d75836949e021882275",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "45 CFR 261.21",
           "role": "sets",
           "url": "https://www.ssa.gov/OP_Home/ssact/title04/0407.htm",
@@ -75,16 +93,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law phased the rate in from 25 percent (fiscal year 1997) to 50 percent (fiscal year 2002 and after), so the 50 percent figure starts October 1, 2001."
       },
       "title": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance",
-      "notes": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: tanf_state_participation_rate_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: tanf_state_participation_rate_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The table sets 50 percent for fiscal year 2002 and after, and fiscal year 2002 began October 1, 2001."
     }
   ],
   "origin": [

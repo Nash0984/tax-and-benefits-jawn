@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1981-10-01"
       },
       "status": "active",
       "logic": {
@@ -72,24 +72,33 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(a); 7 U.S.C. Sec. 2014(c)",
+          "citation": "46 FR 44712 (Sept. 4, 1981), interim rule under Pub. L. 97-35 sec. 104",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)(1)(i)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1981-09-04/pdf/FR-1981-09-04.pdf",
+          "quote": "the provisions contained in this final rule need to be implemented on or before October 1,1981 for all new applicants and recertifications ... The gross income eligibility standards for the Food Stamp Program shall be as follows: (1) The income eligibility standards for the contiguous 48 States and the District of Columbia, Guam, Puerto Rico and the Virgin Islands shall be 130 percent",
+          "quote_sha256": "7971c34ca93ba952c362905698b4e62e92f4abd5fd7aa78c9f9438e32036671c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
           "quote": "The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be 130 percent of the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
-          "quote_sha256": "edd1efd1080f1bb2df6534d41b881788d88e4619ff1010e2c297a86416f7c2a8"
+          "quote_sha256": "edd1efd1080f1bb2df6534d41b881788d88e4619ff1010e2c297a86416f7c2a8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal 130 percent gross income test began with the 1981 law, and USDA told agencies to use it from October 1, 1981. The stored October 1, 2025 date was borrowed. The percent is still in 7 CFR 273.9(a)(1)."
       },
       "title": "Wyoming SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Wyoming has not elected Broad-Based Categorical Eligibility.",
-      "notes": "Wyoming SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Wyoming has not elected Broad-Based Categorical Eligibility. Decides: snap_wy_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Wyoming SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Wyoming has not elected Broad-Based Categorical Eligibility. Decides: snap_wy_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Applies to households without an elderly or disabled member. Agencies had to use this test from October 1, 1981."
     }
   ],
   "origin": [

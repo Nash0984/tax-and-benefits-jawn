@@ -1,0 +1,279 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.pa",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Pennsylvania",
+  "statement": "Pennsylvania's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The poverty level group reaches 100 percent of the poverty guideline, with resources up to $2,000, or $3,000 for a couple. The SSI related limit is $1,016.10 a month, or $1,524.30 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $425 a month, or $442 for a couple, with resources up to $2,400, or $3,200 for a couple.",
+  "program": "medicaid",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 101610,
+        "ssi_related_income_couple_cents": 152430,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42500,
+        "medically_needy_income_couple_cents": 44200,
+        "medically_needy_resource_individual_cents": 240000,
+        "medically_needy_resource_couple_cents": 320000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Pennsylvania",
+          "quote": "|Pennsylvania |1634 |X |",
+          "quote_sha256": "b8bb5cc9d5136f49bab9a0502a80eba5818d85372fdda3ac263b1470c5fb6394",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 319, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/319_Healthy_Horizons/319_Appendix_A.htm",
+          "quote": "Income Limits - 100% of the Federal Poverty Guidelines Effective 1/13/2026",
+          "quote_sha256": "e35f8018ca1eca4bec9931859edf7e4890d87d205c8f1e59d849ff101f0815cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 340, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/340_Resources/340_Appendix_A.htm",
+          "quote": "| One individual Two individuals | $2,000 $3,000 |",
+          "quote_sha256": "0e29694b25ce553abf4e8d71c00f222c80af85f7387c2291ca9a1df069d2ddb3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 368, Appendix B",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/368_Determining_Eligibility_for_NMP/Appendix_B__Supplemental_Security_Income_Benefit_Lefvels--SSI-Related.htm",
+          "quote": "1 individual $1,016.10",
+          "quote_sha256": "ffd543186c026596de742000cc0075cf992816b3a259b8fbc3a23a834d2cf118",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 368, Appendix B",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/368_Determining_Eligibility_for_NMP/Appendix_B__Supplemental_Security_Income_Benefit_Lefvels--SSI-Related.htm",
+          "quote": "2 individuals $1,524.30",
+          "quote_sha256": "179ff70f78078b44beff7131ab7a3c6cf3892b308a7021ed86a854ad7b0c4a35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medicaid for older people and people with disabilities",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/aging-physical-disabilities/medicaid-older-people-and-people-with-disabilities",
+          "locator": "One person",
+          "quote": "| 1 | $ 425 | $ 2,550 |",
+          "quote_sha256": "5afb6325907f439a924fbf10dabed417f0febedf028ba50ac343ef5e60979059",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medicaid for older people and people with disabilities",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/aging-physical-disabilities/medicaid-older-people-and-people-with-disabilities",
+          "locator": "Two people",
+          "quote": "| 2 | $ 442 | $ 2,650 |",
+          "quote_sha256": "b390725889876dac1fa001b932455b35239db37587204247691954d83177a217",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 340, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/340_Resources/340_Appendix_A.htm",
+          "quote": "|One person Two persons Each additional person |$2,400 $3,200 $300 |",
+          "quote_sha256": "92bc27de3c17d05a6571e7224256e357b8eab988d1a4a14e749f8db5c013b308",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The poverty level group is Healthy Horizons, categorically needy. The SSI related amount includes the Pennsylvania supplement of $22.10, or $33.30 for a couple. The agency works out the medically needy level over six months: $2,550 for one person and $2,650 for two. The sources read show no disregard beyond SSI's."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 105110,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42500,
+        "medically_needy_income_couple_cents": 44200,
+        "medically_needy_resource_individual_cents": 240000,
+        "medically_needy_resource_couple_cents": 320000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Pennsylvania",
+          "quote": "|Pennsylvania |1634 |X |",
+          "quote_sha256": "b8bb5cc9d5136f49bab9a0502a80eba5818d85372fdda3ac263b1470c5fb6394",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 319, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/319_Healthy_Horizons/319_Appendix_A.htm",
+          "quote": "Income Limits - 100% of the Federal Poverty Guidelines Effective 1/13/2026",
+          "quote_sha256": "e35f8018ca1eca4bec9931859edf7e4890d87d205c8f1e59d849ff101f0815cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 340, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/340_Resources/340_Appendix_A.htm",
+          "quote": "| One individual Two individuals | $2,000 $3,000 |",
+          "quote_sha256": "0e29694b25ce553abf4e8d71c00f222c80af85f7387c2291ca9a1df069d2ddb3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Long-Term Care Handbook 468, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ltc/468_Eligibility_and_Payment/468_Appendix_A.htm",
+          "quote": "SSI Monthly 1 Person Limit -- Effective 1/1/202 7 | $1,051.10",
+          "quote_sha256": "dbf820311b3c05a68bfc85e6d4e1e0775b903a5b860657dc8c0a29d0e03ab8d7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medicaid for older people and people with disabilities",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/aging-physical-disabilities/medicaid-older-people-and-people-with-disabilities",
+          "locator": "One person",
+          "quote": "| 1 | $ 425 | $ 2,550 |",
+          "quote_sha256": "5afb6325907f439a924fbf10dabed417f0febedf028ba50ac343ef5e60979059",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS, Medicaid for older people and people with disabilities",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/aging-physical-disabilities/medicaid-older-people-and-people-with-disabilities",
+          "locator": "Two people",
+          "quote": "| 2 | $ 442 | $ 2,650 |",
+          "quote_sha256": "b390725889876dac1fa001b932455b35239db37587204247691954d83177a217",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Medical Assistance Handbook 340, Appendix A",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/340_Resources/340_Appendix_A.htm",
+          "quote": "|One person Two persons Each additional person |$2,400 $3,200 $300 |",
+          "quote_sha256": "92bc27de3c17d05a6571e7224256e357b8eab988d1a4a14e749f8db5c013b308",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The agency published only the 2027 amount for one person, so the couple amount is left out. The medically needy level is a fixed amount: $2,550 over six months for one person and $2,650 for two. The sources read show no disregard beyond SSI's."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania on 2026-12-25: $1,016.10 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 101610,
+        "ssi_related_income_couple_cents": 152430,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42500,
+        "medically_needy_income_couple_cents": 44200,
+        "medically_needy_resource_individual_cents": 240000,
+        "medically_needy_resource_couple_cents": 320000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Pennsylvania on 2027-01-01: $1,051.10 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 105110,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42500,
+        "medically_needy_income_couple_cents": 44200,
+        "medically_needy_resource_individual_cents": 240000,
+        "medically_needy_resource_couple_cents": 320000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/medicaid/medicaid-aged-blind-disabled-standards-pa.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

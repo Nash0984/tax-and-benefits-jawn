@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.snap_child_support_deduction"
   ],
-  "title": "Legally obligated child support payments paid by a household member to a non-household member shall be deducted from income",
-  "statement": "Legally obligated child support payments paid by a household member to a non-household member shall be deducted from income",
+  "title": "Where the agency chose the child support deduction, legally obligated child support paid to a person outside the household is deducted from income",
+  "statement": "Where the agency chose the child support deduction, legally obligated child support paid to a person outside the household is deducted from income",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
@@ -15,22 +15,27 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "child_support_deduction",
-      "unit": "cents"
+      "fact": "opt.child_support_deduction",
+      "unit": "bool"
+    },
+    {
+      "fact": "legal_obligation_child_support",
+      "unit": "bool"
     },
     {
       "fact": "child_support_paid",
       "unit": "cents"
     },
     {
-      "fact": "legal_obligation_child_support",
-      "unit": "bool"
+      "fact": "child_support_deduction",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1994-09-01",
+        "to": "2002-09-30"
       },
       "status": "active",
       "logic": {
@@ -75,24 +80,130 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(d)(5)",
+          "citation": "7 U.S.C. 2014, notes on Pub. L. 103-66 sec. 13921 and Pub. L. 107-171 sec. 4101(b)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(5)",
-          "quote": "(5) Optional child support deduction. At its option, the State agency may provide a deduction, rather than the income exclusion provided under paragraph (c)(17) of this section, for legally obligated child support payments paid by a household member to or for a nonhousehold member",
-          "quote_sha256": "fbd064b585ba846a8485a43ce07f3ba1b48f015a7ac94550fcc359f0d0e43edd"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "\"(A) In general .—A household shall be entitled to a deduction for child support payments made by a household member to or for an individual who is not a member of the household if the household member is legally obligated to make the payments. ... Amendment by section 13921 of Pub. L. 103–66 effective, and to be implemented beginning on, Sept. 1, 1994, except that State agencies to implement such amendment not later than Oct. 1, 1995",
+          "quote_sha256": "c8e2ffaaf9441b25e4c36c2540cd3d47ca41041c43bf3956caa25ee77a67132e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law made this deduction a must only until September 30, 2002. Since October 1, 2002 the agency chooses between leaving the payments out of income and giving a deduction. The new version applies the deduction only where the agency chose it. The title said it is always deducted."
       },
-      "title": "Legally obligated child support payments paid by a household member to a non-household member shall be deducted from income",
-      "notes": "Legally obligated child support payments paid by a household member to a non-household member shall be deducted from income Decides: snap_child_support_deduction_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Where the agency chose the child support deduction, legally obligated child support paid to a person outside the household is deducted from income",
+      "notes": "Workbook source file: baseRules.ts. Agencies had until October 1, 1995 to start."
+    },
+    {
+      "effective": {
+        "from": "2002-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "opt.child_support_deduction"
+                    },
+                    {
+                      "fact": "legal_obligation_child_support"
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_support_paid"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "child_support_deduction"
+                },
+                {
+                  "fact": "child_support_paid"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2014(e)(4)(A) and note on Pub. L. 107-171 effective date",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "In lieu of providing an exclusion for legally obligated child support payments made by a household member under subsection (d)(6), a State agency may elect to provide a deduction for the amount of the payments. ... Amendment by sections 4101–4107 and 4112(b)(2) of Pub. L. 107–171 effective Oct. 1, 2002",
+          "quote_sha256": "c1a152cc1096d09efff643cf02b11360a098f61614378fed5d0e14e71a01eba6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law made this deduction a must only until September 30, 2002. Since October 1, 2002 the agency chooses between leaving the payments out of income and giving a deduction. The new version applies the deduction only where the agency chose it. The title said it is always deducted."
+      },
+      "title": "Where the agency chose the child support deduction, legally obligated child support paid to a person outside the household is deducted from income",
+      "notes": "Workbook source file: baseRules.ts. An agency that did not choose the deduction leaves the payments out of gross income instead."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Agency chose the deduction: $200 paid is deducted",
+      "on": "2026-12-01",
+      "facts": {
+        "opt.child_support_deduction": true,
+        "legal_obligation_child_support": true,
+        "child_support_paid": 20000,
+        "child_support_deduction": 20000
+      },
+      "expect": true
+    },
+    {
+      "name": "Agency chose the deduction: $200 paid but nothing deducted",
+      "on": "2026-12-01",
+      "facts": {
+        "opt.child_support_deduction": true,
+        "legal_obligation_child_support": true,
+        "child_support_paid": 20000,
+        "child_support_deduction": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Agency excludes the payments instead",
+      "on": "2026-12-01",
+      "facts": {
+        "opt.child_support_deduction": false,
+        "legal_obligation_child_support": true,
+        "child_support_paid": 20000,
+        "child_support_deduction": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

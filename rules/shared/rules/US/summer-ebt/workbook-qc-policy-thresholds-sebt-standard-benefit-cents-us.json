@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.qc_policy_thresholds.sebt.standard_benefit_cents.us"
   ],
-  "title": "standard_benefit_cents",
-  "statement": "standard_benefit_cents",
+  "title": "Summer EBT total for one summer, per child",
+  "statement": "Summer EBT total for one summer, per child",
   "program": "summer-ebt",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
@@ -16,11 +16,30 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 12000,
       "legal_basis": [
+        {
+          "citation": "Federal Register, Mar. 10, 2025, FR Doc. 2025-03760, 2025 Benefit Levels",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03760/summer-electronic-benefits-transfer-for-children-program-2025-benefit-levels",
+          "locator": "Calculation of Benefit Levels",
+          "quote": "The benefits for 2025 remain at $40 monthly and $120 total. ... | |2024 Monthly |2025 Monthly |2024 Summer |2025 Summer | | --- | --- | --- | --- | --- | |48 States and the District of Columbia |$40 |$40 |$120 |$120 |",
+          "quote_sha256": "17f70cef4e183d10f2776666a7149ccf89aa6ffc41b82f3579fbf9c93ae1d2c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "91 FR 21396 (Apr. 22, 2026)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/04/22/2026-07843/summer-electronic-benefits-transfer-for-children-program-2026-benefit-levels",
+          "locator": "Calculation of Benefit Levels",
+          "quote": "The benefits for 2026 remain at $40 (rounded down from $40.82) monthly and $120 total. ... |48 States and the District of Columbia |$40 |$40 |$120 |$120 |",
+          "quote_sha256": "a3ac0f095284e2b7df9c6e0247c07689551f043f59c4f3acd113644d3af3e836",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "QC heuristic signal, $120/mo -- does not match the $40/child/mo SEBT figure elsewhere; may be a different unit/purpose, worth checking if used",
           "role": "sets",
@@ -30,16 +49,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figure is right as the total for one summer, not $120 a month as the old note says. The 2027 amount had not been published on December 25, 2026; the USDA sets it early each year. Alaska, Hawaii and the territories have higher amounts."
       },
-      "title": "standard_benefit_cents",
-      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Summer EBT total for one summer, per child",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. $120 for the whole summer (three months of $40) in the 48 contiguous states and DC for 2024, 2025 and 2026."
     }
   ],
   "origin": [

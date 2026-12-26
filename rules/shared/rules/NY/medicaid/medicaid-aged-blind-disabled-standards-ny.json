@@ -1,0 +1,261 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ny",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, New York",
+  "statement": "New York's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The SSI related limit is $1,081 a month, or $1,595 for a couple, with resources up to $2,000, or $3,000 for a couple. New York applies its higher Medicaid income level of $1,836 a month, or $2,489 for a couple, to every SSI related applicant. A person with more income can spend down to $1,836 a month, or $2,489 for a couple, with resources up to $33,038, or $44,796 for a couple. Also ignored, beyond the usual SSI exclusions: health insurance premiums that the person pays.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 108100,
+        "ssi_related_income_couple_cents": 159500,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 183600,
+        "medically_needy_income_couple_cents": 248900,
+        "medically_needy_resource_individual_cents": 3303800,
+        "medically_needy_resource_couple_cents": 4479600,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums that the person pays."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: New York",
+          "quote": "|New York |1634 |X |",
+          "quote_sha256": "077b7a126ccdd18c38f40bd248839919b7231824f89107b419e6b70fd8bfcf59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA, State Supplement Program",
+          "role": "explains",
+          "url": "https://otda.ny.gov/programs/ssp",
+          "quote": "If you are eligible for SSP, you will automatically be eligible for Medicaid",
+          "quote_sha256": "a0dc1032300402558a690d38d84eae507caf7bb0ac805e7ab098569be9858d65",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/03",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma03.pdf",
+          "quote": "The Supplemental Security Income federal benefit rate (FBR) for an individual living alone is $994.00/single and $1,491.00/couple.",
+          "quote_sha256": "208ab78c48fbb4659af758a4b1172f27e580bd80336b867cd98bd6474a068e0e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/03",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma03.pdf",
+          "quote": "The State Supplement is $87.00 for an individual and $104.00 for a couple living alone.",
+          "quote_sha256": "e022e4922854f94d0a81336535a1bd75263c749e5e81cce3f48bcd50a0795def",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/03",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma03.pdf",
+          "quote": "The SSI resource levels remain $2,000.00 for individuals and $3,000.00 for couples.",
+          "quote_sha256": "1819f548ef5d2766d91af39549c0e64354abd63dd3ca711318a19dc1398e983f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/05, attachment 1",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "quote": "**SSI-Related** Medicaid Income Level 1,836 2,489 33,038 44,796 Household size is always one or two.",
+          "quote_sha256": "662085d69019d7e411523c5f6b1491292c99fa8776f459249cd49126a8e7cff1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York Medicaid Reference Guide, income",
+          "role": "explains",
+          "url": "https://www.health.ny.gov/health_care/medicaid/reference/mrg/income.pdf",
+          "quote": "In determining eligibility for SSI-related persons, health insurance premiums are deducted if they are paid by the A/R.",
+          "quote_sha256": "607fc177923ab9b4c82f7df9008eddf15e067b9b2fbd6f219803e76adc828473",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The SSI related amount is for a person living alone: the federal rate plus the New York supplement of $87, or $104 for a couple. The Medicaid income level of $1,836 is 138 percent of the poverty guideline. New York uses it for every SSI related applicant and for the spend down, so there is no separate poverty level group."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 111600,
+        "ssi_related_income_couple_cents": 164800,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 183600,
+        "medically_needy_income_couple_cents": 248900,
+        "medically_needy_resource_individual_cents": 3303800,
+        "medically_needy_resource_couple_cents": 4479600,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums that the person pays."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: New York",
+          "quote": "|New York |1634 |X |",
+          "quote_sha256": "077b7a126ccdd18c38f40bd248839919b7231824f89107b419e6b70fd8bfcf59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA, State Supplement Program",
+          "role": "explains",
+          "url": "https://otda.ny.gov/programs/ssp",
+          "quote": "If you are eligible for SSP, you will automatically be eligible for Medicaid",
+          "quote_sha256": "a0dc1032300402558a690d38d84eae507caf7bb0ac805e7ab098569be9858d65",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York 26-INF-06, attachment 1, 2027 SSI and SSP levels",
+          "role": "sets",
+          "url": "https://opwdd.ny.gov/system/files/documents/2026/12/26-inf-06-attachment-1.ua_.pdf",
+          "quote": "A A Living Alone $1,029 $87 $1,116 $1,544 $104 $1,648",
+          "quote_sha256": "b1957ddaf5c505c1876d09f7682d2a4159391cded2b6ff938eb8c34dec25c591",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/03",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma03.pdf",
+          "quote": "The SSI resource levels remain $2,000.00 for individuals and $3,000.00 for couples.",
+          "quote_sha256": "1819f548ef5d2766d91af39549c0e64354abd63dd3ca711318a19dc1398e983f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York GIS 26 MA/05, attachment 1",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "quote": "**SSI-Related** Medicaid Income Level 1,836 2,489 33,038 44,796 Household size is always one or two.",
+          "quote_sha256": "662085d69019d7e411523c5f6b1491292c99fa8776f459249cd49126a8e7cff1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York Medicaid Reference Guide, income",
+          "role": "explains",
+          "url": "https://www.health.ny.gov/health_care/medicaid/reference/mrg/income.pdf",
+          "quote": "In determining eligibility for SSI-related persons, health insurance premiums are deducted if they are paid by the A/R.",
+          "quote_sha256": "607fc177923ab9b4c82f7df9008eddf15e067b9b2fbd6f219803e76adc828473",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "New York had not published 2027 Medicaid income and resource levels on December 25, 2026. The 2026 levels are carried until it does, and new levels may apply from January 1, 2027. The SSI related amounts are published for 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York on 2026-12-25: $1,081 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 108100,
+        "ssi_related_income_couple_cents": 159500,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 183600,
+        "medically_needy_income_couple_cents": 248900,
+        "medically_needy_resource_individual_cents": 3303800,
+        "medically_needy_resource_couple_cents": 4479600,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums that the person pays."
+      }
+    },
+    {
+      "name": "New York on 2027-01-01: $1,116 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 111600,
+        "ssi_related_income_couple_cents": 164800,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 183600,
+        "medically_needy_income_couple_cents": 248900,
+        "medically_needy_resource_individual_cents": 3303800,
+        "medically_needy_resource_couple_cents": 4479600,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums that the person pays."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/medicaid/medicaid-aged-blind-disabled-standards-ny.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

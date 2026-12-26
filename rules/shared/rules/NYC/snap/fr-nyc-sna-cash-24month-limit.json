@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-08-04"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "N.Y. Social Services Law 159(2)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/159",
+          "locator": "159(2)",
+          "quote": "shall receive cash assistance, as defined in subdivision one of this section, for two years in a lifetime, whether or not consecutive, after the fourth day of August, nineteen hundred ninety-seven.",
+          "quote_sha256": "b254f19f9474f5abeaad12001a72854753da53386d8949e9e96b1d2ee7730745",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA 97 ADM-21 (October 24, 1997)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-21.pdf",
+          "locator": "Page 7",
+          "quote": "The twenty-four month Safety Net Cash Assistance clock started on August 4, 1997",
+          "quote_sha256": "420d3bc2fd388be2705686f00546c56fead7e5d551389127cbb02e6aa36dbbf3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "NY SSL Secs. 157-165; NY SSL Sec. 62; 18 NYCRR Sec. 352.2; 18 NYCRR Part 352; OTDA 09-ADM-14",
           "role": "sets",
           "url": "https://www.nysenate.gov/legislation/laws/SOS/159",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "State law counts the two years from August 4, 1997. The stored October 1, 2025 date was borrowed."
       },
       "title": "NYC Safety Net Assistance - 24-Month Cash Benefit Limit (NY SSL Secs. 157-165; 18 NYCRR Sec. 352.2)",
-      "notes": "NYC Safety Net Assistance (SNA) cash benefits are limited to 24 countable months over a lifetime, per 18 NYCRR Sec. 352.2. After exhausting the 24-month cash SNA limit, households transition to non-cash SNA - direct vendor payments for rent and utilities administered by NYC HRA - with no further time limit. SNA is 100% state-funded (NY SSL Sec. 157) and is NOT subject to the 60-month federal TANF lifetime limit (42 U.S.C. Sec. 608(a)(7)), which applies only to federally- funded assistance. NYC SNA replaces the TANF Family Assistance category for adults without dependent children and for families who have exhausted their 60-month Family Assistance (FA) entitlement. NYC HRA is the administering district; OTDA sets statewide SNA policy and hears fair hearings (OTDA 09-ADM-14). The Z3 assertion: snaCountableMonths <= 24 (integer comparison; dimensionless). Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "NYC Safety Net Assistance (SNA) cash benefits are limited to 24 countable months over a lifetime, per 18 NYCRR Sec. 352.2. After exhausting the 24-month cash SNA limit, households transition to non-cash SNA - direct vendor payments for rent and utilities administered by NYC HRA - with no further time limit. SNA is 100% state-funded (NY SSL Sec. 157) and is NOT subject to the 60-month federal TANF lifetime limit (42 U.S.C. Sec. 608(a)(7)), which applies only to federally- funded assistance. NYC SNA replaces the TANF Family Assistance category for adults without dependent children and for families who have exhausted their 60-month Family Assistance (FA) entitlement. NYC HRA is the administering district; OTDA sets statewide SNA policy and hears fair hearings (OTDA 09-ADM-14). The Z3 assertion: snaCountableMonths <= 24 (integer comparison; dimensionless). Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The first households moved to non-cash aid on December 1, 1999. People exempt from work rules or HIV positive can keep getting cash."
     }
   ],
   "origin": [

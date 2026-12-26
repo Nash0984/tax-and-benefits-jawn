@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-03"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,41 @@
       },
       "legal_basis": [
         {
-          "citation": "40 Tex. Admin. Code Sec. 809.8; TX TWC CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "citation": "Texas Workforce Commission, Chapter 809 rules adopted September 13, 2022",
           "role": "sets",
+          "url": "https://www.twc.texas.gov/sites/default/files/ogc/docs/fr-809-ch-rev-09-22-twc.pdf",
+          "quote": "is amended to establish a statewide income limit of 85 percent of the",
+          "quote_sha256": "90f4e3fc58045468d155a6ff4cfe86db22fabee1d7629cb5da6fec3266a01336",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "40 Tex. Admin. Code 809.41, amendment history",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41",
+          "quote": "Volume 47, Number 39, September 30, 2022, TexReg 6462 , eff. 10/3/2022",
+          "quote_sha256": "0102abbaaff941034bee644fea1629ecb67a786130607e6e0b6202ddd4f2a862",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "40 Tex. Admin. Code Sec. 809.8; TX TWC CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "role": "explains",
           "url": "https://www.twc.texas.gov/sites/default/files/ogc/docs/rules-chapter-809-child-care-services-twc.pdf",
           "quote": "(3) resides with: (A) a family within the Board's workforce area: (i) whose income does not exceed 85 percent of the state median income (SMI) for a family of the same size; and",
-          "quote_sha256": "d127d7ff1fc429725d68711df971b1f40393b16cd18e2edfc18de682ddd3c716"
+          "quote_sha256": "d127d7ff1fc429725d68711df971b1f40393b16cd18e2edfc18de682ddd3c716",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (workbook.ccdf-config.income-limit-pct.tx). Only the start date changes."
       },
       "title": "TX CCDF Income Test - 85% SMI @source-cited (40 Tex. Admin. Code Sec. 809.8)",
-      "notes": "Texas Child Care Services (CCDF): household gross monthly income must not exceed 85% of the CY2025 Texas State Median Income (SMI) for the household size (federal ceiling, 45 CFR 98.20). @source-cited - derived from 40 Tex. Admin. Code Sec. 809.8 and the TX TWC CCDF State Plan FY2024-2025. Verify annually against TWC rate schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter integration pending. 100 x monthlyGrossIncome <= 85 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Texas Child Care Services (CCDF): household gross monthly income must not exceed 85% of the CY2025 Texas State Median Income (SMI) for the household size (federal ceiling, 45 CFR 98.20). @source-cited - derived from 40 Tex. Admin. Code Sec. 809.8 and the TX TWC CCDF State Plan FY2024-2025. Verify annually against TWC rate schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter integration pending. 100 x monthlyGrossIncome <= 85 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Local boards could set a lower limit before this date."
     }
   ],
   "origin": [

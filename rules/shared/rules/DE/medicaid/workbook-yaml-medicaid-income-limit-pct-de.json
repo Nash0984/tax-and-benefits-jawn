@@ -15,11 +15,38 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 138,
       "legal_basis": [
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Delaware",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Delaware 209% 142% 133% 212% (1-18) 209% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "4748507dc6f8cba0d3a8d7e203377978b31b341aeb31014650c33ce24bffe4c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Delaware",
+          "quote": "Delaware 87 133",
+          "quote_sha256": "3b26d4f357767e95e17e2b34f8078772b17f3e4f42577ae7a52cf2f6b9ac6df8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR 435.119",
           "role": "sets",
@@ -27,15 +54,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS shows Delaware covering other adults at 133 percent from January 1, 2014, and MACPAC shows the same level for 2026. With the 5 point disregard that is 138 percent. Only the start date changes."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Delaware (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Delaware | 212% | 142% | 133% | 212% (1 up to 19) | 212% | N/A | 87% | 133%\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Delaware (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Delaware | 212% | 142% | 133% | 212% (1 up to 19) | 212% | N/A | 87% | 133%\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

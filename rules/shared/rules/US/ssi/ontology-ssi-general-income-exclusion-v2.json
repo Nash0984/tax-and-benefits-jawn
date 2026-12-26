@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1982-04-01"
       },
       "status": "active",
       "logic": {
@@ -61,19 +61,65 @@
           "url": "https://www.ecfr.gov/current/title-20/section-416.1124#p-416.1124(c)(12)",
           "quote": "(12) The first $20 of any unearned income in a month other than income in the form of in-kind support and maintenance received in the household of another (see Sec. 416.1131) and income based on need. ... If you have less than $20 of unearned income in a month and you have earned income in that month, we will use the rest of the $20 exclusion to reduce the amount of your countable earned income;",
           "quote_sha256": "f246f316c719e9f10e89846498ffdd7120643da6a140a8ddb325a1fb9e1259e1"
+        },
+        {
+          "citation": "42 U.S.C. 1382a(b)(2)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "quote": "the first $240 per year (or proportionately smaller amounts for shorter periods) of income (whether earned or unearned) other than income which is paid on the basis of the need of the eligible individual, and",
+          "quote_sha256": "da9ee1ea3c21c2a139e11b56897b166d256d44eec59d87098ec0077af2a57eed",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 97-35, section 2341(c), note under 42 U.S.C. 1382a",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "locator": "Effective Date of 1981 Amendment",
+          "quote": "Amendment by Pub. L. 97–35 effective with respect to months after first calendar quarter which ends more than five months after August 1981",
+          "quote_sha256": "35ab9e1f3608932c09ae5c08b1e1adf3f2d917736aa75a0a1558a0a41dae8f8d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The start date was borrowed from another table (October 1, 2025), so the rule gave no answer for earlier months. The law has used these monthly amounts since April 1982."
       },
       "title": "The first $20 per month of any income (earned or unearned) is excluded from countable income for SSI purposes",
-      "notes": "The first $20 per month of any income (earned or unearned) is excluded from countable income for SSI purposes Decides: ssi_after_general_exclusion. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The first $20 per month of any income (earned or unearned) is excluded from countable income for SSI purposes Decides: ssi_after_general_exclusion. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Starts April 1, 1982, when SSI began to count income month by month. The yearly amounts in the law ($240 and $780) go back to January 1, 1974 and are $20 and $65 a month."
+    }
+  ],
+  "tests": [
+    {
+      "name": "January 2025: $500 becomes $480",
+      "on": "2025-01-15",
+      "facts": {
+        "gross_income": 50000,
+        "ssi_after_general_exclusion": 48000
+      },
+      "expect": true
+    },
+    {
+      "name": "January 2025: $20 becomes nothing",
+      "on": "2025-01-15",
+      "facts": {
+        "gross_income": 2000,
+        "ssi_after_general_exclusion": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "January 2025: $600 does not become $480",
+      "on": "2025-01-15",
+      "facts": {
+        "gross_income": 60000,
+        "ssi_after_general_exclusion": 48000
+      },
+      "expect": false
     }
   ],
   "origin": [

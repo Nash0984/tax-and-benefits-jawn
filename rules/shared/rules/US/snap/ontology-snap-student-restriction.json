@@ -34,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1981-10-01"
       },
       "status": "active",
       "logic": {
@@ -74,6 +74,22 @@
       },
       "legal_basis": [
         {
+          "citation": "46 FR 43020 (Aug. 25, 1981), 7 CFR 273.5",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1981-08-25/pdf/FR-1981-08-25.pdf",
+          "quote": "State agencies shall implement the student participation provisions of this amendment ... no later than October 1,1981 for all new applicants. ... enrolled at least half time in an institution of higher education shall be ineligible to participate in the Food Stamp Program unless that person complies with the eligibility requirements of paragraph (b) of this section. ... Be employed for a minimum of 20 hours per week",
+          "quote_sha256": "ee424249b4af9704726b981b341071c548659488cb2039e6be8c34fbe9614b5e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.5(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.5",
+          "quote": "An individual who is enrolled at least half-time in an institution of higher education shall be ineligible to participate in SNAP unless the individual qualifies for one of the exemptions contained in paragraph (b) of this section.",
+          "quote_sha256": "2396ac3bc671f071270a7e28d51a201bbc9ef4859bc86a61c4894fd49e350cda",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.5",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.5",
@@ -82,16 +98,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The student rule in this form (half-time college students are ineligible unless they work 20 hours a week or meet another exemption) comes from the 1980 law. The final rule had to be used by October 1, 1981; interim rules came out in July 1980."
       },
       "title": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption",
-      "notes": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption Decides: snap_student_eligible. Modality: prohibition; domain: student_status. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption Decides: snap_student_eligible. Modality: prohibition; domain: student_status. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by October 1, 1981; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

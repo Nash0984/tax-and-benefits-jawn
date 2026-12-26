@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.in_snap_recertification"
   ],
-  "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
-  "statement": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
+  "title": "Indiana SNAP certification periods: 36 months for households where every member is disabled or meets the project's age line (60 until August 2026, 65 since) with no earnings, 12 months for all others",
+  "statement": "Indiana SNAP certification periods: 36 months for households where every member is disabled or meets the project's age line (60 until August 2026, 65 since) with no earnings, 12 months for all others",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
@@ -22,14 +22,19 @@
       "unit": "bool"
     },
     {
-      "fact": "fixed_income",
+      "fact": "hh.all_adults_65_or_older_or_disabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "hh_has_earned_income",
       "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01",
+        "to": "2026-07-31"
       },
       "status": "active",
       "logic": {
@@ -49,11 +54,16 @@
                       "fact": "elderly_disabled"
                     },
                     {
-                      "fact": "fixed_income"
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        }
+                      ]
                     }
                   ]
                 },
-                24,
+                36,
                 12
               ]
             }
@@ -62,24 +72,149 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 6.3-6-1; 7 CFR 273.10(f)",
+          "citation": "USDA FNS, SNAP State Options Report, 17th edition, Elderly Simplified Application Project",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(f)(1)",
-          "quote": "The certification period cannot exceed 12 months except to accommodate a household's transitional benefit period and as specified in paragraphs (f)(1) and (f)(2) of this section. (1) Households in which all adult members are elderly or disabled. The State agency may certify for up to 24 months households in which all adult members are elderly or disabled.",
-          "quote_sha256": "a84e38251e3221f16d84d5aa65d937a9536ec454b7ad6d12f4098f695c514329"
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-stateOptionsReport-17edition-120925.pdf",
+          "locator": "Elderly Simplified Application Project",
+          "quote": "ESAP serves households that do not have earned income and in which all adult members are aged 60 or older and/or have a disability. ... Florida Georgia Illinois Indiana Kentucky Louisiana Maryland ... Data reference period: October 2024",
+          "quote_sha256": "4d1d4484d430f4a9b8d4588d760638da6a577c4b02c8c81d8b399125d7e8a2eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Policy Manual Transmittal 2023",
+          "role": "sets",
+          "url": "https://secure.in.gov/fssa/dfr/files/SNAP-TANF-Transmittal2023.pdf",
+          "locator": "2205.05.00, August 2023",
+          "quote": "is 36-months. Updated footnote (f3) to IC12- 14-30-8 EFFECTIVE JULY 1, 2023, which is the code that created the expanded certification period.",
+          "quote_sha256": "36794a1cbfa71eb650b7d1707fc74b47508273ad4f548fb59ce9f8aacb5320b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Program Policy Manual 2205.05.00",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/2200.pdf",
+          "locator": "2205.05.00",
+          "quote": "All Non-elderly/disabled SNAP assistance groups and elderly/disabled AGs with earnings and/or self-employment must have a redetermination interview every twelve (12) months.",
+          "quote_sha256": "b226f0f571118b8af663ecdda032ba57f3cd4b0aa5cc3057a02c130ca354d68a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana gives 36 months to households where everyone meets the project's age line or is disabled, with no earnings, and 12 months to all others. The age line rose from 60 to 65 in August 2026."
       },
-      "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
-      "notes": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income Decides: snap_in_cert_period. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Indiana SNAP certification periods: 36 months for households where every member is disabled or meets the project's age line (60 until August 2026, 65 since) with no earnings, 12 months for all others",
+      "notes": "Workbook source file: stateRules.ts. In effect by October 1, 2024; the true start is not shown and may be earlier. The age line was 60."
+    },
+    {
+      "effective": {
+        "from": "2026-08-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "cert_period"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "hh.all_adults_65_or_older_or_disabled"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                36,
+                12
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Policy Manual Transmittal 2026",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/SNAP-TANF-Transmittal2026.pdf",
+          "locator": "2205.05.05, August 2026",
+          "quote": "2205.05.05 ELDERLY SIMPLIFIED APPLICATION PROJECT\nChanged age of elderly to 65 years old (from 60)\nAUGUST 2026",
+          "quote_sha256": "6bd7101007fd66dacfcf8ce393e0ddd78663c9288deb61e66e158ff202589c58",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Program Policy Manual 2205.05.05 and 2205.05.00",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/2200.pdf",
+          "locator": "2205.05.05 and 2205.05.00",
+          "quote": "SNAP assistance groups containing all elderly (Individuals aged 65+) and/or disabled members are given a 36-month certification period.",
+          "quote_sha256": "76451a794f0b35f5cb4af39d4fd116ccd6dd4bc90eeacdcd886e6efb6140753a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana gives 36 months to households where everyone meets the project's age line or is disabled, with no earnings, and 12 months to all others. The age line rose from 60 to 65 in August 2026."
+      },
+      "title": "Indiana SNAP certification periods: 36 months for households where every member is disabled or meets the project's age line (60 until August 2026, 65 since) with no earnings, 12 months for all others",
+      "notes": "Workbook source file: stateRules.ts. The transmittal gives the month of the change, August 2026, and no day. USDA changed the project for every jurisdiction that has it by a June 11, 2026 memorandum."
+    }
+  ],
+  "tests": [
+    {
+      "name": "all 65 or older, no earnings, 36 months",
+      "on": "2026-09-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh.all_adults_65_or_older_or_disabled": true,
+        "hh_has_earned_income": false
+      },
+      "expect": true
+    },
+    {
+      "name": "member aged 62 and not disabled, 36 months no longer allowed",
+      "on": "2026-09-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh.all_adults_65_or_older_or_disabled": false,
+        "hh_has_earned_income": false
+      },
+      "expect": false
+    },
+    {
+      "name": "member aged 62, before the change",
+      "on": "2026-07-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh.all_adults_65_or_older_or_disabled": false,
+        "hh_has_earned_income": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -69,6 +69,35 @@
       },
       "title": "US eitc_phase_in_bps (children:2)",
       "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s32."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 40,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 32(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
+          "locator": "Table in 32(b)(1)",
+          "quote": "In the case of an eligible individual with: The credit percentage is: The phaseout percentage is: ... 2 qualifying children 40 21.06",
+          "quote_sha256": "3e94f5a9c1116d86d4f44cf8cdf9c9db5a68baca8ce339e226ac2b017b7b58de",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this percentage with no end date, and the inflation adjustment in 32(j) covers only the dollar amounts. It is the same in 2027 and after."
+      },
+      "title": "US eitc_phase_in_bps (children:2)",
+      "notes": "The value is a percent, despite \"bps\" in the id. It has no end date because the law has none."
     }
   ],
   "origin": [

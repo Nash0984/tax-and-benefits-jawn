@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Cal. Rev. & Tax. Code 17052(a)(1)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.",
+          "locator": "(a)(1)",
+          "quote": "(a) (1) For each taxable year beginning on or after January 1, 2015, there shall be allowed against the “net tax,” as defined by Section 17039, an earned income tax credit in an amount equal to an amount determined in accordance with Section 32 of the Internal Revenue Code, relating to earned income, as applicable for federal income tax purposes for the taxable year, except as otherwise provided in this section.",
+          "quote_sha256": "46fdad1451f25640013cc07d4ffd3c5b3e017e74baa4377a76cfdc813a346083",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Franchise Tax Board, Young Child Tax Credit",
+          "role": "explains",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/young-child-tax-credit.html",
+          "locator": "Net loss note",
+          "quote": "Note that taxpayers without at least $1 of earned income would not qualify for CalEITC.",
+          "quote_sha256": "2b16ef0c76e841d65015350bfd5fa85c66905e3d6349512b609bc8f6b62c2cb7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Cal. Rev. & Tax. Code Sec. 17052",
           "role": "sets",
           "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit uses the federal earned income credit rules for taxable years beginning on or after January 1, 2015, and the Franchise Tax Board states the $1 floor. The upper income limit changes each year and is not tested here."
       },
       "title": "California CalEITC - Positive Earned Income (Cal. Rev. & Tax. Code Sec. 17052)",
-      "notes": "California Earned Income Tax Credit (CalEITC): filer must have at least $1 of California earned income - wages, salaries, tips, and net self-employment income. Earned income from investment, pensions, or annuities does not qualify. CalEITC has its own income ceilings independent of federal EITC (Cal. Rev. & Tax. Code Sec. 17052(b)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "California Earned Income Tax Credit (CalEITC): filer must have at least $1 of California earned income - wages, salaries, tips, and net self-employment income. Earned income from investment, pensions, or annuities does not qualify. CalEITC has its own income ceilings independent of federal EITC (Cal. Rev. & Tax. Code Sec. 17052(b)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Earned income has been needed for this credit since it began with taxable year 2015."
     }
   ],
   "origin": [

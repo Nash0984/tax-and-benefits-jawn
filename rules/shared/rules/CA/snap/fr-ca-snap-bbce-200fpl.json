@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,35 @@
       },
       "legal_basis": [
         {
-          "citation": "MPP Sec. 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119",
+          "citation": "California Department of Social Services, All County Letter 14-56 (August 22, 2014)",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "California | All households are eligible (pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "b664f0e73bb61e59d32d1709194a98a132a497bbdf34520ed4c49644dc4e4b6a"
+          "url": "https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2014/14-56.pdf",
+          "locator": "Page 1 and Conferring MCE",
+          "quote": "Effective July 1, 2014, all households (with certain exceptions as cited in this letter) with gross income at or below 200 percent of the Federal Poverty Level (FPL), must be conferred MCE status",
+          "quote_sha256": "578401c6c34e12a4a15ff1043ac5348eafe4b00d2c463f9be9243dd54f719371",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row California",
+          "quote": "|California |All households are eligible (pamphlet) |No limit on assets |200% |",
+          "quote_sha256": "f118a6f10c703376d6b3f3988a78c2e3b4b5d5968f89f41b30f3ea5cb02f4b9f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "California CalFresh - BBCE Gross Income Test (200% FPL; MPP Sec. 63-402.212)",
-      "notes": "California CalFresh (SNAP) uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j); CDSS ACL 20-119). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "California CalFresh (SNAP) uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j); CDSS ACL 20-119). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent for most households. The words come from the USDA chart. The imported record cited MPP Sec. 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119 for them."
     }
   ],
   "tests": [

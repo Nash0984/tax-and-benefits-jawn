@@ -6,7 +6,7 @@
     "federal.income_tax.education_credit.phaseout.2025",
     "federal.income_tax.education_credit.phaseout.2026"
   ],
-  "title": "Federal Education Credit MAGI Phaseout Thresholds (TY2024–TY2026)",
+  "title": "Federal Education Credit MAGI Phaseout Thresholds",
   "statement": "MAGI phaseout start and end thresholds in cents for the American Opportunity Tax Credit and Lifetime Learning Credit under 26 U.S.C. § 25A(d)(2).",
   "program": "education-credit",
   "agency": "Internal Revenue Service",
@@ -76,8 +76,7 @@
     },
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "status": "active",
       "value": {
@@ -92,16 +91,35 @@
       },
       "legal_basis": [
         {
-          "citation": "26 U.S.C. § 25A(d)(1)",
+          "citation": "26 U.S.C. 25A(d)(1)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/119-118/t26/s25A"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "locator": "(d)(1)",
+          "quote": "(i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
+          "quote_sha256": "09f5d7cfd986702fb4754a17fb08403135c942f8f6a32424d7d68acd3a1e4905",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 116-260, sec. 104(c), note under 26 U.S.C. 25A",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "locator": "Effective Date of 2020 Amendment",
+          "quote": "shall apply to taxable years beginning after December 31, 2020.",
+          "quote_sha256": "ddee9190235a1bbc86dbc6caa731b3a7b711b48b432269f43ac589b1a57e4ecd",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported federal.income_tax.education_credit.phaseout.2026 from Nash0984/jawnarch."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limits are fixed dollars in the law and do not rise with prices, so nothing ends them on December 31, 2026. The end date is removed. The same limits have covered both credits since taxable year 2021."
+      },
+      "title": "Federal Education Credit MAGI Phaseout Thresholds",
+      "notes": "The credit shrinks from $80,000 to $90,000 of income ($160,000 to $180,000 on a joint return); the law sets these amounts with no yearly change."
     }
   ],
   "origin": [

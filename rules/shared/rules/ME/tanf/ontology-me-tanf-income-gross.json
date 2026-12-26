@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2020-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,7 +70,7 @@
         },
         {
           "citation": "10-144 C.M.R. Ch. 331, Chapter IV, Section F(1)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf",
           "locator": "Income Eligibility Tests, F(1)(a)",
           "quote": "exceeds the\nStandard of Need there is no eligibility for TANF/PaS.",
@@ -79,11 +79,20 @@
         },
         {
           "citation": "10-144 C.M.R. Ch. 331, Charts Appendix (TANF Rule 127A)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-08/TANF%20127A%20Rule%20Pages%20(Clean).pdf",
           "locator": "FFY 2027, adult included",
           "quote": "STANDARD OF NEED 512 805 1,078 1,356 1,630 1,905 2,182 2,459 276",
           "quote_sha256": "ddb9b3188dcc01d15a6b63d32d968adadaa73ac3a3473bfabfdb6190115803fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2020, Table I.E.1, changes",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/welfare-databook-state-tanf-policies-jan-2021_0.pdf",
+          "locator": "Table I.E.1, changes",
+          "quote": "Maine eliminated the gross income test for applicants and updated the standard for the net income test.",
+          "quote_sha256": "3c39feccda97f2aca6a28d68e6dae58b13c469d50138b1376ae5b997b9bdf292",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -94,10 +103,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Maine has no gross income test against the payment standard. The statute deducts income after disregards from the Standard of Need and bars any other income test. The Standard of Need for 3 with an adult is $1,052 from October 2025 and $1,078 from October 2026."
+        "reason": "HHS records that Maine dropped the gross income test between July 2019 and July 2020, which left this one test."
       },
       "title": "Maine TANF income test: a family whose countable income is not more than the Standard of Need for its size meets the income test (22 M.R.S. Section 3762).",
-      "notes": "New fact tanf_standard_of_need: the dollar standard for the unit size, from the Charts Appendix. Countable income is after the $108 and 50 percent earnings disregard, child care and support deductions. Workbook source file: stateRules.ts."
+      "notes": "New fact tanf_standard_of_need: the dollar standard for the unit size, from the Charts Appendix. Countable income is after the $108 and 50 percent earnings disregard, child care and support deductions. Workbook source file: stateRules.ts. In effect by July 1, 2020; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

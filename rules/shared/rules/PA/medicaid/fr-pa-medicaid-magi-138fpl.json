@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-01-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS approval of Pennsylvania SPA 14-0046 (S32)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/PA/PA-14-0046.pdf",
+          "locator": "Approval letter; page S32",
+          "quote": "This SPA was approved on December 23, 2014 with an effective date of January 1, 2015. ... Have household income at or below 133% FPL.",
+          "quote_sha256": "78bd760e25568a0ba245ed1fd11c21c1dd4a68cfe4c1f054c3c0a7ec1755eb3c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Pennsylvania",
+          "quote": "Pennsylvania 33% 133%",
+          "quote_sha256": "97c723222c6c354fa951db9acee9de7a31eea92f6aa6d77ff85431467cf621ce",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "55 Pa. Code Sec. 141 Subch. C; 42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR Sec. 435.119",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -63,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the Pennsylvania adult group effective January 1, 2015. MACPAC shows the 133 percent standard for 2026."
       },
       "title": "PA Medicaid MAGI Income Test - 138% FPL (55 Pa. Code Sec. 141 Subch. C)",
-      "notes": "Pennsylvania Medical Assistance (Medicaid expansion): Modified Adjusted Gross Income (MAGI) must not exceed 138% of the Federal Poverty Level for non-elderly, non-pregnant adults ages 19-64. Pennsylvania implemented ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)) effective January 1, 2015. Cross-multiplication: 100 * magiIncome <= 138 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Policy authority: 55 Pa. Code Sec. 141 Subch. C; 42 CFR Sec. 435.119; PA DHS Medical Assistance Bulletin. Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Pennsylvania Medical Assistance (Medicaid expansion): Modified Adjusted Gross Income (MAGI) must not exceed 138% of the Federal Poverty Level for non-elderly, non-pregnant adults ages 19-64. Pennsylvania implemented ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)) effective January 1, 2015. Cross-multiplication: 100 * magiIncome <= 138 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Policy authority: 55 Pa. Code Sec. 141 Subch. C; 42 CFR Sec. 435.119; PA DHS Medical Assistance Bulletin. Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

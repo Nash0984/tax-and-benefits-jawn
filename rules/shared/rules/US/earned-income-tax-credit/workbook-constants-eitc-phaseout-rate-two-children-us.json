@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-01-01"
       },
       "status": "active",
       "value": 0.2106,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 56 (no citation in the source row)",
+          "citation": "26 U.S.C. 32(b)(1)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
-          "quote": "| 2 qualifying children | 40 | 21.06 |",
-          "quote_sha256": "35af42e25383d877b4fb4b6ba0427a695a0d99016adb8fae9e02e8a323c2188c"
+          "locator": "(b)(1)",
+          "quote": "The credit percentage and the phaseout percentage shall be determined as follows: ... | 2 qualifying children | 40 | 21.06 |",
+          "quote_sha256": "a87a3b3702bae2390dff658ec4693ee26fad1ee05270e104b285af225cec81c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(b)(1)(A), (B) (2011 edition)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2011-title26/html/USCODE-2011-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(b)(1)(A), (B)",
+          "quote": "| 2 or more qualifying children | 40 | 21.06 | ... (B) Transitional percentages for 1995 In the case of taxable years beginning in 1995: ... | 2 or more qualifying children | 36 | 20.22 |",
+          "quote_sha256": "02f9c6ef5261f489038787865c6837a64a28a3aa7887ec75be80c21e87a8a5af",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law set lower rates for 1994 and 1995 only, so 21.06 percent for two or more children began with taxable year 1996."
       },
       "title": "EITC_PHASEOUT_RATE_TWO_CHILDREN",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. 21.06 percent since taxable year 1996; it was 17.68 percent for 1994 and 20.22 percent for 1995."
     }
   ],
   "origin": [

@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2008-04-01"
       },
       "status": "active",
       "logic": {
@@ -56,15 +56,47 @@
       },
       "legal_basis": [
         {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 2008",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/wic-pc2008.pdf",
+          "locator": "Chapter 3",
+          "quote": "In April 2008, all State WIC agencies set WIC income eligibility at 185 percent of poverty. ... All State agencies except American Samoa, Puerto Rico, and the Northern Mariana Islands apply TANF, Food Stamp, and Medicaid participation to determine WIC income eligibility.",
+          "quote_sha256": "0b6b0bec50c1de52aa1ff98028cb00d294e996a921d51671ed3f6a088b669046",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 2022",
+          "role": "explains",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/wic-ppc-2022-report.pdf",
+          "locator": "Income eligibility",
+          "quote": "As of April 2022, the income eligibility threshold set by all State agencies was 185 percent of the Federal Poverty Guidelines.",
+          "quote_sha256": "822ec1ac60f44d52523d4d397a508add5f42765016336982ef6fde65c841e165",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(iii)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(iii)",
+          "quote": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+          "quote_sha256": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 246.7(d)(1); 7 U.S.C. § 1786(b)(1); CNMI WIC Program FY2026 (CHC)",
           "role": "sets"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported missing MP WIC 185% FPL axiom fr_mp_wic_income_185 from jawnarch / JAWNmono1."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal rule lets each WIC agency choose a limit from 100 to 185 percent of poverty. The 1998 USDA report does not list the Northern Mariana Islands as a WIC agency. The 2008 report does, and says all agencies used 185 percent in April 2008."
+      },
+      "notes": "In effect by April 2008; the true start is not shown and may be earlier. The federal limit has been 185 percent since August 13, 1981. The test applies to people who are not already income eligible through another program the agency accepts. The dollar limits change each July 1."
     }
   ],
   "tests": [

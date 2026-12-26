@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-12-30"
       },
       "status": "active",
       "logic": {
@@ -32,17 +32,49 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 246.7(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(e)",
+          "quote": "To be certified as eligible for the Program, applicants who meet the Program's eligibility standards specified in paragraph (c) of this section must be determined to be at nutritional risk.",
+          "quote_sha256": "971dcfaafeef8d5ae439604b0a823a4db44b1c2a33a6cde22f48cd422681b6ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d), as published at 44 FR 44422",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-07-27/pdf/FR-1979-07-27.pdf",
+          "locator": "246.7(d)",
+          "quote": "applicants who meet the Program’s income eligibility standards must be determined to be at nutritional risk.",
+          "quote_sha256": "fbbf43e6ee3f9000934a99457667e751c663e7f6192b1511cd77c738b79bb528",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "44 FR 44422, July 27, 1979, WIC final rule",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-07-27/pdf/FR-1979-07-27.pdf",
+          "locator": "EFFECTIVE DATE",
+          "quote": "EFFECTIVE DATE: The regulations must be implemented by December 30,1979",
+          "quote_sha256": "37a81f9eb408665485f6989adf4d16b3dd3091e9c256ca02112bdf8dfc724628",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 246.7(e); 42 U.S.C. § 1786",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-246.7"
         }
       ],
-      "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-18",
-        "reason": "Imported missing WIC nutritional risk axiom fr_fed_wic_nutritional_risk from Nash0984/JAWNmono1 engine/z3/wicRules.ts."
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
-      "title": "WIC Nutritional Risk Requirement"
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1979 WIC rule already set this, and it told agencies to put the rule in place by December 30, 1979. The regulation was rewritten in 1985 and still says the same. The value was checked against 7 CFR 246.7(e)."
+      },
+      "title": "WIC Nutritional Risk Requirement",
+      "notes": "A pregnant woman may be certified for up to 60 days before the nutritional risk check is done."
     }
   ],
   "tests": [

@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.telephone_allowance.tn"
   ],
-  "title": "Tennessee telephone allowance",
-  "statement": "Tennessee telephone allowance",
+  "title": "Tennessee SNAP telephone allowance, monthly",
+  "statement": "Tennessee SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "TN",
   "kind": "parameter",
@@ -15,26 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 4500,
+      "value": 3600,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 23, column phoneAllowance (no citation in the source row)",
-          "role": "sets"
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Tennessee - 1 members",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Tennessee - 1 members* | 451 | 162 | 0 | 0 | 0 | 0 | 0 | 36 | 0",
+          "quote_sha256": "1fd545c83e9792ba1718197e77bcf08f1bb68b54eb9aa952bbd83fc099277d09",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $45 matches no published amount; USDA lists $36 for a household of 1. The amount changed to $37 on October 1, 2026."
       },
-      "title": "Tennessee telephone allowance",
-      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Tennessee SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 3700,
+      "legal_basis": [
+        {
+          "citation": "Tennessee, Division of TennCare, ABD Manual 125.020, Post-Eligibility Treatment of Income",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/PostEligibilityTreatmentOfIncome.pdf",
+          "locator": "CSIMA Calculation, Utility Allowance",
+          "quote": "Utility Allowance: The utility allowance under the Supplemental Nutrition Assistance Program (SNAP) used in lieu of the community spouse’s actual utility expenses. ... The Standard Telephone Allowance is $37, effective October 1, 2026.",
+          "quote_sha256": "acac9706755ce387ffa22047806a3af97bbcdc8988f09a27eee359e0eb761c89",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $45 matches no published amount; USDA lists $36 for a household of 1. The amount changed to $37 on October 1, 2026."
+      },
+      "title": "Tennessee SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. The source is the Tennessee Medicaid manual, which repeats the SNAP allowance."
     }
   ],
   "origin": [

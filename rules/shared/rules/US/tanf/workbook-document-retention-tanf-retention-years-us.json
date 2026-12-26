@@ -16,27 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-01-28"
       },
       "status": "active",
       "value": 3,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 4, column retentionYears (no citation in the source row)",
+          "citation": "2 CFR 200.334",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-2/section-200.334"
+          "url": "https://www.ecfr.gov/current/title-2/section-200.334",
+          "locator": "200.334",
+          "quote": "must retain all Federal award records for three years from the date of submission of their final financial report.",
+          "quote_sha256": "5497180123935da6752e8fed0b79e02ceae0443f4499da8958407ddae51f4f30",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "TANF-ACF-PI-2003-01",
+          "role": "sets",
+          "url": "https://acf.hhs.gov/ofa/policy-guidance/tanf-acf-pi-2003-01-45-cfr-9242-and-sections-404e-and-409a7-social-security-act",
+          "locator": "BACKGROUND",
+          "quote": "45 CFR 92.42(b) requires a 3-year period",
+          "quote_sha256": "406d45ed320560949af98aeae9c5c69552dad5c8c3b01fef8177a4231726faec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tribal TANF and CCDF Guide to Financial Management",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/occ/fmgapa.pdf",
+          "locator": "Record-Keeping and Record Retention",
+          "quote": "has been interpreted in TANF-ACF-PI- 2003-1, dated January 28, 2003",
+          "quote_sha256": "9931637fd749fdb6e70a6fd7b31d5b5505627d3a64db39c6e412acd6dd6dc14a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS told TANF agencies in 2003 that a 3 year rule already applied. The section number changed twice since then and the three years did not."
       },
       "title": "TANF document retention (years)",
-      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The recipient and subrecipient must retain all Federal award records for three years from the date of submission of their final financial report.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Workbook source file: documentStateMachine.service.ts. Proof task, 2026-12-06: supports, quoting \"The recipient and subrecipient must retain all Federal award records for three years from the date of submission of their final financial report.\"; the quote does not show the stored figure, so the rule keeps its evidence tier. In effect by January 28, 2003; the true start is not shown and may be earlier. The rule was in 45 CFR 92.42, then 45 CFR 75.361, and since October 1, 2025 in 2 CFR 200.334, with the same three years each time."
     }
   ],
   "origin": [

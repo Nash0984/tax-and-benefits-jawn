@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "logic": {
@@ -66,24 +66,41 @@
       },
       "legal_basis": [
         {
-          "citation": "IDAPA 16.06.01; 42 U.S.C. Sec. 608(a)(1)",
+          "citation": "IDAPA 16.03.08.125 (2025 edition)",
           "role": "sets",
           "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/2025%20Archive/16/160308.pdf",
           "quote": "01. Children . Children under the age of eighteen (18) must reside with a parent or caretaker relative who exercises care and control of them. ... 03. Pregnant Woman . A pregnant woman with no other children who is in at least the third calendar month before the baby is due and is unable to work due to medical reasons.",
-          "quote_sha256": "afe9f08a105eb002d7c6fb61cdd4cbd6b5b16369b9cf61b284b8e7927ad534e4"
+          "quote_sha256": "afe9f08a105eb002d7c6fb61cdd4cbd6b5b16369b9cf61b284b8e7927ad534e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho Administrative Bulletin 97-9, IDAPA 16.03.08.122.05",
+          "role": "sets",
+          "url": "https://adminrules.idaho.gov/bulletin/1997/09.pdf",
+          "quote": "Pregnant Woman. A pregnant woman with no other children who is in her last trimester of\n\npregnancy and is unable to work due to medical reasons.\n\n(7-1-97)T",
+          "quote_sha256": "bd8b77ca505f340f734d665a35542980f69fd77d9de21f443cdfd31d56274269",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho Administrative Bulletin 97-9, docket 16-0308-9701",
+          "role": "sets",
+          "url": "https://adminrules.idaho.gov/bulletin/1997/09.pdf",
+          "quote": "The amendments to the temporary rule are effective July 1, 1997.",
+          "quote_sha256": "8f345fb635f14089a6c3d01597bc81138471b73d53866315bacb767e29d9dff6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The first TAFI rules, effective July 1, 1997, already covered children with a caretaker and a pregnant woman with no other children."
       },
       "title": "Idaho TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-      "notes": "Idaho TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_id_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Idaho TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_id_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). A pregnant woman must be in the last trimester and unable to work for medical reasons; this rule does not hold that detail."
     }
   ],
   "origin": [

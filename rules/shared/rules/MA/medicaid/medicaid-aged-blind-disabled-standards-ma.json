@@ -1,0 +1,326 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ma",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Massachusetts",
+  "statement": "Massachusetts' Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older qualify with countable income up to 100 percent of the poverty guideline and resources up to $2,000, or $3,000 for a couple. The SSI related limit is $1,122.82 a month, or $1,692.72 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $522 a month, or $650 for a couple, with resources up to $2,000, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Massachusetts Executive Office of Health and Human Services, MassHealth",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older",
+        "ssi_related_income_individual_cents": 112282,
+        "ssi_related_income_couple_cents": 169272,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52200,
+        "medically_needy_income_couple_cents": 65000,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "130 CMR 519.002(B)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/massachusetts/130-CMR-519-002",
+          "quote": "who meet basic, categorical, and financial requirements under the Supplemental Security Income (SSI) program are automatically eligible to receive MassHealth Standard",
+          "quote_sha256": "51c01a4df1d25814c640a17332ece7fc6d6c022a8f6aaf3a19b4fa0df9f1bfee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 519.005(A)",
+          "role": "sets",
+          "url": "https://www.sec.state.ma.us/reg_pub/pdf/100/130519.pdf",
+          "quote": "(1) the countable-income amount, as defined in 130 CMR 520.009: Countable-income Amount , of the individual or couple is less than or equal to 100% of the federal poverty level; and (2) the countable assets of an individual are $2,000 or less, and those of a married couple living together are $3,000 or less.",
+          "quote_sha256": "1afa9613a38db33c4416bc3844d0722e50216547fb99145a1f875ffa2c10cc64",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MassHealth, SSI payment standards effective January 1, 2026, individual",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members",
+          "locator": "Column A, full cost of living",
+          "quote": "Aged | $1,122.82 |",
+          "quote_sha256": "83ae006ff8c2ae7fd176bec728b0a3e8a56c5448d82288a1b69621b1eda94f7d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MassHealth, SSI payment standards effective January 1, 2026, member of a couple",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members",
+          "locator": "Column A, full cost of living. Two members make $1,692.72",
+          "quote": "Aged | $846.36 |",
+          "quote_sha256": "572c89f5852bf10349de3405933c43d3a8cc691b7962d70379cd916d382769af",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 520.030, MassHealth deductible income standards",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download",
+          "quote": "Monthly-Income Standard for Community Residents $522 650",
+          "quote_sha256": "f6175498893751e44ede61268e719c51927389102099b862b6e3666441c20805",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 520.003(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/massachusetts/130-CMR-520-003",
+          "quote": "(1) for an individual - $2,000; and (2) for a couple living together in the community where there is financial responsibility according to 130 CMR 520.002(A)(1) - $3,000.",
+          "quote_sha256": "66afb93c7cd0d70839cf4e229a444ee314c711efa15c9d9c20577927fa55e9a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 519.005(B)",
+          "role": "sets",
+          "url": "https://www.sec.state.ma.us/reg_pub/pdf/100/130519.pdf",
+          "quote": "individuals whose income, assets, or both exceed the standards set forth in 130 CMR 519.005(A) may establish eligibility for MassHealth Standard by reducing their assets",
+          "quote_sha256": "983f716647e7d320598ab3077e2570a568ea50d231633f8bb531701b8a738f33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 505.002(E)(1)",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/130-cmr-505000-masshealth-coverage-types-5/download",
+          "locator": "Disabled adults",
+          "quote": "is less than or equal to 133% of the FPL",
+          "quote_sha256": "b4cd565acc7f2e3126544f53475e6a0f6575f0bfb32fb240cf3c5d9d78f3cb76",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Massachusetts",
+          "quote": "|Massachusetts |1634 |X |",
+          "quote_sha256": "50a6e376457899ff4633034498823b1dc0cec86e6779167f9bdaff13ee6070c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The poverty level entry is for people 65 or older. A disabled adult under 65 qualifies up to 133 percent of poverty under 130 CMR 505.002(E), counted by the tax based (MAGI) rules, with no place in this table. The SSI amounts are the aged person's rate with the supplement, paying full living costs. A disabled person's rate is $14.43 lower. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older",
+        "ssi_related_income_individual_cents": 115782,
+        "ssi_related_income_couple_cents": 174572,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52200,
+        "medically_needy_income_couple_cents": 65000,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "130 CMR 519.002(B)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/massachusetts/130-CMR-519-002",
+          "quote": "who meet basic, categorical, and financial requirements under the Supplemental Security Income (SSI) program are automatically eligible to receive MassHealth Standard",
+          "quote_sha256": "51c01a4df1d25814c640a17332ece7fc6d6c022a8f6aaf3a19b4fa0df9f1bfee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 519.005(A)",
+          "role": "sets",
+          "url": "https://www.sec.state.ma.us/reg_pub/pdf/100/130519.pdf",
+          "quote": "(1) the countable-income amount, as defined in 130 CMR 520.009: Countable-income Amount , of the individual or couple is less than or equal to 100% of the federal poverty level; and (2) the countable assets of an individual are $2,000 or less, and those of a married couple living together are $3,000 or less.",
+          "quote_sha256": "1afa9613a38db33c4416bc3844d0722e50216547fb99145a1f875ffa2c10cc64",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts State Supplement, Calendar Year 2027 Payment Levels, aged individual",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2027/download",
+          "quote": "$1,029.00 $128.82 $1,157.82",
+          "quote_sha256": "868f466481e259cd62d06af87efa8de11379e940b945776b471b2c46acff366f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts State Supplement, Calendar Year 2027 Payment Levels, aged member of a couple",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2027/download",
+          "locator": "Two members make $1,745.72",
+          "quote": "$772.00 $100.86 $872.86",
+          "quote_sha256": "fa565f61ddd87bc44892e72051252ad14b3ca95f6bedf662163cac3c40ca9860",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 520.030, MassHealth deductible income standards",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download",
+          "quote": "Monthly-Income Standard for Community Residents $522 650",
+          "quote_sha256": "f6175498893751e44ede61268e719c51927389102099b862b6e3666441c20805",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 520.003(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/massachusetts/130-CMR-520-003",
+          "quote": "(1) for an individual - $2,000; and (2) for a couple living together in the community where there is financial responsibility according to 130 CMR 520.002(A)(1) - $3,000.",
+          "quote_sha256": "66afb93c7cd0d70839cf4e229a444ee314c711efa15c9d9c20577927fa55e9a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 519.005(B)",
+          "role": "sets",
+          "url": "https://www.sec.state.ma.us/reg_pub/pdf/100/130519.pdf",
+          "quote": "individuals whose income, assets, or both exceed the standards set forth in 130 CMR 519.005(A) may establish eligibility for MassHealth Standard by reducing their assets",
+          "quote_sha256": "983f716647e7d320598ab3077e2570a568ea50d231633f8bb531701b8a738f33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "130 CMR 505.002(E)(1)",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/130-cmr-505000-masshealth-coverage-types-5/download",
+          "locator": "Disabled adults",
+          "quote": "is less than or equal to 133% of the FPL",
+          "quote_sha256": "b4cd565acc7f2e3126544f53475e6a0f6575f0bfb32fb240cf3c5d9d78f3cb76",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Massachusetts",
+          "quote": "|Massachusetts |1634 |X |",
+          "quote_sha256": "50a6e376457899ff4633034498823b1dc0cec86e6779167f9bdaff13ee6070c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "The poverty level entry is for people 65 or older. A disabled adult under 65 qualifies up to 133 percent of poverty under 130 CMR 505.002(E), counted by the tax based (MAGI) rules, with no place in this table. The SSI amounts are the aged person's rate with the supplement, paying full living costs. A disabled person's rate is $14.43 lower. A limit stated as a percent of the poverty guideline has no yearly version. The 2027 SSI amounts are from the agency's 2027 chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older",
+        "ssi_related_income_individual_cents": 112282,
+        "ssi_related_income_couple_cents": 169272,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52200,
+        "medically_needy_income_couple_cents": 65000,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Massachusetts on 2027-01-05: 100 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older",
+        "ssi_related_income_individual_cents": 115782,
+        "ssi_related_income_couple_cents": 174572,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52200,
+        "medically_needy_income_couple_cents": 65000,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/medicaid/medicaid-aged-blind-disabled-standards-ma.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

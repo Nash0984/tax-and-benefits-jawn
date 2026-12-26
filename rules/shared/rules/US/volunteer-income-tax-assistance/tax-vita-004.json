@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-10-01"
       },
       "status": "active",
       "logic": {
@@ -46,45 +46,51 @@
               ]
             },
             {
-              "op": "or",
-              "args": [
-                {
-                  "fact": "cert_is_puerto_rico"
-                },
-                {
-                  "op": "ge",
-                  "args": [
-                    {
-                      "fact": "cert_tier_level"
-                    },
-                    4
-                  ]
-                }
-              ]
+              "fact": "cert_is_puerto_rico"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "IRS Pub 570",
+          "citation": "IRS, Fact Sheet for SPEC Partners: Volunteer Training for 2016 Filing Season, September 2015",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf",
-          "quote": "Volunteers must first certify at either Basic or Advanced level before taking the specialty certification for Puerto Rico. ... IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level.",
-          "quote_sha256": "1483e38b14ee92c3d1bf48d533e0c1630a68957ac18a13b4720a038f2d157c2c"
+          "url": "https://www.irs.gov/pub/irs-utl/FactSheet2016PartnerTraining.pdf",
+          "locator": "Tax Law Training",
+          "quote": "VITA/TCE volunteers can certify to the: ... Additional specialty modules including Health Savings Accounts (HSA); Puerto Rico Levels I and II. (after passing the basic certification levels).",
+          "quote_sha256": "ee9378c8dcf9892a9ddd94aefbed585208f383621db25046115bad519dcc9222",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 4695 (PR)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p4695pr.pdf",
+          "locator": "Level I Puerto Rico Test",
+          "quote": "All volunteers who prepare tax returns related to Level I Puerto Rico topics Requires Certification in Basic or Advanced",
+          "quote_sha256": "9f66661601d8b209dfd47e49cf5694e6d939e8220df724ae820d0b0bc670ed77",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5166, VITA/TCE Volunteer Quality Site Requirements",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5166.pdf",
+          "locator": "Certification",
+          "quote": "IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level. For example, if the site is preparing tax returns above the Basic certification level, the volunteer preparer must certify to the level needed to prepare these returns.",
+          "quote_sha256": "22a19adc1279050d989be38b5e25359b0fca3689a8897b993d10b93282fc3f59",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The old logic also let a volunteer with a level of 4 or more prepare Puerto Rico returns without the Puerto Rico certification. The IRS lists it as its own certification for all volunteers who prepare those returns, so that way in is removed. The September 2015 training sheet already lists it."
       },
       "title": "TAX_VITA_004",
-      "notes": "Returns for taxpayers with Puerto Rico source income require Puerto Rico certification. IRS Pub 570. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedVitaCertZ3Rules.ts. In effect by October 1, 2015. The true start is not shown and may be earlier. No other level stands in for this certification."
     }
   ],
   "origin": [

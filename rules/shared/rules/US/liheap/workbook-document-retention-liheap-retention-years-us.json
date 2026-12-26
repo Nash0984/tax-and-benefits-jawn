@@ -16,26 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2020-06-17"
       },
       "status": "active",
-      "value": 1,
+      "value": 3,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 6, column retentionYears (no citation in the source row)",
-          "role": "sets"
+          "citation": "HHS assistance listing 93.568, LIHEAP",
+          "role": "sets",
+          "url": "https://sam.gov/fal/629ff717d10249119b8a1ad0fdfd7a58/view",
+          "locator": "Records",
+          "quote": "Retention Period: 3 Years",
+          "quote_sha256": "bc0c9455079318a24e52845d02d0204217e792bc463cf840f0da759e4fe056aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland energy assistance policy and procedures manual 2021, section 7.10",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files/webfiles/docs/2023/manuals/MD_PolicyManual_2023.pdf",
+          "locator": "7.10",
+          "quote": "Federal regulations require that all household files and program records of a fiscal year be retained for a minimum of three years after the date that the audit report for that fiscal year is submitted to the State",
+          "quote_sha256": "9d1dea46f213222a27efd2b73968165ed409b857036634f63411be9c51d2526a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland energy assistance policy and procedures manual 2021, cover",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files/webfiles/docs/2023/manuals/MD_PolicyManual_2023.pdf",
+          "locator": "cover",
+          "quote": "2021 v.1.0 Revised 6/17/2020",
+          "quote_sha256": "6c6688458c132a4462bd2d535989c123bac84dee879f408507794541ff4cf208",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored 1 year has no source. The HHS listing for LIHEAP says records are kept 3 years, and an energy assistance manual dated June 17, 2020 already gave the same federal minimum."
       },
       "title": "LIHEAP document retention (years)",
-      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: documentStateMachine.service.ts. In effect by June 17, 2020; the true start is not shown and may be earlier. Three years is the least time."
     }
   ],
   "origin": [

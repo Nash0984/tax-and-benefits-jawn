@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_wi_tanf_income_115fpl"
   ],
-  "title": "Wisconsin Works - Income Screen (~115% FPL; Wis. Admin. Code DWD Sec. 12.20)",
-  "statement": "Wisconsin Works - Income Screen (~115% FPL; Wis. Admin. Code DWD Sec. 12.20)",
+  "title": "Wisconsin Works income limit: gross income at or below 115 percent of the poverty line (Wis. Stat. 49.145(3)(b))",
+  "statement": "A Wisconsin Works group's gross monthly income must be at or below 115 percent of the federal poverty line.",
   "program": "tanf",
   "jurisdiction": "WI",
   "kind": "test",
@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-09-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,34 @@
       },
       "legal_basis": [
         {
-          "citation": "Wis. Stat. Sec. 49.141; Wis. Admin. Code DWD Sec. 12.20; 45 CFR 260.30",
+          "citation": "Wis. Stat. 49.145(3)(b)",
           "role": "sets",
-          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145/3",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145",
+          "locator": "49.145(3)(b)",
           "quote": "(b) Income limitations. The individual is a member of a Wisconsin works group whose gross income is at or below 115 percent of the poverty line.",
-          "quote_sha256": "d82c04facdadc7a71785bb899c0849711814dc00bbb4a55bc8cfc3c0bc5dfa9a"
+          "quote_sha256": "d82c04facdadc7a71785bb899c0849711814dc00bbb4a55bc8cfc3c0bc5dfa9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Legislative Fiscal Bureau, Informational Paper 45 (January 2003)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/misc/lfb/informational_papers/january_2003/0045_wisconsin_works_w_2_and_other_economic_support_programs_informational_paper_45.pdf",
+          "quote": "beginning on March 1, 1997, and began statewide on September 1, 1997.",
+          "quote_sha256": "e037b5ef4ef770518dd765a8116f257e1e2460348eb5fdf3bd07f134ad16f2ec",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit and the date stay. The first citation named Wis. Stat. 49.141 and DWD 12.20, and the title said about 115 percent. The statute sets the limit, exactly 115 percent, in 49.145(3)(b). DWD 12.20 was not opened."
       },
-      "title": "Wisconsin Works - Income Screen (~115% FPL; Wis. Admin. Code DWD Sec. 12.20)",
-      "notes": "Wisconsin Works (W-2) initial eligibility income ceiling: gross monthly income must not exceed approximately 115% of the Federal Poverty Level per DWD subsidy rate schedules. W-2 is a work-first program; most participants are in employment placements. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 115 x federalPovertyLevel. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "title": "Wisconsin Works income limit: gross income at or below 115 percent of the poverty line (Wis. Stat. 49.145(3)(b))",
+      "notes": "Workbook source file: wi.rules.ts. The limit is exactly 115 percent, set by statute. Two counties began in March 1997."
     }
   ],
   "origin": [

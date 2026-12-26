@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.snap_recertification_period"
   ],
-  "title": "Certification periods shall be established for not less than 1 month and not more than 24 months based on household circumstances",
-  "statement": "Certification periods shall be established for not less than 1 month and not more than 24 months based on household circumstances",
+  "title": "A certification period is 1 to 12 months, or up to 24 months when all adults in the household are elderly or disabled",
+  "statement": "A certification period is 1 to 12 months, or up to 24 months when all adults in the household are elderly or disabled",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
@@ -19,6 +19,10 @@
       "unit": "months"
     },
     {
+      "fact": "hh.all_adults_elderly_or_disabled",
+      "unit": "bool"
+    },
+    {
       "fact": "snap_certification_period_valid",
       "unit": "bool"
     }
@@ -26,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-22"
       },
       "status": "active",
       "logic": {
@@ -49,12 +53,34 @@
                       ]
                     },
                     {
-                      "op": "le",
+                      "op": "or",
                       "args": [
                         {
-                          "fact": "certification_period"
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "certification_period"
+                            },
+                            12
+                          ]
                         },
-                        24
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "fact": "hh.all_adults_elderly_or_disabled"
+                            },
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "certification_period"
+                                },
+                                24
+                              ]
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -69,24 +95,65 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.10(f)",
+          "citation": "7 U.S.C. 2012(f) and note on Pub. L. 104-193 sec. 801 (Aug. 22, 1996)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(f)",
-          "quote": "The certification period cannot exceed 12 months except to accommodate a household's transitional benefit period and as specified in paragraphs (f)(1) and (f)(2) of this section. (1) Households in which all adult members are elderly or disabled. The State agency may certify for up to 24 months households in which all adult members are elderly or disabled.",
-          "quote_sha256": "a84e38251e3221f16d84d5aa65d937a9536ec454b7ad6d12f4098f695c514329"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title7/html/USCODE-2023-title7-chap51-sec2012.htm",
+          "quote": "The certification period shall not exceed 12 months, except that the certification period may be up to 24 months if all adult household members are elderly or disabled. ... Pub. L. 104–193, §801, substituted second and third sentences containing provisions relating to limits on certification period",
+          "quote_sha256": "ac9d51e7cd00114a92f08061e5892cf335e471d38df40a1a13dcbb713d5d70fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.10(f)(3)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.10",
+          "quote": "Households may be assigned 1- or 2-month certification periods when it appears likely that the household will become ineligible for SNAP benefits in the near future.",
+          "quote_sha256": "11748faed0fd005710961f9f3114cfce274273390cd494be3a44b007ea004b4a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored test accepts 13 to 24 months for any household. The law allows more than 12 months only when all adult members are elderly or disabled (and for some reservation households that report monthly). This rule came in with the 1996 law."
       },
-      "title": "Certification periods shall be established for not less than 1 month and not more than 24 months based on household circumstances",
-      "notes": "Certification periods shall be established for not less than 1 month and not more than 24 months based on household circumstances Decides: snap_certification_period_valid. Modality: obligation; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "A certification period is 1 to 12 months, or up to 24 months when all adults in the household are elderly or disabled",
+      "notes": "Workbook source file: baseRules.ts. Transitional benefits, USDA demonstration projects and reservation households with monthly reports can have longer periods."
+    }
+  ],
+  "tests": [
+    {
+      "name": "24 months, all adults elderly or disabled, marked valid",
+      "on": "2026-12-01",
+      "facts": {
+        "certification_period": 24,
+        "hh.all_adults_elderly_or_disabled": true,
+        "snap_certification_period_valid": true
+      },
+      "expect": true
+    },
+    {
+      "name": "12 months marked not valid",
+      "on": "2026-12-01",
+      "facts": {
+        "certification_period": 12,
+        "hh.all_adults_elderly_or_disabled": false,
+        "snap_certification_period_valid": false
+      },
+      "expect": false
+    },
+    {
+      "name": "13 months for another household can be marked not valid",
+      "on": "2026-12-01",
+      "facts": {
+        "certification_period": 13,
+        "hh.all_adults_elderly_or_disabled": false,
+        "snap_certification_period_valid": false
+      },
+      "expect": true
     }
   ],
   "origin": [

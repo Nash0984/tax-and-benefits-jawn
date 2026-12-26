@@ -79,7 +79,7 @@ test('application startup does not load tax records into agency stores', async (
 
 test('every configured test agency returns its dated jurisdiction comparison separately from the federal reference', async (t) => {
   const app = await setup(t);
-  assert.equal(app.tenants.length, reference.snapshots.length);
+  assert.equal(app.tenants.length, new Set(reference.snapshots.map((row) => row.stateCode)).size);
   for (const tenant of app.tenants) {
     const call = app.callAs(tenant);
     expect(await call('/api/resident/account', 'POST', {}), 201);
@@ -153,8 +153,9 @@ test('screening requires consent and a same-agency owner; retries, expiry and re
 
 test('an out-of-period jurisdiction table stays unknown even while the federal reference is in effect', async (t) => {
   const app = await setup(t);
-  app.setTime(Date.parse('2026-11-20T15:00:00Z'));
-  const call = app.callAs(app.tenants.find(({ agencyId }) => agencyId === 'synthetic-alt'));
+  // Washington's table ends March 31, 2027. The federal one runs through September 30, 2027.
+  app.setTime(Date.parse('2027-04-02T15:00:00Z'));
+  const call = app.callAs(app.tenants.find(({ profile }) => profile.stateCode === 'WA'));
   expect(await call('/api/resident/account', 'POST', {}), 201);
   const { consent } = expect(await call(`${root}/consent`, 'POST', grant), 200);
   const { result } = expect(await call(action(consent, 'screen'), 'POST', {}), 201);

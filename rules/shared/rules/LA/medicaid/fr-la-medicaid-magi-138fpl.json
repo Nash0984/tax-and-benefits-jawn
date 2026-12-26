@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,33 @@
       },
       "legal_basis": [
         {
+          "citation": "Louisiana Medicaid State Plan, page S32 (LA 16-0004)",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/StatePlan/Sec2/MMDL/S32EligibilityGroups-MandatoryCoverage-AdultGroup.pdf",
+          "locator": "Page S32",
+          "quote": "Have household income at or below 133% FPL. ... Date Effective: 1 July, 2016",
+          "quote_sha256": "c9913fd4139e60b590aebb7bfb24682f12bf67231c973f67d51bc0dfb0a7842c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Louisiana",
+          "quote": "Louisiana 19 133",
+          "quote_sha256": "909ea657ce53a756bb3af449e09bda995a3af7b99e80f3c61924f1f8450ca0b5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "La. R.S. Sec. 46:153; La. Admin. Code tit. 50 Sec. 3405; 42 CFR 435.603(d)(3)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -63,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The expansion group and its 133 percent standard, 138 with the disregard, were settled in the first list for this jurisdiction. Only the start date changes."
       },
       "title": "Louisiana Medicaid - MAGI Income Test (138% FPL; La. R.S. Sec. 46:153)",
-      "notes": "Louisiana Medicaid ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Louisiana adopted full ACA Medicaid expansion in June 2016. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Louisiana Medicaid ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Louisiana adopted full ACA Medicaid expansion in June 2016. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.wy_tanf_dependent_child"
   ],
-  "title": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-  "statement": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+  "title": "Wyoming POWER requires a dependent child under 18 in the household; pregnancy alone does not qualify.",
+  "statement": "Wyoming POWER requires a dependent child under 18 in the household; pregnancy alone does not qualify.",
   "program": "tanf",
   "jurisdiction": "WY",
   "kind": "test",
@@ -18,10 +18,6 @@
       "unit": "count"
     },
     {
-      "fact": "is_pregnant",
-      "unit": "bool"
-    },
-    {
       "fact": "tanf_wy_categorical_eligible",
       "unit": "bool"
     }
@@ -29,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-01-01"
       },
       "status": "active",
       "logic": {
@@ -40,20 +36,12 @@
               "op": "not",
               "args": [
                 {
-                  "op": "or",
+                  "op": "gt",
                   "args": [
                     {
-                      "op": "gt",
-                      "args": [
-                        {
-                          "fact": "childrenUnder18"
-                        },
-                        0
-                      ]
+                      "fact": "childrenUnder18"
                     },
-                    {
-                      "fact": "is_pregnant"
-                    }
+                    0
                   ]
                 }
               ]
@@ -66,24 +54,71 @@
       },
       "legal_basis": [
         {
-          "citation": "W.S. Sec. 42-2-103; 42 U.S.C. Sec. 608(a)(1)",
+          "citation": "Wyoming DFS, Cash Assistance Eligibility",
           "role": "sets",
           "url": "https://dfs.wyo.gov/assistance-programs/cash-assistance/cash-assistance-eligibility",
           "quote": "Wyoming resident who are: Responsible for daily care of a child under the age of 18.",
-          "quote_sha256": "6822efb876cc93a49afe00a7d6d91637a30653689d66ea960875f9b00c5b5bf4"
+          "quote_sha256": "6822efb876cc93a49afe00a7d6d91637a30653689d66ea960875f9b00c5b5bf4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.B.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "quote": "Wyoming No No No n.a.",
+          "quote_sha256": "cf8db657391bd294540809d61bf38aae0e3a2979f156542181ff92fcd9dbf5e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS Administration for Children and Families, TANF-ACF-PI-1997-07, Attachment 3, TANF Implementation Dates",
+          "role": "explains",
+          "url": "https://acf.gov/archive/ofa/policy-guidance/tanf-acf-pi-1997-07-approved-form-acf-196-financial-reporting-form",
+          "locator": "Attachment 3",
+          "quote": "|Wyoming |1/1/97 |",
+          "quote_sha256": "c2df31a8aeac8a9fd6561a324ef35d94f64408aedc4072f6288cbe0a99d6cefe",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The agency asks for a child under 18 in care, and HHS lists Wyoming among the jurisdictions that do not pay a pregnant woman with no other child, so the pregnancy half of the stored rule was wrong. The child rule starts with the program, January 1, 1997."
       },
-      "title": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-      "notes": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_wy_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Wyoming POWER requires a dependent child under 18 in the household; pregnancy alone does not qualify.",
+      "notes": "Workbook source file: stateRules.ts. Pregnancy alone does not qualify, by the HHS tables for 2006, 2019 and 2020."
+    }
+  ],
+  "tests": [
+    {
+      "name": "one child and marked eligible is consistent",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_wy_categorical_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "one child but marked not eligible is not consistent",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_wy_categorical_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "no child places no duty",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 0,
+        "tanf_wy_categorical_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

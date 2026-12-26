@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-03-03"
       },
       "status": "active",
       "logic": {
@@ -59,17 +59,27 @@
           "role": "sets",
           "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
           "quote": "To be considered exempt from RESET requirements, recipients must be: ... The custodial parent in a one-parent household who is caring for a child under the age of 12 months.",
-          "quote_sha256": "7cd90a070c77a7bfe7d9b00c3b17438b62af3997208be30631f17608fb28a465"
+          "quote_sha256": "7cd90a070c77a7bfe7d9b00c3b17438b62af3997208be30631f17608fb28a465",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code 165.21, source note",
+          "role": "explains",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter165/chap165toc.html",
+          "locator": "Source",
+          "quote": "amended September 13, 2002, effective retroactively to March 3, 1997, 32 Pa.B. 4435",
+          "quote_sha256": "20a7a20e7b4f88efa6bfa76676509a26d1ba4bfc4bd23dec122287786199dbc7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule history makes the exemptions section, 165.21, effective March 3, 1997, when the program began."
       },
       "title": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. Code Sec. 165.43(c)(4))",
       "notes": "Pennsylvania Cash Assistance exempts a parent or caretaker from RESET work requirements when caring for a child under 12 months of age (55 Pa. Code Sec. 165.43(c)(4)). PA allows this exemption for no more than 12 cumulative months per child. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."

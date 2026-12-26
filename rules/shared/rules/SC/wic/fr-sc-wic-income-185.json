@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1998-04-01"
       },
       "status": "active",
       "logic": {
@@ -56,15 +56,65 @@
       },
       "legal_basis": [
         {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 1998",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/PC98rpt.pdf",
+          "locator": "Chapter 1",
+          "quote": "All States WIC agencies, except Guam, set WIC",
+          "quote_sha256": "08dba76c26e03d5a010ec3e9067edbb6a834c1c94457d711370c287cb6a55bdc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 1998",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/PC98rpt.pdf",
+          "locator": "Chapter 1",
+          "quote": "income eligibility at 185 percent of poverty, as of April 1998.",
+          "quote_sha256": "c1589c75628f3808a2f1aa188a22851408f242d5ec4000df8833962188872784",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 1998",
+          "role": "explains",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/PC98rpt.pdf",
+          "locator": "Chapter 1",
+          "quote": "In April of 1998, there were eighty-eight State WIC agencies: the fifty States, the District of Columbia, Guam, Puerto Rico, American Samoa, and the American Virgin Islands, along with thirty-three Indian Tribal Organizations (ITOs).",
+          "quote_sha256": "d264132e9acda500b2a682725f39bab7aac37b456b1093a6daaa0b75e3aa69a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Food and Nutrition Service, WIC Participant and Program Characteristics 2022",
+          "role": "explains",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/wic-ppc-2022-report.pdf",
+          "locator": "Income eligibility",
+          "quote": "As of April 2022, the income eligibility threshold set by all State agencies was 185 percent of the Federal Poverty Guidelines.",
+          "quote_sha256": "822ec1ac60f44d52523d4d397a508add5f42765016336982ef6fde65c841e165",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(iii)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(iii)",
+          "quote": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits.",
+          "quote_sha256": "f7214a31f282fa6bc30ff5d11781b60a34908c72c4181d263008d1d519ca7a65",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 246.7(d)(1); 7 U.S.C. § 1786(b)(1); South Carolina WIC State Plan FY2026 (DHEC)",
           "role": "sets"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported missing SC WIC 185% FPL axiom fr_sc_wic_income_185 from jawnarch / JAWNmono1."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal rule lets each WIC agency choose a limit from 100 to 185 percent of poverty. A USDA report says every WIC agency except Guam used 185 percent in April 1998, and later USDA reports say all agencies still did through April 2022. The stored citation to 7 U.S.C. 1786 should read 42 U.S.C. 1786."
+      },
+      "notes": "In effect by April 1998; the true start is not shown and may be earlier. The federal limit has been 185 percent since August 13, 1981. The test applies to people who are not already income eligible through SNAP, TANF or Medicaid. The dollar limits change each July 1."
     }
   ],
   "tests": [

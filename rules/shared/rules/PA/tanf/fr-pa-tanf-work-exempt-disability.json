@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-03-03"
       },
       "status": "active",
       "logic": {
@@ -59,17 +59,27 @@
           "role": "sets",
           "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
           "quote": "To be considered exempt from RESET requirements, recipients must be: ... An individual with a verified physical or mental disability",
-          "quote_sha256": "6b66e5978b71595952a2404c430a4eb721e2f27c4d1e85c92533c7530131244d"
+          "quote_sha256": "6b66e5978b71595952a2404c430a4eb721e2f27c4d1e85c92533c7530131244d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code 165.21, source note",
+          "role": "explains",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter165/chap165toc.html",
+          "locator": "Source",
+          "quote": "amended September 13, 2002, effective retroactively to March 3, 1997, 32 Pa.B. 4435",
+          "quote_sha256": "20a7a20e7b4f88efa6bfa76676509a26d1ba4bfc4bd23dec122287786199dbc7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule history makes the exemptions section, 165.21, effective March 3, 1997, when the program began."
       },
       "title": "Pennsylvania Cash Assistance - Work Exemption: Certified Disability (55 Pa. Code Sec. 165.43(c)(1))",
       "notes": "Pennsylvania Cash Assistance exempts an adult participant from RESET work requirements when a certified physical or mental disability is documented and verified by PA DHS (55 Pa. Code Sec. 165.43(c)(1)). Disability must be verified via DPW Form PA 1663. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."

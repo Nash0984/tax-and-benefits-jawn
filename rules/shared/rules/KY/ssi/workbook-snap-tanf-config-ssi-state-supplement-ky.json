@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.ky"
   ],
-  "title": "Kentucky ssi state supplement",
-  "statement": "Kentucky ssi state supplement",
+  "title": "Kentucky SSI State supplement, individual living independently",
+  "statement": "Kentucky SSI State supplement, individual living independently",
   "program": "ssi",
   "jurisdiction": "KY",
   "kind": "parameter",
@@ -15,26 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 0,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 29, column stateSupplementSSI (no citation in the source row)",
-          "role": "sets"
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/ky.html",
+          "quote": "needs care in a personal care facility other than a Medicaid facility or in a family care home licensed under the health licensure act or needs the services of a caretaker in the home",
+          "quote_sha256": "b29526100ccacb9fec113642ad4f0240e9648718a49c56edd4bc194f7f442dc6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, Understanding SSI, 2026 edition",
+          "role": "explains",
+          "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm",
+          "quote": "The following States pay and administer their own supplemental payments",
+          "quote_sha256": "959ba20ec34fe45cc948a121f766130f197e4e3941a4955e772da7fbd48655ab",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Kentucky does pay a supplement, but only to people in personal care or family care homes, or who need a caretaker at home. A person living independently gets $0 from it, so the title now says so."
       },
-      "title": "Kentucky ssi state supplement",
-      "notes": "Kentucky does not use Broad-Based Cat-El (standard 130% FPL). CHFS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Kentucky SSI State supplement, individual living independently",
+      "notes": "Kentucky does not use Broad-Based Cat-El (standard 130% FPL). CHFS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. In effect by January 1, 2004; the true start is not shown and may be earlier. Kentucky pays a supplement to people in personal care or family care homes, or who need a caretaker at home."
     }
   ],
   "origin": [

@@ -15,13 +15,31 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2001-01-20"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "PR Admin. Rules; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "65 FR 70134, Food Stamp Program final rule (November 21, 2000), adding 7 CFR 273.2(j)(2)(ii)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2000/11/21/00-29355/food-stamp-program-noncitizen-eligibility-and-certification-provisions-of-pub-l-104-193-as-amended",
+          "locator": "Dates; 273.2(j)(2)",
+          "quote": "This final rule is effective January 20, 2001 ... in which all members receive or are authorized to receive non-cash or in-kind benefits or services from a program that is more than 50 percent funded with State money counted for MOE purposes under Title IV-A or Federal money under Title IV-A and that is designed to further purposes three and four of the TANF block grant ... and requires participants to have a gross monthly income at or below 200 percent of the Federal poverty level.",
+          "quote_sha256": "3abc14ae0b6093555d5280460705bed859b39fb673255c16777a6080bda07378",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Summary of Nutrition Assistance Program, Puerto Rico",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/nap/pr/summary",
+          "locator": "General Information and Program Specific Components",
+          "quote": "In July 1982, Congress authorized a capped block grant program in Puerto Rico, called the Nutrition Assistance Program (NAP), or PAN for its name in Spanish ... NAP is separate from SNAP. ... the maximum income limit and benefit levels are lower, and there is no gross income test.",
+          "quote_sha256": "e1efeda4073d4abeac1ce8d12715813cd7a443fc9bf18823f2880f941ebf831c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Broad-Based Categorical Eligibility, States chart",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program.",
@@ -29,16 +47,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Puerto Rico SNAP hasBbce",
-      "notes": "notes: Puerto Rico uses NAP rules (modeled after standard federal SNAP for seeding). PR uses block-grant NAP (7 USC Sec. 2028); SUA structure differs from mainland SNAP. FY2026 PR NAP utility allowances not available; field ordering corrected (hc >= sua). Needs PR ADSEF official FY2026 NAP verification.. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "notes: Puerto Rico uses NAP rules (modeled after standard federal SNAP for seeding). PR uses block-grant NAP (7 USC Sec. 2028); SUA structure differs from mainland SNAP. FY2026 PR NAP utility allowances not available; field ordering corrected (hc >= sua). Needs PR ADSEF official FY2026 NAP verification.. Workbook source file: seedStateSnapOptions.ts. Puerto Rico runs its own block grant program instead of SNAP, so this SNAP option has never been open to it. The date is when the option first existed. The words come from the USDA chart. The imported record cited PR Admin. Rules; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

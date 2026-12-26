@@ -1,0 +1,305 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.mi",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Michigan",
+  "statement": "Michigan's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older, or disabled qualify with countable income up to 100 percent of the poverty guideline and resources up to $9,950, or $14,910 for a couple. The SSI related limit is $1,008 a month, or $1,512 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $408 a month, or $541 for a couple, with resources up to $9,950, or $14,910 for a couple.",
+  "program": "medicaid",
+  "agency": "Michigan Department of Health and Human Services",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 995000,
+        "poverty_level_group_resource_limit_couple_cents": 1491000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 100800,
+        "ssi_related_income_couple_cents": 151200,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 40800,
+        "medically_needy_income_couple_cents": 54100,
+        "medically_needy_resource_individual_cents": 995000,
+        "medically_needy_resource_couple_cents": 1491000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "MDHHS BEM 163, AD-Care",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/BP/Public/BEM/163.pdf",
+          "quote": "This category is available to persons who are aged or disabled (AD).Net income cannot exceed 100% of the poverty level.",
+          "quote_sha256": "792177c14c6925cc48b616d5d239391f206625b78ddf29460d371c2fbad0c9dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, asset group of one",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "$9,950 effective January 1, 2026.",
+          "quote_sha256": "eec525aca99cadff6fa06c01bed37503aa060607a5866dcd365e422e23d42e2e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, asset group of two",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "$14,910 effective January 1, 2026.",
+          "quote_sha256": "2ea8f221ef4d559a57ad86af4060cb4b61a2fbfcc3ea7bbf6e5f7fd1843b7bab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 248, SSI Payment Levels, effective January 1, 2026",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/248.pdf",
+          "quote": "Independent Living/Individual $994.00 $14.00 Independent Living/Couple $1491.00 $21.00 ($10.50 each)",
+          "quote_sha256": "a35f05ef1da845ef89c63a3cfaa4fc9cb533ea1ea09567e0e1e92f31eab94433",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, Other SSI-Related MA Category Asset Limits",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "• $2,000 for an asset group of one. • $3,000 for an asset group of two.",
+          "quote_sha256": "e35b789292b1430bbf3736d4e34746e53e7d9d780acbfd5992fe93f36c86d46e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 240, MA Monthly Protected Income Levels",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/240.pdf",
+          "locator": "Shelter areas I to VI",
+          "quote": "1 341 341 350 375 391 408 2 458 466 475 500 516 541",
+          "quote_sha256": "a0985168a99beda08a207d20d94dc363625e64ca7f0d241795d242514cdf6d63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 150",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/150.pdf",
+          "quote": "To be automatically eligible for Medicaid (MA) an SSI recipient must both:",
+          "quote_sha256": "41f2078f039afc97a70e4972d0e96884bb6d5b907bd767b96cc30fcadeee81fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "For individuals eligible for MA under BEM 106, 132, 135, 155, 157, 158, 163, 164, 165, 166, 167, 170, 171, 172",
+          "quote_sha256": "b3cec2c207161699a0ee2e57822be59e4440d6d4842d6dad9ced7b2b46a83319",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Michigan",
+          "quote": "|Michigan |1634 |X |",
+          "quote_sha256": "52338b828ea3ab3119028a3f7bdc5b56865ed929ec3e0f25a429992b4f3dcc33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Michigan calls its poverty level group AD-Care. The medically needy group (Group 2) has a protected income level that depends on the county's shelter area. The table holds the highest, area VI: $408 for one person and $541 for two. The other areas are $341, $341, $350, $375 and $391 for one person, and $458, $466, $475, $500 and $516 for two. AD-Care and Group 2 have used the higher Medicare Savings Program resource limit since February 1, 2025. The SSI amounts include the supplement for people living independently, $14 or $21, which Michigan pays each quarter. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 1032000,
+        "poverty_level_group_resource_limit_couple_cents": 1547000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 104300,
+        "ssi_related_income_couple_cents": 156500,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 40800,
+        "medically_needy_income_couple_cents": 54100,
+        "medically_needy_resource_individual_cents": 1032000,
+        "medically_needy_resource_couple_cents": 1547000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "MDHHS BEM 163, AD-Care",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/BP/Public/BEM/163.pdf",
+          "quote": "This category is available to persons who are aged or disabled (AD).Net income cannot exceed 100% of the poverty level.",
+          "quote_sha256": "792177c14c6925cc48b616d5d239391f206625b78ddf29460d371c2fbad0c9dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, asset group of one",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "$10,320 effective Janaury 1, 2027.",
+          "quote_sha256": "885ff2036d369a0a24d234e30b08cb8eda3513a515fe03924c6bdfb20943a499",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, asset group of two",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "$15,470 effective January 1, 2027.",
+          "quote_sha256": "c58f55feafccad636dcefe6f15ad714d95ca2a69cb9dcf02570f4a53475e4515",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 248, SSI Payment Levels, effective January 1, 2027",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/exf/RF/Public/RFT/248.pdf",
+          "quote": "Independent Living/Individual $1029.00 $14.00 Independent Living/Couple $1544.00 $21.00 ($10.50 each)",
+          "quote_sha256": "2301c870826374bbae7ab6625af8b9526aa5ab9ec7157457e18c8e2d82a1409f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400, Other SSI-Related MA Category Asset Limits",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "• $2,000 for an asset group of one. • $3,000 for an asset group of two.",
+          "quote_sha256": "e35b789292b1430bbf3736d4e34746e53e7d9d780acbfd5992fe93f36c86d46e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 240, MA Monthly Protected Income Levels",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/240.pdf",
+          "locator": "Shelter areas I to VI",
+          "quote": "1 341 341 350 375 391 408 2 458 466 475 500 516 541",
+          "quote_sha256": "a0985168a99beda08a207d20d94dc363625e64ca7f0d241795d242514cdf6d63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 150",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/150.pdf",
+          "quote": "To be automatically eligible for Medicaid (MA) an SSI recipient must both:",
+          "quote_sha256": "41f2078f039afc97a70e4972d0e96884bb6d5b907bd767b96cc30fcadeee81fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS BEM 400",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Public/BEM/400.pdf",
+          "quote": "For individuals eligible for MA under BEM 106, 132, 135, 155, 157, 158, 163, 164, 165, 166, 167, 170, 171, 172",
+          "quote_sha256": "b3cec2c207161699a0ee2e57822be59e4440d6d4842d6dad9ced7b2b46a83319",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Michigan",
+          "quote": "|Michigan |1634 |X |",
+          "quote_sha256": "52338b828ea3ab3119028a3f7bdc5b56865ed929ec3e0f25a429992b4f3dcc33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Michigan calls its poverty level group AD-Care. The medically needy group (Group 2) has a protected income level that depends on the county's shelter area. The table holds the highest, area VI: $408 for one person and $541 for two. The other areas are $341, $341, $350, $375 and $391 for one person, and $458, $466, $475, $500 and $516 for two. AD-Care and Group 2 have used the higher Medicare Savings Program resource limit since February 1, 2025. The SSI amounts include the supplement for people living independently, $14 or $21, which Michigan pays each quarter. A limit stated as a percent of the poverty guideline has no yearly version. The agency has published the 2027 resource limits and SSI levels."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 995000,
+        "poverty_level_group_resource_limit_couple_cents": 1491000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 100800,
+        "ssi_related_income_couple_cents": 151200,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 40800,
+        "medically_needy_income_couple_cents": 54100,
+        "medically_needy_resource_individual_cents": 995000,
+        "medically_needy_resource_couple_cents": 1491000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Michigan on 2027-01-05: 100 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 1032000,
+        "poverty_level_group_resource_limit_couple_cents": 1547000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 104300,
+        "ssi_related_income_couple_cents": 156500,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 40800,
+        "medically_needy_income_couple_cents": 54100,
+        "medically_needy_resource_individual_cents": 1032000,
+        "medically_needy_resource_couple_cents": 1547000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/medicaid/medicaid-aged-blind-disabled-standards-mi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

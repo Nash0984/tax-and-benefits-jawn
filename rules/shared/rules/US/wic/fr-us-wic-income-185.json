@@ -4,7 +4,7 @@
   "former_ids": [
     "fr_us_wic_income_185"
   ],
-  "title": "WIC Gross Income Test — 185% FPL ()",
+  "title": "WIC Gross Income Test: 185 Percent of the Federal Poverty Level",
   "description": "WIC income eligibility for jurisdiction US: household gross income must not exceed 185% of the federal poverty level for the household size, per 7 CFR 246.7(d)(1). This jurisdiction uses the federal floor; it does not adopt a higher ceiling under 7 CFR 246.7(d)(2). Research basis: USDA FNS WIC Income Eligibility Guidelines FY2026 (eff. Jul 1 2025) and HHS CY2025 Poverty Guidelines (90 FR 8824), verified May 2026 — shared with seedWicStateIncomeLimits.ts. Households enrolled in SNAP, TANF, or Medicaid bypass this income test under fr_fed_wic_adjunct_eligibility. This axiom mirrors fr_fed_wic_income_185 (jurisdictionCode=US) with jurisdictionCode=US so the DB-first engine path resolves a jurisdiction-scoped hit and the determination trace cites the administering agency plan rather than the generic statutory floor. Policy citation: 7 CFR Part 246 (42 U.S.C. § 1786).",
   "statement": "In US, household gross income for WIC eligibility must not exceed 185% of the Federal Poverty Level unless adjunctly eligible.",
   "program": "wic",
@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1981-08-13"
       },
       "status": "active",
       "logic": {
@@ -56,15 +56,66 @@
       },
       "legal_basis": [
         {
+          "citation": "Pub. L. 97-35, section 803(a), 95 Stat. 357, amending 42 U.S.C. 1758(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-95/pdf/STATUTE-95-Pg357.pdf",
+          "locator": "section 803(a)(1)",
+          "quote": "The income guidelines for determining eligibility for reduced-price lunches for any school year shall be 185 percent of the applicable family-size income levels",
+          "quote_sha256": "cc1228d88a4b06828032f2f25cfe35448872ddedd9db8dc5de171b2e14b6ee63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1758, effective date of 1981 amendment",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1758",
+          "locator": "Effective Date of 1981 Amendment",
+          "quote": "Amendment by sections 803(a), (b) and 811 of Pub. L. 97–35 effective Aug. 13, 1981 , and Sept. 1, 1981 , respectively",
+          "quote_sha256": "68292e63e23104ed030d0bda6dbae42261413bc06137882df15f3d84bf365308",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1786(d)(2)(A)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1786&num=0&edition=prelim",
+          "locator": "(d)(2)(A)(i)",
+          "quote": "is a member of a family with an income that is less than the maximum income limit prescribed under section 1758(b) of this title for free and reduced price meals;",
+          "quote_sha256": "ddcdb472f127d102891e8812ab5924e9d6fd9279a2a4646789c74c8dcf9bca2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1786(d)(2) as it read before November 10, 1989",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1786&num=0&edition=prelim",
+          "locator": "1989 amendment note",
+          "quote": "Persons at nutritional risk shall be eligible for the program only if they are members of families that satisfy the income standards prescribed for free and reduced-price school meals under section 1758 of this title",
+          "quote_sha256": "29b3c461057a493aadb405b9b12e1c7ede21a3e76c36e151d95354612d649560",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA Economic Research Service, History of the WIC Program",
+          "role": "explains",
+          "url": "https://www.ers.usda.gov/media/12872/chapter-ii-history-of-the-wic-program.pdf?v=92529",
+          "locator": "1981",
+          "quote": "the maximum income level for WIC was also lowered to 185 percent of poverty.",
+          "quote_sha256": "9195a3d9b311fccbae370319d38a0e2c357dc9254f7415225df73e82893725d2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR Part 246 (42 U.S.C. § 1786)",
           "role": "sets"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported missing US WIC 185% FPL axiom fr_us_wic_income_185 from jawnarch / JAWNmono1."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "WIC uses the income limit for reduced price school meals. The 1981 budget law lowered that limit from 195 to 185 percent of poverty, effective August 13, 1981, and that lowered the WIC limit too. The present title ends with empty brackets, so a clean title is given."
+      },
+      "title": "WIC Gross Income Test: 185 Percent of the Federal Poverty Level",
+      "notes": "185 percent is the federal maximum, and a WIC agency may choose a lower limit down to 100 percent. The test applies to people who are not already income eligible through SNAP, TANF or Medicaid. The dollar limits change each July 1."
     }
   ],
   "tests": [

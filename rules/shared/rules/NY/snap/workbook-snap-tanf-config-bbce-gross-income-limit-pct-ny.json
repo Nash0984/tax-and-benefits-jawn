@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.bbce_gross_income_limit_pct.ny"
   ],
-  "title": "New York bbce gross income limit pct",
-  "statement": "New York bbce gross income limit pct",
+  "title": "New York SNAP gross income limit, percent of poverty, for a household with dependent care costs or an older or disabled member",
+  "statement": "New York SNAP gross income limit, percent of poverty, for a household with dependent care costs or an older or disabled member",
   "program": "snap",
   "jurisdiction": "NY",
   "kind": "parameter",
@@ -15,30 +15,42 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2009-03-25",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column broadBasedCatElGrossLimit (no citation in the source row)",
+          "citation": "New York OTDA, 16-ADM-06 (June 2016)",
           "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "locator": "Section III",
+          "quote": "on March 25, 2009, as established in 09 ADM-06, OTDA further expanded BBCE for SNAP households that incur and are responsible for paying out-of-pocket dependent care expenses for a member of the SNAP household. OTDA expanded categorical eligibility for these households to 200% of FPL.",
+          "quote_sha256": "a292a0c3385765d3239bc12db928e72020343357dbfd834611b0e154cd31d6f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "New York | Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 200% ... New York | Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 150%",
-          "quote_sha256": "6324e2a3be1281a6b088e07d0e8d36eec860ac50ef50b5fcae1161698c43a1ad"
+          "locator": "States chart, row New York",
+          "quote": "|New York |Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |200% | ... |New York |Households with earned income are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |150% |",
+          "quote_sha256": "cde93dcd53e8a008e829e9314f75680826c643d9e8feba1e4b489043a86fb826",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
       },
-      "title": "New York bbce gross income limit pct",
-      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New York SNAP gross income limit, percent of poverty, for a household with dependent care costs or an older or disabled member",
+      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
     }
   ],
   "origin": [

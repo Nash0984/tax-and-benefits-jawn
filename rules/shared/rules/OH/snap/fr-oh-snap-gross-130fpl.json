@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_oh_snap_gross_130fpl"
   ],
-  "title": "Ohio SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
-  "statement": "Ohio SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
+  "title": "Ohio SNAP gross income test (130 percent of poverty until September 30, 2024, then 200 percent)",
+  "statement": "Ohio SNAP gross income test (130 percent of poverty until September 30, 2024, then 200 percent)",
   "program": "snap",
   "jurisdiction": "OH",
   "kind": "test",
@@ -25,7 +25,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1981-10-01",
+        "to": "2024-09-30"
       },
       "status": "active",
       "logic": {
@@ -55,24 +56,160 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(a); 7 U.S.C. Sec. 2014(c); OAC Sec. 5101:4-1-01",
+          "citation": "46 FR 44712 (Sept. 4, 1981), interim rule under Pub. L. 97-35 sec. 104",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130%",
-          "quote_sha256": "2e802a6e7894739b6d79b53cab1b32a526ceea3c25754e8e527b7b57c2601c08"
+          "url": "https://www.govinfo.gov/content/pkg/FR-1981-09-04/pdf/FR-1981-09-04.pdf",
+          "quote": "the provisions contained in this final rule need to be implemented on or before October 1,1981 for all new applicants and recertifications ... The gross income eligibility standards for the Food Stamp Program shall be as follows: (1) The income eligibility standards for the contiguous 48 States and the District of Columbia, Guam, Puerto Rico and the Virgin Islands shall be 130 percent",
+          "quote_sha256": "7971c34ca93ba952c362905698b4e62e92f4abd5fd7aa78c9f9438e32036671c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "quote": "The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be 130 percent of the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "edd1efd1080f1bb2df6534d41b881788d88e4619ff1010e2c297a86416f7c2a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Ohio, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2008 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL. Households with an elderly or disabled member and with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "a7727588d7eac80deec8393e49861c0fb77d9f9d34330bd08d8f794140cbe5c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Ohio",
+          "quote": "|Ohio |All households are eligible (Ohio Benefit Bank info on approval notice) |No limit on assets |130% |",
+          "quote_sha256": "36b9bd18481a5a80cb42918c326afd44e79796402c86679f7e8a842ec9acb4ec",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "130 percent held until October 31, 2026. The Ohio rule in force since November 1, 2026 sets 200 percent. The note that Ohio had not chosen broad-based categorical eligibility was wrong and goes away."
       },
-      "title": "Ohio SNAP - Standard 130% FPL Gross Income Test (7 CFR 273.9)",
-      "notes": "Ohio SNAP uses the standard federal 130% FPL gross income test - Ohio has not elected BBCE for income-eligibility purposes. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 130 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "title": "Ohio SNAP gross income test (130 percent of poverty until September 30, 2024, then 200 percent)",
+      "notes": "Workbook source file: seedTxFlOhIlZ3Axioms.ts. Applies to households without an elderly or disabled member. Ohio kept 130 percent when it began broad-based categorical eligibility on October 1, 2008."
+    },
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_monthly_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Adm. Code 5101:4-2-02, effective October 1, 2024",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20241001.pdf",
+          "locator": "Effective line; (B)(1)",
+          "quote": "Effective: October 1, 2024 ... An assistance group with gross income at or below two hundred per cent of the federal poverty level",
+          "quote_sha256": "6f8647be7bf2763115cfb0d8076c97435642c8d2c811ee27b064247f3b0af30b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Department of Job and Family Services, SNAP changes help recipients transition off food assistance (October 1, 2024)",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/RELEASES/SNAPChangeAnnouncement09302024.pdf",
+          "locator": "Paragraphs 2 and 5",
+          "quote": "Previously, SNAP was only available to those earning 130% of the federal poverty level (FPL). Beginning today, ODJFS is adding tiered eligibility for those with income above the 130% threshold.",
+          "quote_sha256": "2ed63abdf7753c8b466379841c2d03d8dec88e4b76b9a2840dc0ad067fb1c7d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Adm. Code 5101:4-2-02, effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(B)(1)",
+          "quote": "An AG with gross income at or below two hundred per cent of the federal poverty level according to their AG size",
+          "quote_sha256": "eae9a3623bcbfcab8bc494e59cdaf358a85481a3c2c900ecf2c4d001d6647dbf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 200 percent limit began October 1, 2024, not November 1, 2026. The Ohio rule effective that day has it, and the agency announced it that day. The November 2026 version only reworded the rule."
+      },
+      "title": "Ohio SNAP gross income test (130 percent of poverty until September 30, 2024, then 200 percent)",
+      "notes": "USDA's chart still shows 130 percent for Ohio and is out of date."
+    }
+  ],
+  "tests": [
+    {
+      "name": "At 130 percent in September 2024: passes",
+      "on": "2024-09-30",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 130000
+      },
+      "expect": true
+    },
+    {
+      "name": "Just over 130 percent in September 2024: fails",
+      "on": "2024-09-30",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 130001
+      },
+      "expect": false
+    },
+    {
+      "name": "At 200 percent in October 2024: passes",
+      "on": "2024-10-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000
+      },
+      "expect": true
+    },
+    {
+      "name": "Just over 200 percent in October 2024: fails",
+      "on": "2024-10-01",
+      "facts": {
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200001
+      },
+      "expect": false
     }
   ],
   "origin": [

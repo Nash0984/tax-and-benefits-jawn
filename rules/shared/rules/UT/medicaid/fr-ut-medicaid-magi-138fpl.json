@@ -9,16 +9,17 @@
   "program": "medicaid",
   "jurisdiction": "UT",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -62,14 +63,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against Utah DHHS's full expansion announcement dated December 23, 2019",
         "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Verified against Utah DHHS's full expansion announcement dated December 23, 2019",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the January 1, 2020 full-expansion coverage start date."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-16): first effective day changes from 2025-10-01 to 2020-01-01. Corrected the unsupported fiscal-year placeholder to the January 1, 2020 full-expansion coverage start date."
       },
       "title": "Utah Medicaid - MAGI Income Test (138% FPL; Utah Admin. Code R414-303)",
       "notes": "Utah DHHS states that full Medicaid expansion covers adults up to 138% FPL and that coverage begins January 1, following its December 23, 2019 approval announcement."

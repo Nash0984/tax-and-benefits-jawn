@@ -1,0 +1,318 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.gross-income-limit.ut",
+  "title": "Utah FEP gross income limit",
+  "statement": "The monthly gross income a family may not go over, in cents: $1,050 for three people. The agency prints it as 185 percent of the adjusted standard needs budget.",
+  "program": "tanf",
+  "agency": "Utah Department of Workforce Services",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            60800,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                84300,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    105000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        123000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            140000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                154200,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    161500,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        169000,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            177000,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                184400,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        11
+                                                      ]
+                                                    },
+                                                    192000,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            12
+                                                          ]
+                                                        },
+                                                        199600,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                13
+                                                              ]
+                                                            },
+                                                            207200,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    14
+                                                                  ]
+                                                                },
+                                                                214700,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        15
+                                                                      ]
+                                                                    },
+                                                                    222500,
+                                                                    230100
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "Gross Test (Test 1) column",
+          "quote": "| 1 | 608 | 329 | 383 | 287 |\n| 2 | 843 | 456 | 531 | 398 |\n| 3 | 1050 | 568 | 662 |  |\n| 4 | 1230 | 665 | 775 |  |\n| 5 | 1400 | 757 | 882 |  |\n| 6 | 1542 | 834 | 972 |  |\n| 7 | 1615 | 873 | 1017 |  |\n| 8 | 1690 | 914 | 1065 |  |\n| 9 | 1770 | 957 | 1116 |  |\n| 10 | 1844 | 997 | 1162 |  |\n| 11 | 1920 | 1038 | 1210 |  |\n| 12 | 1996 | 1079 | 1258 |  |\n| 13 | 2072 | 1120 | 1306 |  |\n| 14 | 2147 | 1161 | 1354 |  |\n| 15 | 2225 | 1203 | 1403 |  |\n| 16 | 2301 | 1244 | 1450 |  |",
+          "quote_sha256": "a781198a80cd8b6a77f737862fc5d598d05ae5e51da4087a331a5086cd73b1d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "heading",
+          "quote": "able Effective:  October 1, 2022",
+          "quote_sha256": "1a7cfb120045910feee4209516992c0be088820fe790d077e7a3ceb83b183249",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "The table read here stops at 16 people; a larger family gets the figure for 16."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $1,050",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 105000
+    },
+    {
+      "name": "Eight people: $1,690",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8
+      },
+      "expect": 169000
+    },
+    {
+      "name": "Sixteen people: $2,301",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 16
+      },
+      "expect": 230100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/tanf/tanf-gross-income-limit-ut.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

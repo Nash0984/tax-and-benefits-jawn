@@ -16,30 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 1.38,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 51 (no citation in the source row)",
+          "citation": "42 CFR 435.119(b), 77 FR 17144",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396a.htm",
-          "quote": "(VIII) beginning January 1, 2014, who are under 65 years of age, not pregnant ... and whose income (as determined under subsection (e)(14)) does not exceed 133 percent of the poverty line ... (i) determine the dollar equivalent of the difference between the upper income limit on eligibility ... and such upper income limit increased by 5 percentage points;",
-          "quote_sha256": "e1ed36c9ea74128b40ce84371f7da502e3900527cf691720a5874a4f2b687b34"
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "42 CFR 435.119(b)(5)",
+          "quote": "(5) Have household income that is at or below 133 percent FPL for the applicable family size.",
+          "quote_sha256": "5b80e37a6cdb259c2b55fcb42af68ba400a4dcde8bc9c6b995f30749de3c34d1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "77 FR 17144 (March 23, 2012)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "DATES",
+          "quote": "These regulations are effective on January 1, 2014.",
+          "quote_sha256": "f6edf6fa4c50e4573f3f786bff148db030424e2d222c81ef94ce773a2e9d4c2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Both parts of the figure took effect January 1, 2014: the 133 percent standard and the 5 point disregard."
       },
       "title": "MEDICAID_ACA_EXPANSION_LIMIT_PCT",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. 1.38 is 133 percent plus the 5 point disregard, written as a ratio."
     }
   ],
   "origin": [

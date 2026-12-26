@@ -15,11 +15,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "value": "FPL",
       "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "Kansas row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... Kansas 2004 130 FPG 130 FPG 150 FPG",
+          "quote_sha256": "0f93d320a419753295b009b44a8a21a80e77f30791461e39acab5a59aea94de2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Kansas |150 FPG | |150 FPG |200 FPG |",
+          "quote_sha256": "671de0aede1d83bb38a485cf97b80ceb182d9a4138804fad5ab6f34135af9d44",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "K.S.A. Sec. 75-4920",
           "role": "sets",
@@ -29,16 +47,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FY 2004 table already uses the poverty guideline for Kansas, and so does every later table. No earlier table was found."
       },
       "title": "Low Income Energy Assistance Program (LIEAP): income limit basis",
-      "notes": "stateDisplayName: Low Income Energy Assistance Program (LIEAP). applicationSeason: January - March. components: LIEAP Heating Assistance; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "stateDisplayName: Low Income Energy Assistance Program (LIEAP). applicationSeason: January - March. components: LIEAP Heating Assistance; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. The percent was 130 before it became 150, but always as a percent of the poverty guideline."
     }
   ],
   "origin": [

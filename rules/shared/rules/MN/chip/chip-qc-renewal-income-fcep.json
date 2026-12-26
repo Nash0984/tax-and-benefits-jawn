@@ -77,6 +77,62 @@
       },
       "title": "From conception to end of pregnancy — published CHIP income screen",
       "notes": "Checks only the base income ceiling for Minnesota's separate CHIP from-conception-to-end-of-pregnancy population. Minnesota administers this coverage as CHIP-funded Medical Assistance. This does not apply to the Title XIX MA pregnancy group, CHIP-funded Medicaid infant category, other insurance exclusions, spenddown, or termination during a continuous-eligibility period. The dates delimit this checked edition rather than establishing when Minnesota first adopted the standard."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countable_income_fpl_percent"
+            },
+            278
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 2.2.2.1.2",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+          "quote_sha256": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The agency manual gives 278 percent with no end date."
+      },
+      "title": "From conception to end of pregnancy — published CHIP income screen",
+      "notes": "Checks only the base income ceiling for Minnesota's separate CHIP coverage from conception to the end of pregnancy. The copy of the manual read was saved on October 29, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2027: income at 278 percent of the poverty guideline passes",
+      "on": "2027-06-30",
+      "facts": {
+        "countable_income_fpl_percent": 278
+      },
+      "expect": true
+    },
+    {
+      "name": "2027: income at 279 percent fails",
+      "on": "2027-06-30",
+      "facts": {
+        "countable_income_fpl_percent": 279
+      },
+      "expect": false
     }
   ],
   "origin": [

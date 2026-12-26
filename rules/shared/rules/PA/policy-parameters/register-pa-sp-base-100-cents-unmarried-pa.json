@@ -68,6 +68,50 @@
       },
       "title": "PA pa_sp_base_100_cents (unmarried)",
       "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 650000,
+      "legal_basis": [
+        {
+          "citation": "Tax Reform Code sec. 304(d)(1) (72 P.S. 7304)",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002.&chpt=003.&subchpt=000.&sctn=004.&subsctn=000.",
+          "quote": "If the poverty income of the claimant during an entire taxable year is six thousand five hundred dollars ($6,500) or less, or, in the case of a married claimant, if the joint poverty income of the claimant and the claimant's spouse during an entire taxable year is thirteen thousand dollars ($13,000) or less, the claimant shall be entitled to a refund or forgiveness of any moneys",
+          "quote_sha256": "e79925e29858f9c67f2f153a9b306b50362be67750fe12e50945d84b49c9efe4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Personal Income Tax Guide, Tax Forgiveness",
+          "role": "explains",
+          "url": "https://pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness",
+          "quote": "Eligibility Income Tables for Tax Years 2004 and later for Unmarried, Separated, or Deceased Taxpayers.",
+          "quote_sha256": "070d2058d1450b3145c8cd18fb9e6c7acd3131d5480dfd7f95cc8b4c26998856",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this figure with no end year, so it holds for tax year 2027."
+      },
+      "title": "PA pa_sp_base_100_cents (unmarried)",
+      "notes": "The copy of the law read is dated May 8, 2025. The agency's current tables use the same amounts for tax years 2004 and later."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 650000
     }
   ],
   "origin": [

@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ut_snap_recertification"
   ],
-  "title": "Utah SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with stable income",
-  "statement": "Utah SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with stable income",
+  "title": "Utah SNAP certification periods: 6 months for most households, 12 months for elderly or disabled households with no earnings, 36 months in the simplified process for people 65 or older or disabled",
+  "statement": "Utah SNAP certification periods: 6 months for most households, 12 months for elderly or disabled households with no earnings, 36 months in the simplified process for people 65 or older or disabled",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "test",
@@ -22,14 +22,19 @@
       "unit": "bool"
     },
     {
-      "fact": "stable_income",
+      "fact": "hh_has_earned_income",
+      "unit": "bool"
+    },
+    {
+      "fact": "hh.all_adults_65_or_older_or_disabled",
       "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2017-10-01",
+        "to": "2026-08-31"
       },
       "status": "active",
       "logic": {
@@ -49,12 +54,17 @@
                       "fact": "elderly_disabled"
                     },
                     {
-                      "fact": "stable_income"
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        }
+                      ]
                     }
                   ]
                 },
-                24,
-                12
+                12,
+                6
               ]
             }
           ]
@@ -62,24 +72,169 @@
       },
       "legal_basis": [
         {
-          "citation": "Utah Admin Code R982-401-10; 7 CFR 273.10(f)",
+          "citation": "USDA FNS, SNAP State Options Report, 14th edition",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(f)",
-          "quote": "The certification period cannot exceed 12 months except to accommodate a household's transitional benefit period and as specified in paragraphs (f)(1) and (f)(2) of this section. (1) Households in which all adult members are elderly or disabled. The State agency may certify for up to 24 months households in which all adult members are elderly or disabled.",
-          "quote_sha256": "a84e38251e3221f16d84d5aa65d937a9536ec454b7ad6d12f4098f695c514329"
+          "url": "https://fns-prod.azureedge.us/sites/default/files/snap/14-State-Options.pdf",
+          "quote": "Options as of October 1, 2017 ... Certification Length** 6 & 12 months",
+          "quote_sha256": "192ff3319f7871ddf1532bda1a93ed8f776188e9c38a8b4bc1b1022fbcdf5b5b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah DWS Eligibility Manual 730, policy in force until August 31, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Obsolete_Policy/Obsolete_700/O730/730_(11_1_25_to_8_31_26)_Eligibility_Period.htm",
+          "quote": "will have reviews of up to 6 months.  SNAP households where all members are elderly and/or disabled with no earned income are certified for a period of 12 months.",
+          "quote_sha256": "db43b963155e92362ffba0998d5400aad81e9c77a9a78ee4a15789271955e8cf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Utah certifies most SNAP households for 6 months, and 12 months only when everyone is elderly or disabled with no earnings. From September 1, 2026 a simplified process gives 36 months to households where all adults are 65 or older, or all are disabled, with no earnings. The stored 12 and 24 months are wrong."
       },
-      "title": "Utah SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with stable income",
-      "notes": "Utah SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with stable income Decides: snap_ut_cert_period. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Utah SNAP certification periods: 6 months for most households, 12 months for elderly or disabled households with no earnings, 36 months in the simplified process for people 65 or older or disabled",
+      "notes": "Workbook source file: stateRules.ts. In effect by October 1, 2017; the true start is not shown and may be earlier."
+    },
+    {
+      "effective": {
+        "from": "2026-09-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "cert_period"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "hh.all_adults_65_or_older_or_disabled"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                36,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "elderly_disabled"
+                        },
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "hh_has_earned_income"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    12,
+                    6
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah DWS Eligibility Manual 254-1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/200_Program_Eligibility_Requirements/254-1_Elderly_Simplified_Application_Process_(SNAP).htm",
+          "quote": "Policy Effective: September 1, 2026 ... A household where all adult household members are 65 and older with no earned income. ... A household where all adults are disabled and there is no countable earned income. ... Households that qualify for ESAP are only subject to a review every 36 months.",
+          "quote_sha256": "d0ae6b32f92e38ada9d34221c016496594ffe868af8c5afa8a7efee48e4f15b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah DWS Eligibility Manual 730, policy effective November 1, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/700_Eligibility_Process_and_Case_Maintenance/730_Eligibility_Period.htm",
+          "quote": "Standard Households are certified for a 6-month period. ... Households where all members are qualified elderly or disabled and have no earned income are certified for a 12-month period.",
+          "quote_sha256": "e650a05517d39dcb54693dadf42aca2246a0a1c0762e39cb741b31d992467b7f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Utah certifies most SNAP households for 6 months, and 12 months only when everyone is elderly or disabled with no earnings. From September 1, 2026 a simplified process gives 36 months to households where all adults are 65 or older, or all are disabled, with no earnings. The stored 12 and 24 months are wrong."
+      },
+      "title": "Utah SNAP certification periods: 6 months for most households, 12 months for elderly or disabled households with no earnings, 36 months in the simplified process for people 65 or older or disabled",
+      "notes": "Workbook source file: stateRules.ts. The fact all_adults_65_or_older_or_disabled is new."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Standard household: 6 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 6,
+        "elderly_disabled": false,
+        "hh_has_earned_income": true,
+        "hh.all_adults_65_or_older_or_disabled": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Standard household given 12 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 12,
+        "elderly_disabled": false,
+        "hh_has_earned_income": true,
+        "hh.all_adults_65_or_older_or_disabled": false
+      },
+      "expect": false
+    },
+    {
+      "name": "All adults 70, no earnings: 36 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh_has_earned_income": false,
+        "hh.all_adults_65_or_older_or_disabled": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Same household in July 2026: 12 months",
+      "on": "2026-07-01",
+      "facts": {
+        "cert_period": 12,
+        "elderly_disabled": true,
+        "hh_has_earned_income": false,
+        "hh.all_adults_65_or_older_or_disabled": true
+      },
+      "expect": true
     }
   ],
   "origin": [

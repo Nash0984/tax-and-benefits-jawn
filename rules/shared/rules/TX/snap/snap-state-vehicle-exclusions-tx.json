@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.tx",
+  "title": "Texas SNAP asset test: which vehicles count",
+  "statement": "Texas leaves out the first $22,500 of the fair market value of the most valuable vehicle that counts and the first $8,700 of each other vehicle. The rest counts toward the $5,000 limit. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-09-01"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 2250000,
+        "otherVehicleValueExemptCents": 870000
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Human Resources Code 33.021, added by H.B. 1287, 88th Legislature",
+          "role": "sets",
+          "url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB01287F.htm",
+          "locator": "sections 1 and 4",
+          "quote": "(1) $22,500 for the first vehicle; and (2) $8,700 for each additional vehicle. ... SECTION 4. This Act takes effect September 1, 2023.",
+          "quote_sha256": "1eb2346cce275a7a13a263b72e00f0171ba0e2cc111cb3e62ba24ae35c9e0f8d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "1 TAC 372.355, adopted amendment, Texas Register, February 6, 2026, effective February 12, 2026",
+          "role": "implements",
+          "url": "https://www.sos.texas.gov/sites/default/files/register/issue-52f580e7-2026-02-06/html/February62026/Adopted%20Rules/1.ADMINISTRATION.html",
+          "quote": "The amendment updates the exclusionary amount for vehicles from $15,000 to $22,500 for the highest valued vehicle and $4,650 to $8,700 for all other countable vehicles.",
+          "quote_sha256": "76e39aa6e08682ed41984e1057e2bca97e44cac55d02719897dfe192bcb486ca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1238, Vehicles",
+          "role": "implements",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-1230-types-resources",
+          "locator": "A-1238, SNAP",
+          "quote": "For all other licensed and unlicensed vehicles, the FMV over $8,700 is counted as a resource. Up to $22,500 of the FMV for the highest valued countable vehicle is exempt. The FMV over $22,500 is counted as a resource.",
+          "quote_sha256": "692919215faa0c7cafbc2fabe9fc9caf772ea4f71f476646e5c75725da59c858",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Texas SNAP asset test: which vehicles count",
+      "notes": "USDA's chart says $22,000 for the first vehicle. Texas law, regulation and handbook say $22,500, and they govern. The law let the agency wait for federal approval. The handbook carried the amounts from April 1, 2024. The Navigator holds the older $15,000 and $4,650."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The first $22,500 and $8,700 are left out",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 2250000,
+        "otherVehicleValueExemptCents": 870000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/snap/snap-state-vehicle-exclusions-tx.json"
+    }
+  ]
+}

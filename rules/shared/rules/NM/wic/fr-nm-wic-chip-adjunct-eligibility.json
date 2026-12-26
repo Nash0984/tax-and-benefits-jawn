@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_nm_wic_chip_adjunct_eligibility"
   ],
-  "title": "New Mexico WIC Centennial Care Adjunct Eligibility - Centennial Care Enrollment Bypasses Income Test",
-  "statement": "New Mexico WIC Centennial Care Adjunct Eligibility - Centennial Care Enrollment Bypasses Income Test",
+  "title": "New Mexico WIC: CHIP Through Medicaid Meets the WIC Income Test",
+  "statement": "New Mexico WIC: CHIP Through Medicaid Meets the WIC Income Test",
   "program": "wic",
   "jurisdiction": "NM",
   "kind": "test",
@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-03-31"
       },
       "status": "active",
       "logic": {
@@ -48,6 +48,33 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)(1)",
+          "quote": "Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+          "quote_sha256": "5f53b442c45c50b7f524949ed959decae1233fd049abceb00b9a2a3cd78d338d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, New Mexico title XXI program fact sheet",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/NM/NMCurrentFactsheet508.pdf",
+          "locator": "Effective Date",
+          "quote": "Effective Date: March 31, 1999",
+          "quote_sha256": "848a3ddcaeaa02859b55bfd67905857a7d4da0ea759e0f6bf80ff6e95ac65d84",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, New Mexico title XXI program fact sheet",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/NM/NMCurrentFactsheet508.pdf",
+          "locator": "Background",
+          "quote": "On May 19, 1998, New Mexico submitted its Title XXI plan to expand Medicaid eligibility under Title XIX for uninsured children from birth through age 18, from 186 to 235 percent of the Federal Poverty Level (FPL).",
+          "quote_sha256": "1c503f0a6c461aacdec0ed0a822202e9a4356ff5e49bb75b9881a56a5cfb06f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "NMAC 8.291.400; NM WIC State Plan; 7 CFR 246.7(d)(2)(vi)(A)(3); 42 U.S.C. Sec. 1397aa",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
@@ -56,16 +83,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Federal WIC rules accept anyone with Medicaid as income eligible, and have since 1990. New Mexico runs CHIP as a Medicaid expansion effective March 31, 1999, so the rule for CHIP children begins that day. The title uses the old name Centennial Care, so a new title is given."
       },
-      "title": "New Mexico WIC Centennial Care Adjunct Eligibility - Centennial Care Enrollment Bypasses Income Test",
-      "notes": "New Mexico WIC State Plan and NMAC 8.291.400 extend adjunct WIC income eligibility to Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Mexico WIC: CHIP Through Medicaid Meets the WIC Income Test",
+      "notes": "New Mexico WIC State Plan and NMAC 8.291.400 extend adjunct WIC income eligibility to Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). CHIP in New Mexico is a Medicaid expansion, so a child on CHIP has Medicaid and meets the WIC income test that way. The Medicaid managed care program was called Centennial Care and has been called Turquoise Care since July 2024."
     }
   ],
   "origin": [

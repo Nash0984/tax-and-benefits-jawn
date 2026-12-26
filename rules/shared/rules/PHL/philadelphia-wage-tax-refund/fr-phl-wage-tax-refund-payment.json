@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,26 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-509(3)(b)",
+          "citation": "Philadelphia Code 19-1508(1)(a), (3)",
           "role": "sets",
-          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298342",
-          "quote": "(3) A person subject to the rates described in subsections (1) and (2) shall be entitled to a refund of any taxes paid in excess of the amounts due under such subsections upon application to the Department on forms prepared by the Department.",
-          "quote_sha256": "202a33e300653f758f86f0192cd573c76efbfc9086b97fc4f1bc2b2d76806bc4"
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298404",
+          "locator": "19-1508(1)(a), (3)",
+          "quote": "(a) Beginning with the calendar year January 1, 2015 through December 31, 2015, and for each calendar year through June 30, 2020, the rate of tax imposed on Low Income Residents ... shall be one half of one percent (0.5%) less than the rate of tax imposed upon Residents during such periods. ... (3) A person subject to the rates described in subsections (1) and (2) shall be entitled to a refund of any taxes paid in excess of the amounts due under such subsections upon application to the Department on forms prepared by the Department.",
+          "quote_sha256": "0e383d0772a41b43491dd1f0f8a48a8e756edcbde9855ef455e08778230d938c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The low income refund is in section 19-1508 (not 19-509) and its rates begin with calendar year 2015."
       },
       "title": "PHL Wage Tax Refund - Wage Tax Paid Pre-condition (Philadelphia Code Sec. 19-509)",
-      "notes": "Philadelphia Wage Tax Low-Income Refund: claimant must have paid Philadelphia Wage Tax during the calendar year (wageTaxPaidCents > 0). No refund arises without a prior payment. This axiom is a simple positive-amount pre-condition (integer cents, ADR-006). Philadelphia Code Sec. 19-509(3)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Philadelphia Wage Tax Low-Income Refund: claimant must have paid Philadelphia Wage Tax during the calendar year (wageTaxPaidCents > 0). No refund arises without a prior payment. This axiom is a simple positive-amount pre-condition (integer cents, ADR-006). Philadelphia Code Sec. 19-509(3)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The refund is of tax paid above the low income rate, so some tax must have been paid; the present section covers tax from calendar year 2015."
     }
   ],
   "origin": [

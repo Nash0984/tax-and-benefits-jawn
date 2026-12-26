@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2006-12-01"
       },
       "status": "active",
       "value": true,
       "legal_basis": [
         {
-          "citation": "Minn. Stat. Sec. 256D.051; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Minnesota, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date December 01, 2006 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL. Households in which any members are elderly or disabled with gross income less than or equal to 165 percent of the FPL. Total assets less than or equal to $7,000 for all households.",
+          "quote_sha256": "23e32857569fd630f51c71eddec4413453b2100228dd50f6b5e49794a9f8e5c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200%",
-          "quote_sha256": "20fbae61fed1949fd69f06432f66b4e18184f4cf02c6829a918f66e5e3ff4479"
+          "locator": "States chart, row Minnesota",
+          "quote": "|Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% |",
+          "quote_sha256": "015e1a058355987cf6a42b6f234f653b5cdef9bfed27df05b9ba0dd9e8a049b1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Minnesota SNAP hasBbce",
-      "notes": "notes: Minnesota uses Broad-Based Cat-El at 165% FPL. MN uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "notes: Minnesota uses Broad-Based Cat-El at 165% FPL. MN uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. A $7,000 asset limit applied until November 1, 2010. The words come from the USDA chart. The imported record cited Minn. Stat. Sec. 256D.051; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

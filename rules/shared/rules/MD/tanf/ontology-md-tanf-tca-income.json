@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,11 +70,20 @@
         },
         {
           "citation": "Maryland DHS, Temporary Cash Assistance page",
-          "role": "explains",
+          "role": "sets",
           "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance",
           "locator": "Eligibility",
           "quote": "Earned and unearned income cannot exceed the benefit level paid for the assistance unit size",
           "quote_sha256": "1fc2b11d7e3b826fc21b75e3b198f20802ed3ec381dae3fee9d0dc4563d32abf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Maryland Net Income 100% of Allowable Payment",
+          "quote_sha256": "ffc71af5c9df79de7b203b94c16cafe1f324ededb1ea6edb3e32ce8ef4a6d9d7",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -85,10 +94,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "No 61 percent of standard of need test applies to a family. COMAR 07.03.03.11A tests net income against the allowable payment for the unit size. The 61 percent figure in Human Services 5-316 is a State budget funding rule."
+        "reason": "HHS shows this test on July 1, 2000."
       },
       "title": "Maryland TCA income test: net income must not be more than the allowable payment for the assistance unit size",
-      "notes": "tanfPaymentStandard is the allowable payment for the unit size. countable_income is net income after the COMAR 07.03.03.13 disregards. Workbook source file: stateRules.ts."
+      "notes": "tanfPaymentStandard is the allowable payment for the unit size. countable_income is net income after the COMAR 07.03.03.13 disregards. Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2001-10-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "Mich Admin Code R 400.3750; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Michigan, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2001 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "bd44975dfb1efc388128ac44db943212b7d7d125f794244c775baa72f9a1b711",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Michigan | All households are eligible (language on application and notice) | No limit on assets | 200%",
-          "quote_sha256": "c61957e9d448c2ddfe6aedfe6ccc9b270025573b4332dc0b71af7041875249af"
+          "locator": "States chart, row Michigan",
+          "quote": "|Michigan |All households are eligible (language on application and notice) |No limit on assets |200% |",
+          "quote_sha256": "f33964d38dba1f50f70fec8317f60db18c1c31a6dbb8e4e66b9e3736abe84c16",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Michigan SNAP bbceGrossLimitPct",
-      "notes": "notes: Michigan uses Broad-Based Cat-El at 200% FPL gross test. MI SSP supplement. MI uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 31, column snap_bbce_percent. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M WIC Adjunct Jurisdictn, row 9, column snap_bbce_percent."
+      "notes": "notes: Michigan uses Broad-Based Cat-El at 200% FPL gross test. MI SSP supplement. MI uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 31, column snap_bbce_percent. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M WIC Adjunct Jurisdictn, row 9, column snap_bbce_percent. It has applied since this date. The words come from the USDA chart. The imported record cited Mich Admin Code R 400.3750; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

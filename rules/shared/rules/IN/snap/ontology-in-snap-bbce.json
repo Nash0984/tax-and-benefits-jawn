@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.in_snap_bbce"
   ],
-  "title": "Indiana uses Broad-Based Categorical Eligibility with gross income limit of 130% FPL",
-  "statement": "Indiana uses Broad-Based Categorical Eligibility with gross income limit of 130% FPL",
+  "title": "Indiana broad-based categorical eligibility for SNAP: 130 percent of poverty until June 30, 2026, then ended",
+  "statement": "Indiana broad-based categorical eligibility for SNAP: 130 percent of poverty until June 30, 2026, then ended",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
@@ -86,6 +86,53 @@
       },
       "title": "Indiana uses Broad-Based Categorical Eligibility with gross income limit of 130% FPL",
       "notes": "Ended June 30, 2026. Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "snap_in_bbce_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ind. Code 12-14-30-4, as amended by Senate Enrolled Act 1 (P.L. 63-2026), section 5",
+          "role": "sets",
+          "url": "https://legiscan.com/IN/text/SB0001/id/3375751/Indiana-2026-SB0001-Enrolled.pdf",
+          "locator": "Section 5",
+          "quote": "terminate the state's participation in the use of expanded categorical eligibility within SNAP unless required by federal law.",
+          "quote_sha256": "33cf42b3778e60e34cc605c855845d90015565329dccbf6d14d3e6c128ebcde1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana Family and Social Services Administration, Quarterly Financial Review, SFY26 Q4",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/files/FSSA4Q26QFR.pdf",
+          "locator": "Upcoming SNAP changes: SEA 1",
+          "quote": "Elimination of broad-based categorical eligibility for SNAP.",
+          "quote_sha256": "3036c4a8e8fd5a09d781883298f1936773d297ab128d12a5b197cebb9faee1f1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Senate Enrolled Act 1 ended broad-based categorical eligibility in Indiana on July 1, 2026. The next version says that no household qualifies that way. The stored first version could start on January 1, 2018, when Indiana began it."
+      },
+      "title": "Indiana broad-based categorical eligibility for SNAP: 130 percent of poverty until June 30, 2026, then ended",
+      "notes": "Workbook source file: stateRules.ts. Since July 1, 2026 Indiana gives no household this status. The regular federal income and asset tests apply."
     }
   ],
   "origin": [

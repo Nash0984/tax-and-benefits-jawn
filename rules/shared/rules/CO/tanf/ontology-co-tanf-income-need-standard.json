@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.co_tanf_income_need_standard"
   ],
-  "title": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
-  "statement": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
+  "title": "Colorado Works countable income, after the disregards, must not exceed the need standard for the household size.",
+  "statement": "Colorado Works countable income, after the disregards, must not exceed the need standard for the household size.",
   "program": "tanf",
   "jurisdiction": "CO",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -60,24 +60,34 @@
       },
       "legal_basis": [
         {
-          "citation": "9 CCR 2503-6; 45 CFR 260.30",
+          "citation": "9 CCR 2503-6, 3.606.1.H",
           "role": "sets",
           "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
           "quote": "To be eligible for Colorado Works basic cash assistance, the countable gross earned and unearned income together shall not exceed the need standard for the household size after disregards have been applied in accordance with section 3.606.2.",
-          "quote_sha256": "8abab436c53ec6e49280d77f068e26ad6e2a9b0a1f8267a5f19aacef2fae0b57"
+          "quote_sha256": "8abab436c53ec6e49280d77f068e26ad6e2a9b0a1f8267a5f19aacef2fae0b57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Colorado Gross Income 185% of Need Standard\nNet Income 100% of Need Standard",
+          "quote_sha256": "45fa214dcc3f58ffc58b64ae13b937129538f47e9a94911409f122ee7e853d2f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS lists the same test for Colorado, income after deductions against 100 percent of the need standard, as of July 2000. The title called the limit about 130 percent of the poverty level, but the need standard is a dollar table ($421 for one caretaker and two children), so the title is replaced."
       },
-      "title": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
-      "notes": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL). Decides: tanf_co_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Colorado Works countable income, after the disregards, must not exceed the need standard for the household size.",
+      "notes": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL). Decides: tanf_co_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

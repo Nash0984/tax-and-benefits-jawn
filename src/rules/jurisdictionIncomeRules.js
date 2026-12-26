@@ -7,6 +7,9 @@ import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { withTransaction } from '../database/openDatabase.js';
 
+/** A table with no stated end is supported only through the day its source was last checked. */
+export const lastSupportedDay = (snapshot, pack) => snapshot.effectiveTo ?? snapshot.reviewedOn ?? pack.reviewedOn;
+
 export function validateJurisdictionIncomeSources(pack) {
   const invalid = () => { throw new TypeError('Invalid dated jurisdiction income source package.'); };
   if (!pack || !sameCode(pack.program, 'SNAP') || !isValidIncomeDate(pack.reviewedOn)
@@ -25,7 +28,10 @@ export function validateJurisdictionIncomeSources(pack) {
     if (!rule || typeof rule.id !== 'string' || !/^[a-z0-9-]{3,100}$/.test(rule.id) || ids.has(rule.id)
       || typeof rule.stateCode !== 'string' || !STATE_CODES.has(rule.stateCode.toUpperCase()) || !isValidIncomeDate(rule.effectiveFrom)
       || (rule.effectiveTo !== null && !isValidIncomeDate(rule.effectiveTo))
-      || rule.effectiveFrom > (rule.effectiveTo ?? pack.reviewedOn)
+      || (rule.reviewedOn !== undefined && !isValidIncomeDate(rule.reviewedOn))
+      || (rule.tableEffectiveFrom !== undefined
+        && (!isValidIncomeDate(rule.tableEffectiveFrom) || rule.tableEffectiveFrom > rule.effectiveFrom))
+      || rule.effectiveFrom > lastSupportedDay(rule, pack)
       || !Array.isArray(rule.grossMonthlyBySize) || rule.grossMonthlyBySize.length === 0
       || rule.grossMonthlyBySize.some((amount, index, values) => !Number.isSafeInteger(amount)
         || amount < 1 || (index > 0 && amount < values[index - 1]))
@@ -35,7 +41,7 @@ export function validateJurisdictionIncomeSources(pack) {
     rule.sources.forEach(checkSource);
     const jurisdictionCode = rule.stateCode.toUpperCase();
     const prior = periods.get(jurisdictionCode) ?? [];
-    const end = rule.effectiveTo ?? pack.reviewedOn;
+    const end = lastSupportedDay(rule, pack);
     if (prior.some((period) => rule.effectiveFrom <= period.to && period.from <= end)) invalid();
     prior.push({ from: rule.effectiveFrom, to: end });
     periods.set(jurisdictionCode, prior);
@@ -73,7 +79,7 @@ export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourceP
   const snapshots = sourcePack.snapshots.filter((rule) => sameCode(rule.stateCode, stateCode));
   if (!snapshots.length) throw new TypeError(`No jurisdiction income sources are configured for ${stateCode}.`);
   withTransaction(db, () => { for (const snapshot of snapshots) {
-    const record = { ...snapshot, reviewedOn: sourcePack.reviewedOn, scope: sourcePack.scope, federalSources: sourcePack.federalSources };
+    const record = { ...snapshot, reviewedOn: snapshot.reviewedOn ?? sourcePack.reviewedOn, scope: sourcePack.scope, federalSources: sourcePack.federalSources };
     const json = canonicalJson(record);
     const hash = createHash('sha256').update(json).digest('hex');
     const prior = db.prepare('SELECT snapshot_hash FROM jurisdiction_income_sources WHERE agency_id=? AND snapshot_id=?').get(agencyId, snapshot.id);
@@ -87,7 +93,7 @@ export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourceP
   function forDate(date) {
     if (!isValidIncomeDate(date)) throw new AppError(400, 'invalid_date', 'Choose a valid application date in YYYY-MM-DD format.');
     // Restrict selection to this deployment's explicit source versions, not arbitrary old database rows.
-    const rule = snapshots.find((entry) => entry.effectiveFrom <= date && date <= (entry.effectiveTo ?? sourcePack.reviewedOn));
+    const rule = snapshots.find((entry) => entry.effectiveFrom <= date && date <= lastSupportedDay(entry, sourcePack));
     if (!rule) return null;
     const row = db.prepare('SELECT snapshot_json, snapshot_hash FROM jurisdiction_income_sources WHERE agency_id=? AND snapshot_id=?').get(agencyId, rule.id);
     if (!row) throw new AppError(503, 'jurisdiction_sources_unavailable', 'The jurisdiction source record needs repair.');

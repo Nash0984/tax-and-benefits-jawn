@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.phl_tax_freeze_age_income"
   ],
-  "title": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not e",
-  "statement": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not e",
+  "title": "Philadelphia senior tax freeze: age, home and income",
+  "statement": "A person aged 65 or older, living in the home as a primary residence, with total yearly income of $33,500 or less if single or $41,500 or less if married, meets the Philadelphia senior tax freeze. The rule checks that such a person is marked eligible.",
   "program": "philadelphia-property-tax-freeze",
   "jurisdiction": "PHL",
   "kind": "test",
@@ -26,6 +26,10 @@
       "unit": "bool"
     },
     {
+      "fact": "married",
+      "unit": "bool"
+    },
+    {
       "fact": "phl_tax_freeze_eligible",
       "unit": "bool"
     }
@@ -33,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-01-01"
       },
       "status": "active",
       "logic": {
@@ -64,7 +68,16 @@
                         {
                           "fact": "gross_annual_income"
                         },
-                        335000000
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "married"
+                            },
+                            4150000,
+                            3350000
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -79,24 +92,93 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-1306(2)",
+          "citation": "City of Philadelphia, September 24, 2026 post on the senior tax freeze",
           "role": "sets",
-          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/senior-citizen-programs/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze",
-          "quote": "A person aged 65 years or older, ... Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
-          "quote_sha256": "e73cc7bdf563e5fc6d8da90de6d7354a2bf67590ab04632b3c165c136b2a66e6"
+          "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+          "quote": "|2022 – present |$33,500 or less |$41,500 or less |",
+          "quote_sha256": "f541574445dd4cc857dc1a94cc8d708f97da946ac8598ae1f0eae6c9535d8280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Code Sec. 19-1306(2)",
+          "role": "explains",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
+          "locator": "Income requirements",
+          "quote": "Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
+          "quote_sha256": "40c72f089d25cf2c277620a942ba6d759fca398afda9d78562fa5028b173cfa4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Code Sec. 19-1306(2)",
+          "role": "explains",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
+          "locator": "Age requirements",
+          "quote": "A person aged 65 years or older,",
+          "quote_sha256": "daba5f007cb60851c2ed1dc63bd602e5a2f6d771605a1597393330fce93a485a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The city table gives these limits for people who first qualify in 2022 or later."
       },
-      "title": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not e",
-      "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze requires the applicant to be age 65 or older (or age 50+ surviving spouse of a previously enrolled resident). Total gross household income must not exceed $33,500 (indexed annually). Property must be the principal residence. Benefit freezes assessed value at the year of program enrollment. Decides: phl_tax_freeze_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Philadelphia senior tax freeze: age, home and income",
+      "notes": "Two other groups can also qualify and are not checked here: a person living with a spouse aged 65 or older, and a widow or widower aged 50 or older whose spouse reached 65. Workbook source file: stateRules.ts. For years a person first qualified in 2018 to 2021 the limits are $27,500 and $35,500."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single at $33,500 and marked not eligible: wrong",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 70,
+        "is_primary_residence": true,
+        "phl_tax_freeze_eligible": false,
+        "gross_annual_income": 3350000,
+        "married": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Single one cent over $33,500 and marked not eligible: right",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 70,
+        "is_primary_residence": true,
+        "phl_tax_freeze_eligible": false,
+        "gross_annual_income": 3350001,
+        "married": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Married at $41,500 and marked not eligible: wrong",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 70,
+        "is_primary_residence": true,
+        "phl_tax_freeze_eligible": false,
+        "gross_annual_income": 4150000,
+        "married": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Married one cent over $41,500 and marked not eligible: right",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 70,
+        "is_primary_residence": true,
+        "phl_tax_freeze_eligible": false,
+        "gross_annual_income": 4150001,
+        "married": true
+      },
+      "expect": true
     }
   ],
   "origin": [

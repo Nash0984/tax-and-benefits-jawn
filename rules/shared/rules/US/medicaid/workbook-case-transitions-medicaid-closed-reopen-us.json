@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2013-10-01"
       },
       "status": "active",
       "value": "closed -> REOPEN -> submitted",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 99 (no citation in the source row)",
+          "citation": "42 CFR 435.916(a)(3)(iii)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.916",
-          "quote": "Reconsider in a timely manner the eligibility of an individual who is terminated for failure to submit the renewal form or necessary information, if the individual subsequently submits the renewal form within 90 days after the date of termination, or a longer period elected by the State, without requiring a new application",
-          "quote_sha256": "3f5e697f0ea219d114c806318b08b4ae7a6a9cef008913aa95de67bd786d1a93"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "locator": "435.916(a)(3)(iii)",
+          "quote": "if the individual subsequently submits the renewal form within 90 days after the date of termination, or a longer period elected by the State, without requiring a new application",
+          "quote_sha256": "6086e92e35aed0480a39aa1c85e6d14857be6636a156c54ad9539bdec7db7ac5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "78 FR 42160, July 15, 2013",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2013/07/15/2013-16271/medicaid-and-childrens-health-insurance-programs-essential-health-benefits-in-alternative-benefit",
+          "locator": "DATES (the list names 435.916)",
+          "quote": "which were to become effective in January 1, 2014 are now effective October 1, 2013.",
+          "quote_sha256": "71097b6e1701b5c0851a650d08e499e4874b140fc543782eac70d7c730631c06",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 90 day reconsideration rule was added to 42 CFR 435.916 in 2012, and a 2013 rule set its effective date at October 1, 2013."
       },
       "title": "Case moves from closed to submitted on REOPEN",
-      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The step names are the app's own. The law behind the step covers people closed for not sending the renewal form or proof, for at least 90 days after closing. Other closed cases need a new application."
     }
   ],
   "origin": [

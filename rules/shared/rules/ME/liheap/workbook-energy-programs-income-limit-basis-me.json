@@ -15,11 +15,47 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-10-01"
       },
       "status": "active",
       "value": "SMI",
       "legal_basis": [
+        {
+          "citation": "ME LIHEAP Model Plan, FFY 2020 (10/01/2019 to 09/30/2020), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/ME_Plan_2020.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2019 to 09/30/2020 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "378a86634dd60ee0eb0b9d9eb3b1cc988c4adf38119b3e431d9e093013a08e48",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ME LIHEAP Model Plan, FFY 2019 (10/01/2018 to 09/30/2019), as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/ME_Plan_2019.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2018 to 09/30/2019 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 170.00%",
+          "quote_sha256": "9b7aa478a6ecd1c994b1a7c58dcad92190a30ae59fc282c2126fbfccd3e5ee1a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MaineHousing Board of Commissioners, April 16, 2019 meeting papers",
+          "role": "explains",
+          "url": "https://www.mainehousing.org/docs/default-source/archive/board-archive/april-2019-meeting-minutes2e44e0fbdce26f639ad9ff0000e8bc8d.pdf?sfvrsn=ba68f15_0",
+          "locator": "MaineHousing response on the income limit",
+          "quote": "MaineHousing recommends that the income eligibility limit be changed to the greater of 150% of the federal poverty level (FPL) or 60% state median income (SMI) commencing with PY2020.",
+          "quote_sha256": "79cf7e720b4a471a38ed0eda0669404d76280960a50d49c9b39f7d32e8b33fa7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Maine i |60 SMI | |60 SMI |60 SMI |",
+          "quote_sha256": "874a42530f436e59eec749850ed99576f7f1c9a7c4c4e0bd9d51fe356ad18e92",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "Me. Rev. Stat. Ann. tit. 22, Sec. 3104",
           "role": "sets",
@@ -29,16 +65,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FFY 2020 plan is the first with 60 percent of State median income, and the MaineHousing board papers set the change for program year 2020, which starts October 1, 2019. The Clearinghouse tables caught up in FY 2022."
       },
       "title": "Maine Home Energy Assistance Program (HEAP): income limit basis",
-      "notes": "stateDisplayName: Maine Home Energy Assistance Program (HEAP). applicationSeason: November - April (crisis year-round). components: HEAP Heating Assistance; Crisis Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "stateDisplayName: Maine Home Energy Assistance Program (HEAP). applicationSeason: November - April (crisis year-round). components: HEAP Heating Assistance; Crisis Assistance; Weatherization. Workbook source file: jurisdictionStaticData.ts. The limit was 170 percent of the poverty guideline in the plan for the year before. The largest households use 150 percent of the poverty guideline instead (10 or more people in FY 2026)."
     }
   ],
   "origin": [

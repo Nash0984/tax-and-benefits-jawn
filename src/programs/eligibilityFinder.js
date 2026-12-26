@@ -2,7 +2,7 @@ import { evaluateCondition } from '../../public/interview-conditions.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
 import { AppError } from '../errors.js';
 import { listAgencyPacks, loadAgencyPack } from '../interviews/agencyPackLoader.js';
-import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
+import { grossMonthlyIncomeLimitForSize, lastSupportedDay } from '../rules/jurisdictionIncomeRules.js';
 import { getProgramCatalog } from './programCatalog.js';
 
 const STATE_NAMES = Object.freeze({
@@ -22,12 +22,12 @@ const STATE_NAMES = Object.freeze({
 const EMPLOYMENT_VALUES = new Set(['Employed', 'Self-employed', 'Not employed', 'Retired', 'Other']);
 const HOUSING_VALUES = new Set(['Rent', 'Own', 'Live with others', 'No fixed address', 'Other']);
 
-function latestSnapshotForState(jurisdictionIncomeSources, stateCode) {
+function snapshotForState(jurisdictionIncomeSources, stateCode, today) {
   const snapshots = Array.isArray(jurisdictionIncomeSources?.snapshots)
     ? jurisdictionIncomeSources.snapshots.filter((item) => String(item.stateCode || '').toUpperCase() === stateCode)
     : [];
   if (!snapshots.length) return null;
-  return [...snapshots].sort((a, b) => String(a.effectiveFrom || '').localeCompare(String(b.effectiveFrom || ''))).at(-1);
+  return snapshots.find((item) => item.effectiveFrom <= today && today <= lastSupportedDay(item, jurisdictionIncomeSources)) ?? null;
 }
 
 export function getFinderOptions({ jurisdictionIncomeSources = null, packsDir } = {}) {
@@ -62,7 +62,7 @@ export function getFinderOptions({ jurisdictionIncomeSources = null, packsDir } 
   };
 }
 
-export function screenEligibility(input, { jurisdictionIncomeSources = null, packsDir } = {}) {
+export function screenEligibility(input, { jurisdictionIncomeSources = null, packsDir, clock = () => new Date() } = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new AppError(400, 'invalid_finder_input', 'Provide your state, household size, and monthly income.');
   }
@@ -83,7 +83,7 @@ export function screenEligibility(input, { jurisdictionIncomeSources = null, pac
   const employmentStatus = EMPLOYMENT_VALUES.has(input.employmentStatus) ? input.employmentStatus : 'Employed';
   const housingType = HOUSING_VALUES.has(input.housingType) ? input.housingType : 'Rent';
 
-  const snapshot = latestSnapshotForState(jurisdictionIncomeSources, stateCode);
+  const snapshot = snapshotForState(jurisdictionIncomeSources, stateCode, clock().toISOString().slice(0, 10));
   const incomeLimit = snapshot ? grossMonthlyIncomeLimitForSize(snapshot, householdSize) : null;
   const snapScreen = snapshot && incomeLimit !== null
     ? {
@@ -93,15 +93,15 @@ export function screenEligibility(input, { jurisdictionIncomeSources = null, pac
       grossMonthlyIncome,
       incomeLimit,
       withinLimit: grossMonthlyIncome <= incomeLimit,
-      effectiveFrom: snapshot.effectiveFrom,
+      effectiveFrom: snapshot.tableEffectiveFrom ?? snapshot.effectiveFrom,
       effectiveTo: snapshot.effectiveTo,
-      reviewedOn: jurisdictionIncomeSources?.reviewedOn || null,
+      reviewedOn: snapshot.reviewedOn ?? jurisdictionIncomeSources?.reviewedOn ?? null,
       notes: snapshot.notes,
       sources: snapshot.sources || [],
     }
     : {
       available: false,
-      reason: `No dated ${STATE_NAMES[stateCode] || stateCode} SNAP gross-income table is loaded yet. Use the official state program link or browse available rule packages below.`,
+      reason: `No dated ${STATE_NAMES[stateCode] || stateCode} SNAP gross-income table is loaded for today. Use the official state program link or browse available rule packages below.`,
     };
 
   const pack = loadAgencyPack(stateCode, packsDir);

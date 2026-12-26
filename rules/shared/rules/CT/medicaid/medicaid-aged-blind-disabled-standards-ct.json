@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ct",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Connecticut",
+  "statement": "Connecticut's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. The SSI related limit is $851 a month, or $1,153 for a couple, with resources up to $1,600, or $2,400 for a couple. A person with more income can spend down to $851 a month, or $1,153 for a couple, with resources up to $1,600, or $2,400 for a couple. Also ignored, beyond the usual SSI exclusions: $562 a month of unearned income for each person living in the community.",
+  "program": "medicaid",
+  "agency": "Connecticut Department of Social Services",
+  "jurisdiction": "CT",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 85100,
+        "ssi_related_income_couple_cents": 115300,
+        "ssi_related_resource_individual_cents": 160000,
+        "ssi_related_resource_couple_cents": 240000,
+        "medically_needy_income_individual_cents": 85100,
+        "medically_needy_income_couple_cents": 115300,
+        "medically_needy_resource_individual_cents": 160000,
+        "medically_needy_resource_couple_cents": 240000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$562 a month of unearned income for each person living in the community."
+      },
+      "legal_basis": [
+        {
+          "citation": "Connecticut DSS, HUSKY C",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/healthcare-coverage/husky-c",
+          "quote": "Income limits: Single Person - $851 Married Couple - $1153 Asset Limits: Single person - $1,600 Married couple - $2400",
+          "quote_sha256": "258a9369d1fe7b8244b475c6160336bebf85d5574953b4dad5b171e2fdfc23db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, How to Qualify, HUSKY C",
+          "role": "explains",
+          "url": "https://portal.ct.gov/HUSKY/How-to-Qualify?app-version=true",
+          "quote": "(*does not include unearned income disregard)",
+          "quote_sha256": "e6b8e020b0857f239b568eaaca1075a6929c07c974a29c53db7371d19229e011",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS Program Standards Chart, October 1, 2026",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-100126.pdf?rev=f5b00ab1ef7a431db97e602bf31f9d00",
+          "locator": "AABD / MAABD / LTSS disregards",
+          "quote": "Unearned Income $562",
+          "quote_sha256": "0512bc0a77379bb8b2d00a1d5926df04e3f56f601fd7f0252c460707e87aa72f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, HUSKY C",
+          "role": "explains",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/healthcare-coverage/husky-c",
+          "quote": "The spend-down program allows some applicants to get Medicaid even though their income or assets are over the limit.",
+          "quote_sha256": "6025af06294153b6d8d5a96be8c296abf321cae358ae53907e4d16954083cc80",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Connecticut",
+          "quote": "|Connecticut |209(b) |X |",
+          "quote_sha256": "34ce1ee538580c9bc204aeef17cea6b61b2e05eedffd957bdaa083ac2c78bc02",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Connecticut uses one HUSKY C limit in the community, for the ordinary test and for the spend down. It is 159 percent of the family cash assistance payment, so it changes when that payment changes. The program standards chart dates the current amounts March 1, 2026. The $562 disregard brings the income a person can have to $1,413. Connecticut has no poverty level group. No 2027 amount was published on December 25, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Connecticut on 2026-12-25: $851 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 85100,
+        "ssi_related_income_couple_cents": 115300,
+        "ssi_related_resource_individual_cents": 160000,
+        "ssi_related_resource_couple_cents": 240000,
+        "medically_needy_income_individual_cents": 85100,
+        "medically_needy_income_couple_cents": 115300,
+        "medically_needy_resource_individual_cents": 160000,
+        "medically_needy_resource_couple_cents": 240000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$562 a month of unearned income for each person living in the community."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CT/medicaid/medicaid-aged-blind-disabled-standards-ct.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

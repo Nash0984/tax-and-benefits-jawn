@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.mi"
   ],
-  "title": "Michigan ssi state supplement",
-  "statement": "Michigan ssi state supplement",
+  "title": "Michigan SSI State supplement, individual living independently",
+  "statement": "Michigan SSI State supplement, individual living independently",
   "program": "ssi",
   "jurisdiction": "MI",
   "kind": "parameter",
@@ -15,30 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 1400,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 5, column stateSupplementSSI (no citation in the source row)",
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/mi.html",
+          "quote": "|Living independently |. . . |578.00 |874.00 |14.00 |28.00 |",
+          "quote_sha256": "0b682cc580134e88b47b57cc4d7982b636789d16838b486609909e10aeb9a122",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan DHHS, Reference Table 248",
           "role": "sets",
           "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/248.pdf",
           "quote": "Independent Living/Individual $994.00 $14.00",
-          "quote_sha256": "b92cc8ddccc3dc2129f8177bb0f600f1dbbc9f3560af5b442a5e5e26cc5abf73"
+          "quote_sha256": "b92cc8ddccc3dc2129f8177bb0f600f1dbbc9f3560af5b442a5e5e26cc5abf73",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Michigan pays $14 a month to a person living independently. SSA showed the same $14 in January 2004 and Michigan's table still shows it in 2026."
       },
-      "title": "Michigan ssi state supplement",
-      "notes": "Michigan uses Broad-Based Cat-El at 200% FPL gross test. Higher SUA reflects heating costs. MI SSP supplement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Michigan SSI State supplement, individual living independently",
+      "notes": "Michigan uses Broad-Based Cat-El at 200% FPL gross test. Higher SUA reflects heating costs. MI SSP supplement. Workbook source file: federalBenefitTables.ts. In effect by January 1, 2004; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

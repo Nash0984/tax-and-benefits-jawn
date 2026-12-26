@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2001-08-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,35 @@
       },
       "legal_basis": [
         {
-          "citation": "16 Del. Admin. Code 3000 Sec. 8; 7 CFR 273.10(e)(1)(i)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Delaware | All households are eligible (application refers to pregnancy prevention hotline) | No limit on assets | 200%",
-          "quote_sha256": "24e1598b6c45320cc080af1e01d4f2cfb3b137461cdc4186ee18e46735423274"
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Delaware, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date August 01, 2001 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "0ed2a4fef90533fd6dd6e5cc7d14612e88e56581827251c213f62e43b7457eca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Delaware",
+          "quote": "|Delaware |All households are eligible (application refers to pregnancy prevention hotline) |No limit on assets |200% |",
+          "quote_sha256": "dd67bf4ac05235dfa3ffb10ed023b14cb138acfbd7dacb82dab15332db347afd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Delaware SNAP - Gross Income Test (200% FPL BBCE; 16 Del. Admin. Code 3000 Sec. 8)",
-      "notes": "Delaware SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Delaware expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: de.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Delaware SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Delaware expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: de.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). It has applied since this date. The words come from the USDA chart. The imported record cited 16 Del. Admin. Code 3000 Sec. 8; 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [

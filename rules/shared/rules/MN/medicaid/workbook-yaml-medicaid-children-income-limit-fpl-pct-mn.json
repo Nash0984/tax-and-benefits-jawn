@@ -15,11 +15,47 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 280,
       "legal_basis": [
+        {
+          "citation": "Minnesota House Research Department, Medical Assistance (November 2014)",
+          "role": "sets",
+          "url": "https://www.lrl.mn.gov/docs/2014/other/141069.pdf",
+          "locator": "Recent changes in income limits",
+          "quote": "Effective January 1, 2014, the MA income limit for children ages two through 18 was increased from 150 percent to 275 percent of FPG.",
+          "quote_sha256": "3395901c1b3453459fc7596366234f069f565bbb31160de1288e7097c724ee7b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Minnesota",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Minnesota 283% 275% 275% N/A 278% N/A 200% 200% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "4dff01077f9663810195f3381cdf23f5022251d20f41ffc18c16ae7f23707f6e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Minnesota",
+          "quote": "Minnesota 275 275–283 ⁷ 275 – 275 – – 278 278",
+          "quote_sha256": "5861974fd28e39f095795ba5fbf493ea8cfc3988315e52f106ce283149237f13",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
           "role": "sets",
@@ -27,15 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Minnesota raised the children limit to 275 percent on January 1, 2014. With the 5 point disregard that is the stored 280 percent. Only the start date changes."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Minnesota. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Minnesota | 283% 10 | 275% | 275% | N/A | 278% | N/A | 133% | 200% 11\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Limit for children 2 through 18. The percent includes the 5 point disregard; the standard itself is 275 percent. Children under 2 have a standard of 283 percent, which is 288 percent with the disregard."
     }
   ],
   "origin": [

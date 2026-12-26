@@ -11,6 +11,16 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "alaska_allotment_area",
+      "unit": "code"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
   "versions": [
     {
       "effective": {
@@ -20,55 +30,17 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "lookupAddl",
-          "table": "snap.param.tfp",
-          "addl": "snap.param.tfp-addl",
-          "key": {
-            "ref": "snap.hh"
-          },
-          "from": 8
-        }
-      },
-      "legal_basis": [
-        {
-          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
-          "role": "sets",
-          "quote": "32. Enter Thrifty Food Plan for household size.",
-          "quote_sha256": "f656f88032512f8483909b2d5c6c8fe2aaed0f799caaf821cdc1158888c47d67"
-        },
-        {
-          "citation": "FNS-380 (OMB 0584-0074)",
-          "role": "implements",
-          "role_detail": "defines_procedure",
-          "document_id": "fns-380-worksheet",
-          "document_type": "manual",
-          "retrieved_at": "2026-10-07",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 32: maximum allotment)",
-          "url": "https://www.fns.usda.gov/taxonomy/term/142",
-          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
-      },
-      "change": {
-        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
-      },
-      "title": "Line 32: maximum allotment"
-    },
-    {
-      "effective": {
-        "from": "2026-10-01"
-      },
-      "status": "active",
-      "logic": {
-        "expr": {
-          "op": "min",
+          "op": "if",
           "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "snap.benefit-area"
+                },
+                "48-states-and-dc"
+              ]
+            },
             {
               "op": "lookupAddl",
               "table": "snap.param.tfp",
@@ -79,7 +51,57 @@
               "from": 8
             },
             {
-              "ref": "snap.param.tfp-18-plus"
+              "op": "add",
+              "args": [
+                {
+                  "op": "geoLookup",
+                  "table": "snap.param.maximum-allotment-outside-48-states",
+                  "levels": [
+                    "state"
+                  ],
+                  "keys": {
+                    "state": {
+                      "ref": "snap.allotment-area"
+                    }
+                  },
+                  "subKey": {
+                    "ref": "snap.hh"
+                  },
+                  "clamp": 8
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "snap.hh"
+                            },
+                            8
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "geoLookup",
+                      "table": "snap.param.maximum-allotment-each-additional-member-outside-48-states",
+                      "levels": [
+                        "state"
+                      ],
+                      "keys": {
+                        "state": {
+                          "ref": "snap.allotment-area"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -109,12 +131,255 @@
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged."
+      },
+      "title": "Line 32: maximum allotment"
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "snap.benefit-area"
+                },
+                "48-states-and-dc"
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "lookupAddl",
+                  "table": "snap.param.tfp",
+                  "addl": "snap.param.tfp-addl",
+                  "key": {
+                    "ref": "snap.hh"
+                  },
+                  "from": 8
+                },
+                {
+                  "ref": "snap.param.tfp-18-plus"
+                }
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "geoLookup",
+                      "table": "snap.param.maximum-allotment-outside-48-states",
+                      "levels": [
+                        "state"
+                      ],
+                      "keys": {
+                        "state": {
+                          "ref": "snap.allotment-area"
+                        }
+                      },
+                      "subKey": {
+                        "ref": "snap.hh"
+                      },
+                      "clamp": 8
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "ref": "snap.hh"
+                                },
+                                8
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "geoLookup",
+                          "table": "snap.param.maximum-allotment-each-additional-member-outside-48-states",
+                          "levels": [
+                            "state"
+                          ],
+                          "keys": {
+                            "state": {
+                              "ref": "snap.allotment-area"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "geoLookup",
+                  "table": "snap.param.maximum-allotment-18-or-more-outside-48-states",
+                  "levels": [
+                    "state"
+                  ],
+                  "keys": {
+                    "state": {
+                      "ref": "snap.allotment-area"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "32. Enter Thrifty Food Plan for household size.",
+          "quote_sha256": "f656f88032512f8483909b2d5c6c8fe2aaed0f799caaf821cdc1158888c47d67"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 32: maximum allotment)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged."
       },
       "title": "Line 32: maximum allotment",
       "notes": "From FY2027 the FNA COLA page lists a flat figure for 18 or more. The cap is min(formula, flat figure): sizes 9 to 17 stay below it. Earlier months have no flat figure and use the record that ends 2026-09-30. A new rule version, because a database already seeded keeps the old record under its own key."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "PA"
+      },
+      "expect": 102300
+    },
+    {
+      "name": "alaska-urban, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-urban"
+      },
+      "expect": 130600
+    },
+    {
+      "name": "alaska-rural-1, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-1"
+      },
+      "expect": 166600
+    },
+    {
+      "name": "alaska-rural-2, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-2"
+      },
+      "expect": 202700
+    },
+    {
+      "name": "Hawaii, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 165500
+    },
+    {
+      "name": "Guam, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "GU"
+      },
+      "expect": 150700
+    },
+    {
+      "name": "Virgin Islands, 4 people",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 4,
+        "jurisdiction_code": "VI"
+      },
+      "expect": 131500
+    },
+    {
+      "name": "Hawaii, 17 people: still adding per person",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 17,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 625500
+    },
+    {
+      "name": "Hawaii, 18 people: the ceiling",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 18,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 628900
+    },
+    {
+      "name": "Hawaii, 30 people: the ceiling",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 30,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 628900
+    },
+    {
+      "name": "Hawaii, 20 people, September 2026: no ceiling yet",
+      "on": "2026-09-30",
+      "facts": {
+        "hh": 20,
+        "jurisdiction_code": "HI"
+      },
+      "expect": 749200
     }
   ],
   "origin": [

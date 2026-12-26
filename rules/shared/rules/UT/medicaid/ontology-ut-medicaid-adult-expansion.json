@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2020-01-01"
       },
       "status": "active",
       "logic": {
@@ -87,6 +87,42 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, Utah Primary Care Network demonstration, expenditure authority 10 (December 16, 2020)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/ut/ut-primary-care-network-ca.pdf",
+          "locator": "Expenditure authority 10",
+          "quote": "As of January 1, 2020, expenditures to provide coverage to adults, ages 19 through 64, who are not Current Eligibles, and have household income at or below 133 percent of the FPL",
+          "quote_sha256": "65301072b4fc38a2e7c9f512e34df46f7d0920ec732001390a88e31d4b04b463",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Health and Human Services, Utah to Implement Full Medicaid Expansion",
+          "role": "explains",
+          "url": "https://dhhs.utah.gov/featured-news/utah-to-implement-full-medicaid-expansion/",
+          "locator": "First paragraph",
+          "quote": "The expansion will extend Medicaid eligibility to Utah adults whose annual income is up to 138% of the federal poverty level",
+          "quote_sha256": "d65a615691d456bf27b7b0bbb17c5f1a4b5ced08dcf8a1f32a25e06de6318acb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Utah",
+          "quote": "Utah 33 6 133 4",
+          "quote_sha256": "82bde7a060abfd0d7b9c15ad29f3c1959c67108e957497c497a7a53de77224a7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Utah Admin Code R414-303; 42 USC 1396a(a)(10)(A)(i)(VIII)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -95,16 +131,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS covers Utah adults at 133 percent as of January 1, 2020. A smaller expansion at 95 percent ran from April 1, 2019. MACPAC shows the 133 percent standard for 2026."
       },
       "title": "Utah provides Medicaid expansion coverage to adults 19-64 with income at or below 138% FPL",
-      "notes": "Utah provides Medicaid expansion coverage to adults 19-64 with income at or below 138% FPL Decides: medicaid_ut_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Utah provides Medicaid expansion coverage to adults 19-64 with income at or below 138% FPL Decides: medicaid_ut_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

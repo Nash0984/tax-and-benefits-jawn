@@ -1,0 +1,181 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.nc",
+  "title": "North Carolina Work First (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes North Carolina's test: gross earnings less 27.5 percent, plus unearned income, at least $25 under the need standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "North Carolina Department of Health and Human Services",
+  "jurisdiction": "NC",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    725,
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    1000,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                2500000
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                1000,
+                {
+                  "ref": "tanf.standard-of-need.nc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "North Carolina TANF State Plan, FFY 2026 to FFY 2028",
+          "role": "sets",
+          "url": "https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment=",
+          "locator": "item 6",
+          "quote": "6. For earned income, percentages are subtracted from the total monthly gross income as follows: 27.5% of gross earned income is excluded.",
+          "quote_sha256": "e9a116b83da825f5c049d0195792a323912ca03fe6e59dc97ddb866bb5e1ba88",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "locator": "Payment",
+          "quote": "The Work First Cash Assistance payment is determined by subtracting the household’s total countable earned and unearned income from the Need Standard based on the number in the assistance unit.",
+          "quote_sha256": "8cb09663c83e419777b7d32f9268e546abc5d7600c1592b06a5635a62e13512a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.C. Gen. Stat. 108A-27.01",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html",
+          "locator": "opening words",
+          "quote": "The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below.",
+          "quote_sha256": "cf1291ab2923a5174a6ef2a11f00145a05d7d1eed2c470c8356c977b5b441827",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "quote": "If the difference is $.01 to $24.99, the household is ineligible to receive a Work First cash assistance payment.",
+          "quote_sha256": "e5ef97036f08f1a246484670246e42ca2ed74dbb54c521810bb1b107e2371c95",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A family less than $25 under the need standard gets no payment, so the test now asks for the $25."
+      },
+      "notes": "Seven counties set some of their own rules."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $715.86 a month pass: $25 is left",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 71586,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $715.87 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 71587,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and two children earning $750 are under the standard by less than $25 and fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 75000,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $478.62 a month and $100.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 47862,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and one child earning $478.63 and $100.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 47863,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NC/tanf/tanf-screen-income-under-limit-nc.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

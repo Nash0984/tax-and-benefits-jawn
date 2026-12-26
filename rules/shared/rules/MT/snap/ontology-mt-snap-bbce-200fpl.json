@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2010-09-01"
       },
       "status": "active",
       "logic": {
@@ -72,24 +72,35 @@
       },
       "legal_basis": [
         {
-          "citation": "ARM 37.78.866; 7 CFR 273.2(j)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Montana | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "5a3ac62f19ab819b6ba5ff75995edfa2e33152df28957d01a6bac262d2e6f32e"
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Montana, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date September 01, 2010 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL with net income less than or equal to 100 percent of the FPL.",
+          "quote_sha256": "fba2c69c0f39dedae12eff4462ad7218e5fa6d601a9d66d800372f6c8de54900",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Montana",
+          "quote": "|Montana |All households are eligible (brochure) |No limit on assets |200% |",
+          "quote_sha256": "2fb9b56fe71231474a26306145ce7f0427d057c4d2fbb051230a2e96e3d2946b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Montana SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households.",
-      "notes": "Montana SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_mt_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Montana SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_mt_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). From March 1, 2009 the limit was 185 percent. The words come from the USDA chart. The imported record cited ARM 37.78.866; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

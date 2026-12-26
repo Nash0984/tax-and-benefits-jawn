@@ -1,0 +1,122 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.standard-medical-deduction-offset",
+  "title": "Amount taken off the SNAP heating and cooling allowance where the household lives",
+  "statement": "Cents a month already taken out of the published heating and cooling allowance to pay for the standard medical deduction, from the jurisdiction code. A jurisdiction with no published amount on the day gets no answer.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "snap.param.standard-medical-deduction-offset-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "column SMD Offset, and the last table note",
+          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Alabama | 637 | 466 | 0 | 0 | 0 | 0 | 0 | 53 | 4 ... Arizona - 1 to 3 members | 323 | 149 | 0 | 0 | 0 | 0 | 0 | 44 | 6 ... Arkansas | 342 | 274 | 0 | 0 | 0 | 0 | 0 | 51 | 4 ... California | 663 | 170 | 0 | 0 | 0 | 0 | 0 | 20 | 4 ... Colorado | 594 | 377 | 71 | 71 | 71 | 71 | 71 | 97 | 7 ... Georgia | 405 | 358 | 0 | 0 | 0 | 0 | 0 | 47 | 4 ... Iowa | 554 | 292 | 0 | 0 | 0 | 0 | 0 | 36 | 4 ... Kansas | 469 | 345 | 0 | 0 | 0 | 0 | 0 | 44 | 10 ... Kentucky | 388 | 331 | 0 | 0 | 0 | 0 | 0 | 64 | 4 ... Louisiana | 465 | 0 | 0 | 0 | 0 | 0 | 0 | 76 | 4 ... Maine | 1096 | 598 | 0 | 0 | 0 | 0 | 0 | 0 | 114 ... Massachusetts | 914 | 556 | 0 | 0 | 0 | 0 | 0 | 64 | 6 ... Michigan | 682 | 0 | 181 | 33 | 119 | 119 | 30 | 31 | 4 ... Missouri | 509 | 373 | 162 | 162 | 162 | 162 | 162 | 81 | 7 ... North Dakota | 772 | 286 | 126 | 126 | 126 | 126 | 126 | 35 | 7 ... Rhode Island | 844 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | 7 ... South Carolina | 388 | 265 | 0 | 0 | 0 | 0 | 0 | 27 | 9 ... South Dakota | 950 | 265 | 109 | 109 | 109 | 109 | 109 | 60 | 14 ... Texas | 445 | 400 | 0 | 0 | 0 | 0 | 0 | 62 | 4 ... Vermont | 1096 | 311 | 0 | 0 | 0 | 0 | 0 | 37 | 7 ... Virginia - 1 to 3 members* | 375 | 0 | 0 | 0 | 0 | 0 | 0 | 54 | 10 ... Wyoming | 510 | 340 | 0 | 0 | 0 | 0 | 0 | 57 | 10 ... Note: Standard Medical Deduction (SMD) offsets have been taken out of the HCSUA amount shown in column B",
+          "quote_sha256": "bd13f1e7ae0811d1b79a73246077f736f45155833b7f64498f5c8868be036acd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 10-144 CMR ch. 301, section 999-3, Chart 8 (FFY 2026), adopted by SNAP Rule 244A",
+          "role": "changes",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-05/SNAP%20244A%20Rule%20Pages%20%28Clean%29.pdf",
+          "locator": "Chart 8, FFY 2026: maximum shelter deduction, full allowance, non-heat allowance, phone only allowance, homeless shelter deduction",
+          "quote": "ffy 2026 $744 $1,096 $598 $114 $198.99 10/1/25 -",
+          "quote_sha256": "40a3f912b8f52bda696f38fd99366a5f072c520266f35b412b69fd496872eed0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, SNAP State Options Report, 17th Edition (data reference period October 2024)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-stateOptionsReport-17edition-120925.pdf",
+          "locator": "Standard Medical Deduction Project",
+          "quote": "No SMD (28) Alaska Connecticut Delaware District of Columbia Florida Guam Hawaii Indiana Maine Maryland Minnesota Mississippi Montana Nebraska Nevada New Jersey New Mexico ... New York North Carolina Ohio Oklahoma Pennsylvania Tennessee Utah Virgin Islands Washington West Virginia Wisconsin",
+          "quote_sha256": "9c0b596119b3536f9a8ba0ba89839399245baed82bc2e783233692fa01769ec7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS All County Letter 26-04 (January 15, 2026), USDA approval of the extension to September 30, 2029",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf",
+          "locator": "terms and conditions",
+          "quote": "The State will continue to reduce the Heating or Cooling Standard Utility Allowance (HCSUA) by $4 to offset the increased cost of applying a SMD for eligible households whose excess medical costs are less than the approved standard.",
+          "quote_sha256": "d1ea0ffd73825ceff29605ade60d4a324b70e3fff3d6edb6ee06873b4b8d2b7c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Amount taken off the SNAP heating and cooling allowance where the household lives",
+      "notes": "It reads the yearly table by jurisdiction, which begins October 1, 2025."
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Dakota: $14",
+      "on": "2026-03-01",
+      "facts": {
+        "jurisdiction_code": "SD"
+      },
+      "expect": 1400
+    },
+    {
+      "name": "Maine: nothing. The $114 in USDA's table is its phone allowance",
+      "on": "2026-03-01",
+      "facts": {
+        "jurisdiction_code": "ME"
+      },
+      "expect": 0
+    },
+    {
+      "name": "California after October 2026: $4",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CA"
+      },
+      "expect": 400
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-standard-medical-deduction-offset.json"
+    }
+  ]
+}

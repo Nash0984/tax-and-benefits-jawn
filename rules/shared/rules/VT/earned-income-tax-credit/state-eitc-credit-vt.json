@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.vt",
-  "title": "Vermont earned income credit for tax year 2026",
-  "statement": "The Vermont earned income tax credit for tax year 2026, in cents: 38 percent of the federal credit, or 100 percent with no qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Part-year residents get the share earned while resident; this rule gives the full-year figure.",
+  "title": "Vermont earned income credit for tax years 2026 and later",
+  "statement": "The Vermont earned income tax credit for tax years 2026 and later, in cents: 38 percent of the federal credit, or 100 percent with no qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Part-year residents get the share earned while resident; this rule gives the full-year figure.",
   "program": "earned-income-tax-credit",
   "agency": "Vermont Department of Taxes",
   "jurisdiction": "VT",
@@ -93,6 +93,72 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Part-year residents get the share earned while resident; this rule gives the full-year figure."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "eitc_qualifying_children"
+                },
+                1
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 38,
+              "mode": "half-up"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 100,
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5828b(a) (line breaks joined)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05828b",
+          "quote": "The credit shall be for an individual who claims one or more qualifying children 38 percent or for an individual who does not claim one or more qualifying children 100 percent of the earned income tax credit granted to the individual under the laws of the United States",
+          "quote_sha256": "17928c3c228445d43eabc27e094f5d70f4a6dc2fb4511bc8751880eacf6b2560",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. 5828b(b) (line breaks joined)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05828b",
+          "quote": "In the event the credit exceeds the amount of the income tax payments due from the taxpayer, the excess of credits over payments due shall be paid to the taxpayer.",
+          "quote_sha256": "2843d9a2b946f476b4ac3818c0208e50d486ed84a090e14abd11b2c376f33602",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The page read includes the 2026 session. Part-year residents get the share earned while resident; this rule gives the full-year figure."
     }
   ],
   "tests": [
@@ -108,6 +174,24 @@
     {
       "name": "No child, $600 federal credit: $600",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 60000,
+        "eitc_qualifying_children": 0
+      },
+      "expect": 60000
+    },
+    {
+      "name": "$2,000 federal credit, one child: $760 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "eitc_qualifying_children": 1
+      },
+      "expect": 76000
+    },
+    {
+      "name": "$600 federal credit, no child: $600 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 60000,
         "eitc_qualifying_children": 0

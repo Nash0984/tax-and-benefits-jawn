@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01"
       },
       "status": "active",
       "logic": {
@@ -72,6 +72,24 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS approval of Utah CHIP SPA UT-23-0030",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/sites/default/files/2024-03/UT-23-0030.pdf",
+          "locator": "Approval letter, March 8, 2024",
+          "quote": "to require that states provide 12 months of continuous eligibility for children under the age of 19 in Medicaid and CHIP effective January 1, 2024. ... Utah had elected in its state plan to provide continuous eligibility to children enrolled in CHIP",
+          "quote_sha256": "55af01415796084a69ee3b6687fccd774eb690e2b3b53c49e6ee0415a398c5da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Continuous Eligibility",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/chip/chip-eligibility-enrollment/continuous-eligibility",
+          "locator": "First paragraph",
+          "quote": "Effective January 1, 2024, states are required to provide 12 months of continuous eligibility (CE) for children under the age of 19 in Medicaid and the Children’s Health Insurance Program (CHIP).",
+          "quote_sha256": "fb5490edc7d7cd72f9ed1b594988fd2957db53068125cc20d390247fdf3c5371",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Utah Admin Code R414-303-5; 42 CFR 435.926",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-435.926",
@@ -80,16 +98,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule covers both Medicaid and CHIP children in Utah. Both have had 12 full months since January 1, 2024."
       },
       "title": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period",
-      "notes": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period Decides: medicaid_ut_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period Decides: medicaid_ut_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Utah CHIP gave continuous eligibility before this date, but could end it when a premium was not paid."
     }
   ],
   "origin": [

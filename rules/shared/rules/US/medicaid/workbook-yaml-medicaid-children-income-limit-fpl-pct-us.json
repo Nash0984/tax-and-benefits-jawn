@@ -16,14 +16,32 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 133,
       "legal_basis": [
         {
-          "citation": "42 CFR 435.118(c)(1)",
+          "citation": "42 CFR 435.118(b), 77 FR 17144",
           "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "42 CFR 435.118(b)",
+          "quote": "The agency must provide Medicaid to children under age 19 whose household income is at or below the income standard established by the agency in its State plan",
+          "quote_sha256": "2b918eb5e417a816dd56d159b99b90e5e79040d918e9c1768f61e12e61b6871c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "77 FR 17144 (March 23, 2012)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "DATES",
+          "quote": "These regulations are effective on January 1, 2014.",
+          "quote_sha256": "f6edf6fa4c50e4573f3f786bff148db030424e2d222c81ef94ce773a2e9d4c2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.118(c)(1)",
+          "role": "explains",
           "url": "https://www.ecfr.gov/current/title-42/section-435.118",
           "locator": "Paragraph (c)(1)(i)",
           "quote": "The minimum income standard is the higher of— ... (i) 133 percent FPL for the applicable family size",
@@ -38,10 +56,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored 200 is the federal CHIP figure, held by fr-fed-chip-income-200. The federal minimum for children in Medicaid is 133 percent."
+        "reason": "42 CFR 435.118 was added by the March 23, 2012 rule, effective January 1, 2014. It sets 133 percent as the minimum. Only the start date changes."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (138 percent with it). This is a federal minimum; each jurisdiction sets its own limit, held in its medicaid.magi-income-standards record. The minimum for infants under age 1 can be up to 185 percent where the jurisdiction had a higher standard in 1989."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (138 percent with it). This is a federal minimum; each jurisdiction sets its own limit, held in its medicaid.magi-income-standards record. The minimum for infants under age 1 can be up to 185 percent where the jurisdiction had a higher standard in 1989. 133 percent is the least a jurisdiction must cover for children under 19 under the present rule. Higher limits are each jurisdiction's own."
     }
   ],
   "origin": [

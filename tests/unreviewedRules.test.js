@@ -56,7 +56,7 @@ test('every current shared rule that only lacks a review can be resolved, and is
   const { counts } = release.currentness({ asOf, limit: 1 });
   // The only other unresolved rows are 8 retired rules that record no end date.
   assert.equal(counts.unresolved, 8);
-  assert.equal(counts.not_reviewed, 658);
+  assert.equal(counts.not_reviewed, 344);
   const refused = new Map();
   let marked = 0;
   for (let offset = 0; offset < counts.not_reviewed; offset += 100) {
@@ -71,25 +71,27 @@ test('every current shared rule that only lacks a review can be resolved, and is
       }
     }
   }
-  assert.equal(refused.has('rule_source_incomplete'), false, JSON.stringify([...refused]));
-  assert.ok(marked > 600, `${marked} resolved, refused ${JSON.stringify([...refused])}`);
+  assert.deepEqual([...refused], []);
+  assert.equal(marked, counts.not_reviewed);
 });
 
 test('a shared evaluation and the rule list both say which rules are not yet reviewed', async () => {
   const release = installedSharedRules();
   const result = await evaluateSharedRules({
-    scope: { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' },
-    targets: ['fr-pa-wic-chip-adjunct-eligibility'],
-    facts: {
-      chipEnrolled: { value: true, unit: 'bool', period: 'none' },
-      wicIncomeEligible: { value: false, unit: 'bool', period: 'none' },
-    },
+    scope: { program: 'medicaid', jurisdiction: 'US', on: '2026-12-25' },
+    targets: ['fr-us-medicaid-overall-eligible-gate'],
+    facts: Object.fromEntries(['medicaid_category_ok', 'medicaid_income_ok', 'medicaid_residency_ok']
+      .map((name) => [name, { value: true, unit: 'bool', period: 'none' }])),
   });
   assert.equal(result.status, 'completed', result.message);
   assert.equal(result.reviewMark, MARK);
   assert.equal(result.evidence.rules.every((rule) => rule.reviewMark === MARK), true);
-  const listed = release.list({ program: 'wic', jurisdiction: 'PA', limit: 200 }).records
-    .find(({ id }) => id === 'fr-pa-wic-chip-adjunct-eligibility');
-  assert.equal(listed.reviewMark, MARK);
-  assert.equal(listed.sourceStatus, 'valid');
+  const listed = [];
+  for (let offset = 0; !listed.length; offset += 100) {
+    const { records } = release.list({ program: 'medicaid', jurisdiction: 'US', offset, limit: 100 });
+    assert.ok(records.length, 'the rule is in the list');
+    listed.push(...records.filter(({ id }) => id === 'fr-us-medicaid-overall-eligible-gate'));
+  }
+  assert.equal(listed[0].reviewMark, MARK);
+  assert.equal(listed[0].sourceStatus, 'valid');
 });

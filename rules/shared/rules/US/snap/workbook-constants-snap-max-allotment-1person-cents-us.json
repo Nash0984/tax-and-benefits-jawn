@@ -16,30 +16,60 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 29800,
       "legal_basis": [
         {
-          "citation": "SNAP federal policy constants - Supplemental Nutrition Assistance Program. These are the single source of truth for SNAP income eligibility thresholds and benefit floor amounts across the entire JAWN",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf",
-          "quote": "The following tables provide the monthly maximum allotment and allowable deductions for FY 2026 (effective October 1, 2025, through September 30, 2026). ... 1 $298",
-          "quote_sha256": "d081a0e61991226abc8cb7e55a935badd94ef1aae71c705f0aeb0c0d3e14f73b"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "quote": "MAXIMUM MONTHLY ALLOTMENTS OCTOBER 1, 2025, TO SEPTEMBER 30, 2026 ... 1 $298",
+          "quote_sha256": "6577565337ac2ecfb3e3e4eae8e99fe44ec748cebe915c0893a3425eecea0da9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $298 was right for October 1, 2025 to September 30, 2026. It became $306 on October 1, 2026."
       },
       "title": "SNAP_MAX_ALLOTMENT_1PERSON_CENTS",
-      "notes": "Workbook source file: snapPolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: snapPolicyConstants.ts. 48 States and the District of Columbia."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 30600,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "MAXIMUM MONTHLY ALLOTMENTS OCTOBER 1, 2026, TO SEPTEMBER 30, 2027 ... 1 $306",
+          "quote_sha256": "91cba16d1bce9632673151adaa52638fe828a4be0aa8bd7be9c014c6ebe91fd5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $298 was right for October 1, 2025 to September 30, 2026. It became $306 on October 1, 2026."
+      },
+      "title": "SNAP_MAX_ALLOTMENT_1PERSON_CENTS",
+      "notes": "Workbook source file: snapPolicyConstants.ts. 48 States and the District of Columbia. A yearly amount."
     }
   ],
   "origin": [

@@ -1,0 +1,325 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.wy",
+  "title": "Wyoming POWER maximum payment",
+  "statement": "The maximum monthly payment that countable income must be under, in cents: $939 for three people who pay any part of their own housing costs, $646 when they do not or live in subsidized housing.",
+  "program": "tanf",
+  "agency": "Wyoming Department of Family Services",
+  "jurisdiction": "WY",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "tanf_lower_housing_standard_applies"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                31000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    56300,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        64600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            64600,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                73100,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    73100,
+                                    81500
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                53300,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    88200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        93900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            93900,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                99900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    99900,
+                                    105700
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines (image)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/wp-content/uploads/2026/07/Screenshot-2026-07-01-124104.png",
+          "locator": "row for 1",
+          "quote": "<td>1</td>\n      <td>$310.00</td>\n      <td>$910.00</td>\n      <td>$1,510.00</td>\n      <td>$533.00</td>",
+          "quote_sha256": "e1e4e112f725a29fb4beca0a138a0f1ebe9b1169b3904a0e25c8b96b5930227c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines (image)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/wp-content/uploads/2026/07/Screenshot-2026-07-01-124104.png",
+          "locator": "row for 2",
+          "quote": "<td>2</td>\n      <td>$563.00</td>\n      <td>$1,163.00</td>\n      <td>$1,763.00</td>\n      <td>$882.00</td>",
+          "quote_sha256": "69dbc42b1931cd23987cad8be0223e587dd674a7d86596c72c7ff1e9dd0a810a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines (image)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/wp-content/uploads/2026/07/Screenshot-2026-07-01-124104.png",
+          "locator": "row for 3; 4 is the same",
+          "quote": "<td>3</td>\n      <td>$646.00</td>\n      <td>$1,246.00</td>\n      <td>$1,846.00</td>\n      <td>$939.00</td>",
+          "quote_sha256": "50aa9a55287553023bd7b94f76acafc3e38802c1d6716f77c9af2001d3d40ce0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines (image)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/wp-content/uploads/2026/07/Screenshot-2026-07-01-124104.png",
+          "locator": "row for 5; 6 is the same",
+          "quote": "<td>5</td>\n      <td>$731.00</td>\n      <td>$1,331.00</td>\n      <td>$1,931.00</td>\n      <td>$999.00</td>",
+          "quote_sha256": "b198e06300d5ea9a33c1ffcefc93454d86644785eb2971c3e66d116cdc101ccf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines (image)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/wp-content/uploads/2026/07/Screenshot-2026-07-01-124104.png",
+          "locator": "row for 7; 8 to 12 are the same",
+          "quote": "<td>7</td>\n      <td>$815.00</td>\n      <td>$1,415.00</td>\n      <td>$2,015.00</td>\n      <td>$1,057.00</td>",
+          "quote_sha256": "56100b07a5df6a094b6ceb57b58622fe96ec96bf8eef97b78431e8c546935542",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual, Table II, POWER Income Guidelines",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/table-ii-power-income-limits",
+          "locator": "heading",
+          "quote": "## POWER Income Guidelines\nJuly 1, 2026 – June 30, 2027",
+          "quote_sha256": "3d1ce5c7dce90f0496a0d87e99bd86c66df087b981868661ad7e0979e2a59562",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "The agency posts this table as a picture; the figures were read from the picture by a text reader, and each printed earnings limit equals the payment plus $600 or $1,200, which confirms them. tanf_lower_housing_standard_applies is true when someone else covers all housing costs, the family lives in subsidized housing, a member gets SSI, or a parent under 18 lives with a parent or other adult (\"shelter disqualified\"). A new table is due July 1, 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people who pay housing costs: $939",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 93900
+    },
+    {
+      "name": "Three people in subsidized housing: $646",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": 64600
+    },
+    {
+      "name": "Ten people who pay housing costs: $1,057",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 10,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 105700
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WY/tanf/tanf-payment-standard-wy.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

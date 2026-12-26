@@ -38,7 +38,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -129,8 +129,35 @@
       },
       "legal_basis": [
         {
+          "citation": "77 FR 17144 (March 23, 2012)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "DATES",
+          "quote": "These regulations are effective on January 1, 2014.",
+          "quote_sha256": "f6edf6fa4c50e4573f3f786bff148db030424e2d222c81ef94ce773a2e9d4c2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.945(a), 77 FR 17144",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2012-03-23/html/2012-6560.htm",
+          "locator": "42 CFR 435.945(a)",
+          "quote": "the agency may accept attestation of information needed to determine the eligibility of an individual for Medicaid",
+          "quote_sha256": "605a1ee3aa217e84bbd7f68aaaeca13e1215a5e150527d33b7de8760d2efb19e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 CFR 435.952(c)(1)",
           "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.952",
+          "locator": "Paragraph (c)(1)",
+          "quote": "Income information obtained through an electronic data match shall be considered reasonably compatible with income information provided by or on behalf of an individual",
+          "quote_sha256": "9cd854f1a2b3ea9a1d1899c5458bba7bffca6ea050c2c51bce7f47f144662d27",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.952(c)(1)",
+          "role": "explains",
           "url": "https://www.ecfr.gov/current/title-42/section-435.952",
           "locator": "Paragraph (c)(1)",
           "quote": "if both the information obtained electronically and the information provided by or on behalf of the individual are either above or at or below the applicable standard or other relevant threshold.",
@@ -154,10 +181,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "No federal rule sets 10 percent. The federal test is whether the reported income and the electronic income fall on the same side of the income standard. A percentage applies only where the jurisdiction chose one in its verification plan."
+        "reason": "The March 23, 2012 rule put this test in 42 CFR 435.952(c)(1), effective January 1, 2014. Only the start date changes."
       },
       "title": "Medicaid MAGI Reasonable Compatibility - same side of the income standard, or within the percentage the jurisdiction chose (42 CFR 435.952)",
-      "notes": "Give compatThresholdPercent as 0 where the jurisdiction has no percentage in its verification plan. income_reported_by_individual, income_from_electronic_data and income_standard_amount are new facts, in cents for the same period. Workbook source file: federal-baseline.rules.ts."
+      "notes": "Give compatThresholdPercent as 0 where the jurisdiction has no percentage in its verification plan. income_reported_by_individual, income_from_electronic_data and income_standard_amount are new facts, in cents for the same period. Workbook source file: federal-baseline.rules.ts. Each jurisdiction chooses its own percentage and writes it in its verification plan."
     }
   ],
   "tests": [

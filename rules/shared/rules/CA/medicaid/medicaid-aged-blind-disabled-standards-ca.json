@@ -1,0 +1,313 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ca",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, California",
+  "statement": "California's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older, blind, or disabled qualify with countable income up to 138 percent of the poverty guideline and resources up to $130,000, or $195,000 for a couple. The SSI related limit is $1,233.94 a month, or $2,098.83 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $600 a month, or $934 for a couple, with resources up to $130,000, or $195,000 for a couple. Also ignored, beyond the usual SSI exclusions: health insurance premiums the person pays, including the Medicare Part B premium.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 138,
+        "poverty_level_group_resource_limit_individual_cents": 13000000,
+        "poverty_level_group_resource_limit_couple_cents": 19500000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 123394,
+        "ssi_related_income_couple_cents": 209883,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 60000,
+        "medically_needy_income_couple_cents": 93400,
+        "medically_needy_resource_individual_cents": 13000000,
+        "medically_needy_resource_couple_cents": 19500000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums the person pays, including the Medicare Part B premium."
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS All County Welfare Directors Letter 20-24",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/20-24.pdf",
+          "quote": "The operational impact will be to increase the effective ABD FPL program limit to 138 percent of the FPL",
+          "quote_sha256": "74c55242d4db25ed8264b82daaf6efbb24956e01604e02a7aaf356ef8cbd25ff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS All County Welfare Directors Letter 26-26",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/11/ACWDL-26-26.pdf",
+          "quote": "The property limits are $130,000 for an individual, $195,000 for a couple, and $65,000 for each additional person (up to a maximum of 10 people).",
+          "quote_sha256": "8855b43c2592ea78dbcb8eee89f14d86378bd94bf43684e3ba0e47d86113c26e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, SSI/SSP Payment Standards Effective January 1, 2026",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/ssi-ssp-payment-standards-effective-january-1-2026",
+          "locator": "Individual aged or disabled. First column: own household",
+          "quote": "SSI $994.00 $662.67 $662.67 $994.00 SSP $239.94 $245.20 $624.40 $632.07 Total $1,233.94 $907.87 $1,287.07 $1,626.07",
+          "quote_sha256": "fbb2019a6c708544f4589685fdb6ace029d71133c7646ccacd568badd1fd9e83",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS State Hearings Division, Maintenance Need Levels Effective July 1, 1989",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/13/SHD/ParaRegIndex/Maintenance%20Need%20Levels.pdf",
+          "quote": "1 person in all situations $600 2 persons 750 2 adults 934",
+          "quote_sha256": "ea7517fc4da94fc7a63fe73ebec3ae85c36a6121e0b5edf2a7dab82fd54f179b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility and CalABLE, November 2026",
+          "role": "sets",
+          "url": "https://www.treasurer.ca.gov/sites/default/files/calable/DHCS%20Medi-Cal-Cal-ABLE%20Presentation%20Nov.%202026.pdf",
+          "locator": "Share of Cost Example",
+          "quote": "2026 Medicare Part B Premium -$202.90 $20 Deduction (everyone gets this deduction) -$20.00 Maintenance Need Income Level (MNIL) for one person -$600",
+          "quote_sha256": "581d72729dd774c885fb95fe355ab91dd599651f81f3e6698456246083ba6437",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility and CalABLE, November 2026",
+          "role": "sets",
+          "url": "https://www.treasurer.ca.gov/sites/default/files/calable/DHCS%20Medi-Cal-Cal-ABLE%20Presentation%20Nov.%202026.pdf",
+          "locator": "ABD FPL Program",
+          "quote": "Are aged 65 or older, blind, or disabled",
+          "quote_sha256": "1a630150766e351dfdd5b7dc5e334645acbe234fa59a6b20e8a33c7ca23c48da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, SSI/SSP Payment Standards Effective January 1, 2026",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/ssi-ssp-payment-standards-effective-january-1-2026",
+          "locator": "Couple aged or disabled. First column: own household",
+          "quote": "SSI $1,491.00 $994.00 $994.00 $1,491.00 SSP $607.83 $615.70 $1,604.20 $1,761.14 Total $2,098.83 $1,609.70 $2,598.20 $3,252.14",
+          "quote_sha256": "f266419606e282aca1f238a5665eab4d8a321693acd9019962447d674a29c8b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: California",
+          "quote": "|California |1634 |X |",
+          "quote_sha256": "c0fc6eac9369ed541f470ea716aa8d9b7e66cdd0c5f58ca0d914ed8def0f38b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The ABD Federal Poverty Level program reaches 138 percent by ignoring income above 100 percent. The $130,000 and $195,000 resource limits came back on January 1, 2026, after two years with none. The same limits apply to the medically needy group. California calls the medically needy income level the maintenance need. A 2022 law would have raised it to 138 percent of poverty in 2025, and DHCS Letter 23-31 describes that change. DHCS still used $600 in November 2026, so the rise did not take effect. The SSI amounts include California's supplement for an aged or disabled person in their own home. A blind person's amount is higher. The $2,000 and $3,000 limits are those of SSI itself. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 138,
+        "poverty_level_group_resource_limit_individual_cents": 13000000,
+        "poverty_level_group_resource_limit_couple_cents": 19500000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 126894,
+        "ssi_related_income_couple_cents": 215183,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 60000,
+        "medically_needy_income_couple_cents": 93400,
+        "medically_needy_resource_individual_cents": 13000000,
+        "medically_needy_resource_couple_cents": 19500000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums the person pays, including the Medicare Part B premium."
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS All County Welfare Directors Letter 20-24",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/20-24.pdf",
+          "quote": "The operational impact will be to increase the effective ABD FPL program limit to 138 percent of the FPL",
+          "quote_sha256": "74c55242d4db25ed8264b82daaf6efbb24956e01604e02a7aaf356ef8cbd25ff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS All County Welfare Directors Letter 26-26",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/11/ACWDL-26-26.pdf",
+          "quote": "The property limits are $130,000 for an individual, $195,000 for a couple, and $65,000 for each additional person (up to a maximum of 10 people).",
+          "quote_sha256": "8855b43c2592ea78dbcb8eee89f14d86378bd94bf43684e3ba0e47d86113c26e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, payment levels for California, January 1, 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.NSF/lnx/0501415059",
+          "locator": "Recipient payment levels",
+          "quote": "|A |A |Aged |1029.00 |239.94 |1268.94 |",
+          "quote_sha256": "34708c56776b2b2b6c9f545cfd95f6703ccd90ba0580b5e49eee6b87dd6f123b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS State Hearings Division, Maintenance Need Levels Effective July 1, 1989",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/13/SHD/ParaRegIndex/Maintenance%20Need%20Levels.pdf",
+          "quote": "1 person in all situations $600 2 persons 750 2 adults 934",
+          "quote_sha256": "ea7517fc4da94fc7a63fe73ebec3ae85c36a6121e0b5edf2a7dab82fd54f179b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility and CalABLE, November 2026",
+          "role": "sets",
+          "url": "https://www.treasurer.ca.gov/sites/default/files/calable/DHCS%20Medi-Cal-Cal-ABLE%20Presentation%20Nov.%202026.pdf",
+          "locator": "Share of Cost Example",
+          "quote": "2026 Medicare Part B Premium -$202.90 $20 Deduction (everyone gets this deduction) -$20.00 Maintenance Need Income Level (MNIL) for one person -$600",
+          "quote_sha256": "581d72729dd774c885fb95fe355ab91dd599651f81f3e6698456246083ba6437",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHCS, Medi-Cal Eligibility and CalABLE, November 2026",
+          "role": "sets",
+          "url": "https://www.treasurer.ca.gov/sites/default/files/calable/DHCS%20Medi-Cal-Cal-ABLE%20Presentation%20Nov.%202026.pdf",
+          "locator": "ABD FPL Program",
+          "quote": "Are aged 65 or older, blind, or disabled",
+          "quote_sha256": "1a630150766e351dfdd5b7dc5e334645acbe234fa59a6b20e8a33c7ca23c48da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, payment levels for California, January 1, 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.NSF/lnx/0501415059",
+          "locator": "Couple payment levels",
+          "quote": "|A |A |Aged/Aged |1544.00 |607.83 |2151.83 |",
+          "quote_sha256": "dbf8d38830912180c81172e006deb8647d967dae18c0c5dae5f859410340603a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: California",
+          "quote": "|California |1634 |X |",
+          "quote_sha256": "c0fc6eac9369ed541f470ea716aa8d9b7e66cdd0c5f58ca0d914ed8def0f38b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "The ABD Federal Poverty Level program reaches 138 percent by ignoring income above 100 percent. The $130,000 and $195,000 resource limits came back on January 1, 2026, after two years with none. The same limits apply to the medically needy group. California calls the medically needy income level the maintenance need. A 2022 law would have raised it to 138 percent of poverty in 2025, and DHCS Letter 23-31 describes that change. DHCS still used $600 in November 2026, so the rise did not take effect. The SSI amounts include California's supplement for an aged or disabled person in their own home. A blind person's amount is higher. The $2,000 and $3,000 limits are those of SSI itself. A limit stated as a percent of the poverty guideline has no yearly version. The 2027 SSI amounts are those SSA published on December 16, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California on 2026-12-25: 138 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 138,
+        "poverty_level_group_resource_limit_individual_cents": 13000000,
+        "poverty_level_group_resource_limit_couple_cents": 19500000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 123394,
+        "ssi_related_income_couple_cents": 209883,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 60000,
+        "medically_needy_income_couple_cents": 93400,
+        "medically_needy_resource_individual_cents": 13000000,
+        "medically_needy_resource_couple_cents": 19500000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums the person pays, including the Medicare Part B premium."
+      }
+    },
+    {
+      "name": "California on 2027-01-05: 138 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 138,
+        "poverty_level_group_resource_limit_individual_cents": 13000000,
+        "poverty_level_group_resource_limit_couple_cents": 19500000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 126894,
+        "ssi_related_income_couple_cents": 215183,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 60000,
+        "medically_needy_income_couple_cents": 93400,
+        "medically_needy_resource_individual_cents": 13000000,
+        "medically_needy_resource_couple_cents": 19500000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Health insurance premiums the person pays, including the Medicare Part B premium."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/medicaid/medicaid-aged-blind-disabled-standards-ca.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

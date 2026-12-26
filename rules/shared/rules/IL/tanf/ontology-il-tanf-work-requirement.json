@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2010-07-01"
       },
       "status": "active",
       "logic": {
@@ -96,24 +96,33 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.80; 42 USC 607",
+          "citation": "89 Ill. Adm. Code 112.1(b)",
           "role": "sets",
           "url": "https://www.ilga.gov/agencies/JCAR/EntirePart?titlepart=08900112",
           "quote": "The State TANF Work Requirement is as follows: 1. For Category 06 (two parent) cases - 35 hours per week; 2. For Category 04 cases whose youngest child is age six or older - 30 hours per week; 3. For Category 04 cases whose youngest child is under age six - 20 hours per week.",
-          "quote_sha256": "ac356843c4dc652c1f68e8ea0645d0964520296df6146fbc18b38d984545ded6"
+          "quote_sha256": "ac356843c4dc652c1f68e8ea0645d0964520296df6146fbc18b38d984545ded6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "89 Ill. Adm. Code 112.1, source note",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-89-SS-112.1",
+          "quote": "Amended at 34 Ill. Reg. 10085, effective July 1,\n2010",
+          "quote_sha256": "4716806dd8121848e9de422f2b2e80189a8940bdad692173dd75d69690d2a406",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The section that lists the 35 and 30 hours was last amended effective July 1, 2010. HHS already listed 30 hours for one parent in Illinois in July 2000, but no source read shows both figures before 2010."
       },
       "title": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week",
-      "notes": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week Decides: tanf_il_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week Decides: tanf_il_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2010; the true start is not shown and may be earlier. A single parent with a child under six owes 20 hours."
     }
   ],
   "origin": [

@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1998-01-01"
       },
       "status": "active",
       "logic": {
@@ -38,6 +38,24 @@
       },
       "legal_basis": [
         {
+          "citation": "26 U.S.C. 24(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "locator": "(a)",
+          "quote": "There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer",
+          "quote_sha256": "f56978d5caf99a3ccbd5c8f0a0d763e56f2723d0650e12b920b893ddb4509eed",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 105-34, sec. 101(e), note under 26 U.S.C. 24",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "locator": "Effective Date",
+          "quote": "\"The amendments made by this section [enacting this section and amending sections 32, 501, and 6213 of this title and section 1324 of Title 31, Money and Finance] shall apply to taxable years beginning after December 31, 1997.\"",
+          "quote_sha256": "92c4a4c4651e136cc47e7adc00e69b50465b9f95e7b96b7b0c720e234ae2876f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "IRC Sec. 24(c); Rev. Proc. 2024-40, Sec. 3.08",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
@@ -46,16 +64,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit was created for taxable years beginning after December 31, 1997 and is given for each qualifying child. The amount in the old note is out of date: it is $2,200 a child for 2025 and 2026."
       },
       "title": "CTC Qualifying Child Count (IRC Sec. 24(c))",
-      "notes": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). At least one qualifying child has been needed since the credit began with taxable year 1998."
     }
   ],
   "origin": [

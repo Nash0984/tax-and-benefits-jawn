@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Indiana Department of Revenue, Summary of 1999 Legislation (HEA 1001, sec. 227)",
+          "role": "explains",
+          "url": "https://www.in.gov/dor/files/summary1999.pdf",
+          "locator": "HEA 1001, Section 227",
+          "quote": "HEA 1001, SECTION 227. EFFECTIVE JANUARY 1, 1999 (RETROACTIVE). IC 6-3.1-21. Provides an earned income credit for taxpayers. ... Taxpayers are eligible for the credit if they have a qualifying child, their gross income is less than $12,000, and 80% or more of their total income is earned income.",
+          "quote_sha256": "ff6c0cc48b7a26e7784c1e846b2abfd541062e0a44725d82e5065d524ce71738",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IC 6-3.1-21-6(a)",
+          "role": "sets",
+          "url": "https://iga.in.gov/ic/2026/Title_6/Article_3.1.pdf",
+          "locator": "(a)",
+          "quote": "an individual who is eligible for an earned income tax credit under Section 32 of the Internal Revenue Code as in effect on January 1, 2023, is eligible for a credit under this chapter equal to ten percent (10%) of the amount of the federal earned income tax credit",
+          "quote_sha256": "9187826e6b38e271792c8c44cecd2cc6d17d27773c4b82153fb54290a78dcb10",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "IC 6-3.1-21-6",
           "role": "sets",
           "url": "https://www.in.gov/dor/files/ib92.pdf",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit has needed earned income since January 1, 1999. The old note (9 percent, nonrefundable) is wrong: the credit is 10 percent of the federal credit since 2022, and it is refundable."
       },
       "title": "Indiana EITC - Positive Earned Income (IC 6-3.1-21-6)",
-      "notes": "Indiana Earned Income Tax Credit: 9% of the federal EITC amount, nonrefundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit reduces Indiana adjusted gross income tax liability; excess credit is not refunded (IC 6-3.1-21-6(a)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Indiana Earned Income Tax Credit: 9% of the federal EITC amount, nonrefundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit reduces Indiana adjusted gross income tax liability; excess credit is not refunded (IC 6-3.1-21-6(a)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Earned income has been needed since the credit began January 1, 1999; since 2003 the credit follows the federal credit."
     }
   ],
   "origin": [

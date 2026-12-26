@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -65,11 +65,20 @@
         },
         {
           "citation": "Mississippi DHS, TANF page",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.mdhs.ms.gov/help/tanf/",
           "locator": "Who Qualifies",
           "quote": "Have a monthly income that is at or below the gross monthly income limit for their household size (see table below). ... 3 $1074",
           "quote_sha256": "e67bca24a3bee565e415c628b8b496d45837011f53b1a689badb7bc597608529",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Mississippi Gross Income 185% of Need Standard and Payment Standard",
+          "quote_sha256": "f12c0ed157cba4793efa61b0ae14845e0733c38c949d175c9bbef193a90b15e5",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -80,10 +89,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Mississippi has no 22 percent of poverty screen. The TANF manual tests gross income against 185 percent of the need standard, which is $1,074 for 3 ($581 need standard)."
+        "reason": "HHS shows this test on July 1, 2000."
       },
       "title": "Mississippi TANF gross income test: gross income must not be more than 185% of the need standard",
-      "notes": "The published table rounds the 185 percent limit down to the dollar. Net income must then be tested against the need standard itself. New fact tanf_standard_of_need: $339, $460, $581, $702, $823, $944, $1,065, $1,186 for sizes 1 to 8. Workbook source file: ms.rules.ts."
+      "notes": "The published table rounds the 185 percent limit down to the dollar. Net income must then be tested against the need standard itself. New fact tanf_standard_of_need: $339, $460, $581, $702, $823, $944, $1,065, $1,186 for sizes 1 to 8. Workbook source file: ms.rules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

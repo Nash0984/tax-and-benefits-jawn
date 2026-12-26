@@ -1,0 +1,95 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.minimum-allotment-outside-48-states",
+  "title": "SNAP minimum allotment for households of 1 or 2, outside the 48 States and DC",
+  "statement": "Lowest monthly benefit for an eligible household of 1 or 2 in Alaska (urban, rural 1 and rural 2), Guam, Hawaii and the U.S. Virgin Islands, in cents.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "guam": 3500,
+        "virgin-islands": 3100,
+        "alaska-urban": 3100,
+        "alaska-rural-1": 3900,
+        "alaska-rural-2": 4800,
+        "hawaii": 4100
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS memorandum, SNAP Fiscal Year 2026 Cost-of-Living Adjustments (August 14, 2025)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "locator": "Minimum SNAP Allotments",
+          "quote": "Household Size 48 States and D.C. Guam U.S. Virgin Islands Alaska (Urban) Alaska (Rural 1) Alaska (Rural 2) Hawaii 1 – 2 $24 $35 $31 $31 $39 $48 $41",
+          "quote_sha256": "317337278dd50b054e6b449dd9dbd4634c54f69100233a45176dadb83c1ab300",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The shared rules held only the 48 States and DC."
+      },
+      "title": "SNAP minimum allotment for households of 1 or 2, outside the 48 States and DC",
+      "notes": "Fiscal year 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "alaska-urban": 3100,
+        "alaska-rural-1": 4000,
+        "alaska-rural-2": 4900,
+        "guam": 3600,
+        "hawaii": 4000,
+        "virgin-islands": 3200
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA SNAP COLA page, FY 2027",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "locator": "Minimum SNAP Allotment, Table 1",
+          "quote": "Household Size 48 States and District of Columbia Alaska (Urban) Alaska (Rural 1) Alaska (Rural 2) Guam Hawaii Virgin Islands 1-2 $25 $31 $40 $49 $36 $40 $32",
+          "quote_sha256": "141b1b8c5d10b791f0352a8f5531798cdfd7160e0ec8f0d158709fcd9fdffe8e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The shared rules held only the 48 States and DC."
+      },
+      "title": "SNAP minimum allotment for households of 1 or 2, outside the 48 States and DC",
+      "notes": "Fiscal year 2027."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-param-minimum-allotment-outside-48-states.json"
+    }
+  ]
+}

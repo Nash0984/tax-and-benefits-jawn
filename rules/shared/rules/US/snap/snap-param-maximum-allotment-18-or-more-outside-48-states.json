@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.maximum-allotment-18-or-more-outside-48-states",
+  "title": "SNAP maximum allotment for 18 or more members, outside the 48 States and DC",
+  "statement": "The most any household can get, whatever its size, in Alaska (urban, rural 1 and rural 2), Guam, Hawaii and the U.S. Virgin Islands, in cents.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "alaska-urban": 496500,
+        "alaska-rural-1": 633100,
+        "alaska-rural-2": 770500,
+        "guam": 572900,
+        "hawaii": 628900,
+        "virgin-islands": 499700
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA SNAP COLA page, FY 2027",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "locator": "Maximum Allotments, Table 1",
+          "quote": "Household Size 48 States and District of Columbia Alaska (Urban) Alaska (Rural 1) Alaska (Rural 2) Guam Hawaii Virgin Islands 18+ $3,887 $4,965 $6,331 $7,705 $5,729 $6,289 $4,997",
+          "quote_sha256": "197f8beb611adbb2edc4b71c5d0b3be3bcab51e6d7fde877f118d1042837fa55",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The shared rules held only the 48 States and DC."
+      },
+      "title": "SNAP maximum allotment for 18 or more members, outside the 48 States and DC",
+      "notes": "Fiscal year 2027."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-param-maximum-allotment-18-or-more-outside-48-states.json"
+    }
+  ]
+}

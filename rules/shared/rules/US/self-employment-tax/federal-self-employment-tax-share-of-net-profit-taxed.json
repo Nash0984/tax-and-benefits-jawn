@@ -1,0 +1,56 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.share-of-net-profit-taxed",
+  "title": "Self-employment tax: share of net profit that is taxed",
+  "statement": "Self-employment tax applies to 92.35 percent of net profit. The law takes off half of the two tax rates first: 100 percent less half of 12.4 plus 2.9.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": 92.35,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1402(a)(12)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "one-half of the sum of the rates imposed by subsections (a) and (b) of section 1401 for such year (determined without regard to the rate imposed under paragraph (2) of section 1401(b));",
+          "quote_sha256": "ffa134d9562103d1312579c98692dd0ac70962088c5f6daf105b1bcfe5c37904",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Schedule SE (Form 1040) 2026, line 4a",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf",
+          "quote": "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3",
+          "quote_sha256": "f15c95ebef5e5709db0befd68870ca09601cf0c9e5ec16c24935ba147f60235b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax: share of net profit that is taxed"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-share-of-net-profit-taxed.json"
+    }
+  ]
+}

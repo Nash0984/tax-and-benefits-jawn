@@ -15,30 +15,49 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-10-01"
       },
       "status": "active",
       "value": 200000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column assetLimit (no citation in the source row)",
+          "citation": "Utah TANF State Plan",
           "role": "sets",
           "url": "https://jobs.utah.gov/edo/stateplans/tanfstateplan.pdf",
           "quote": "Their countable assets do not exceed $2,000 in value - with the equity value of all motorized vehicles exempt",
-          "quote_sha256": "3db6ea82e8da578b9953900e34ede855cfee0530bdeb9d252a7d3278017a7096"
+          "quote_sha256": "3db6ea82e8da578b9953900e34ede855cfee0530bdeb9d252a7d3278017a7096",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table L8",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table L8, columns 1996, 2004, 2011 and 2019",
+          "quote": "Utah $2,000 $2,000 $2,000 $2,000",
+          "quote_sha256": "d6af164984e6ce58ef2d7e6a1d85e8db9f4df0023f29ae50c7e5cc016e02308c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS Administration for Children and Families, TANF-ACF-PI-1997-07, Attachment 3, TANF Implementation Dates",
+          "role": "explains",
+          "url": "https://acf.gov/archive/ofa/policy-guidance/tanf-acf-pi-1997-07-approved-form-acf-196-financial-reporting-form",
+          "locator": "Attachment 3",
+          "quote": "|Utah |10/1/96 |",
+          "quote_sha256": "b8f7f1241633ff92e34c2bd865e7c9f62e32a24af8ffbea8f64590d98c607b5b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows $2,000 for Utah in July 1996, 2004, 2011 and 2019, so the limit was in force when the present program began October 1, 1996."
       },
       "title": "UT TANF: assetLimit",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. In effect by October 1, 1996; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

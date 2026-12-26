@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,34 @@
       },
       "legal_basis": [
         {
-          "citation": "OCGA Sec. 49-4-159; SPA GA-23-0002 (CMS approval Jul 2023); 42 CFR 435.603(d)(3)",
+          "citation": "Georgia Medicaid Policy Manual 2195, Pathways",
           "role": "sets",
           "url": "https://pamms.dhs.ga.gov/dfcs/medicaid/2195/",
+          "locator": "Requirements; Financial Eligibility Criteria; Non-Financial Eligibility Criteria",
+          "quote": "Pathways is a MAGI COA and became effective July 1, 2023. ... For Pathways the household income can be up to 100% of the FPL, which includes a 5% of the FPL income disregard. ... currently engaged in at least 80 hours per month of a qualifying activity or combination of activities.",
+          "quote_sha256": "5e1c7dfd7853e78be0562636367d474bfb55299ac2a2e7fb3307420958a42a40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OCGA Sec. 49-4-159; SPA GA-23-0002 (CMS approval Jul 2023); 42 CFR 435.603(d)(3)",
+          "role": "explains",
+          "url": "https://pamms.dhs.ga.gov/dfcs/medicaid/2195/",
           "quote": "For Pathways the household income can be up to 100% of the FPL, which includes a 5% of the FPL income disregard. After the 5% disregard and all applicable 1040 and Pre-tax deductions the A/R income must be equal to or less than 95% of the FPL.",
-          "quote_sha256": "f0005b5075441b0e29e842c59c32d80aaf42d5b4cc515e99307562d3764d3752"
+          "quote_sha256": "f0005b5075441b0e29e842c59c32d80aaf42d5b4cc515e99307562d3764d3752",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Georgia manual says Pathways became effective July 1, 2023, with this income limit. The December 2026 renewal keeps the limit."
       },
       "title": "Georgia Pathways Medicaid - MAGI Income Test (100% FPL; SPA GA-23-0002)",
-      "notes": "Georgia Pathways to Coverage (partial Medicaid expansion, CMS SPA GA-23-0002, effective July 1 2023): adults 19-64 are eligible at <=100% FPL MAGI with a community engagement / work requirement (80 hours/month). Children and pregnant women are covered at higher FPL thresholds via separate PeachCare and standard Medicaid categories. This axiom encodes the adult Pathways income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Georgia Pathways to Coverage (partial Medicaid expansion, CMS SPA GA-23-0002, effective July 1 2023): adults 19-64 are eligible at <=100% FPL MAGI with a community engagement / work requirement (80 hours/month). Children and pregnant women are covered at higher FPL thresholds via separate PeachCare and standard Medicaid categories. This axiom encodes the adult Pathways income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for Georgia Pathways. The 100 percent includes the 5 point disregard."
     }
   ],
   "origin": [

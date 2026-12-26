@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -78,6 +78,24 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Utah",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Utah 139% 139% 133% 200% 139% N/A 46% 8 9 N ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "3f56519ec6793b1a0fa797330fabeb6b4ea507bbee5216ca33f6bf7a1b84c987",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Utah",
+          "quote": "Utah 139 – 139 – 133 105–133 200 – 139",
+          "quote_sha256": "0b76163b05861629d8c580f68b13fb64d86408fc787f9079eb8934a4078a66e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Utah Admin Code R414-320; 42 CFR 457.310",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -86,16 +104,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS lists 200 percent for Utah in its table of standards effective January 1, 2014, and MACPAC still shows it for 2026. Only the start date changes."
       },
       "title": "Utah CHIP covers children under 19 with family income up to 200% FPL; children under age 6 covered up to 139% FPL under Medicaid",
-      "notes": "Utah CHIP covers children under 19 with family income up to 200% FPL; children under age 6 covered up to 139% FPL under Medicaid Decides: medicaid_ut_child_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Utah CHIP covers children under 19 with family income up to 200% FPL; children under age 6 covered up to 139% FPL under Medicaid Decides: medicaid_ut_child_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Limit for children under 19 through CHIP. The percent does not include the 5 point disregard (205 percent with it). Children under 6 are in Medicaid up to 139 percent, and children 6 through 18 up to 133 percent."
     }
   ],
   "origin": [

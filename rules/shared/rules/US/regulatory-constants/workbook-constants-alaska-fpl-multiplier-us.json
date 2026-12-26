@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1992-02-29"
       },
       "status": "active",
       "value": 1.25,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 14 (no citation in the source row)",
-          "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
-          "quote": "2026 Poverty Guidelines for Alaska ... 1 ... $19,950 ... For families/households with more than 8 persons, add $7,100 for each additional person.",
-          "quote_sha256": "95dcf51a6da28e29779a000ef60dd6b588eb78d458fece74562572cadbe4b287"
+          "citation": "HHS, Poverty Guidelines for 1992",
+          "role": "explains",
+          "url": "https://www.aspe.hhs.gov/poverty-guidelines-1992",
+          "locator": "Table 2, note 1",
+          "quote": "For Alaska and Hawaii, scaling factors of 1.25 and 1.15, respectively, are applied to the 1992 guideline for a family of 4 for the contiguous States, and the results are rounded upward to the nearest whole multiple of $10. ... |February 1992 poverty guidelines",
+          "quote_sha256": "ce343af56b7e90306e990e08ce1b4a45b7e7d81d2fd69f802e47d615605cb747",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Computations for the 2016 Poverty Guidelines, HHS",
+          "role": "explains",
+          "url": "https://aspe.hhs.gov/computations-2016-poverty-guidelines",
+          "locator": "Alaska and Hawaii",
+          "quote": "For Alaska and Hawaii, where the cost of living is traditionally believed to be significantly higher than in other states, scaling factors of 1.25 and 1.15, respectively, are applied to the 2015 guideline for a family or household of four for the 48 contiguous states, and the results (if not already a multiple of $10) are rounded upward to the nearest whole multiple of $10.",
+          "quote_sha256": "43f177d009b41e30a7a3ae3b19709091a9f80ac33828cc1e236d24c69a99bdf2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS describes the 1.25 factor in its 1992 guidelines and has used it since. For 2025, 1.25 times $15,650 is $19,562.50 but the published figure is $19,550. Use the published table for eligibility, not this factor."
       },
       "title": "ALASKA_FPL_MULTIPLIER",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. In effect by February 29, 1992. The true start is not shown and may be earlier. HHS applies 1.25 to the guideline for four people and rounds, so other sizes can differ by a few dollars."
     }
   ],
   "origin": [

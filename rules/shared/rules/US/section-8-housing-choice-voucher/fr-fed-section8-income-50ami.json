@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-10-01"
       },
       "status": "active",
       "logic": {
@@ -56,6 +56,33 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 1437f(o)(4)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437f.htm",
+          "locator": "(o)(4)(A)",
+          "quote": "To be eligible to receive assistance under this subsection, a family shall, at the time a family initially receives assistance under this subsection, be a low-income family that is— (A) a very low-income family;",
+          "quote_sha256": "265211aa11db75039e5c7ce16b1e225a04a1ab3894c983222b37fea23113da79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1437a(b)(2)(B)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437a.htm",
+          "locator": "(b)(2)(B)",
+          "quote": "The term \"very low-income families\" means low-income families whose incomes do not exceed 50 per centum of the median family income for the area, as determined by the Secretary with adjustments for smaller and larger families,",
+          "quote_sha256": "97b0c66b3f05a44a9d7d7231f487fb88ed767c3aaea1aa5e0113da1328ef310c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notes under 42 U.S.C. 1437f",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437f.htm",
+          "locator": "1998 amendment; Effective Date of 1998 Amendment",
+          "quote": "Subsec. (o). Pub. L. 105–276, §545(a), amended subsec. (o) generally. ... Amendment by title V of Pub. L. 105–276 effective and applicable beginning upon Oct. 1, 1999, except as otherwise provided,",
+          "quote_sha256": "bf6dc027516da911a951090f7b729ccbe42359ce99b91976bd33b4565e90551e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "24 CFR 982.201(b)(1)(ii); 42 U.S.C. Sec. 1437f(o)(4)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-24/section-5.603",
@@ -64,16 +91,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1998 law rewrote the voucher section, effective October 1, 1999. The older voucher and certificate programs had similar limits."
       },
       "title": "Section 8 HCV Income Test - 50% Area Median Income",
-      "notes": "Housing Choice Voucher Program: household income must not exceed 50% of the area median income (AMI). HUD requires that 75% of all new admissions must be \"extremely low income\" (<=30% AMI) per 24 CFR 982.201(b)(2). Income limits are established annually by HUD and adjusted for household size. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Housing Choice Voucher Program: household income must not exceed 50% of the area median income (AMI). HUD requires that 75% of all new admissions must be \"extremely low income\" (<=30% AMI) per 24 CFR 982.201(b)(2). Income limits are established annually by HUD and adjusted for household size. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The present voucher section, which asks for a very low income family (50 percent of the area median), took effect October 1, 1999. A few families can qualify at up to 80 percent, such as one already getting federal housing help; this rule does not test that."
     }
   ],
   "origin": [

@@ -34,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-03-01"
       },
       "status": "active",
       "logic": {
@@ -74,6 +74,22 @@
       },
       "legal_basis": [
         {
+          "citation": "43 FR 47846 (Oct. 17, 1978), Implementation of the Food Stamp Act of 1977",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-17.pdf",
+          "quote": "States must begin implementing the new eligibility and benefit ... mination rules no later than March 1, 1979. ... ment shall be equal to the thrifty food plan for the household’s size reduced by 30 percent of the household’s net monthly income",
+          "quote_sha256": "f655c73ed90a180998a0e7424003f6bb79c3d520d007d4135bfd3709fd0fd1dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.10",
+          "quote": "the household's monthly allotment shall be equal to the maximum SNAP allotment for the household's size reduced by 30 percent of the household's net monthly income as calculated in paragraph (e)(1) of this section.",
+          "quote_sha256": "2f4579606f4a59b23066079763b41ca249770db67fee3ce447e498c82216f5ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.10(e)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(2)(ii)(A)",
@@ -82,16 +98,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula (maximum allotment less 30 percent of net income, with a minimum benefit) came in with the 1978 rules, which agencies had to use from March 1, 1979."
       },
       "title": "The monthly SNAP benefit equals the maximum allotment for the household size minus 30 percent of net monthly income, or the minimum benefit if greater",
-      "notes": "The monthly SNAP benefit equals the maximum allotment for the household size minus 30 percent of net monthly income, or the minimum benefit if greater Decides: snap_benefit_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The monthly SNAP benefit equals the maximum allotment for the household size minus 30 percent of net monthly income, or the minimum benefit if greater Decides: snap_benefit_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The minimum benefit covers households of one and two people. Its amount has changed over the years and is read from a fact."
     }
   ],
   "origin": [

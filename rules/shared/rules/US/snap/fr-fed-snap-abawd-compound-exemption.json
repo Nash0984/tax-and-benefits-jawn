@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-11-22"
       },
       "status": "active",
       "logic": {
@@ -49,6 +49,23 @@
       },
       "legal_basis": [
         {
+          "citation": "7 U.S.C. 2015(o), notes on Pub. L. 104-193 sec. 824(a) and (b) (Aug. 22, 1996)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "Subsec. (o). Pub. L. 104–193, §824(a), added subsec. (o). ... does not include, with respect to a State, any period before the earlier of— ... the date that is 3 months after the date of enactment of this Act [Aug. 22, 1996].",
+          "quote_sha256": "1052fc167548965c44285e9a13764baa4585f5721bfb38b7bede5ab8a206dd03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.24(c)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+          "locator": "273.24(c)(2)",
+          "quote": "Determined by the State agency to be medically certified as physically or mentally unfit for employment.",
+          "quote_sha256": "887cf6f4708a2977cc9edb526ae1ed4a7cddd45bdd065e52bfe0f4e01a06eaec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.24(c)(2)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(c)(2)",
@@ -64,10 +81,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Being medically certified as unfit for work is enough. The old test also asked for a training program."
+        "reason": "The exception for people medically certified as unfit for work is part of the time limit rule that the 1996 law added. Months counted everywhere from November 22, 1996."
       },
       "title": "A person medically certified as unfit for work is exempt from the SNAP time limit",
-      "notes": "Workbook source file: federal-baseline.rules.ts."
+      "notes": "Workbook source file: federal-baseline.rules.ts. The law was signed August 22, 1996 and the three year count began no later than November 22, 1996."
     }
   ],
   "tests": [
@@ -79,6 +96,15 @@
         "abawdExempt": false
       },
       "expect": false
+    },
+    {
+      "name": "Not medically certified, not in a training program, marked not exempt: passes",
+      "on": "2026-12-01",
+      "facts": {
+        "disability_verified": false,
+        "abawdExempt": false
+      },
+      "expect": true
     }
   ],
   "origin": [

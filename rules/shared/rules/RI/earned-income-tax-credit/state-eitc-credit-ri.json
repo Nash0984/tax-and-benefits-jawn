@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ri",
-  "title": "Rhode Island earned income credit for tax year 2026",
-  "statement": "The Rhode Island earned-income credit for tax year 2026, in cents: 16 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Rhode Island earned income credit for tax years 2026 and later",
+  "statement": "The Rhode Island earned-income credit for tax years 2026 and later, in cents: 16 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Rhode Island Division of Taxation",
   "jurisdiction": "RI",
@@ -65,12 +65,64 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 16,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(2)(N)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm",
+          "quote": "For tax years beginning on or after January 1, 2024, a taxpayer entitled to a federal earned-income credit shall be allowed a Rhode Island earned-income credit equal to sixteen percent (16%) of the federal earned-income credit.",
+          "quote_sha256": "0bb517cb56e21040eca654ce20c4b42524d9e731d873102cd32569a1091ea204",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(2)(N)(2)(ii) (line breaks joined)",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm",
+          "quote": "For tax years beginning on or after January 1, 2015, for purposes of paragraph (2) refundable earned-income credit means one hundred percent (100%) of the amount by which the Rhode Island earned-income credit exceeds the Rhode Island income tax.",
+          "quote_sha256": "6866854f69e5a8383b8b8a0f5904faebe9be904c870ef077e9549bdcfafff50a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The 2026 budget law changes this section for tax year 2027 by adding a child tax credit and a tax on high incomes. It leaves the 16 percent alone."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $320",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 32000
+    },
+    {
+      "name": "$2,000 federal credit: $320 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

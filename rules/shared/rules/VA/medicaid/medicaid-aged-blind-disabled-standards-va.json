@@ -1,0 +1,298 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.va",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Virginia",
+  "statement": "Virginia's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. The poverty level group reaches 80 percent of the poverty guideline, with resources up to $2,000, or $3,000 for a couple. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $421.94 a month, or $535.73 for a couple, with resources up to $2,000, or $3,000 for a couple. Also ignored, beyond the usual SSI exclusions: the January Social Security cost of living increase, in the 80 percent group, until the second month after the new poverty guideline is published.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 80,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42194,
+        "medically_needy_income_couple_cents": 53573,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "The January Social Security cost of living increase, in the 80 percent group, until the second month after the new poverty guideline is published."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Virginia",
+          "quote": "|Virginia |209(b) |X |",
+          "quote_sha256": "e7952f0713c623b9f6f390710c64413f5b11a930d31917b7d21c6c905328a280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "Virginia has chosen to impose real property eligibility requirements that are more restrictive than the federal SSI real property eligibility requirements.",
+          "quote_sha256": "e286a484c11e97b6ce08c3b7ad271321979315db7da6f19b1a2ad70bfc2f7f0b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "The 2000 Appropriations Act mandated that effective July 1, 2001, the State Plan for Medical Assistance be amended to add the covered group of aged, blind and disabled individuals with income less than or equal to 80% FPL.",
+          "quote_sha256": "8afcd3b192d07dc7eca44017d114a95aa6db1cde10c964a8f055c2431b10b7ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "The resource limit is $2,000 for an individual and $3,000 for a couple.",
+          "quote_sha256": "dce1e147b81d63add9cacac72c8a122a4cfd01d059e407c93beba429d960a8aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M00, income charts, July 1, 2026",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "quote": "1 $967 _$994_ 2 $1,450 _$1,490_",
+          "quote_sha256": "a5fe203c8cd7a89281a2b529ae317ce0d61d813fcb456d906128ec8ee184d481",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, December 9, 2025, SSI standards for 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,491.00",
+          "quote_sha256": "dec0dad1aea2255fe4faa971b6f5875d663e1b71cf49854b4ab8c7e7a38dad59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M00, income charts, July 1, 2026",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "Medically needy, Group I",
+          "quote": "1 _$2,460.34 $410.05 $2,531.64 $421.94_ 2 _$3,132.06 $522.01 $3,214.38 $535.73_",
+          "quote_sha256": "3c951f627145f272fca76836f2360f44c3d1c5603b7862401f188ee5ed643800",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M11",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/sg5m1q3j/m11-abd-resources-1-1-26a.pdf",
+          "quote": "Categorically Needy Medically Needy $2,000 $3,000",
+          "quote_sha256": "638c1c0b01209aec56803903277163b73d44b0673eabec38ca9cf5a22adad266",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M08",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/bzbpogf5/m08-1-1-26.pdf",
+          "quote": "Exclude the COLA in the individual’s SSA Title II benefit until the first day of the second month following the publication month of the new FPL.",
+          "quote_sha256": "d604ffd69026af5c0b3f7bfd716a6f037fa401448e6ed0075417d2d336c65808",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The medically needy level depends on where the person lives. This record stores Group I, the lowest. Group II is $485.58 for one person and $597.87 for two. Group III is $631.26 and $761.03. These run from July 1, 2026. MACPAC's 47 percent matches Group III; KFF's $473 and $583 are Group II before July 2026. The agency's chart prints $1,490 for an SSI couple; the SSI rate is $1,491, and that is stored."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 80,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42194,
+        "medically_needy_income_couple_cents": 53573,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "The January Social Security cost of living increase, in the 80 percent group, until the second month after the new poverty guideline is published."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Virginia",
+          "quote": "|Virginia |209(b) |X |",
+          "quote_sha256": "e7952f0713c623b9f6f390710c64413f5b11a930d31917b7d21c6c905328a280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "Virginia has chosen to impose real property eligibility requirements that are more restrictive than the federal SSI real property eligibility requirements.",
+          "quote_sha256": "e286a484c11e97b6ce08c3b7ad271321979315db7da6f19b1a2ad70bfc2f7f0b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "The 2000 Appropriations Act mandated that effective July 1, 2001, the State Plan for Medical Assistance be amended to add the covered group of aged, blind and disabled individuals with income less than or equal to 80% FPL.",
+          "quote_sha256": "8afcd3b192d07dc7eca44017d114a95aa6db1cde10c964a8f055c2431b10b7ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M03",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/4xfhxvvq/chapter-m03-covered-groups-requirements-10-1-26.pdf",
+          "quote": "The resource limit is $2,000 for an individual and $3,000 for a couple.",
+          "quote_sha256": "dce1e147b81d63add9cacac72c8a122a4cfd01d059e407c93beba429d960a8aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Individual 1,029.00",
+          "quote_sha256": "f0456a16cf8d53ecf521660078056417a8662c875691e6b4e9d39a4ea521a19b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,544.00",
+          "quote_sha256": "465617b1c9f31d4e353fda50c90e94a7f67909d6cd882e42ce56aba73bce1638",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "States must update their standards in accordance with this information for the changes that become effective on January 1, 2027.",
+          "quote_sha256": "282aa0097e514e25888b2ba6031cb6573ef81ecb2c616a6d575340bfabb37e79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M00, income charts, July 1, 2026",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "Medically needy, Group I",
+          "quote": "1 _$2,460.34 $410.05 $2,531.64 $421.94_ 2 _$3,132.06 $522.01 $3,214.38 $535.73_",
+          "quote_sha256": "3c951f627145f272fca76836f2360f44c3d1c5603b7862401f188ee5ed643800",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M11",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/sg5m1q3j/m11-abd-resources-1-1-26a.pdf",
+          "quote": "Categorically Needy Medically Needy $2,000 $3,000",
+          "quote_sha256": "638c1c0b01209aec56803903277163b73d44b0673eabec38ca9cf5a22adad266",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M08",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/bzbpogf5/m08-1-1-26.pdf",
+          "quote": "Exclude the COLA in the individual’s SSA Title II benefit until the first day of the second month following the publication month of the new FPL.",
+          "quote_sha256": "d604ffd69026af5c0b3f7bfd716a6f037fa401448e6ed0075417d2d336c65808",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The 2027 amounts are the SSI rates CMS told each agency to use from January 1, 2027. The medically needy level is Group I, the lowest, and stays at the July 2026 amount until the agency changes it in July 2027. Group II is $485.58 for one person and $597.87 for two. Group III is $631.26 and $761.03."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 80,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42194,
+        "medically_needy_income_couple_cents": 53573,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "The January Social Security cost of living increase, in the 80 percent group, until the second month after the new poverty guideline is published."
+      }
+    },
+    {
+      "name": "Virginia on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 80,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 42194,
+        "medically_needy_income_couple_cents": 53573,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "The January Social Security cost of living increase, in the 80 percent group, until the second month after the new poverty guideline is published."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/medicaid/medicaid-aged-blind-disabled-standards-va.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

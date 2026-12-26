@@ -1,0 +1,153 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.tax-owed",
+  "title": "Self-employment tax owed for the year",
+  "statement": "The Social Security part plus the Medicare part. This is line 12 of Schedule SE for one person; each spouse is figured alone.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    },
+    {
+      "fact": "church_employee_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "social_security_wages",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "federal.self-employment-tax.social-security-part"
+            },
+            {
+              "ref": "federal.self-employment-tax.medicare-part"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1401(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "a tax equal to 12.4 percent of the amount of the self-employment income for such taxable year.",
+          "quote_sha256": "a976c1f1ce268e4b685868e94e0fd791e8cc3bbcf05a6ffaf6339753000526fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1401(b)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "a tax equal to 2.9 percent of the amount of the self-employment income for such taxable year.",
+          "quote_sha256": "fe27cab249386d666013e25e2f6aff9d8bcbce5311389ece78bf5e1350f5b32e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1402(b)(2)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "the net earnings from self-employment, if such net earnings for the taxable year are less than $400.",
+          "quote_sha256": "246ebda95f3eb9cc4a992fc100bb5f2c433781b6785f969c33e20e4920ced6ed",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment tax owed for the year",
+      "notes": "Use a day in the calendar year in which the tax year begins. Not covered: the farm and nonfarm optional methods, approved religious exemptions, and agreements with other countries. The extra 0.9 percent Medicare tax is not in this figure; it has its own rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026: $10,000 net profit",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 141296
+    },
+    {
+      "name": "2025: $433.12 net profit: nothing owed",
+      "on": "2025-06-30",
+      "facts": {
+        "self_employment_net_profit": 43312,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "2025: $433.13 net profit: tax begins",
+      "on": "2025-06-30",
+      "facts": {
+        "self_employment_net_profit": 43313,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 6120
+    },
+    {
+      "name": "2026: $108.28 of church pay alone",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 0,
+        "church_employee_income": 10828,
+        "social_security_wages": 0
+      },
+      "expect": 1530
+    },
+    {
+      "name": "2026: $200,000 net profit",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 20000000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 2823430
+    },
+    {
+      "name": "2026: a loss",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": -200000,
+        "church_employee_income": 0,
+        "social_security_wages": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-tax-owed.json"
+    }
+  ]
+}

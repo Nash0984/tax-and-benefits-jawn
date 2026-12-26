@@ -46,20 +46,75 @@
       "value": "4% of first $9,690 of earned income, maximum $388 (House Research, indexed)",
       "legal_basis": [
         {
+          "citation": "Minnesota Department of Revenue, 2026 Schedule M1CWFC",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Working Family Credit is four percent of your first $9,690 of earned income plus an additional amount for up to three qualifying older children. ... For 2026, the maximum working family credit is: • $388 with zero qualifying older children",
+          "quote_sha256": "03518efe7c6aeb86822e2937f6c1d0cf9a3001d2650e8a53c967069b0ac9fb1f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Minn. Stat. 290.0671",
           "role": "sets"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The state's 2026 schedule and House Research both give 4 percent of the first $9,690 and a $388 maximum."
       },
       "title": "Minnesota Working Family Credit: amount or percent",
-      "notes": "Maximum amounts from the Department of Revenue schedule M1CWFC (TY2025) and House Research (May 2026). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revisor.mn.gov/statutes/cite/290.0671)."
+      "notes": "Maximum amounts from the Department of Revenue schedule M1CWFC (TY2025) and House Research (May 2026). Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.revisor.mn.gov/statutes/cite/290.0671). Tax year 2026. A filer with older children gets more, up to $3,158 with three or more."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "4% of first $10,010 of earned income, maximum $400",
+      "legal_basis": [
+        {
+          "citation": "Minnesota Department of Revenue, Tax Year 2027 Inflation-Adjusted Amounts in Minnesota Statutes, section 290.0671, subd. 1",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "quote": "Earned Income for Maximum Credit 2023 $10,010",
+          "quote_sha256": "0fad3a102faa95637204d8674917c9e6ee141a3f61da3967eaf347cfb4731983",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0671, subd. 1(b)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0671",
+          "quote": "A taxpayer's working family credit equals four percent of the first $8,750 of earned income.",
+          "quote_sha256": "4f19cc9c305c608d67e33d6bdeeb1a47e495d22e230697764dd7a6f86d8908ca",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Department of Revenue published the 2027 amount in December 2026."
+      },
+      "title": "Minnesota Working Family Credit: amount or percent",
+      "notes": "Tax year 2027. The law sets 4 percent of the first $8,750 in 2023 dollars, and the agency table gives $10,010 for 2027. 4 percent of $10,010 is $400.40. A filer with older children gets $1,060, $2,400 or $2,860 more for one, two, or three or more."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "4% of first $10,010 of earned income, maximum $400"
     }
   ],
   "origin": [

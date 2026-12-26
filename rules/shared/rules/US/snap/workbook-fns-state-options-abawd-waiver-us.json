@@ -16,30 +16,76 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-11-22",
+        "to": "2025-07-03"
       },
       "status": "active",
       "value": "States may request FNS to waive the 3-month time limit for Able-Bodied Adults Without Dependents (ABAWDs) in areas with high unemployment or insufficient jobs.",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail, row 15, column value_description (no citation in the source row)",
+          "citation": "7 U.S.C. 2015(o), notes on Pub. L. 104-193 sec. 824(a) and (b) (Aug. 22, 1996)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(f)(1)",
-          "quote": "On the request of a State agency, FNS may waive the time limit for a group of individuals in the State if we determine that the area in which the individuals reside: (i) Has an unemployment rate of over 10 percent; or (ii) Does not have a sufficient number of jobs to provide employment for the individuals.",
-          "quote_sha256": "4443dafe5c4c3a015527bdf3cf2e1f854a86cbb2dbe581561173b00c124b7943"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "Subsec. (o). Pub. L. 104–193, §824(a), added subsec. (o). ... does not include, with respect to a State, any period before the earlier of— ... the date that is 3 months after the date of enactment of this Act [Aug. 22, 1996].",
+          "quote_sha256": "1052fc167548965c44285e9a13764baa4585f5721bfb38b7bede5ab8a206dd03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2015(o)(4)(A), and note on Pub. L. 119-21 sec. 10102(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "(i) has an unemployment rate of over 10 percent; or ... (ii) is in a noncontiguous State and has an unemployment rate that is at or above 1.5 times the national unemployment rate. ... Pub. L. 119–21, §10102(b)(1), added cl. (ii) and struck out former cl. (ii) which read as follows: \"does not have a sufficient number of jobs to provide employment for the individuals.\"",
+          "quote_sha256": "b6724ea9979ed800568cb0eb07aa98ebfeaad445864fa4012d36e35effef87d8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored text still lists too few jobs as a reason for a waiver. The 2025 law removed that reason on July 4, 2025 and left an unemployment rate over 10 percent, plus a separate test for Alaska and Hawaii."
       },
       "title": "ABAWD Time Limit Waiver",
-      "notes": "option_name: ABAWD Time Limit Waiver. eligibility_impact: Maintains SNAP eligibility for ABAWDs without work activity in waived areas. benefit_impact: Standard allotment; no impact. Workbook source file: seedFnsStateOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedFnsStateOptions.ts. The law was signed August 22, 1996 and the three year count began no later than November 22, 1996."
+    },
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "value": "An agency may ask USDA to waive the 3-month time limit in an area with an unemployment rate over 10 percent. Alaska and Hawaii may also ask for an area whose rate is at least 1.5 times the national rate. Too few jobs is no longer a reason.",
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(o)(4)(A), and note on Pub. L. 119-21 sec. 10102(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "(i) has an unemployment rate of over 10 percent; or ... (ii) is in a noncontiguous State and has an unemployment rate that is at or above 1.5 times the national unemployment rate. ... Pub. L. 119–21, §10102(b)(1), added cl. (ii) and struck out former cl. (ii) which read as follows: \"does not have a sufficient number of jobs to provide employment for the individuals.\"",
+          "quote_sha256": "b6724ea9979ed800568cb0eb07aa98ebfeaad445864fa4012d36e35effef87d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, OBBB ABAWD Exceptions Implementation Memorandum, revised",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+          "quote": "These changes were effective upon enactment, July 4, 2025.",
+          "quote_sha256": "93ca43a753def6afb07fa843b5ff38d0cfd967fc9a1323d4d9feaae8e421d90e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored text still lists too few jobs as a reason for a waiver. The 2025 law removed that reason on July 4, 2025 and left an unemployment rate over 10 percent, plus a separate test for Alaska and Hawaii."
+      },
+      "title": "ABAWD Time Limit Waiver",
+      "notes": "Workbook source file: seedFnsStateOptions.ts. Guam and the U.S. Virgin Islands do not count as noncontiguous for the second test."
     }
   ],
   "origin": [

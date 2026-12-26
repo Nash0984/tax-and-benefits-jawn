@@ -68,6 +68,43 @@
       },
       "title": "Empire State Child Credit: amount or percent",
       "notes": "Statute subsection not confirmed. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "$1,000 per child under 4; $500 per child 4-16",
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Taxation and Finance, Empire State child credit (N.Y. Tax Law 606(c-1)) (list joined)",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm",
+          "quote": "The credit for tax years 2026 and 2027 is: $1,000 per qualifying child under four years old; plus $500 per qualifying child at least age four but less than 17 years old.",
+          "quote_sha256": "e65427c81eaddbbf666c428d2a611e40b30267da651254c6f10562b4753b342d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The agency gives the same amounts for tax years 2026 and 2027."
+      },
+      "title": "Empire State Child Credit: amount or percent",
+      "notes": "The credit falls by $16.50 for every $1,000 of federal adjusted gross income over $110,000 (joint), $75,000 (single, head of household) or $55,000 (married filing separate)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$1,000 per child under 4; $500 per child 4-16"
     }
   ],
   "origin": [

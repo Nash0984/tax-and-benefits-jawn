@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.standard_utility_allowance.oh"
   ],
-  "title": "Ohio SNAP suaCents",
-  "statement": "Ohio SNAP suaCents",
+  "title": "Ohio SNAP limited utility allowance, monthly",
+  "statement": "Ohio SNAP limited utility allowance, monthly",
   "program": "snap",
   "jurisdiction": "OH",
   "kind": "parameter",
@@ -19,34 +19,47 @@
         "to": "2026-09-30"
       },
       "status": "active",
-      "value": 76600,
+      "value": 47900,
       "legal_basis": [
         {
-          "citation": "OAC 5101:4; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
-        },
-        {
-          "citation": "Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 105, October 1, 2025, Mass Change",
+          "citation": "Ohio JFS, Food Assistance Change Transmittal No. 105, October 1, 2025, Mass Change",
           "role": "sets",
           "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2025/FACT_105_-_October_1_2025_Mass_Change.pdf",
-          "locator": "Standard Utility Allowance",
-          "quote": "Standard Utility Allowance $766 Limited Utility Allowance $479 Single Standard Utility Allowance $108 Single Telephone Allowance $46",
-          "quote_sha256": "6912e4ca8aa464839be27a5c21ef5a0fe2899a408655e8f2640213d4af86a604",
-          "retrieved_at": "2026-12-19"
+          "locator": "utility allowances",
+          "quote": "**Limited Utility Allowance**\n$479",
+          "quote_sha256": "ea56d49f26b1bcc198c5b0fd87482d745f5a04d4c00b4caf9a1eeda540858911",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio JFS, Food Assistance Change Transmittal No. 105, October 1, 2025, Mass Change",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2025/FACT_105_-_October_1_2025_Mass_Change.pdf",
+          "locator": "New policy",
+          "quote": "The following amounts are increasing effective October 1, 2025:",
+          "quote_sha256": "53422376c596cc856759c316fb55e8abc82b4fa45a23daf5e25e9bc3c1978a40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
+          "locator": "Ohio",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Ohio | 766 | 479 | 108 | 108 | 108 | 108 | 108 | 46 | 0",
+          "quote_sha256": "a44fc6d58bdf3a52e115a378bd20e235b4531bc9fee6b53da7318ea23908b5a2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quote read in the transmittal PDF linked (pdftotext)",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, for Graham O'Neill",
-        "at": "2026-12-19",
-        "reason": "The value was 47 dollars and conflicted with the Ohio transmittal; corrected to 766 dollars. The version now ends September 30, 2026, when Transmittal No. 112 applies."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "In California, New York, Pennsylvania and Texas this same id holds the limited allowance, and a separate id holds the heating amount. Ohio held the heating amount, $766 and $793. The limited allowance is $479 and $496. The heating amount stays in workbook.snap-tanf-config.standard-utility-allowance.oh and snap.state.hcsua.oh."
       },
-      "title": "Ohio SNAP suaCents",
-      "notes": "This rule's title names the standard utility allowance. Ohio Food Assistance Change Transmittal No. 105 gives $766 a month effective October 1, 2025, so the value changed from 4700 to 76600 cents (it had been left as loaded while Graham decided). The Ohio Department of Job and Family Services prints each figure under its name; the quote joins those lines. Imported from the JAWN workbook (seedStateSnapOptions.ts); the source row gives no start date, so version 1 starts October 1, 2025, the FY2026 start date the workbook uses for its dated rows."
+      "title": "Ohio SNAP limited utility allowance, monthly",
+      "notes": "The limited allowance is for households that pay for two or more utilities but not heating or cooling."
     },
     {
       "effective": {
@@ -54,29 +67,38 @@
         "to": "2027-09-30"
       },
       "status": "active",
-      "value": 79300,
+      "value": 49600,
       "legal_basis": [
         {
-          "citation": "Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change (August 31, 2026)",
+          "citation": "Ohio JFS, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change",
           "role": "sets",
           "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf",
-          "locator": "Standard Utility Allowance",
-          "quote": "Standard Utility Allowance $793 Limited Utility Allowance $496 Single Standard Utility Allowance $112 Single Telephone Allowance $48",
-          "quote_sha256": "277fcade2e3731e22765c7f766e21fd32fe6f0dc1a9a40fc2a98c3ecb4b89176",
-          "retrieved_at": "2026-12-19"
+          "locator": "utility allowances",
+          "quote": "**Limited Utility Allowance**\n$496",
+          "quote_sha256": "a1bcc52bf068c211959688954fa72213bf3f8de5f38c56ed435b3eb04952cd0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio JFS, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf",
+          "locator": "New policy",
+          "quote": "The following amounts are increasing effective October 1, 2026:",
+          "quote_sha256": "766d26540a27a3f8e954211bce84873771e5b54fd179cb170dbe3aa1465e6e77",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quote read in the transmittal PDF linked (pdftotext)",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, for Graham O'Neill",
-        "at": "2026-12-19",
-        "reason": "Adds Ohio's figure for federal fiscal year 2027 from its October 1, 2026 transmittal, as rules snap.state.*.oh already hold it."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "In California, New York, Pennsylvania and Texas this same id holds the limited allowance, and a separate id holds the heating amount. Ohio held the heating amount, $766 and $793. The limited allowance is $479 and $496. The heating amount stays in workbook.snap-tanf-config.standard-utility-allowance.oh and snap.state.hcsua.oh."
       },
-      "title": "Ohio SNAP suaCents",
-      "notes": "Ohio Food Assistance Change Transmittal No. 112 gives $793 a month for the standard utility allowance effective October 1, 2026. The end date is the end of the federal fiscal year, when the next transmittal applies. Rules snap.state.hcsua.oh, snap.state.sua.oh and snap.state.phone-allowance.oh hold the same figures."
+      "title": "Ohio SNAP limited utility allowance, monthly",
+      "notes": "The limited allowance is for households that pay for two or more utilities but not heating or cooling."
     }
   ],
   "origin": [

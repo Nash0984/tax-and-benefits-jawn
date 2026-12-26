@@ -1,0 +1,492 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.va",
+  "title": "Virginia TANF standard of assistance",
+  "statement": "The monthly standard of assistance that net income must be under, in cents: $482 for three people in most localities (Group II), $587 in Group III localities.",
+  "program": "tanf",
+  "agency": "Virginia Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "virginia_tanf_group_iii_locality",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "virginia_tanf_group_iii_locality"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                36600,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    48900,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        58700,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            68100,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                81100,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    88700,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        97900,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            107900,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                116400,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    125400,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        125400,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            9500,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "ref": "workbook.tanf-need-standard.1.monthly.va"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "ref": "workbook.tanf-need-standard.2.monthly.va"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        {
+                          "ref": "workbook.tanf-need-standard.3.monthly.va"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            {
+                              "ref": "workbook.tanf-need-standard.4.monthly.va"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                {
+                                  "ref": "workbook.tanf-need-standard.5.monthly.va"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    {
+                                      "ref": "workbook.tanf-need-standard.6.monthly.va"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        {
+                                          "ref": "workbook.tanf-need-standard.7.monthly.va"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            {
+                                              "ref": "workbook.tanf-need-standard.8.monthly.va"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                103500,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    112700,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        112700,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            9500,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 2, Standards of Assistance, Group III (7/22)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "Group III",
+          "quote": "1 **$366**\n2 **489**\n3 **587**\n4 **681**\n5 **811**\n6 **887**\n7 **979**\n8 **1079**\n9 **1164**\n10 **1254**\nEach person above 10 **$95**",
+          "quote_sha256": "b3f4373da824d74edb93bd9842cd0e4a90276b458e66dfc39fa1553f7d92c88d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 2, Standards of Assistance, Group II (7/22)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "Group II",
+          "quote": "1 **$262**\n2 **385**\n3 **482**\n4 **577**\n5 **681**\n6 **761**\n7 **851**\n8 **951**\n9 **1035**\n10 **1127**\nEach person above 10 **$95**",
+          "quote_sha256": "20b785a9b22c7fc187504a31e94e272406cdaf636d42a524a831802ec7cd141e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia 2022 Special Session I budget, HB 30, Item 341",
+          "role": "sets",
+          "url": "https://budget.lis.virginia.gov/item/2022/2/HB30/Chapter/1/341/",
+          "locator": "Item 341",
+          "quote": "shall increase the Temporary Assistance for Needy Families (TANF) cash benefits and income eligibility threshold by five percent effective July 1, 2022.",
+          "quote_sha256": "c1ad3cf00af42f5fdc4eb3abad8d0357eb1971707260ebdaacff9b5d4614a544",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 1, Grouping of Localities",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "last name in each row is a Group III county",
+          "quote": "Accomack Lancaster Bristol **Albemarle**\nAlleghany Lee Buena Vista Arlington\nAmelia Loudoun Chesapeake Augusta\nAmherst Louisa Clifton Forge Caroline\nAppomattox Lunenburg Covington **Fairfax**\nBath Madison Danville Fauquier\nBedford Mathews Emporia James City\nBland Mecklenburg Franklin King George\nBotetourt Middlesex Galax Montgomery\nBrunswick Nelson Harrisonburg Prince William\nBuchanan New Kent Hopewell Spotsylvania\nBuckingham Northampton Lexington Stafford\nCampbell Northumberland Lynchburg York",
+          "quote_sha256": "96f664be0d6a304838e479f50294287e01d5f23b303b73c346f53b2c302ca884",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 1, Grouping of Localities",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "last name in each row is a Group III city",
+          "quote": "Clarke Pittsylvania Portsmouth Charlottesville\nCraig Powhatan Radford Colonial Heights\nCulpeper Prince Edward Richmond **Fairfax**\nCumberland Prince George Roanoke Falls Church\nDickenson Pulaski Salem Fredericksburg\nDinwiddie Rappahannock Suffolk Hampton\nEssex Richmond County Virginia Beach Manassas\nFloyd Roanoke Williamsburg Manassas Park\nFluvanna Rockingham Winchester Newport News\nFranklin Rockbridge Poquoson\nFrederick Russell Staunton\nGiles Scott Waynesboro",
+          "quote_sha256": "dbc1b8d7c458b46acb2b8af544b63e9abb6771a661acf390106636297b3d57c9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "Reads the Group II figures already held for 1 to 8 people (workbook.tanf-need-standard) and adds the rest. The payment itself is capped at $723 in Group II and $861 in Group III. virginia_tanf_group_iii_locality is true in the counties of Albemarle, Arlington, Augusta, Caroline, Fairfax, Fauquier, James City, King George, Montgomery, Prince William, Spotsylvania, Stafford and York and the cities of Alexandria, Charlottesville, Colonial Heights, Fairfax, Falls Church, Fredericksburg, Hampton, Manassas, Manassas Park, Newport News, Poquoson, Staunton and Waynesboro."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in a Group II locality: $482",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "virginia_tanf_group_iii_locality": false
+      },
+      "expect": 48200
+    },
+    {
+      "name": "Three people in a Group III locality: $587",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "virginia_tanf_group_iii_locality": true
+      },
+      "expect": 58700
+    },
+    {
+      "name": "Nine people in Group II: $1,035",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 9,
+        "virginia_tanf_group_iii_locality": false
+      },
+      "expect": 103500
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/tanf/tanf-payment-standard-va.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

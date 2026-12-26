@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-10-01"
       },
       "status": "active",
       "logic": {
@@ -75,8 +75,26 @@
       },
       "legal_basis": [
         {
-          "citation": "IRS Publication 5325 (Rev. 12-2025), Quality Reviewers",
+          "citation": "IRS, Fact Sheet for SPEC Partners: Volunteer Training for 2016 Filing Season, September 2015",
           "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-utl/FactSheet2016PartnerTraining.pdf",
+          "locator": "Tax Law Training",
+          "quote": "All volunteers answering tax law questions, teaching tax law, preparing or correcting tax returns, and/or conducting quality reviews of completed tax returns must be IRS certified in tax law. ... Quality reviewers must certify to Basic, or higher, depending on the complexity of returns prepared at the site.",
+          "quote_sha256": "f5c1ea2a559189c09acd9745bb06c3a2c13df2d229503543f94c667d31ca0f1d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5166, VITA/TCE Volunteer Quality Site Requirements",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5166.pdf",
+          "locator": "Certification",
+          "quote": "IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level. For example, if the site is preparing tax returns above the Basic certification level, the volunteer preparer must certify to the level needed to prepare these returns.",
+          "quote_sha256": "22a19adc1279050d989be38b5e25359b0fca3689a8897b993d10b93282fc3f59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5325 (Rev. 12-2025), Quality Reviewers",
+          "role": "explains",
           "url": "https://www.irs.gov/pub/irs-access/p5325_accessible.pdf",
           "locator": "Quality Reviewers",
           "quote": "Quality reviewers must certify at the Basic level or higher, depending on the complexity of the tax returns prepared at the site.",
@@ -85,7 +103,7 @@
         },
         {
           "citation": "IRS Publication 4961 (Rev. 10-2025)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf",
           "locator": "VITA/TCE Tax Law Training",
           "quote": "If the site is preparing tax returns above the Basic certification level, the quality reviewers must certify to the level needed to quality review these returns.",
@@ -100,10 +118,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "A quality reviewer does not always need the Advanced level. The IRS asks for Basic or higher, and the level must match the returns being reviewed."
+        "reason": "The same rule was settled in the first list (tax-vita-001). Only the start date changes."
       },
       "title": "VITA quality reviewers must be certified at Basic or higher and at the level of the returns they review",
-      "notes": "Level 1 is Basic and level 2 is Advanced. Workbook source file: seedVitaCertZ3Rules.ts."
+      "notes": "Level 1 is Basic and level 2 is Advanced. Workbook source file: seedVitaCertZ3Rules.ts. In effect by October 1, 2015; the true start is not shown and may be earlier. The numbers for the levels are this app's own way of ranking them."
     }
   ],
   "tests": [

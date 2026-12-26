@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-22"
       },
       "status": "active",
       "logic": {
@@ -73,6 +73,22 @@
       },
       "legal_basis": [
         {
+          "citation": "7 U.S.C. 2020(e)(9) and note on Pub. L. 104-193 sec. 838 (Aug. 22, 1996)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title7/html/USCODE-2023-title7-chap51-sec2020.htm",
+          "quote": "provide benefits no later than 7 days after the date of application to any household which— ... Pub. L. 104–193, §838, in subpar. (A), substituted \"7 days\" for \"five days\"",
+          "quote_sha256": "9ac3fd890200315a4576899dc91d7ced354b2f16f8a1ec92d003b2cb7fdd0c8b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.2(i)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2",
+          "quote": "Households with less than $150 in monthly gross income",
+          "quote_sha256": "82a0e7fbfce894ba85c39bff5521b615a0a9cc10e610e8a72ab524c55ae4fecb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.2(i)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)",
@@ -88,10 +104,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
+        "reason": "The income and cash limits ($150 and $100) are older, but the title promises issuance within 7 days, which began with the 1996 law."
       },
       "title": "Households with gross monthly income less than $150 and liquid resources not exceeding $100 shall be entitled to expedited service with benefits issued within 7 calendar days of application",
-      "notes": "Workbook source file: baseRules.ts."
+      "notes": "Workbook source file: baseRules.ts. The same households had a five day limit before August 22, 1996."
     }
   ],
   "tests": [
@@ -104,6 +120,16 @@
         "snap_expedited_eligible": false
       },
       "expect": false
+    },
+    {
+      "name": "$150 income and $50 in cash: expedited service is not required",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 15000,
+        "liquid_resources": 5000,
+        "snap_expedited_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

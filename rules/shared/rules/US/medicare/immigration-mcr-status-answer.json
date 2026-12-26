@@ -2,8 +2,8 @@
   "format": "rule-record/1",
   "id": "immigration.mcr.status-answer",
   "title": "Medicare: answer by immigration status",
-  "description": "Looks up the answer for one immigration status in Medicare. Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.",
-  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "description": "Looks up the answer for one immigration status in Medicare. Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders without enough work credits need five years of continuous residence in the United States first, and that includes those who came as refugees, special immigrants or Amerasians. Green card holders with enough work credits have no wait. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.",
+  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders without enough work credits need five years of continuous residence in the United States first, and that includes those who came as refugees, special immigrants or Amerasians. Green card holders with enough work credits have no wait. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
   "program": "medicare",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -38,7 +38,7 @@
                 "lpr"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -47,6 +47,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -61,7 +88,7 @@
                 "lprh"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -70,6 +97,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -337,7 +391,7 @@
                 "siv"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -346,6 +400,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -383,7 +464,7 @@
                 "am"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -392,6 +473,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -679,6 +787,24 @@
           "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
           "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395o(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+          "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+          "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+        },
+        {
+          "citation": "42 U.S.C. 426(a)",
+          "role": "excepts",
+          "url": "https://www.law.cornell.edu/uscode/text/42/426",
+          "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+          "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
         }
       ],
       "evidence": {
@@ -694,7 +820,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date."
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date. Corrected 2026-12-25 after a check against the sources: lpr, lprh, siv and am Y to W. All four codes hold a green card. 42 U.S.C. 1395o(a)(2)(B) and 42 CFR 406.20(b)(2)(ii) ask for five years of continuous residence from a green card holder who has no Part A through work credits, and the CMS final rule keeps that from 2027-01-01. A green card holder with enough work credits (42 U.S.C. 426(a)) has no wait, the same kind of exception the SNAP answer W carries for lpr. The five years count residence, which can start before the green card, and refugees, special immigrants and Amerasians have no exemption from it in these sections."
     },
     {
       "effective": {
@@ -715,7 +841,7 @@
                 "lpr"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -724,6 +850,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -738,7 +891,7 @@
                 "lprh"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -747,6 +900,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -1014,7 +1194,7 @@
                 "siv"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -1023,6 +1203,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -1060,7 +1267,7 @@
                 "am"
               ]
             },
-            "then": "Y",
+            "then": "W",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1395mmm(a), (b)",
@@ -1069,6 +1276,33 @@
                 "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
                 "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "42 U.S.C. 1395o(a)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+                "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+                "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+              },
+              {
+                "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+                "role": "sets",
+                "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+                "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+                "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+                "retrieved_at": "2026-12-19",
+                "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+              },
+              {
+                "citation": "42 U.S.C. 426(a)",
+                "role": "excepts",
+                "url": "https://www.law.cornell.edu/uscode/text/42/426",
+                "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+                "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
               }
             ]
           },
@@ -1356,6 +1590,24 @@
           "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
           "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "42 U.S.C. 1395o(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+          "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+          "quote_sha256": "cea8a191e9f79707b43893effe85314669006310bcc1d1c087b7c49c2258f648",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+        },
+        {
+          "citation": "42 U.S.C. 426(a)",
+          "role": "excepts",
+          "url": "https://www.law.cornell.edu/uscode/text/42/426",
+          "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+          "quote_sha256": "99ec1ee9a3b33c6f0b427c5ae1a5358c46b6f92ab46221d923f82e383ac090ad",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
         }
       ],
       "evidence": {
@@ -1371,17 +1623,17 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date. From 2027-01-01 the answer is che = Y, cofa = Y (Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.)"
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) name both groups, 91 FR 70992 says \"These regulations are effective on January 1, 2027.\", and the 18 month delay in section 1899C(b)(1) (2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups until 2027-01-04; no quoted source ties these two groups to that date. Corrected 2026-12-25 after a check against the sources: lpr, lprh, siv and am Y to W. All four codes hold a green card. 42 U.S.C. 1395o(a)(2)(B) and 42 CFR 406.20(b)(2)(ii) ask for five years of continuous residence from a green card holder who has no Part A through work credits, and the CMS final rule keeps that from 2027-01-01. A green card holder with enough work credits (42 U.S.C. 426(a)) has no wait, the same kind of exception the SNAP answer W carries for lpr. The five years count residence, which can start before the green card, and refugees, special immigrants and Amerasians have no exemption from it in these sections. From 2027-01-01 the answer is che = Y, cofa = Y (Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders without enough work credits need five years of continuous residence in the United States first, and that includes those who came as refugees, special immigrants or Amerasians. Green card holders with enough work credits have no wait. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the statute's 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.)"
     }
   ],
   "tests": [
     {
-      "name": "Green card holder (family, job or lottery): Yes",
+      "name": "Green card holder (family, job or lottery): Yes, after the five-year wait",
       "on": "2026-12-19",
       "facts": {
         "immigration_status": "lpr"
       },
-      "expect": "Y"
+      "expect": "W"
     },
     {
       "name": "Lawful temporary resident (1986 legalization): No",

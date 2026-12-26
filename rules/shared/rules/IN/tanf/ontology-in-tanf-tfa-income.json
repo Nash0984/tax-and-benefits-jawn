@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -60,24 +60,34 @@
       },
       "legal_basis": [
         {
-          "citation": "405 IAC 2-1-1; 42 USC 602",
+          "citation": "Indiana FSSA Division of Family Resources, About TANF",
           "role": "sets",
           "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf",
           "quote": "The gross income limit is 35% of the federal poverty level. Available income is compared to the net income standard, which is based on family size.",
-          "quote_sha256": "a0086774f77d06ab6704266080f15bc8b7da7574609e06bfd4582ab73746e4a7"
+          "quote_sha256": "a0086774f77d06ab6704266080f15bc8b7da7574609e06bfd4582ab73746e4a7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Indiana Gross Income 185% of Need Standard\nNet Income 100% of Net Income Standard",
+          "quote_sha256": "00c8140b06674ba2ea55e09e19e6ce62d281f4c199f1cf771d6218e52374185e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule only says that a gross income limit applies, with the amount held as a fact. HHS shows a gross income test in Indiana in July 2000. The amount has changed since: it was 185 percent of a need standard then and is 35 percent of the poverty level now."
       },
       "title": "Indiana TANF Assistance (TFA) has specific income guidelines",
-      "notes": "Indiana TANF Assistance (TFA) has specific income guidelines Decides: tanf_in_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Indiana TANF Assistance (TFA) has specific income guidelines Decides: tanf_in_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

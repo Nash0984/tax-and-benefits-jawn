@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.ne",
+  "title": "Nebraska SNAP asset test: which vehicles count",
+  "statement": "Nebraska counts no vehicle for a household in its Expanded Resource Program, its name for broad-based categorical eligibility. Outside that program, the first $12,000 of the most valuable vehicle and the first $4,650 of each other vehicle are left out, and vehicles beyond one for each adult count by equity if that is more. The amounts for those households are under householdsOutsideTheExpandedResourceProgram. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Nebraska Department of Health and Human Services",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-28"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": true,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "householdsOutsideTheExpandedResourceProgram": {
+          "allVehiclesExcluded": false,
+          "transportationVehiclesExcluded": false,
+          "vehiclesExcludedPerHousehold": 0,
+          "vehiclesExcludedPerAdult": 0,
+          "firstVehicleValueExemptCents": 1200000,
+          "otherVehicleValueExemptCents": 465000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "475 NAC 3-002.01(A)(ii)",
+          "role": "sets",
+          "url": "https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/475%20NAC%203%20(07-28-2026).pdf",
+          "locator": "002.01(A)(ii)",
+          "quote": "All non-liquid resources are excluded for Expanded Resource Program households.",
+          "quote_sha256": "d45038ef160fbb596850f0678f88e526d2a3d3bbc1d54b1759b06665d4fe135c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "475 NAC 3-002.01(E)(ii)(9)",
+          "role": "sets",
+          "url": "https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/475%20NAC%203%20(07-28-2026).pdf",
+          "locator": "002.01(E)(ii)(9)",
+          "quote": "If the vehicle has a fair market value of: (a) $12,000 or less, the total value of the vehicle is excluded; (b) More than $12,000, the amount over $12,000 is counted toward the household’s resource limit; or (c) The vehicle with the greatest fair market value is processed through the $12,000 rule. The $12,000 rule is limited to one vehicle per household.",
+          "quote_sha256": "7c2590bf12e4de62f0cc707e649a28dcfba396f0d7dd15f4d68d413d52feff88",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "475 NAC 3-002.01(E)(iii)(3)",
+          "role": "sets",
+          "url": "https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/475%20NAC%203%20(07-28-2026).pdf",
+          "locator": "002.01(E)(iii)(3)",
+          "quote": "LICENSED VEHICLES VALUED AT FAIR MARKET VALUE MINUS $4,650. The following vehicles are evaluated only for their fair market value minus $4,650: (a) One licensed vehicle per household member age 18 or older,",
+          "quote_sha256": "82d205a150065bb27b1013f6954036e5c756b093a6419efe7bba0719c86a4dfe",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Nebraska SNAP asset test: which vehicles count",
+      "notes": "In effect by July 28, 2026, the date of this chapter; the true start is not shown and may be earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No vehicle counts in the Expanded Resource Program",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": true,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "householdsOutsideTheExpandedResourceProgram": {
+          "allVehiclesExcluded": false,
+          "transportationVehiclesExcluded": false,
+          "vehiclesExcludedPerHousehold": 0,
+          "vehiclesExcludedPerAdult": 0,
+          "firstVehicleValueExemptCents": 1200000,
+          "otherVehicleValueExemptCents": 465000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/snap/snap-state-vehicle-exclusions-ne.json"
+    }
+  ]
+}

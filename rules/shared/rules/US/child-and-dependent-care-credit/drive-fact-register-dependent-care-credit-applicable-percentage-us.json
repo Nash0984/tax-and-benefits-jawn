@@ -69,6 +69,52 @@
       },
       "title": "Dependent care credit applicable percentage",
       "notes": "Credit stays nonrefundable. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "50% falling to 35% ($15,000 AGI), then to 20% ($75,000 AGI; $150,000 joint)",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 21(a)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21",
+          "locator": "21(a)(2)(A)",
+          "quote": "reduced (but not below 35 percent) by 1 percentage point for each $2,000 or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $15,000, and",
+          "quote_sha256": "155a0c68430fb39e7815dc332147c75590f653f12510a4267c7ba27fd712e5b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 21(a)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21",
+          "locator": "21(a)(2)(B)",
+          "quote": "further reduced (but not below 20 percent) by 1 percentage point for each $2,000 ($4,000 in the case of a joint return) or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $75,000 ($150,000 in the case of a joint return).",
+          "quote_sha256": "886daa572eef8a84fbc403d4ad210aecb814a85a0afe7878d9295acb846d9800",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "Dependent care credit applicable percentage",
+      "notes": "The credit stays nonrefundable. No end date because the law has none."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "50% falling to 35% ($15,000 AGI), then to 20% ($75,000 AGI; $150,000 joint)"
     }
   ],
   "origin": [

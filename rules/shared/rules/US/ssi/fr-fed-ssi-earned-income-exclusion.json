@@ -4,15 +4,15 @@
   "former_ids": [
     "fr_fed_ssi_earned_income_exclusion"
   ],
-  "title": "SSI Earned Income Half-Exclusion - Countable Income Derivation",
-  "statement": "SSI Earned Income Half-Exclusion - Countable Income Derivation",
+  "title": "SSI countable earned income: the first $65 and half of the rest are left out",
+  "statement": "Countable earned income is monthly earned income less $65, then divided by two, and never below zero.",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "test",
   "entity": "person",
   "unit": "bool",
-  "period": "none",
+  "period": "month",
   "inputs": [
     {
       "fact": "countable_earned_income",
@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1982-04-01"
       },
       "status": "active",
       "logic": {
@@ -40,7 +40,19 @@
               "op": "div",
               "args": [
                 {
-                  "fact": "earned_income"
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        6500
+                      ]
+                    }
+                  ]
                 },
                 2
               ]
@@ -50,24 +62,108 @@
       },
       "legal_basis": [
         {
-          "citation": "20 CFR 416.1112; 42 U.S.C. Sec. 1382a(b)(4)",
+          "citation": "20 CFR 416.1112(c)(5); 42 U.S.C. 1382a(b)(4)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-20/section-416.1112#p-416.1112(c)(7)",
+          "url": "https://www.law.cornell.edu/cfr/text/20/416.1112",
+          "locator": "Paragraph (c)(5)",
+          "quote": "(5) $65 of earned income in a month;",
+          "quote_sha256": "6566b44efaae5841fd75c8832408b083385b86b506f0966aaed4e5b0c59e76e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1112(c)(7); 42 U.S.C. 1382a(b)(4)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/cfr/text/20/416.1112",
+          "locator": "Paragraph (c)(7)",
           "quote": "(7) One-half of remaining earned income in a month;",
-          "quote_sha256": "ef7f9f0680f82b63cb7817cdfdf769f64614153f236f2cf16a21b814af340889"
+          "quote_sha256": "ef7f9f0680f82b63cb7817cdfdf769f64614153f236f2cf16a21b814af340889",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382a(b)(4)(C)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "quote": "the first $780 per year (or proportionately smaller amounts for shorter periods) of earned income not excluded by the preceding paragraphs of this subsection, plus one-half of the remainder thereof;",
+          "quote_sha256": "709d4aac2775cdeb3ddfdfad74a47060abaf29a08303cf448c7205c2be4ddfa7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 97-35, section 2341(c), note under 42 U.S.C. 1382a",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "locator": "Effective Date of 1981 Amendment",
+          "quote": "Amendment by Pub. L. 97–35 effective with respect to months after first calendar quarter which ends more than five months after August 1981",
+          "quote_sha256": "35ab9e1f3608932c09ae5c08b1e1adf3f2d917736aa75a0a1558a0a41dae8f8d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule took half of all earnings and left out the first $65, so it counted $32.50 too much for anyone earning $65 or more a month. The start date was borrowed from another table (October 1, 2025), so the rule gave no answer for earlier months. The law has used these monthly amounts since April 1982."
       },
-      "title": "SSI Earned Income Half-Exclusion - Countable Income Derivation",
-      "notes": "Supplemental Security Income: the earned income half-exclusion reduces countable earned income by one-half of earned income after the first $65 is subtracted. The simplified formal constraint encodes the dominant halving term as integer division: countableEarnedIncome = floor(earnedIncome / 2). This axiom composes with fr_fed_ssi_countable_income, which tests countableMonthlyIncome < federalBenefitRate. All values in integer cents (ADR-006). 20 CFR 416.1112 governs earned income exclusions; 42 U.S.C. Sec. 1382a(b)(4) is the statutory half-exclusion authority. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "SSI countable earned income: the first $65 and half of the rest are left out",
+      "notes": "Any part of the $20 general exclusion that unearned income did not use comes off earnings before the $65 (20 CFR 416.1112(c)(4)). Pass earned_income after taking that off. The student, work expense and self-support exclusions are not in this rule. Starts April 1, 1982, when SSI began to count income month by month. The yearly amounts in the law ($240 and $780) go back to January 1, 1974 and are $20 and $65 a month."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$65 earned: nothing counts",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 6500,
+        "countable_earned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "$67 earned: $1 counts",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 6700,
+        "countable_earned_income": 100
+      },
+      "expect": true
+    },
+    {
+      "name": "$100 earned: $17.50 counts",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 10000,
+        "countable_earned_income": 1750
+      },
+      "expect": true
+    },
+    {
+      "name": "$100 earned with half of it counted: wrong",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 10000,
+        "countable_earned_income": 5000
+      },
+      "expect": false
+    },
+    {
+      "name": "$40 earned: never below zero",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 4000,
+        "countable_earned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "January 2025, $565 earned: $250 counts",
+      "on": "2025-01-15",
+      "facts": {
+        "earned_income": 56500,
+        "countable_earned_income": 25000
+      },
+      "expect": true
     }
   ],
   "origin": [

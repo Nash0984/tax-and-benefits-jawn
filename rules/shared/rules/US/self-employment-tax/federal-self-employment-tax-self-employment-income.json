@@ -1,0 +1,98 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.self-employment-tax.self-employment-income",
+  "title": "Self-employment income for the Medicare part",
+  "statement": "Net earnings plus church employee net earnings, each after its own floor. This is line 6 of Schedule SE.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "self_employment_net_profit",
+      "unit": "cents"
+    },
+    {
+      "fact": "church_employee_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "federal.self-employment-tax.net-earnings"
+            },
+            {
+              "ref": "federal.self-employment-tax.church-employee-net-earnings"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1402(j)(2)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1402",
+          "quote": "Paragraph (2) of subsection (b) shall be applied separately—",
+          "quote_sha256": "4b8bf90c5b1b32576200fa90f443f8703ed8a04340941b87d280e59425d85338",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Schedule SE (Form 1040) 2026, line 6",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf",
+          "quote": "Add lines 4c and 5b",
+          "quote_sha256": "42579fbaa8fa9587af2a19fa02c6460c068d9820308f476da1b112391a957ab2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Self-employment income for the Medicare part"
+    }
+  ],
+  "tests": [
+    {
+      "name": "$300 net profit and $1,000 church pay: only the church pay counts",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 30000,
+        "church_employee_income": 100000
+      },
+      "expect": 92350
+    },
+    {
+      "name": "$10,000 net profit and $1,000 church pay: both count",
+      "on": "2026-06-30",
+      "facts": {
+        "self_employment_net_profit": 1000000,
+        "church_employee_income": 100000
+      },
+      "expect": 1015850
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-self-employment-tax-self-employment-income.json"
+    }
+  ]
+}

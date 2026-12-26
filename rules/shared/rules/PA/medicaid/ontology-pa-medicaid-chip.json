@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -150,8 +150,17 @@
       },
       "legal_basis": [
         {
-          "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Pennsylvania",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Pennsylvania 215% 157% 133% 314% 215% N/A 33% 0% 6 N ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "37bd7b5972ecf3e06bd9af5cf9f71cb22e50f5e993409ea62f8cef4073bc0509",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
+          "role": "explains",
           "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf",
           "locator": "Low-Cost CHIP",
           "quote": "CHIP provides subsidized coverage (known as Low-Cost CHIP) to children in families whose income is greater than 208% FPL and at or under 314% FPL.",
@@ -160,7 +169,7 @@
         },
         {
           "citation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook (released January 1, 2026)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/chip/eligibility-and-benefits/documents/chip-enrollment-and-benefits-handbook.pdf",
           "locator": "Eligibility",
           "quote": "Targeted low-income children who are ineligible for Medicaid and not covered under a group health plan or health insurance (including access to a state health benefits plan) are eligible for CHIP.",
@@ -184,10 +193,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The top limit was 317 percent and nothing tested the lower limit or insurance. CHIP covers uninsured children above the Medicaid limit for their age (215, 157 or 133 percent) up to 314 percent."
+        "reason": "CMS lists all four percents for Pennsylvania in its table of standards effective January 1, 2014, and they are the same now. Only the start date changes."
       },
       "title": "Pennsylvania CHIP covers uninsured children under 19 with family income above the Medicaid limit for their age (215% under age 1, 157% ages 1-5, 133% ages 6-18) and up to 314% FPL",
-      "notes": "The percents do not include the 5-point disregard. A child up to 5 points above the Medicaid limit can still get Medicaid instead of CHIP. Workbook source file: stateRules.ts."
+      "notes": "The percents do not include the 5-point disregard. A child up to 5 points above the Medicaid limit can still get Medicaid instead of CHIP. Workbook source file: stateRules.ts. CHIP starts where Medicaid stops: 215 percent under age 1, 157 percent for ages 1 to 5 and 133 percent for ages 6 to 18. Subsidized CHIP stops at 314 percent. The percents do not include the 5 point disregard."
     }
   ],
   "tests": [

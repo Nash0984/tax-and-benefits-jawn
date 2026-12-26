@@ -1,0 +1,339 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.me",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Maine",
+  "statement": "Maine's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older, or disabled qualify with countable income up to 100 percent of the poverty guideline and resources up to $2,000, or $3,000 for a couple. The SSI related limit is $1,004 a month, or $1,511 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $315 a month, or $341 for a couple, with resources up to $2,000, or $3,000 for a couple. Also ignored, beyond the usual SSI exclusions: $55 a month for one person or $80 for a couple, on top of the $20 SSI exclusion.",
+  "program": "medicaid",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-29",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 100400,
+        "ssi_related_income_couple_cents": 151100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 31500,
+        "medically_needy_income_couple_cents": 34100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$55 a month for one person or $80 for a couple, on top of the $20 SSI exclusion."
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 C.M.R. ch. 332, section 11.2",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/MC%20313A%20Rule%20Pages%20(Clean).pdf",
+          "quote": "Individuals and couples who are aged, blind, or have disabilities, who are recipients of SSI or State Supplement are automatically covered as Categorically Needy unless they refuse to assign their rights to payments for medical care. A separate application for Medicaid (including coverage for any Home and Community Based Waiver program) is not needed for these groups.",
+          "quote_sha256": "732bde12561b0fe35bc7b68cc2420bcc2b196e807332abc2d3500a4180253230",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "100% $1,330 $1,804 Must be age 65 or older. Asset Limit: $2,000 per individual or $3,000 per couple*",
+          "quote_sha256": "a30b7dae8b607f24474827527adfbcbc52c323b76f5fd8610ebaad54958fd2d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "100% $1,330 $1,804 Must have a disabling condition per the criteria of the Social Security Administration (SSA).",
+          "quote_sha256": "5c4c2ab3b9176523296556ec20ddee82d2e74dc21b115d0c39e70638e3d5fbfb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 3.6",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/C-M-R-10-144-ch-332-144-332-3",
+          "locator": "State Supplement benefit and countable income limit, living alone or with others",
+          "quote": "|A | |$10.00 |Sum of Column B and C |",
+          "quote_sha256": "e3094f8b3517637572dd428d58a15d865862dbee764fcf0a9a7f40566e8c8ba3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3271",
+          "role": "sets",
+          "url": "https://www.mainelegislature.org/LEGIS/STATUTES/22/title22sec3271.html",
+          "quote": "Benefits for a couple must be equal to the sum of the amount of benefit for each individual in the couple.",
+          "quote_sha256": "2a46822b923e78388998a75ac3cf0ec86539133e6749d3fc270f76f4e90b070a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 5",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/144c332-appendices-charts.pdf",
+          "quote": "The following levels are effective 11/91: Unit Size Protected Income Level 1 $315 2 $341",
+          "quote_sha256": "6e8c2f74d0eaed41802d5f1b90079912d4b7594b4543be2dee2a498062f29c8e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, part 10, section 3.1",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/10-144-C-M-R-ch-332-SS-10-3",
+          "quote": "$2000 for an individual not married or not living with a spouse, including an individual who is a child. $3000 for an eligible couple or an individual living with an ineligible spouse",
+          "quote_sha256": "450641aa8565bd48b2149ef47cc00eae873bebbdac90889d9f8ab89d8ea62b51",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 3.1",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/144c332-appendices-charts.pdf",
+          "quote": "$55.00 State disregard for Individual $80.00 State disregard for Couple",
+          "quote_sha256": "b03fae1651e2b862a7eab45630848a65c2bebdebb970d015214a11c24110442a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "Up to $8,000 of savings for an individual, $12,000 for a couple may be excluded.",
+          "quote_sha256": "6d66c2deb604483d7cbfe2aaee4795e327c582490004eac24a6930051c935b0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Maine",
+          "quote": "|Maine |1634 |X |",
+          "quote_sha256": "6c5f7ae8fe34d6d35cf8c47d56431aac27c88436897ef1318c2e203cfd0d36dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Up to $8,000 of savings for one person and $12,000 for a couple is also ignored before the resource limit is applied. The SSI amounts include Maine's supplement for someone living alone or with others: $10 for one person and $20 for a couple. The couple's $20 follows a law in effect since July 29, 2026, which makes it the sum of the two single amounts. The manual's chart still prints $15. The $55 and $80 disregards do not apply in deciding the supplement for residential care. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 103900,
+        "ssi_related_income_couple_cents": 156400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 31500,
+        "medically_needy_income_couple_cents": 34100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$55 a month for one person or $80 for a couple, on top of the $20 SSI exclusion."
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 C.M.R. ch. 332, section 11.2",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/MC%20313A%20Rule%20Pages%20(Clean).pdf",
+          "quote": "Individuals and couples who are aged, blind, or have disabilities, who are recipients of SSI or State Supplement are automatically covered as Categorically Needy unless they refuse to assign their rights to payments for medical care. A separate application for Medicaid (including coverage for any Home and Community Based Waiver program) is not needed for these groups.",
+          "quote_sha256": "732bde12561b0fe35bc7b68cc2420bcc2b196e807332abc2d3500a4180253230",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "100% $1,330 $1,804 Must be age 65 or older. Asset Limit: $2,000 per individual or $3,000 per couple*",
+          "quote_sha256": "a30b7dae8b607f24474827527adfbcbc52c323b76f5fd8610ebaad54958fd2d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "100% $1,330 $1,804 Must have a disabling condition per the criteria of the Social Security Administration (SSA).",
+          "quote_sha256": "5c4c2ab3b9176523296556ec20ddee82d2e74dc21b115d0c39e70638e3d5fbfb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 3.6",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/C-M-R-10-144-ch-332-144-332-3",
+          "locator": "State Supplement benefit and countable income limit, living alone or with others",
+          "quote": "|A | |$10.00 |Sum of Column B and C |",
+          "quote_sha256": "e3094f8b3517637572dd428d58a15d865862dbee764fcf0a9a7f40566e8c8ba3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3271",
+          "role": "sets",
+          "url": "https://www.mainelegislature.org/LEGIS/STATUTES/22/title22sec3271.html",
+          "quote": "Benefits for a couple must be equal to the sum of the amount of benefit for each individual in the couple.",
+          "quote_sha256": "2a46822b923e78388998a75ac3cf0ec86539133e6749d3fc270f76f4e90b070a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 5",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/144c332-appendices-charts.pdf",
+          "quote": "The following levels are effective 11/91: Unit Size Protected Income Level 1 $315 2 $341",
+          "quote_sha256": "6e8c2f74d0eaed41802d5f1b90079912d4b7594b4543be2dee2a498062f29c8e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, part 10, section 3.1",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/10-144-C-M-R-ch-332-SS-10-3",
+          "quote": "$2000 for an individual not married or not living with a spouse, including an individual who is a child. $3000 for an eligible couple or an individual living with an ineligible spouse",
+          "quote_sha256": "450641aa8565bd48b2149ef47cc00eae873bebbdac90889d9f8ab89d8ea62b51",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 3.1",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/144c332-appendices-charts.pdf",
+          "quote": "$55.00 State disregard for Individual $80.00 State disregard for Couple",
+          "quote_sha256": "b03fae1651e2b862a7eab45630848a65c2bebdebb970d015214a11c24110442a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, 2026 MaineCare Eligibility Guidelines",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "Up to $8,000 of savings for an individual, $12,000 for a couple may be excluded.",
+          "quote_sha256": "6d66c2deb604483d7cbfe2aaee4795e327c582490004eac24a6930051c935b0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Maine",
+          "quote": "|Maine |1634 |X |",
+          "quote_sha256": "6c5f7ae8fe34d6d35cf8c47d56431aac27c88436897ef1318c2e203cfd0d36dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Up to $8,000 of savings for one person and $12,000 for a couple is also ignored before the resource limit is applied. The SSI amounts include Maine's supplement for someone living alone or with others: $10 for one person and $20 for a couple. The couple's $20 follows a law in effect since July 29, 2026, which makes it the sum of the two single amounts. The manual's chart still prints $15. The $55 and $80 disregards do not apply in deciding the supplement for residential care. A limit stated as a percent of the poverty guideline has no yearly version. The 2027 SSI rate is the amount CMS published on November 24, 2026. The chart sets the limit as the SSI rate plus the supplement."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maine on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 100400,
+        "ssi_related_income_couple_cents": 151100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 31500,
+        "medically_needy_income_couple_cents": 34100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$55 a month for one person or $80 for a couple, on top of the $20 SSI exclusion."
+      }
+    },
+    {
+      "name": "Maine on 2027-01-05: 100 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 103900,
+        "ssi_related_income_couple_cents": 156400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 31500,
+        "medically_needy_income_couple_cents": 34100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$55 a month for one person or $80 for a couple, on top of the $20 SSI exclusion."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/medicaid/medicaid-aged-blind-disabled-standards-me.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

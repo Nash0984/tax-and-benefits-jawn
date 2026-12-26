@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.wv"
   ],
-  "title": "West Virginia ssi state supplement",
-  "statement": "West Virginia ssi state supplement",
+  "title": "West Virginia SSI State supplement (none is paid)",
+  "statement": "West Virginia SSI State supplement (none is paid)",
   "program": "ssi",
   "jurisdiction": "WV",
   "kind": "parameter",
@@ -15,27 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 0,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column stateSupplementSSI (no citation in the source row)",
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
           "role": "sets",
-          "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/wv.html",
+          "quote": "State does not provide optional supplementation.",
+          "quote_sha256": "22f725184a317f7cd43ffc88b1fb4f703c0fe5997aafc683d4921d077159856d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, Understanding SSI, 2026 edition",
+          "role": "explains",
+          "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm",
+          "quote": "The following States or territories do not pay a supplement to people who receive SSI:",
+          "quote_sha256": "e128461724c7ccd6d9e163e8dc74ecbc126b077ab8b39a55d51e499520848c7d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "West Virginia pays no supplement to people who get SSI. SSA said so in its January 2004 edition and says so in its 2026 guide."
       },
-      "title": "West Virginia ssi state supplement",
-      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "title": "West Virginia SSI State supplement (none is paid)",
+      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: supports, quoting \"The following States or territories do not pay a supplement to people who receive SSI: Arizona, Northern Mariana Islands, Arkansas, Tennessee, Mississippi, West Virginia, North Dakota\"; the quote does not show the stored figure, so the rule keeps its evidence tier. In effect by January 1, 2004; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

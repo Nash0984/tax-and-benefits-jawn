@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.oh_tanf_time_limit_36"
   ],
-  "title": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
-  "statement": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
+  "title": "Ohio limits Ohio Works First cash assistance to 36 months in total, with exceptions; the federal 60 month lifetime limit also applies.",
+  "statement": "Ohio limits Ohio Works First cash assistance to 36 months in total, with exceptions; the federal 60 month lifetime limit also applies.",
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-10-01"
       },
       "status": "active",
       "logic": {
@@ -72,24 +72,34 @@
       },
       "legal_basis": [
         {
-          "citation": "ORC Sec. 5107.161; 42 USC 608(a)(7)",
+          "citation": "Ohio Rev. Code 5107.18(A)",
           "role": "sets",
           "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
           "quote": "an assistance group is ineligible to participate in Ohio works first if the assistance group includes an individual who has participated in the program for thirty-six months as any of the following: an adult head of household, minor head of household, or spouse ... The time limit applies regardless of whether the thirty-six months are consecutive.",
-          "quote_sha256": "f4b2a09c405822c544a863b5b24a1782f25ccc5f7ea14d44cd80e2c6cb432b2b"
+          "quote_sha256": "f4b2a09c405822c544a863b5b24a1782f25ccc5f7ea14d44cd80e2c6cb432b2b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.18(H)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
+          "locator": "(H)",
+          "quote": "(H) Only participation in Ohio works first on or after October 1, 1997, applies to the time limit established by this section.",
+          "quote_sha256": "15e987be011ffe908217db2644d19a40fc50666436ce65dcbece3ab5b11ab4b2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute counts only months on or after October 1, 1997. It sets no 60 month window for the 36 months, so the title drops that claim."
       },
-      "title": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
-      "notes": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies Decides: tanf_oh_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Ohio limits Ohio Works First cash assistance to 36 months in total, with exceptions; the federal 60 month lifetime limit also applies.",
+      "notes": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies Decides: tanf_oh_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from October 1, 1997. The 36 months are a total, and a group may come back after 24 months off with good cause."
     }
   ],
   "origin": [

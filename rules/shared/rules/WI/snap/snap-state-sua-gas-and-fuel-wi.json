@@ -1,0 +1,133 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.sua-gas-and-fuel.wi",
+  "title": "Wisconsin SNAP utility allowance for a household that pays only for cooking fuel, monthly",
+  "statement": "Wisconsin SNAP utility allowance for a household that pays only for cooking fuel, monthly, in cents. A household gets one utility allowance; these amounts do not add up.",
+  "program": "snap",
+  "agency": "Wisconsin Department of Health Services",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-04-30"
+      },
+      "status": "active",
+      "value": 4800,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 25-13 (September 16, 2025), Table 3",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf",
+          "quote": "FUA $48 Cooking Fuel",
+          "quote_sha256": "2657d01f92fc38bba0031647d454a668bfd4b3a7c268648e2d7eb4ed73b08de9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
+      },
+      "title": "Wisconsin SNAP utility allowance for a household that pays only for cooking fuel, monthly"
+    },
+    {
+      "effective": {
+        "from": "2026-05-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 3400,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "$48 $34 Cooking Fuel",
+          "quote_sha256": "6748df820c504d0ce13ca1f6cc49b5d7dfac1bf1ef614f4b1608ce9661c55de3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "The effective date of Wisconsin’s updated SUA amounts is May 1, 2026.",
+          "quote_sha256": "6cae2c193e6a811840301a120c887df01140b652ae1ec8bee595c4362bc1908d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
+      },
+      "title": "Wisconsin SNAP utility allowance for a household that pays only for cooking fuel, monthly"
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 3600,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-32 (September 16, 2026), Table 3",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf",
+          "quote": "FUA $36 Cooking Fuel",
+          "quote_sha256": "d869b29c9b420cd339bfe29c29cc5661241817bf2c837a2fb8477060bae50a1c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source now carries its exact words."
+      },
+      "title": "Wisconsin SNAP utility allowance for a household that pays only for cooking fuel, monthly"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Before May 1, 2026",
+      "on": "2026-04-30",
+      "facts": {},
+      "expect": 4800
+    },
+    {
+      "name": "From May 1, 2026",
+      "on": "2026-05-01",
+      "facts": {},
+      "expect": 3400
+    },
+    {
+      "name": "From October 1, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": 3600
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-standard-utility-allowance.json",
+      "locator": "WI, one utility alone"
+    }
+  ]
+}

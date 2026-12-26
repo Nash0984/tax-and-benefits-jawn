@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.va_tanf_time_limit_24"
   ],
-  "title": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
-  "statement": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
+  "title": "Virginia limits VIEW participants to 24 months of cash assistance, followed by 24 months of ineligibility, with hardship exceptions.",
+  "statement": "Virginia limits VIEW participants to 24 months of cash assistance, followed by 24 months of ineligibility, with hardship exceptions.",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-10-01"
       },
       "status": "active",
       "logic": {
@@ -66,6 +66,22 @@
       },
       "legal_basis": [
         {
+          "citation": "Va. Code 63.2-612",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/63.2-612",
+          "quote": "Unless otherwise exempt, VIEW participants and their families may receive TANF financial assistance for a maximum of 24 months only",
+          "quote_sha256": "17825b2efaa00a2fb70a5026406a046b99168e3d8091a8b680d5b570ccd6c89c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Department of Social Services, Report on the Virginia Independence Program, 2015",
+          "role": "sets",
+          "url": "https://rga.lis.virginia.gov/Published/2015/RD214",
+          "quote": "Implementation of VIEW was phased in over a two-year period beginning in July 1995 and ending in October 1997.",
+          "quote_sha256": "249c7ca5c0f96e8bc8b1c64fef8fc9c9c262fe822f3dd87800aa5b8a70599b38",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "22 VAC 40-295-130; 42 USC 608(a)(7)",
           "role": "sets",
           "url": "https://law.lis.virginia.gov/vacode/63.2-612",
@@ -74,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 24 month limit belongs to VIEW, which reached every locality in October 1997. The law has no 60 month window: it is 24 months, then 24 months of ineligibility, so the title says that."
       },
-      "title": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
-      "notes": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply Decides: tanf_va_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Virginia limits VIEW participants to 24 months of cash assistance, followed by 24 months of ineligibility, with hardship exceptions.",
+      "notes": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply Decides: tanf_va_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). VIEW started place by place from July 1995 and covered all of Virginia by October 1997."
     }
   ],
   "origin": [

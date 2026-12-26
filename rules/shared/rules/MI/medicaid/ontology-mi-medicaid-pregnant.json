@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.mi_medicaid_pregnant"
   ],
-  "title": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL, with coverage extending 12 months postpartum under expanded postpartum coverage",
-  "statement": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL, with coverage extending 12 months postpartum under expanded postpartum coverage",
+  "title": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL",
+  "statement": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL",
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -72,6 +72,24 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Michigan",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Michigan 195% 160% 160% 212% 195% N/A 133% 10 133% 10 Y 10 (4/1/14) ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "d951a41381c21ed010f442a964b2f44e1de3f8d38669b8ba9941084a805640e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Michigan",
+          "quote": "Michigan 195 195–212 160 143–212 160 109–212 – 195 195",
+          "quote_sha256": "cbc92991f11dff250406179a472e94632172de358714ada12f5fef48f15b1fa8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Mich Admin Code R 400.3403; 42 CFR 435.116",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -80,16 +98,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS lists 195 percent for Michigan in its table of standards effective January 1, 2014, and MACPAC still shows it for 2026. Only the start date changes. The title also claimed a length of coverage after birth, which this rule does not test and which changed after 2014, so the title drops it."
       },
-      "title": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL, with coverage extending 12 months postpartum under expanded postpartum coverage",
-      "notes": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL, with coverage extending 12 months postpartum under expanded postpartum coverage Decides: medicaid_mi_pregnant_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL",
+      "notes": "Pregnant women in Michigan are eligible for Medicaid with MAGI income up to 195% FPL, with coverage extending 12 months postpartum under expanded postpartum coverage Decides: medicaid_mi_pregnant_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Limit for pregnant women. The percent does not include the 5 point disregard (200 percent with it)."
     }
   ],
   "origin": [

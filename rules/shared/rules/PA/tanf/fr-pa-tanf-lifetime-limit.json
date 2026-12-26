@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-03-03"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,51 @@
       },
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 608(a)(7); 45 CFR Sec. 264.1; 55 Pa. Code Sec. 141.71",
+          "citation": "55 Pa. Code 141.41(d)",
           "role": "sets",
           "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter141/s141.41.html",
           "quote": "(d) Time limits. An eligible family may receive TANF assistance for a maximum of 60 months subject to the following conditions and exceptions: (1) A family is ineligible for TANF assistance if it includes an adult head of household or spouse of head of household who has received 60 months of TANF assistance.",
-          "quote_sha256": "142e45262a389eef2331e21ad97fcaf2dab59de437e78d11483d783c116b13a2"
+          "quote_sha256": "142e45262a389eef2331e21ad97fcaf2dab59de437e78d11483d783c116b13a2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Bulletin, October 30, 1999, TANF State Plan",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pabull?continued&d&file=%2Fsecure%2Fpabulletin%2Fdata%2Fvol29%2F29-44%2F1840.html",
+          "quote": "The first day of both the 60 time limit and 24-month hourly work requirement began on March 3, 1997 for current recipients and on the date of authorization for applicants authorized on or after that date.",
+          "quote_sha256": "6dcfcfbc50bc64a6c33538a25dc31eaa85e4d07d50b5f99ef6320b3069611f25",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored note defines the fact as months already received, which would let a family with 60 months pass, against 55 Pa. Code 141.41(d)(1). The fact includes the month being tested in every other rule that reads it. The note is replaced and tests are added; the logic stays."
       },
       "title": "PA TANF Federal Lifetime Limit - 60 Months (42 U.S.C. Sec. 608(a)(7))",
-      "notes": "Pennsylvania TANF: no adult may receive federally funded TANF assistance for more than 60 cumulative months. Pennsylvania does not operate a state-funded extension beyond the federal 60-month limit. Variable: tanfCountableMonths (dimensionless integer counting months of federal TANF receipt across all states). Authority: 42 U.S.C. Sec. 608(a)(7); 45 CFR Sec. 264.1; 55 Pa. Code Sec. 141.71. Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: pa-programs.rules.ts. tanf_countable_months includes the month being tested. An adult who has already received 60 months is testing month 61 and does not pass; one who has received 59 is testing month 60 and passes. The conditions and exceptions in 55 Pa. Code 141.41(d) apply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 60, 59 already received: within the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 61, 60 already received: over the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 61
+      },
+      "expect": false
     }
   ],
   "origin": [

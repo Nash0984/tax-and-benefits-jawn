@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_nm_ccdf_200fpl"
   ],
-  "title": "NM Child Care Assistance (CCDF) Income Test - 400% FPL (ended October 31, 2025; 8.9.3 NMAC)",
-  "statement": "NM Child Care Assistance (CCDF) Income Test - 400% FPL (ended October 31, 2025; 8.9.3 NMAC)",
+  "title": "NM Child Care Assistance income test (400% FPL until October 31, 2025; none since)",
+  "statement": "NM Child Care Assistance income test (400% FPL until October 31, 2025; none since)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NM",
   "kind": "test",
@@ -14,11 +14,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "federal_poverty_level",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
-      "fact": "gross_monthly_income",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     }
   ],
@@ -85,6 +85,52 @@
       },
       "title": "NM Child Care Assistance (CCDF) Income Test - 400% FPL (ended October 31, 2025; 8.9.3 NMAC)",
       "notes": "Last income limit before universal child care. No income test applies from November 1, 2025, so no later version follows. Workbook source file: liheap-ccdf.rules.ts."
+    },
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "gross_monthly_income"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Mexico ECECD, explanatory statement, final rule 8.9.3 NMAC (Oct. 24, 2025)",
+          "role": "sets",
+          "url": "https://www.nmececd.org/wp-content/uploads/2025/10/Combined-Explanatory-Statement-8.9.3-8.9.4-8.9.5-with-Preamble_Formatting-Edits.pdf",
+          "quote": "first state in the ... nation to offer no cost child care starting November 1, ... 2025 ... the final adopted rule eliminates the income restriction for child care assistance.",
+          "quote_sha256": "001f0466bd7421557163759fcac5231562cd45bbfdd9c5bb4b9dc2c3ce8855dc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Mexico ECECD, webinar slides on 8.9.3 NMAC, final rule effective September 9, 2026",
+          "role": "sets",
+          "url": "https://www.nmececd.org/wp-content/uploads/2026/09/Webinar-Slides-on-Final-Rule-Effective-9-September-2026.pdf",
+          "quote": "qualify for Child Care Assistance, regardless of income.",
+          "quote_sha256": "c320cac9ca6c5a25adb25e5cc3b6a32ffe61e9f79e1fcd3d1bcea730c0297cf5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New Mexico took away the income limit on November 1, 2025, and the rule in force since September 2026 still has none. The new version passes a family at any income. The rule is now 8.9.3 NMAC; it was 8.15.2 NMAC before."
+      },
+      "title": "NM Child Care Assistance income test (400% FPL until October 31, 2025; none since)",
+      "notes": "Workbook source file: liheap-ccdf.rules.ts. Families must still work, study or fit another listed group. From March 1, 2027 families above 600 percent of the poverty level pay a copayment."
     }
   ],
   "tests": [
@@ -105,6 +151,22 @@
         "federal_poverty_level": 300000
       },
       "expect": false
+    },
+    {
+      "name": "High income passes from November 2025",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 5000000
+      },
+      "expect": true
+    },
+    {
+      "name": "No income passes",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 0
+      },
+      "expect": true
     }
   ],
   "origin": [

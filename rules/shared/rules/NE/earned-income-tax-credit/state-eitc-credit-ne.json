@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ne",
-  "title": "Nebraska earned income credit for tax year 2026",
-  "statement": "The Nebraska earned income credit for tax year 2026, in cents: 10 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Nebraska earned income credit for tax years 2026 and later",
+  "statement": "The Nebraska earned income credit for tax years 2026 and later, in cents: 10 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Nebraska Department of Revenue",
   "jurisdiction": "NE",
@@ -58,6 +58,42 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 10,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Neb. Rev. Stat. 77-2715.07(2)(e)",
+          "role": "sets",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07",
+          "quote": "(e) A refundable credit equal to ten percent of the federal credit allowed under section 32 of the Internal Revenue Code of 1986, as amended,",
+          "quote_sha256": "ef3c5b5ea72de4d6a06929d6740500e6310daa94ffcd247daaab4b59c541492f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "A 2026 bill to raise it to 20 percent (LB 710) did not pass."
     }
   ],
   "tests": [
@@ -68,6 +104,14 @@
         "federal_eitc": 250000
       },
       "expect": 25000
+    },
+    {
+      "name": "$2,000 federal credit: $200 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 20000
     }
   ],
   "origin": [

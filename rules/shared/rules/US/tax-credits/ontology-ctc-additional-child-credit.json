@@ -248,6 +248,18 @@
         "additional_ctc": 180000
       },
       "expect": true
+    },
+    {
+      "name": "Nothing earned, one child, a $1,500 credit claimed: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "ctc_amount": 220000,
+        "tax_liability": 0,
+        "earned_income": 0,
+        "number_qualifying_children": 1,
+        "additional_ctc": 150000
+      },
+      "expect": false
     }
   ],
   "origin": [

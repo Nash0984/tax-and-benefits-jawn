@@ -16,26 +16,42 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 90,
       "legal_basis": [
         {
-          "citation": "42 CFR Sec. 457.1170",
-          "role": "sets"
+          "citation": "42 CFR 457.1260(e)(5)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.1260",
+          "locator": "457.1260(e)(5)",
+          "quote": "The State must provide enrollees no less than 90 calendar days and no more than 120 calendar days from the date of the MCO's, PIHP's, or PAHP's notice of resolution to request a State external review.",
+          "quote_sha256": "7dfc79f5ef4c3ccb63a751aa7687bf3cce8e46f194a203dc99bb049e777ceafb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 457.1160(b)(1)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.1160",
+          "locator": "Standard timeframe",
+          "quote": "A State must ensure that external review, as described in § 457.1150(b), is completed within 90 calendar days of the date an enrollee requests internal (if available) or external review.",
+          "quote_sha256": "ac1b7398d87b69881aa45e88a79558467786e339de894d8ac35af7212e767575",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "One number cannot hold this. Federal CHIP rules set 90 to 120 calendar days to ask for an external review only for people in a managed care plan, counted from the plan's decision on their appeal (42 CFR 457.1260(e)(5)). For eligibility and enrollment reviews, 42 CFR 457.1100 to 457.1190 set no number of days to ask, and each jurisdiction sets its own. The cited 457.1170 is about keeping enrollment during a review."
       },
       "title": "CHIP: hearingRequestDays",
-      "notes": "Hearing timeframe: 90 days from date of notice of action (per state plan). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Hearing timeframe: 90 days from date of notice of action (per state plan). Retired 2026-12-25: One number cannot hold this. Federal CHIP rules set 90 to 120 calendar days to ask for an external review only for people in a managed care plan, counted from the plan's decision on their appeal (42 CFR 457.1260(e)(5)). For eligibility and enrollment reviews, 42 CFR 457.1100 to 457.1190 set no number of days to ask, and each jurisdiction sets its own. The cited 457.1170 is about keeping enrollment during a review."
     }
   ],
   "origin": [

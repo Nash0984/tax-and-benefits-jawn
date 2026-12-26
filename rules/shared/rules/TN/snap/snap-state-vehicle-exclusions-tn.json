@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.tn",
+  "title": "Tennessee SNAP asset test: which vehicles count",
+  "statement": "Tennessee leaves out every vehicle used for family transportation, licensed or not. Vehicles used for recreation, such as motor homes, snowmobiles, boats, trailers and all terrain vehicles, do count, by fair market value over $4,650 or by equity, whichever is more. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Tennessee Department of Human Services",
+  "jurisdiction": "TN",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-07-01"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      },
+      "legal_basis": [
+        {
+          "citation": "Tennessee DHS, policy 24.13, SNAP Treatment of Resources, section F",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/24.13%20Treatment%20of%20Resources%20-%20Esigned.pdf",
+          "locator": "F. Treatment of Vehicles",
+          "quote": "All licensed and unlicensed vehicles used for family transportation are exempt as a resource in SNAP. ... b. Vehicles used for recreational purposes rather than everyday transportation, such as RVs, snowmobiles, boats, trailers, ATVs and personal watercraft must be considered as a resource.",
+          "quote_sha256": "f50783a76ca7d0c21cda6da6ac1fec901d12e6a8b00a6727f93207185ba9077b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee DHS, SNAP Eligibility Information",
+          "role": "explains",
+          "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/supplemental-nutrition-assistance-program-snap-eligibility-information.html",
+          "locator": "Resource Test",
+          "quote": "Other vehicles not counted are those used for family transportation, to go to and from work, to produce income, for subsistence hunting and fishing, as the household’s home, to transport a disabled household member, and to carry the household’s primary source of heating fuel or water.",
+          "quote_sha256": "2e0a5064fcf0e7f889c6bb325e49c64bf634c60951342ba7b3934684a7fa72a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tenn. Comp. R. & Regs. 1240-01-04-.10(1)(d)",
+          "role": "sets",
+          "url": "https://publications.tnsosfiles.com/rules/1240/1240-01/1240-01-04.20240520.pdf",
+          "locator": "(1)(d)",
+          "quote": "Other Vehicles. For all other licensed vehicles, count the fair market value over $4,650 or the equity, whichever is higher.",
+          "quote_sha256": "6711b880543d1136ce719457a38e0d3bf284dae7af58069ec12bfac58ebb5fae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Tennessee SNAP asset test: which vehicles count",
+      "notes": "Tennessee's printed regulation still counts a family vehicle by its value over $4,650. The agency's later policy and its current public page leave family vehicles out, and that is what is recorded here. The Navigator says every vehicle is left out, but recreational vehicles count."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vehicles used for family transportation are left out",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TN/snap/snap-state-vehicle-exclusions-tn.json"
+    }
+  ]
+}

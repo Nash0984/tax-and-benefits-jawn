@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.tanf_need_standard.5.monthly.pa"
   ],
-  "title": "PA TANF need standard, household of 5 (monthly)",
-  "statement": "PA TANF need standard, household of 5 (monthly)",
+  "title": "PA TANF family size allowance, Group 1 counties, household of 5 (monthly)",
+  "statement": "PA TANF family size allowance, Group 1 counties, household of 5 (monthly)",
   "program": "tanf",
   "jurisdiction": "PA",
   "kind": "parameter",
@@ -15,29 +15,48 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1990-01-01"
       },
       "status": "active",
       "value": 60700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab TANF State Need Standards, row 38, column needStandard (no citation in the source row)",
+          "citation": "Pennsylvania Cash Assistance Handbook, Chapter 168, Appendix B",
           "role": "sets",
-          "quote": "Appendix B: Family Size Allowance (Effective January 1, 1990) Group 1 ... 1 | 2 | 3 | 4 | 5 | 6 | ... $215 | $330 | $421 | $514 | $607 | $687 | $83",
-          "quote_sha256": "59bd9eea747c748dd29dd46dd654a2125bc4c64219097be2d4ea5eb24a77e85f"
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm",
+          "quote": "Appendix B: Family Size Allowance (Effective January 1, 1990)\n\nGroup 1",
+          "quote_sha256": "e61cb0c0693f86c7841c0c9203b80da03a6309cd7475776c5c92a8e5228c293b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Cash Assistance Handbook, Chapter 168, Appendix B, Group 1",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm",
+          "quote": "|$215 |$330 |$421 |$514 |$607 |$687 |$83 |",
+          "quote_sha256": "e177cfedc8aad720e83be77245c8dcadb8fb117d02a7d731c87537cc5cc5c143",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code chapter 183, Appendix B, Table 3, Schedule 1",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/055/chapter183/055_0183.pdf",
+          "locator": "Schedule 1",
+          "quote": "1 2 3 4 5 6 each additional person $215 $330 $421 $514 $607 $687 $83\n\nBucks Chester Lancaster Montgomery Pike",
+          "quote_sha256": "b7ed0a7091059ecc389666e046276991599ffa15e46074f40e19b3c653b41428",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The handbook dates the table January 1, 1990. The figure is the family size allowance, the grant, and not a need standard, so the title is replaced."
       },
-      "title": "PA TANF need standard, household of 5 (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "PA TANF family size allowance, Group 1 counties, household of 5 (monthly)",
+      "notes": "Workbook source file: regulatory.ts. Group 1 counties only. Group 2 counties, Philadelphia included, get $589. This is the grant; the higher standard of need is in tanf.standard-of-need.pa."
     }
   ],
   "origin": [

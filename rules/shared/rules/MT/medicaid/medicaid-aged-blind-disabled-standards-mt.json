@@ -1,0 +1,287 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.mt",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Montana",
+  "statement": "Montana's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $525 a month for one person or a couple, with resources up to $2,000, or $3,000 for a couple. A further $391 a month comes off countable income when the agency works out a medically needy spend down.",
+  "program": "medicaid",
+  "agency": "Montana Department of Public Health and Human Services",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52500,
+        "medically_needy_income_couple_cents": 52500,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "A further $391 a month comes off countable income when the agency works out a medically needy spend down."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Montana",
+          "quote": "|Montana |1634 |X |",
+          "quote_sha256": "d1e7be6e08d009440630125b05135ba14b75f9db63b951483337ff3fda9f2bf1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual ABD 201-1",
+          "role": "explains",
+          "url": "https://dphhs.mt.gov/assets/hcsd/mamanual/ABD201.1.pdf",
+          "quote": "A Supplemental Security Income (SSI) application filed with the Social Security Administration (SSA) is also a Medicaid application, and individuals eligible for SSI are categorically eligible for SSI-related Medicaid",
+          "quote_sha256": "c175dbb91e45b9dfab209c10c7757d3e20ba2cfaba568fb048fc303dbfbc35c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual ABD 008",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/mamanual/ABD008.pdf",
+          "quote": "Effective January 1, 2026, use the following standards to determine resource and income eligibility for categorically needy coverage.",
+          "quote_sha256": "f77b48d63c7f55c606280bfa97c73ce28dad45c18b1c92a958f5288528d1a8ef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual ABD 008",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/mamanual/ABD008.pdf",
+          "quote": "Individual living in the community.................................. $994 Couple living in the community.......................................$1491",
+          "quote_sha256": "47c3cfbf6dfbe70213781d20556ade4e9d6709fb730dabb7c1cc068782a834aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 001",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA001.pdf",
+          "quote": "**MEDICALLY NEEDY:** Effective July 1, 2001 Individual . . . . . . . . . . . . . . $2,000 Couple . . . . . . . . . . . . . . . . $3,000",
+          "quote_sha256": "6b7b7d10d7ab613d345980a50cb1c3d0b882def370ab75a3999244a2749d0d69",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 002",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA002.pdf",
+          "quote": "Effective July 1, 2001 Individual…$525 Couple…$525",
+          "quote_sha256": "99aa8a4ad010c7228ec300d133b34aa8bf5552c309c3ddc31ffea17bf0a2da3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 002",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA002.pdf",
+          "quote": "Effective January 1, 2026, an additional $391 is deducted from a medically needy filing unit’s total countable net income when calculating the spend down amount.",
+          "quote_sha256": "f15acc7c434a36609ce54c72eea07defe5b901e7389b960138365d65dff92db7",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Montana has no poverty level group. MACPAC's 75 percent for Montana is the SSI rate shown as a share of the poverty guideline. The medically needy level of $525 and the resource limits have stood since July 1, 2001."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52500,
+        "medically_needy_income_couple_cents": 52500,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "A further amount comes off countable income when the agency works out a medically needy spend down. It was $391 a month in 2026; the 2027 amount was not published on December 25, 2026."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Montana",
+          "quote": "|Montana |1634 |X |",
+          "quote_sha256": "d1e7be6e08d009440630125b05135ba14b75f9db63b951483337ff3fda9f2bf1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual ABD 201-1",
+          "role": "explains",
+          "url": "https://dphhs.mt.gov/assets/hcsd/mamanual/ABD201.1.pdf",
+          "quote": "A Supplemental Security Income (SSI) application filed with the Social Security Administration (SSA) is also a Medicaid application, and individuals eligible for SSI are categorically eligible for SSI-related Medicaid",
+          "quote_sha256": "c175dbb91e45b9dfab209c10c7757d3e20ba2cfaba568fb048fc303dbfbc35c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual ABD 011, effective January 1, 2027",
+          "role": "sets",
+          "url": "https://www.dphhs.mt.gov/assets/hcsd/mamanual/ABD011.pdf",
+          "quote": "Jan- 27 $1,029 $1,544",
+          "quote_sha256": "7e8ad3229a2e4ffdc4ff1c1b810acc7e203a89a91245fab4c71801813e31b391",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 001",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA001.pdf",
+          "quote": "**MEDICALLY NEEDY:** Effective July 1, 2001 Individual . . . . . . . . . . . . . . $2,000 Couple . . . . . . . . . . . . . . . . $3,000",
+          "quote_sha256": "6b7b7d10d7ab613d345980a50cb1c3d0b882def370ab75a3999244a2749d0d69",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 002",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA002.pdf",
+          "quote": "Effective July 1, 2001 Individual…$525 Couple…$525",
+          "quote_sha256": "99aa8a4ad010c7228ec300d133b34aa8bf5552c309c3ddc31ffea17bf0a2da3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 002",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA002.pdf",
+          "quote": "Effective January 1, 2026, an additional $391 is deducted from a medically needy filing unit’s total countable net income when calculating the spend down amount.",
+          "quote_sha256": "f15acc7c434a36609ce54c72eea07defe5b901e7389b960138365d65dff92db7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana Medicaid manual CMA 602-1",
+          "role": "explains",
+          "url": "https://dphhs.mt.gov/assets/hcsd/fmamanual/CMA602.1.pdf",
+          "quote": "This deduction will increase each year by the COLA increase.",
+          "quote_sha256": "8606a49318d5a493af543fda148f3f5641d224cfa2c482e29285b9a4c52d5412",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Montana has no poverty level group. MACPAC's 75 percent for Montana is the SSI rate shown as a share of the poverty guideline. The medically needy level of $525 and the resource limits have stood since July 1, 2001."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Montana on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52500,
+        "medically_needy_income_couple_cents": 52500,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "A further $391 a month comes off countable income when the agency works out a medically needy spend down."
+      }
+    },
+    {
+      "name": "Montana on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 52500,
+        "medically_needy_income_couple_cents": 52500,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "A further amount comes off countable income when the agency works out a medically needy spend down. It was $391 a month in 2026; the 2027 amount was not published on December 25, 2026."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MT/medicaid/medicaid-aged-blind-disabled-standards-mt.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

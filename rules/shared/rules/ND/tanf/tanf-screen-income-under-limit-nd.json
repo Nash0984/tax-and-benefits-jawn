@@ -1,0 +1,220 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.nd",
+  "title": "North Dakota TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes North Dakota's net income test: gross earnings less $180 for each worker or 27 percent, whichever is more, then half of the rest, plus unearned income, under the basic standard of need. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "North Dakota Department of Health and Human Services",
+  "jurisdiction": "ND",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    },
+    {
+      "fact": "two_parent_family",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            100,
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                1800000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                27,
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    200,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "ref": "tanf.standard-of-need.nd"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-105-25",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/400_19_105_25.htm",
+          "locator": "Standard Employment Expense Allowance",
+          "quote": "of 27% or $180.00 whichever is greater of gross earnings has been established to defray costs associated with employment",
+          "quote_sha256": "6271694917a2664d1483dcccf3c37da1d629573583bc908d70623bf7e33ce266",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-105-25",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/400_19_105_25.htm",
+          "locator": "time-limited percentage",
+          "quote": "will receive disregards from the earned income beginning the first month earned income is used in the benefit calculation, as follows:\n1. For months 1 through 6, 50%;",
+          "quote_sha256": "d66483e0bea6cdae4dd52ebb731946f52b0f079498fbf4c48ce29007e11b1007",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-105-30",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf",
+          "locator": "Net Income Eligibility Test",
+          "quote": "• If the adjusted net income is greater than or equal to the Total TANF Standard of Need, the household does not meet the financial eligibility criteria and the household is ineligible for TANF benefits.",
+          "quote_sha256": "cb09d5aa6ae332eaa44f4338be175d0396c06616b8b4c3842e6f551d7c96cdf2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "With two workers the larger of $360 or 27 percent of their pay together is used; worked out person by person it can be a little more. A person who used up the 12 months of the percentage disregard and has not been off TANF for a year does not get the half off."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One caretaker and two children earning $2,635.61 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 263561,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One caretaker and two children earning $2,635.62 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 263562,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant caretaker with no child earning $325.99 a month and $450.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 1,
+        "tanf_monthly_gross_earned_income": 32599,
+        "tanf_monthly_unearned_income": 45000,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A pregnant caretaker with no child earning $326.00 and $450.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 1,
+        "tanf_monthly_gross_earned_income": 32600,
+        "tanf_monthly_unearned_income": 45000,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ND/tanf/tanf-screen-income-under-limit-nd.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

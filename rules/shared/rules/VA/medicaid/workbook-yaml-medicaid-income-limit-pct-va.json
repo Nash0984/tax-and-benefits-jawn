@@ -15,11 +15,38 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-01-01"
       },
       "status": "active",
       "value": 138,
       "legal_basis": [
+        {
+          "citation": "CMS approval of Virginia SPA 18-0004, Adult Group",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/VA/VA-18-0004.pdf",
+          "locator": "Approval letter; Adult Group, part C",
+          "quote": "Therefore, we are approving SPA 18-0004 with an effective date of January 1, 2019. ... The amount of the income standard for this group is 133% FPL.",
+          "quote_sha256": "eff911e8e51a0ffcfc1009930bd3fc1370e29fea1afc31431d9dfe0474febd94",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Virginia",
+          "quote": "Virginia 50 133",
+          "quote_sha256": "ff953d6fd667ae2f0a0160af901cc80b1bc47965a0c5e4f1caa84bbf5f06dbc2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR 435.119",
           "role": "sets",
@@ -27,15 +54,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the Virginia adult group effective January 1, 2019. MACPAC shows the 133 percent standard for 2026."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Virginia (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Virginia | 143% | 143% | 143% | 200% | 143% | 200% | 49%($) | 133% ... The MAGI-based rules generally include adjusting an i\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Virginia (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Virginia | 143% | 143% | 143% | 200% | 143% | 200% | 49%($) | 133% ... The MAGI-based rules generally include adjusting an i\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

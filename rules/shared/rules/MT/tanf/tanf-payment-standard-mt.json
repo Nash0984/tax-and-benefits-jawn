@@ -1,0 +1,370 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.mt",
+  "title": "Montana TANF benefit standard",
+  "statement": "The monthly benefit standard that countable income must be under, in cents: $622 for three people. The grant itself is figured from the higher payment standard ($725 for three).",
+  "program": "tanf",
+  "agency": "Montana Department of Public Health and Human Services",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            36500,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                49300,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    62200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        75000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            87900,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                100700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    113600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        126400,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            139300,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                152100,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        11
+                                                      ]
+                                                    },
+                                                    165000,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            12
+                                                          ]
+                                                        },
+                                                        177800,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                13
+                                                              ]
+                                                            },
+                                                            190700,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    14
+                                                                  ]
+                                                                },
+                                                                203500,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        15
+                                                                      ]
+                                                                    },
+                                                                    216400,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "le",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "tanf_budget_group_size"
+                                                                            },
+                                                                            16
+                                                                          ]
+                                                                        },
+                                                                        229200,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "le",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "tanf_budget_group_size"
+                                                                                },
+                                                                                17
+                                                                              ]
+                                                                            },
+                                                                            242100,
+                                                                            {
+                                                                              "op": "if",
+                                                                              "args": [
+                                                                                {
+                                                                                  "op": "le",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "fact": "tanf_budget_group_size"
+                                                                                    },
+                                                                                    18
+                                                                                  ]
+                                                                                },
+                                                                                254900,
+                                                                                {
+                                                                                  "op": "if",
+                                                                                  "args": [
+                                                                                    {
+                                                                                      "op": "le",
+                                                                                      "args": [
+                                                                                        {
+                                                                                          "fact": "tanf_budget_group_size"
+                                                                                        },
+                                                                                        19
+                                                                                      ]
+                                                                                    },
+                                                                                    267800,
+                                                                                    280600
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Montana TANF 001, Monthly Income Standards",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf",
+          "locator": "Benefit Standards",
+          "quote": "**BENEFIT STANDARDS:** (Based on 30% 2023 FPL)\nHousehold\nSize\nBenefit Standards\n1 365\n2 493\n3 622\n4 750\n5 879\n6 1007\n7 1136\n8 1264\n9 1393\n10 1521\n11 1650\n12 1778\n13 1907\n14 2035\n15 2164\n16 2292\n17 2421\n18 2549\n19 2678\n20 2806",
+          "quote_sha256": "f71b91d0f9ca1506a2258fb527db63b24fd9341ee1e26f96610734adc7d3c468",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF State Plan, D. Income Standards",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "D. Income Standards",
+          "quote": "As of July 1, 2023, the TANF Cash income standards are:\n• The benefit standard is set at 30% of the 2023 federal poverty guidelines. • The gross income standard is 185% of the net income standard. • The net income standard is determined by dividing the benefit standard by\n78.5%.",
+          "quote_sha256": "2ae101877be04f9fc9be8083121cc3c5ff974731d1025526f3ebd31f09b8dc56",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "The table was printed again on July 1, 2025 with the same 2023 basis. It covers up to 20 people; a larger family gets the figure for 20 here. Montana calls this the benefit standard; its \"payment standard\" is a different, higher figure used only to set the grant."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $622",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 62200
+    },
+    {
+      "name": "Eight people: $1,264",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8
+      },
+      "expect": 126400
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MT/tanf/tanf-payment-standard-mt.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

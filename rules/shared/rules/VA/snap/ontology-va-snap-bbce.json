@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-07-01"
       },
       "status": "active",
       "logic": {
@@ -60,24 +60,44 @@
       },
       "legal_basis": [
         {
-          "citation": "12 VAC 35-105-1; 7 CFR 273.2(j)(2)",
+          "citation": "Virginia Department of Social Services, SNAP Manual, Transmittal 29 (May 11, 2021)",
           "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/snap_transmittal_29.pdf",
+          "locator": "Transmittal letter and Definitions",
+          "quote": "The provisions of this transmittal are effective July 1, 2021 for all SNAP applications filed or actions taken on cases on or after July 1, 2021. ... household’s income must be at or below 200 percent of the federal poverty level and will not be subject to the resource asset test.",
+          "quote_sha256": "94b45cb0f7107ee5ded73cf1c5bbcfe22377a60bd6b010c3316d8e53416d945d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2022",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/ops-snap-fy22-characteristics.pdf",
+          "locator": "State policy changes since FY 2020",
+          "quote": "Effective July 2021, Virginia implemented a BBCE policy with no limit on assets and a gross income limit of 200 percent of poverty.",
+          "quote_sha256": "19da7fe28d06f469f7b4d945a0d7fa46508b9b9fc22154d02ad6af87970d570c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Virginia | All households are eligible (brochure) | No limit on assets | 200% |",
-          "quote_sha256": "ce941ae2015af258edee46212a4fc844795157418573c0ccb9689dbb59fc5ae5"
+          "locator": "States chart, row Virginia",
+          "quote": "|Virginia |All households are eligible (brochure) |No limit on assets |200% |",
+          "quote_sha256": "99c22a36b63f229368c224bc2df44037ae1d5683d253951c0daad990b6736d33",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility",
-      "notes": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility Decides: snap_va_bbce_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility Decides: snap_va_bbce_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Virginia had no broad-based categorical eligibility before this. The words come from the USDA chart. The imported record cited 12 VAC 35-105-1; 7 CFR 273.2(j)(2) for them."
     }
   ],
   "origin": [

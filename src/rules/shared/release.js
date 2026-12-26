@@ -163,8 +163,9 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       const versions = entries.filter(({ record }) => ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
         .flatMap((entry) => entry.record.versions.map((version, versionIndex) => ({ ...entry, version, versionIndex })));
       const candidates = versions.filter(({ version }) => {
+        // The rules repository keeps a superseded version active with an end date. It retires a version only when that
+        // version should not have been used, so a retired version never answers, not even for a date inside its period.
         const activeForDate = version.status === 'active'
-          || version.status === 'retired' && validRuleDate(version.effective?.to)
           || version.status === 'withdrawn' && validRuleDate(version.withdrawn_on) && scope.on < version.withdrawn_on;
         return activeForDate && validRuleDate(version.effective?.from)
           && version.effective.from <= scope.on && (!version.effective.to
@@ -379,7 +380,6 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       const conflicts = new Set();
       for (const rows of relevantByRule.values()) {
         const applicable = rows.filter(({ version }) => (version.status === 'active'
-          || version.status === 'retired' && validRuleDate(version.effective?.to)
           || version.status === 'withdrawn' && validRuleDate(version.withdrawn_on) && asOf < version.withdrawn_on)
           && validRuleDate(version.effective?.from) && version.effective.from <= asOf
           && (!version.effective.to || validRuleDate(version.effective.to) && version.effective.to >= asOf));

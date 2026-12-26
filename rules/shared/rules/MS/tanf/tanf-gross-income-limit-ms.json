@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.gross-income-limit.ms",
+  "title": "Mississippi TANF gross income limit",
+  "statement": "The monthly gross income a family may not go over, in cents: $1,074 for three people. It is 185 percent of the need standard, rounded down to the dollar.",
+  "program": "tanf",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "ref": "tanf.standard-of-need.ms"
+          },
+          "rate": 185,
+          "mode": "floor",
+          "step": 100
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 13, Chapter 15, Table I",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Table I, Monthly Gross Income Maximum",
+          "quote": "Number of Persons*\n(Included in the budget)\nMonthly Gross\nIncome Maximum\n(54% of FPL)\nMonthly Net\nIncome Maximum\n(185% of FPL)\n1 627 339\n2 851 460\n3 1074 581\n4 1298 702\n5 1522 823\n6 1746 944\n7 1970 1065\n8 2194 1186\n* If more than 8 individuals in the budget, add $121 to the net income maximum for each person additional person and compute 185% of that figure, rounding down to the nearest dollar, for the gross income test.",
+          "quote_sha256": "f48389303cb8b16786cf844d069e15ae4347cbaaf144fef1edbb23837cf954f0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, Chapter 15",
+          "role": "explains",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 15 page date",
+          "quote": "Revised 12-01-24",
+          "quote_sha256": "a42240b9212a4e1881c37c1e54e841b420bce14f359c92b4c785824e5b398e30",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, TANF Gross Monthly Income Limits",
+          "role": "explains",
+          "url": "https://www.mdhs.ms.gov/help/tanf/",
+          "locator": "Gross monthly income limits",
+          "quote": "| 7 | $1970 |\n| 8 | $2194 |\n| 9 | $2417 |\n| 10 | $2641 |",
+          "quote_sha256": "572e5a3d91edc662582f009c29f73bc2413cfb8b1596d2b5e67e6cbed62b7777",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "In effect by December 1, 2024, the date on the tables; the true start is not shown and may be earlier. The column headings in the manual swap the two percents: the lower column is the need standard and the higher one is 185 percent of it, as the note under the table says."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $1,074",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 107400
+    },
+    {
+      "name": "Eight people: $2,194",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8
+      },
+      "expect": 219400
+    },
+    {
+      "name": "Ten people: $2,641, as the agency's page prints",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 10
+      },
+      "expect": 264100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/tanf/tanf-gross-income-limit-ms.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

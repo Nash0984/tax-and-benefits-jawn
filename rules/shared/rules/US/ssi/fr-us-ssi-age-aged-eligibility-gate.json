@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1974-01-01"
       },
       "status": "active",
       "logic": {
@@ -43,19 +43,53 @@
           "url": "https://www.ecfr.gov/current/title-20/section-416.202",
           "quote": "You are eligible for SSI benefits if you meet all of the following requirements: (a) You are - (1) Aged 65 or older (subpart H);",
           "quote_sha256": "fd4caf486299f9ba0fb9f2f2dc23430e6e7228c4bce73f05084ad4193d494f23"
+        },
+        {
+          "citation": "42 U.S.C. 1381",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1381",
+          "quote": "For the purpose of establishing a national program to provide supplemental security income to individuals who have attained age 65 or are blind or disabled",
+          "quote_sha256": "42c6a14545df046b8b0f7b2bcaa5bb4d06fd5eac8405cf1d1562a23c10be2724",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 92-603, section 301, note under 42 U.S.C. 1381",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1381",
+          "quote": "Pub. L. 92–603, title III, § 301, Oct. 30, 1972, 86 Stat. 1465, provided that this section is effective Jan. 1, 1974.",
+          "quote_sha256": "c95f4e816fc92680c4175fa439192f22feff17bb384d60ceae2065f6ffb0e903",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The start date was borrowed from another table (October 1, 2025). SSI has covered people aged 65 or older since it began on January 1, 1974."
       },
       "title": "SSI Age Aged Eligibility Gate (42 U.S.C. Sec. 1382c(a)(1))",
-      "notes": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears >= 65 is enforced in the Z3 assertion. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears >= 65 is enforced in the Z3 assertion. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Starts January 1, 1974, the first day of SSI."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 65",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 65
+      },
+      "expect": true
+    },
+    {
+      "name": "Age 64",
+      "on": "2025-01-15",
+      "facts": {
+        "age": 64
+      },
+      "expect": false
     }
   ],
   "origin": [

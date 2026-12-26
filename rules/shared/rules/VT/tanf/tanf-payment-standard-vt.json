@@ -1,0 +1,294 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.payment-standard.vt",
+  "title": "Vermont Reach Up payment standard (maximum benefit)",
+  "statement": "The most a family can get and the line its net income must be under, in cents a month: 49.6 percent of the basic need standard plus the housing the family pays for. Housing counts up to $490 a month, or $540 in Chittenden County. Three people paying $490 or more outside Chittenden County: $856.",
+  "program": "tanf",
+  "agency": "Vermont Department for Children and Families, Economic Services Division",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "shelter_costs",
+      "unit": "cents"
+    },
+    {
+      "fact": "vermont_chittenden_county",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-08-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "add",
+            "args": [
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "tanf_budget_group_size"
+                      },
+                      1
+                    ]
+                  },
+                  64400,
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "tanf_budget_group_size"
+                          },
+                          2
+                        ]
+                      },
+                      94200,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "tanf_budget_group_size"
+                              },
+                              3
+                            ]
+                          },
+                          123600,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "tanf_budget_group_size"
+                                  },
+                                  4
+                                ]
+                              },
+                              147800,
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "le",
+                                    "args": [
+                                      {
+                                        "fact": "tanf_budget_group_size"
+                                      },
+                                      5
+                                    ]
+                                  },
+                                  173300,
+                                  {
+                                    "op": "if",
+                                    "args": [
+                                      {
+                                        "op": "le",
+                                        "args": [
+                                          {
+                                            "fact": "tanf_budget_group_size"
+                                          },
+                                          6
+                                        ]
+                                      },
+                                      190700,
+                                      {
+                                        "op": "if",
+                                        "args": [
+                                          {
+                                            "op": "le",
+                                            "args": [
+                                              {
+                                                "fact": "tanf_budget_group_size"
+                                              },
+                                              7
+                                            ]
+                                          },
+                                          220300,
+                                          {
+                                            "op": "if",
+                                            "args": [
+                                              {
+                                                "op": "le",
+                                                "args": [
+                                                  {
+                                                    "fact": "tanf_budget_group_size"
+                                                  },
+                                                  8
+                                                ]
+                                              },
+                                              245800,
+                                              {
+                                                "op": "add",
+                                                "args": [
+                                                  245800,
+                                                  {
+                                                    "op": "mul",
+                                                    "args": [
+                                                      23600,
+                                                      {
+                                                        "op": "sub",
+                                                        "args": [
+                                                          {
+                                                            "fact": "tanf_budget_group_size"
+                                                          },
+                                                          8
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "fact": "shelter_costs"
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "fact": "vermont_chittenden_county"
+                      },
+                      54000,
+                      49000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": 49.6,
+          "mode": "floor",
+          "step": 100
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "Basic Need Standards",
+          "quote": "Basic Needs $644 $942 $1236 $1478 $1733 $1907 $2203 $2458 Add $236\nfor each additional\nperson",
+          "quote_sha256": "d7fdf3746ee17844e79bf5519b5e2b6762036874dd74126b0ace7d2f990e4db0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Procedure P-2230A (24-16)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules-Adopted/B24-16.pdf",
+          "locator": "Determine household maximum benefit",
+          "quote": "Add the housing standard ($450 for Chittenden County, $400 for outside Chittenden County)\n3. Add up to the special housing allowance (maximum of $90) 4. Multiply by the ratable reduction (0.496)",
+          "quote_sha256": "ea1450bd19203b1612e5e61b25db98335c0d5837534ab001c6cb87134a986d53",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Eligibility Rules, Rule 2239 (08/01/2024, 23-28)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules/2200-Reach-Up.pdf",
+          "locator": "2239(b)",
+          "quote": "b. The payment standard is reduced by the rateable reduction, which is 49.6 percent of the household's needs standard, because funding is insufficient to meet 100 percent of the need standard.",
+          "quote_sha256": "7a2a368d0a9584a0de4bea3fe497462b81356c7bec3f2827b4dd49d75f721200",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont TANF State Plan, October 1, 2024 to December 31, 2027, Attachment C",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/Benefits/VT-TANF-State-Plan-2024-2027.pdf",
+          "locator": "Program income levels",
+          "quote": "(2) multiplying the sum by the ratable reduction percentage (49.6%), and (3) rounding the result down.",
+          "quote_sha256": "d1ad5d964bbcdab6b30f9194b721efa960cca1e4c709dd9ae685d2a03344e612",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "Counts what the family pays for housing up to the housing standard, then up to $90 more, so $490 or $540 in all. The figures were read in the agency procedure still posted on December 25, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people outside Chittenden County paying $900: $856",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "shelter_costs": 90000,
+        "vermont_chittenden_county": false
+      },
+      "expect": 85600
+    },
+    {
+      "name": "Three people in Chittenden County paying $900: $880",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "shelter_costs": 90000,
+        "vermont_chittenden_county": true
+      },
+      "expect": 88000
+    },
+    {
+      "name": "Three people who pay nothing for housing: $613",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "shelter_costs": 0,
+        "vermont_chittenden_county": false
+      },
+      "expect": 61300
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/tanf/tanf-payment-standard-vt.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

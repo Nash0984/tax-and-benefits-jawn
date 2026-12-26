@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2006-07-01"
       },
       "status": "active",
       "logic": {
@@ -79,11 +79,29 @@
         },
         {
           "citation": "DC DHS, Temporary Cash Assistance for Needy Families",
-          "role": "explains",
+          "role": "sets",
           "url": "https://dhs.dc.gov/service/tanf-district-families",
           "locator": "Income Limits and Maximum Monthly TANF Benefit Amounts",
           "quote": "| 3 | $803 | $963 |",
           "quote_sha256": "6f54132777f821a5c5f7c88355b0a61253151e7ef3c29f537ce5ce09bfe9d590",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table I.E.1",
+          "quote": "D.C. Net income 100% of Payment Level",
+          "quote_sha256": "72090d29e0421c16755ff74b17a3e855a1340ced2ae0fde5a2392670f385dac4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table I.E.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table I.E.2",
+          "quote": "D.C. $160",
+          "quote_sha256": "a70b302f4fb2f9bb41f925798c319659a49f5aa200ddd848a81c02e61dfad291",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -94,10 +112,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "DC has no 200 percent of poverty limit for cash assistance. Income after the $160 work expense must not exceed the payment level ($803 for 3)."
+        "reason": "HHS shows the payment level test with the $160 disregard on July 1, 2006. The 2000 edition had $100."
       },
       "title": "DC TANF: an applicant meets the income test when income after the $160 work expense and dependent care deductions does not exceed the payment level for the family size",
-      "notes": "For an applicant, countable_income is income after $160 of each worker's earnings and dependent care costs. The payment level is $803 for 3 for both October 2025 and October 2026, so one worker may earn $963 at application. D.C. Code 4-205.10(a) also names a gross income test at 100 percent of the standard of assistance; the agency's published earnings limits allow the $160 first, and this rule follows them. Workbook source file: stateRules.ts."
+      "notes": "For an applicant, countable_income is income after $160 of each worker's earnings and dependent care costs. The payment level is $803 for 3 for both October 2025 and October 2026, so one worker may earn $963 at application. D.C. Code 4-205.10(a) also names a gross income test at 100 percent of the standard of assistance; the agency's published earnings limits allow the $160 first, and this rule follows them. Workbook source file: stateRules.ts. In effect by July 1, 2006; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

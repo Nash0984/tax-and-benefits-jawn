@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ct",
-  "title": "Connecticut earned income credit for tax year 2026",
-  "statement": "The Connecticut earned income tax credit for tax year 2026, in cents: 40 percent of the federal credit, plus $250 with a qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Connecticut earned income credit for tax years 2026 and later",
+  "statement": "The Connecticut earned income tax credit for tax years 2026 and later, in cents: 40 percent of the federal credit, plus $250 with a qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Connecticut Department of Revenue Services",
   "jurisdiction": "CT",
@@ -106,6 +106,93 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 40,
+              "mode": "half-up"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "eitc_qualifying_children"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "federal_eitc"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                25000,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Conn. Gen. Stat. 12-704e(a), 2026 Supplement",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_229.htm",
+          "quote": "As used in this section, “applicable percentage” means (1) twenty-three per cent for taxable years commencing prior to January 1, 2021, (2) thirty and one-half per cent for taxable years commencing on or after January 1, 2021, and prior to January 1, 2023, and (3) forty per cent for taxable years commencing on or after January 1, 2023.",
+          "quote_sha256": "39c43796610d6a519ba5f086efddfd28a044cfed2c70ef9c1f330dd767ea8db1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 12-704e(b), 2026 Supplement",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_229.htm",
+          "quote": "If the taxpayer is eligible for the credit under this section and has at least one qualifying child for federal income tax purposes, such taxpayer shall be allowed an additional two hundred fifty dollars for the amount of the credit.",
+          "quote_sha256": "d1b855114207c6b81878ac108611e81350188ee8b91f6c6ea9932c8e7f775b44",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 12-704e(b), 2026 Supplement",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_229.htm",
+          "quote": "If the amount of the credit allowed pursuant to this section exceeds the taxpayer's liability for the tax imposed under this chapter, the Commissioner of Revenue Services shall treat such excess as an overpayment and, except as provided under section 12-739 or 12-742, shall refund the amount of such excess, without interest, to the taxpayer.",
+          "quote_sha256": "ff99fb883191e9c293720bc4d7cc6182bacb9c15d37fcd153ef7e2b9545f808d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The legislature's list of 2026 acts that change taxes (report 2026-R-0076) names no change to this credit."
     }
   ],
   "tests": [
@@ -135,6 +222,15 @@
         "eitc_qualifying_children": 1
       },
       "expect": 0
+    },
+    {
+      "name": "$2,000 federal credit, one child: $800 plus $250 is $1,050 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "eitc_qualifying_children": 1
+      },
+      "expect": 105000
     }
   ],
   "origin": [

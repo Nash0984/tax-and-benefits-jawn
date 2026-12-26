@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.ny"
   ],
-  "title": "New York ssi state supplement",
-  "statement": "New York ssi state supplement",
+  "title": "New York SSI State supplement, individual living alone",
+  "statement": "New York SSI State supplement, individual living alone",
   "program": "ssi",
   "jurisdiction": "NY",
   "kind": "parameter",
@@ -15,30 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 8700,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column stateSupplementSSI (no citation in the source row)",
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/ny.html",
+          "quote": "|Living alone |A |651.00 |950.00 |87.00 |104.00 |",
+          "quote_sha256": "156d81ff8e10abdf1b4299a4b3585c8b3370f122632d8c32d112f7c22159bfd7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OPWDD, 2026 SSI and SSP Maximum Monthly Benefit Levels Chart",
           "role": "sets",
           "url": "https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf",
           "quote": "A | A | Living Alone | $994 | $87 | $1,081",
-          "quote_sha256": "3cabe905e613dab2b2af754fba4a3be6b746aba0e83a85947c7adb66999627dd"
+          "quote_sha256": "3cabe905e613dab2b2af754fba4a3be6b746aba0e83a85947c7adb66999627dd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York pays $87 a month to a person living alone. SSA showed the same $87 in January 2004, and the 2026 chart still shows it."
       },
-      "title": "New York ssi state supplement",
-      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New York SSI State supplement, individual living alone",
+      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. In effect by January 1, 2004; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

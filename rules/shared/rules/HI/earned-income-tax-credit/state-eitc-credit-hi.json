@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.hi",
-  "title": "Hawaii earned income credit for tax year 2026",
-  "statement": "The Hawaii refundable earned income tax credit for tax year 2026, in cents: 40 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Subsection (a) is marked for repeal and reenactment on December 31, 2027 (L 2023, c 163, sec. 5); tax year 2026 is unaffected.",
+  "title": "Hawaii earned income credit for tax years 2026 and 2027",
+  "statement": "The Hawaii refundable earned income tax credit for tax years 2026 and 2027, in cents: 40 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Subsection (a) is marked for repeal and reenactment on December 31, 2027 (L 2023, c 163, sec. 5); tax years 2026 and 2027 are unaffected.",
   "program": "earned-income-tax-credit",
   "agency": "Hawaii Department of Taxation",
   "jurisdiction": "HI",
@@ -65,12 +65,81 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Subsection (a) is marked for repeal and reenactment on December 31, 2027 (L 2023, c 163, sec. 5); tax year 2026 is unaffected."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 40,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS 235-55.75(a), in the Department of Taxation copy of chapter 235",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/legal/hrs/hrs_235.pdf",
+          "quote": "Unless otherwise provided by law, the tax credit, for the appropriate taxable year, shall be forty per cent of the federal earned income tax credit allowed and properly claimed under section 32 of the Internal Revenue Code and reported as such on the individual’s federal income tax return.",
+          "quote_sha256": "9b96e47f35c2fb3ba6b33cd940ccdbadd88122d2fa6f48430ebb9f3eec4ea1c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Session Laws of Hawaii 2023, Act 163, section 5",
+          "role": "sets",
+          "url": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2023/SLH2023_Act163.pdf",
+          "quote": "This Act, upon its approval, shall apply to taxable years beginning after December 31, 2022; provided that on December 31, 2027, this Act shall be repealed and sections 235-55.6(c), 235-55.75(a), and 235-55.85(b), Hawaii Revised Statutes, shall be reenacted in the form in which they read on the day prior to the effective date of this Act.",
+          "quote_sha256": "80e5582b9c8def7ddf9839a8a02b62d1c51958c6140d0fd00cf81a83c9e86b3d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii Department of Taxation, Form N-356 instructions, Rev. 2024 (line breaks joined)",
+          "role": "explains",
+          "url": "https://files.hawaii.gov/tax/forms/2024/n356_i.pdf",
+          "quote": "amends the earned income tax credit for taxable years 2023 to 2027 by increasing the tax credit amount from 20% to 40% of the federal earned income tax credit allowed and properly claimed on the individual’s federal income tax return.",
+          "quote_sha256": "ba34e47e1274c5d32462dfd9dc08426dc15c2464efc36bdec5b0ec9b95005daa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 235-55.75(d)",
+          "role": "sets",
+          "locator": "235-55.75(d)",
+          "quote": "If the tax credit claimed by the taxpayer under this section exceeds the amount of the income tax payments due from the taxpayer, the excess of credit over payments due shall be refunded to the taxpayer;",
+          "quote_sha256": "6607e17381df143c27b64202299ade1ea477b2f262275a9c76314c3c83c3c4c8",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2023 law keeps the 40 percent for tax year 2027, its last year."
+      },
+      "notes": "Tax year 2027 is the last year at 40 percent. The 2023 law ends on December 31, 2027 and the credit goes back to 20 percent. A 2026 bill to extend it to 2032 (S.B. 3125) passed as Act 24 without the extension."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $800",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 80000
+    },
+    {
+      "name": "$2,000 federal credit: $800 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

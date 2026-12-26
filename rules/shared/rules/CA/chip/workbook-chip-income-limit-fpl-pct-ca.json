@@ -15,30 +15,58 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 322,
       "legal_basis": [
         {
-          "citation": "California C-CHIP - DHCS FPL Letter 25-01 (322% FPL for C-CHIP counties) - Cal. Welf. & Inst. Code Sec. 14005.26",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Footnote 7",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... California has a separate CHIP program in four counties that covers children up to 317% of the FPL in three of the counties and 411% of the FPL in one of the counties.",
+          "quote_sha256": "c578ea7e9ac55a51d27b217ab4d35dba4debedb58773de13cf025577d984c917",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026)",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Note 5",
+          "quote": "children in three counties are covered above 261 percent FPL up to 317 percent FPL through a separate CHIP program.",
+          "quote_sha256": "6fc43fd5d036c792965a24acc6294bf79d89296bf8b06349d1801f080c008846",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "California DHCS, Program Income Eligibility Comparison 2025",
+          "role": "explains",
           "url": "https://www.dhcs.ca.gov/services/HACCP/Documents/Program-Income-Eligibility-Comparison2025.pdf",
           "quote": "C-CHIP ... with a MAGI above 266%, up to and including 322% FPL",
-          "quote_sha256": "f678483af9af2efbaaa26a1927f7e21617e6315df04848084f126e8e84e809ad"
+          "quote_sha256": "f678483af9af2efbaaa26a1927f7e21617e6315df04848084f126e8e84e809ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS lists the 317 percent county CHIP in its table of standards effective January 1, 2014, and MACPAC still shows it. With the 5 point disregard that is 322 percent."
       },
       "title": "CA CHIP income limit (% FPL)",
-      "notes": "notes: 322% applies to C-CHIP in San Francisco, Santa Clara, San Mateo counties. Standard Medi-Cal for children is 266% statewide.. Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "notes: 322% applies to C-CHIP in San Francisco, Santa Clara, San Mateo counties. Standard Medi-Cal for children is 266% statewide.. Workbook source file: seedChipIncomeLimits.ts. Limit for the separate CHIP in three counties. The percent includes the 5 point disregard; the standard itself is 317 percent. In 2014 a fourth county had a limit of 411 percent, so the list of counties was not the same as today."
     }
   ],
   "origin": [

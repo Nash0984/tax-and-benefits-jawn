@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-06-24"
       },
       "status": "active",
       "logic": {
@@ -51,24 +51,35 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 245.6(b)(4); 42 U.S.C. Sec. 1758(b)(3)(F)",
+          "citation": "7 CFR 245.2",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-245.2",
+          "locator": "Categorically eligible",
           "quote": "Categorically eligible means considered income eligible for free meals or free milk, as applicable, based on documentation that a child is a member of a Family, as defined in this section, and one or more children in that family are receiving assistance under SNAP, FDPIR or the TANF program, as defined in this section.",
-          "quote_sha256": "8246ca1d0a26b0020ef6f473f7721637e1d4a9dd31fba6151a9ac29e261429d0"
+          "quote_sha256": "8246ca1d0a26b0020ef6f473f7721637e1d4a9dd31fba6151a9ac29e261429d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "76 FR 22785 (Apr. 25, 2011)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/app/details/FR-2011-04-25/2011-9457",
+          "locator": "Dates",
+          "quote": "Effective date: This rule is effective June 24, 2011.",
+          "quote_sha256": "793bcfd88f87ab5397d14315939a18d2e82556b3ccc843d0949df3dd7988d9bd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2011 rule added this definition, effective June 24, 2011. Older rules already covered children in SNAP and welfare households."
       },
       "title": "NSLP Direct Certification - SNAP/TANF/FDPIR Enrollment",
-      "notes": "Children in households receiving SNAP, TANF, or FDPIR (Food Distribution Program on Indian Reservations) are directly certified for free meals without a separate income application. Schools match enrollment data against state agency records. Medicaid matching for direct certification is available in states that have implemented the Community Eligibility Provision (CEP) option. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Children in households receiving SNAP, TANF, or FDPIR (Food Distribution Program on Indian Reservations) are directly certified for free meals without a separate income application. Schools match enrollment data against state agency records. Medicaid matching for direct certification is available in states that have implemented the Community Eligibility Provision (CEP) option. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The present definition, which names all three programs and covers every child in the family, took effect June 24, 2011."
     }
   ],
   "origin": [

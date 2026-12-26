@@ -72,6 +72,51 @@
       },
       "title": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
       "notes": "$1,055 minus the $994 federal rate, plus the $20 general exclusion. The agency had not posted the 2027 standard on 2026-12-25. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 8100,
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. 256D.44, subd. 1",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/256D.44",
+          "quote": "The state standards of assistance for basic needs must increase by an amount equal to the dollar value, rounded up to the nearest dollar, of any cost of living increases in the Supplemental Security Income program.",
+          "quote_sha256": "2364aa672d5f30741f7e6460d9e7eaf4d1f5f82f182b95c1ba67b5cc70d629a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Social Security Administration, SSI Federal Payment Amounts for 2027",
+          "role": "explains",
+          "url": "https://www.ssa.gov/oact/cola/SSI.html",
+          "quote": "The monthly maximum Federal amounts for 2027 are $1,029 for an eligible individual",
+          "quote_sha256": "4f342001af203a98bf9c2c2e9e21db560da720a931b9278a7358b82f942a7317",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law raises the Minnesota standard by the same dollars as the federal SSI raise, so the gap the grant fills stays at $81."
+      },
+      "title": "Minnesota Supplemental Aid for an SSI recipient living alone, monthly",
+      "notes": "The federal rate rises $35, from $994 to $1,029. The standard rises $35 too, from $1,055 to $1,090. $1,090 minus $1,029, plus the $20 general exclusion, is $81. The agency had not posted the 2027 standard on December 25, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 8100
     }
   ],
   "origin": [

@@ -45,7 +45,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-12-31"
       },
       "status": "active",
       "logic": {
@@ -147,11 +147,20 @@
         },
         {
           "citation": "55 Pa. Code 165.31(c)(1)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.pacodeandbulletin.gov/Display/pacode?d=.&file=/secure/pacode/data/055/chapter165/s165.31.html",
           "locator": "Subsection (c)(1)",
           "quote": "After receiving cash assistance for 24 months, whether the months are consecutive or interrupted, a nonexempt individual shall, as a condition of eligibility or continuing eligibility for cash assistance, participate for an average of at least 20 hours per week",
           "quote_sha256": "fde28763e54ed81dd36a57b23ce9206844a3bda76caaa74a5fcd0c4e132a94e7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Cash Assistance Handbook 135.2, 2019 archive",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2019-2/CASH/135_Employment_and_Training_Requirements/135_2_Exemptions_from_RESET_Enrollment.htm",
+          "locator": "135.2",
+          "quote": "funded childcare must participate for a minimum of 55 hours per week. ... Who does not get federally-funded childcare must participate for a minimum of 35 hours per week.",
+          "quote_sha256": "6e7fbc622a5f70664b378cf6f73b05e0f351399510a8e4267deabf1f3ba6d59a",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -162,10 +171,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 30 and 35 hours are in the state handbook, so the 2026-12-06 note is partly wrong. The rule left out two cases: 20 hours for a single parent with a child under six, and 55 combined hours for two parents with federally funded child care."
+        "reason": "The agency handbook archived in 2019 states the 35 and 55 hour rules."
       },
       "title": "Pennsylvania TANF (RESET) weekly work hours: single parents 20 with a child under six, otherwise 30; two-parent families 35 combined, or 55 with federally funded child care",
-      "notes": "receives_federally_funded_child_care is a new fact. The handbook sets the weekly hours; the code sets a floor of 20 hours. Different hours apply to parents under 22 in school and when one parent is disabled. Workbook source file: stateRules.ts."
+      "notes": "receives_federally_funded_child_care is a new fact. The handbook sets the weekly hours; the code sets a floor of 20 hours. Different hours apply to parents under 22 in school and when one parent is disabled. Workbook source file: stateRules.ts. In effect by December 31, 2019; the true start is not shown and may be earlier. The 20 hour floor for one parent dates from March 3, 1997."
     }
   ],
   "tests": [

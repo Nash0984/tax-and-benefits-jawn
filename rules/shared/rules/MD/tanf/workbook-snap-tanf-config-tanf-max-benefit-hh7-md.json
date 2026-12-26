@@ -77,6 +77,50 @@
       "effective": {
         "from": "2027-01-01"
       },
+      "status": "active",
+      "value": 132700,
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS, FIA Information Memo 26-13, FIP Schedule - R",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-13-IM-2026-TCA-TDAP-Benefit-Increase.pdf",
+          "quote": "Effective January 1, 2026, the monthly benefit amounts for TCA follow the Family Investment Program (FIP) Schedule below ... 7 $1,327 $132 $265",
+          "quote_sha256": "97bd3a11bcbd581a9cc1f15c486bbbfb0de8fda2e65c99535350de425017d5d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, Family Investment Administration Programs Income Guidelines as of October 2026, TCA column",
+          "role": "implements",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20%28SNAP%29/115%20Categorical%20Eligibility/October%202026%20Income%20Guidelines-%20revised%209.2026.pdf",
+          "quote": "7 $1,327 $5,421 $4,170 $8,340 $1,616",
+          "quote_sha256": "f5dba2eb16b941f0069d9454befa1d9408556179f4a5fcc28d4d23295b50837b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS report to the General Assembly, MD Minimum Living Level and TCA Benefit Levels, October 1, 2026 (2026 Joint Chairmen's Report p. 197)",
+          "role": "explains",
+          "url": "https://dlslibrary.state.md.us/publications/JCR/2026/2026_197-198.pdf",
+          "quote": "Since the availability and timing of contingency funding remain uncertain, the Department will evaluate whether adequate TANF carryover funds exist to fund the projected cost of the benefit increase.",
+          "quote_sha256": "277906290cd31dd986dab7d79dd99dc977d2c4d3d237edf251f2fa20a55dd372",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 schedule has a start date and no end date. Each schedule stands until the agency replaces it, as memo 26-13 replaced 25-12. The announced 2027 raise is not confirmed, so the 2026 amount carries on."
+      },
+      "title": "Maryland TANF maximum benefit, household of 7",
+      "notes": "The agency plans a raise from January 1, 2027, held here as a draft. Law calls for it (Human Services 5-316(a)(1)(i): cash aid plus SNAP at least 61.25 percent of the minimum living level). Its report leaves the money open. When the agency confirms it, activate the draft and end this version. Last year the agency paid the new amounts from January 1 and posted the memo on March 4."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
       "status": "draft",
       "value": 139900,
       "legal_basis": [
@@ -110,6 +154,14 @@
       },
       "title": "Maryland TANF maximum benefit, household of 7",
       "notes": "Announced amount. DHS says funding is subject to confirmation, and its 2027 schedule memo was not posted by December 25, 2026. The DHS report misprints the start date as January 1, 2026. Workbook source file: federalBenefitTables.ts. Draft: the source says the 2027 funding still needs confirmation, and the agency has not posted its 2027 schedule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 132700
     }
   ],
   "origin": [
