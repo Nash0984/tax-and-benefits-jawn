@@ -204,6 +204,49 @@ test('local and first-application income limits use the measure in force on the 
   assert.equal(await met(packageOn(bill, '2026-12-26'), bill, { documentAgeDays: 63 }), false);
 });
 
+test('child care and CHIP income limits match each jurisdiction’s table, on both sides of a change', async () => {
+  const limits = [
+    ['fr_az_ccdf_100fpl', '2026-12-26', 165, 'federalPovertyLevel'], // A.R.S. 46-803(D)
+    ['fr_az_ccdf_100fpl_full', '2026-12-26', 165, 'federalPovertyLevel'],
+    ['fr_ca_ccdf_70smi', '2026-12-26', 85, 'stateMedianIncome'], // Cal. Welf. & Inst. Code 10271.5
+    ['fr_dc_ccdf_400fpl', '2026-12-26', 300, 'federalPovertyLevel'], // OSSE sliding fee scale, October 25, 2024
+    ['fr_de_ccdf_185fpl', '2026-09-30', 200, 'federalPovertyLevel'], // Delaware Purchase of Care income limits
+    ['fr_de_ccdf_185fpl', '2026-10-01', 225, 'federalPovertyLevel'],
+    ['fr_de_ccdf_185fpl_full', '2026-10-01', 225, 'federalPovertyLevel'],
+    ['fr_ga_ccdf_85smi', '2025-10-05', 30, 'stateMedianIncome'], // Georgia CAPS letters and Appendix A
+    ['fr_ga_ccdf_85smi', '2026-03-01', 40, 'stateMedianIncome'],
+    ['fr_ga_ccdf_85smi', '2026-03-02', 50, 'stateMedianIncome'],
+    ['fr_ga_ccdf_85smi_full', '2026-12-26', 50, 'stateMedianIncome'],
+    ['fr_il_ccdf_185fpl', '2026-12-26', 225, 'federalPovertyLevel'], // Illinois CCAP Policy Manual 01.02.01
+    ['fr_in_ccdf_127fpl', '2026-04-04', 150, 'federalPovertyLevel'], // Indiana FSSA, effective April 5, 2026
+    ['fr_in_ccdf_127fpl', '2026-04-05', 135, 'federalPovertyLevel'],
+    ['fr_md_ccdf_60smi', '2026-12-26', 75, 'stateMedianIncome'], // MSDE, June 12, 2026
+    ['fr_mi_ccdf_150fpl', '2026-12-26', 200, 'federalPovertyLevel'], // Michigan RFT 270, October 1, 2026
+    ['fr_pa_ccdf_235fpl', '2026-12-26', 200, 'federalPovertyLevel'], // 55 Pa. Code 3042.31(a)
+    ['fr_az_chip_income_200fpl', '2026-12-26', 225, 'federalPovertyLevel'], // AHCCCS, February 1, 2026
+    ['fr_pa_chip_income_300fpl', '2026-12-26', 314, 'federalPovertyLevel'], // Pennsylvania CHIP handbook 1.1
+  ];
+  for (const [id, date, percent, measure] of limits) {
+    const pkg = packageOn(id, date);
+    assert.equal(await met(pkg, id, { monthlyGrossIncome: percent * 50, [measure]: 5000 }), true, `${id} on ${date}`);
+    assert.equal(await met(pkg, id, { monthlyGrossIncome: percent * 50 + 1, [measure]: 5000 }), false, `${id} on ${date}`);
+  }
+});
+
+test('a child care renewal says that the first-application limit is not the renewal limit', () => {
+  const renewal = (id) => staffReviewReasons(packageOn(id, '2026-12-26'), 'zz', '2026-12-26', 'renewal').staffReviewReasons[0].detail;
+  assert.match(renewal('fr_pa_ccdf_235fpl'), /At renewal the limit is 235% of the poverty level or 85% of state median income/);
+  assert.match(renewal('fr_dc_ccdf_400fpl'), /up to 85% of state median income/);
+  const application = staffReviewReasons(packageOn('fr_pa_ccdf_235fpl', '2026-12-26'), 'pa', '2026-12-26', 'application');
+  assert.deepEqual(application, {});
+});
+
+test('the Pennsylvania application form files CHIP under the corrected limit', () => {
+  const offered = applicationProgramCatalog({ stateCode: 'PA', catalog, policyDate: '2026-12-26' }).availablePrograms;
+  const chip = catalog.get(offered.find(({ code }) => code === 'CHIP').packageId);
+  assert.match(chip.rules[0].ruleName, /314% of the federal poverty level/);
+});
+
 test('Kansas cash income and the Marketplace floor go to staff with the reason', () => {
   const kansas = packageOn('fr_ks_tanf_income_38fpl', '2026-12-26');
   assert.equal(kansas.encodings.some(({ id }) => id === 'fr_ks_tanf_income_38fpl'), false);
