@@ -1,9 +1,11 @@
 // The rule changes page. The server builds the list from the rules that were loaded, so nothing here is kept by hand.
+import { legalStatusMark, legalSteps } from './legal-status.js';
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
 
 const PAGE_SIZE = 25;
 const KINDS = [
   ['', 'All changes'],
+  ['status', 'Legal status'],
   ['figure', 'Amounts and limits'],
   ['test', 'Tests and calculations'],
   ['new', 'New rules'],
@@ -66,19 +68,28 @@ function whatChanged(change, today) {
       : h('span', { class: 'chip chip-waiting' }, 'No longer used')
     : change.kind === 'new' ? h('span', { class: 'chip chip-ready' }, 'New') : null;
   const through = change.ends ? ` through ${longDate(change.ends)}` : '';
-  const starts = change.starts
+  const starts = change.kind === 'status' ? h('span', { class: 'change-date' }, `Since ${longDate(change.starts)}`) : change.starts
     ? change.starts > today ? [h('span', { class: 'chip chip-check' }, `Starts ${longDate(change.starts)}`), through ? h('span', { class: 'change-date' }, `Runs${through}`) : null]
       : h('span', { class: 'change-date' }, `In effect since ${longDate(change.starts)}${through && `,${through}`}`) : null;
   const others = change.otherTitles?.length
     ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
       h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
-  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others];
+  // Case results say when no status is recorded. Repeating that on every row here would bury the changes.
+  const standing = (change.legalStatuses ?? []).map(change.kind === 'status' ? legalSteps : legalStatusMark);
+  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
 }
+
+const STEP_MEANING = new Map([
+  ['Proposed', 'The agency proposed this rule. It is not in effect.'],
+  ['Final', 'The rule was published as final.'],
+  ['Challenged in court', 'A lawsuit asks a court to set this rule aside. A lawsuit alone does not change the rule.'],
+  ['Stopped by a court', 'A court order stopped this rule.'],
+]);
 
 function why(change) {
   const source = change.source;
   return [
-    h('p', {}, change.why ?? WITHOUT_REASON.get(change.kind) ?? 'No reason was recorded. Read the source for the details.'),
+    h('p', {}, change.why ?? STEP_MEANING.get(change.kind === 'status' ? change.after : '') ?? WITHOUT_REASON.get(change.kind) ?? 'No reason was recorded. Read the source for the details.'),
     h('p', { class: 'change-source' }, 'Source: ', source?.url
       ? h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.citation, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'))
       : source?.citation ?? 'none recorded'),
@@ -137,7 +148,7 @@ function fillFilters(data) {
       .map(({ name, count: total }) => h('option', { value: name, selected: name === filters.program }, `${name} (${count(total)})`)));
   const total = Object.values(data.kinds).reduce((sum, value) => sum + value, 0);
   const focused = document.activeElement?.name === 'kind';
-  kindBox.replaceChildren(...KINDS.map(([value, label]) => h('label', { class: 'change-kind' },
+  kindBox.replaceChildren(...KINDS.filter(([value]) => value !== 'status' || data.kinds.status || filters.kind === 'status').map(([value, label]) => h('label', { class: 'change-kind' },
     h('input', { type: 'radio', name: 'kind', value, checked: value === (filters.kind ?? '') }),
     h('span', { class: 'change-kind-count' }, count(value ? data.kinds[value] : total)), h('span', {}, label))));
   if (focused) kindBox.querySelector('input:checked')?.focus();

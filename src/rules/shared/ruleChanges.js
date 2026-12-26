@@ -1,11 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
-import { validRuleDate } from './dates.js';
+import { easternDay, validRuleDate } from './dates.js';
 import { ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
+import { legalStatusOn } from './legalStatus.js';
 import { changedEntries, plainFigure, plainReason, plainRuleTitle } from './ruleChangeWords.js';
 
 export const RULE_CHANGES_FORMAT = 'rule-changes/1';
-export const RULE_CHANGE_KINDS = ['figure', 'test', 'new', 'ended'];
+export const RULE_CHANGE_KINDS = ['status', 'figure', 'test', 'new', 'ended'];
 const MAX_ENTRIES = 4;
 
 const recordKey = (record) => [record.program, record.jurisdiction, record.id].map(ruleCode).join('\n');
@@ -17,8 +18,6 @@ const lastBefore = (record, on) => (record?.versions ?? []).filter((version) => 
   && validRuleDate(version.effective?.to) && version.effective.to < on)
   .sort((a, b) => b.effective.to.localeCompare(a.effective.to))[0] ?? null;
 const shiftDay = (day, by) => new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
-/** Federal rules start on Eastern time dates, so a day here follows that clock and not the server's. */
-export const easternDay = (moment) => moment.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 
 const isTable = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
@@ -55,6 +54,24 @@ function describe(before, after, record) {
 }
 
 /**
+ * A new proposal, lawsuit or court order. The first time that a rule is recorded as final is not news, because it was
+ * final before anyone wrote that down.
+ */
+function legalStatusChange(was, now, on) {
+  const version = versionOn(now, on) ?? now?.versions.at(-1);
+  const after = legalStatusOn(version, on);
+  const before = legalStatusOn(versionOn(was, on) ?? was?.versions.at(-1), on);
+  const same = after.state === before.state && after.since === before.since && after.covers === before.covers;
+  // Each year's version of a figure is published anew, so final after final is the ordinary yearly update.
+  if (after.state === 'not_recorded' || same || after.state === 'final' && ['not_recorded', 'final'].includes(before.state)) return null;
+  return {
+    kind: 'status', program: now.program, jurisdiction: now.jurisdiction, title: plainRuleTitle(now.title, now.jurisdiction),
+    before: before.state === 'not_recorded' ? null : before.label, after: after.label, starts: after.since, ends: null,
+    why: after.note ?? null, source: after.source, rules: [now.id],
+  };
+}
+
+/**
  * Compares two lists of rule records and returns each rule whose answer differs on the day the newer one was loaded, or
  * on a later day when a dated version starts or ends. `loadedOn` is the day this app began to use the newer rules.
  */
@@ -63,6 +80,12 @@ export function compareRuleRecords(older, newer, loadedOn) {
   const oldByKey = new Map(older.map((record) => [recordKey(record), record]));
   const newByKey = new Map(newer.map((record) => [recordKey(record), record]));
   const merged = new Map();
+  const addRow = (same, change) => {
+    const row = merged.get(same);
+    if (!row) { merged.set(same, change); return; }
+    row.rules.push(...change.rules);
+    if (![row.title, ...row.otherTitles ?? []].includes(change.title)) (row.otherTitles ??= []).push(change.title);
+  };
     for (const key of new Set([...oldByKey.keys(), ...newByKey.keys()])) {
     const was = oldByKey.get(key);
     const now = newByKey.get(key);
@@ -70,6 +93,12 @@ export function compareRuleRecords(older, newer, loadedOn) {
     const versions = [was, now].flatMap((item) => item?.versions ?? []).filter((version) => version.status === 'active');
     const later = versions.flatMap(({ effective }) => [effective?.from, validRuleDate(effective?.to) ? shiftDay(effective.to, 1) : null])
       .filter((day) => day > loadedOn);
+    const statusChange = legalStatusChange(was, now, loadedOn);
+    if (statusChange) {
+      // One order or lawsuit can cover several rules. They share a row.
+      const { title, rules, ...shared } = statusChange;
+      addRow(JSON.stringify(shared), statusChange);
+    }
     let previous = null;
     let listed = false;
     for (const on of [loadedOn, ...new Set(later.sort())]) {
@@ -88,6 +117,8 @@ export function compareRuleRecords(older, newer, loadedOn) {
         ?? now?.versions.at(-1) ?? before;
       // No law sets an app's own setting, so a change to one is not a rule change.
       if (inspectRuleSources(record, told).appSetting) continue;
+      // A first record of a proposal is listed once, as its legal status.
+      if (!was && legalStatusOn(after, loadedOn).state === 'proposed') break;
       const kind = !after ? 'ended' : !was ? 'new' : after.logic || before?.logic ? 'test' : 'figure';
       const documented = told.change?.reason !== before?.change?.reason;
       const change = {
@@ -106,12 +137,7 @@ export function compareRuleRecords(older, newer, loadedOn) {
       const oneRow = kind === 'figure' && change.after || kind === 'ended' && change.before;
       const same = JSON.stringify([kind, change.program, change.jurisdiction, change.before, change.after, change.starts, change.ends,
         change.why, change.source?.url ?? change.source?.citation, oneRow ? '' : change.title, oneRow ? '' : change.entries]);
-      const row = merged.get(same);
-      if (!row) merged.set(same, { ...change, rules: [record.id] });
-      else {
-        row.rules.push(record.id);
-        if (![row.title, ...row.otherTitles ?? []].includes(change.title)) (row.otherTitles ??= []).push(change.title);
-      }
+      addRow(same, { ...change, rules: [record.id] });
       if (kind === 'new' || kind === 'ended') break;
     }
   }

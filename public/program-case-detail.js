@@ -6,6 +6,7 @@ import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evide
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { informationOnFilePanel } from './information-on-file.js';
 import { noticeAppealPanels } from './program-case-notices.js';
+import { legalStatusMark } from './legal-status.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote, ruleEvidenceGuideLink, staffNoteBoxes } from './evidence-help.js';
 
@@ -76,14 +77,15 @@ function residentInterviewPanel(interview) {
     ])));
 }
 
-function packagePanel(pkg) {
+function packagePanel(pkg, legalStatuses) {
   if (!pkg) return h('section', { class: 'pc-panel' }, h('h3', {}, 'Source package unavailable'),
     h('p', { class: 'pc-muted' }, 'The package attached to this case was not included in the response.'));
   const rules = (pkg.rules || []).map((rule) => h('article', { class: 'pc-rule' },
     h('strong', {}, rule.ruleName || rule.key || rule.id || 'Named rule'),
     h('p', {}, rule.description || 'No description supplied.'),
     rule.statutoryCitation ? h('p', {}, h('strong', {}, 'Citation: '), rule.statutoryCitation) : null,
-    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
+    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`),
+    legalStatuses ? legalStatusMark(legalStatuses[rule.id]) : null));
   const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
   return h('details', { class: 'disclosure pc-source-disclosure' },
     h('summary', {}, 'Source package, citations, and provenance'),
@@ -210,12 +212,13 @@ function historyStatus(item) {
   return { complete, state, aiOn, status: status || 'status unavailable' };
 }
 
-function ruleCheckRow(rule) {
+function ruleCheckRow(rule, legalStatuses) {
   const outcome = rule.met === true ? 'Met' : rule.met === false ? 'Not met' : 'Result not recorded';
   return h('article', { class: 'pc-rule' },
     h('strong', {}, `${outcome} · ${rule.ruleName || rule.key || rule.ruleId || 'Named rule'}`),
     rule.key ? h('p', { class: 'pc-source' }, `Rule key: ${rule.key}${rule.ruleId ? ` · Rule ID: ${rule.ruleId}` : ''}`) : null,
-    rule.citation ? h('p', {}, h('strong', {}, 'Citation: '), rule.citation) : h('p', { class: 'pc-source' }, 'No citation supplied for this check.'));
+    rule.citation ? h('p', {}, h('strong', {}, 'Citation: '), rule.citation) : h('p', { class: 'pc-source' }, 'No citation supplied for this check.'),
+    legalStatuses ? legalStatusMark(legalStatuses[rule.ruleId]) : null);
 }
 
 function assistancePanel(item) {
@@ -243,7 +246,7 @@ function technicalEvidence(item) {
     h('details', {}, h('summary', {}, 'Complete evaluation record'), h('pre', { class: 'pc-pre' }, evidenceText(item))));
 }
 
-function historyEntry(item) {
+function historyEntry(item, legalStatuses) {
   const state = historyStatus(item);
   const checks = Array.isArray(item.ruleChecks) ? item.ruleChecks : [];
   const manual = Array.isArray(item.manualRules) ? item.manualRules : [];
@@ -255,7 +258,7 @@ function historyEntry(item) {
         item.current === true ? 'This check still matches the current case.' : 'The record does not say whether this check still applies.'}`),
     reviewMarkNote(item),
     h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Results by rule'),
-      checks.length ? checks.map(ruleCheckRow) : h('p', { class: 'pc-muted' }, 'No individual rule results were recorded.')),
+      checks.length ? checks.map((rule) => ruleCheckRow(rule, legalStatuses)) : h('p', { class: 'pc-muted' }, 'No individual rule results were recorded.')),
     portfolioProofHelp(item.solver),
     manual.length ? h('section', { class: 'pc-history-manual' }, h('h4', {}, 'Manual rules recorded for this evaluation'),
       h('ul', { class: 'pc-list' }, manual.map((rule) => h('li', {}, typeof rule === 'string' ? rule :
@@ -269,10 +272,10 @@ function historyEntry(item) {
     technicalEvidence(item));
 }
 
-function historyPanel(history = [], showReviewGuide = false) {
+function historyPanel(history = [], showReviewGuide = false, legalStatuses = undefined) {
   return h('section', { class: 'pc-panel' }, h('h3', {}, 'Rule check history'),
     showReviewGuide ? h('p', {}, ruleEvidenceGuideLink()) : null,
-    history.length ? history.map(historyEntry) :
+    history.length ? history.map((item) => historyEntry(item, legalStatuses)) :
       h('p', { class: 'pc-muted' }, 'No rule checks are shown for this case.'));
 }
 
@@ -292,8 +295,9 @@ function snapBenefitPolicyPanel(view, applicant, actions, status) {
     h('ul', {}, [policy.federal, policy.jurisdiction].map((source) => h('li', {},
       `${source.id} · ${day(source.from)} through ${day(source.to)}`,
       h('ul', {}, source.sources.map(({ title, url }) => h('li', {}, h('a', { href: url, rel: 'noreferrer' }, title))))))),
-    current ? h('ul', { class: 'pc-list' }, current.ruleChecks.map(({ ruleName, met }) =>
-      h('li', {}, `${ruleName}: ${met ? 'Within the published limit' : 'Above the published limit'}.`))) : null,
+    current ? h('ul', { class: 'pc-list' }, current.ruleChecks.map(({ ruleId, ruleName, met }) =>
+      h('li', {}, `${ruleName}: ${met ? 'Within the published limit' : 'Above the published limit'}.`,
+        view.legalStatuses ? legalStatusMark(view.legalStatuses[ruleId]) : null))) : null,
     applicant ? null : h('div', { class: 'pc-actions' }, check, status));
 }
 
@@ -359,8 +363,8 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
   if (!applicant && (!view.intakePolicy || snapWorkflow)) children.push(staffActions(view, actions, status));
   if (!view.intakePolicy || snapWorkflow) children.push(...noticeAppealPanels(view, applicant, actions),
-    ...closingSections(view, applicant, actions, status), packagePanel(view.package));
-  if (!applicant) children.push(historyPanel(view.history, true));
+    ...closingSections(view, applicant, actions, status), packagePanel(view.package, view.legalStatuses));
+  if (!applicant) children.push(historyPanel(view.history, true, view.legalStatuses));
   else if (Array.isArray(view.history)) children.push(historyPanel(view.history));
   return children;
 }

@@ -1,6 +1,7 @@
 import { AppError } from '../../errors.js';
 import { listRuleChanges } from '../../rules/shared/ruleChangeHistory.js';
-import { easternDay, RULE_CHANGE_KINDS } from '../../rules/shared/ruleChanges.js';
+import { easternDay } from '../../rules/shared/dates.js';
+import { RULE_CHANGE_KINDS } from '../../rules/shared/ruleChanges.js';
 import { installedSharedRules } from '../../rules/shared/release.js';
 
 const CHANGE_FILTERS = ['jurisdiction', 'program', 'kind', 'offset', 'limit'];
@@ -31,10 +32,11 @@ export function registerSharedRuleRoutes({ route, cases, readJson, agencyRuntime
     const asked = query.get('jurisdiction') ?? (home && known(home) ? home : 'all');
     const kind = query.get('kind') ?? '';
     if (asked !== 'all' && !known(asked) || kind && !RULE_CHANGE_KINDS.includes(kind) || (query.get('program') ?? '').length > 200) throw invalid();
-    return { status: 200, body: { today: easternDay(clock()), ...listRuleChanges({
+    const today = easternDay(clock());
+    return { status: 200, body: { today, ...listRuleChanges({
       jurisdiction: asked === 'all' ? '' : asked, program: query.get('program') ?? '', kind,
       offset: whole('offset', 0, 1_000_000), limit: whole('limit', 25, 100),
-    }) } };
+    }, { today }) } };
   });
   route('POST', '/api/shared-rules/resolve', async (_match, request, user) => ({
     status: 200, body: cases.readSharedRule(await readJson(request), user),

@@ -100,6 +100,22 @@ test('an edit to the library’s own list of what it did not find is not a chang
   assert.deepEqual(compare(table(['copay']), table([])), []);
 });
 
+test('a new lawsuit or court order is listed as a change of legal status, and a first "final" is not', () => {
+  const recorded = (...steps) => [rule('r', [{ ...version('2026-01-01', 1), ...(steps.length ? { legal_status: { checked_on: '2026-12-26', steps } } : {}) }])];
+  const final = { state: 'final', on: '2026-11-12', citation: '91 FR 1', url: 'https://register.example.gov/1' };
+  const challenged = { state: 'challenged', on: '2026-12-20', citation: 'Court, No. 1', url: 'https://court.example.gov/1' };
+  assert.deepEqual(compare(recorded(), recorded(final)), []);
+  const [change, ...others] = compare(recorded(final), recorded(final, challenged));
+  assert.equal(others.length, 0, 'a lawsuit changes no figure');
+  assert.deepEqual([change.kind, change.before, change.after, change.starts, change.source.citation],
+    ['status', 'Final', 'Challenged in court', '2026-12-20', 'Court, No. 1']);
+  assert.deepEqual(compare(recorded(final), recorded({ ...final, on: '2026-12-01' })), [], 'a yearly update is final again');
+  const order = (covers) => ({ state: 'stopped', on: '2026-12-22', citation: 'Order', url: 'https://court.example.gov/2', covers, note: 'Members only.' });
+  assert.equal(compare(recorded(final, order('some')), recorded(final, order('everyone')))[0].kind, 'status', 'a wider order is news');
+  assert.deepEqual(compare([], recorded(final, challenged)).map(({ kind }) => kind), ['status', 'new']);
+  assert.deepEqual(compare([], recorded({ ...final, state: 'proposed' })).map(({ kind }) => kind), ['status']);
+});
+
 test('a table lists only the entries that differ, and never guesses the unit of a large number', () => {
   const record = { unit: 'json', title: 'Limits (percent of the poverty guideline)', statement: '', versions: [] };
   assert.deepEqual(changedEntries({ pregnant_women: 160, adult_group: 133 }, { pregnant_women: 200, adult_group: 133 }, record),

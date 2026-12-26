@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installedSharedRules } from './release.js';
-import { validRuleDate } from './dates.js';
+import { easternDay, validRuleDate } from './dates.js';
 import { RULE_CHANGE_KINDS, RULE_CHANGES_FORMAT } from './ruleChanges.js';
 import { programDisplayName } from './ruleChangeWords.js';
 
@@ -30,7 +30,7 @@ const installedHistory = () => { installed ??= loadRuleChangeHistory(); return i
  * those above it, because federal changes apply there too.
  */
 export function listRuleChanges({ jurisdiction = '', program = '', kind = '', offset = 0, limit = 25 } = {}, {
-  history = installedHistory(), release = installedSharedRules(),
+  history = installedHistory(), release = installedSharedRules(), today = easternDay(new Date()),
 } = {}) {
   const applies = (id) => !jurisdiction || release.isJurisdictionWithin(id, jurisdiction) || release.isJurisdictionWithin(jurisdiction, id);
   const inPlace = history.flatMap((list) => list.changes.filter((change) => applies(change.jurisdiction))
@@ -48,6 +48,13 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
   const days = new Map();
   for (const change of matching) days.set(change.date, (days.get(change.date) ?? 0) + 1);
   const name = release.jurisdictionName;
+  // One row can cover several rules, so each status that differs is shown once.
+  const statusesFor = (change) => {
+    const on = change.starts && change.starts > today ? change.starts : today;
+    const found = change.rules.map((id) => release.legalStatus(id, change.jurisdiction, { on, asOf: today }))
+      .filter((status) => status && status.state !== 'not_recorded').map(({ orderOnDay, ...status }) => status);
+    return [...new Map(found.map((status) => [JSON.stringify(status), status])).values()];
+  };
   return {
     // The list starts with the first release that was compared. Older changes were not recorded.
     startsOn: history.at(-1)?.loadedOn ?? null,
@@ -62,6 +69,8 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
     total: matching.length, offset, limit,
     changes: matching.slice(offset, offset + limit).map((change) => ({
       ...change, program: programDisplayName(change.program), jurisdiction: { id: change.jurisdiction, name: name(change.jurisdiction) },
+      // Where the rule stands today, which can be later news than the change itself.
+      legalStatuses: statusesFor(change),
     })),
   };
 }
