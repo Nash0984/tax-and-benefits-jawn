@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-96159d0006e5261f717933dd",
+  "programCode": "CHI_UBR",
+  "jurisdictionCode": "chi",
+  "rules": [
+    {
+      "id": "fr_chi_ubr_income_400fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_UBR",
+      "ruleName": "Chicago Utility Billing Relief income limit: 300% of the federal poverty level",
+      "description": "The limit is 300% of the federal poverty level. It applies from October 1, 2026. This program uses the Illinois LIHEAP income limit, based on gross income in the last 30 days.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 300 federalPovertyLevel)))",
+      "statutoryCitation": "Municipal Code of Chicago 11-12-545(d)(1); Illinois DCEO, LIHEAP income guidelines",
+      "effectiveDate": "2026-10-01",
+      "limitNotes": {
+        "application": "This program uses the Illinois LIHEAP income limit, based on gross income in the last 30 days."
+      },
+      "key": "d069396209c94009f8bde879",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/CHI/chicago-utility-billing-relief/fr-chi-ubr-income-400fpl.json",
+        "sha256": "0c9deac5c039a4a7b4d624cf6b4e1e8f1d1d0a713f1a4bcc10767893ca5b8c76"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

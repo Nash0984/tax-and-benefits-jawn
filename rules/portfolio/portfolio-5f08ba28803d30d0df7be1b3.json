@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5f08ba28803d30d0df7be1b3",
+  "programCode": "PA_CHIP",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_chip_income_300fpl",
+      "jurisdictionCode": "pa",
+      "programCode": "PA_CHIP",
+      "ruleName": "Pennsylvania CHIP income limit for lower-cost coverage: 314% of the federal poverty level",
+      "description": "The limit is 314% of the federal poverty level. It applies from January 1, 2014. A child above this limit can still get full-cost CHIP, which has no income limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 314 federalPovertyLevel)))",
+      "statutoryCitation": "Pennsylvania DHS, 2026 CHIP Enrollment and Benefits Handbook 1.1",
+      "effectiveDate": "2014-01-01",
+      "limitNotes": {
+        "application": "A child above this limit can still get full-cost CHIP, which has no income limit.",
+        "renewal": "A child above this limit can still get full-cost CHIP, which has no income limit."
+      },
+      "key": "734e23ac481f2975e6f4b589",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PA/chip/fr-pa-chip-income-300fpl.json",
+        "sha256": "5ef90a8e6124bb1367211917cca71c72c56782a5c7c0d194e387adec4cdf1934"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

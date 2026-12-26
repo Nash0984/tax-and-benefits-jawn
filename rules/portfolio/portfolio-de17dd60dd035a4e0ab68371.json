@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-de17dd60dd035a4e0ab68371",
+  "programCode": "ri_tanf",
+  "jurisdictionCode": "ri",
+  "rules": [
+    {
+      "id": "fr_ri_tanf_48_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ri",
+      "programCode": "ri_tanf",
+      "ruleName": "Rhode Island Works lifetime limit: 60 months",
+      "description": "The limit is 60 months. It applies from January 1, 2020. The month being checked counts, and so do months from other jurisdictions. Hardship extensions are possible, and some child-only families have no limit.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= riFipCountableMonths 60))",
+      "statutoryCitation": "R.I. Gen. Laws 40-5.2-10(h); 218-RICR-20-00-2, section 2.6",
+      "effectiveDate": "2020-01-01",
+      "limitNotes": {
+        "application": "The month being checked counts, and so do months from other jurisdictions. Hardship extensions are possible, and some child-only families have no limit.",
+        "renewal": "The month being checked counts, and so do months from other jurisdictions. Hardship extensions are possible, and some child-only families have no limit."
+      },
+      "key": "7c3f4fba29b82282f2f92713",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/RI/tanf/fr-ri-tanf-48-month-limit.json",
+        "sha256": "ac2d91391434e00dc0664deace1271e971548a6c80b0d243031e2dcab02a1bc2"
+      }
+    },
+    {
+      "id": "fr_ri_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "ri",
+      "programCode": "ri_tanf",
+      "ruleName": "Rhode Island FIP — Gross Income Test Against Payment Standard (RI 218 RICR)",
+      "description": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=RI). Source: RI 218 RICR (Rhode Island DHS). Income limit ≈ 115% FPL — among the most generous TANF thresholds in the set after Vermont. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "RI 218 RICR; R.I. Gen. Laws § 40-5.2-12; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "32912878e59ffddd325d481e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "60919b0ec14c48c8afcf415a51c26908c7f6a3ea454d86d51fdc6550c4172e30"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

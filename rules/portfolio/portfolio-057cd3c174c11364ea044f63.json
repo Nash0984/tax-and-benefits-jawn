@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-057cd3c174c11364ea044f63",
+  "programCode": "az_chip",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_chip_income_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_chip",
+      "ruleName": "Arizona KidsCare income limit: 225% of the federal poverty level",
+      "description": "The limit is 225% of the federal poverty level. It applies from March 1, 2024. Compare income after the 5-point disregard in 42 CFR 435.603(d)(4). The child must also be under 19 and not eligible for Medicaid.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 225 federalPovertyLevel)))",
+      "statutoryCitation": "AHCCCS, Eligibility Requirements (February 1, 2026) and KidsCare Expansion fact sheet",
+      "effectiveDate": "2024-03-01",
+      "limitNotes": {
+        "application": "Compare income after the 5-point disregard in 42 CFR 435.603(d)(4). The child must also be under 19 and not eligible for Medicaid.",
+        "renewal": "Compare income after the 5-point disregard in 42 CFR 435.603(d)(4). The child must also be under 19 and not eligible for Medicaid."
+      },
+      "key": "85aa04115c54d2e8ef486467",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/AZ/chip/fr-az-chip-income-200fpl.json",
+        "sha256": "9b3571a6ce388b476059fad7173e8bc39c4a2aea5cbfb25487b597ca92614ec4"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-par.tx",
+  "title": "Texas: TANF answer for 1 immigration status",
+  "description": "Texas answer in TANF for the statuses par. Any other status takes the federal answer.",
+  "statement": "Texas gives TANF to a person paroled into the United States for at least one year once they have lived here five years since their legal date of entry. There is no wait for a person with a military tie or one who first entered with a status that has its own rule, such as a refugee. Answer: Yes, after five years. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: par (Parolee for a year or more). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "has lived in the U.S. for five years since their legal date of entry.",
+                "quote_sha256": "05548094dbc51805415d61609a273ec7c61a5743c958df0cc005535cefa3cc7d",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "annotated with INA Section 212(d)(5) showing admission for at least one year.",
+                "quote_sha256": "d6b915dfc1488afb39a4a70789e682e5fa05bf8bec51e0e296de830e0932e7df",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "for all LPRs and Parolees applying for TANF; and",
+                "quote_sha256": "46edd7d9bec931ede82bb560a39c33b683672ddce5916d8a53e69ae0fb64eb8f",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "has lived in the U.S. for five years since their legal date of entry.",
+          "quote_sha256": "05548094dbc51805415d61609a273ec7c61a5743c958df0cc005535cefa3cc7d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "annotated with INA Section 212(d)(5) showing admission for at least one year.",
+          "quote_sha256": "d6b915dfc1488afb39a4a70789e682e5fa05bf8bec51e0e296de830e0932e7df",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "for all LPRs and Parolees applying for TANF; and",
+          "quote_sha256": "46edd7d9bec931ede82bb560a39c33b683672ddce5916d8a53e69ae0fb64eb8f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The national answer was already the same, so nothing changes for a caller. This record gives the Texas source, which names parolees next to green card holders. Unlike green card holders, parolees do not need 40 quarters of work.",
+      "title": "Texas: TANF answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Parolee for a year or more in Texas: Yes, after the five-year wait",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/tanf/immigration-tanf-status-answer-par-tx.json"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0096e0a5e4d20e5236f71c3e",
+  "programCode": "ccdf_ca",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_ccdf_70smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ccdf_ca",
+      "ruleName": "California subsidized child care income limit: 85% of state median income",
+      "description": "The limit is 85% of state median income. It applies from July 1, 2019. California counts adjusted monthly income and publishes its own median income table each July 1. Use both here.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "Cal. Welf. & Inst. Code 10271.5; CDSS, Child Care Bulletin 26-17",
+      "effectiveDate": "2019-07-01",
+      "limitNotes": {
+        "application": "California counts adjusted monthly income and publishes its own median income table each July 1. Use both here.",
+        "renewal": "California counts adjusted monthly income and publishes its own median income table each July 1. Use both here."
+      },
+      "key": "590c662960f12a4d6cd667ae",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/CA/child-care-assistance-ccdf/fr-ca-ccdf-70smi.json",
+        "sha256": "c01151fb18cacb94bbc4ea37e6602a33d054d8334dc8c3f82f1c83ad7fa75852"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

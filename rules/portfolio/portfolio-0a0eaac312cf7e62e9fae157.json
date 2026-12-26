@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0a0eaac312cf7e62e9fae157",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_doc_utility_bill_60d",
+      "jurisdictionCode": "pa",
+      "programCode": "LIHEAP",
+      "ruleName": "Pennsylvania LIHEAP utility bill age: 62 days",
+      "description": "The limit is 62 days. It applies from October 15, 1987. The rule says 2 months, not a number of days. This check allows 62 days, the longest that 2 months can be. When a bill is 59 to 62 days old, compare the calendar dates.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "recency_check",
+      "z3Logic": "(assert (<= documentAgeDays 62))",
+      "statutoryCitation": "55 Pa. Code 601.104(a); Pennsylvania DHS, 2026-27 LIHEAP application (HSEA 1)",
+      "effectiveDate": "1987-10-15",
+      "limitNotes": {
+        "application": "The rule says 2 months, not a number of days. This check allows 62 days, the longest that 2 months can be. When a bill is 59 to 62 days old, compare the calendar dates."
+      },
+      "key": "8bb752c8780952ec7b5a41d0",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PA/liheap/fr-pa-doc-utility-bill-60d.json",
+        "sha256": "bff2229fce8aceb4a19f5304e438e74e96d2c7aa8e8ee11e26edfa964b86987e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

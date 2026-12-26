@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
+import { primaryColorProblem } from '../../public/agencyColorContrast.js';
 
 const BRAND_MODES = new Set(['jawn', 'cobrand', 'white']);
 const HEX_COLOR = /^#[\da-fA-F]{6}$/;
@@ -11,15 +12,6 @@ const MAX_HISTORY = 25;
 
 function invalid(message) {
   return new AppError(400, 'invalid_agency_branding', message);
-}
-
-function contrastOnWhite(hex) {
-  const channels = hex.slice(1).match(/../g).map((part) => Number.parseInt(part, 16) / 255);
-  const luminance = channels.map((channel) => (channel <= 0.04045
-    ? channel / 12.92
-    : ((channel + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
-  return 1.05 / (luminance + 0.05);
 }
 
 function validateLogo(value) {
@@ -68,9 +60,8 @@ function normalizeIdentity(value) {
       throw invalid('Theme colors must be six-digit hexadecimal values.');
     }
   }
-  if (contrastOnWhite(value.primaryColor) < 4.5) {
-    throw invalid('The primary color must have at least 4.5:1 contrast on white.');
-  }
+  const colorProblem = primaryColorProblem(value.primaryColor);
+  if (colorProblem) throw invalid(colorProblem);
   if (typeof value.jawnAttribution !== 'boolean') {
     throw invalid('Choose whether to show the optional JAWN attribution.');
   }
