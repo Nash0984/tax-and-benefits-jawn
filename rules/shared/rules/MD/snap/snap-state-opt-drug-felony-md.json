@@ -19,13 +19,22 @@
         "from": "2024-10-01"
       },
       "status": "active",
-      "value": "No disqualification",
+      "value": "Modified disqualification",
       "legal_basis": [
         {
-          "citation": "FNS SNAP State Options Report, 17th Edition (2025), State profile: Maryland (data reference period October 2024)",
+          "citation": "Md. Code, Human Services sec. 5-601(c)(1)",
           "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghu&section=5-601&enactments=False&archived=False",
+          "quote": "ineligible for temporary cash assistance or food stamps for 1 year after the date of the conviction",
+          "quote_sha256": "fdefbef0082e3b434b2cc98117f8c169960cf529dae2d0607558c96a309717f6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "FNS SNAP State Options Report, 17th Edition (2025), State profile: Maryland (data reference period October 2024)",
+          "role": "explains",
           "quote": "Drug Felony Disqualifications No disqualification",
-          "quote_sha256": "e5eb347b299d881660a15cae57d27e56cbff37f2724117e1d4f147919ee500cc"
+          "quote_sha256": "e5eb347b299d881660a15cae57d27e56cbff37f2724117e1d4f147919ee500cc",
+          "role_note": "FNS reports no disqualification. The statute and the agency manual say otherwise, so the value follows them."
         },
         {
           "citation": "FNS SNAP State Options Report, 17th Edition",
@@ -38,19 +47,25 @@
           "role_note": "The report records which federal SNAP option this State had chosen as of October 2024; the choice is what differs from the default federal rule",
           "url": "https://digitalgovernmenthub.org/wp-content/uploads/2025/09/snap-stateOptionsReport-17edition-1.pdf",
           "document_sha256": "d5f4b453299703c4e4a6c4a3d8dd2efaa0d6b34d917b59d13b5167907be0e48e"
+        },
+        {
+          "citation": "Maryland DHS, SNAP Manual section 100, Household Composition (May 2026)",
+          "role": "explains",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/100%20Household%20Composition/100-Household-Composition-MAY-2026.docx.pdf",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The value was \"No disqualification\", from FNS's options report. The statute bars some SNAP recipients for one year."
       },
       "title": "Drug felony disqualifications, as selected by the State",
-      "notes": "Report data is as of October 2024. Changes since then are not checked. Percent income limits are not in this report."
+      "notes": "The bar covers a person who is receiving SNAP when convicted as a volume dealer or drug kingpin (Criminal Law secs. 5-612 and 5-613): one year from the conviction, then two years of testing and treatment. Other drug felonies bring no bar. FNS's report, with data as of October 2024, lists no disqualification."
     }
   ],
   "origin": [
