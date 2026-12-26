@@ -1,10 +1,10 @@
 import { api, h } from './shared.js';
-import { residentFactLabel } from './residentFactWords.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
 import { packagePeriodLabel } from './program-package-period.js';
 import { onFileReminder } from './information-on-file.js';
 import { dueDateMoves } from './emergency-orders.js';
+import { residentFactLabel } from './residentFactWords.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value

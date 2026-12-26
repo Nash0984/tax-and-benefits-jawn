@@ -62,17 +62,16 @@ function applicantExParte(exParte) {
   };
 }
 
-// What a rule check tells staff to look at or keep in mind stays out of everything the applicant's page receives.
+// What staff were told to check or know with a result stays out of what the applicant can read.
 function applicantResult(result) {
   if (!result) return result;
-  const { staffNotes, staffReviewReasons, ...visible } = result;
+  const { staffNotes, staffReviewReasons: reasons, ...visible } = result;
   return visible;
 }
 
-// A report keeps the case's earlier checks.
 function applicantPrior(prior) {
-  return !prior?.evaluations ? prior : { ...prior, evaluations: prior.evaluations.map((evaluation) =>
-    ({ ...evaluation, result: applicantResult(evaluation.result) })) };
+  return !prior?.evaluations ? prior : { ...prior,
+    evaluations: prior.evaluations.map((evaluation) => ({ ...evaluation, result: applicantResult(evaluation.result) })) };
 }
 
 function applicantSnapshot(snapshot) {
