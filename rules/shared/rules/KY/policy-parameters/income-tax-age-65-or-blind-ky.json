@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ky",
+  "title": "Income tax: what a filer who is older or blind gets, Kentucky",
+  "statement": "The Kentucky income tax gives an added credit for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Kentucky tax agency",
+  "jurisdiction": "KY",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 4000,
+          "blind": 4000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS 141.020, individual tax credits",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "quote": "An additional forty dollars ($40) credit if the taxpayer has attained the age of sixty-five (65) before the close of the taxable year;",
+          "quote_sha256": "571b5aea355f8853d7f27eb21ab2ebb520a168e537cf75b9954b0e372a54f857",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Blindness: \"An additional forty dollars ($40) credit if the taxpayer is blind at the close of the taxable year;\". Fixed in statute with no index. The pension income exclusion is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Kentucky"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 4000,
+          "blind": 4000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS 141.020, individual tax credits",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "quote": "An additional forty dollars ($40) credit if the taxpayer has attained the age of sixty-five (65) before the close of the taxable year;",
+          "quote_sha256": "571b5aea355f8853d7f27eb21ab2ebb520a168e537cf75b9954b0e372a54f857",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Blindness: \"An additional forty dollars ($40) credit if the taxpayer is blind at the close of the taxable year;\". Fixed in statute with no index. The pension income exclusion is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Kentucky"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kentucky, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 4000,
+          "blind": 4000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Kentucky, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 4000,
+          "blind": 4000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KY/policy-parameters/income-tax-age-65-or-blind-ky.json"
+    }
+  ]
+}

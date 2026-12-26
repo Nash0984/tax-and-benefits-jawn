@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.child-care-deduction.mt",
+  "title": "TANF: child care costs taken off a new applicant's pay, Montana",
+  "statement": "What Montana takes off a new applicant's pay for child care when it tests income for TANF. Up to $200 a month for each child, any age. The screening rule tanf.screen.income-under-limit.mt leaves this out, so a family with child care costs can pass with more pay than that rule shows.",
+  "program": "tanf",
+  "agency": "Montana TANF agency",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-12-21"
+      },
+      "status": "active",
+      "value": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "max_cents_each_child_any_age": 20000,
+        "no_cap": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Montana TANF State Plan, F.2",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "quote": "The TANF Cash earned income disregards are: a. $200 work expense. b. Twenty-five percent (25%) of the balance; and c. A maximum of $200 per month per child for childcare expenses.",
+          "quote_sha256": "3437497f031245abf93833348bee9d2cc36a6ab328901739ba4d3b2d486a105e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Plan dated December 21, 2023. Applies after the gross monthly income test.",
+      "title": "TANF: child care costs taken off a new applicant's pay, Montana"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Montana child care deduction on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "child_care_comes_off_for_a_new_applicant": true,
+        "max_cents_each_child_any_age": 20000,
+        "no_cap": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MT/tanf/tanf-child-care-deduction-mt.json"
+    }
+  ]
+}

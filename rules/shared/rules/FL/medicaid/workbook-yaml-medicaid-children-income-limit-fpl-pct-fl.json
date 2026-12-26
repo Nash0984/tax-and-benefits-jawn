@@ -5,20 +5,44 @@
     "workbook.yaml.medicaid_children_income_limit_fpl_pct.fl"
   ],
   "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "statement": "Florida's highest income limit for children, as a percent of the poverty guideline: 206 under age 1 (Medicaid) and 210 from age 1 through 18 (CHIP).",
   "program": "medicaid",
   "jurisdiction": "FL",
   "kind": "parameter",
   "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count",
+      "description": "The child's age in years. The answer is for children under 19."
+    }
+  ],
   "versions": [
     {
       "effective": {
         "from": "2014-01-01"
       },
       "status": "active",
-      "value": 210,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                1
+              ]
+            },
+            206,
+            210
+          ]
+        }
+      },
       "legal_basis": [
         {
           "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
@@ -39,16 +63,42 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "CMS lists 210 percent for Florida in its table of standards effective January 1, 2014, and the stored source shows the same limit now. Only the start date changes."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age, so a caller that leaves that out is asked for it."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Florida. Status in the source: approved. Highest income limit for children, through CHIP for ages 1 to 18. The percent does not include the 5 point disregard (215 percent with it)."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Florida. The percent does not include the 5 point disregard (211 and 215 with it)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Under 1",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 0
+      },
+      "expect": 206
+    },
+    {
+      "name": "Age 1",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 1
+      },
+      "expect": 210
+    },
+    {
+      "name": "Age 18",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 18
+      },
+      "expect": 210
     }
   ],
   "origin": [

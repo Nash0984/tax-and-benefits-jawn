@@ -10,6 +10,7 @@ import { evaluateSharedRules } from '../src/rules/shared/evaluator.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 
 const MARK = 'not yet reviewed';
+const SETTING = 'app setting, no law sets it';
 const selectorOf = ({ key, layer, jurisdiction, basis }) => ({ key, layer, jurisdiction, basis });
 
 test('every built-in program table answers on its own start date and is marked', () => {
@@ -56,7 +57,7 @@ test('every current shared rule that only lacks a review can be resolved, and is
   const { counts } = release.currentness({ asOf, limit: 1 });
   // The only other unresolved rows are 8 retired rules that record no end date.
   assert.equal(counts.unresolved, 8);
-  assert.equal(counts.not_reviewed, 344);
+  assert.equal(counts.not_reviewed, 1);
   const refused = new Map();
   let marked = 0;
   for (let offset = 0; offset < counts.not_reviewed; offset += 100) {
@@ -75,22 +76,43 @@ test('every current shared rule that only lacks a review can be resolved, and is
   assert.equal(marked, counts.not_reviewed);
 });
 
+test('a setting an app chose is shown as one no law sets, not as waiting for a review', async () => {
+  const release = installedSharedRules();
+  const asOf = '2026-12-26';
+  const { counts } = release.currentness({ asOf, limit: 1 });
+  assert.equal(counts.app_setting, 342);
+  for (let offset = 0; offset < counts.app_setting; offset += 100) {
+    for (const row of release.currentness({ asOf, status: 'app_setting', offset, limit: 100 }).records) {
+      assert.equal(row.settingMark, SETTING, row.id);
+      assert.equal(row.reviewMark, undefined, row.id);
+      const result = release.resolve(row.id, { program: row.program, jurisdiction: row.jurisdiction, on: asOf }, asOf);
+      assert.equal(result.settingMark, SETTING, row.id);
+      assert.equal(result.reviewMark, undefined, row.id);
+    }
+  }
+  const result = await evaluateSharedRules({ scope: { program: 'snap', jurisdiction: 'AZ', on: asOf },
+    targets: ['workbook.jurisdiction-risk-profiles.latency-days-limit.az'], facts: {} });
+  assert.equal(result.status, 'completed', result.message);
+  assert.equal(result.settingMark, SETTING);
+  assert.equal(result.reviewMark, undefined);
+  assert.deepEqual(result.notYetReviewed, []);
+});
+
 test('a shared evaluation and the rule list both say which rules are not yet reviewed', async () => {
   const release = installedSharedRules();
+  const id = 'medicaid.qc.renewal.noncompliance.response-days';
   const result = await evaluateSharedRules({
-    scope: { program: 'medicaid', jurisdiction: 'US', on: '2026-12-26' },
-    targets: ['fr-us-medicaid-overall-eligible-gate'],
-    facts: Object.fromEntries(['medicaid_category_ok', 'medicaid_income_ok', 'medicaid_residency_ok']
-      .map((name) => [name, { value: true, unit: 'bool', period: 'none' }])),
+    scope: { program: 'medicaid', jurisdiction: 'US', on: '2027-01-01' }, targets: [id], facts: {},
   });
   assert.equal(result.status, 'completed', result.message);
   assert.equal(result.reviewMark, MARK);
+  assert.deepEqual(result.notYetReviewed, [id]);
   assert.equal(result.evidence.rules.every((rule) => rule.reviewMark === MARK), true);
   const listed = [];
   for (let offset = 0; !listed.length; offset += 100) {
     const { records } = release.list({ program: 'medicaid', jurisdiction: 'US', offset, limit: 100 });
     assert.ok(records.length, 'the rule is in the list');
-    listed.push(...records.filter(({ id }) => id === 'fr-us-medicaid-overall-eligible-gate'));
+    listed.push(...records.filter((row) => row.id === id));
   }
   assert.equal(listed[0].reviewMark, MARK);
   assert.equal(listed[0].sourceStatus, 'valid');

@@ -15,6 +15,59 @@
   "versions": [
     {
       "effective": {
+        "from": "2021-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 1.5,
+      "legal_basis": [
+        {
+          "citation": "Phila. Code 19-1508(2)(b)(.2), low income non-residents",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298404",
+          "quote": "For the fiscal year July 1, 2020, through June 30, 2021, and thereafter: one and one half percent (1.5%)",
+          "quote_sha256": "6ef582865ac2b2ea9a7ce59aa372544ed25e697b4117643c0fd815742a900e6c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Phila. Code 19-1508(1)(b)(.2), low income residents",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-298404",
+          "quote": "For the fiscal year July 1, 2020, through June 30, 2021, and thereafter: zero.",
+          "quote_sha256": "5dd6f1665587b014b3bcfcb8e37d7a497710cf41b9bb4fcbf0edc17efc727eae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Phila. Code 19-2803(1)(a), residents",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-299509",
+          "quote": "On salaries, wages, commissions, and other compensation earned by residents of Philadelphia on and after July 1, 1991 at the rate of one and one-half percent (1.5%).",
+          "quote_sha256": "ab6499da3bd48c2be08cf7dc53a5bce9910f622ea2edc6b4a78b7ad73b4fe572",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Department of Revenue, refund petition for tax year 2023, residents",
+          "role": "explains",
+          "url": "https://www.phila.gov/media/20240212102153/2023-residents-income-based-Wage-Tax-refund.pdf",
+          "quote": "Resident income-based Wage Tax due (Multiply Line 2 x 0.015)",
+          "quote_sha256": "334bcd988f8d6dcd8fa12caa8d7655d108113434e4b35c06311c147e7ab20508",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rate for tax years 2021 to 2024 was missing, and refunds can be claimed for past years."
+      },
+      "title": "PHL phl_wage_tax_reduced_rate_bps (default)",
+      "notes": "For low income residents the code sets the City part at zero, and the 1.5 percent they pay is the separate Pennsylvania Intergovernmental Cooperation Authority tax. The first half of 2020 had other rates and is not held here."
+    },
+    {
+      "effective": {
         "from": "2025-01-01",
         "to": "2025-12-31"
       },
@@ -118,6 +171,12 @@
     {
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",
+      "facts": {},
+      "expect": 1.5
+    },
+    {
+      "name": "In force on 2021-01-01",
+      "on": "2021-01-01",
       "facts": {},
       "expect": 1.5
     }

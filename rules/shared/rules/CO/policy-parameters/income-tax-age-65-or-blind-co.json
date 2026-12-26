@@ -1,0 +1,149 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.co",
+  "title": "Income tax: what a filer who is older or blind gets, Colorado",
+  "statement": "The Colorado income tax starts from the federal standard deduction, so it takes in the added federal amount for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Colorado tax agency",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 165000,
+          "married_filing_separately": 165000,
+          "qualifying_surviving_spouse": 165000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-104(1.7)(c); Office of the State Auditor report 2026-TE5",
+          "role": "sets",
+          "url": "https://content.leg.colorado.gov/sites/default/files/2026-TE5_report_federal_tax_law_provisions_and_changes_impact_colorado.pdf",
+          "quote": "If an individual is at least 65 years of age or blind, they can claim an additional standard deduction amount; this amount is $1,650 for Tax Year 2026 per eligible person for taxpayers filing joint returns and $2,050 for single filers.",
+          "quote_sha256": "5e14404acf426ed1aa1dd04bc69dab4bdb9ac06ce9ba5dc1019a1a19b61f6c25",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: From 2026, a filer with federal adjusted gross income over $300,000 adds back federal deductions above $1,000 single or $2,000 joint. Colorado starts from federal taxable income. The same report says of the $6,000: \"Since Colorado starts with federal taxable income for state tax purposes, the new bonus deduction for seniors will automatically apply to Colorado taxable income.\" The added amount is not named in the record. The senior housing credit is \"allowed only for tax years 2022 and 2024\" (https://tax.colorado.gov/income-tax-topics-income-qualified-senior-housing-tax-credit). The pension and annuity subtraction is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Colorado"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 210000,
+          "head_of_household": 210000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-104(1.7)(c); Office of the State Auditor report 2026-TE5",
+          "role": "sets",
+          "url": "https://content.leg.colorado.gov/sites/default/files/2026-TE5_report_federal_tax_law_provisions_and_changes_impact_colorado.pdf",
+          "quote": "If an individual is at least 65 years of age or blind, they can claim an additional standard deduction amount; this amount is $1,650 for Tax Year 2026 per eligible person for taxpayers filing joint returns and $2,050 for single filers.",
+          "quote_sha256": "5e14404acf426ed1aa1dd04bc69dab4bdb9ac06ce9ba5dc1019a1a19b61f6c25",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35; 26 U.S.C. 63(f)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "quote": "For taxable years beginning in 2027, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,700. The additional standard deduction amount is increased to $2,100 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "301c68a56a3150cdb9b8b46f33da3ec9c6fbd4e17289363531f00edb76a4ddb7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Income limit: From 2026, a filer with federal adjusted gross income over $300,000 adds back federal deductions above $1,000 single or $2,000 joint. Colorado starts from federal taxable income. The same report says of the $6,000: \"Since Colorado starts with federal taxable income for state tax purposes, the new bonus deduction for seniors will automatically apply to Colorado taxable income.\" The added amount is not named in the record. The senior housing credit is \"allowed only for tax years 2022 and 2024\" (https://tax.colorado.gov/income-tax-topics-income-qualified-senior-housing-tax-credit). The pension and annuity subtraction is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Colorado"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 165000,
+          "married_filing_separately": 165000,
+          "qualifying_surviving_spouse": 165000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Colorado, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 210000,
+          "head_of_household": 210000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/policy-parameters/income-tax-age-65-or-blind-co.json"
+    }
+  ]
+}

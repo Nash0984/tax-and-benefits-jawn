@@ -1,0 +1,136 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.al",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Alabama",
+  "statement": "The gross income and asset limits a household in Alabama must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Alabama SNAP agency",
+  "jurisdiction": "AL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households, other than those where every member is elderly or disabled",
+            "gross_income_limit_percent_of_poverty": 130,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 172900,
+              "2": 234500,
+              "3": 296000,
+              "4": 357500,
+              "5": 419100,
+              "6": 480600,
+              "7": 542100,
+              "8": 603700
+            },
+            "each_additional_person_cents": 61600
+          },
+          {
+            "who": "Households in which all members are elderly or disabled (net income must also be at or below 100% of poverty)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": null,
+            "each_additional_person_cents": null
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Alabama DHR, SNAP Points of Eligibility Manual, Chapter 2, Expanded Categorically Eligible Households (B)",
+          "role": "sets",
+          "url": "https://apps.dhr.alabama.gov/POE/chapters/Chapter%202.pdf",
+          "quote": "To determine categorical eligibility based on receipt of TANF non-cash services, households are subject to the following income test. 1. 130% of the Federal Poverty Level (FPL), or 2. 200% of the FPL if all household members are elderly or disabled and the net income limit is at or below 100% of FPL.",
+          "quote_sha256": "57fe8cf0e64e96c270f65d9fee89ccf310041c2e1c1b15f98f88b058e2b9d7e6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama DHR, SNAP Points of Eligibility Manual, Chapter 2, Expanded Categorically Eligible Households (B)",
+          "role": "sets",
+          "url": "https://apps.dhr.alabama.gov/POE/chapters/Chapter%202.pdf",
+          "quote": "To determine categorical eligibility based on receipt of TANF non-cash services, households are subject to the following income test. 1. 130% of the Federal Poverty Level (FPL), or 2. 200% of the FPL if all household members are elderly or disabled and the net income limit is at or below 100% of FPL.",
+          "quote_sha256": "57fe8cf0e64e96c270f65d9fee89ccf310041c2e1c1b15f98f88b058e2b9d7e6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://apps.dhr.alabama.gov/POE/chapters/Chapter%202.pdf",
+          "quote": "Households that qualify under expanded categorical eligibility rules are exempt from the asset (resource) test.",
+          "quote_sha256": "a7210ccb8b02d8aebe4bbfe8eec2455b06e08bd3e2851c3d6e7d0d79754ac6c1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://apps.dhr.alabama.gov/POE/chapters/Chapter%202.pdf",
+          "quote": "4. Categorically eligible households whose net income exceeds the food assistance net income limits must be denied.",
+          "quote_sha256": "d74386d87de0be8c7bd7b05b78d44414707c8559c51f9ab33b73f10a4abc55a9",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Any member disqualified, or first certification after losing eligibility for substantial lottery or gambling winnings: not categorically eligible, and $3,000 ($4,750 with an elderly or disabled member) applies (Form 1942, Rev. 09/26). All-elderly-or-disabled household over 200%: normal rules, 100% net limit and the elderly/disabled asset limit (Chapter 2, dated May 2026, still prints the older $4500). The agency prints no dollar table for the 200 percent group.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Alabama"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alabama limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households, other than those where every member is elderly or disabled",
+            "gross_income_limit_percent_of_poverty": 130,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 172900,
+              "2": 234500,
+              "3": 296000,
+              "4": 357500,
+              "5": 419100,
+              "6": 480600,
+              "7": 542100,
+              "8": 603700
+            },
+            "each_additional_person_cents": 61600
+          },
+          {
+            "who": "Households in which all members are elderly or disabled (net income must also be at or below 100% of poverty)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": null,
+            "each_additional_person_cents": null
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AL/snap/snap-categorical-eligibility-limits-al.json"
+    }
+  ]
+}

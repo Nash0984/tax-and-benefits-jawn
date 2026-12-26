@@ -1,0 +1,115 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.ma",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Massachusetts",
+  "statement": "The gross income and asset limits a household in Massachusetts must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Massachusetts SNAP agency",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households given the TANF-funded brochure: families with a child under 19 or a pregnant woman; households made up only of people 60 or older and/or disabled; households of adults 19 to 59",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455300,
+              "4": 550000,
+              "5": 644700,
+              "6": 739300,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "DTA Helpful Charts and Figures, last updated 10/2026; 106 CMR 364.976 and 365.180(A)(4)-(6)",
+          "role": "sets",
+          "url": "https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/BEACON5/!SSL!/WebHelp/assets/docs/Helpful%20Charts%20and%20Figures.pdf",
+          "quote": "Standards for Categorically Eligible Households (200% of FPL) ... Current Amounts Effective 2/1/2026",
+          "quote_sha256": "f09ed9996dd9569ac9749f01114109f0fbdb4c12220fa4edabf4c668dd196067",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-365-supplemental-nutrition-assistance-program-special-situation-households/download",
+          "quote": "Households that are categorically eligible, as defined in 106 CMR 365.180(A), are not subject to asset eligibility limits.",
+          "quote_sha256": "33f6b732840ddae02f1eb85f42663b9fc8ea439f303c060347499eaea5c04320",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-364-supplemental-nutrition-assistance-program-determining-household-eligibility-and-benefit-level/download",
+          "quote": "All households must meet the net income standard, except for categorically eligible households, in accordance with 106 CMR 365.180",
+          "quote_sha256": "a4715aff67e0f07003682ef45940c5a47a98e294cf2daf46ebd568b2cef1e559",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Not available if a member is disqualified under 106 CMR 367.800 or for failing SNAP Work Program rules. A household over the limit: Household with a member 60 or older or disabled: no gross limit; net limit plus the $4,750 asset limit apply (106 CMR 364.370; DTA Assets Overview). Others over 200 percent: ineligible. The 200 percent amounts change early each year when the new poverty guidelines come out, not in October.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Massachusetts"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households given the TANF-funded brochure: families with a child under 19 or a pregnant woman; households made up only of people 60 or older and/or disabled; households of adults 19 to 59",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360700,
+              "3": 455300,
+              "4": 550000,
+              "5": 644700,
+              "6": 739300,
+              "7": 834000,
+              "8": 928700
+            },
+            "each_additional_person_cents": 94700
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/snap/snap-categorical-eligibility-limits-ma.json"
+    }
+  ]
+}

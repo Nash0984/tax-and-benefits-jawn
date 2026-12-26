@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ma",
+  "title": "Income tax: what a filer who is older or blind gets, Massachusetts",
+  "statement": "The Massachusetts income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Massachusetts tax agency",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 70000,
+          "blind": 220000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 62, section 3; Personal Income Tax Exemptions",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions",
+          "quote": "You're allowed a $700 exemption if you're age 65 or older before the end of the year. If filing a joint return, each spouse may be entitled to 1 exemption if each is age 65 or over on or before December 31 (not January 1 as per federal rule) of the tax year.",
+          "quote_sha256": "1e148a2304154a5b22ac247f1d95824732f17a15f1adbc1a5e00fc0193df40b8",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Blindness: \"You're allowed a $2,200 exemption if you or your spouse is legally blind at the end of the taxable year.\" Same for every filing status. The page gives no tax year and the record holds the same figures for 2025 and 2026; 2027 is not shown on the page. The refundable senior circuit breaker credit (age 65 or older, tied to property tax or rent) and pension rules are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Massachusetts"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 70000,
+          "blind": 220000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/policy-parameters/income-tax-age-65-or-blind-ma.json"
+    }
+  ]
+}

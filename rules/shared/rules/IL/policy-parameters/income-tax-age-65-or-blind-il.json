@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.il",
+  "title": "Income tax: what a filer who is older or blind gets, Illinois",
+  "statement": "The Illinois income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Illinois tax agency",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/204(d)(1) and (2); 2025 IL-1040 instructions, lines 10b and 10c",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003500050K204.htm",
+          "quote": "(A) For taxpayer. An additional exemption of $1,000 for the taxpayer if he or she has attained the age of 65 before the end of the taxable year.",
+          "quote_sha256": "1003f98fe1bd710385e4f6c16ebe2c3531bf378b53a0dedd44e2c75c64a2bd93",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return. Blindness: \"An additional exemption of $1,000 for the taxpayer if he or she is blind at the end of the taxable year.\" Only the basic exemption is indexed, so the $1,000 holds for 2026 and 2027. Income limit source: https://tax.illinois.gov/questionsandanswers/851.html. Retirement income is subtracted separately and is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Illinois"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/204(d)(1) and (2); 2025 IL-1040 instructions, lines 10b and 10c",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003500050K204.htm",
+          "quote": "(A) For taxpayer. An additional exemption of $1,000 for the taxpayer if he or she has attained the age of 65 before the end of the taxable year.",
+          "quote_sha256": "1003f98fe1bd710385e4f6c16ebe2c3531bf378b53a0dedd44e2c75c64a2bd93",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Income limit: No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return. Blindness: \"An additional exemption of $1,000 for the taxpayer if he or she is blind at the end of the taxable year.\" Only the basic exemption is indexed, so the $1,000 holds for 2026 and 2027. Income limit source: https://tax.illinois.gov/questionsandanswers/851.html. Retirement income is subtracted separately and is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Illinois"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Illinois, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 100000,
+          "blind": 100000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/policy-parameters/income-tax-age-65-or-blind-il.json"
+    }
+  ]
+}

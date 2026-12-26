@@ -16,42 +16,64 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2009-01-01"
       },
       "status": "active",
       "value": 165,
       "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Guam, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date January 01, 2009 Eligibility Criteria Households with gross income less than or equal to 165 percent of the FPL",
+          "quote_sha256": "676fc0e347d9adb6dfc44f61aeeb730f64a4080fc5921b6f18995c17ce609c4d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Guam",
+          "quote": "|Guam |All households are eligible (brochure) |No limit on assets |165% |",
+          "quote_sha256": "99df2698cbf923b4a9d97d3b757ee9fcbf6f635e62f67e5f306488bfe1a938c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Guam | All households are eligible (brochure) | No limit on assets | 165%",
+          "quote_sha256": "4e3d01e398ba30e5ddd0d7fd5c85eee5c35f4bc4dba1d84faf0830faa5c583af",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Guam | All households are eligible (brochure) | No limit on assets | 165% |",
           "quote_sha256": "2457b3e8ce2533eff8aa52739a242db48a46937bebc858b67521350262540c2e"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.gu."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Guam",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. It has applied since this date."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2009-01-01",
+      "on": "2009-01-01",
+      "facts": {},
+      "expect": 165
     }
   ],
   "origin": [

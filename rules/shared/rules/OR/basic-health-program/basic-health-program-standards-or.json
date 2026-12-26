@@ -1,0 +1,113 @@
+{
+  "format": "rule-record/1",
+  "id": "basic-health-program.standards.or",
+  "title": "OHP Bridge: who can get it and what it costs",
+  "statement": "Who can get Oregon's Basic Health Program, OHP Bridge, and what it costs: adults 19 to 64 with income over 133 and up to 200 percent of poverty, with no premium or copayment.",
+  "program": "basic-health-program",
+  "agency": "Oregon Health Authority",
+  "jurisdiction": "OR",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "program_name": "OHP Bridge",
+        "age_from": 19,
+        "age_through": 64,
+        "income_over_percent_of_poverty": 133,
+        "income_up_to_percent_of_poverty": 200,
+        "monthly_premium_cents": 0,
+        "cost_sharing_cents": 0,
+        "must_not_have_medicare": true,
+        "must_not_get_ssi": true,
+        "must_not_have_other_minimum_essential_coverage": true,
+        "must_not_have_an_affordable_job_offer_of_coverage": true,
+        "must_be_citizen_or_lawfully_present": true,
+        "daca_counts_as_lawfully_present": false,
+        "five_year_wait_applies": false,
+        "months_of_continuous_coverage": 12
+      },
+      "legal_basis": [
+        {
+          "citation": "OAR 410-200-0438(1) and (2)",
+          "role": "sets",
+          "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=330262",
+          "quote": "(1) OHP Bridge – Basic Health Program is effective on July 1, 2024. (2) To be eligible for OHP Bridge – Basic Health Program an individual must: (a) Be age 19 or older and under age 65; (b) Have, as required under OAR 410-200-0315, monthly MAGI-based income which exceeds 133 percent of the federal poverty level (FPL) for the applicable family size; have annual household income for the applicable family size between 133 percent and up to and including 200 percent FPL for the coverage year being requested",
+          "quote_sha256": "778ad6369be40dfabc80e4268d99efc5b9492386da9508ea5e448cb76a5a40a8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon Health Authority, OHP Bridge page",
+          "role": "sets",
+          "url": "https://www.oregon.gov/oha/hsd/ohp/pages/bridge.aspx",
+          "quote": "Just like OHP Plus, OHP Bridge has no member costs.",
+          "quote_sha256": "285e02852bb26fe488961feb75e63f2e04dc6d8a57e491590db340fa2e4de3c8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "OAR 410-200-0438(3) and (5)",
+          "role": "sets",
+          "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=330262",
+          "quote": "(a) Are enrolled in Medicare benefits under part A or B of Title XVIII of the Act; or (b) Are receiving other healthcare coverage that qualifies as Minimum Essential Coverage ... or (c) Are able to access affordable coverage as described in section 36B(c)(2)(C)(i)(II) of the IRS Code ... or (d) Are receiving Supplemental Security Income (SSI) benefits.",
+          "quote_sha256": "6a3472aff0f5dc23f215fe07296e940f1424d577394ad1a45e3684753e2763a5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "OAR 410-200-0215(3)(b) and (5), order DMAP 40-2026",
+          "role": "sets",
+          "url": "https://www.oregon.gov/oha/HSD/OHP/Policies/200-0215-10012026.pdf",
+          "quote": "(5) To meet the non-citizen status requirements for OHP Bridge - Basic Health Program an individual must be: ¶ (a) Lawfully Present as described in (3)(b) of this rule, ¶ (b) An individual as described in (4)(b) or (4)(c) of this rule",
+          "quote_sha256": "3ad2ce8bb3b8249dd83083383027151cb4c924ab2c5a7177f36a852238ee9645",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "The program began July 1, 2024 with the same ages and income range. This version starts with the immigration rule filed for October 1, 2026; people with DACA have been left out since August 25, 2025. American Indian and Alaska Native adults in this income range get the same benefits through a separate Medicaid group.",
+      "title": "OHP Bridge: who can get it and what it costs"
+    }
+  ],
+  "tests": [
+    {
+      "name": "OHP Bridge on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "program_name": "OHP Bridge",
+        "age_from": 19,
+        "age_through": 64,
+        "income_over_percent_of_poverty": 133,
+        "income_up_to_percent_of_poverty": 200,
+        "monthly_premium_cents": 0,
+        "cost_sharing_cents": 0,
+        "must_not_have_medicare": true,
+        "must_not_get_ssi": true,
+        "must_not_have_other_minimum_essential_coverage": true,
+        "must_not_have_an_affordable_job_offer_of_coverage": true,
+        "must_be_citizen_or_lawfully_present": true,
+        "daca_counts_as_lawfully_present": false,
+        "five_year_wait_applies": false,
+        "months_of_continuous_coverage": 12
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OR/basic-health-program/basic-health-program-standards-or.json"
+    }
+  ]
+}

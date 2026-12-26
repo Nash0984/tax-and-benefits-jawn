@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.gu",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Guam",
+  "statement": "The gross income and asset limits a household in Guam must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Guam SNAP agency",
+  "jurisdiction": "GU",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households (USDA chart; no Guam agency page states it)",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": null
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility chart, updated November 18, 2026 (percent); USDA FY2027 COLA memo, 165 percent table for 48 States, D.C., Guam, Virgin Islands (dollars)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Guam ... All households are eligible (brochure) ... No limit on assets ... 165%",
+          "quote_sha256": "31a05f9ebaa1400ecbdef34ad8850ec2d437c4fa67fbb4467a68e4a01e6ce37c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Guam SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Guam ... All households are eligible (brochure) ... No limit on assets ... 165%",
+          "quote_sha256": "31a05f9ebaa1400ecbdef34ad8850ec2d437c4fa67fbb4467a68e4a01e6ce37c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "A household over the limit: USDA chart page: 'Under regular program rules, SNAP households with elderly or disabled members do not need to meet the gross income limit, but must meet the net income limit.' Others over 165 percent fail the 130 percent gross test. No Guam agency page gives these limits. The percent and the asset answer come from USDA's chart.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Guam"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Guam limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households (USDA chart; no Guam agency page states it)",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GU/snap/snap-categorical-eligibility-limits-gu.json"
+    }
+  ]
+}

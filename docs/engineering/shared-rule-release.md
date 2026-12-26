@@ -70,6 +70,13 @@ returns `rule_on_hold` with the reason and a primary source, never a value, so
 staff decide. The hold matches the wrong value only, and its test fails once a
 new release corrects the figure, as the sign to remove the hold.
 
+The program packages in `rules/portfolio/` are older copies of some of the same
+checks. When every version of the matching shared rule is retired,
+`portfolioCatalog.js` stops running the package's copy and lists it for staff
+with the reason. When a package has no other check, its copy still runs, because
+an application and a staff decision both need one, and staff are told not to use
+its result.
+
 Facts are explicit `{ value, unit, period }` objects. The compiler does not infer
 units from fact names or execute source strings. Annotation text such as
 `see facts.json` is preserved as source material, not treated as an executable
@@ -90,6 +97,15 @@ out returns `place_not_covered` with no value. When the place settles a
 condition, only the branch for that place is read, so another place's facts are
 not required. Tables that look for a place at a ZIP code, county or city level
 without naming the fact are still refused.
+
+Some limits depend on the person, such as California's CHIP limit, which reads the
+child's age and county. `POST /api/shared-rules/resolve` returns such a rule with
+`needsFacts`, the list of facts to collect, because no one figure is right. An
+evaluation without them returns `missing_fact` with the same list in
+`details.missing`, and staff decide. A fact inside an `if` condition is skipped
+when the supplied facts already settle that condition, so a child aged 7 is not
+asked a question about children under 2. An eligibility answer still needs every
+fact.
 
 Unsupported shapes, missing facts, type conflicts, ambiguous versions, unknown
 references and inconclusive solver results return `needs_attention` with no

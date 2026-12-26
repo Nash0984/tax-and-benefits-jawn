@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.dc",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, District of Columbia",
+  "statement": "The gross income and asset limits a household in District of Columbia must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "District of Columbia SNAP agency",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households with income at or below 200% that are entitled to the TANF-funded domestic violence brochure",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "DC DHS, ESA SNAP Policy Manual (September 24, 2026), section 4.3 and Table 25.3.a",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/ESA%20SNAP%20Policy%20Manual_FY2026-9.24.26%20%281%29.pdf",
+          "quote": "Entitlement to receipt of this brochure makes households with income at or below 200 percent of federal poverty guidelines categorically eligible for SNAP even if they do not receive TANF or SSI cash benefits.",
+          "quote_sha256": "cd4a71e7d0763a22a4289bcdbd7cfac689629952de7ad2d8278afe0d4ef12b7e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "District of Columbia SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/ESA%20SNAP%20Policy%20Manual_FY2026-9.24.26%20%281%29.pdf",
+          "quote": "Household with categorical eligibility or expanded categorical eligibility All None",
+          "quote_sha256": "eb393f0cdd7b9223753e091b15c52f14cd4c5bf21c2e5e49bf4d953a11777be9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "District of Columbia SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/ESA%20SNAP%20Policy%20Manual_FY2026-9.24.26%20%281%29.pdf",
+          "quote": "Categorically eligible households are not required to meet the gross and net income test and do not have to meet the resource limits.",
+          "quote_sha256": "aa9e45f70911cf7e709c2949609c2bb680f4b8a8bd2c1c05aa68f8e2d3b2ab73",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Households barred from categorical eligibility (section 4.4.1: a member disqualified for an intentional program violation, or disqualified for substantial lottery or gambling winnings) face the regular asset limits.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, District of Columbia"
+    }
+  ],
+  "tests": [
+    {
+      "name": "District of Columbia limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households with income at or below 200% that are entitled to the TANF-funded domestic violence brochure",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/snap/snap-categorical-eligibility-limits-dc.json"
+    }
+  ]
+}

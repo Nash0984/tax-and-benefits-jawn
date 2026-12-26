@@ -224,7 +224,9 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 
 A rule or program table answers if it has a legal source and is in date. When no record says who reviewed it and when, every result that uses it says **not yet reviewed**. Pages show the words, and API and tool answers carry `reviewMark: "not yet reviewed"`. The mark does not mean the value is wrong or right.
 
-On December 26, 2026 this covers 344 of the 6,145 current shared rules and all 50 built-in program tables. The other 5,801 record who checked them and when.
+On December 26, 2026 this covers 1 of the 6,259 current shared rules and all 50 built-in program tables. Another 5,916 record who checked them and when.
+
+The other 342 are settings an app chose, such as a risk weight or a sample result. No law sets them, so there is nothing to review them against. They say **app setting, no law sets it** instead, and API and tool answers carry `settingMark`.
 
 A rule is still refused when it has no legal source, is retired, is past its effective dates or its recorded review deadline, is withdrawn, is on hold in this app, or conflicts with another version. An expired rule at one level (for example a state) does not block a current rule at another (for example federal). A withdrawn rule still does.
 

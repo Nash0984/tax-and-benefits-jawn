@@ -16,29 +16,37 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2021-07-01"
       },
       "status": "active",
       "value": 165,
       "legal_basis": [
         {
-          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2022",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Nebraska | All households are eligible (pamphlet, statement on notices and applications) | $25,000 for liquid assets | 165% |",
-          "quote_sha256": "3eaeeb7591c634e7513ee3c6ad273782a32cfd7cc0718797d8e6413760b4aaa5"
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/ops-snap-fy22-characteristics.pdf",
+          "locator": "State policy changes since FY 2020",
+          "quote": "Effective July 2021, Nebraska increased the gross income limit of its BBCE policy from 130 percent to 165 percent of poverty.",
+          "quote_sha256": "103d100be590d61822fe83acc83846f620b0dcc25610f5f2fc8bb0a833f28de8",
+          "retrieved_at": "2026-12-25"
         },
         {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
+          "citation": "Nebraska Laws 2021, LB 108, amending Neb. Rev. Stat. 68-1017.02",
+          "role": "sets",
+          "url": "https://www.nebraskalegislature.gov/FloorDocs/107/PDF/Slip/LB108.pdf",
+          "locator": "Section 1",
+          "quote": "shall increase the gross income eligibility limit to one hundred sixty-five percent of the federal Office of Management and Budget income poverty guidelines",
+          "quote_sha256": "10b36738ce64dd1b4d733eaa90e8a66e8b61d1596414f1d1fe46026bf0e94408",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
+          "locator": "States chart, row Nebraska",
+          "quote": "|Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165% |",
+          "quote_sha256": "bd4cc8c5c2b49bc88dd7c71bee7b4700ec2afcbb76ae81cfbacd14513c451345",
+          "retrieved_at": "2026-12-25"
         },
         {
           "citation": "475 Neb. Admin. Code 3-002.01(A)(ii) (July 28, 2026)",
@@ -47,19 +55,34 @@
           "quote": "Total liquid resources of $25,000 or less are excluded for Expanded Resource Program households.",
           "quote_sha256": "fc54db6a3ad09684bf9f61145316f5f9cae2857ce6444599ea087f752da86ef8",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "| Nebraska | All households are eligible (pamphlet, statement on notices and applications) | $25,000 for liquid assets | 165% |",
+          "quote_sha256": "3eaeeb7591c634e7513ee3c6ad273782a32cfd7cc0718797d8e6413760b4aaa5"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The note now says that the 165 percent limit depends on $25,000 or less in liquid resources."
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.ne."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Nebraska",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules. The 165 percent limit is for households with $25,000 or less in cash and bank accounts. A household with more is tested under the regular rules: 130 percent of poverty, and $3,000 or $4,750 in resources."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2021-07-01",
+      "on": "2021-07-01",
+      "facts": {},
+      "expect": 165
     }
   ],
   "origin": [

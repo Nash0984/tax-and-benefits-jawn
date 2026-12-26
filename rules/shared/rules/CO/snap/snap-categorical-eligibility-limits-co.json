@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.co",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Colorado",
+  "statement": "The gross income and asset limits a household in Colorado must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Colorado SNAP agency",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households with combined gross income at or below 200 percent that are authorized to receive the non-cash TANF/MOE service printed on the application (Expanded Categorical Eligibility)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "10 CCR 2506-1, 4.206.C.2.a and table at 4.401.1",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=10+CCR+2506-1&ruleVersionId=12718",
+          "quote": "ECE households are: 1) Households with a combined gross income at or below two hundred (200%) of the federal poverty level as defined in section 4.401.1; and 2) Households who have been authorized to receive non-cash Temporary Assistance to Needy Families/Maintenance of Effort (TANF/MOE) funded service",
+          "quote_sha256": "2fa52d42ba3ce629e85e8f12aebbe9bb1f771578e0229ae8f8a4522cf810d6f7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=10+CCR+2506-1&ruleVersionId=12718",
+          "quote": "The local office shall consider households eligible under either expanded or basic categorical eligibility exempt from the resource eligibility criteria of this section.",
+          "quote_sha256": "1a85d71fbd848c15da26aa0c9cb78fe36f93cbe3ef45937b6a6924d9df4d68b0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=10+CCR+2506-1&ruleVersionId=12718",
+          "quote": "Households eligible under ECE have been deemed to have met the income and resource requirements of the program that confers eligibility; therefore, no further verification is required beyond that gathered by the program that confers eligibility.",
+          "quote_sha256": "706df9231c0356099823071a0fc68ba71ef7aa704e40ee4fed846371b4fe3037",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Not available if any member is disqualified for an intentional program violation or convicted of a drug felony for buying drugs with SNAP benefits (4.206.C.2.c). Households with substantial lottery or gambling winnings must requalify under standard rules. A household over the limit: 'Households that are ineligible for SNAP benefits under ECE rules shall have their eligibility determined under SE rules.' With a member 60 or older or disabled: net at or below 100 percent plus the resource limit. Others: gross 130 percent, net 100 percent and the resource limit (4.206.C.3).",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Colorado"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households with combined gross income at or below 200 percent that are authorized to receive the non-cash TANF/MOE service printed on the application (Expanded Categorical Eligibility)",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/snap/snap-categorical-eligibility-limits-co.json"
+    }
+  ]
+}

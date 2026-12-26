@@ -1,0 +1,158 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.veteran-and-active-duty-exception",
+  "title": "Veteran and active duty exception to the five-year wait",
+  "statement": "A qualified noncitizen who is an honorably discharged veteran, on active duty, or the spouse, unmarried dependent child or certain surviving spouse of one, has no five-year wait for TANF, Medicaid or CHIP, and a jurisdiction's own limits under 8 U.S.C. 1612(b) do not apply to them.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services and Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule",
+      "unit": "bool"
+    },
+    {
+      "fact": "noncitizen_is_on_active_duty_other_than_for_training",
+      "unit": "bool"
+    },
+    {
+      "fact": "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person",
+      "unit": "bool"
+    },
+    {
+      "fact": "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "1997-08-05"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule"
+            },
+            {
+              "fact": "noncitizen_is_on_active_duty_other_than_for_training"
+            },
+            {
+              "fact": "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person"
+            },
+            {
+              "fact": "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1613(b)(2) (line breaks joined)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613",
+          "quote": "(A) a veteran (as defined in section 101, 1101, or 1301, or as described in section 107 of title 38) with a discharge characterized as an honorable discharge and not on account of alienage and who fulfills the minimum active-duty service requirements of section 5303A(d) of title 38, (B) on active duty (other than active duty for training) in the Armed Forces of the United States, or (C) the spouse or unmarried dependent child of an individual described in subparagraph (A) or (B) or the unremarried surviving spouse of an individual described in clause (i) or (ii) ² who is deceased if the marriage fulfills the requirements of section 1304 of title 38.",
+          "quote_sha256": "ad45a0872d42f4eec2bb423d4ece34e17b34ed783529475f0f4b430fa0ecb373",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(C)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t8/s1612",
+          "quote": "An alien who is lawfully residing in any State and is⁠— (i) a veteran (as defined in section 101, 1101, or 1301, or as described in section 107 of title 38) with a discharge characterized as an honorable discharge and not on account of alienage and who fulfills the minimum active-duty service requirements of section 5303A(d) of title 38,",
+          "quote_sha256": "4ad6b271484b17c31fe5637529b7d8a1ff9dade8d8e9e84e3442788046e71d91",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 CFR 435.956(a)(3)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.956",
+          "quote": "If the agency is unable to verify such status through such service the agency may accept self-attestation of such status.",
+          "quote_sha256": "c8d22c96717fbc8e20071de82abb3ff3e3e35b9f77aef00766572762243269f8",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "It removes the wait and does not change which statuses count. Since October 1, 2026 federal Medicaid money covers only citizens, green card holders, Cuban and Haitian entrants and citizens of the freely associated states, so for Medicaid the exception now helps green card holders. The start date is the 1997 amendment (Pub. L. 105-33, section 5563) that gave the exception its present words.",
+      "title": "Veteran and active duty exception to the five-year wait"
+    }
+  ],
+  "tests": [
+    {
+      "name": "A veteran",
+      "on": "2026-12-26",
+      "facts": {
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": true,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false
+      },
+      "expect": true
+    },
+    {
+      "name": "On active duty",
+      "on": "2026-12-26",
+      "facts": {
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": true,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A veteran's child",
+      "on": "2026-12-26",
+      "facts": {
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": true,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A surviving spouse",
+      "on": "2026-12-26",
+      "facts": {
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": true
+      },
+      "expect": true
+    },
+    {
+      "name": "None of them",
+      "on": "2026-12-26",
+      "facts": {
+        "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule": false,
+        "noncitizen_is_on_active_duty_other_than_for_training": false,
+        "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person": false,
+        "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/immigration-veteran-and-active-duty-exception.json"
+    }
+  ]
+}

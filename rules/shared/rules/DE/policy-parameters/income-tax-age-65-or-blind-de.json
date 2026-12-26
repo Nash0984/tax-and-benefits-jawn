@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.de",
+  "title": "Income tax: what a filer who is older or blind gets, Delaware",
+  "statement": "The Delaware income tax adds to the standard deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Delaware tax agency",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "standard_deduction_age_65_or_older": 250000,
+          "standard_deduction_blind": 250000,
+          "personal_credit_age_60_or_older": 11000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "30 Del. C. 1108(b) and 1110(b); 2025 PIT-RES instructions, lines 21 and 27b",
+          "role": "sets",
+          "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html",
+          "quote": "The sum of $2,500 shall be added to the standard deduction determined under subsection (a) of this section in each of the following circumstances: (1) For the taxpayer who has attained the age of 65 before the close of the taxable year;",
+          "quote_sha256": "3247a570ec9b42b82a7dd7e1020cc9d72fb0c41d17cebaf1d33508325f6b76b3",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Two amounts: $2,500 of standard deduction for each condition (up to $5,000 a person, only without itemizing) and a $110 credit from age 60 (\"An additional $110 in the case of each resident person age 60 or over.\"). Blindness does not earn the $110. Both are fixed in statute with no index and no end date, so they hold for 2027. An exclusion of $2,000 ($4,000 joint) for people over 60 or disabled with earned income under $2,500 and adjusted gross income of $10,000 or less, and a pension exclusion, also exist and are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Delaware"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Delaware, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_standard_deduction",
+        "age_from": 65,
+        "amounts_cents": {
+          "standard_deduction_age_65_or_older": 250000,
+          "standard_deduction_blind": 250000,
+          "personal_credit_age_60_or_older": 11000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DE/policy-parameters/income-tax-age-65-or-blind-de.json"
+    }
+  ]
+}

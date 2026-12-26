@@ -1,0 +1,125 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.sc",
+  "title": "Income tax: what a filer who is older or blind gets, South Carolina",
+  "statement": "The South Carolina income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "South Carolina tax agency",
+  "jurisdiction": "SC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 1500000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code 12-6-1170(B)",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006",
+          "quote": "(B) Beginning for the taxable year during which a resident individual taxpayer attains the age of sixty-five years, the resident individual taxpayer is allowed a deduction from South Carolina taxable income received in an amount not to exceed fifteen thousand dollars reduced by any amount the taxpayer deducts pursuant to subsection (A) not including amounts deducted as a surviving spouse.",
+          "quote_sha256": "3dfe936239a000c1e761137be23ca1b5c7e9bbec8495e06dd1eefcc89c0edf69",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Missing from the record. $15,000 for each resident 65 or older ($30,000 when both spouses are), against any South Carolina income, less the retirement and military retirement deductions that person takes. No income limit, fixed in statute, nothing for blindness. From 2026 South Carolina no longer adopts Internal Revenue Code section 63(b) through (g) (Tax Legislative Update for 2026, House Bill 4216, section 2), so the federal added amount no longer comes in and the $15,000/$22,500/$30,000 deduction has no added amount for age or blindness. The same update sets the filing level for a single person 65 or older at $30,000, which is $15,000 plus $15,000. For 2025 the starting point was federal taxable income.",
+      "title": "Income tax: what a filer who is older or blind gets, South Carolina"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 1500000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code 12-6-1170(B)",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006",
+          "quote": "(B) Beginning for the taxable year during which a resident individual taxpayer attains the age of sixty-five years, the resident individual taxpayer is allowed a deduction from South Carolina taxable income received in an amount not to exceed fifteen thousand dollars reduced by any amount the taxpayer deducts pursuant to subsection (A) not including amounts deducted as a surviving spouse.",
+          "quote_sha256": "3dfe936239a000c1e761137be23ca1b5c7e9bbec8495e06dd1eefcc89c0edf69",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Missing from the record. $15,000 for each resident 65 or older ($30,000 when both spouses are), against any South Carolina income, less the retirement and military retirement deductions that person takes. No income limit, fixed in statute, nothing for blindness. From 2026 South Carolina no longer adopts Internal Revenue Code section 63(b) through (g) (Tax Legislative Update for 2026, House Bill 4216, section 2), so the federal added amount no longer comes in and the $15,000/$22,500/$30,000 deduction has no added amount for age or blindness. The same update sets the filing level for a single person 65 or older at $30,000, which is $15,000 plus $15,000. For 2025 the starting point was federal taxable income.",
+      "title": "Income tax: what a filer who is older or blind gets, South Carolina"
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Carolina, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 1500000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    },
+    {
+      "name": "South Carolina, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 1500000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SC/policy-parameters/income-tax-age-65-or-blind-sc.json"
+    }
+  ]
+}

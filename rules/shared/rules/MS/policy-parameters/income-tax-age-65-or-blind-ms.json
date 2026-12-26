@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ms",
+  "title": "Income tax: what a filer who is older or blind gets, Mississippi",
+  "statement": "The Mississippi income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Mississippi tax agency",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 150000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code 27-7-21; Department of Revenue, General Information, Exemptions",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "quote": "| Taxpayer over 65 | $ 1,500 | | Spouse over 65 | $ 1,500 | | Taxpayer blind | $ 1,500 | | Spouse blind | $ 1,500 |",
+          "quote_sha256": "d7e14890192bea96020c29d43a279676d11eff5514bc48f26e0299b8e4aff8d7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The page prints \"over 65\" and gives no tax year. The record carries the same figure into 2027. Retirement income is exempt separately and is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Mississippi"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 150000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code 27-7-21; Department of Revenue, General Information, Exemptions",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "quote": "| Taxpayer over 65 | $ 1,500 | | Spouse over 65 | $ 1,500 | | Taxpayer blind | $ 1,500 | | Spouse blind | $ 1,500 |",
+          "quote_sha256": "d7e14890192bea96020c29d43a279676d11eff5514bc48f26e0299b8e4aff8d7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The page prints \"over 65\" and gives no tax year. The record carries the same figure into 2027. Retirement income is exempt separately and is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Mississippi"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Mississippi, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 150000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Mississippi, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 150000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/policy-parameters/income-tax-age-65-or-blind-ms.json"
+    }
+  ]
+}

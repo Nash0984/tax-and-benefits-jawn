@@ -1,5 +1,5 @@
 import { sharedRuleHash, SharedRuleError } from './release.js';
-import { reviewMark } from './currentness.js';
+import { reviewMark, settingMark } from './currentness.js';
 import { units, periods, object, fail, sortFor, numericLiteral, scalar, numeric, boolean,
   compatible, withTerm, boolTerm, cast } from './types.js';
 
@@ -176,6 +176,34 @@ export function compileSharedRules({ release, scope, targets, facts }) {
       return value;
     } finally { active.delete(key); }
   }
+  /**
+   * Says whether the supplied facts already decide a condition, so a fact that no longer matters is not asked for.
+   * A child aged 7 needs no answer to a question about children under 2. The solver checks each decision made here.
+   */
+  function settle(expr, depth) {
+    const found = decide(expr, depth);
+    if (found) guards.push(found.known ? found.term : `(not ${found.term})`);
+    return found;
+  }
+  function decide(expr, depth) {
+    if (['and', 'or'].includes(expr?.op) && Array.isArray(expr.args)) {
+      const parts = expr.args.map((part) => decide(part, depth + 1));
+      const deciding = parts.find((part) => part?.known === (expr.op === 'or'));
+      if (deciding) return deciding;
+      return parts.every(Boolean)
+        ? { ...boolTerm(`(${expr.op} ${parts.map(({ term }) => term).join(' ')})`), known: expr.op === 'and' } : null;
+    }
+    const given = (part) => (object(part) ? Object.keys(part).length === 1 && Object.hasOwn(part, 'fact')
+      ? facts[part.fact]?.value : undefined : part);
+    const [left, right] = Array.isArray(expr?.args) ? expr.args.map(given) : [];
+    const whole = [left, right].every(Number.isSafeInteger);
+    const same = whole || [left, right].every((value) => typeof value === 'string');
+    const known = expr?.args?.length !== 2 ? given(expr)
+      : expr.op === 'eq' && same ? left === right : expr.op === 'ne' && same ? left !== right
+        : expr.op === 'lt' && whole ? left < right : expr.op === 'le' && whole ? left <= right
+          : expr.op === 'gt' && whole ? left > right : expr.op === 'ge' && whole ? left >= right : undefined;
+    return typeof known === 'boolean' ? { ...boolean(expression(expr, depth + 1)), known } : null;
+  }
   function expression(expr, depth) {
     if (++nodes > 20000 || depth > 60) fail('expression_limit', 'The expression exceeds the compilation limit.');
     if (!object(expr)) return scalar(expr);
@@ -227,10 +255,25 @@ export function compileSharedRules({ release, scope, targets, facts }) {
       || expr.args.length < 1 || expr.args.length > 100) fail('unsupported_expression', 'The record contains an unknown expression shape.');
     if (expr.op === 'if') {
       if (expr.args.length !== 3) fail('unsupported_expression', 'The operator has an invalid number of operands.');
-      const condition = boolean(expression(expr.args[0], depth + 1));
+      let condition;
+      try {
+        condition = boolean(expression(expr.args[0], depth + 1));
+      } catch (error) {
+        const settled = error.code === 'missing_fact' ? settle(expr.args[0], depth + 1) : null;
+        if (!settled) throw error;
+        condition = settled;
+      }
       // When the place settles the condition, the other places' figures and facts are not needed.
       if (typeof condition.known === 'boolean') return expression(expr.args[condition.known ? 1 : 2], depth + 1);
-      const [yes, no] = expr.args.slice(1).map((value) => expression(value, depth + 1));
+      let yes;
+      let no;
+      try {
+        [yes, no] = expr.args.slice(1).map((value) => expression(value, depth + 1));
+      } catch (error) {
+        const settled = error.code === 'missing_fact' ? settle(expr.args[0], depth + 1) : null;
+        if (!settled) throw error;
+        return expression(expr.args[settled.known ? 1 : 2], depth + 1);
+      }
       const metadata = compatible(yes, no);
       return withTerm(metadata, `(ite ${condition.term} ${cast(yes, metadata.sort)} ${cast(no, metadata.sort)})`);
     }
@@ -283,11 +326,12 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     }
     fail('unsupported_operator', 'The source expression operator is not supported.', { operator: expr.op });
   }
-  const usedRules = () => [...used.values()].map(({ record, versionIndex, version, source, history, reviewMark: mark }) => ({
+  const usedRules = () => [...used.values()].map(({ record, versionIndex, version, source, history, reviewMark: mark, settingMark: setting }) => ({
     record: structuredClone(record), versionIndex, versionHash: sharedRuleHash(version), source, resolution: history,
-    ...reviewMark(mark),
+    ...reviewMark(mark), ...settingMark(setting),
   }));
-  const usedReviewMark = () => reviewMark([...used.values()].some((selected) => selected.reviewMark));
+  const usedMarks = () => ({ ...reviewMark([...used.values()].some((selected) => selected.reviewMark)),
+    ...settingMark([...used.values()].some((selected) => selected.settingMark)) });
   let outputs;
   try {
     outputs = targets.map((id) => ({ id, ...rule(id) }));
@@ -295,7 +339,7 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     if (error instanceof SharedRuleError) {
       error.evidence = { compilerVersion: SHARED_COMPILER_VERSION, release: release.identity,
         scope: structuredClone(scope), inputs: structuredClone(facts), inputHash: sharedRuleHash(facts),
-        rules: usedRules(), ...usedReviewMark() };
+        rules: usedRules(), ...usedMarks() };
     }
     throw error;
   }
@@ -307,6 +351,6 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     inputs: structuredClone(typedInputs), inputHash: sharedRuleHash(typedInputs), rules,
     ruleHash: sharedRuleHash(rules), outputs,
     smtlib: [...lines, ...guards.map((guard) => `(assert ${guard})`)].join('\n'),
-    ...usedReviewMark(),
+    ...usedMarks(),
   };
 }

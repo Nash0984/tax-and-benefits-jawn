@@ -41,9 +41,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7565);
-  assert.equal(release.identity.versionCount, 9602);
-  assert.equal(release.identity.revision, '8e9063c77ca879723be87f0da8147b42186b9168');
+  assert.equal(release.identity.recordCount, 7682);
+  assert.equal(release.identity.versionCount, 9746);
+  assert.equal(release.identity.revision, '36787f1751a5efbd94d2983fdd1afaf50b9818bd');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -191,7 +191,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 9132, 'active authority_required': 9, 'active rule_on_hold': 6, 'retired rule_not_available': 404, 'retired rule_expired': 2,
+    'active resolved': 9281, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
   });
 });
 
@@ -226,7 +226,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '8e9063c77ca879723be87f0da8147b42186b9168');
+  assert.equal(result.evidence.release.revision, '36787f1751a5efbd94d2983fdd1afaf50b9818bd');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -479,14 +479,6 @@ test('a figure that is wrong for some people is held for staff, with the reason'
     assert.equal(result.status, 'needs_attention'); assert.equal(result.code, 'rule_on_hold');
     assert.equal(result.message, hold.reason); assert.equal(result.values, null);
   }
-  // A hold matches the wrong figure only. A corrected one answers.
-  const [hold] = RULE_HOLDS;
-  const figure = (value) => fixtureRelease([{ ...record(hold.id, null, 'percent', 'none'), kind: 'parameter',
-    program: hold.program, jurisdiction: hold.jurisdiction,
-    versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value }] }]);
-  const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
-  assert.throws(() => figure(hold.value).resolve(hold.id, heldScope), { code: 'rule_on_hold' });
-  assert.equal(figure(266).resolve(hold.id, heldScope).version.value, 266);
 });
 
 test('Nevada’s out-of-date pregnancy limit is held from the day it was replaced', () => {
@@ -502,6 +494,86 @@ test('Nevada’s out-of-date pregnancy limit is held from the day it was replace
     versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value: { medicaid_pregnant_women: percent } }] }]);
   assert.throws(() => table(160).resolve(id, on('2026-12-26')), { code: 'rule_on_hold' });
   assert.equal(table(200).resolve(id, on('2026-12-26')).version.value.medicaid_pregnant_women, 200);
+});
+
+test('a children’s limit that depends on age or county gives the right figure, or says which facts are missing', async () => {
+  const release = installedSharedRules();
+  const mcap = 'born_to_a_mother_in_the_medi_cal_access_program';
+  const fact = { age: (value) => ({ value, unit: 'count', period: 'none' }), county_fips: (value) => ({ value, unit: 'code', period: 'none' }),
+    [mcap]: (value) => ({ value, unit: 'bool', period: 'none' }) };
+  const california = [
+    [{ age: 7, county_fips: '06037' }, 266], [{ age: 7, county_fips: '06081' }, 322], [{ age: 18, county_fips: '06075' }, 322],
+    [{ age: 1, county_fips: '06085' }, 322], [{ age: 1, county_fips: '06037', [mcap]: true }, 322],
+    [{ age: 1, county_fips: '06037', [mcap]: false }, 266], [{ age: 2, county_fips: '06037' }, 266],
+    [{}, ['age', mcap, 'county_fips']], [{ age: 7 }, [mcap, 'county_fips']], [{ age: 1, county_fips: '06037' }, [mcap]],
+  ];
+  const newMexico = [[{ age: 5 }, 300], [{ age: 6 }, 240], [{ age: 18 }, 240], [{}, ['age']]];
+  for (const [id, program, jurisdiction, cases] of [
+    ['register.chip-child-magi-limit-bps.default.ca', 'chip', 'CA', california],
+    ['workbook.chip-income-limit.fpl-pct.ca', 'chip', 'CA', california],
+    ['register.chip-child-magi-limit-bps.default.nm', 'chip', 'NM', newMexico],
+    ['workbook.yaml.medicaid-children-income-limit-fpl-pct.nm', 'medicaid', 'NM', newMexico],
+    ['workbook.yaml.medicaid-children-income-limit-fpl-pct.fl', 'medicaid', 'FL', [[{ age: 0 }, 206], [{ age: 1 }, 210], [{}, ['age']]]],
+    ['workbook.yaml.medicaid-children-income-limit-fpl-pct.mn', 'medicaid', 'MN', [[{ age: 1 }, 288], [{ age: 2 }, 280], [{}, ['age']]]],
+  ]) {
+    const limitScope = { program, jurisdiction, on: '2026-12-26' };
+    assert.equal(Object.hasOwn(release.resolve(id, limitScope).version, 'value'), false, `${id} has no one figure`);
+    for (const [given, expected] of cases) {
+      const facts = Object.fromEntries(Object.entries(given).map(([name, item]) => [name, fact[name](item)]));
+      const result = await evaluateSharedRules({ scope: limitScope, targets: [id], facts });
+      const label = `${id} ${JSON.stringify(given)}`;
+      if (Array.isArray(expected)) {
+        assert.equal(result.code, 'missing_fact', label); assert.equal(result.values, null, label);
+        assert.equal(result.details.staffReviewRequired, true, label);
+        assert.deepEqual(result.details.missing.map((item) => item.fact).sort(), expected, label);
+      } else {
+        assert.equal(result.status, 'completed', `${label} ${result.message}`);
+        assert.equal(Number(result.values[id].exact), expected, label);
+      }
+    }
+  }
+});
+
+test('a fact is skipped only when the others settle the condition it belongs to', async () => {
+  const under2 = { op: 'lt', args: [{ fact: 'age' }, 2] };
+  const release = fixtureRelease([
+    record('limit', { op: 'if', args: [{ op: 'and', args: [under2, { fact: 'newborn' }] }, 322, 266] }, 'percent', 'none'),
+    record('either', { op: 'if', args: [{ op: 'or', args: [under2, { fact: 'newborn' }] }, 322, 266] }, 'percent', 'none'),
+    record('gate', { op: 'and', args: [under2, { fact: 'newborn' }] }, 'bool', 'none'),
+  ]);
+  const age = (value) => ({ age: { value, unit: 'count', period: 'none' } });
+  const run = (id, facts) => evaluateSharedRules({ scope, targets: [id], facts }, { release });
+  assert.equal(Number((await run('limit', age(7))).values.limit.exact), 266);
+  assert.equal((await run('limit', age(1))).code, 'missing_fact');
+  assert.equal(Number((await run('either', age(1))).values.either.exact), 322);
+  assert.equal((await run('either', age(7))).code, 'missing_fact');
+  assert.equal((await run('gate', age(7))).code, 'missing_fact', 'an eligibility answer always needs every fact');
+});
+
+test('the overall Medicaid test lists every fact it still needs, status and Social Security number included', async () => {
+  const medicaid = { program: 'medicaid', jurisdiction: 'US', on: '2026-12-26' };
+  const facts = Object.fromEntries(['medicaid_category_ok', 'medicaid_income_ok', 'medicaid_residency_ok']
+    .map((name) => [name, { value: true, unit: 'bool', period: 'none' }]));
+  const result = await evaluateSharedRules({ scope: medicaid, targets: ['fr-us-medicaid-overall-eligible-gate'], facts });
+  assert.equal(result.code, 'missing_fact'); assert.equal(result.values, null);
+  const missing = result.details.missing.map(({ fact }) => fact);
+  for (const name of ['us_citizen_or_national', 'citizenship_or_immigration_status_is_verified', 'social_security_number_furnished']) {
+    assert.ok(missing.includes(name), name);
+  }
+  assert.equal(missing.includes('medicaid_income_ok'), false, 'a supplied fact is not listed');
+});
+
+test('Oklahoma child care amounts and Texas Medicaid disregards stop until new ones are published', () => {
+  const release = installedSharedRules();
+  const sizes = ['1', '2', '3', '4', '5', '6', '7', '8'].map((size) => `hh-size-${size}`);
+  for (const [id, program, jurisdiction, last, first] of [
+    ['ccdf.income-and-copayment-standards.ok', 'child-care-assistance-ccdf', 'OK', '2027-01-31', '2027-02-01'],
+    ...[...sizes, 'each-additional'].map((size) =>
+      [`register.medicaid-magi-disregard-cents.${size}.tx`, 'medicaid', 'TX', '2027-02-28', '2027-03-01']),
+  ]) {
+    assert.ok(release.resolve(id, { program, jurisdiction, on: last }).version.value, id);
+    assert.throws(() => release.resolve(id, { program, jurisdiction, on: first }), { code: 'rule_expired' }, id);
+  }
 });
 
 test('an unemployment amount that ended with 2026 is refused in 2027 until a new one is published', () => {
@@ -669,13 +741,17 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7565);
+  assert.equal(listed.json.release.recordCount, 7682);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });
   assert.equal(read.status, 200, read.text);
   assert.equal(read.json.record.id, 'snap.gross-fail');
   assert.equal(read.json.legalCoverageVerified, false);
+  assert.equal(read.json.needsFacts.code, 'facts_required');
+  const figure = await call('/api/shared-rules/resolve', { method: 'POST',
+    body: { ruleId: 'snap.param.gross-limit', scope } });
+  assert.equal(figure.json.needsFacts, undefined, 'a plain figure needs no facts');
   const evaluated = await call('/api/shared-rules/policy-tests', { method: 'POST', body: request() });
   assert.equal(evaluated.status, 201, evaluated.text);
   assert.equal(evaluated.json.result.status, 'completed');

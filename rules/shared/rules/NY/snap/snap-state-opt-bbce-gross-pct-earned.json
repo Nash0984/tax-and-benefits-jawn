@@ -15,42 +15,47 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-06-29"
+        "from": "2016-07-01"
       },
       "status": "active",
       "value": 150,
       "legal_basis": [
         {
-          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+          "citation": "New York OTDA, 16-ADM-06 (June 2016)",
           "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "locator": "Section IV",
+          "quote": "As of July 1, 2016, all SNAP applicant and recipient households with earned income budgeted for the purpose of determining SNAP eligibility and benefit amount are categorically eligible to participate in the SNAP if the household’s total budgeted gross income (both earned and unearned) is 150% of FPL or less",
+          "quote_sha256": "c1274179a1b2f53f5b363c82db8fcbfe31b36b4e0e62278cbd300c1f5936c58a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| New York | Households with earned income are eligible (“Helping Hands” brochure mailed yearly) | No limit on assets | 150% |",
           "quote_sha256": "e4be1171603b741be44d71daf7291db88d8199f7cdbdd5094585bcb827c3accf"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce",
-          "document_type": "notice",
-          "retrieved_at": "2026-10-12",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "June 29, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one New York's own directive gives."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, New York (households with earned income)",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline. Households with a member disqualified for a program violation or a work rule are not covered."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2016-07-01",
+      "on": "2016-07-01",
+      "facts": {},
+      "expect": 150
     }
   ],
   "origin": [

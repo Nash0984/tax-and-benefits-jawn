@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.az",
+  "title": "Income tax: what a filer who is older or blind gets, Arizona",
+  "statement": "The Arizona income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Arizona tax agency",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 210000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. 43-1023(A) and (E); 2026 Form 140 instructions, lines 38 and 39",
+          "role": "sets",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf",
+          "quote": "Line 38 - Age 65 or Over Multiply the number in box 8 on the front of your return by $2,100 and enter the result. Line 39 - Blind Multiply the number in box 9 on the front of your return by $1,500 and enter the result.",
+          "quote_sha256": "6401ae8664bbba970a78b9d7770e9c7e545c0c8dd7ef06172c7436040f3516a1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Same for every filing status. Not allowed for a person another taxpayer claims as a dependent. The amounts are fixed in statute with no index, so the statute gives the same for 2027; the 2027 form is not out. A separate $2,300 exemption covers other people 65 or older or a parent the filer supports. Pension subtractions exist and are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Arizona"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arizona, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 210000,
+          "blind": 150000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AZ/policy-parameters/income-tax-age-65-or-blind-az.json"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.oh",
+  "title": "Income tax: what a filer who is older or blind gets, Ohio",
+  "statement": "The Ohio income tax gives an added credit for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Ohio tax agency",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older_per_return": 5000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio R.C. 5747.055(F); 2026 IT 1040 booklet (draft), Schedule of Credits, line 4",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf",
+          "quote": "●Your MAGI less exemptions is less than $100,000; ●You were 65 or older at the end of the tax year; AND ●You have not previously taken the Ohio lump sum distribution credit. The credit is equal to $50 per return. See R.C. 5747.055(F).",
+          "quote_sha256": "70a76a9d4eea1d5503a4a42d5767d071019fb2703488ffb74c6877c5d8014311",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: Modified adjusted gross income less exemptions must be under $100,000. One $50 for a return, even when both spouses are 65. Nothing for blindness. The source is the 2026 draft; the statute (https://codes.ohio.gov/ohio-revised-code/section-5747.055) gives the same: \"A credit equal to fifty dollars for each return\". It is fixed in statute, so it holds for 2027. School district income tax has its own $50 senior credit with no income test. Retirement income and lump sum credits are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Ohio"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Ohio, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older_per_return": 5000
+        },
+        "given_to_each_person": false,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OH/policy-parameters/income-tax-age-65-or-blind-oh.json"
+    }
+  ]
+}

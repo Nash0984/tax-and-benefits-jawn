@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.la",
+  "title": "Income tax: what a filer who is older or blind gets, Louisiana",
+  "statement": "The Louisiana income tax gives nothing extra for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Louisiana tax agency",
+  "jurisdiction": "LA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Act 11 of the 2024 Third Extraordinary Session; Department of Revenue FAQ",
+          "role": "sets",
+          "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/can-i-still-claim-the-additional-1-000-deduction-for-the-blind-persons-65-and-dependents",
+          "quote": "No, the additional $1,000 deductions for the blind, persons 65+, and dependents have been repealed.",
+          "quote_sha256": "ca3d52f29d287de908786629caac122ce86e4bff95527fba616072e51738710d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Repealed from tax year 2025. A department page still says a constitutional amendment doubles the standard deduction at 65 (https://www.revenue.la.gov/tax-education-and-faqs/faqs/constitutional-amendment/what-tax-changes-are-made-by-the-amendment); the record already notes that voters turned it down. The retirement income exemption for people 65 or older is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Louisiana"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Act 11 of the 2024 Third Extraordinary Session; Department of Revenue FAQ",
+          "role": "sets",
+          "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/can-i-still-claim-the-additional-1-000-deduction-for-the-blind-persons-65-and-dependents",
+          "quote": "No, the additional $1,000 deductions for the blind, persons 65+, and dependents have been repealed.",
+          "quote_sha256": "ca3d52f29d287de908786629caac122ce86e4bff95527fba616072e51738710d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Repealed from tax year 2025. A department page still says a constitutional amendment doubles the standard deduction at 65 (https://www.revenue.la.gov/tax-education-and-faqs/faqs/constitutional-amendment/what-tax-changes-are-made-by-the-amendment); the record already notes that voters turned it down. The retirement income exemption for people 65 or older is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Louisiana"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Louisiana, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    },
+    {
+      "name": "Louisiana, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "none",
+        "age_from": null,
+        "amounts_cents": null,
+        "given_to_each_person": null,
+        "given_for_each_condition": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/LA/policy-parameters/income-tax-age-65-or-blind-la.json"
+    }
+  ]
+}

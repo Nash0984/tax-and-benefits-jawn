@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "phl.low-income-tax-freeze.standards",
+  "title": "Philadelphia Low-Income Tax Freeze (LITX), income limits",
+  "statement": "A homeowner of any age who lives in the home can freeze the property tax bill when yearly income is $33,500 or less for a single person, or $41,500 or less for a married couple.",
+  "program": "philadelphia-property-tax-freeze",
+  "agency": "Philadelphia Department of Revenue",
+  "jurisdiction": "PHL",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_single_cents": 3350000,
+        "income_limit_married_cents": 4150000,
+        "least_age": null,
+        "must_own_and_live_in_home": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Bill No. 240059, adding Phila. Code 19-4602(2)",
+          "role": "sets",
+          "url": "https://files.amlegal.com/pdffiles/Philadelphia/240059.pdf",
+          "quote": "_(a) For tax year 2025 and thereafter, a taxpayer whose income does not exceed the\n“maximum annual income” allowable for an “eligible claimant” to participate in the Commonwealth’s program for Pharmaceutical Assistance Contract for the Elderly Needs Enhancement Tier (“PACENET”)",
+          "quote_sha256": "a8f38cd448222640c001f1cc538663387c6f1980412937306d4d1aabf23961cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Apply for the low-income Real Estate Tax freeze",
+          "role": "sets",
+          "url": "https://phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/apply-for-the-low-income-real-estate-tax-freeze",
+          "quote": "* $33,500 for a single person, or\n* $41,500 for a married couple.",
+          "quote_sha256": "c8867c7289f4ac056416d3539b32b4f9dbb95e6f22823d5767c6f3ad24f67fa0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Apply for the low-income Real Estate Tax freeze",
+          "role": "sets",
+          "url": "https://phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/apply-for-the-low-income-real-estate-tax-freeze",
+          "quote": "You do not need to be above or below a specific age.",
+          "quote_sha256": "95101690d51203d469845eb15431b22fb656595f89c61577c2bd31d4cf2f9462",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The partner portal needs this figure and the shared rules did not hold it."
+      },
+      "notes": "The limits follow Pennsylvania's PACENET limits, so they move when those do. Tax year 2025 is the first year. The deadline is September 30 of the tax year (Bill No. 250174). Income is counted as in the State Lottery Law; Medicare Part B premiums are left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {},
+      "expect": {
+        "income_limit_single_cents": 3350000,
+        "income_limit_married_cents": 4150000,
+        "least_age": null,
+        "must_own_and_live_in_home": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PHL/philadelphia-property-tax-freeze/phl-low-income-tax-freeze-standards.json"
+    }
+  ]
+}

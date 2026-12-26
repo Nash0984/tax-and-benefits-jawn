@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.ia",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Iowa",
+  "statement": "The gross income and asset limits a household in Iowa must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Iowa SNAP agency",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households with gross countable income at or below 160%, no member disqualified for an intentional program violation, and a benefit above zero (Promoting Healthy Marriage Program)",
+            "gross_income_limit_percent_of_poverty": 160,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 212800,
+              "2": 288700,
+              "3": 364400,
+              "4": 440000,
+              "5": 515900,
+              "6": 591600,
+              "7": 667200,
+              "8": 743100
+            },
+            "each_additional_person_cents": 75900
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false,
+        "asset_limit_in_the_rule_that_the_agency_manual_does_not_apply_cents": 1500000
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa HHS Employees' Manual 7-C, Households Eligible for the Promoting Healthy Marriage Program, pp. 10-11 (revised September 18, 2026); Comm. 229 (Rev. 09/26)",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/3995/download",
+          "quote": "Total gross countable SNAP income is at or below 160% of the federal poverty guidelines.",
+          "quote_sha256": "bc39ff1bf596bb8b7ff913684e3aaf24d9962f7066247b6513e1361e0cf2052c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Iowa SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/3995/download",
+          "quote": "There is no resource limit for the PHMP.",
+          "quote_sha256": "17fee3ff90ac5e8f918d57edf4886ad863b31be1c67c754bcb2318b6b646f87e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Iowa SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/3995/download",
+          "quote": "When determining SNAP eligibility for households that are categorically eligible only due to the PHMP, consider the following SNAP eligibility requirements met: Resource limits Gross and net income limits",
+          "quote_sha256": "b01189692529d761b2197d3ef0505ca8ae119aee25de5a7c568c4bf6a6cac5bc",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "441 IAC 48.2(2) (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/04-02-2025.441.48.2.pdf",
+          "quote": "Resources. The maximum allowed household asset limit for the program is $15,000. Resources shall be counted in accordance with Iowa Code section 239.4(1).",
+          "quote_sha256": "7378d061ff6db76f02fc0d80282b998e36b10b4b8828cfbb9b5720119c93aa5a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "CONFLICT TO DECIDE: Iowa's rule says otherwise. 441 IAC 48.2(2), effective June 1, 2025 and still in the December 9, 2026 code: 'The maximum allowed household asset limit for the program is $15,000. Resources shall be counted in accordance with Iowa Code section 239.4(1).' (https://www.legis.iowa.gov/docs/iac/agency/441.pdf); Iowa Code 239.1 and 239.4 agree (https://www.legis.iowa.gov/docs/code/239.pdf). The agency's manual, revised September 18, 2026, and USDA's November 18, 2026 chart say no limit, and the agency's January 2026 report lists the 160% income limit as complete but does not list the asset test. Null here follows the agency's working manual. The rule sets a $15,000 asset limit from June 1, 2025, while the agency's September 2026 manual and USDA's chart show no asset test. The agency's practice is held here until it applies the rule.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Iowa"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households with gross countable income at or below 160%, no member disqualified for an intentional program violation, and a benefit above zero (Promoting Healthy Marriage Program)",
+            "gross_income_limit_percent_of_poverty": 160,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 212800,
+              "2": 288700,
+              "3": 364400,
+              "4": 440000,
+              "5": 515900,
+              "6": 591600,
+              "7": 667200,
+              "8": 743100
+            },
+            "each_additional_person_cents": 75900
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false,
+        "asset_limit_in_the_rule_that_the_agency_manual_does_not_apply_cents": 1500000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IA/snap/snap-categorical-eligibility-limits-ia.json"
+    }
+  ]
+}

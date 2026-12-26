@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.de",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Delaware",
+  "statement": "The gross income and asset limits a household in Delaware must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Delaware SNAP agency",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "All households with gross income at or below 200 percent, unless excluded in DSSM 9042.2 or 9042.3",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Delaware DSS SNAP page, Income Limits and Benefit Amounts; DSSM 9042 (16 DE Admin. Code 9000)",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/division-of-social-services/snap",
+          "quote": "The maximum gross monthly income limit for most households to qualify for SNAP is set at 200% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "33948a1effdbca87810c71284233b7ffc7c68c0cb9df19fef7ad0af700c9352a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Delaware SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/register/september2026/final/30%20DE%20Reg%20155%2009-01-26",
+          "quote": "Households that are categorically eligible as defined in DSSM 9042 do not have to meet the resource limits or definitions in this section.",
+          "quote_sha256": "a90e1c4a5cb338b63edaf05943393f8742433347d405990937aa755688200cb5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Delaware SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/register/september2026/final/30%20DE%20Reg%20155%2009-01-26",
+          "quote": "Households which are categorically eligible as defined in DSSM 9042 do not have to meet either the gross or net income eligibility standards.",
+          "quote_sha256": "9dc0fc2088491da0cfb587f0bd47d78af1a2b72ca9e2fe1bbfbb0afb43f41eab",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Not available if any member is disqualified for an intentional program violation (DSSM 9042.2). Lottery and gambling winnings limit applies to every household. A household over the limit: Over 200 percent, regular rules apply: a household with an elderly or disabled member must meet the net limit and the resource limit; others must meet both the 130 percent gross and 100 percent net limits, so they are ineligible (DSSM 9054).",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Delaware"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Delaware limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "All households with gross income at or below 200 percent, unless excluded in DSSM 9042.2 or 9042.3",
+            "gross_income_limit_percent_of_poverty": 200,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 266000,
+              "2": 360800,
+              "3": 455400,
+              "4": 550000,
+              "5": 644800,
+              "6": 739400,
+              "7": 834000,
+              "8": 928800
+            },
+            "each_additional_person_cents": 94800
+          }
+        ],
+        "asset_limit_cents": null,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+        "net_income_test_applies": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DE/snap/snap-categorical-eligibility-limits-de.json"
+    }
+  ]
+}

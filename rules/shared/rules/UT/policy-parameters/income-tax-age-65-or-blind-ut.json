@@ -1,0 +1,197 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.ut",
+  "title": "Income tax: what a filer who is older or blind gets, Utah",
+  "statement": "The Utah income tax starts from the federal standard deduction, so it takes in the added federal amount for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Utah tax agency",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "added_to_federal_deduction": {
+            "single": 205000,
+            "head_of_household": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "qualifying_surviving_spouse": 165000
+          },
+          "credit_at_6_percent": {
+            "single": 12300,
+            "head_of_household": 12300,
+            "married_filing_jointly": 9900,
+            "married_filing_separately": 9900,
+            "qualifying_surviving_spouse": 9900
+          },
+          "retirement_credit_born_1952_or_earlier": 45000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1018 and 59-10-1019; 2025 TC-40 instructions, line 12",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1018_2026050620260506.html",
+          "quote": "for a claimant that deducts the standard deduction on the claimant's federal individual income tax return for the taxable year, 6% of the amount the claimant deducts as allowed as the standard deduction on the claimant's federal individual income tax return for that taxable year; or",
+          "quote_sha256": "19e8691ed554d70d81271490a40967349cf01e90b7c7595cb727ae53f63f33ca",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.14(3) (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "quote": "(3) Aged or blind. For taxable years beginning in 2026, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,650. The additional standard deduction amount is increased to $2,050 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "7267be35b55bf281b7aa9c4ce83a8ce599cca6796fa189ff79ea5b210950affe",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Income limit: The whole taxpayer tax credit falls by 1.3 cents for each dollar of Utah taxable income over the base ($18,696 single, $37,392 joint, $28,045 head of household for 2026). The $450 credit falls by 2.5 cents for each dollar over $25,000 single, $32,000 joint, head of household or surviving spouse, $16,000 separate (2025 worksheet). The federal deduction on the federal return includes the added amount, so Utah's credit takes in 6 percent of it: $123 unmarried or $99 married for 2026 for each condition (worked out here). The test that exempts low-income filers leaves the added amount out: the federal standard deduction \"does not include the extra deductions for age or blindness\", though the 2025 worksheet adds the federal $6,000 for seniors there. Separate $450 a person credit: \"Eligible claimant\" means one \"born on or before December 31, 1952\"; blindness does not count, and it can't be taken with the Social Security or military retirement credit. The record has neither point.",
+      "title": "Income tax: what a filer who is older or blind gets, Utah"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "added_to_federal_deduction": {
+            "single": 210000,
+            "head_of_household": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "qualifying_surviving_spouse": 170000
+          },
+          "credit_at_6_percent": {
+            "single": 12600,
+            "head_of_household": 12600,
+            "married_filing_jointly": 10200,
+            "married_filing_separately": 10200,
+            "qualifying_surviving_spouse": 10200
+          },
+          "retirement_credit_born_1952_or_earlier": 45000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1018 and 59-10-1019; 2025 TC-40 instructions, line 12",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1018_2026050620260506.html",
+          "quote": "for a claimant that deducts the standard deduction on the claimant's federal individual income tax return for the taxable year, 6% of the amount the claimant deducts as allowed as the standard deduction on the claimant's federal individual income tax return for that taxable year; or",
+          "quote_sha256": "19e8691ed554d70d81271490a40967349cf01e90b7c7595cb727ae53f63f33ca",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35; 26 U.S.C. 63(f)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "quote": "For taxable years beginning in 2027, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,700. The additional standard deduction amount is increased to $2,100 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "301c68a56a3150cdb9b8b46f33da3ec9c6fbd4e17289363531f00edb76a4ddb7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Income limit: The whole taxpayer tax credit falls by 1.3 cents for each dollar of Utah taxable income over the base ($18,696 single, $37,392 joint, $28,045 head of household for 2026). The $450 credit falls by 2.5 cents for each dollar over $25,000 single, $32,000 joint, head of household or surviving spouse, $16,000 separate (2025 worksheet). The federal deduction on the federal return includes the added amount, so Utah's credit takes in 6 percent of it: $123 unmarried or $99 married for 2026 for each condition (worked out here). The test that exempts low-income filers leaves the added amount out: the federal standard deduction \"does not include the extra deductions for age or blindness\", though the 2025 worksheet adds the federal $6,000 for seniors there. Separate $450 a person credit: \"Eligible claimant\" means one \"born on or before December 31, 1952\"; blindness does not count, and it can't be taken with the Social Security or military retirement credit. The record has neither point.",
+      "title": "Income tax: what a filer who is older or blind gets, Utah"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "added_to_federal_deduction": {
+            "single": 205000,
+            "head_of_household": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "qualifying_surviving_spouse": 165000
+          },
+          "credit_at_6_percent": {
+            "single": 12300,
+            "head_of_household": 12300,
+            "married_filing_jointly": 9900,
+            "married_filing_separately": 9900,
+            "qualifying_surviving_spouse": 9900
+          },
+          "retirement_credit_born_1952_or_earlier": 45000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "Utah, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "added_to_federal_deduction": {
+            "single": 210000,
+            "head_of_household": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "qualifying_surviving_spouse": 170000
+          },
+          "credit_at_6_percent": {
+            "single": 12600,
+            "head_of_household": 12600,
+            "married_filing_jointly": 10200,
+            "married_filing_separately": 10200,
+            "qualifying_surviving_spouse": 10200
+          },
+          "retirement_credit_born_1952_or_earlier": 45000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/policy-parameters/income-tax-age-65-or-blind-ut.json"
+    }
+  ]
+}

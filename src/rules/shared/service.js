@@ -4,6 +4,7 @@ import { appendAudit } from '../../audit/auditLog.js';
 import { createRateLimiter } from '../../server/rateLimiter.js';
 import { installedSharedRules, SharedRuleError, sharedRuleHash, validRuleDate } from './release.js';
 import { evaluateSharedRules } from './evaluator.js';
+import { requiredFacts } from './requiredFacts.js';
 
 export const SHARED_POLICY_TEST_SCHEMA = `
 CREATE TABLE IF NOT EXISTS shared_policy_test_runs (
@@ -62,7 +63,12 @@ export function createSharedPolicyService({
     const installed = release();
     const inspection = installed.inspect(body.ruleId, body.scope);
     try {
-      return { release: installed.identity, ...installed.resolve(body.ruleId, body.scope), legalCoverageVerified: false };
+      const selected = installed.resolve(body.ruleId, body.scope);
+      const facts = requiredFacts(installed, body.ruleId, body.scope);
+      return { release: installed.identity, ...selected, legalCoverageVerified: false,
+        // A rule that depends on facts has no one figure to look up. Say what to collect, so nobody uses a guess.
+        ...(facts.length ? { needsFacts: { code: 'facts_required', staffReviewRequired: true, facts,
+          message: 'This rule has no single answer. It depends on the facts listed here. Run it with those facts, or send the case to staff.' } } : {}) };
     } catch (error) {
       if (!(error instanceof SharedRuleError)) throw error;
       return { status: 'needs_attention', code: error.code, message: error.message, details: error.details,

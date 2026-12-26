@@ -1,0 +1,168 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.categorical-eligibility-limits.ar",
+  "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Arkansas",
+  "statement": "The gross income and asset limits a household in Arkansas must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "program": "snap",
+  "agency": "Arkansas SNAP agency",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "groups": [
+          {
+            "who": "Aged/disabled households: at least one member is 60 or older or is disabled (SNAP manual 1910)",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          },
+          {
+            "who": "Regular households: every household that is neither aged/disabled nor categorically eligible through TEA cash or SSI",
+            "gross_income_limit_percent_of_poverty": 130,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 172900,
+              "2": 234500,
+              "3": 296000,
+              "4": 357500,
+              "5": 419100,
+              "6": 480600,
+              "7": 542100,
+              "8": 603700
+            },
+            "each_additional_person_cents": 61600
+          }
+        ],
+        "asset_limit_cents": 550000,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": 550000,
+        "net_income_test_applies": true,
+        "asset_limit_lasts_months": 12,
+        "asset_limit_after_that_cents": 300000,
+        "asset_limit_after_that_with_an_elderly_or_disabled_member_cents": 475000
+      },
+      "legal_basis": [
+        {
+          "citation": "Arkansas SNAP Certification Manual, Appendix AA (percent); Basis of Issuance October 2026 - September 2027, Exhibit A (dollars)",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-10.01.2026.pdf",
+          "quote": "Broad Based Categorical Eligibility (BBCE) applies to all SNAP households who fall under the TANF BBCE income limits which are 130% FPL for regular households and 165% FPL for aged/disabled households. ... 165% Income**** ... 2152 1 1330 306 25** ... 7446 8 4644 1841",
+          "quote_sha256": "c4ffdb5400c6ca6a14b69f616e3dc13eeaab94d5099764759f89fb4dce79b64a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas SNAP Certification Manual, Appendix AA; Basis of Issuance October 2026 - September 2027, Exhibit A",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-10.01.2026.pdf",
+          "quote": "Broad Based Categorical Eligibility (BBCE) applies to all SNAP households who fall under the TANF BBCE income limits which are 130% FPL for regular households and 165% FPL for aged/disabled households. ... Regular Households ... Pretest Income ... 1729 ... 6037",
+          "quote_sha256": "d2ab1d353364a478711ec05e4f8f7b781004bc304df4f0ec5b987f675d9b94b0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas SNAP agency, asset test",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-10.01.2026.pdf",
+          "quote": "All households $5,500) for 12 months (after 12 months, see amounts below). o This limit can only be given for 12 months in a 5-year period. • Households with at least one member who is 60 years of age or older or is disabled $4,750. • All other households $3,000.",
+          "quote_sha256": "f8dfee24beae007cd5ca5a7620bfe54a61443e62e1e4b5cb70d26cd408413eb9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas SNAP agency, net income test",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/FFY2027-Quick-Reference-SNAP-Eligibility-Chart-October-2026-September-2027.pdf",
+          "quote": "Households containing an individual living with a disability or a member 60 years of age or older must have a net income at or below 100% of the federal poverty guidelines. All other households must have both a gross income at or below 130% of the federal poverty guidelines and a net income at or below 100% of the federal poverty guidelines.",
+          "quote_sha256": "8b541b99f2868c8c53d671707a3f2112f1e789f1899fdfb8de183f1019b436c3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "USDA FNA, SNAP COLA page, Fiscal Year 2027, Table 3, 165% of Federal Poverty Level",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "quote": "|1 |$2,195 |$2,744 |$2,525 |",
+          "quote_sha256": "5564f7265bfd6b17c7c685d4337f141a216ca2769463f914a5691fcd0f77a754",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "$5,500 for 12 months in a row, once every five years; it follows the owner of the resource from case to case. After that $4,750 with a member 60 or older or disabled, $3,000 for all others. Lottery or gambling winnings of $4,750 or more end eligibility. A household over the limit: Regular household over 130 percent: ineligible. Aged/disabled household over 165 percent: no gross pretest, still eligible on the net limit alone, with the standard $4,750 resource limit (manual 1910, 7524). Arkansas's October 2026 chart still prints last year's 165 percent amounts ($2,152 for one person), so USDA's fiscal year 2027 amounts for 165 percent are used.",
+      "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Arkansas"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arkansas limits on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "groups": [
+          {
+            "who": "Aged/disabled households: at least one member is 60 or older or is disabled (SNAP manual 1910)",
+            "gross_income_limit_percent_of_poverty": 165,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 219500,
+              "2": 297600,
+              "3": 375700,
+              "4": 453800,
+              "5": 531900,
+              "6": 610000,
+              "7": 688100,
+              "8": 766200
+            },
+            "each_additional_person_cents": 78100
+          },
+          {
+            "who": "Regular households: every household that is neither aged/disabled nor categorically eligible through TEA cash or SSI",
+            "gross_income_limit_percent_of_poverty": 130,
+            "gross_income_limit_monthly_cents_by_household_size": {
+              "1": 172900,
+              "2": 234500,
+              "3": 296000,
+              "4": 357500,
+              "5": 419100,
+              "6": 480600,
+              "7": 542100,
+              "8": 603700
+            },
+            "each_additional_person_cents": 61600
+          }
+        ],
+        "asset_limit_cents": 550000,
+        "asset_limit_with_an_elderly_or_disabled_member_cents": 550000,
+        "net_income_test_applies": true,
+        "asset_limit_lasts_months": 12,
+        "asset_limit_after_that_cents": 300000,
+        "asset_limit_after_that_with_an_elderly_or_disabled_member_cents": 475000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/snap/snap-categorical-eligibility-limits-ar.json"
+    }
+  ]
+}

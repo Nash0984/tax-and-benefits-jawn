@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.hi",
+  "title": "Income tax: what a filer who is older or blind gets, Hawaii",
+  "statement": "The Hawaii income tax gives an added exemption or deduction for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Hawaii tax agency",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 114400,
+          "blind_in_place_of_all_other_exemptions": 700000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS 235-54(a) and (c); Department of Taxation FAQ",
+          "role": "sets",
+          "url": "https://tax.hawaii.gov/faq",
+          "quote": "The personal exemption amount is $1,144 per exemption, including an additional exemption for those age 65 or older. If you are blind, deaf or totally disabled and your impairment has been certified, submit Form N-172 prior to filing your return in order to claim the disability exemption of $7,000. The disability exemption is in lieu of the $1,144 personal exemption amount.",
+          "quote_sha256": "61041510089055f9db444b07d434cd0fed61f2cba04d8bdd4dd62fd9d9017bf1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. Age and blindness do not stack: the $7,000 replaces the $1,144 exemptions. The FAQ gives no tax year; the record carries the same figures into 2027. The exclusion of employer pensions is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Hawaii"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 114400,
+          "blind_in_place_of_all_other_exemptions": 700000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS 235-54(a) and (c); Department of Taxation FAQ",
+          "role": "sets",
+          "url": "https://tax.hawaii.gov/faq",
+          "quote": "The personal exemption amount is $1,144 per exemption, including an additional exemption for those age 65 or older. If you are blind, deaf or totally disabled and your impairment has been certified, submit Form N-172 prior to filing your return in order to claim the disability exemption of $7,000. The disability exemption is in lieu of the $1,144 personal exemption amount.",
+          "quote_sha256": "61041510089055f9db444b07d434cd0fed61f2cba04d8bdd4dd62fd9d9017bf1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. Age and blindness do not stack: the $7,000 replaces the $1,144 exemptions. The FAQ gives no tax year; the record carries the same figures into 2027. The exclusion of employer pensions is left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Hawaii"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hawaii, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 114400,
+          "blind_in_place_of_all_other_exemptions": 700000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    },
+    {
+      "name": "Hawaii, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_exemption",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 114400,
+          "blind_in_place_of_all_other_exemptions": 700000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/HI/policy-parameters/income-tax-age-65-or-blind-hi.json"
+    }
+  ]
+}

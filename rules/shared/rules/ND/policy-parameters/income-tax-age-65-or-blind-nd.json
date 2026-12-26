@@ -1,0 +1,157 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.nd",
+  "title": "Income tax: what a filer who is older or blind gets, North Dakota",
+  "statement": "The North Dakota income tax starts from the federal standard deduction, so it takes in the added federal amount for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "North Dakota tax agency",
+  "jurisdiction": "ND",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 165000,
+          "married_filing_separately": 165000,
+          "qualifying_surviving_spouse": 165000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D.C.C. 57-38-30.3(2); 2025 Individual Income Tax booklet",
+          "role": "sets",
+          "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf",
+          "quote": "The starting point for computing North Dakota taxable income perpetually conforms to the computation of federal taxable income. As a result, the federal changes to income and deductions that impact the computation of federal taxable income are by default included in the starting point for computing North Dakota taxable income for all years.",
+          "quote_sha256": "70dab849933ff5c169ed8d731b88cc0930924d61ac9d642c8ad1804ec568329f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.14(3) (line breaks joined)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "quote": "(3) Aged or blind. For taxable years beginning in 2026, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,650. The additional standard deduction amount is increased to $2,050 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "7267be35b55bf281b7aa9c4ce83a8ce599cca6796fa189ff79ea5b210950affe",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2026. The booklet lists \"Increased standard deduction across all filing statuses, with an additional $6,000 for some seniors\" among the federal changes that carry in. The record follows the federal deduction and does not mention the added amount. Social Security and military retirement subtractions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, North Dakota"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 210000,
+          "head_of_household": 210000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D.C.C. 57-38-30.3(2); 2025 Individual Income Tax booklet",
+          "role": "sets",
+          "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf",
+          "quote": "The starting point for computing North Dakota taxable income perpetually conforms to the computation of federal taxable income. As a result, the federal changes to income and deductions that impact the computation of federal taxable income are by default included in the starting point for computing North Dakota taxable income for all years.",
+          "quote_sha256": "70dab849933ff5c169ed8d731b88cc0930924d61ac9d642c8ad1804ec568329f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35; 26 U.S.C. 63(f)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "quote": "For taxable years beginning in 2027, the additional standard deduction amount under § 63(f) for the aged or the blind is $1,700. The additional standard deduction amount is increased to $2,100 if the individual is also unmarried and not a surviving spouse.",
+          "quote_sha256": "301c68a56a3150cdb9b8b46f33da3ec9c6fbd4e17289363531f00edb76a4ddb7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2027. The booklet lists \"Increased standard deduction across all filing statuses, with an additional $6,000 for some seniors\" among the federal changes that carry in. The record follows the federal deduction and does not mention the added amount. Social Security and military retirement subtractions are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, North Dakota"
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Dakota, tax year 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 205000,
+          "head_of_household": 205000,
+          "married_filing_jointly": 165000,
+          "married_filing_separately": 165000,
+          "qualifying_surviving_spouse": 165000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    },
+    {
+      "name": "North Dakota, tax year 2027",
+      "on": "2027-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "follows_federal",
+        "age_from": 65,
+        "amounts_cents": {
+          "single": 210000,
+          "head_of_household": 210000,
+          "married_filing_jointly": 170000,
+          "married_filing_separately": 170000,
+          "qualifying_surviving_spouse": 170000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": true
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ND/policy-parameters/income-tax-age-65-or-blind-nd.json"
+    }
+  ]
+}

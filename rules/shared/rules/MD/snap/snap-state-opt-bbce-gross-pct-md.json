@@ -16,42 +16,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-06-29"
+        "from": "2010-10-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Maryland, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2010 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "de99d987f422f3025eb1945ce05ebaa5630a28905931490c460af4af3b720663",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Maryland",
+          "quote": "|Maryland |All households are eligible (referral to services on application) |No limit on assets |200% |",
+          "quote_sha256": "85db7a938a445f66e16cfdc3c824a41077d7ab5cc93047b2434eee1ce222acfa",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Maryland | All households are eligible (referral to services on application) | No limit on assets | 200% |",
           "quote_sha256": "7be0224e3ace53e4bf66a5ab70b10536cfff02b205e3aeac69089ba30a5516d7"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce",
-          "document_type": "notice",
-          "retrieved_at": "2026-10-12",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "June 29, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.md."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Maryland",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2010-10-01",
+      "on": "2010-10-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

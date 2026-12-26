@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "income-tax.age-65-or-blind.pr",
+  "title": "Income tax: what a filer who is older or blind gets, Puerto Rico",
+  "statement": "The Puerto Rico income tax gives an added credit for a filer who is 65 or older or blind. Amounts for pensions and Social Security are not here.",
+  "program": "policy-parameters",
+  "agency": "Puerto Rico tax agency",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 40000,
+          "base_amount_when_revenue_test_not_met": 20000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      },
+      "legal_basis": [
+        {
+          "citation": "Puerto Rico Internal Revenue Code, section 1052.02(a) and (b); Internal Revenue Circular Letter 26-12; Form 481.1",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/credito-senior",
+          "quote": "Para el año contributivo 2025, el crédito senior será de $400 ($800 en caso de persona que rinde planilla conjunta), ya que el Departamento de Hacienda cumplió con la prueba de ingresos netos al Fondo General, establecida en el Código de Rentas Internas de Puerto Rico de 2011.",
+          "quote_sha256": "69fede716c9659d2a1dc881c9bbea42068c10f29b78c4b5541d544ae70069d92",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "Tax year 2025. Income limit: Gross income including excluded and exempt income (Social Security counts) of $15,000 or less, or $30,000 or less together for a married couple. Not for someone claimed as a dependent. Refundable, claimed on its own form (481.1), open July 2 to October 14, 2026 for tax year 2025, and only for people who did not claim the earned income credit. The law sets $200 and lifts it to $400 in a year when the General Fund revenue test is met (https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-26-12-cc-ri-26-12). The 2026 amount is not published. Nothing for the filer's own blindness was found in the 2025 instructions. A $300 credit for low-income pensioners and the $15,000 pension exemption from age 60 are left out.",
+      "title": "Income tax: what a filer who is older or blind gets, Puerto Rico"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Puerto Rico, tax year 2025",
+      "on": "2025-06-30",
+      "facts": {},
+      "expect": {
+        "kind": "added_credit",
+        "age_from": 65,
+        "amounts_cents": {
+          "age_65_or_older": 40000,
+          "base_amount_when_revenue_test_not_met": 20000
+        },
+        "given_to_each_person": true,
+        "given_for_each_condition": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PR/policy-parameters/income-tax-age-65-or-blind-pr.json"
+    }
+  ]
+}

@@ -16,42 +16,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-06-29"
+        "from": "2016-01-01"
       },
       "status": "active",
       "value": 165,
       "legal_basis": [
+        {
+          "citation": "Illinois Department of Human Services, MR #15.23 (November 6, 2015)",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/Page.aspx?item=80630",
+          "locator": "Summary",
+          "quote": "Effective January 2016, the SNAP Gross Income Standards are increasing from 130% FPL to 165% FPL for categorically eligible SNAP units with no qualifying members.",
+          "quote_sha256": "3eb091cbdff25ab6c2243c857c1fabd4a6fcfb359ff9711ad42493fde989b291",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Illinois",
+          "quote": "|Illinois |All households are eligible (guide to services brochure) |No limit on assets |165% |",
+          "quote_sha256": "cb0a3f785f66cef45ff0f93187fc20362fbe2b22dc3fa6c48cfbf885d8e6c33e",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Illinois | All households are eligible (guide to services brochure) | No limit on assets | 165% |",
           "quote_sha256": "7586a19c8bf3f226172f5dae134ff5cea4a6fdd1176e8ca22d2c0a249dd80410"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce",
-          "document_type": "notice",
-          "retrieved_at": "2026-10-12",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "June 29, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.il."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Illinois",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2016-01-01",
+      "on": "2016-01-01",
+      "facts": {},
+      "expect": 165
     }
   ],
   "origin": [

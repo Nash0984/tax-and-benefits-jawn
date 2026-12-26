@@ -102,8 +102,13 @@ function formatDateTime(iso) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
-const unreviewedText = (ruleCoverage) => (ruleCoverage?.unreviewedRuleCount
-  ? ` (${ruleCoverage.unreviewedRuleCount} not yet reviewed)` : '');
+const unreviewedText = (ruleCoverage) => {
+  const parts = [
+    ruleCoverage?.unreviewedRuleCount ? `${ruleCoverage.unreviewedRuleCount} not yet reviewed` : null,
+    ruleCoverage?.appSettingCount ? `${ruleCoverage.appSettingCount} app ${ruleCoverage.appSettingCount === 1 ? 'setting' : 'settings'} no law sets` : null,
+  ].filter(Boolean);
+  return parts.length ? ` (${parts.join(', ')})` : '';
+};
 
 function ruleCitationDisclosure(ruleCoverage) {
   const citations = ruleCoverage?.citations ?? [];

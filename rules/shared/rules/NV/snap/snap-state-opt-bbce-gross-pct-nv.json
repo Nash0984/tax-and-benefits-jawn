@@ -16,42 +16,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2009-03-16"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Nevada, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date March 16, 2009 Eligibility Criteria Households with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "be195d15581d0eed56f381223492e6bcd443c74c7bc77057218db033ee150a2f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Nevada",
+          "quote": "|Nevada |All households are eligible (pregnancy prevention information on application) |No limit on assets |200% |",
+          "quote_sha256": "889195c4e5d9449f21db45c2a174ae18f714628df3e32eac030754e209e8d2c0",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Nevada | All households are eligible (pregnancy prevention information on application) | No limit on assets | 200% |",
           "quote_sha256": "164f6693a0e390f8b211a433f04cf92e612d6d52ff5758f8bb8894d496d8696a"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.nv."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Nevada",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2009-03-16",
+      "on": "2009-03-16",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

@@ -16,42 +16,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2009-01-01"
       },
       "status": "active",
       "value": 185,
       "legal_basis": [
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Vermont, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date January 01, 2009 Eligibility Criteria Households with gross income less than or equal to 185 percent of the FPL.",
+          "quote_sha256": "11a95fd56fbf6036384d5b58bd2b79bc9fe60d5f83f09043fcc4d4e8c7e0297d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Vermont",
+          "quote": "|Vermont |All households are eligible (notice with language on website for services) |No limit on assets |185% |",
+          "quote_sha256": "4805026864ee20b71ba9989d002b76f25459bdc6b8ee3931c3f5d40b4b1f4fdc",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Vermont | All households are eligible (notice with language on website for services) | No limit on assets | 185% |",
           "quote_sha256": "8476b3a330a677c9d22f2a94ac7bd13d906f9369b203def52e392ecaa5fd9662"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; the limit is the jurisdiction's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "November 18, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.vt."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Vermont",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2009-01-01",
+      "on": "2009-01-01",
+      "facts": {},
+      "expect": 185
     }
   ],
   "origin": [

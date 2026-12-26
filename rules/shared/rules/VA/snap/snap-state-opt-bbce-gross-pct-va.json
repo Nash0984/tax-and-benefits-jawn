@@ -16,42 +16,65 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-06-29"
+        "from": "2021-07-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
+        {
+          "citation": "Virginia Department of Social Services, SNAP Manual, Transmittal 29 (May 11, 2021)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/snap_transmittal_29.pdf",
+          "locator": "Transmittal letter and Definitions",
+          "quote": "The provisions of this transmittal are effective July 1, 2021 for all SNAP applications filed or actions taken on cases on or after July 1, 2021. ... household’s income must be at or below 200 percent of the federal poverty level and will not be subject to the resource asset test.",
+          "quote_sha256": "94b45cb0f7107ee5ded73cf1c5bbcfe22377a60bd6b010c3316d8e53416d945d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2022",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/ops-snap-fy22-characteristics.pdf",
+          "locator": "State policy changes since FY 2020",
+          "quote": "Effective July 2021, Virginia implemented a BBCE policy with no limit on assets and a gross income limit of 200 percent of poverty.",
+          "quote_sha256": "19da7fe28d06f469f7b4d945a0d7fa46508b9b9fc22154d02ad6af87970d570c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Virginia",
+          "quote": "|Virginia |All households are eligible (brochure) |No limit on assets |200% |",
+          "quote_sha256": "99c22a36b63f229368c224bc2df44037ae1d5683d253951c0daad990b6736d33",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-06-29)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "| Virginia | All households are eligible (brochure) | No limit on assets | 200% |",
           "quote_sha256": "ce941ae2015af258edee46212a4fc844795157418573c0ccb9689dbb59fc5ae5"
-        },
-        {
-          "citation": "FNA SNAP BBCE state chart",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce",
-          "document_type": "notice",
-          "retrieved_at": "2026-10-12",
-          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this State confers categorical eligibility; the limit is the State's choice, not the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "9a49832ec59af4c3d06a7b018f58359e75ce42f0ed5c694ae565407333488809"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "June 29, 2026 was the day USDA's chart was updated, not the day the limit began. The start is now the one its source shows, as in workbook.state-snap-options.bbce-gross-income-limit-pct.va."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Virginia",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Percent of the federal poverty guideline."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2021-07-01",
+      "on": "2021-07-01",
+      "facts": {},
+      "expect": 200
     }
   ],
   "origin": [

@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state-funded-food-payment-after-losing-snap-for-immigration-status.nm",
+  "title": "New Mexico: one-time food payment after losing SNAP for immigration status",
+  "statement": "New Mexico pays one State-funded lump sum to people who were on SNAP, renewed on time and lost it only because of the 2025 federal immigration change. New applicants cannot get it.",
+  "program": "snap",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": {
+        "one_time": true,
+        "was_snap_recipient": true,
+        "timely_recertification": true,
+        "lost_snap_only_for_immigration_status": true,
+        "new_applicants_on_or_after_2026_01_01": false,
+        "amount": "a share of the average of the last six months of SNAP; no figure in the rule",
+        "ongoing_monthly_benefit": false
+      },
+      "legal_basis": [
+        {
+          "citation": "8.106.640.8 NMAC (emergency rule April 1, 2026; final September 23, 2026)",
+          "role": "sets",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/Final-HCAR-Vol.-49-No.-35-State-Funded-Food-Assistance.pdf",
+          "quote": "C. Eligibility: Must meet the following criteria: (a) was, or is a current SNAP recipient; and (b) has submitted a timely recertification; and (c) lost SNAP benefits during recertification solely due to changes in the treatment of their immigration status pursuant to the July 4, 2025, amendment to 7 USC § 2015(f).",
+          "quote_sha256": "71d7b899b3b2c4e37577e0015023be84663226bbff5f369a69f65022170696bb",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold this."
+      },
+      "notes": "It covers losses on or after January 1, 2026 and stops when its money runs out.",
+      "title": "New Mexico: one-time food payment after losing SNAP for immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico one-time payment on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "one_time": true,
+        "was_snap_recipient": true,
+        "timely_recertification": true,
+        "lost_snap_only_for_immigration_status": true,
+        "new_applicants_on_or_after_2026_01_01": false,
+        "amount": "a share of the average of the last six months of SNAP; no figure in the rule",
+        "ongoing_monthly_benefit": false
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NM/snap/snap-state-funded-food-payment-after-losing-snap-for-immigration-status-nm.json"
+    }
+  ]
+}
