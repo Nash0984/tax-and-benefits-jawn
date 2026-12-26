@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { continuedBenefitsAnswer, continuedBenefitsQuestion } from './continuedBenefits.js';
+import { noticeChecklist } from './noticeChecklist.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
@@ -48,6 +50,20 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
     }
     return { id: record.id, decision };
   }
+  /** Whether this person already had benefits when the notice's decision was made: an earlier approval, or a renewal. */
+  function hadBenefitsBefore(caseId, decisionId) {
+    return Boolean(db.prepare(`SELECT 1 FROM program_case_decisions decided
+      WHERE decided.agency_id=? AND decided.case_id=? AND decided.id=? AND (
+        EXISTS (SELECT 1 FROM program_case_decisions earlier
+          WHERE earlier.agency_id=decided.agency_id AND earlier.case_id=decided.case_id AND earlier.rowid<decided.rowid
+            AND json_extract(earlier.decision_json,'$.decision')='approve')
+        OR EXISTS (SELECT 1 FROM program_case_lifecycle_events renewal
+          WHERE renewal.agency_id=decided.agency_id AND renewal.case_id=decided.case_id AND renewal.event_type='renewal'
+            AND renewal.status<>'draft' AND renewal.created_at<=decided.created_at))`)
+      .get(agencyId, caseId, decisionId));
+  }
+  const checklistFor = (programCode, revision) => noticeChecklist(programCode, revision.kind,
+    { appealDateRecorded: Boolean(revision.appeal_deadline_on) });
   function noticeEvent(noticeId, revisionId, actor, event, details = {}) {
     const at = now();
     db.prepare(`INSERT INTO program_case_notice_events
@@ -152,7 +168,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
     return noticeRevisionId;
   }
   function noticeView(noticeId, applicant = false, staffUser = null, personId = null) {
-    const revisions = db.prepare(`SELECT r.*,c.person_id AS casePersonId
+    const revisions = db.prepare(`SELECT r.*,c.person_id AS casePersonId,c.program_code AS programCode
       FROM program_case_notice_revisions r
       JOIN program_cases c ON c.id=r.case_id AND c.agency_id=r.agency_id
       WHERE r.agency_id=? AND r.notice_id=? ${applicant
@@ -163,6 +179,9 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
     : ''}
       ORDER BY r.revision DESC`).all(...(applicant ? [agencyId, noticeId, personId] : [agencyId, noticeId]));
     if (!revisions.length) return null;
+    const events = applicant ? [] : db.prepare(`SELECT revision_id AS revisionId,event,actor,created_at AS createdAt,details_json AS details
+      FROM program_case_notice_events WHERE agency_id=? AND notice_id=? ORDER BY created_at,rowid`)
+      .all(agencyId, noticeId).map((event) => ({ ...event, details: parseJson(event.details) }));
     const viewRevision = (r) => ({
       revisionId: r.id, revision: r.revision, schemaVersion: r.schema_version,
       status: r.status, kind: r.kind,
@@ -177,14 +196,17 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
         createdBy: r.created_by, reviewedBy: r.reviewed_by, reviewedAt: r.reviewed_at,
         reviewNote: r.review_note,
         ...(staffUser ? { canReview: r.status === 'in_review' && r.created_by !== `staff:${staffUser.id}` } : {}),
+        ...(r.status === 'in_review' ? { checklist: checklistFor(r.programCode, r) } : {}),
+        ...(r.status === 'approved' ? { checkedParts: events
+          .find((item) => item.revisionId === r.id && item.event === 'approved')?.details.checkedParts ?? null } : {}),
       }),
     });
     const latest = revisions[0];
-    const events = applicant ? [] : db.prepare(`SELECT event,actor,created_at AS createdAt,details_json AS details
-      FROM program_case_notice_events WHERE agency_id=? AND notice_id=? ORDER BY created_at,rowid`)
-      .all(agencyId, noticeId).map((event) => ({ ...event, details: parseJson(event.details) }));
+    const continuedBenefits = applicant && hadBenefitsBefore(latest.case_id, latest.decision_id)
+      ? continuedBenefitsQuestion(latest.programCode, latest.kind) : null;
     return { id: noticeId, currentRevision: latest.revision, currentStatus: latest.status,
-      revisions: revisions.map(viewRevision), events };
+      revisions: revisions.map(viewRevision), events,
+      ...(continuedBenefits ? { continuedBenefits } : {}) };
   }
   function appealView(id, applicant = false) {
     const item = db.prepare(`SELECT a.*,c.reference,c.program_code,c.jurisdiction_code,
@@ -202,6 +224,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
         ? { event: event.event, note: event.note, createdAt: event.createdAt }
         : event);
     const snapshot = parseJson(item.evidence_snapshot_json);
+    const { question, answer } = snapshot.continuedBenefits ?? {};
     return {
       id: item.id, caseId: item.case_id, caseReference: item.reference,
       programCode: item.program_code, jurisdictionCode: item.jurisdiction_code,
@@ -214,6 +237,8 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
       events, evidenceHash: item.evidence_hash,
       ...caseInputMarks(parseJson(item.notice_case_json).input),
       evidenceSnapshotReproducible: evidenceHash(snapshot) === item.evidence_hash,
+      ...(snapshot.continuedBenefits
+        ? { continuedBenefits: applicant ? { question, answer } : snapshot.continuedBenefits } : {}),
       ...(applicant ? {} : { personId: item.person_id, statement: item.statement,
         accessNeeds: item.access_needs, evidenceSnapshot: snapshot }),
       ...(applicant ? { statement: item.statement, accessNeeds: item.access_needs } : {}),
@@ -245,7 +270,10 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
         AND receipt.notice_revision_id=delivery.notice_revision_id
       WHERE delivery.agency_id=? AND delivery.case_id=? AND delivery.person_id=?
         AND delivery.channel='resident_account'`).get(agencyId, id, person.personId) : null;
+    const decision = !person && row.decision_json ? parseJson(row.decision_json).decision : null;
     return {
+      ...(['approve', 'deny'].includes(decision) ? { noticeChecklist:
+        noticeChecklist(row.program_code, decision === 'approve' ? 'approval' : 'denial') } : {}),
       notices, appeals: appealRows.map((item) => appealView(item.id, Boolean(person))),
       ...(person ? { noticeSummary: { availableCount: noticeSummary.availableCount,
         unreadCount: noticeSummary.unreadCount ?? 0 } } : {}),
@@ -316,9 +344,21 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
     });
     return noticeView(noticeId);
   }
+  /** The parts the reviewer ticked, with the words they saw. A notice with an unticked part cannot be approved. */
+  function checkedNoticeParts(row, revision, checkedParts) {
+    const { parts } = checklistFor(row.program_code, revision);
+    const ids = new Set(Array.isArray(checkedParts) ? checkedParts : []);
+    const unchecked = parts.filter(({ id }) => !ids.has(id));
+    if (unchecked.length) {
+      throw new AppError(409, 'program_notice_parts_unchecked',
+        `Check every required part before you approve this notice. Still to check: ${unchecked.map(({ label }) => label).join('; ')}.`);
+    }
+    if (ids.size !== parts.length) invalid('Tick only the parts listed for this notice.');
+    return parts;
+  }
   function reviewNotice(noticeId, body, user) {
     const actor = staff(user);
-    exactProgramInput(body, ['revision', 'decision', 'note']);
+    exactProgramInput(body, ['revision', 'decision', 'note', 'checkedParts']);
     if (!['approve', 'reject'].includes(body.decision) || !text(body.note, 10, 1500)) {
       invalid('Choose approve or reject and provide a review note of 10–1,500 characters.');
     }
@@ -330,6 +370,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
       throw new AppError(403, 'program_notice_independent_review_required', 'A different authorized staff member must review this notice.');
     }
     const { row } = requireCurrentSnapshot(revision);
+    const checked = body.decision === 'approve' ? checkedNoticeParts(row, revision, body.checkedParts) : null;
     const at = now();
     withTransaction(db, () => {
       const current = revisionRow(noticeId, body.revision);
@@ -343,9 +384,10 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
         WHERE id=? AND agency_id=? AND status='in_review'`)
         .run(body.decision === 'approve' ? 'approved' : 'rejected', actor, at, body.note.trim(), current.id, agencyId);
       noticeEvent(noticeId, current.id, actor, body.decision === 'approve' ? 'approved' : 'rejected',
-        { revision: current.revision, noteHash: evidenceHash(body.note.trim()) });
+        { revision: current.revision, noteHash: evidenceHash(body.note.trim()), ...(checked ? { checkedParts: checked } : {}) });
       audit(row, actor, body.decision === 'approve' ? 'program.notice_approved' : 'program.notice_rejected',
         { noticeId, noticeRevisionId: current.id, revision: current.revision, snapshotHash: current.snapshot_hash,
+          ...(checked ? { checkedParts: checked.map(({ id }) => id) } : {}),
           noteHash: evidenceHash(body.note.trim()) });
       if (body.decision === 'approve') {
         noticeDelivery.publishApprovedRevision(current, actor, row);
@@ -380,7 +422,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
       .get(agencyId, person.personId, revision.id).viewed_at };
   }
   function createAppeal(caseId, noticeId, body, person) {
-    exactProgramInput(body, ['revisionId', 'statement', 'accessNeeds']);
+    exactProgramInput(body, ['revisionId', 'statement', 'accessNeeds', 'continueBenefits']);
     if (!text(body.revisionId, 36, 36) || !text(body.statement, 10, 5000)
       || (body.accessNeeds !== undefined && body.accessNeeds !== null && !text(body.accessNeeds, 0, 1500))) {
       invalid('Enter a statement of 10–5,000 characters and optional access needs of up to 1,500 characters.');
@@ -391,6 +433,12 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
       WHERE r.agency_id=? AND r.case_id=? AND n.id=? AND r.id=? AND r.status='approved'`)
       .get(agencyId, caseId, noticeId, body.revisionId);
     if (!notice) throw new AppError(404, 'program_notice_not_found', 'That approved notice is unavailable.');
+    const continueBenefits = body.continueBenefits ?? null;
+    const asked = hadBenefitsBefore(caseId, notice.decision_id)
+      && continuedBenefitsQuestion(row.program_code, notice.kind) !== null;
+    if (continueBenefits !== null && (!asked || !['yes', 'no'].includes(continueBenefits))) {
+      invalid('Answer yes or no about continuing benefits, and only when this notice asks.');
+    }
     const already = db.prepare(`SELECT id FROM program_case_appeals
       WHERE agency_id=? AND person_id=? AND notice_id=?`).get(agencyId, person.personId, noticeId);
     if (already) throw new AppError(409, 'program_appeal_already_filed', 'A request for review is already recorded for this notice.');
@@ -408,6 +456,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access, 
         source: notice.deadline_source_json ? parseJson(notice.deadline_source_json) : null,
         ...(moved.length ? { movedTo: moved.at(-1).newDueOn, movedBy: moved.map(({ order }) => order.id) } : {}),
       } : null,
+      ...(asked ? { continuedBenefits: continuedBenefitsAnswer(row.program_code, notice.kind, continueBenefits) } : {}),
     };
     const snapshotHash = evidenceHash(snapshot);
     const id = randomUUID();

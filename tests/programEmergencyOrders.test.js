@@ -40,9 +40,10 @@ async function approvedNotice(app, item, appealDeadlineOn) {
   const notice = ok(await post(app, `${item.path}/notices`, { version, kind: 'denial', title: 'Decision on your case',
     body: 'Your application was denied. You can ask for a review.', appealDeadlineOn,
     deadlineSource: { title: 'Agency manual', url: 'https://example.gov/manual', checkedOn: '2026-11-05' } }));
-  ok(await post(app, `${item.path}/notices/${notice.id}/submit`, { revision: 1 }));
+  const { revisions: [{ checklist }] } = ok(await post(app, `${item.path}/notices/${notice.id}/submit`, { revision: 1 }));
   const reviewer = await app.signIn('worker');
-  return ok(await post(app, `${item.path}/notices/${notice.id}/review`, { revision: 1, decision: 'approve', note: 'Checked against the decision.' }, { as: reviewer.cookie }));
+  return ok(await post(app, `${item.path}/notices/${notice.id}/review`, { revision: 1, decision: 'approve',
+    note: 'Checked against the decision.', checkedParts: checklist.parts.map(({ id }) => id) }, { as: reviewer.cookie }));
 }
 
 test('one order moves every kind of open due date, keeps the first date and says why', async (t) => {

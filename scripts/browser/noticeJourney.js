@@ -80,6 +80,9 @@ export async function approveNoticeJourney(browser, origin, api, { id, noticeId 
       const card=[...document.querySelectorAll('.pc-notice-card')].find(item=>item.textContent.includes(${JSON.stringify(noticeTitle)}));
       const note=card.querySelector('textarea[id^="notice-review-"]');
       note.value='Independent staff review of this synthetic notice is complete.';
+      const parts=[...card.querySelectorAll('.pc-choice-fields input[type="checkbox"]')];
+      if (!parts.length) throw new Error('The reviewer needs the required parts of the notice.');
+      parts.forEach(box=>box.click());
       [...card.querySelectorAll('button')].find(button=>button.textContent.trim()==='Approve for resident history').click();
     })()`);
     await browser.wait(`document.querySelector('.pc-notice-card')?.textContent.includes('Automatically available in the resident account since')`);

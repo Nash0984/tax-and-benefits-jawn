@@ -195,7 +195,7 @@ export function renderExParteStarter(view, context) {
     nonMagiEvidence,
     field(unsupported.id, 'Unsupported pathway criteria requiring staff review (optional)', unsupported),
     h('label', { class: 'pc-checkbox', for: otherBases.id }, otherBases,
-      ' Other Medicaid eligibility bases were considered before any ineligibility finding (42 CFR § 435.916(d)(1))'),
+      ' Other Medicaid eligibility bases were considered before any ineligibility finding (42 CFR § 435.916(f)(1))'),
     field(summary.id, 'Review summary (optional)', summary),
     submit);
 
