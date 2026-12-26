@@ -6,7 +6,7 @@ import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { loadParameterCandidates } from './programReferenceCandidates.js';
 import { PROGRAM_REFERENCES } from './programReferenceData.js';
 import {
-  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
+  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences, withoutReplaced,
 } from './programReferencePolicy.js';
 import { isUsableCurrentness } from './shared/currentness.js';
 
@@ -86,13 +86,17 @@ export function createPostgresProgramReferenceStore(pool, { clock = () => new Da
         && candidate.reference.from <= asOf && asOf <= candidate.reference.through
         && (candidate.reference.status === undefined || candidate.reference.status === 'active'
           || candidate.reference.status === 'withdrawn' && candidate.reference.withdrawnOn > asOf));
-      if (overlapsAsOf.length > 1) {
-        for (const conflict of overlapsAsOf) conflict.conflicting = true;
+      const inForce = withoutReplaced(overlapsAsOf, ({ reference }) => reference);
+      for (const replaced of overlapsAsOf) replaced.replaced = !inForce.includes(replaced);
+      if (inForce.length > 1) {
+        for (const conflict of inForce) conflict.conflicting = true;
       }
     }
-    return rows.map(({ reference, conflicting }) => ({
+    return rows.map(({ reference, conflicting, replaced }) => ({
       reference,
-      currentness: assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+      currentness: assessProgramReferenceCurrentness(reference, {
+        asOf, conflicting, ...(replaced ? { status: 'retired' } : {}),
+      }),
     }));
   }
 
@@ -136,9 +140,10 @@ export function createPostgresProgramReferenceStore(pool, { clock = () => new Da
           records.push({ ...parsed, contentHash: row.content_hash });
         }
       }
-      if (records.length > 1) return { status: 'ambiguous', matchingIds: records.map(({ id }) => id) };
-      if (!records.length) return { status: 'outside_period' };
-      const reference = records[0];
+      const inForce = withoutReplaced(records);
+      if (inForce.length > 1) return { status: 'ambiguous', matchingIds: inForce.map(({ id }) => id) };
+      if (!inForce.length) return { status: 'outside_period' };
+      const reference = inForce[0];
       const currentness = assessProgramReferenceCurrentness(reference, {
         asOf: clock().toISOString().slice(0, 10),
         effectiveOn: policyDate,

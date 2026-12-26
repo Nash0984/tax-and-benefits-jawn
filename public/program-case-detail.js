@@ -348,7 +348,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
-  if (view.reviewMark) children.splice(1, 0, reviewMarkNote(view));
+  children.splice(1, 0, ...reviewMarkNote(view).filter(Boolean));
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));

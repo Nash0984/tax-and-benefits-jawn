@@ -1,6 +1,6 @@
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import {
-  assessProgramReferenceCurrentness, programReferenceSelector, validateProgramReferences, validPolicyDate,
+  assessProgramReferenceCurrentness, programReferenceSelector, validateProgramReferences, validPolicyDate, withoutReplaced,
 } from './programReferencePolicy.js';
 import { isUsableCurrentness } from './shared/currentness.js';
 
@@ -68,17 +68,17 @@ export function withProgramReferenceReleases(base, journal, { clock = () => new 
     const releaseRows = releases.flatMap(({ records }) => records.map((reference) => ({ reference, currentness: null })));
     const rows = [...baseRows, ...releaseRows];
     const matchesAtDate = rows.filter(({ reference }) => reference.from <= asOf && asOf <= reference.through);
-    const countsByScope = new Map();
-    for (const { reference } of matchesAtDate) {
-      const key = scopeForReference(reference);
-      countsByScope.set(key, (countsByScope.get(key) ?? 0) + 1);
-    }
+    const byScope = Map.groupBy(matchesAtDate.map(({ reference }) => reference), scopeForReference);
     return rows.map(({ reference, currentness }) => {
-      const conflicting = (countsByScope.get(scopeForReference(reference)) ?? 0) > 1
-        && reference.from <= asOf && asOf <= reference.through;
+      const covering = byScope.get(scopeForReference(reference)) ?? [];
+      const inForce = withoutReplaced(covering);
+      const replaced = covering.includes(reference) && !inForce.includes(reference);
+      const conflicting = inForce.length > 1 && inForce.includes(reference);
       return {
         reference,
-        currentness: currentness ?? assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+        currentness: currentness ?? assessProgramReferenceCurrentness(reference, {
+          asOf, conflicting, ...(replaced ? { status: 'retired' } : {}),
+        }),
       };
     });
   }
@@ -92,7 +92,7 @@ export function withProgramReferenceReleases(base, journal, { clock = () => new 
     }
     if (!release) return base.resolve(program, selector, date);
     if (!release.records.length) return { status: 'missing_reference' };
-    const matches = release.records.filter((row) => row.from <= date && date <= row.through);
+    const matches = withoutReplaced(release.records.filter((row) => row.from <= date && date <= row.through));
     if (matches.length > 1) return { status: 'ambiguous' };
     if (!matches.length) return { status: 'outside_period' };
     const reference = { ...matches[0], contentHash: evidenceHash(matches[0]) };

@@ -53,7 +53,19 @@ function validReference(reference) {
     && (reference.status === 'withdrawn'
       ? validPolicyDate(reference.withdrawnOn)
       : reference.withdrawnOn === undefined)
-    && (reference.reviewEvidence === undefined || validReviewEvidence(reference.reviewEvidence));
+    && (reference.reviewEvidence === undefined || validReviewEvidence(reference.reviewEvidence))
+    && (reference.untilReplaced === undefined || reference.untilReplaced === true)
+    && (reference.figuresYear === undefined || reference.untilReplaced === true
+      && Number.isSafeInteger(reference.figuresYear) && reference.figuresYear < Number(reference.from.slice(0, 4)));
+}
+
+/**
+ * Leaves out rows kept only until a newer figure arrives, once a newer row covers the same date.
+ * Pass rows for one table and one date.
+ */
+export function withoutReplaced(rows, referenceOf = (row) => row) {
+  const lasting = rows.filter((row) => !referenceOf(row).untilReplaced);
+  return lasting.length ? lasting : rows;
 }
 
 export function validateProgramReferences(references) {
@@ -93,12 +105,21 @@ export function assessProgramReferenceCurrentness(reference, {
 }
 
 /**
- * The mark for a case output that used dated tables. It is worked out when the
- * output is read, so it never changes a stored snapshot or its hash.
+ * The marks for a case output that used dated tables: no recorded review, and
+ * figures carried over from an earlier year. They are worked out when the
+ * output is read, so they never change a stored snapshot or its hash.
  */
-export const referenceReviewMark = (...bases) => reviewMark(bases.some((basis) =>
-  basis?.references?.some((reference) => !reference.reviewEvidence)));
+export function referenceMarks(...bases) {
+  const references = bases.flatMap((basis) => basis?.references ?? []);
+  const carried = references.find(({ figuresYear }) => figuresYear);
+  const year = carried?.from.slice(0, 4);
+  return {
+    ...reviewMark(references.some(({ reviewEvidence }) => !reviewEvidence)),
+    ...(carried ? { figuresNote: `This uses the ${carried.figuresYear} figures, carried into ${year}. `
+      + `Check whether the ${year} figures are out before relying on a result near the limit.` } : {}),
+  };
+}
 
-/** The same mark for a saved evaluation or notice input. */
-export const caseInputReviewMark = (input) =>
-  referenceReviewMark(input?.datedReferenceInput?.basis, input?.policyBinding?.snapshot);
+/** The same marks for a saved evaluation or notice input. */
+export const caseInputMarks = (input) =>
+  referenceMarks(input?.datedReferenceInput?.basis, input?.policyBinding?.snapshot);

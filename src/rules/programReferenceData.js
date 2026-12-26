@@ -44,7 +44,7 @@ function record(id, program, key, layer, jurisdiction, basis, from, through, val
 
 // Periods are inclusive. A review cutoff bounds supported use; it is not a
 // claim that an ongoing statute or regulation expires on that date.
-export const PROGRAM_REFERENCES = [
+const DATED_REFERENCES = [
   record('liheap-federal-income-authority-v1', 'LIHEAP', 'income-authority', 'federal', 'US',
     'state-plan-income-authority', '2025-07-01', '2027-08-13', [150, 60, 110], energyLaw),
   record('liheap-md-fy26-v1', 'LIHEAP', 'household-limits', 'state', 'MD',
@@ -93,4 +93,22 @@ export const PROGRAM_REFERENCES = [
   // family size, $513 since January 1, 2023. It is not a share of the FPL.
   record('tea-ar-income-standard-v1', 'AR_TANF', 'income-standard', 'state', 'AR',
     'monthly-countable-cents', '2023-01-01', '2027-06-30', cents([513]), arkansasTeaIncome),
+];
+
+// Three programs rest on figures or rules that do not end with the calendar year. HHS replaces its poverty guidelines
+// each January under 42 U.S.C. § 9902(2). 42 CFR § 435.4 has Medicaid use the level in effect for the budget period,
+// and 47 CFR § 54.409(a) has Lifeline use the guidelines with no end date. These rows carry them into 2027 and give
+// way to any newer row for the same dates. figuresYear marks the tables that belong to one year, so answers can say so.
+// They have IDs of their own because a loaded database keeps the text of every row it already holds.
+const CARRIED_INTO_2027 = new Set(['LIFELINE', 'MEDICAID']);
+const YEARLY_TABLES = new Set(['household-limits', 'poverty-guidelines']);
+
+export const PROGRAM_REFERENCES = [
+  ...DATED_REFERENCES,
+  ...DATED_REFERENCES
+    .filter(({ program, through }) => CARRIED_INTO_2027.has(program) && through === '2026-12-31')
+    .map((row) => ({
+      ...row, id: `${row.id}-until-replaced`, from: '2027-01-01', through: '2027-12-31', untilReplaced: true,
+      ...(YEARLY_TABLES.has(row.key) ? { figuresYear: 2026 } : {}),
+    })),
 ];

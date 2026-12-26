@@ -14,7 +14,7 @@ const selectorOf = ({ key, layer, jurisdiction, basis }) => ({ key, layer, juris
 
 test('every built-in program table answers on its own start date and is marked', () => {
   const store = createProgramReferenceStore();
-  assert.equal(PROGRAM_REFERENCES.length, 30);
+  assert.equal(PROGRAM_REFERENCES.length, 50);
   for (const reference of PROGRAM_REFERENCES) {
     assert.equal(reference.reviewEvidence, undefined, 'the built-in tables carry no review record');
     const result = store.resolve(reference.program, selectorOf(reference), reference.from);

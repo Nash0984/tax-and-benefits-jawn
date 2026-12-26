@@ -20,7 +20,7 @@ import {
 } from './medicaidExParteRenewal.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
 import { buildRenewalReport } from './programRenewalReporting.js';
-import { caseInputReviewMark } from '../rules/programReferencePolicy.js';
+import { caseInputMarks } from '../rules/programReferencePolicy.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
@@ -111,7 +111,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const evaluations = db.prepare(`SELECT id,input_hash,rule_hash,input_json,result_json,status,created_at,completed_at
       FROM program_case_evaluations WHERE case_id=? AND agency_id=? ORDER BY created_at,rowid`).all(caseRow.id, agencyId)
       .map((row) => ({ id: row.id, inputHash: row.input_hash, ruleHash: row.rule_hash,
-        input: JSON.parse(row.input_json), ...caseInputReviewMark(JSON.parse(row.input_json)),
+        input: JSON.parse(row.input_json), ...caseInputMarks(JSON.parse(row.input_json)),
         result: row.result_json ? JSON.parse(row.result_json) : null,
         status: row.status, createdAt: row.created_at, completedAt: row.completed_at }));
     const filings = db.prepare(`SELECT id,input_hash,snapshot_json,filed_at FROM program_case_filings
@@ -230,7 +230,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return { id: record.id, status: record.status, inputHash: record.input_hash, ruleHash: record.rule_hash,
       input: JSON.parse(record.input_json), result: record.result_json ? JSON.parse(record.result_json) : null,
       errorCode: record.error_code, createdAt: record.created_at, completedAt: record.completed_at,
-      ...caseInputReviewMark(JSON.parse(record.input_json)),
+      ...caseInputMarks(JSON.parse(record.input_json)),
       current: record.status === 'completed'
         && packageCurrent
         && record.input_hash === evidenceHash(evaluationInput(row))

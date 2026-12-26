@@ -471,11 +471,11 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
     .find((pkg) => pkg?.jurisdictionCode.toUpperCase() === 'AK'
       && pkg.rules.some((rule) => rule.eligibilityDomain === 'income'));
   assert.ok(alaskaPackage, 'Expected Alaska adult expansion income check');
-  const afterSourcePeriod = await evaluateMedicaidExParteRenewal({
+  const afterSourcePeriod = (effectiveOn) => evaluateMedicaidExParteRenewal({
     caseRow: { program_code: alaskaPackage.programCode, jurisdiction_code: 'AK' },
     pkg: alaskaPackage,
     reviewInput: validateExParteReviewInput({
-      effectiveOn: '2027-01-01',
+      effectiveOn,
       pathway: 'magi',
       factProvenance: alaskaPackage.requiredFacts
         .filter((fact) => fact.role !== 'policy_parameter')
@@ -486,7 +486,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
               : fact.defaultValue ?? 'verified',
           sourceName: 'Current Alaska Medicaid case record',
           sourceScope: 'case_record',
-          observedOn: '2027-01-01',
+          observedOn: effectiveOn,
           verificationStatus: 'verified',
           reliable: true,
         })),
@@ -494,11 +494,18 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
       otherBasesConsidered: true,
     }),
     actor: 'effective-period-boundary-test',
-    reviewedAt: '2027-01-01T10:00:00.000Z',
+    reviewedAt: `${effectiveOn}T10:00:00.000Z`,
     release,
   });
-  assert.equal(afterSourcePeriod.reviewOutcome, 'staff_review_required');
-  assert.equal(afterSourcePeriod.routingReason, 'unsupported_pathway_criteria');
+  const engagement = 'The Medicaid package for AK does not check community engagement.';
+  const ended = (date) => `A MAGI income rule for AK is no longer within its reviewed source period on ${date}.`;
+  for (const [date, criteria] of [
+    ['2026-12-31', []], ['2027-01-01', [engagement]], ['2028-01-01', [engagement, ended('2028-01-01')]],
+  ]) {
+    const result = await afterSourcePeriod(date);
+    assert.equal(result.reviewOutcome, criteria.length ? 'staff_review_required' : 'review_ready', date);
+    assert.deepEqual(result.unsupportedCriteria, criteria, date);
+  }
 
   const exactNonMagiJurisdictions = ['AK', 'HI', 'ID', 'IL', 'MD', 'ME', 'MT', 'ND', 'NH', 'RI', 'SD', 'VT', 'WY'];
   for (const jurisdiction of exactNonMagiJurisdictions) {
