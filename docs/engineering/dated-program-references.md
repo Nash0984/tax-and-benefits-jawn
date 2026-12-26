@@ -41,10 +41,13 @@ The Lifeline and adult Medicaid tables were entered through December 31, 2026, b
 - **Never edit a saved row:** the platform database compares every row it holds with the repository at startup and stops if one changed. Give a changed row a new ID.
 - **Not carried:** the Child Tax Credit row covers tax year 2026 and ends with it.
 
-## Adult Medicaid renewals from January 1, 2027
+## Medicaid community engagement (work) requirement
 
-Community engagement is a condition of eligibility for coverage furnished on or after January 1, 2027 ([42 CFR § 435.559](https://www.ecfr.gov/current/title-42/section-435.559)). The agency must verify it at renewal (§ 435.557(c)). The app's Medicaid renewal checks look at income only, so a renewal effective from that date goes to staff with that reason. This covers both the agency's ex parte review and a renewal that a resident submits.
+Community engagement is a condition of eligibility for coverage furnished on or after January 1, 2027 ([42 CFR § 435.559](https://www.ecfr.gov/current/title-42/section-435.559)). The agency must verify it at application and at renewal (§ 435.557(c)). The app's Medicaid checks look at income only, so staff are told that this has not been checked. `src/programs/communityEngagementNotice.js` decides when.
 
+- **Renewals:** the agency's ex parte review goes to staff with the reason. A renewal that a resident submits shows the reason with its rule check.
+- **Applications:** the reason stands beside the staff decision and is kept in the rule check record. Applicants do not see it.
+- **Earlier starts:** Georgia, July 1, 2023 ([CMS demonstration approval](https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/ga-pathway-to-covrg-cms-tmpry-extn-aprvl-09232025.pdf)). Nebraska, May 1, 2026 ([NE-26-0002](https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf)). Montana, July 1, 2026 ([MT-26-0008](https://www.medicaid.gov/medicaid/spa/downloads/MT-26-0008.pdf)). Iowa, applications filed on or after December 1, 2026 ([Iowa HHS](https://hhs.iowa.gov/media/19817/download?inline=)); no CMS approval of Iowa's date was found. Arkansas began a soft launch on July 1, 2026 with no consequence before January 1, 2027, so it is not an earlier start.
 - **Who it covers:** every Medicaid income check except seven that cover only children under 19 or parents and caretaker relatives: AL, SC, TN, FL, KS, MS and TX. A package added later goes to staff until its rule is added to that list.
 - **Exemptions:** CMS can exempt a jurisdiction for a time (§ 435.560). The app does not apply exemptions. Staff check for one.
 - **Resident messages:** the suggested request to the resident leaves this out, because the agency must check its own information first.

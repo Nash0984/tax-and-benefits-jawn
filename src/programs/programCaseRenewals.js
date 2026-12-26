@@ -14,11 +14,11 @@ import { exactProgramInput } from './programCaseStore.js';
 import {
   assertMedicaidExParteCase,
   buildMedicaidRenewalNoticeDraft,
-  communityEngagementGap,
   evaluateMedicaidExParteRenewal,
   listMedicaidNonMagiRenewalGroups,
   validateExParteReviewInput,
 } from './medicaidExParteRenewal.js';
+import { communityEngagementGap } from './communityEngagementNotice.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
 import { buildRenewalReport } from './programRenewalReporting.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
@@ -494,7 +494,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');
       }
       const engagementGap = row.event_type === 'renewal'
-        ? communityEngagementGap(pkg, caseRow.jurisdiction_code, row.effective_on) : null;
+        ? communityEngagementGap(pkg, caseRow.jurisdiction_code, row.effective_on, 'renewal') : null;
       const result = { compilerVersion: 'portfolio-smtlib-v1', solver: solved,
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),

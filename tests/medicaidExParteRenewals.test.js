@@ -392,6 +392,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
   assert.ok(federalIncomeRule.effectiveDateEvidence?.authoritySources.length > 0);
 
   const effectiveOn = '2026-12-16';
+  const startedEarly = ['GA', 'MT', 'NE'];
   const readyJurisdictions = new Set();
   let evaluatedPackages = 0;
   for (const jurisdiction of jurisdictionCodes) {
@@ -443,7 +444,9 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
         && incomeRules.length > 0
         && incomeRules.every((rule) => rule.effectiveDate && rule.effectiveDate <= effectiveOn
           && (!rule.effectiveThrough || rule.effectiveThrough >= effectiveOn))
-        && provenance.length > 0;
+        && provenance.length > 0
+        // These three began the community engagement requirement before 2027, so staff review every adult renewal.
+        && !startedEarly.includes(jurisdiction);
       assert.equal(
         result.reviewOutcome,
         currentExactPackage ? 'review_ready' : 'staff_review_required',
@@ -456,7 +459,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
   }
   assert.equal(evaluatedPackages, currentPackages.length + jurisdictionCodes.filter((code) =>
     !currentPackages.some((pkg) => pkg.jurisdictionCode.toUpperCase() === code)).length);
-  assert.equal(readyJurisdictions.size, 51);
+  assert.equal(readyJurisdictions.size, 48);
   for (const jurisdiction of ['DC', 'IN', 'MI', 'NM', 'UT', 'VA']) {
     assert.ok(readyJurisdictions.has(jurisdiction), `${jurisdiction} should use its verified local MAGI package`);
     const pkg = currentPackages.find((item) => item.jurisdictionCode.toUpperCase() === jurisdiction);
@@ -507,7 +510,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
     assert.deepEqual(result.unsupportedCriteria, criteria, date);
   }
 
-  // Every income check that covers adults goes to staff from January 1, 2027, and none does the day before.
+  // Every income check that covers adults goes to staff from January 1, 2027. The day before, only the early starters do.
   const childOrParentOnly = ['AL', 'FL', 'KS', 'MS', 'SC', 'TN', 'TX'];
   const sentToStaff = new Set();
   const stillReady = new Set();
@@ -529,7 +532,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
         }),
         actor: 'community-engagement-test', reviewedAt: `${date}T10:00:00.000Z`, release,
       });
-      if (date === '2026-12-31' || childOrParentOnly.includes(jurisdiction)) {
+      if ((date === '2026-12-31' && !startedEarly.includes(jurisdiction)) || childOrParentOnly.includes(jurisdiction)) {
         assert.equal(result.reviewOutcome, 'review_ready', `${jurisdiction} ${date}`);
         if (date === '2027-01-01') stillReady.add(jurisdiction);
         continue;
@@ -538,6 +541,10 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
       assert.equal(result.routingReason, 'unsupported_pathway_criteria');
       assert.deepEqual(result.unsupportedCriteria,
         [`The community engagement requirement has not been checked for this ${jurisdiction} renewal.`]);
+      if (date === '2026-12-31') {
+        assert.match(result.missingInformation[0].detail, /began (May|July) 1, 2026|since July 1, 2023/);
+        continue;
+      }
       assert.match(result.missingInformation[0].detail,
         /“has demonstrated or is deemed to have demonstrated community engagement” \(42 CFR § 435\.557\(c\)\)/);
       assert.equal(result.focusedRequestSuggestion, null, 'the resident is not asked to settle what the agency must check');
