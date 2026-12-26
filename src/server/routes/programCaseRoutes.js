@@ -45,6 +45,18 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
   adminRoute('POST', '/api/admin/program-lifecycle-deadlines', async (_match, request, user) => ({
     status: 201, body: cases.configureLifecycleDeadline(await readJson(request), user),
   }));
+  route('GET', `${base}/emergency-orders`, async (_match, _request, user) => ({ status: 200, body: cases.listEmergencyOrders(user) }));
+  const orders = '/api/admin/program-emergency-orders';
+  adminRoute('POST', orders, async (_match, request, user) => ({ status: 201, body: cases.recordEmergencyOrder(await readJson(request), user) }));
+  adminRoute('POST', `${orders}/preview`, async (_match, request, user) => ({
+    status: 200, body: cases.previewEmergencyOrder(await readJson(request), user),
+  }));
+  adminRoute('POST', `${orders}/([a-f0-9-]{36})/approvals`, async (match, request, user) => ({
+    status: 201, body: cases.recordEmergencyOrderApproval(match[1], await readJson(request), user),
+  }));
+  adminRoute('POST', `${orders}/([a-f0-9-]{36})/end`, async (match, request, user) => ({
+    status: 200, body: cases.endEmergencyOrder(match[1], await readJson(request), user),
+  }));
   for (const action of ['test', 'activate']) {
     adminRoute('POST', `${policies}/([a-f0-9-]{36})/${action}`, async (match, request, user) => ({
       status: 200, body: await cases[action === 'test' ? 'policyTest' : 'policyActivate'](match[1], await readJson(request), user),

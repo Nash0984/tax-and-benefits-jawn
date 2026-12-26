@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.ky",
+  "title": "Kentucky: Medicaid answer for 1 immigration status",
+  "description": "Kentucky answer in Medicaid for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "Kentucky took the federal option that covers children under 19 and pregnant people who live in the United States lawfully, green card holders included, with no five-year wait. Other green card holders wait five years under the national rule unless an exemption fits them. This answer does not say whether Kentucky pays for anyone else itself. Answer: Children under 19 and pregnant people now, others after five years. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "KY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+                "role": "sets",
+                "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+                "quote": "|Kentucky*** |Pregnant women |Children and pregnant women* |",
+                "quote_sha256": "966fd086441094f9604aa2866ad18132431763aeb3acafefc8111fb9d09d9917",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "42 U.S.C. 1396b(v)(4)(A)",
+                "role": "explains",
+                "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+                "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+                "quote_sha256": "3736a044022c8fe5a40b286af6dfb3668fae53b96bbe8788de8baec0a2fc4560",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+          "quote": "|Kentucky*** |Pregnant women |Children and pregnant women* |",
+          "quote_sha256": "966fd086441094f9604aa2866ad18132431763aeb3acafefc8111fb9d09d9917",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(4)(A)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+          "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "3736a044022c8fe5a40b286af6dfb3668fae53b96bbe8788de8baec0a2fc4560",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Green card holders got the plain five-year wait here, though the jurisdiction took the federal option that sets it aside for children, pregnant people or both."
+      },
+      "notes": "CMS lists the option as in effect on April 2, 2026; the true start is earlier or not shown. Section 1613 of title 8 is the five-year wait, and the option sets it aside for this group.",
+      "title": "Kentucky: Medicaid answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Kentucky: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KY/medicaid/immigration-mcd-status-answer-lpr-ky.json"
+    }
+  ]
+}

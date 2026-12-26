@@ -101,6 +101,14 @@ function upgradeStaffUsers(db) {
   addColumn(db, 'staff_users', columns, 'clerk_user_id', 'TEXT');
 }
 
+// Requests sent before this column existed keep an empty value: nobody recorded what was on file then.
+function upgradeProgramInformationRequests(db) {
+  const columns = tableColumns(db, 'program_case_information_requests');
+  if (!columns.size) return;
+  addColumn(db, 'program_case_information_requests', columns, 'on_file_json',
+    'TEXT CHECK (on_file_json IS NULL OR json_valid(on_file_json))');
+}
+
 export function migrateLegacyDatabaseSchema(db) {
   const foreignKeysEnabled = Number(db.prepare('PRAGMA foreign_keys').get().foreign_keys) === 1;
   db.exec('PRAGMA foreign_keys=OFF');
@@ -111,6 +119,7 @@ export function migrateLegacyDatabaseSchema(db) {
       upgradePartnerConsents(db);
       upgradePartnerRecords(db);
       upgradeStaffUsers(db);
+      upgradeProgramInformationRequests(db);
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d0ddcfda7edc78f38914b4c4",
+  "programCode": "ccdf_az",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_ccdf_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "ccdf_az",
+      "ruleName": "Arizona child care assistance income limit to first qualify: 165% of the federal poverty level",
+      "description": "The limit is 165% of the federal poverty level. It applies from July 1, 2008.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 165 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. 46-803(D); Arizona DES, CCA-0229A (October 1, 2026)",
+      "effectiveDate": "2008-07-01",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. A family already in the program stays eligible up to 85% of state median income."
+      },
+      "key": "4a154800598aa227886a991c",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/AZ/child-care-assistance-ccdf/fr-az-ccdf-100fpl.json",
+        "sha256": "24c11cc448404081dfa6cebfe34fbea321756b8671a4dd4448b4abb0464074a3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -42,9 +42,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7711);
-  assert.equal(release.identity.versionCount, 9777);
-  assert.equal(release.identity.revision, 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8');
+  assert.equal(release.identity.recordCount, 7763);
+  assert.equal(release.identity.versionCount, 9836);
+  assert.equal(release.identity.revision, '03049cd2c6c83f62c1aa8d9e39ed31100604484f');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -192,7 +192,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 9312, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
+    'active resolved': 9369, 'active authority_required': 9, 'active rule_on_hold': 2, 'retired rule_not_available': 405, 'retired rule_expired': 2,
   });
 });
 
@@ -227,7 +227,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8');
+  assert.equal(result.evidence.release.revision, '03049cd2c6c83f62c1aa8d9e39ed31100604484f');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -467,13 +467,13 @@ test('a retired rule never answers, even inside its own period', async () => {
 test('a figure that is wrong for some people is held for staff, with the reason', async () => {
   const release = installedSharedRules();
   for (const hold of RULE_HOLDS) {
-    const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
+    const heldScope = { program: hold.program, jurisdiction: hold.place ?? hold.jurisdiction, on: '2026-12-26' };
     // If this fails after a new release, the figure was corrected or removed, so remove its hold.
     assert.throws(() => release.resolve(hold.id, heldScope), (error) => {
       assert.equal(error.code, 'rule_on_hold', hold.id);
       assert.equal(error.message, hold.reason);
       assert.equal(error.details.staffReviewRequired, true);
-      assert.match(error.details.source.url, /^https:\/\/www\.medicaid\.gov\//);
+      assert.match(error.details.source.url, /^https:\/\//);
       return true;
     });
     const result = await evaluateSharedRules({ scope: heldScope, targets: [hold.id], facts: {} });
@@ -485,11 +485,47 @@ test('a figure that is wrong for some people is held for staff, with the reason'
 test('a hold matches one wrong figure from its first wrong day, and a corrected figure answers', () => {
   const hold = { id: 'limits', program: 'medicaid', jurisdiction: 'NV', field: 'pregnancy', value: 160, from: '2024-01-01' };
   const held = (value, on, changes = {}) => ruleHold({ id: 'limits', program: 'medicaid', jurisdiction: 'NV', ...changes },
-    { value: { pregnancy: value } }, on, [hold]);
+    { value: { pregnancy: value } }, { on, holds: [hold] });
   assert.equal(held(160, '2023-12-31'), null);
   assert.equal(held(160, '2024-01-01'), hold);
   assert.equal(held(200, '2026-12-26'), null);
   assert.equal(held(160, '2026-12-26', { jurisdiction: 'AZ' }), null);
+});
+
+test('the national TANF immigration answer is held for Texas only, until a Texas record covers refugees', () => {
+  const release = installedSharedRules();
+  const id = 'immigration.tanf.status-answer';
+  const at = (jurisdiction) => ({ program: 'tanf', jurisdiction, on: '2026-12-26' });
+  assert.throws(() => release.resolve(id, at('TX')), (error) => error.code === 'rule_on_hold' && /first five years/.test(error.message));
+  assert.ok(release.resolve(id, at('US')).version.logic);
+  assert.ok(release.resolve(id, at('AZ')).version.logic);
+  // If this fails after a new release, a Texas record now covers refugees, so remove the hold.
+  const texas = [];
+  for (let offset = 0; ; offset += 100) {
+    const { records } = release.list({ program: 'tanf', jurisdiction: 'TX', offset, limit: 100 });
+    if (!records.length) break;
+    texas.push(...records.filter((row) => row.id.startsWith(id)));
+  }
+  assert.ok(texas.length);
+  for (const row of texas) {
+    const cases = release.resolve(row.id, at('TX')).version.logic.cases;
+    assert.equal(cases.some(({ when }) => when.args[1] === 'ref'), false, row.id);
+  }
+});
+
+test('a rule keeps its legal status, which never changes the answer', () => {
+  const release = installedSharedRules();
+  const id = 'snap.qc.obbb-abawd-misapplication-exclusion-end';
+  const on = (day) => release.resolve(id, { program: 'snap', jurisdiction: 'US', on: day }).version;
+  assert.equal(on('2026-11-18').value, '2025-11-01');
+  assert.equal(on('2026-11-19').value, '2027-04-02');
+  assert.deepEqual(on('2026-11-18').legal_status.steps.map(({ state }) => state), ['final', 'challenged', 'stopped']);
+  const rule = (extra) => {
+    const plain = record('limit', { op: 'add', args: [100, 50] }, 'count', 'none');
+    Object.assign(plain.versions[0], extra);
+    return compileSharedRules({ release: fixtureRelease([plain]), scope, targets: ['limit'], facts: {} }).smtlib;
+  };
+  assert.equal(rule({ legal_status: { checked_on: '2026-12-26', steps: [{ state: 'stopped', on: '2026-12-11', covers: 'everyone' }] } }), rule({}));
 });
 
 test('Nevada’s Medicaid pregnancy limit follows CMS’s approvals, before the 5 point disregard', () => {
@@ -763,7 +799,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7711);
+  assert.equal(listed.json.release.recordCount, 7763);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

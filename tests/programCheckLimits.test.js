@@ -7,6 +7,7 @@ import {
 import { applicationProgramCatalog } from '../src/applications/applicationProgramCatalog.js';
 import { staffReviewReasons } from '../src/programs/staffReviewReasons.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
+import { inspectPortfolioExpression } from '../src/rules/portfolioExpressions.js';
 import { runZ3 } from '../src/rules/z3Engine.js';
 import { packagePeriodLabel } from '../public/program-package-period.js';
 import { startTestServer } from './helpers/startTestServer.js';
@@ -31,6 +32,28 @@ async function met(pkg, ruleId, values) {
   const encodings = pkg.encodings.filter(({ id }) => id === ruleId);
   const result = await runZ3({ kind: 'portfolio', facts: { values }, rules: { encodings } });
   return result.model.portfolio_check_0 === 1;
+}
+
+/**
+ * Checks each limit at its edge: met at the limit, not met one step over. One solver run takes up to 30 checks, so the
+ * facts of each check get names of their own and share a run.
+ */
+async function assertLimits(limits) {
+  for (let start = 0; start < limits.length; start += 15) {
+    const batch = limits.slice(start, start + 15);
+    const values = {};
+    const encodings = batch.flatMap(({ id, date = '2026-12-26', fact, limit, others = {} }, index) => [limit, limit + 1].map((value, step) => {
+      const rule = packageOn(id, date).encodings.find((item) => item.id === id);
+      const own = (name) => `${name}_${index}_${step}`;
+      for (const [name, amount] of Object.entries({ ...others, [fact]: value })) values[own(name)] = amount;
+      return { z3Logic: inspectPortfolioExpression(rule.z3Logic).requiredFacts
+        .reduce((logic, { name }) => logic.replaceAll(new RegExp(`\\b${name}\\b`, 'g'), own(name)), rule.z3Logic) };
+    }));
+    const { model } = await runZ3({ kind: 'portfolio', facts: { values }, rules: { encodings } });
+    for (const [index, { id, date }] of batch.entries()) {
+      assert.deepEqual([model[`portfolio_check_${index * 2}`], model[`portfolio_check_${index * 2 + 1}`]], [1, 0], `${id} on ${date}`);
+    }
+  }
 }
 
 test('a program check that reads the same facts as its shared rule gives the same answer on every date', () => {
@@ -92,12 +115,8 @@ test('SNAP gross income limits match the USDA chart of November 2026', async () 
     fr_nh_snap_bbce_185fpl: 200, fr_nm_snap_gross_income_165fpl: 200, fr_or_snap_gross_income_185fpl: 200,
     fr_tx_snap_gross_130fpl: 165, fr_wv_snap_gross_income_130fpl: 200,
   };
-  for (const [id, percent] of Object.entries(chart)) {
-    const pkg = packageOn(id, '2026-12-26');
-    const at = (income) => met(pkg, id, { monthlyGrossIncome: income, federalPovertyLevel: 2000 });
-    assert.equal(await at(percent * 20), true, id);
-    assert.equal(await at(percent * 20 + 1), false, id);
-  }
+  await assertLimits(Object.entries(chart).map(([id, percent]) => ({
+    id, fact: 'monthlyGrossIncome', limit: percent * 20, others: { federalPovertyLevel: 2000 } })));
   const pennsylvania = packagesWith('fr_pa_snap_gross_income_160fpl');
   assert.equal(pennsylvania.length, 2);
   for (const pkg of pennsylvania) assert.match(pkg.rules[0].ruleName, /200% of the federal poverty level/);
@@ -133,6 +152,120 @@ test('a case keeps the limit for its policy date, and a package cannot open a ca
   assert.equal(income(march), true, '190% is under the March limit of 200%');
   assert.match(march.staffReviewReasons[0].detail, /60 or older or has a disability can still qualify/);
   assert.deepEqual(march.history[0].staffReviewReasons, march.staffReviewReasons);
+});
+
+test('cash assistance time limits match each jurisdiction’s law or plan', async () => {
+  const months = {
+    fr_co_tanf_lifetime_limit: 60, // 9 CCR 2503-6, 3.606.6
+    fr_ct_tanf_state_21month_limit: 36, // Conn. Gen. Stat. 17b-112(a)
+    fr_de_tanf_lifetime_limit: 36, // Delaware TANF State Plan, October 1, 2026
+    fr_de_tanf_48_month_limit: 36,
+    fr_ga_tanf_lifetime_limit: 48, // Ga. Comp. R. & Regs. 290-2-28-.11
+    fr_mo_tanf_lifetime_limit: 45, // Mo. Rev. Stat. 208.040.5(5)
+    fr_ri_tanf_48_month_limit: 60, // R.I. Gen. Laws 40-5.2-10(h)
+    fr_wi_tanf_lifetime_limit: 48, // Wis. Stat. 49.145(2)(n)
+  };
+  await assertLimits(Object.entries(months).map(([id, limit]) => {
+    const rule = packageOn(id, '2026-12-26').encodings.find((item) => item.id === id);
+    return { id, fact: inspectPortfolioExpression(rule.z3Logic).requiredFacts[0].name, limit };
+  }));
+});
+
+test('dollar limits change on the day the law changes them', async () => {
+  const cases = [
+    // Social Security Administration notices: 90 FR 49047 and 91 FR 67380.
+    ['fr_fed_ssi_individual_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCents: 99400 }],
+    ['fr_fed_ssi_individual_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCents: 102900 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCouple: 149100 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCouple: 154400 }],
+    // IRS Notices 2024-80, 2025-67 and 2026-66.
+    ['fr_tax_savers_credit_agi_ceiling', '2025-12-31', { adjustedGrossIncome: 7900000 }],
+    ['fr_tax_savers_credit_agi_ceiling', '2026-01-01', { adjustedGrossIncome: 8050000 }],
+    ['fr_tax_savers_credit_agi_ceiling', '2027-01-01', { adjustedGrossIncome: 8300000 }],
+    // 35 ILCS 200/15-172(a), as amended by P.A. 104-852.
+    ['fr_cook_senior_freeze_income_cap', '2025-12-31', { annualHouseholdIncomeCents: 6500000 }],
+    ['fr_cook_senior_freeze_income_cap', '2026-01-01', { annualHouseholdIncomeCents: 7500000 }],
+    ['fr_chi_cook_senior_freeze_income', '2027-01-01', { grossAnnualIncomeCents: 7700000 }],
+    ['fr_chi_cook_senior_freeze_income', '2028-01-01', { grossAnnualIncomeCents: 7900000 }],
+  ];
+  await assertLimits(cases.map(([id, date, values]) => {
+    const [[fact, limit]] = Object.entries(values);
+    return { id, date, fact, limit };
+  }));
+});
+
+test('local and first-application income limits use the measure in force on the date', async () => {
+  // Municipal Code of Chicago 11-12-545(d)(1) follows Illinois LIHEAP: 60% of state median income, then 300% of poverty.
+  const chicago = 'fr_chi_ubr_income_400fpl';
+  assert.equal(await met(packageOn(chicago, '2026-09-30'), chicago, { monthlyGrossIncome: 6000, stateMedianIncome: 10000 }), true);
+  assert.equal(await met(packageOn(chicago, '2026-09-30'), chicago, { monthlyGrossIncome: 6001, stateMedianIncome: 10000 }), false);
+  assert.equal(await met(packageOn(chicago, '2026-10-01'), chicago, { monthlyGrossIncome: 6000, federalPovertyLevel: 2000 }), true);
+  assert.equal(await met(packageOn(chicago, '2026-10-01'), chicago, { monthlyGrossIncome: 6001, federalPovertyLevel: 2000 }), false);
+  // Philadelphia City Council Resolution 250955, adopted December 11, 2025.
+  const repairs = 'fr_phl_bsrp_income_ami80';
+  const income = { grossAnnualIncomeCents: 10000000, ami100PctCents: 10000000 };
+  assert.equal(await met(packageOn(repairs, '2025-12-10'), repairs, income), false);
+  assert.equal(await met(packageOn(repairs, '2025-12-11'), repairs, income), true);
+  // Nevada Eligibility and Payments Manual A-650.2. The limit is for applicants, not for families in the program.
+  const nevada = 'fr_nv_tanf_income_37fpl';
+  const pkg = packageOn(nevada, '2026-12-26');
+  assert.equal(await met(pkg, nevada, { monthlyGrossIncome: 2600, federalPovertyLevel: 2000 }), true);
+  assert.equal(await met(pkg, nevada, { monthlyGrossIncome: 2601, federalPovertyLevel: 2000 }), false);
+  assert.match(staffReviewReasons(pkg, 'nv', '2026-12-26', 'renewal').staffReviewReasons[0].detail, /Do not use its result for a family that already receives TANF/);
+  // 55 Pa. Code 601.104(a) says 2 months. July 1 to September 1 is 62 days.
+  const bill = 'fr_pa_doc_utility_bill_60d';
+  assert.equal(await met(packageOn(bill, '2026-12-26'), bill, { documentAgeDays: 62 }), true);
+  assert.equal(await met(packageOn(bill, '2026-12-26'), bill, { documentAgeDays: 63 }), false);
+});
+
+test('child care and CHIP income limits match each jurisdiction’s table, on both sides of a change', async () => {
+  const limits = [
+    ['fr_az_ccdf_100fpl', '2026-12-26', 165, 'federalPovertyLevel'], // A.R.S. 46-803(D)
+    ['fr_az_ccdf_100fpl_full', '2026-12-26', 165, 'federalPovertyLevel'],
+    ['fr_ca_ccdf_70smi', '2026-12-26', 85, 'stateMedianIncome'], // Cal. Welf. & Inst. Code 10271.5
+    ['fr_dc_ccdf_400fpl', '2026-12-26', 300, 'federalPovertyLevel'], // OSSE sliding fee scale, October 25, 2024
+    ['fr_de_ccdf_185fpl', '2026-09-30', 200, 'federalPovertyLevel'], // Delaware Purchase of Care income limits
+    ['fr_de_ccdf_185fpl', '2026-10-01', 225, 'federalPovertyLevel'],
+    ['fr_de_ccdf_185fpl_full', '2026-10-01', 225, 'federalPovertyLevel'],
+    ['fr_ga_ccdf_85smi', '2025-10-05', 30, 'stateMedianIncome'], // Georgia CAPS letters and Appendix A
+    ['fr_ga_ccdf_85smi', '2026-03-01', 40, 'stateMedianIncome'],
+    ['fr_ga_ccdf_85smi', '2026-03-02', 50, 'stateMedianIncome'],
+    ['fr_ga_ccdf_85smi_full', '2026-12-26', 50, 'stateMedianIncome'],
+    ['fr_il_ccdf_185fpl', '2026-12-26', 225, 'federalPovertyLevel'], // Illinois CCAP Policy Manual 01.02.01
+    ['fr_in_ccdf_127fpl', '2026-04-04', 150, 'federalPovertyLevel'], // Indiana FSSA, effective April 5, 2026
+    ['fr_in_ccdf_127fpl', '2026-04-05', 135, 'federalPovertyLevel'],
+    ['fr_md_ccdf_60smi', '2026-12-26', 75, 'stateMedianIncome'], // MSDE, June 12, 2026
+    ['fr_mi_ccdf_150fpl', '2026-12-26', 200, 'federalPovertyLevel'], // Michigan RFT 270, October 1, 2026
+    ['fr_pa_ccdf_235fpl', '2026-12-26', 200, 'federalPovertyLevel'], // 55 Pa. Code 3042.31(a)
+    ['fr_az_chip_income_200fpl', '2026-12-26', 225, 'federalPovertyLevel'], // AHCCCS, February 1, 2026
+    ['fr_pa_chip_income_300fpl', '2026-12-26', 314, 'federalPovertyLevel'], // Pennsylvania CHIP handbook 1.1
+  ];
+  await assertLimits(limits.map(([id, date, percent, measure]) => ({
+    id, date, fact: 'monthlyGrossIncome', limit: percent * 50, others: { [measure]: 5000 } })));
+});
+
+test('a child care renewal says that the first-application limit is not the renewal limit', () => {
+  const renewal = (id) => staffReviewReasons(packageOn(id, '2026-12-26'), 'zz', '2026-12-26', 'renewal').staffReviewReasons[0].detail;
+  assert.match(renewal('fr_pa_ccdf_235fpl'), /At renewal the limit is 235% of the poverty level or 85% of state median income/);
+  assert.match(renewal('fr_dc_ccdf_400fpl'), /up to 85% of state median income/);
+  const application = staffReviewReasons(packageOn('fr_pa_ccdf_235fpl', '2026-12-26'), 'pa', '2026-12-26', 'application');
+  assert.deepEqual(application, {});
+});
+
+test('the Pennsylvania application form files CHIP under the corrected limit', () => {
+  const offered = applicationProgramCatalog({ stateCode: 'PA', catalog, policyDate: '2026-12-26' }).availablePrograms;
+  const chip = catalog.get(offered.find(({ code }) => code === 'CHIP').packageId);
+  assert.match(chip.rules[0].ruleName, /314% of the federal poverty level/);
+});
+
+test('Kansas cash income and the Marketplace floor go to staff with the reason', () => {
+  const kansas = packageOn('fr_ks_tanf_income_38fpl', '2026-12-26');
+  assert.equal(kansas.encodings.some(({ id }) => id === 'fr_ks_tanf_income_38fpl'), false);
+  assert.match(kansas.manualRules[0].reason, /compare countable income with the need standard/);
+  const marketplace = packageOn('fr_fed_cross_marketplace_min_pct', '2026-12-26');
+  assert.equal(marketplace.encodings.some(({ id }) => id === 'fr_fed_cross_marketplace_min_pct'), false);
+  assert.match(marketplace.manualRules[0].reason, /Enter 138 where Medicaid covers adults and 100 elsewhere/);
+  assert.ok(marketplace.requiredFacts.some(({ name }) => name === 'marketplaceMinPct'), 'staff still enter the floor');
 });
 
 test('Kentucky SNAP income goes to staff with the reason, because the manual gives two limits', () => {

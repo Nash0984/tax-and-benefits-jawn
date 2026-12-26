@@ -1,4 +1,5 @@
 import { sameCode } from '../identifiers/codeIdentity.js';
+import { primaryColorProblem } from '../../public/agencyColorContrast.js';
 
 export const IEE_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID']);
 // Tax preparation is not an IEE eligibility program, but its records still need
@@ -17,14 +18,6 @@ const RULE_SET_ID = /^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/;
 const HEX_COLOR = /^#[\da-fA-F]{6}$/;
 const HOSTNAME = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/;
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-
-function contrastOnWhite(hex) {
-  const channels = hex.slice(1).match(/../g).map((channel) => Number.parseInt(channel, 16) / 255);
-  const luminance = channels
-    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
-  return 1.05 / (luminance + 0.05);
-}
 
 function invalid(message) {
   const error = new TypeError(message);
@@ -79,9 +72,8 @@ export function createAgencyProfile(value) {
   for (const color of [value.branding.primaryColor, value.branding.accentColor]) {
     if (typeof color !== 'string' || !HEX_COLOR.test(color)) throw invalid('Brand colors must be six-digit hexadecimal colors.');
   }
-  if (contrastOnWhite(value.branding.primaryColor) < 4.5) {
-    throw invalid('branding.primaryColor must have at least 4.5:1 contrast on white.');
-  }
+  const colorProblem = primaryColorProblem(value.branding.primaryColor);
+  if (colorProblem) throw invalid(`branding.primaryColor: ${colorProblem}`);
 
   if (!isRecord(value.programs)) throw invalid('programs must be an object.');
   const normalizedPrograms = new Map();
