@@ -159,6 +159,24 @@ try {
     /Staff must check this before finishing the renewal.*community engagement requirement has not been checked for this NM renewal.*435\.557\(c\)/s);
   await responsive('Renewal that needs the community engagement check');
 
+  // Both other places where staff can ask a household for more point back to what is on file.
+  const decided = (await app.call(`/api/program-cases/${view.id}`)).json;
+  const notice = await post(`/api/program-cases/${view.id}/notices`, { version: decided.version, kind: 'approval',
+    title: 'Decision on your case', body: 'Your case was approved. You can ask for a review.', appealDeadlineOn: null });
+  await post(`/api/program-cases/${view.id}/notices/${notice.id}/submit`, { revision: 1 });
+  const reviewer = { as: (await app.signIn('worker')).cookie };
+  await post(`/api/program-cases/${view.id}/notices/${notice.id}/review`, { revision: 1, decision: 'approve', note: 'Checked against the decision.' }, reviewer);
+  const residentView = (await app.call(`/api/person/program-cases/${view.id}`, resident)).json;
+  const appeal = await post(`/api/person/program-cases/${view.id}/notices/${notice.id}/appeal`,
+    { revisionId: residentView.notices[0].revisions[0].revisionId, statement: 'Please check the income you used.' }, resident);
+  await post(`/api/program-case-appeals/${appeal.id}/review`, { action: 'start_review', note: 'Review started for this request.' }, reviewer);
+  await navigate(`${app.baseUrl}/program-cases.html?case=${view.id}`);
+  await wait("!!document.querySelector('.pc-appeal-card')");
+  for (const place of ['.pc-renewal-card', '.pc-appeal-card']) {
+    assert.match(await evaluate(`document.querySelector('${place} .pc-on-file-reminder')?.textContent ?? ''`),
+      /Already on file: 1 verified, 0 reported but not verified, 0 not on file\. Check it before you ask/, place);
+  }
+
   // The same notice stands beside the staff decision on a 2027 application, and not on an earlier one.
   for (const [policyDate, shown] of [['2026-12-31', false], ['2027-01-01', true]]) {
     const application = await post('/api/program-cases', { packageId: selected.id, policyDate });
@@ -183,8 +201,74 @@ try {
   await responsive('Tax credit case with the refund rule note');
   await evaluate('document.activeElement?.blur()');
   await browser.screenshot('program-case-tax-credit-refund-note');
+
+  // Staff see what is on file before they ask, and give a reason to ask again for a fact that was verified.
+  const today = new Date().toISOString().slice(0, 10);
+  let onFile = await post('/api/program-cases', { packageId: selected.id, policyDate: today });
+  const onFilePath = `/api/program-cases/${onFile.id}`;
+  const onFileAccess = await post(`${onFilePath}/access-code`, {});
+  const reporter = { as: (await app.personSignIn(onFileAccess.personId, onFileAccess.code)).cookie };
+  const evidence = await post(`/api/person/program-cases/${onFile.id}/evidence`, { version: onFile.version, recordId: randomUUID(),
+    evidenceCode: 'magiIncome', observedOn: new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 10),
+    issuedAt: new Date().toISOString(), sourceDescription: 'Pay statement', value: 41000 }, reporter);
+  onFile = (await app.call(onFilePath)).json;
+  await navigate(`${app.baseUrl}/program-cases.html?case=${onFile.id}`);
+  await wait("!!document.querySelector('#information-on-file')");
+  assert.match(await evaluate("document.querySelector('#information-on-file').textContent"),
+    /0 verified, 0 reported but not verified, 1 not on file.*1 fact has evidence waiting for your review.*Nothing yet.*41,000/s);
+  await post(`${onFilePath}/evidence/${evidence.id}/review`, { version: onFile.version, status: 'approved', applyAssertions: true,
+    note: 'Compared with the pay statement.' });
+  await navigate(`${app.baseUrl}/program-cases.html?case=${onFile.id}`);
+  await wait("!!document.querySelector('#ask-magiIncome')");
+  assert.match(await evaluate("document.querySelector('#information-on-file tbody').textContent"),
+    /MAGI income41,000Applicant’s evidence: Pay statement.*\(45 days ago\)Verified/);
+  assert.equal(await evaluate("document.querySelector('#ask-magiIncome-reason').hidden"), true);
+  await click('Request information');
+  assert.equal(await evaluate("document.querySelector('#information-on-file [role=alert]').textContent"), 'Choose a fact to ask for, or write what is needed.');
+  await evaluate("document.querySelector('#ask-magiIncome').click()");
+  assert.equal(await evaluate("document.querySelector('#ask-magiIncome-reason').hidden"), false);
+  assert.equal(await evaluate("document.querySelector('#information-on-file form').checkValidity()"), false, 'a verified fact needs a reason');
+  await choose('ask-magiIncome-reason', 'outdated');
+  assert.equal(await evaluate("document.querySelector('#information-on-file [role=alert]').hidden"), true, 'choosing a fact clears the message');
+  await responsive('Information already on file');
+  await click('Request information');
+  await wait("document.body.textContent.includes('MAGI income. What we have on file is outdated.')");
+  assert.match(await evaluate("document.querySelector('[aria-label=\"Case progress\"]').textContent"),
+    /On file when this was sent.*1 verified, 0 reported but not verified, 0 not on file\. Asked again: MAGI income \(outdated\)\./);
+  assert.equal(await evaluate("!!document.querySelector('#requested-items')"), false, 'one open request at a time');
+
+  // A program with several household facts shows each status, on a desk screen and on a phone.
+  const waterPackage = packages.find((item) => item.programCode === 'PHL_UESF' && item.current);
+  let water = await post('/api/program-cases', { packageId: waterPackage.id, policyDate: today });
+  const waterPath = `/api/program-cases/${water.id}`;
+  const waterAccess = await post(`${waterPath}/access-code`, {});
+  const waterPerson = { as: (await app.personSignIn(waterAccess.personId, waterAccess.code)).cookie };
+  const reported = await app.call(`/api/person/program-cases/${water.id}/facts`, { method: 'PUT', ...waterPerson,
+    body: { version: water.version, facts: { grossMonthlyIncomeCents: 185000 } } });
+  assert.equal(reported.status, 200, reported.text);
+  const letter = await post(`/api/person/program-cases/${water.id}/evidence`, { version: reported.json.version, recordId: randomUUID(),
+    evidenceCode: 'grossMonthlyIncomeCents', observedOn: new Date(Date.now() - 20 * 86400000).toISOString().slice(0, 10),
+    issuedAt: new Date().toISOString(), sourceDescription: 'Award letter', value: 192000 }, waterPerson);
+  water = (await app.call(waterPath)).json;
+  const checkedFacts = await app.call(`${waterPath}/facts`, { method: 'PUT', body: { version: water.version,
+    facts: { ...Object.fromEntries(waterPackage.requiredFacts.map(({ name, type }) => [name, type === 'Bool' ? name === 'hasShutoffNotice' : 100])),
+      grossMonthlyIncomeCents: 185000 } } });
+  assert.equal(checkedFacts.status, 200, checkedFacts.text);
+  assert.ok(letter.id);
+  await navigate(`${app.baseUrl}/program-cases.html?case=${water.id}`);
+  await wait("document.querySelectorAll('#information-on-file tbody tr').length===4");
+  const list = await evaluate("document.querySelector('#information-on-file').textContent");
+  assert.match(list, /3 verified, 1 reported but not verified, 0 not on file/);
+  assert.match(list, /Gross monthly income\$1,850\.00/);
+  assert.match(list, /Waiting for your review: \$1,920\.00/);
+  assert.doesNotMatch(list, /Fpl/i, 'the poverty guideline is not a household fact');
+  for (const [name, width] of [['information-on-file', 1280], ['information-on-file-phone', 390]]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 1050, deviceScaleFactor: 1, mobile: width < 500 });
+    await evaluate("document.activeElement?.blur();document.querySelector('#information-on-file').scrollIntoView()");
+    await browser.screenshot(name);
+  }
   assert.deepEqual(browser.exceptions, []);
-  console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
+  console.log('Program case browser passed: staff create, information on file before a request, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {
   await browser.close(); await app.close();
 }

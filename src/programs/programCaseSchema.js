@@ -135,9 +135,22 @@ CREATE TABLE IF NOT EXISTS program_case_information_requests (
   responsible_party TEXT NOT NULL DEFAULT 'applicant' CHECK(responsible_party IN ('applicant','staff')),
   status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','responded')),
   actor TEXT NOT NULL, requested_at TEXT NOT NULL,
-  response_json TEXT, responded_at TEXT
+  response_json TEXT, responded_at TEXT,
+  on_file_json TEXT CHECK(on_file_json IS NULL OR json_valid(on_file_json))
 );
 CREATE INDEX IF NOT EXISTS program_information_case ON program_case_information_requests(agency_id,case_id);
+CREATE TABLE IF NOT EXISTS program_case_fact_history (
+  sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  fact_name TEXT NOT NULL,
+  value_json TEXT NOT NULL CHECK(json_valid(value_json)),
+  source TEXT NOT NULL CHECK(source IN ('applicant','staff','case_evidence')),
+  evidence_id TEXT REFERENCES program_case_evidence(id),
+  recorded_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_case_fact_history_case
+  ON program_case_fact_history(agency_id,case_id,sequence);
 CREATE TABLE IF NOT EXISTS program_lifecycle_deadlines (
   id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL,

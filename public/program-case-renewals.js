@@ -2,6 +2,7 @@ import { api, h } from './shared.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
 import { packagePeriodLabel } from './program-package-period.js';
+import { onFileReminder } from './information-on-file.js';
 import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value
@@ -229,6 +230,7 @@ function staffActions(report, context) {
       : null;
     const submit = h('button', { type: 'submit', class: 'button button-secondary' }, label);
     const form = h('form', { class: 'pc-form' },
+      instructions ? onFileReminder(context.view) : null,
       field(noteId, noteText, note),
       instructions ? h('div', { class: 'field' },
         h('label', { for: instructionsId }, 'Instructions the resident will see (required)'),
@@ -326,6 +328,7 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
   const caseId = view.id;
   const context = {
     caseId,
+    view,
     async perform(button, task) {
       if (!button || button.disabled) return;
       const eventId = button.closest('[data-lifecycle-event]')?.dataset.lifecycleEvent;
