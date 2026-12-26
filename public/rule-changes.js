@@ -14,7 +14,7 @@ const WITHOUT_FIGURE = new Map([
   ['figure', 'The figures were added or corrected.'],
   ['test', 'The way this is worked out changed.'],
   ['new', 'New rule.'],
-  ['ended', 'This rule is no longer used.'],
+  ['ended', 'This rule stops.'],
 ]);
 const WITHOUT_REASON = new Map([
   ['new', 'This rule was not in the system before.'],
@@ -52,12 +52,18 @@ function whatChanged(change, today) {
   const shown = entries.length
     ? [h('ul', { class: 'change-entries' }, entries), change.moreEntries ? h('p', { class: 'section-note' }, `${count(change.moreEntries)} more figures changed.`) : null]
     : figures(change.before, change.after) ?? h('p', {}, WITHOUT_FIGURE.get(change.kind));
-  const kind = change.kind === 'ended' ? h('span', { class: 'chip chip-waiting' }, 'No longer used')
+  const kind = change.kind === 'ended'
+    ? change.ends && change.ends >= today ? h('span', { class: 'chip chip-check' }, `Last day ${longDate(change.ends)}`)
+      : h('span', { class: 'chip chip-waiting' }, 'No longer used')
     : change.kind === 'new' ? h('span', { class: 'chip chip-ready' }, 'New') : null;
-  const starts = change.starts && change.kind !== 'ended'
-    ? h('span', { class: change.starts > today ? 'chip chip-check' : 'change-date' },
-      `${change.starts > today ? 'Starts' : 'In effect since'} ${longDate(change.starts)}`) : null;
-  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null];
+  const through = change.ends ? ` through ${longDate(change.ends)}` : '';
+  const starts = change.starts
+    ? change.starts > today ? [h('span', { class: 'chip chip-check' }, `Starts ${longDate(change.starts)}`), through ? h('span', { class: 'change-date' }, `Runs${through}`) : null]
+      : h('span', { class: 'change-date' }, `In effect since ${longDate(change.starts)}${through && `,${through}`}`) : null;
+  const others = change.otherTitles?.length
+    ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
+      h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
+  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others];
 }
 
 function why(change) {

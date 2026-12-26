@@ -76,10 +76,8 @@ for (const { entry, text } of kept) {
   if (hash(text) !== entry.sha256) throw new Error(`A kept record changed after installation: ${entry.path}`);
 }
 // Read before the files are replaced: the rule changes page needs the rules as they were.
-const previous = replace ? {
-  revision: JSON.parse(installed('release-lock.json')).revision,
-  records: JSON.parse(installed('manifest.json')).records.map(({ path }) => JSON.parse(installed(path))),
-} : null;
+const previousRevision = replace ? JSON.parse(installed('release-lock.json')).revision : null;
+const previousRecords = replace ? JSON.parse(installed('manifest.json')).records.map(({ path }) => JSON.parse(installed(path))) : [];
 const manifest = {
   format: 'jawn-shared-rule-release/1',
   repository: 'Nash0984/rules-jawn',
@@ -90,6 +88,17 @@ const manifest = {
   })), ...kept.map(({ entry }) => entry)].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
 };
 const text = `${JSON.stringify(manifest, null, 2)}\n`;
+if (replace && previousRevision !== revision) {
+  // Written first, so a list that cannot be saved stops the import while the old rules are still in place.
+  const keptPaths = new Set(kept.map(({ entry }) => entry.path));
+  const list = ruleChangeList({
+    older: previousRecords, fromRevision: previousRevision, toRevision: revision,
+    newer: [...entries.filter(({ path }) => !keptPaths.has(path)).map(({ record }) => record), ...kept.map((item) => JSON.parse(item.text))],
+  });
+  const changesDirectory = fileURLToPath(new URL('../rules/rule-changes/', import.meta.url));
+  mkdirSync(changesDirectory, { recursive: true });
+  writeFileSync(join(changesDirectory, ruleChangeFileName(list)), ruleChangeFileText(list));
+}
 if (replace) rmSync(join(destination, 'rules'), { recursive: true });
 for (const entry of [...entries.filter(({ path }) => !kept.some(({ entry: item }) => item.path === path)), ...kept.map(({ entry: { path }, text }) => ({ path, text }))]) {
   const path = join(destination, entry.path);
@@ -106,15 +115,6 @@ writeFileSync(join(destination, 'release-lock.json'), `${JSON.stringify({
     path: 'reference_data/jurisdictions.json', sha256: hash(jurisdictionText),
   },
 }, null, 2)}\n`, { flag });
-if (previous && previous.revision !== revision) {
-  const list = ruleChangeList({
-    older: previous.records, newer: manifest.records.map(({ path }) => JSON.parse(installed(path))),
-    fromRevision: previous.revision, toRevision: revision,
-  });
-  const changesDirectory = fileURLToPath(new URL('../rules/rule-changes/', import.meta.url));
-  mkdirSync(changesDirectory, { recursive: true });
-  writeFileSync(join(changesDirectory, ruleChangeFileName(list)), ruleChangeFileText(list), { flag: 'wx' });
-}
 console.log(JSON.stringify({ records: manifest.records.length, kept: kept.length,
   versions: manifest.records.reduce((n, entry) => n + entry.versions, 0),
   revision, manifestSha256: hash(text) }));

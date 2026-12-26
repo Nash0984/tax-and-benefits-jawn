@@ -12,6 +12,15 @@ const recordKey = (record) => [record.program, record.jurisdiction, record.id].m
 const covers = (version, on) => version.status === 'active' && validRuleDate(version.effective?.from)
   && version.effective.from <= on && (!version.effective.to || version.effective.to >= on);
 const versionOn = (record, on) => record?.versions.find((version) => covers(version, on)) ?? null;
+/** The last version that ended before a day. It holds the figure people used until then. */
+const lastBefore = (record, on) => (record?.versions ?? []).filter((version) => version.status === 'active'
+  && validRuleDate(version.effective?.to) && version.effective.to < on)
+  .sort((a, b) => b.effective.to.localeCompare(a.effective.to))[0] ?? null;
+const shiftDay = (day, by) => new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
+/** Federal rules start on Eastern time dates, so a day here follows that clock and not the server's. */
+export const easternDay = (moment) => moment.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+
+const isTable = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
 /** What a version answers with, without its citations or the spelling of its fact names, which change no answer. */
 function answerOf(version) {
@@ -23,7 +32,8 @@ function answerOf(version) {
       .map(([key, child]) => [key, key === 'fact' && typeof child === 'string'
         ? child.replace(/([a-z\d])([A-Z])/g, '$1_$2').toLowerCase() : plain(child)]));
   };
-  return { value: version.value ?? null, logic: plain(version.logic ?? null) };
+  const { not_found: _notFound, as_of: _asOf, ...figures } = isTable(version.value) ? version.value : {};
+  return { value: isTable(version.value) ? figures : version.value ?? null, logic: plain(version.logic ?? null) };
 }
 
 // Some records name a working spreadsheet where a source belongs. Staff can't open it, so it isn't shown as a source.
@@ -46,7 +56,7 @@ function describe(before, after, record) {
 
 /**
  * Compares two lists of rule records and returns each rule whose answer differs on the day the newer one was loaded, or
- * on a later day when a dated version starts. `loadedOn` is the day this app began to use the newer rules.
+ * on a later day when a dated version starts or ends. `loadedOn` is the day this app began to use the newer rules.
  */
 export function compareRuleRecords(older, newer, loadedOn) {
   if (!validRuleDate(loadedOn)) throw new TypeError('A rule comparison needs the day the newer rules were loaded.');
@@ -57,15 +67,22 @@ export function compareRuleRecords(older, newer, loadedOn) {
     const was = oldByKey.get(key);
     const now = newByKey.get(key);
     const record = now ?? was;
-    const dates = [...new Set([loadedOn, ...[was, now].flatMap((item) => item?.versions ?? [])
-      .filter((version) => version.status === 'active' && version.effective?.from > loadedOn).map((version) => version.effective.from)])].sort();
+    const versions = [was, now].flatMap((item) => item?.versions ?? []).filter((version) => version.status === 'active');
+    const later = versions.flatMap(({ effective }) => [effective?.from, validRuleDate(effective?.to) ? shiftDay(effective.to, 1) : null])
+      .filter((day) => day > loadedOn);
     let previous = null;
-    for (const on of dates) {
-      const before = versionOn(was, on);
+    let listed = false;
+    for (const on of [loadedOn, ...new Set(later.sort())]) {
+      const used = versionOn(was, on);
       const after = versionOn(now, on);
+      if (!used && !after) continue;
+      // After a dated figure ended, compare with that figure: "$323 to $335" tells more than "$335".
+      const before = used ?? lastBefore(was, on);
       const pair = [answerOf(before), answerOf(after)];
       if (isDeepStrictEqual(...pair) || isDeepStrictEqual(pair, previous)) continue;
       previous = pair;
+      // A row that is listed already says when its figure ends.
+      if (!after && listed) continue;
       // The version that carries the reason: the one that answers now, or the one that stopped answering.
       const told = after ?? now?.versions.find((version) => version.effective?.from === before?.effective?.from)
         ?? now?.versions.at(-1) ?? before;
@@ -77,16 +94,24 @@ export function compareRuleRecords(older, newer, loadedOn) {
         kind, program: record.program, jurisdiction: record.jurisdiction, title: plainRuleTitle(record.title, record.jurisdiction),
         ...describe(before, after, record),
         starts: after ? after.effective.from : null,
-        ends: after?.effective.to ?? null,
+        // For a rule that stops later, the last day it still applies.
+        ends: after ? after.effective.to ?? null : on > loadedOn ? shiftDay(on, -1) : null,
         // A new rule's note says why the library's keepers collected it, not why a rule changed.
         why: documented && kind !== 'new' ? plainReason(told.change?.reason) : null,
         source: sourceOf(told),
       };
-      // The library holds some figures more than once, under different ids. Staff need to read each change once.
-      const same = JSON.stringify([kind, change.program, change.jurisdiction, change.before, change.after, change.entries, change.starts,
-        change.source?.url ?? change.source?.citation, change.before === undefined || kind === 'test' || kind === 'new' ? change.title : '']);
-      if (merged.has(same)) merged.get(same).rules.push(record.id);
-      else merged.set(same, { ...change, rules: [record.id] });
+      listed = true;
+      // Several rules can change in the same way for the same reason, and the library holds some figures twice. One row
+      // then covers them all and names each.
+      const oneRow = kind === 'figure' && change.after || kind === 'ended' && change.before;
+      const same = JSON.stringify([kind, change.program, change.jurisdiction, change.before, change.after, change.starts, change.ends,
+        change.why, change.source?.url ?? change.source?.citation, oneRow ? '' : change.title, oneRow ? '' : change.entries]);
+      const row = merged.get(same);
+      if (!row) merged.set(same, { ...change, rules: [record.id] });
+      else {
+        row.rules.push(record.id);
+        if (![row.title, ...row.otherTitles ?? []].includes(change.title)) (row.otherTitles ??= []).push(change.title);
+      }
       if (kind === 'new' || kind === 'ended') break;
     }
   }
@@ -97,8 +122,7 @@ export function compareRuleRecords(older, newer, loadedOn) {
 
 /** The list that one load of the rules leaves behind for the rule changes page. */
 export function ruleChangeList({ older, newer, fromRevision, toRevision, loadedAt = new Date() }) {
-  // Federal rules start on Eastern time dates, so the day follows that clock and not the server's.
-  const loadedOn = loadedAt.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const loadedOn = easternDay(loadedAt);
   return { format: RULE_CHANGES_FORMAT, loadedAt: loadedAt.toISOString(), loadedOn, fromRevision, toRevision,
     changes: compareRuleRecords(older, newer, loadedOn) };
 }

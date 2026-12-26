@@ -42,6 +42,23 @@ test('an amount that starts later is listed with its later date', () => {
   assert.equal(change.after, '$32,100 a month');
 });
 
+test('a figure that had ended is compared with, and a figure that only carries on is not a change', () => {
+  const old = [rule('hcsua', [version('2025-10-01', 32300, { to: '2026-09-30' })])];
+  const next = (cents) => [rule('hcsua', [version('2025-10-01', 32300, { to: '2026-09-30' }), version('2026-10-01', cents, { reason: 'The next year was added.' })])];
+  const [change] = compare(old, next(33500));
+  assert.deepEqual([change.before, change.after, change.starts], ['$323 a month', '$335 a month', '2026-10-01']);
+  assert.deepEqual(compare(old, next(32300)), []);
+});
+
+test('a rule that a release ends later is listed with its last day, unless another row already says so', () => {
+  const [change] = compare([rule('cap', [version('2020-01-01', 5000)])],
+    [rule('cap', [version('2020-01-01', 5000, { to: '2027-06-30', reason: 'The law ends this amount on June 30, 2027.' })])]);
+  assert.deepEqual([change.kind, change.ends, change.starts], ['ended', '2027-06-30', null]);
+  const changes = compare([rule('cap', [version('2020-01-01', 5000)])],
+    [rule('cap', [version('2020-01-01', 5000, { to: '2026-12-31' }), version('2027-01-01', 6000, { to: '2027-12-31', reason: 'It rose.' })])]);
+  assert.deepEqual(changes.map(({ kind, ends }) => [kind, ends]), [['figure', '2027-12-31']]);
+});
+
 test('a retired rule is listed as no longer used, with the reason it was retired', () => {
   const [change] = compare([rule('old', [version('2020-01-01', 1000)])],
     [rule('old', [version('2020-01-01', 1000, { status: 'retired', reason: 'The law has no such amount.' })])]);
@@ -69,17 +86,26 @@ test('a change to an app setting that no law sets is not listed as a rule change
   assert.deepEqual(compare([setting(5)], [setting(6)]), []);
 });
 
-test('the same change held under two ids is listed once, and names both rules', () => {
-  const pair = (value, reason) => ['one', 'two'].map((id) => rule(id, [version('2026-10-01', value, { reason })]));
-  const changes = compare(pair(100, 'First version.'), pair(200, 'The amount rose.'));
+test('rules that change in the same way share a row, and the row names each one', () => {
+  const three = (value, reason) => [['one', 'Approval notice'], ['two', 'Denial notice'], ['three', 'Approval notice']]
+    .map(([id, title]) => rule(id, [version('2026-10-01', value, { reason })], { title }));
+  const changes = compare(three(100, 'First version.'), three(200, 'The amount rose.'));
   assert.equal(changes.length, 1);
-  assert.deepEqual(changes[0].rules, ['one', 'two']);
+  assert.deepEqual(changes[0].rules, ['one', 'two', 'three']);
+  assert.deepEqual([changes[0].title, changes[0].otherTitles], ['Approval notice', ['Denial notice']]);
+});
+
+test('an edit to the library’s own list of what it did not find is not a change', () => {
+  const table = (missing) => [rule('t', [version('2026-01-01', { limit_cents: 100, not_found: missing })], { unit: 'json' })];
+  assert.deepEqual(compare(table(['copay']), table([])), []);
 });
 
 test('a table lists only the entries that differ, and never guesses the unit of a large number', () => {
   const record = { unit: 'json', title: 'Limits (percent of the poverty guideline)', statement: '', versions: [] };
   assert.deepEqual(changedEntries({ pregnant_women: 160, adult_group: 133 }, { pregnant_women: 200, adult_group: 133 }, record),
     [{ field: 'Pregnant women', before: '160%', after: '200%' }]);
+  const median = { unit: 'json', title: 'HUD 50 percent of area median income limits', statement: 'Yearly limits, in cents.', versions: [] };
+  assert.deepEqual(changedEntries({ four: 4195000 }, { four: 4255000 }, median), [{ field: 'Four', before: '$41,950', after: '$42,550' }]);
   const plain = { unit: 'json', title: 'Weekly benefit', statement: '', versions: [] };
   assert.deepEqual(changedEntries({ max: 44200 }, { max: 68600 }, plain), [{ field: 'Maximum', before: null, after: null }]);
   assert.deepEqual(changedEntries({ max_cents: 44200 }, { max_cents: 68600 }, plain), [{ field: 'Maximum', before: '$442', after: '$686' }]);
@@ -110,10 +136,12 @@ test('every listed change reads as a finished sentence for staff', () => {
   const internal = /\b(?:Graham|Claude|Navigator|JAWN|Nash0984|the website|partner portal|shared rules|repository)\b/i;
   for (const change of history.flatMap(({ changes }) => changes)) {
     const label = `${change.jurisdiction} ${change.rules[0]}`;
-    for (const text of [change.title, change.why ?? '', change.source?.citation ?? '']) assert.doesNotMatch(text, internal, label);
+    for (const text of [change.title, ...change.otherTitles ?? [], change.why ?? '', change.source?.citation ?? '']) assert.doesNotMatch(text, internal, label);
     assert.doesNotMatch(change.title, /[a-z]_[a-z]|\b[a-z]+\.[a-z]+_|undefined|null/, label);
     assert.doesNotMatch(programDisplayName(change.program), /^[a-z]|-(?:and|of|for)-/, label);
     if (change.source?.url) assert.equal(new URL(change.source.url).protocol, 'https:', label);
+    if (change.before && change.after) assert.notEqual(change.before, change.after, label);
+    if (change.entries) assert.ok(change.entries.length > 0, label);
     if (change.kind === 'ended') assert.equal(change.after ?? null, null, label);
     else assert.match(change.starts, /^\d{4}-\d{2}-\d{2}$/, label);
   }

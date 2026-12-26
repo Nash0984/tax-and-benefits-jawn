@@ -126,7 +126,8 @@ export function changedEntries(before, after, record) {
   const text = `${record.statement ?? ''} ${(record.versions ?? []).map((version) => version.notes ?? '').join(' ')}`;
   const unit = record.unit !== 'json' ? record.unit : /\bin (?:whole )?cents\b/i.test(text) ? 'cents' : '';
   // "Percent of the poverty guideline" in the title gives the unit of every plain number in the table but ages and counts.
-  const percents = record.unit === 'json' && /\bpercent of\b/i.test(record.title ?? '');
+  // A title such as "50 percent of area median income" does not: those tables hold money.
+  const percents = record.unit === 'json' && !unit && /\(percent of the (?:federal )?poverty/i.test(record.title ?? '');
   const unitFor = (path) => (percents && !/age|year|month|size|people/.test(path.join('.')) ? 'percent' : unit);
   const leaves = (value, path = [], found = new Map()) => {
     if (value && typeof value === 'object') {
@@ -162,7 +163,7 @@ export function plainReason(reason) {
     const text = part.trim().replace(/\.$/, '');
     // "It" and "They" point back at the sentence before, so they go with it.
     dropped = !text || LIBRARY_ONLY.test(text) || CODE_IN_TEXT.test(text) || dropped && /^(?:It|They|These|Each part|So)\b/.test(text);
-    if (!dropped) kept.push(`${capital(text)}.`.replace(/\bstored\b/g, 'earlier'));
+    if (!dropped) kept.push(`${capital(text)}.`.replace(/\b(the|most|and the) stored\b/gi, '$1 earlier'));
   }
   return kept.length ? shorten(kept.join(' '), 420) : null;
 }
