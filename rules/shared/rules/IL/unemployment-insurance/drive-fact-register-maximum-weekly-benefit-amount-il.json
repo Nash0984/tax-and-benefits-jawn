@@ -16,7 +16,7 @@
     {
       "effective": {
         "from": "2025-07-01",
-        "to": "2026-06-30"
+        "to": "2025-12-31"
       },
       "status": "active",
       "value": {
@@ -33,21 +33,21 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected. The 2027 maximum had not been published when this was read, so the last version ends December 31, 2026."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $51 - $77. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $51 - $77. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2026-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": {
@@ -61,19 +61,55 @@
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "quote": "EFFECTIVE JULY 2026 ... IL ... $51 - $77 $628 - $859 ... [July 2025 edition: IL ... $51 - $77 $605 - $827]",
           "quote_sha256": "5d40da6d7bae3b83eca5f8448f2d4661896bc73060fec7385e70676f9bc7008b"
+        },
+        {
+          "citation": "IDES, Table of Weekly Benefit Amounts, CLI110L",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/CLI110L.pdf",
+          "quote": "(Applies only to benefit years and weeks of unemployment beginning on or after 1/1/2026.) ... Maximum WBA Individual $628.00 Maximum WBA w/ Spouse $748.00 Maximum WBA w/ Child $859.00",
+          "quote_sha256": "a9b8a1da2c3653b93397ca1fe5fb81b12071c04a22d399598b0a0fe94c6199b9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "820 ILCS 405/401(I)(B), Public Act 104-0839",
+          "role": "explains",
+          "url": "https://www.ilga.gov/Legislation/PublicActs/View/104-0839",
+          "quote": "\"maximum weekly benefit amount\" with respect to each week beginning within a benefit period means 47% of the statewide average weekly wage, rounded (if not already a multiple of one dollar) to the next higher dollar.",
+          "quote_sha256": "21a8a623d862673af5bf46fe864092ed9801cd915713ea62ddeaeec7a6baa70d",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Two readings looked for the 2027 amounts. Neither found the wage they depend on, so none was stored."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $51 - $77. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The rate stays 47 percent for 2027, because Public Act 104-0839 moved a planned cut to 2029. The 2027 dollar amounts need the new statewide average weekly wage, which the agency had not published on December 26, 2026. So this version ends with 2026. Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $51 - $77. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-01",
+      "on": "2025-07-01",
+      "facts": {},
+      "expect": {
+        "min": 60500,
+        "max": 82700
+      }
+    },
+    {
+      "name": "From 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {},
+      "expect": {
+        "min": 62800,
+        "max": 85900
+      }
     }
   ],
   "origin": [

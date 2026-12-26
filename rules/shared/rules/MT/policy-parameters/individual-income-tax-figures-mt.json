@@ -1,0 +1,556 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.mt",
+  "title": "Individual income tax figures by tax year, Montana",
+  "description": "Holds, by tax year, what Montana's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Montana, tax year 2025: rates of 4.7 to 5.9 percent; the federal standard deduction. Tax year 2026: rates of 4.7 to 5.65 percent; the federal standard deduction. Tax year 2027: rates of 4.7 to 5.4 percent; the federal standard deduction.",
+  "program": "policy-parameters",
+  "agency": "Montana Department of Revenue",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2110000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4220000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2110000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 3170000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "subtraction_age_65_or_older_cents": 566000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2103; 2025 Montana Tax Tables and Deductions",
+          "role": "sets",
+          "url": "https://revenue.mt.gov/taxes/tax-tables-and-deductions/2025",
+          "locator": "Head of Household",
+          "quote": "|Montana Ordinary Income exceeding $31,700 |5.9% |",
+          "quote_sha256": "82af2956efa8bb84876c27864b655ec4203f8170c46b9c5b6bf8caf555e35309",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCA 15-30-2120(3)(g) and (7)",
+          "role": "sets",
+          "url": "https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0200/0150-0300-0210-0200.html",
+          "locator": "Subsection (3)(g)",
+          "quote": "for each taxpayer that has attained the age of 65, an additional subtraction of $5,500;",
+          "quote_sha256": "e8f8be15e26936502c12de738bfcfb8469e32ba0ca9d5505c13d1f6517a4b33f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 Form 2 instructions",
+          "role": "implements",
+          "url": "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf",
+          "locator": "Line 6",
+          "quote": "Taxpayers 65 and older receive a $5,660 subtraction from federal taxable income.",
+          "quote_sha256": "f2dd1dd81003c8fb6671f38acb743a495f86c55e772079d878641ac592eb6e5e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "These rates are for income other than net long term capital gains, which have their own 3 percent and 4.1 percent rates. Montana starts from federal taxable income, so the federal standard deduction is already taken."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 4750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 9500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 7125000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2103, as amended by HB 337 of 2025",
+          "role": "sets",
+          "url": "https://revenue.mt.gov/news/recent-news/HB-337",
+          "locator": "Tax Year 2026 Income Tax Brackets, 5.65 percent",
+          "quote": "|over $95,000 |over $71,250 |over $47,500 |",
+          "quote_sha256": "5ae99e81f336b4f72c5a79713742e01581d75810f9553418d29db83516896e16",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 Montana Publication 1",
+          "role": "implements",
+          "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf",
+          "locator": "2026 Tax Tables",
+          "quote": "$71,250 or greater 5.65%",
+          "quote_sha256": "039ba8f0d6f4d7c98a318327419424788eea43925f0888d67b75558e3bd8d5b8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The quote now shows the 2026 brackets, and the notes say what is not yet published."
+      },
+      "notes": "These rates are for income other than net long term capital gains, which have their own 3 percent and 4.1 percent rates. Montana starts from federal taxable income, so the federal standard deduction is already taken. The subtraction for age 65 or older is left out: the law raises it each year, and Publication 1 for this year still prints the 2025 amount, $5,660."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 6500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 13000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 6500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 9750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2103, as amended by HB 337 of 2025",
+          "role": "sets",
+          "url": "https://revenue.mt.gov/news/recent-news/HB-337",
+          "locator": "Tax brackets for 2026 and 2027",
+          "quote": "|5.4% on taxable income* |over $130,000 |over $97,500 |over $65,000 |",
+          "quote_sha256": "2619edab77c4a5c9b45012017f92c779c3d7608ff3134822f734f2a2223ff370",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Montana Publication 1",
+          "role": "implements",
+          "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2027.pdf",
+          "locator": "2027 Tax Tables",
+          "quote": "$97,500 or greater 5.4%",
+          "quote_sha256": "e8ec1013315146d1543fd7d4572dce935e163ab7fbfcfd720ea9cad29b618890",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Notes say what is not yet published."
+      },
+      "notes": "These rates are for income other than net long term capital gains, which have their own 3 percent and 4.1 percent rates. Montana starts from federal taxable income, so the federal standard deduction is already taken. The subtraction for age 65 or older is left out: the law raises it each year, and Publication 1 for this year still prints the 2025 amount, $5,660."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Montana individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2110000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4220000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2110000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 3170000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "subtraction_age_65_or_older_cents": 566000
+        }
+      }
+    },
+    {
+      "name": "Montana individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 4750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 9500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 7125000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    },
+    {
+      "name": "Montana individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 6500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 13000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 6500000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 9750000,
+              "rate": 4.7
+            },
+            {
+              "upTo": null,
+              "rate": 5.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "revenue.mt.gov",
+      "path": "MCA 15-30-2103, as amended by HB 337 of 2025",
+      "locator": "Tax brackets for 2026 and 2027"
+    }
+  ]
+}

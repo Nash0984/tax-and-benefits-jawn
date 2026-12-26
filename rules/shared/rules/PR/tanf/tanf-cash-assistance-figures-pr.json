@@ -1,0 +1,220 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.pr",
+  "title": "Cash assistance (TANF) figures, Puerto Rico",
+  "statement": "The main cash assistance (TANF) figures for Puerto Rico: the most a family of 3 can get is $384 a month; each person from size 9 on adds $128; the resource limit is $2,000. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Puerto Rico Administración de Desarrollo Socioeconómico de la Familia",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-31"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 12800,
+          "2": 25600,
+          "3": 38400,
+          "4": 51200,
+          "5": 64000,
+          "6": 76800,
+          "7": 89600,
+          "8": 102400
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 12800,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The value of the first vehicle is not counted, up to the cap. The value of any other vehicle counts in full.",
+        "vehicle_value_not_counted_cents": 400000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$90 for each worker. A parent or spouse on the grant who meets the work hours then leaves out all remaining earnings for the first three months of a job and 75 percent for months 4 to 9. After that only the $90 and care costs come off. An applicant must first qualify with only the $90 and care costs.",
+        "lifetime_limit_months": 60,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": null,
+        "not_found": [
+          "child_only_cases_time_limited",
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Puerto Rico ADSEF, transition report 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Beneficios TANF",
+          "quote": "**2** $256 $256",
+          "quote_sha256": "f16f437a51a1846b0136b4ce7c0b7a0a32e60175654e3b561c41964f231bdfb1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico ADSEF, transition report 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Beneficios TANF",
+          "quote": "**4** $512 $512",
+          "quote_sha256": "cb7b028adfa3003c85bfb029b7a382e5892f8eb27d91a69c034785e4087d9bb2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico ADSEF, transition report 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Beneficios TANF",
+          "quote": "**5** $640 $640",
+          "quote_sha256": "8b864a7206f47af875f993bc24b8114c73965ffb56316c7582f2b51e234b8426",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico ADSEF, transition report 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Beneficios TANF",
+          "quote": "**6** $768 $768",
+          "quote_sha256": "294c6860fd70f5a00aade1108158707f0497146f7a52ca483265781b9aeac622",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico ADSEF, Programa TANF",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/programas/programa-tanf",
+          "locator": "Categoría C",
+          "quote": "por un máximo de 60 meses, ininterrumpidos o consecutivos.",
+          "quote_sha256": "2b685de3fd1a8e1e87af31402790194a763943e3cc20f0c665771d7fafedee47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Reglamento 7653 (December 29, 2008)",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/documents/2.ReglamentoTANF.pdf",
+          "locator": "Capítulo III, sección 4.2",
+          "quote": "- $2,000 por núcleo en todas las categorías",
+          "quote_sha256": "de96e496853dc68d5be6bc8cb706eb3cb77d985046e0c07767392b6426fdf55f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Reglamento 7653 (December 29, 2008)",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/documents/2.ReglamentoTANF.pdf",
+          "locator": "Capítulo III, sección 4.4(B)(3)(e)",
+          "quote": "Cuando la persona posea más de un vehículo. Se\nconsiderará como recurso el exceso de los\n$4,000.00 del primer vehículo y la cantidad total\ndel valor de cada vehículo adicional.",
+          "quote_sha256": "e184b0160561904d9ffd52e9d84756c66b6d5951315c0db14a1b1cf166d61b45",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Reglamento 7653 (December 29, 2008)",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/documents/2.ReglamentoTANF.pdf",
+          "locator": "Capítulo III, sección 4.19(B)",
+          "quote": "se le aplica una deducción fija de $90.00 de Gastos de Producción\na cada solicitante o participante",
+          "quote_sha256": "882690f42c47c46995e48f6d16d35f9ae1e77872e9131d55c804bd62625d464c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Reglamento 7653 (December 29, 2008)",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/documents/2.ReglamentoTANF.pdf",
+          "locator": "Capítulo III, sección 4.20(C), exenciones al ingreso neto",
+          "quote": "b- Al cuarto mes se aplica una exención de 75% del\ningreso neto devengado.",
+          "quote_sha256": "9cd486e8f64f410389323d4b7e82c5b163be10580a5475f1495875e8acbfc020",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Reglamento 7653 (December 29, 2008)",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/documents/2.ReglamentoTANF.pdf",
+          "locator": "Capítulo III, sección 4.24",
+          "quote": "El máximo de tiempo a que tiene derecho un participante en Categoría C\nes de 60 meses en total.",
+          "quote_sha256": "f974de4e9f7bf102bef2efbe263e3135f75184c1199187bc4f9f3088798b1f9c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico ADSEF, regulations in force at the 2024 transition",
+          "role": "explains",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20de%20Reglamento%20y%20Normas/Informe%20de%20Reglamentos%20Y%20Manuales%20Vigentes.pdf",
+          "locator": "Reglamentos vigentes",
+          "quote": "| 7653 | Normas de Certificación para la Determinación de Elegibilidad a Solicitantes y Participantes del Programa de Ayuda Temporal para Familias Necesitadas (TANF) | Pertenece a TANF |",
+          "quote_sha256": "6c8086d6edacb3191d15fd3e9d6b0040872e1006d3e02f2f6d7e301ed6e1eda9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It read Reglamento 7653, which this rule had listed as unreadable, for the resource limit, the vehicle rule and the earnings rule."
+      },
+      "notes": "In effect by October 31, 2024; the true start is not shown and may be earlier. Category C (families with children), basic needs only: $128 a person. Housing is added on top. Reglamento 7653, which took effect 30 days after December 29, 2008 and which the agency listed as in force in 2024, adds half of the family's housing cost, up to $100. Two points are not settled. A 2026 study that cites the 2024 to 2026 state plan gives a $5,000 resource limit and up to $200 for housing; the plan itself was not found, so the regulation's $2,000 is kept. No text says whether the 60 months apply when only children get aid; children with a guardian who is not a relative are in another category (T), for which no limit is stated. Up to 12 months more are possible for hardship."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Puerto Rico on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 12800,
+          "2": 25600,
+          "3": 38400,
+          "4": 51200,
+          "5": 64000,
+          "6": 76800,
+          "7": 89600,
+          "8": 102400
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 12800,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The value of the first vehicle is not counted, up to the cap. The value of any other vehicle counts in full.",
+        "vehicle_value_not_counted_cents": 400000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$90 for each worker. A parent or spouse on the grant who meets the work hours then leaves out all remaining earnings for the first three months of a job and 75 percent for months 4 to 9. After that only the $90 and care costs come off. An applicant must first qualify with only the $90 and care costs.",
+        "lifetime_limit_months": 60,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": null,
+        "not_found": [
+          "child_only_cases_time_limited",
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PR/tanf/tanf-cash-assistance-figures-pr.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

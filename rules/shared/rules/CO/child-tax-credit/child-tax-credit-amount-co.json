@@ -1,0 +1,488 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.co",
+  "title": "Colorado Child Tax Credit, tax years 2025 and 2026",
+  "description": "The regular Colorado Child Tax Credit under C.R.S. 39-22-129. The Family Affordability Tax Credit is a separate credit and is not in this rule.",
+  "statement": "The credit is $1,200, $600 or $200 for each qualifying child under 6 at the end of the year, set by federal adjusted gross income. It drops in steps, with no gradual phaseout. In tax year 2026 a single filer gets $1,200 up to $27,000, $600 up to $52,000 and $200 up to $79,000; a joint filer gets $1,200 up to $37,000, $600 up to $62,000 and $200 up to $89,000. In tax year 2025 the limits were $26,000, $51,000 and $77,000 for a single filer, and $36,000, $61,000 and $87,000 for a joint filer. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "Colorado Department of Revenue",
+  "jurisdiction": "CO",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "fact": "qualifying_children_under_6"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_filing_jointly"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "qualifying_surviving_spouse"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "adjusted_gross_income"
+                        },
+                        3600000
+                      ]
+                    },
+                    120000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            6100000
+                          ]
+                        },
+                        60000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                8700000
+                              ]
+                            },
+                            20000,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "adjusted_gross_income"
+                        },
+                        2600000
+                      ]
+                    },
+                    120000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            5100000
+                          ]
+                        },
+                        60000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                7700000
+                              ]
+                            },
+                            20000,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2025 form DR 0104CN, Regular Child Tax Credit Table",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/sites/default/files/documents/DR_0104CN_2025.pdf",
+          "locator": "Line 3, Regular Child Tax Credit Table",
+          "quote": "| $26,000 or less | $36,000 or less | $1,200 | | $26,001 to $51,000 | $36,001 to $61,000 | $600 | | $51,001 to $77,000 | $61,001 to $87,000 | $200 |",
+          "quote_sha256": "9f81253e59fbb05ecf2722ae010083b339b2a50932c1fabf4d8bc5f7d32ffd4e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, Eligible children",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Eligible children",
+          "quote": "The child must be under age 6 at the end of the tax year.",
+          "quote_sha256": "cec1295549c338bab10cf8e2919b9115789a4834754be7b2a2b58d5de446d50d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, Claiming the credit",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Claiming the credit",
+          "quote": "If the amount of the credit exceeds the taxpayer\u2019s Colorado income tax liability, the excess credit will be refunded to the taxpayer.",
+          "quote_sha256": "1c66444008b00b0182baaeea175e94f3ad6a23eaff3f324d4728cb4ffaabcc6a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, tax years 2024 and later",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Credit amounts",
+          "quote": "For tax years 2024 and later, the credit is a fixed amount for each eligible child based on the taxpayer\u2019s filing status and adjusted gross income.",
+          "quote_sha256": "2d423b6abbcb83c6b8471bf8e9c628cd03618a1f7aa24eb58741f06be0761f0f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "Any filer who is not joint counts as single, head of household and married filing separately included. The Family Affordability Tax Credit (C.R.S. 39-22-130) also applied in tax year 2025, for children under 17, and is not in this rule."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "fact": "qualifying_children_under_6"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_filing_jointly"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "qualifying_surviving_spouse"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "adjusted_gross_income"
+                        },
+                        3700000
+                      ]
+                    },
+                    120000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            6200000
+                          ]
+                        },
+                        60000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                8900000
+                              ]
+                            },
+                            20000,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "adjusted_gross_income"
+                        },
+                        2700000
+                      ]
+                    },
+                    120000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            5200000
+                          ]
+                        },
+                        60000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                7900000
+                              ]
+                            },
+                            20000,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, single filers, tax year 2026",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Credit Amounts for Single Filers for Tax Year 2026",
+          "quote": "| $27,000 or less | $1,200 | | $27,001 to $52,000 | $600 | | $52,001 to $79,000 | $200 |",
+          "quote_sha256": "e0f5b428e4d28d1729aac89de7af447ad67679bee9fc083d9e30f4e21ac066c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, joint filers, tax year 2026",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Credit Amounts for Joint Filers for Tax Year 2026",
+          "quote": "| $37,000 or less | $1,200 | | $37,001 to $62,000 | $600 | | $62,001 to $89,000 | $200 |",
+          "quote_sha256": "a5ee527b4db05a4372e9ec6c5fd927ee94261a763bb2d65bb347bf9e443425af",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, Eligible children",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Eligible children",
+          "quote": "The child must be under age 6 at the end of the tax year.",
+          "quote_sha256": "cec1295549c338bab10cf8e2919b9115789a4834754be7b2a2b58d5de446d50d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Topics: Child Tax Credit, Claiming the credit",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/income-tax-topics-child-tax-credit",
+          "locator": "Claiming the credit",
+          "quote": "If the amount of the credit exceeds the taxpayer\u2019s Colorado income tax liability, the excess credit will be refunded to the taxpayer.",
+          "quote_sha256": "1c66444008b00b0182baaeea175e94f3ad6a23eaff3f324d4728cb4ffaabcc6a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Child Tax Credit and Family Affordability Tax Credit Assistant",
+          "role": "explains",
+          "url": "https://tax.colorado.gov/colorado-child-tax-credit",
+          "locator": "Notice",
+          "quote": "The Family Affordability Tax Credit is available for tax years 2024 and 2025, but not 2026 because the state revenue projection was too low.",
+          "quote_sha256": "d3b77e0d4c1cdce202377e0c5c758671b61f36ad5787f74d9d91239e14c0792b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Department of Revenue raised the income limits for tax year 2026."
+      },
+      "notes": "The Family Affordability Tax Credit is off for tax year 2026. The income limits for tax year 2027 are not published yet. A new family affordability credit (House Bill 26-1223, C.R.S. 39-22-131) starts in tax year 2027, and its amount will be set from June 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, $26,000, one child: $1,200",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "adjusted_gross_income": 2600000,
+        "filing_status": "single"
+      },
+      "expect": 120000
+    },
+    {
+      "name": "Single, $26,001, one child: $600",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "adjusted_gross_income": 2600100,
+        "filing_status": "single"
+      },
+      "expect": 60000
+    },
+    {
+      "name": "Joint, $70,000, two children: $400",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "adjusted_gross_income": 7000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 40000
+    },
+    {
+      "name": "Single, $77,001: past the last limit, no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "adjusted_gross_income": 7700100,
+        "filing_status": "single"
+      },
+      "expect": 0
+    },
+    {
+      "name": "Head of household, $27,000 in 2026, two children: $2,400",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "adjusted_gross_income": 2700000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 240000
+    },
+    {
+      "name": "Joint, $62,001 in 2026, one child: $200",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "adjusted_gross_income": 6200100,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 20000
+    },
+    {
+      "name": "Single, $80,000 in 2026: past the last limit, no credit",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "adjusted_gross_income": 8000000,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for CO. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

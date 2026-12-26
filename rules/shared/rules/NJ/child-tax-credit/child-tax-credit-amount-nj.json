@@ -1,0 +1,574 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.nj",
+  "title": "New Jersey Child Tax Credit",
+  "description": "The New Jersey credit for each child under 6, set by New Jersey taxable income.",
+  "statement": "The credit is a set amount for each child age 5 or younger at the end of the year. It drops in steps, with no gradual phaseout, and ends above $80,000 of New Jersey taxable income. For tax years 2026, 2027 and 2028 it is $1,250 up to $30,000, $1,000 up to $40,000, $750 up to $50,000, $500 up to $60,000 and $250 up to $80,000. For tax years 2023 to 2025, and again from 2029, it is $1,000, $800, $600, $400 and $200. A married person who files a separate return gets no credit. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "New Jersey Division of Taxation",
+  "jurisdiction": "NJ",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    },
+    {
+      "fact": "nj_taxable_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "filing_status"
+                },
+                "married_filing_separately"
+              ]
+            },
+            0,
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "qualifying_children_under_6"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "nj_taxable_income"
+                        },
+                        3000000
+                      ]
+                    },
+                    100000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "nj_taxable_income"
+                            },
+                            4000000
+                          ]
+                        },
+                        80000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "nj_taxable_income"
+                                },
+                                5000000
+                              ]
+                            },
+                            60000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "nj_taxable_income"
+                                    },
+                                    6000000
+                                  ]
+                                },
+                                40000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "nj_taxable_income"
+                                        },
+                                        8000000
+                                      ]
+                                    },
+                                    20000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Jersey Division of Taxation, Child Tax Credit, prior year amounts",
+          "role": "implements",
+          "url": "https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml",
+          "locator": "Prior Year Credit Amounts, Tax Years 2023, 2024 and 2025",
+          "quote": "|$30,000 or less |$1,000 | |Over $30,000 but not over $40,000 |$800 | |Over $40,000 but not over $50,000 |$600 | |Over $50,000 but not over $60,000 |$400 | |Over $60,000 but not over $80,000 |$200 |",
+          "quote_sha256": "3dcfd50cd69fe80561648914ca71e14104c8042479a496028c9efbdd05d067b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(a)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(a)",
+          "quote": "A resident taxpayer with New Jersey taxable income of $80,000 or less shall be allowed a credit against the tax otherwise due pursuant to the \"New Jersey Gross Income Tax Act,\" N.J.S.54A:1-1 et seq. for each child who has not attained the age of six years as of the close of the taxable year and for which the taxpayer is allowed a deduction under N.J.S.54A:3-1.",
+          "quote_sha256": "6ec6455e983cd627eed17b3eb3746fa51e09368d3e39d2cddfaba991344000cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(c)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(c)",
+          "quote": "after all other credits and deductions, the amount of excess shall be treated as a refundable overpayment.",
+          "quote_sha256": "f7f32b21f61b9e1f61aacda53ca37b51a334f865397661851b8f06d8ec250844",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey Division of Taxation, Child Tax Credit",
+          "role": "implements",
+          "url": "https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml",
+          "locator": "Eligibility Requirements",
+          "quote": "You cannot have a filing status of married filing separately.",
+          "quote_sha256": "e483c8f8036406af2967c31ad6879f0265fb141d5cd07f885a7903ca9feaa235",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "A part-year resident gets a share of the credit, which this rule does not work out."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2028-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "filing_status"
+                },
+                "married_filing_separately"
+              ]
+            },
+            0,
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "qualifying_children_under_6"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "nj_taxable_income"
+                        },
+                        3000000
+                      ]
+                    },
+                    125000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "nj_taxable_income"
+                            },
+                            4000000
+                          ]
+                        },
+                        100000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "nj_taxable_income"
+                                },
+                                5000000
+                              ]
+                            },
+                            75000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "nj_taxable_income"
+                                    },
+                                    6000000
+                                  ]
+                                },
+                                50000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "nj_taxable_income"
+                                        },
+                                        8000000
+                                      ]
+                                    },
+                                    25000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(a), as amended by P.L. 2026, c. 26",
+          "role": "changes",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(a)",
+          "quote": "In taxable years 2026, 2027, and 2028, the credit shall be in the following amounts: If the taxable income is: The credit is: $30,000 or under $1,250 over $30,000 but not over $40,000 $1,000 over $40,000 but not over $50,000 $750 over $50,000 but not over $60,000 $500 over $60,000 but not over $80,000 $250",
+          "quote_sha256": "5a6634aaf89d66a023e29ea552b4a5a7a4b7521de8e5997ec0b4b3b83586033c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(a)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(a)",
+          "quote": "A resident taxpayer with New Jersey taxable income of $80,000 or less shall be allowed a credit against the tax otherwise due pursuant to the \"New Jersey Gross Income Tax Act,\" N.J.S.54A:1-1 et seq. for each child who has not attained the age of six years as of the close of the taxable year and for which the taxpayer is allowed a deduction under N.J.S.54A:3-1.",
+          "quote_sha256": "6ec6455e983cd627eed17b3eb3746fa51e09368d3e39d2cddfaba991344000cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(c)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(c)",
+          "quote": "after all other credits and deductions, the amount of excess shall be treated as a refundable overpayment.",
+          "quote_sha256": "f7f32b21f61b9e1f61aacda53ca37b51a334f865397661851b8f06d8ec250844",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey Division of Taxation, Child Tax Credit",
+          "role": "implements",
+          "url": "https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml",
+          "locator": "Eligibility Requirements",
+          "quote": "You cannot have a filing status of married filing separately.",
+          "quote_sha256": "e483c8f8036406af2967c31ad6879f0265fb141d5cd07f885a7903ca9feaa235",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "P.L. 2026, c. 26, approved June 30, 2026, raised the credit by a quarter for tax years 2026, 2027 and 2028."
+      }
+    },
+    {
+      "effective": {
+        "from": "2029-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "filing_status"
+                },
+                "married_filing_separately"
+              ]
+            },
+            0,
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "qualifying_children_under_6"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "nj_taxable_income"
+                        },
+                        3000000
+                      ]
+                    },
+                    100000,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "nj_taxable_income"
+                            },
+                            4000000
+                          ]
+                        },
+                        80000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "nj_taxable_income"
+                                },
+                                5000000
+                              ]
+                            },
+                            60000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "nj_taxable_income"
+                                    },
+                                    6000000
+                                  ]
+                                },
+                                40000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "nj_taxable_income"
+                                        },
+                                        8000000
+                                      ]
+                                    },
+                                    20000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(a), as amended by P.L. 2026, c. 26",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(a)",
+          "quote": "Except in taxable years 2026, 2027, and 2028, the credit shall be in the following amounts: If the taxable income is: The credit is: $30,000 or under $1,000 over $30,000 but not over $40,000 $800 over $40,000 but not over $50,000 $600 over $50,000 but not over $60,000 $400 over $60,000 but not over $80,000 $200",
+          "quote_sha256": "0b28c68df611f7ef28ef9b2480580ec37c7403298ebcd798539c5e34e3f30f75",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(a)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(a)",
+          "quote": "A resident taxpayer with New Jersey taxable income of $80,000 or less shall be allowed a credit against the tax otherwise due pursuant to the \"New Jersey Gross Income Tax Act,\" N.J.S.54A:1-1 et seq. for each child who has not attained the age of six years as of the close of the taxable year and for which the taxpayer is allowed a deduction under N.J.S.54A:3-1.",
+          "quote_sha256": "6ec6455e983cd627eed17b3eb3746fa51e09368d3e39d2cddfaba991344000cd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-17.1(c)",
+          "role": "sets",
+          "url": "https://pub.njleg.gov/Bills/2026/PL26/26_.HTM",
+          "locator": "54A:4-17.1(c)",
+          "quote": "after all other credits and deductions, the amount of excess shall be treated as a refundable overpayment.",
+          "quote_sha256": "f7f32b21f61b9e1f61aacda53ca37b51a334f865397661851b8f06d8ec250844",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey Division of Taxation, Child Tax Credit",
+          "role": "implements",
+          "url": "https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml",
+          "locator": "Eligibility Requirements",
+          "quote": "You cannot have a filing status of married filing separately.",
+          "quote_sha256": "e483c8f8036406af2967c31ad6879f0265fb141d5cd07f885a7903ca9feaa235",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law returns to the earlier amounts after tax year 2028."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "$28,000, two children: $2,000",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "nj_taxable_income": 2800000,
+        "filing_status": "single"
+      },
+      "expect": 200000
+    },
+    {
+      "name": "$45,000, one child: $600",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "nj_taxable_income": 4500000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 60000
+    },
+    {
+      "name": "$80,001: past the limit, no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "nj_taxable_income": 8000100,
+        "filing_status": "single"
+      },
+      "expect": 0
+    },
+    {
+      "name": "$30,000 in 2026, one child: $1,250",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "nj_taxable_income": 3000000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 125000
+    },
+    {
+      "name": "$75,000 in 2027, two children: $500",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "nj_taxable_income": 7500000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 50000
+    },
+    {
+      "name": "Married filing separately in 2026: no credit",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "nj_taxable_income": 2000000,
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 0
+    },
+    {
+      "name": "$35,000 in 2029, one child: back to $800",
+      "on": "2029-06-30",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "nj_taxable_income": 3500000,
+        "filing_status": "single"
+      },
+      "expect": 80000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for NJ. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

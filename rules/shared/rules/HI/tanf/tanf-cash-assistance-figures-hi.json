@@ -1,0 +1,224 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.hi",
+  "title": "Cash assistance (TANF) figures, Hawaii",
+  "statement": "The main cash assistance (TANF) figures for Hawaii: the most a family of 3 can get is $985 a month, or $788 after two full months when an adult must work; each person from size 9 on adds $202; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Hawaii Department of Human Services",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-03-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 58200,
+          "2": 78400,
+          "3": 98500,
+          "4": 118700,
+          "5": 139000,
+          "6": 159200,
+          "7": 179400,
+          "8": 199600
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 20200,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "adult_must_work_after_two_full_months": {
+            "1": 46500,
+            "2": 62700,
+            "3": 78800,
+            "4": 95000,
+            "5": 111200,
+            "6": 127300,
+            "7": 143500,
+            "8": 159700
+          }
+        },
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 20000,
+        "earned_income_percent_deducted": 55,
+        "earned_income_deduction_note": "First 20 percent of earnings, then $200, then 55 percent of the rest in the first 24 months on aid, or 36 percent after.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-hi-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.hi"
+          ],
+          "maximum_grant_base": [
+            "tanf.hi.poverty-guideline-2006"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "10.0",
+          "quote": "Effective March 1, 2025, the standard of assistance (SOA) increased from 48% to 62% of the SON. The SOA is further reduced by 20% if the TANF household includes a work eligible adult and the household has received their first two (2) full months of assistance at the 62% standard.",
+          "quote_sha256": "52c3d96895bb082d3b688cf0ef624875cde366c03376ad0051ad4d1f28ac4055",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 346-53",
+          "role": "sets",
+          "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0346/HRS_0346-0053.htm",
+          "locator": "(a)",
+          "quote": "by twelve and rounding down the quotient. The remaining quotient shall be multiplied by the per cent as set by the director by rules pursuant to chapter 91, and the final product shall be rounded down to determine the assistance allowance",
+          "quote_sha256": "63d399ade174c25b56635492c904d8b71cc72d84ef38ab923adf2b42b0a61a2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "26.8",
+          "quote": "26.8 The 2013 Hawaii Legislature passed an administrative bill submitted by the Department to _disregard assets_ in determining TANF eligibility. The bill was signed into law by (former) Governor Neil Abercrombie on April 18, 2013.",
+          "quote_sha256": "1049f64f44e01f74be826ac5e4c7eaf7b7b2d34d8fede45ffc69cf0e66cdad70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "10.2",
+          "quote": "A. Standard Deduction of 20%; B. Flat Rate Deduction of $200; C. Earned Income Disregard of 36% or 55%",
+          "quote_sha256": "2861c06c3fac0daafa91875e7a3ee6bc7b7916fc00294a07bde43c5fa57bd66a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "12.0",
+          "quote": "The time limit provision is not applied to minor dependent children who receive assistance and for child-only households in which the dependent children are the only recipients in the household.",
+          "quote_sha256": "5872500fdc564802e522fc70415dc156c06f9de1c98c4751343466215edd0a3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "11.1, table",
+          "quote": "| 3 | $1,590 | $2,941 | $985 | $788 |",
+          "quote_sha256": "34eb5f20685a8aa5213ec44b13b53428ee20527a5fe4d99e056caa9a287577f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii TANF State Plan effective October 1, 2026 (proposed)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2026/10/Hawaii_Proposed_TANF_State_Plan_Effective_20261001-Watermarked.pdf",
+          "locator": "11.1, table, last row",
+          "quote": "| For each addit’l HH mem | $326 | $603 | $202 | $162 |",
+          "quote_sha256": "890d489ea87ab2f32f0e1875bb9f4689ae4ff196bbb48b65634b1490a4400cfe",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the amount for each added person and the lower amounts for a family with an adult who must work, both in the plan's table."
+      },
+      "notes": "March 1, 2025 is when the newest figure here began; the others are older. Worked out as the statute says: the 2006 Hawaii poverty guideline divided by 12 and rounded down, times 62 percent, rounded down. For 3 people: $19,090 / 12 = $1,590, times 0.62 = $985. The plan was read as a proposal, but it describes the March 1, 2025 change as made. The plan's own table in section 11.1 prints the same amounts and $202 for each person after the eighth. A family with an adult who must work gets 20 percent less after its first 2 full months ($788 for 3, and $162 for each person after the eighth); those amounts are in maximum_grant_other_tables_cents, and most families with an adult are paid from them."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hawaii on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 58200,
+          "2": 78400,
+          "3": 98500,
+          "4": 118700,
+          "5": 139000,
+          "6": 159200,
+          "7": 179400,
+          "8": 199600
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 20200,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "adult_must_work_after_two_full_months": {
+            "1": 46500,
+            "2": 62700,
+            "3": 78800,
+            "4": 95000,
+            "5": 111200,
+            "6": 127300,
+            "7": 143500,
+            "8": 159700
+          }
+        },
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 20000,
+        "earned_income_percent_deducted": 55,
+        "earned_income_deduction_note": "First 20 percent of earnings, then $200, then 55 percent of the rest in the first 24 months on aid, or 36 percent after.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-hi-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.hi"
+          ],
+          "maximum_grant_base": [
+            "tanf.hi.poverty-guideline-2006"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/HI/tanf/tanf-cash-assistance-figures-hi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.mi",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Michigan",
+  "statement": "The income a family may have to start and to keep child care assistance in Michigan, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,554 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Michigan Department of Lifelong Education, Advancement, and Potential",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360600,
+          "3": 455400,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94600,
+        "continuing_income_limit_monthly_cents_family_of_3": 696400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1500,
+          "per": "pay period of two weeks",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 715,
+          "toddler_cents": 715,
+          "per": "hour",
+          "area": "statewide, base rate with no star rating"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Michigan Department of Health and Human Services, Reference Tables Manual RFT 270 (RFB 2026-009, October 1, 2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf",
+          "locator": "CDC income eligibility scale, rows for family sizes 3 and 4",
+          "quote": "2 $1,803 $3,606 $4,012 $4,418 $4,825 $5,231 $5,637 ... 3 $2,277 $4,554 $5,036 $5,518 $6,000 $6,482 $6,964 ... 4 $2,750 $5,500 $6,058 $6,616 $7,174 $7,732 $8,290 ... per pay period) $0 $15 $30 $45 $60 $69 $78 ... Base Rate (Blank Star) Maintaining Health & Safety $7.15 $5.05 $4.90",
+          "quote_sha256": "0b28d321287367f6c435f59daacd64632aaf9dad53a1f2c0f46793602bd8e43a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The copayment is waived at a program with a star rating of 3 or higher. The hourly rate is for a child under two and a half."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360600,
+          "3": 455400,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94600,
+        "continuing_income_limit_monthly_cents_family_of_3": 696400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1500,
+          "per": "pay period of two weeks",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 715,
+          "toddler_cents": 715,
+          "per": "hour",
+          "area": "statewide, base rate with no star rating"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-mi.json"
+    }
+  ]
+}

@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2010-01-01"
       },
       "status": "active",
       "value": 27500,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Fla. Stat. 443.111(3)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... FL ... $32 $275 ... [July 2025 edition: FL ... $32 $275]",
-          "quote_sha256": "29e8d2f3b525fa47ed50fff396a25923e5733505dad159911b96a14937ffbb97"
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/0443.111",
+          "quote": "but not less than $32 or more than $275.",
+          "quote_sha256": "64cd2d2451f897dd34f541e23dafcfa5fc3137c1881f693a45f259d18b20e72e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "Florida row, Weekly Benefit Amount, Maximum",
+          "quote": "in 2 qtrs 1/26 HQW $32 $275 8 x federal hourly mini-",
+          "quote_sha256": "be0755be8b262580953586361eec0b33c861680063330c093182d7cc49425f06",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $32. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. The statute fixes the amount. Minimum WBA July 2026: $32. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2010-01-01",
+      "on": "2010-01-01",
+      "facts": {},
+      "expect": 27500
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 27500,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... FL ... $32 $275 ... [July 2025 edition: FL ... $32 $275]",
-          "quote_sha256": "29e8d2f3b525fa47ed50fff396a25923e5733505dad159911b96a14937ffbb97"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $32. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 27500
     }
   ],
   "origin": [

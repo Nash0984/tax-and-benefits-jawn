@@ -15,59 +15,55 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2012-01-01"
       },
       "status": "active",
       "value": 43000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Md. Code, Labor and Employment 8-803",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MD row: \"$50 - $90 $430 Less than or equal to $50\" | July 2025 table: \"$50 - $90 $430 Less than or equal to $50\"",
-          "quote_sha256": "5506b6292ad1dbca31a53e358c9ca2fec36feb061c1fae3f3bb8876ce84d06e3"
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=8-803&enactments=false",
+          "locator": "Last row of the schedule of benefits",
+          "quote": "(381) $10,296.01 and over 430.00 15,480.00",
+          "quote_sha256": "df5848d3feb4e3f11c3386e8da45236872c65b08142c0b4a982040dcc895385f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2012",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2012.pdf",
+          "locator": "Maryland row, Weekly Benefit Amount, Maximum",
+          "quote": "5 deps $25-65 $50-90 Eff. 3/4/12 $430 < $50 Uniform duration 26",
+          "quote_sha256": "bab76a78b4587270abe7a99f31e40df5b5d6526427551575045140db8d85a9c1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $50 - $90. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2012; the true start is not shown and may be earlier. The statute fixes the amount. The addition for dependents does not raise it. Minimum WBA July 2026: $50 - $90. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2012-01-01",
+      "on": "2012-01-01",
+      "facts": {},
+      "expect": 43000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 43000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MD row: \"$50 - $90 $430 Less than or equal to $50\" | July 2025 table: \"$50 - $90 $430 Less than or equal to $50\"",
-          "quote_sha256": "5506b6292ad1dbca31a53e358c9ca2fec36feb061c1fae3f3bb8876ce84d06e3"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $50 - $90. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 43000
     }
   ],
   "origin": [

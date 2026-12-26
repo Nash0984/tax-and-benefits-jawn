@@ -1,0 +1,400 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.il",
+  "title": "Individual income tax figures by tax year, Illinois",
+  "description": "Holds, by tax year, what Illinois's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Illinois, tax year 2025: a flat 4.95 percent; no standard deduction; a personal exemption of $2,850 for a single filer; $2,850 for each dependent. Tax year 2026: a flat 4.95 percent; no standard deduction; a personal exemption of $2,925 for a single filer; $2,925 for each dependent. Tax year 2027: a flat 4.95 percent; no standard deduction; a personal exemption of $3,025 for a single filer; $3,025 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Illinois Department of Revenue",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 285000,
+          "married_filing_jointly": 570000,
+          "married_filing_separately": 285000,
+          "head_of_household": 285000
+        },
+        "dependent_exemption_cents": 285000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/201 and 5/204; 2025 IL-1040 instructions",
+          "role": "sets",
+          "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-instr.pdf",
+          "locator": "What's New",
+          "quote": "The personal exemption amount for tax year 2025 is $2,850 .",
+          "quote_sha256": "3b64a087c38ed55b91282ff1da09d457ddab09cf118edbd264c4ccba7ad99eb0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Illinois has no standard deduction."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 292500,
+          "married_filing_jointly": 585000,
+          "married_filing_separately": 292500,
+          "head_of_household": 292500
+        },
+        "dependent_exemption_cents": 292500,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/201 and 5/204; Booklet IL-700-T, 2026",
+          "role": "sets",
+          "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/withholding/documents/currentyear/il-700-t.pdf",
+          "locator": "How to use the tax tables",
+          "quote": "The income tax rate is 4.95 percent and the exemption allowance is $2,925.",
+          "quote_sha256": "35761dd95428493fa0fc73009b4764399011bee9401181288389ab2e2a0dca1a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Illinois has no standard deduction."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 302500,
+          "married_filing_jointly": 605000,
+          "married_filing_separately": 302500,
+          "head_of_household": 302500
+        },
+        "dependent_exemption_cents": 302500,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/201 and 5/204; Comptroller Payroll Bulletin 6-26",
+          "role": "sets",
+          "url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/PayrollBulletins/Payroll%20Bulletin%206-26%20-%20Illinois%20State%20Income%20Tax%20Exemptions%20-%202027.pdf",
+          "locator": "First paragraph",
+          "quote": "The State of Illinois individual income tax rate remains at 4.95%, but the state income tax exemption has increased from $2,925 to $3,025 for the 2027 tax year.",
+          "quote_sha256": "99f5c99d4c8a8ce91fd70dac6219f9036ae4f85e0d4f2f631c6d0b88dfcad746",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Illinois has no standard deduction."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 285000,
+          "married_filing_jointly": 570000,
+          "married_filing_separately": 285000,
+          "head_of_household": 285000
+        },
+        "dependent_exemption_cents": 285000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      }
+    },
+    {
+      "name": "Illinois individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 292500,
+          "married_filing_jointly": 585000,
+          "married_filing_separately": 292500,
+          "head_of_household": 292500
+        },
+        "dependent_exemption_cents": 292500,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      }
+    },
+    {
+      "name": "Illinois individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.95
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 302500,
+          "married_filing_jointly": 605000,
+          "married_filing_separately": 302500,
+          "head_of_household": 302500
+        },
+        "dependent_exemption_cents": 302500,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "No exemption when federal adjusted gross income is over $250,000, or $500,000 on a joint return."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "illinoiscomptroller.gov",
+      "path": "35 ILCS 5/201 and 5/204; Comptroller Payroll Bulletin 6-26",
+      "locator": "First paragraph"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ks",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Kansas",
+  "statement": "The income a family may have to start and to keep child care assistance in Kansas, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,719 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Kansas Department for Children and Families",
+  "jurisdiction": "KS",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 543900,
+          "3": 671900,
+          "4": 799800
+        },
+        "income_limit_step_per_person_monthly_cents": 127900,
+        "continuing_income_limit_monthly_cents_family_of_3": 671900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 21100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 31400,
+          "toddler_cents": 26400,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Kansas Department for Children and Families, KEESM Appendix F-1, Monthly Family Income and Family Share Deduction Schedule, effective May 1, 2026",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/EES/KEESM/Appendix/F-1MonthlyFamilyIncomeandFamilyShareDeductionSchedule.pdf",
+          "locator": "Family of 3 and family of 4 columns",
+          "quote": "Schedule for Child Care Services Effective May 1, 2026 ... _Up to 100% FPL_ $0-$1,803 $0 $0-$2,277 $0 $0-2,750 $0 ... _Up to 85% SMI_ $3,336.01-$5,439 $167 $4,212.01-6,719 $211 $5,088.01-$7,998 $254",
+          "quote_sha256": "b193601376cd36c3476576a2d2a3007915f9a0acf7650f214460eae3df788bb6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas CCDF Plan, FFY 2025 to 2027, Amendment 2 (approved 2025-08-18)",
+          "role": "sets",
+          "url": "https://www.dcf.ks.gov/services/ees/Documents/Child_Care/FFY2025-2027CCDFPlanAmendment2.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 314.00 Per Week ... Center Care for Toddlers (18 months) 264.00 Per Week",
+          "quote_sha256": "91d695fb8a70880019932903310c1b582d934e799d104ee5b5866f287e53edc6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kansas child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 543900,
+          "3": 671900,
+          "4": 799800
+        },
+        "income_limit_step_per_person_monthly_cents": 127900,
+        "continuing_income_limit_monthly_cents_family_of_3": 671900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 21100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 31400,
+          "toddler_cents": 26400,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KS/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ks.json"
+    }
+  ]
+}

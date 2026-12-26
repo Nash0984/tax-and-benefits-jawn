@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.wy",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Wyoming",
+  "statement": "The income a family may have to start and to keep child care assistance in Wyoming, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,984 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Wyoming Department of Family Services",
+  "jurisdiction": "WY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 315600,
+          "3": 398400,
+          "4": 481300
+        },
+        "income_limit_step_per_person_monthly_cents": 82900,
+        "continuing_income_limit_monthly_cents_family_of_3": 512300,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 640,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 18200,
+          "toddler_cents": 17200,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wyoming Department of Family Services, Child Care Subsidy Financial Criteria Chart, effective April 1, 2026",
+          "role": "sets",
+          "url": "https://drive.google.com/file/d/1-zjev4TxHdyq7vC8tlh9SCNSNZzZz4Kq/view?usp=sharing",
+          "locator": "Steps 1, 4 and 6",
+          "quote": "Step 1 100% FPL 0 - 1330 0 – 1803 0 – 2277 0 – 2750 ... Step 4 175% FPL 1996 – 2328 2706 – 3156 3416 – 3984 4126 – 4813 ... Step 6 225% FPL 2661 – 2993 3608 – 4058 4554 – 5123 5501 – 6188 ... (Initial application must be at a Step 4 or below)",
+          "quote_sha256": "a3512d44d93c6677c5ce31524b3f372a4a5c4bd284445685fa7bd130be44ec6d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Wyoming $182 100% $158 100% ... Wyoming $172",
+          "quote_sha256": "2309a546490d792b95fe35b50047ba546625ec423d4040fba2b220a454a864d7",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The continuing limit is Transitional Step 6. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wyoming child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 315600,
+          "3": 398400,
+          "4": 481300
+        },
+        "income_limit_step_per_person_monthly_cents": 82900,
+        "continuing_income_limit_monthly_cents_family_of_3": 512300,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 640,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 18200,
+          "toddler_cents": 17200,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WY/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-wy.json"
+    }
+  ]
+}

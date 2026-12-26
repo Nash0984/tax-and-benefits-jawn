@@ -1,0 +1,202 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.az",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Arizona",
+  "statement": "The income a family may have to start and to keep child care assistance in Arizona, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,665 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Arizona Department of Economic Security",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 290900,
+          "3": 366500,
+          "4": 442200
+        },
+        "income_limit_step_per_person_monthly_cents": 75700,
+        "continuing_income_limit_monthly_cents_family_of_3": 642600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 3450,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 1.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6415,
+          "toddler_cents": 4870,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Arizona Department of Economic Security, Child Care Assistance Gross Monthly Income Eligibility Chart and Fee Schedule FFY 2026 (CCA-0229A)",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf",
+          "locator": "Chart, family sizes 3 and 4",
+          "quote": "Effective October 1, 2025 ... 3 0-1,888 1,889-2,221 2,222-2,999 3,000-3,221 3,222-3,443 3,444-3,665 6,426 ... 4 0-2,278 2,279-2,680 2,681-3,618 3,619-3,886 3,887-4,154 4,155-4,422 7,649",
+          "quote_sha256": "4088e8854c97a01ae53926686bfc0806fd66772b2d599f051dcbb71ffe3732c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arizona CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2025-03-26)",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/media/AZ-CCDF-State-Plan-FFY-2025-2027-Amendment-1.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 1762.00 11.50 0.70 3419.00 34.50 1.00 ... Center Care for Infants (6 months) 64.15 Per Day ... Center Care for Toddlers (18 months) 48.70 Per Day",
+          "quote_sha256": "1d647f28e812f4021ba78a01fdd7d3d151d64198b43826186182c7ae5ea67646",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The copayment and the payment rates are from the CCDF plan and can be older than the income chart."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 297700,
+          "3": 375800,
+          "4": 453800
+        },
+        "income_limit_step_per_person_monthly_cents": 78000,
+        "continuing_income_limit_monthly_cents_family_of_3": 672100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 150,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6415,
+          "toddler_cents": 4870,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Arizona Department of Economic Security, CCA-0229A, Understanding Your Daily Co-Pay for Child Care (August 2026)",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/document-center/CCA-0229AFY27.pdf",
+          "locator": "Steps 1 and 2",
+          "quote": "The income amounts shown on this table are effective October 1, 2026. ... 3 $0 – $1,936 $1,937 – $2,277 $2,278 – $3,074 $3,075 – $3,302 $3,303 – $3,530 $3,531 – $3,758 $3,759 – $6,721 ... 3, 4, 5, 6 $1.50",
+          "quote_sha256": "29d3144e0b3ebf8289f6f94e068c11cfc21f91bfd2265fff0ec33496f7bb80ca",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arizona CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2025-03-26)",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/media/AZ-CCDF-State-Plan-FFY-2025-2027-Amendment-1.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 1762.00 11.50 0.70 3419.00 34.50 1.00 ... Center Care for Infants (6 months) 64.15 Per Day ... Center Care for Toddlers (18 months) 48.70 Per Day",
+          "quote_sha256": "1d647f28e812f4021ba78a01fdd7d3d151d64198b43826186182c7ae5ea67646",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The chart for October 1, 2026 was found and added."
+      },
+      "notes": "Families enter at Fee Level 6 or less (165 percent of the poverty guideline) and continue up to 85 percent of the state median income, where the copayment is $2.50 a day for each child. The lowest level pays $0.50 a day for each child. A weekly amount is turned into a monthly one at 52 weeks over 12 months, and a daily one at 5 days a week, only to work out the share of income. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arizona child care income and copayment standards on September 30, 2026",
+      "on": "2026-09-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 290900,
+          "3": 366500,
+          "4": 442200
+        },
+        "income_limit_step_per_person_monthly_cents": 75700,
+        "continuing_income_limit_monthly_cents_family_of_3": 642600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 3450,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 1.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6415,
+          "toddler_cents": 4870,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    },
+    {
+      "name": "Arizona child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 297700,
+          "3": 375800,
+          "4": 453800
+        },
+        "income_limit_step_per_person_monthly_cents": 78000,
+        "continuing_income_limit_monthly_cents_family_of_3": 672100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 150,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6415,
+          "toddler_cents": 4870,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AZ/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-az.json"
+    }
+  ]
+}

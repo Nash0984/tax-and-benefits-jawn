@@ -1,0 +1,490 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.co",
+  "title": "Individual income tax figures by tax year, Colorado",
+  "description": "Holds, by tax year, what Colorado's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Colorado, tax years 2025 to 2026: a flat 4.4 percent; the federal standard deduction. Tax years from 2027: rates of 3.7 to 8.4 percent; the federal standard deduction.",
+  "program": "policy-parameters",
+  "agency": "Colorado Department of Revenue",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "From 2026, a filer with federal adjusted gross income of $300,000 or more must add back part of the standard or itemized deduction."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-104(1.7); 2025 Colorado Individual Income Tax Filing Guide",
+          "role": "sets",
+          "url": "https://tax.colorado.gov/sites/default/files/documents/Book104_2025.pdf",
+          "locator": "Line 13",
+          "quote": "The income tax rate is currently 4.4%.",
+          "quote_sha256": "e22d8f39ff6298810686ebcaab8ca5758d8758ac1d51c22e3e6f99cac866b6f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "C.R.S. 39-22-104(1.7)(c)",
+          "role": "sets",
+          "url": "https://colorado.public.law/statutes/crs_39-22-104",
+          "locator": "Subsection (1.7)(c)",
+          "quote": "with respect to taxable years commencing on or after January 1, 2022, a tax of four and forty one-hundredths percent is imposed on the federal taxable income",
+          "quote_sha256": "3bf72e65ff8bdd94b91cbba0cd732d3383ce13e4c75dcc1949bc353dad207cf1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "State Auditor, Schedule of TABOR Revenue, Fiscal Year 2026",
+          "role": "explains",
+          "url": "https://content.leg.colorado.gov/sites/default/files/documents/audits/2657P_schedule_of_tabor_revenue_fy26.pdf",
+          "locator": "Page on the September 8, 2026 certification",
+          "quote": "Fiscal Year 2026 revenues did not exceed the TABOR spending limit.",
+          "quote_sha256": "8dab5d037177bdab94a03ae3da992420056589a7673dbbc58328706db9e98b5a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Colorado starts from federal taxable income, so the federal standard deduction is already taken. There is no separate deduction or exemption."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A filer with federal adjusted gross income of $300,000 or more must add back part of the standard or itemized deduction."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Amendment 87 (2026), graduated income tax",
+          "role": "sets",
+          "url": "https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf",
+          "locator": "Table 1, page 35",
+          "quote": "$25,001 to $100,000 4.4% 4.2% -0.2",
+          "quote_sha256": "d06d43cb74a1deac09b924ce606474e1d366c49b1bd66970b4761b24f41edfa7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Colorado Withholding Worksheet for Employers, DR 1098",
+          "role": "implements",
+          "url": "https://tax.colorado.gov/sites/default/files/2026-11/DR_1098_2027.pdf",
+          "locator": "Withholding table",
+          "quote": "3 $100,001 $500,000 $4,075 0.044",
+          "quote_sha256": "5b3217474b375d9a78ea4c4a53b8b37d448814d7b34fb7536e16547d6b66043f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Secretary of State, 2026 General Election abstract of votes",
+          "role": "explains",
+          "url": "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+          "locator": "Amendment 87",
+          "quote": "Amendment 87 (PASSED)",
+          "quote_sha256": "ac946fa021ddbc2ade671bc32c243ae0128e664f7aea00a333ec0ec5038ba4d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Records where the court case stands."
+      },
+      "notes": "Voters passed Amendment 87 on November 3, 2026. The brackets are the same for every filing status and are not indexed. Two legislators sued on November 19, 2026 in Denver District Court to void the amendment. News reports to December 18, 2026 show no hearing set and no order, so the amendment is in force. Read the case again before relying on the 2027 rates. Colorado starts from federal taxable income, so the federal standard deduction is already taken."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "From 2026, a filer with federal adjusted gross income of $300,000 or more must add back part of the standard or itemized deduction."
+        ]
+      }
+    },
+    {
+      "name": "Colorado individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2500000,
+              "rate": 3.7
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.2
+            },
+            {
+              "upTo": 50000000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 75000000,
+              "rate": 7.4
+            },
+            {
+              "upTo": 100000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": null,
+              "rate": 8.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A filer with federal adjusted gross income of $300,000 or more must add back part of the standard or itemized deduction."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "content.leg.colorado.gov",
+      "path": "Amendment 87 (2026), graduated income tax",
+      "locator": "Table 1, page 35"
+    }
+  ]
+}

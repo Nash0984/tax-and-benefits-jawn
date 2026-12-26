@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.wa",
+  "title": "Unemployment insurance benefit formula and wage tests, Washington",
+  "statement": "Washington pays 3.85 percent of the average of the two highest quarters each week, at least $383 for claims from July 5, 2026. A person needs 680 hours of work, and there is no wage test. Three quarters of weekly earnings above $5 are counted.",
+  "program": "unemployment-insurance",
+  "agency": "Washington State Employment Security Department",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-05",
+        "to": "2027-07-03"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 38300,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 25,
+        "partial_earnings_disregard_of": "earnings",
+        "partial_earnings_disregard_minimum_cents": 500,
+        "employer_contribution_percent_minimum": 0,
+        "employer_contribution_percent_maximum": 5.4,
+        "employer_contribution_percent_new_employer": null,
+        "percent_of_average_of_two_highest_quarters": 3.85,
+        "hours_minimum": 680
+      },
+      "legal_basis": [
+        {
+          "citation": "Washington Employment Security Department, New average annual wage estimates (June 10, 2026)",
+          "role": "sets",
+          "url": "https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits",
+          "quote": "The minimum weekly unemployment benefit, calculated at 20% of the average weekly wage, will increase by $17 to $383, for new claims opened on or after July 5, 2026. The maximum weekly benefit, which is the greater of $496 or 63% of the average weekly wage, will increase by $56 to $1,208. No one can receive a weekly benefit amount that exceeds their average weekly wage.",
+          "quote_sha256": "a4b5530fdf06dbffd90838aaeb0f5c7372e6e5ca13857e4f4f1245b8c01821a9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "WA | 680 hours; wages in BP or alternate BP | Lesser of 3.85% of avg of high 2 qtrs in BP or Individual Weekly Wage | $383 | $1,208 | 1/4 of wages over $5 | Lesser of 1/3 BPW or 26 x WBA | 1-26 | Any size | $78,200 | 0.00% 5.40% IndAvg%",
+          "quote_sha256": "4105f02dbd5be4137d4011729b27b2898686e9631be15bce458935b576ad4b48",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Washington",
+      "notes": "3.85 percent is about 1/26. The first $5 and then one quarter of the rest are ignored. The amounts change on the first Sunday of July or close to it. A new employer pays its industry's average rate. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 38300,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 25,
+        "partial_earnings_disregard_of": "earnings",
+        "partial_earnings_disregard_minimum_cents": 500,
+        "employer_contribution_percent_minimum": 0,
+        "employer_contribution_percent_maximum": 5.4,
+        "employer_contribution_percent_new_employer": null,
+        "percent_of_average_of_two_highest_quarters": 3.85,
+        "hours_minimum": 680
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WA/unemployment-insurance/unemployment-insurance-benefit-formula-wa.json"
+    }
+  ]
+}

@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2010-01-01"
       },
       "status": "active",
       "value": 850000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Md. Code, Labor and Employment 8-607(b)(1)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MD row: \"Uniform duration 26 Any size $8,500\" | July 2025 table: \"Uniform duration 26 Any size $8,500\"",
-          "quote_sha256": "24ffed8cd7fb169da9a6f7f5b003b07ec389966cdfc12bfcb30f9dae40fe0f1d"
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=8-607&enactments=false",
+          "quote": "Subject to paragraph (2) of this subsection, the taxable wage base is the first $8,500 in wages that:",
+          "quote_sha256": "f423adb6356815c2d7bc4f367805f6ff6f20f2b59f026338e3d26c6b2006a1d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "Maryland row, Wages Subject to Tax",
+          "quote": "$100 Uniform duration 26 Any size $8,500 0.60% 9.00% 2.20%",
+          "quote_sha256": "084fec730e9cd0c39068b498d5d40fa98d0f6d573e23087f097847f326a6918b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.30% 7.50%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. The statute fixes the amount, so it also covers 2027. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.30% 7.50%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2010-01-01",
+      "on": "2010-01-01",
+      "facts": {},
+      "expect": 850000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 850000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MD row: \"Uniform duration 26 Any size $8,500\" | July 2025 table: \"Uniform duration 26 Any size $8,500\"",
-          "quote_sha256": "24ffed8cd7fb169da9a6f7f5b003b07ec389966cdfc12bfcb30f9dae40fe0f1d"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.30% 7.50%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 850000
     }
   ],
   "origin": [

@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ut",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Utah",
+  "statement": "The income a family may have to start and to keep child care assistance in Utah, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,284 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Utah Department of Workforce Services",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 346800,
+          "3": 428400,
+          "4": 510000
+        },
+        "income_limit_step_per_person_monthly_cents": 81600,
+        "continuing_income_limit_monthly_cents_family_of_3": 557000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 15700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 123000,
+          "toddler_cents": 123000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Department of Workforce Services, Table 4, Child Care Income Eligibility and Co-Payment, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/occ/provider/table1026.pdf",
+          "locator": "Household sizes 3 and 4, groups 1, 6 and 10",
+          "quote": "Entry Limit: Income Group 6 is the entry threshold used for initial eligibility ... Group 1 0-2,277 0 0 0 ... Group 6 3,913.01-4,284 157 166 0 ... Group 10 5,355.01-5,570 268 281 0 ... Group 6 4,676.01-5,100 187 199 210 ... Group 6 3,151.01-3,468 126 0 0",
+          "quote_sha256": "b6bf3c15e3503bb919cea084d8453c1099ceda704a3c876ffc6602695d3f11e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/occ/ccdfplan.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 1230.0 0 Per Month ... Center Care for Toddlers (18 months) 1230.0 0 Per Month",
+          "quote_sha256": "1b89c0ad7b03ed27e182ce74428b40c7a55546171b1eb30130c59165d5ae6897",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The continuing limit is Income Group 10, used at the yearly review. The copayment is for one child in care. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 346800,
+          "3": 428400,
+          "4": 510000
+        },
+        "income_limit_step_per_person_monthly_cents": 81600,
+        "continuing_income_limit_monthly_cents_family_of_3": 557000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 15700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 123000,
+          "toddler_cents": 123000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ut.json"
+    }
+  ]
+}

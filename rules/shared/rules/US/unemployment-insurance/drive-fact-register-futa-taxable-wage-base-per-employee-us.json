@@ -16,35 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
-      },
-      "status": "active",
-      "value": 700000,
-      "legal_basis": [
-        {
-          "citation": "26 U.S.C. 3306(b)(1)",
-          "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleC-chap23-sec3306.htm",
-          "quote": "(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year.",
-          "quote_sha256": "83037beae2e991f7080e4ab8e12d7d1aec2148db7f84e8c279b143143f80a32c"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
-      },
-      "title": "FUTA taxable wage base per employee",
-      "notes": "Unchanged; not indexed. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3306 LII text."
-    },
-    {
-      "effective": {
-        "from": "2027-01-01"
+        "from": "1983-01-01"
       },
       "status": "active",
       "value": 700000,
@@ -57,6 +29,29 @@
           "quote": "equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
           "quote_sha256": "706b8ba453b0f50aa27a41031ef77720e31300597e292a2ed0f49bded9a70726",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 3306(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleC-chap23-sec3306.htm",
+          "quote": "(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year.",
+          "quote_sha256": "83037beae2e991f7080e4ab8e12d7d1aec2148db7f84e8c279b143143f80a32c"
+        },
+        {
+          "citation": "26 U.S.C. 3306 notes, 1982 amendment, Pub. L. 97-248, section 271(a)",
+          "role": "changes",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3306",
+          "quote": "substituted “$7,000” for “$6,000” wherever appearing.",
+          "quote_sha256": "c93ea05e54c4d534d543bfba2cbc4d70c2ae952ca1bef4704a25513a9b547ef4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 3306 notes, effective dates of 1982 amendments",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3306",
+          "quote": "applicable to remuneration paid after Dec. 31, 1982",
+          "quote_sha256": "60f51b509ceb1a82eb369a74b1bb11f0e595f47ea58c52e25c3e170b8b42ce51",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -66,13 +61,19 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+        "reason": "Two versions with the same amount and a borrowed January 1, 2026 start became one that starts when the amount did."
       },
       "title": "FUTA taxable wage base per employee",
-      "notes": "The $7,000 is for each calendar year. No end date because the law has none."
+      "notes": "The base has been $7,000 for wages paid after December 31, 1982. No end date because the law has none."
     }
   ],
   "tests": [
+    {
+      "name": "From 1983-01-01",
+      "on": "1983-01-01",
+      "facts": {},
+      "expect": 700000
+    },
     {
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",

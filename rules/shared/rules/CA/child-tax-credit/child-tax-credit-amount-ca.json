@@ -1,0 +1,617 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ca",
+  "title": "California Young Child Tax Credit, tax years 2025 and 2026",
+  "description": "The California credit for a filer who gets the California Earned Income Tax Credit and has a child under 6.",
+  "statement": "The credit is one amount for the return, however many young children there are: $1,189 in tax year 2025 and $1,229 in tax year 2026. The filer needs at least one qualifying child under 6 on the last day of the year. It goes down $21.71 (2025) or $21.58 (2026) for each $100 of California earned income over $27,425 (2025) or $28,357 (2026), and is gone once earned income or federal adjusted gross income passes the limit for the year. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "California Franchise Tax Board",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "qualifying_children_under_6"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    {
+                      "ref": "workbook.yaml.tax-yctc-agi-ceiling-cents.ca"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "adjusted_gross_income"
+                    },
+                    {
+                      "ref": "workbook.yaml.tax-yctc-agi-ceiling-cents.ca"
+                    }
+                  ]
+                }
+              ]
+            },
+            0,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        118900,
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "earned_income"
+                                        },
+                                        2742500
+                                      ]
+                                    }
+                                  ]
+                                },
+                                2171
+                              ]
+                            },
+                            10000
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                0,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            118900,
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "op": "max",
+                                      "args": [
+                                        0,
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "fact": "earned_income"
+                                            },
+                                            2742500
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    2171
+                                  ]
+                                },
+                                10000
+                              ]
+                            }
+                          ]
+                        },
+                        100
+                      ]
+                    },
+                    100,
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    118900,
+                                    {
+                                      "op": "div",
+                                      "args": [
+                                        {
+                                          "op": "mul",
+                                          "args": [
+                                            {
+                                              "op": "max",
+                                              "args": [
+                                                0,
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "earned_income"
+                                                    },
+                                                    2742500
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            2171
+                                          ]
+                                        },
+                                        10000
+                                      ]
+                                    }
+                                  ]
+                                },
+                                50
+                              ]
+                            },
+                            100
+                          ]
+                        },
+                        100
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2025 instructions for Form FTB 3514, Young Child Tax Credit",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "locator": "General Information, Young Child Tax Credit",
+          "quote": "For the current taxable year, the maximum amount of credit allowable for a qualified taxpayer is $1,189 and the credit amount phases out as earned income exceeds the threshold amount of $27,425, and completely phases out at $32,901.",
+          "quote_sha256": "3b14280770dd5ede187852830928d61ddda2fefbf59f035b7473d358dfdcb285",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 instructions for Form FTB 3514, lines 26 and 27",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "locator": "Step 8, Line 26 and Line 27",
+          "quote": "For every $100 over the threshold amount, your credit is reduced by $21.71.",
+          "quote_sha256": "c713674de617f3f1107a501127b35fbe8f302f57f02878386a99a82f1dd8b4fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form FTB 3514, lines 26 to 28",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514.pdf",
+          "locator": "Line 28",
+          "quote": "If your credit amount is between $0 and $1, enter $1. If your credit amount is over $1, round to the nearest whole dollar.",
+          "quote_sha256": "8e62a07e6a3908f4516ecacb6c0045244ad8efcfb502fbacf25407cf806b875a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. and Tax. Code 17052.1(c)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.1",
+          "locator": "17052.1(c)",
+          "quote": "\u201cQualifying child\u201d shall have the same meaning as under Section 17052, except that the child shall be younger than six years of age as of the last day of the taxable year.",
+          "quote_sha256": "5697a4c7c5292fc5f8f46b30f3c4c4029db4a24b2f811cba6534b6d2f27c519c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. and Tax. Code 17052.1(e)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.1",
+          "locator": "17052.1(e)",
+          "quote": "If the amount allowable as a credit under this section exceeds the tax liability computed under this part for the taxable year, the excess shall be credited against other amounts due, if any, and the balance, if any, shall be paid from the Tax Relief and Refund Account and refunded to the qualified taxpayer.",
+          "quote_sha256": "37d13911fb05c69627b79c24b4d6aee4ea0f1485df36ac2d8c6781d9ba890998",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The filer must also have been allowed the California Earned Income Tax Credit, or would have been but for earned income of zero or less, which has its own loss and wage limits. This rule does not test that. `earned_income` is California earned income."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "qualifying_children_under_6"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    {
+                      "ref": "workbook.yaml.tax-yctc-agi-ceiling-cents.ca"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "adjusted_gross_income"
+                    },
+                    {
+                      "ref": "workbook.yaml.tax-yctc-agi-ceiling-cents.ca"
+                    }
+                  ]
+                }
+              ]
+            },
+            0,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        122900,
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "earned_income"
+                                        },
+                                        2835700
+                                      ]
+                                    }
+                                  ]
+                                },
+                                2158
+                              ]
+                            },
+                            10000
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                0,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            122900,
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "op": "max",
+                                      "args": [
+                                        0,
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "fact": "earned_income"
+                                            },
+                                            2835700
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    2158
+                                  ]
+                                },
+                                10000
+                              ]
+                            }
+                          ]
+                        },
+                        100
+                      ]
+                    },
+                    100,
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    122900,
+                                    {
+                                      "op": "div",
+                                      "args": [
+                                        {
+                                          "op": "mul",
+                                          "args": [
+                                            {
+                                              "op": "max",
+                                              "args": [
+                                                0,
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "earned_income"
+                                                    },
+                                                    2835700
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            2158
+                                          ]
+                                        },
+                                        10000
+                                      ]
+                                    }
+                                  ]
+                                },
+                                50
+                              ]
+                            },
+                            100
+                          ]
+                        },
+                        100
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2026 instructions for Form FTB 3514, Young Child Tax Credit",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "General Information, Young Child Tax Credit",
+          "quote": "For the current taxable year, the maximum amount of credit allowable for a qualified taxpayer is $1,229 and the credit amount phases out as earned income exceeds the threshold amount of $28,357, and completely phases out at $34,051.",
+          "quote_sha256": "4291b765254f8b2062e67a7f9943bad608c19d35e4e56fdcc210129a0ab83ba5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 instructions for Form FTB 3514, lines 26 and 27",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-3514-booklet.html",
+          "locator": "Step 8, Line 26 and Line 27",
+          "quote": "For every $100 over the threshold amount, your credit is reduced by $21.58.",
+          "quote_sha256": "1eb56c0a577fcac9da2414e83c35dd14284cab98ecf898916db027b38977790f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form FTB 3514, lines 26 to 28",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514.pdf",
+          "locator": "Line 28",
+          "quote": "If your credit amount is between $0 and $1, enter $1. If your credit amount is over $1, round to the nearest whole dollar.",
+          "quote_sha256": "8e62a07e6a3908f4516ecacb6c0045244ad8efcfb502fbacf25407cf806b875a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. and Tax. Code 17052.1(c)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.1",
+          "locator": "17052.1(c)",
+          "quote": "\u201cQualifying child\u201d shall have the same meaning as under Section 17052, except that the child shall be younger than six years of age as of the last day of the taxable year.",
+          "quote_sha256": "5697a4c7c5292fc5f8f46b30f3c4c4029db4a24b2f811cba6534b6d2f27c519c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. and Tax. Code 17052.1(e)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.1",
+          "locator": "17052.1(e)",
+          "quote": "If the amount allowable as a credit under this section exceeds the tax liability computed under this part for the taxable year, the excess shall be credited against other amounts due, if any, and the balance, if any, shall be paid from the Tax Relief and Refund Account and refunded to the qualified taxpayer.",
+          "quote_sha256": "37d13911fb05c69627b79c24b4d6aee4ea0f1485df36ac2d8c6781d9ba890998",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Franchise Tax Board published the tax year 2026 amounts."
+      },
+      "notes": "The Franchise Tax Board had not posted the 2026 form itself on 2026-12-25, so the last rounding step follows the 2025 form. Amounts for tax year 2027 are not published yet."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One child under 6, $20,000 earned: the full $1,189",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2000000
+      },
+      "expect": 118900
+    },
+    {
+      "name": "Three children under 6 still get one credit of $1,189",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 3,
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2000000
+      },
+      "expect": 118900
+    },
+    {
+      "name": "$30,000 earned: $2,575 over, less $559.03, rounds to $630",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 3000000,
+        "adjusted_gross_income": 3000000
+      },
+      "expect": 63000
+    },
+    {
+      "name": "$33,000 earned: past the limit, no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 3300000,
+        "adjusted_gross_income": 3300000
+      },
+      "expect": 0
+    },
+    {
+      "name": "No child under 6: no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 0,
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2000000
+      },
+      "expect": 0
+    },
+    {
+      "name": "One child under 6, $20,000 earned in 2026: the full $1,229",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2000000
+      },
+      "expect": 122900
+    },
+    {
+      "name": "$31,000 earned in 2026: $2,643 over, less $570.35, rounds to $659",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 3100000,
+        "adjusted_gross_income": 3100000
+      },
+      "expect": 65900
+    },
+    {
+      "name": "$34,050 earned in 2026: under $1 left, so $1",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "earned_income": 3405000,
+        "adjusted_gross_income": 3405000
+      },
+      "expect": 100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's ca_yctc_max_credit_cents and state_ctc figures for CA. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

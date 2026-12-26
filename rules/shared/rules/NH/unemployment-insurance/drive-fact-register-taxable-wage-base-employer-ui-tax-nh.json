@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2012-01-01"
       },
       "status": "active",
       "value": 1400000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "RSA 282-A:69, I",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, NH row: \"Uniform duration 26 20 weeks or $1,500 in any qtr $14,000\" | July 2025 table: \"Uniform duration 26 20 weeks or $1,500 in any qtr $14,000\"",
-          "quote_sha256": "396b67b24139094a2762aaffc535808d47af0884a969ade2088ba1c9b897b064"
+          "url": "https://gc.nh.gov/rsa/html/XXIII/282-A/282-A-69.htm",
+          "quote": "not to exceed $14,000 which have been paid to an individual in any calendar year",
+          "quote_sha256": "e2b4a008fa23edfaed9336b05e8dcb3f14a232738e33f93b07c8808ca42af133",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2012",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2012.pdf",
+          "locator": "New Hampshire row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $14,000 0.01% 7.00% 3.70%",
+          "quote_sha256": "efc3b6efcf7d5c5fba8c747da47628508aa5f0e83c47ec7e93d709c1e82be212",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.10% 7.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The history of the section shows its last step took effect on January 1, 2012, and the Labor Department table for that month shows $14,000. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.10% 7.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2012-01-01",
+      "on": "2012-01-01",
+      "facts": {},
+      "expect": 1400000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 1400000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, NH row: \"Uniform duration 26 20 weeks or $1,500 in any qtr $14,000\" | July 2025 table: \"Uniform duration 26 20 weeks or $1,500 in any qtr $14,000\"",
-          "quote_sha256": "396b67b24139094a2762aaffc535808d47af0884a969ade2088ba1c9b897b064"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.10% 7.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 1400000
     }
   ],
   "origin": [

@@ -1,0 +1,787 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.or",
+  "title": "Individual income tax figures by tax year, Oregon",
+  "description": "Holds, by tax year, what Oregon's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Oregon, tax year 2025: rates of 4.75 to 9.9 percent; a standard deduction of $2,835 single, $5,670 joint, $4,560 head of household; a personal credit of $256 for a single filer; a credit of $256 for each dependent. Tax year 2026: rates of 4.75 to 9.9 percent; a standard deduction of $2,910 single, $5,820 joint, $4,685 head of household; a personal credit of $263 for a single filer; a credit of $263 for each dependent. Tax year 2027, from the withholding formula: rates of 4.75 to 9.9 percent; a standard deduction of $3,000 single, $6,000 joint; a personal credit of $272 for a single filer; a credit of $272 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Oregon Department of Revenue",
+  "jurisdiction": "OR",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 440000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1110000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 880000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2220000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 440000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1110000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 880000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2220000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 283500,
+          "married_filing_jointly": 567000,
+          "married_filing_separately": 283500,
+          "head_of_household": 456000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 25600,
+          "married_filing_jointly": 51200,
+          "married_filing_separately": 25600,
+          "head_of_household": 25600
+        },
+        "dependent_exemption_credit_cents": 25600,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 120000,
+            "married_filing_jointly": 100000,
+            "married_filing_separately": 100000,
+            "head_of_household": 120000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORS 316.037; 2025 tax rate charts",
+          "role": "sets",
+          "url": "https://www.oregon.gov/dor/programs/individuals/Documents/Part-year%20and%20nonresident%20tax%20rate%20charts.pdf",
+          "locator": "Charts S and J",
+          "quote": "If your taxable income is over $8,800 but not over $22,200......................... your tax is $418 plus 6.75% of excess over $8,800",
+          "quote_sha256": "cb6d4efab53510c338349c063c3b911c7e5a921010ee9f996af725cabea4ee1f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ORS 316.085 and 316.695; 2025 Form OR-40",
+          "role": "implements",
+          "url": "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40_101-040_2025.pdf",
+          "locator": "Lines 17 and 25",
+          "quote": "If the amount on line 7 is $100,000 or less, multiply your total exemptions on line 6e by $256.",
+          "quote_sha256": "3fb814c7d4a3f985a9bd82211903ec7a1180c9c24f815449235bed0470ba5753",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ORS 316.695; 2025 Form OR-40 instructions",
+          "role": "implements",
+          "url": "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf",
+          "locator": "Line 17, age 65 or older, or blind",
+          "quote": "$1,200 if single or head of household filing status; or",
+          "quote_sha256": "55a8f7d05aa9c899a03c093ab80264ece31df2df60612da21ab945d238ce56c4",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 455000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1140000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 910000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2280000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 455000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1140000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 910000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2280000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 291000,
+          "married_filing_jointly": 582000,
+          "married_filing_separately": 291000,
+          "head_of_household": 468500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 26300,
+          "married_filing_jointly": 52600,
+          "married_filing_separately": 26300,
+          "head_of_household": 26300
+        },
+        "dependent_exemption_credit_cents": 26300,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 120000,
+            "married_filing_jointly": 100000,
+            "married_filing_separately": 100000,
+            "head_of_household": 120000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORS 316.037, 316.085 and 316.695; Legislative Revenue Office, 2026 Oregon Public Finance: Basic Facts",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf",
+          "locator": "Personal income tax",
+          "quote": "This credit is indexed for inflation and is $263 in 2026.",
+          "quote_sha256": "a7d75194b09240776b74c15cec41bb2ce889faabc6af2be39094addf7ac8f86c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ORS 316.695; 2026 Oregon Public Finance: Basic Facts",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf",
+          "locator": "Standard deduction",
+          "quote": "The Oregon standard deductions for tax year 2026 are $5,820 on joint returns, $2,910 on single and married-filing-separate returns and $4,685 for head-of-household returns.",
+          "quote_sha256": "6cb75aa6c9a98678839c244bb51e411c3a8dde861784ba0f84ef2e3c82eb6a6d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ORS 316.695; 2026 Oregon Public Finance: Basic Facts",
+          "role": "implements",
+          "url": "https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf",
+          "locator": "Personal income tax",
+          "quote": "receive an extra $1,200 standard deduction on a single or head of household return and an extra $1,000 per eligible person on a joint return.",
+          "quote_sha256": "fbb4d27240bb0d54c54f6d77519aaa8cc9e0f83bb22f38c8b8e83d33b7d45ccb",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "The estimated tax booklet for 2026 prints a rounded $260 credit. These are the later figures, which the department's 2026 withholding formulas and its draft 2026 return booklet also use. The final 2026 booklet was not out when this was read."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 470000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1175000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 940000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2350000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 470000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1175000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 940000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2350000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 300000,
+          "married_filing_jointly": 600000,
+          "married_filing_separately": 300000,
+          "head_of_household": null
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 27200,
+          "married_filing_jointly": 54400,
+          "married_filing_separately": 27200,
+          "head_of_household": 27200
+        },
+        "dependent_exemption_credit_cents": 27200,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others.",
+          "The 2027 standard deduction for heads of household is left empty. The withholding formula uses the single amount for them, which is not the return amount, and no return amount had been published when this was read."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "ORS 316.037, 316.085 and 316.695; Oregon Withholding Tax Formulas, effective January 1, 2027",
+          "role": "implements",
+          "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2027.pdf",
+          "locator": "Single with fewer than 3 allowances",
+          "quote": "11,750 – 50,000 WH = 971 + [(BASE – 11,750) × 0.0875] – (272 × allowances)",
+          "quote_sha256": "90e927ee6acce0684de224ec7d3325739651b2e25899468ca56bae954a1ee4f7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon Withholding Tax Formulas, effective January 1, 2027",
+          "role": "implements",
+          "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2027.pdf",
+          "locator": "Single with 3 or more allowances, or married",
+          "quote": "9,400 – 23,500 WH = 719 + [(BASE – 9,400) × 0.0675] – (272 × allowances)",
+          "quote_sha256": "60a00835f350e561f4b94730685992e9ed3c4b88f76c0c55635384027976c863",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon Withholding Tax Formulas, effective January 1, 2027",
+          "role": "implements",
+          "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2027.pdf",
+          "locator": "Question 2",
+          "quote": "For employees claiming single or head of household status, use $3,000 divided by the number of pay periods. For employees claiming married status, use $6,000 divided by the number of pay periods.",
+          "quote_sha256": "d504faa906e40c06093452a5e36fb7e60a76cf5f6932b3e6c0a3158e22500968",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Adds 2027, which the second reading found in the department's withholding formulas."
+      },
+      "notes": "These come from the department's 2027 withholding formula, not a return form. Heads of household use the joint brackets, as they do on the 2025 and 2026 returns. Check all of it against the 2027 return booklet when it is out. The extra deduction for age 65 or blindness is not in the formula and is left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oregon individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 440000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1110000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 880000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2220000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 440000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1110000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 880000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2220000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 283500,
+          "married_filing_jointly": 567000,
+          "married_filing_separately": 283500,
+          "head_of_household": 456000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 25600,
+          "married_filing_jointly": 51200,
+          "married_filing_separately": 25600,
+          "head_of_household": 25600
+        },
+        "dependent_exemption_credit_cents": 25600,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 120000,
+            "married_filing_jointly": 100000,
+            "married_filing_separately": 100000,
+            "head_of_household": 120000
+          }
+        }
+      }
+    },
+    {
+      "name": "Oregon individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 455000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1140000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 910000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2280000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 455000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1140000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 910000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2280000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 291000,
+          "married_filing_jointly": 582000,
+          "married_filing_separately": 291000,
+          "head_of_household": 468500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 26300,
+          "married_filing_jointly": 52600,
+          "married_filing_separately": 26300,
+          "head_of_household": 26300
+        },
+        "dependent_exemption_credit_cents": 26300,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 120000,
+            "married_filing_jointly": 100000,
+            "married_filing_separately": 100000,
+            "head_of_household": 120000
+          }
+        }
+      }
+    },
+    {
+      "name": "Oregon individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 470000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1175000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 940000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2350000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 470000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 1175000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 12500000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 940000,
+              "rate": 4.75
+            },
+            {
+              "upTo": 2350000,
+              "rate": 6.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 8.75
+            },
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 300000,
+          "married_filing_jointly": 600000,
+          "married_filing_separately": 300000,
+          "head_of_household": null
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 27200,
+          "married_filing_jointly": 54400,
+          "married_filing_separately": 27200,
+          "head_of_household": 27200
+        },
+        "dependent_exemption_credit_cents": 27200,
+        "limits": [
+          "No exemption credit when federal adjusted gross income is over $100,000 for single and married filing separately, or $200,000 for others.",
+          "The 2027 standard deduction for heads of household is left empty. The withholding formula uses the single amount for them, which is not the return amount, and no return amount had been published when this was read."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.oregonlegislature.gov",
+      "path": "ORS 316.037, 316.085 and 316.695; Legislative Revenue Office, 2026 Oregon Public Finance: Basic Facts",
+      "locator": "Personal income tax"
+    }
+  ]
+}

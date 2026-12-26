@@ -15,59 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2010-01-01"
       },
       "status": "active",
       "value": 800000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Code of Alabama 25-4-16(b)(1)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AL ... $8,000 ... [July 2025 edition: AL ... $8,000]",
-          "quote_sha256": "0b5d3fa3864ac17241ab8973a365b6256ef2d7ae724c37c0c9a87815443b796a"
+          "url": "https://law.justia.com/codes/alabama/title-25/chapter-4/article-1/section-25-4-16/",
+          "quote": "That part of remuneration, which after remuneration equal to $8,000.00 (or such greater amount as may be or become subject to a tax under a federal law",
+          "quote_sha256": "a7ecd1cee4db4835b9138e4b588d93a61c22f991f9ca8c2e4a747f9c342f44e2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama Department of Workforce, unemployment FAQ",
+          "role": "explains",
+          "url": "https://adol.alabama.gov/faq/",
+          "quote": "The employer is taxed on the first $8,000 paid by the employer to the worker during the calendar year.",
+          "quote_sha256": "f57e5d5f8878cdecf8fe78a51a2f162249a7fc1aef6630fa6d969c3c5310902d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "Alabama row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $8,000 0.44% 6.04% 2.70%",
+          "quote_sha256": "ba7d79dcb1fe9913c0f1f5b7f17e2b1f29d3037d38dbbda5ef4fb2d1123237fc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.20% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. The statute fixes the amount, so it also covers 2027. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.20% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2010-01-01",
+      "on": "2010-01-01",
+      "facts": {},
+      "expect": 800000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 800000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AL ... $8,000 ... [July 2025 edition: AL ... $8,000]",
-          "quote_sha256": "0b5d3fa3864ac17241ab8973a365b6256ef2d7ae724c37c0c9a87815443b796a"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.20% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 800000
     }
   ],
   "origin": [

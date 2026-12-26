@@ -15,59 +15,55 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2010-01-01"
       },
       "status": "active",
       "value": 26,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
           "role": "sets",
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... IL ... Uniform duration 26 ... [July 2025 edition: IL ... Uniform duration 26]",
-          "quote_sha256": "0e29fde79c4beeb3281c6407b73a9b134e002a61b0ff7be29d0998f41eedc6c5"
+          "locator": "Illinois row, Benefit Weeks Payable",
+          "quote": "WBA (plus DA) or BP wages Uniform duration 26 20 weeks or $1,500 in",
+          "quote_sha256": "5674bafa77a27a3c99c1866503c0f7dc9d9c065e253a9e06f60bfd37b9f1d28b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "Illinois row, Benefit Weeks Payable",
+          "quote": "qtrs $51-77 $385- 531 ½ WBA Uniform duration 26 20 weeks or $1,500 in",
+          "quote_sha256": "704550e033cfa636fd97e3c5c7cd7d495e83b91736b2e174da90019c6bbbe789",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2010-01-01",
+      "on": "2010-01-01",
+      "facts": {},
+      "expect": 26
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 26,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... IL ... Uniform duration 26 ... [July 2025 edition: IL ... Uniform duration 26]",
-          "quote_sha256": "0e29fde79c4beeb3281c6407b73a9b134e002a61b0ff7be29d0998f41eedc6c5"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 26
     }
   ],
   "origin": [

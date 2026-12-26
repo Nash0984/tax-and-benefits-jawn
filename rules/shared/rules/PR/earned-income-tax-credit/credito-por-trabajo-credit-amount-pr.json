@@ -1,0 +1,522 @@
+{
+  "format": "rule-record/1",
+  "id": "credito-por-trabajo.credit-amount.pr",
+  "title": "Puerto Rico Cr\u00e9dito por Trabajo (earned income tax credit), tax year 2025",
+  "description": "The Puerto Rico credit for working people, figured from gross earned income and the number of qualified dependents.",
+  "statement": "For tax year 2025 the credit is 15 percent of gross earned income up to $1,794 with no qualified dependent, 33.98 percent up to $4,186 with one, 40 percent up to $6,576 with two and 44.83 percent up to $7,774 with three or more. Above a set income it goes down 15, 26.92, 34.38 or 34.21 percent of the income over that point. For a single filer that point is $19,130, $21,530, $25,110 and $25,110; for a married couple filing jointly it is $21,530, $26,310, $29,900 and $29,900. It is refundable.",
+  "program": "earned-income-tax-credit",
+  "agency": "Puerto Rico Department of the Treasury (Departamento de Hacienda)",
+  "jurisdiction": "PR",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "credito_por_trabajo_dependents",
+      "unit": "count"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "credito_por_trabajo_dependents"
+                },
+                0
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "filing_status"
+                            },
+                            "married_filing_jointly"
+                          ]
+                        },
+                        2153000,
+                        1913000
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "pct",
+                      "of": {
+                        "fact": "earned_income"
+                      },
+                      "rate": 15,
+                      "mode": "half-up"
+                    },
+                    179400
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        179400,
+                        {
+                          "op": "pct",
+                          "of": {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "fact": "earned_income"
+                              },
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "married_filing_jointly"
+                                    ]
+                                  },
+                                  2153000,
+                                  1913000
+                                ]
+                              }
+                            ]
+                          },
+                          "rate": 15,
+                          "mode": "half-up"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "credito_por_trabajo_dependents"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "filing_status"
+                                },
+                                "married_filing_jointly"
+                              ]
+                            },
+                            2631000,
+                            2153000
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "op": "pct",
+                          "of": {
+                            "fact": "earned_income"
+                          },
+                          "rate": 33.98,
+                          "mode": "half-up"
+                        },
+                        418600
+                      ]
+                    },
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            418600,
+                            {
+                              "op": "pct",
+                              "of": {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "fact": "earned_income"
+                                  },
+                                  {
+                                    "op": "if",
+                                    "args": [
+                                      {
+                                        "op": "eq",
+                                        "args": [
+                                          {
+                                            "fact": "filing_status"
+                                          },
+                                          "married_filing_jointly"
+                                        ]
+                                      },
+                                      2631000,
+                                      2153000
+                                    ]
+                                  }
+                                ]
+                              },
+                              "rate": 26.92,
+                              "mode": "half-up"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "credito_por_trabajo_dependents"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "earned_income"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_filing_jointly"
+                                  ]
+                                },
+                                2990000,
+                                2511000
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "min",
+                          "args": [
+                            {
+                              "op": "pct",
+                              "of": {
+                                "fact": "earned_income"
+                              },
+                              "rate": 40,
+                              "mode": "half-up"
+                            },
+                            657600
+                          ]
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                657600,
+                                {
+                                  "op": "pct",
+                                  "of": {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "fact": "earned_income"
+                                      },
+                                      {
+                                        "op": "if",
+                                        "args": [
+                                          {
+                                            "op": "eq",
+                                            "args": [
+                                              {
+                                                "fact": "filing_status"
+                                              },
+                                              "married_filing_jointly"
+                                            ]
+                                          },
+                                          2990000,
+                                          2511000
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "rate": 34.38,
+                                  "mode": "half-up"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "earned_income"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_filing_jointly"
+                                  ]
+                                },
+                                2990000,
+                                2511000
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "min",
+                          "args": [
+                            {
+                              "op": "pct",
+                              "of": {
+                                "fact": "earned_income"
+                              },
+                              "rate": 44.83,
+                              "mode": "half-up"
+                            },
+                            777400
+                          ]
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                777400,
+                                {
+                                  "op": "pct",
+                                  "of": {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "fact": "earned_income"
+                                      },
+                                      {
+                                        "op": "if",
+                                        "args": [
+                                          {
+                                            "op": "eq",
+                                            "args": [
+                                              {
+                                                "fact": "filing_status"
+                                              },
+                                              "married_filing_jointly"
+                                            ]
+                                          },
+                                          2990000,
+                                          2511000
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "rate": 34.21,
+                                  "mode": "half-up"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "BI RI 26-01, part A",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01",
+          "locator": "A",
+          "quote": "El Cr\u00e9dito ser\u00e1 equivalente al quince por ciento (15%) del Ingreso Bruto Ganado, hasta un m\u00e1ximo de mil setecientos noventa y cuatro d\u00f3lares ($1,794).",
+          "quote_sha256": "b4bf9f6a7c1d6f2c34e836367e02da15aa21e533c4720be31db71de1f7a94b53",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "BI RI 26-01, part B",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01",
+          "locator": "B",
+          "quote": "El Cr\u00e9dito ser\u00e1 equivalente a los treinta y tres puntos noventa y ocho por ciento (33.98%) del Ingreso Bruto Ganado, hasta un m\u00e1ximo de cuatro mil ciento ochenta y seis d\u00f3lares ($4,186).",
+          "quote_sha256": "f50f5dd7921b84b9283439643c4fcda9b4ecaf9ae7da1de67ac3e716d3d16b7b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "BI RI 26-01, part C",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01",
+          "locator": "C",
+          "quote": "El Cr\u00e9dito ser\u00e1 equivalente al cuarenta por ciento (40%) del Ingreso Bruto Ganado, hasta un m\u00e1ximo de seis mil quinientos setenta y seis d\u00f3lares ($6,576).",
+          "quote_sha256": "db3e6d5466850942f8d06e6ba23afe14ed63658f928832f6aaa572e0d0196a9e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "BI RI 26-01, part D",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01",
+          "locator": "D",
+          "quote": "En el caso de un contribuyente individual, si el Ingreso Bruto Ganado es mayor de veinticinco mil ciento diez d\u00f3lares ($25,110) pero no excede de cuarenta y siete mil ochocientos treinta y tres d\u00f3lares ($47,833), el cr\u00e9dito m\u00e1ximo de siete mil setecientos sesenta y cuatro d\u00f3lares ($7,774) ser\u00e1 reducido por una partida igual al treinta y cuatro punto veinti\u00fan por ciento (34.21%) del Ingreso Bruto Ganado en exceso de veinticinco mil ciento diez d\u00f3lares ($25,110).",
+          "quote_sha256": "df7541ceed62544038ffc694ceb6e1bd1bc817144cb90af08baf72c6ec4b8303",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Carta Circular 22-02",
+          "role": "implements",
+          "url": "https://hacienda.pr.gov/sites/default/files/publicaciones/2022/01/cc_ri_22-02_credito_por_trabajo_anos_contributivos_2021_en_adelante_signed_27-enero-2022.pdf",
+          "quote": "La cantidad del Cr\u00e9dito que exceda la contribuci\u00f3n determinada le ser\u00e1 reintegrada al contribuyente o podr\u00e1 ser acreditada contra la contribuci\u00f3n estimada del pr\u00f3ximo a\u00f1o contributivo, a solicitud del contribuyente.",
+          "quote_sha256": "cdcf08511c709db9eba56bc3292a2a88341d06d6d11a3ef5dc7a0079a807ba10",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "In part D the bulletin spells the maximum one way in words (7,764) and another in figures ($7,774). The form, Anejo CT, uses $7,774. The Treasury adjusts the amounts each year and published 2025 in February 2026, so 2026 and 2027 are not published yet. The other tests in section 1052.01 of the Puerto Rico Internal Revenue Code of 2011 also apply, and this rule does not check them."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, $10,000, one dependent: 33.98 percent is $3,398",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 1000000,
+        "credito_por_trabajo_dependents": 1,
+        "filing_status": "single"
+      },
+      "expect": 339800
+    },
+    {
+      "name": "Joint, $20,000, two dependents: held to $6,576",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 2000000,
+        "credito_por_trabajo_dependents": 2,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 657600
+    },
+    {
+      "name": "Single, $30,000, three dependents: $4,890 over takes off $1,672.87",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 3000000,
+        "credito_por_trabajo_dependents": 3,
+        "filing_status": "single"
+      },
+      "expect": 610113
+    },
+    {
+      "name": "Joint, $33,490, no dependents: no credit left",
+      "on": "2025-12-31",
+      "facts": {
+        "earned_income": 3349000,
+        "credito_por_trabajo_dependents": 0,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's pr_eitc_max_credit_cents and state_eitc_refundable_flag for PR. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

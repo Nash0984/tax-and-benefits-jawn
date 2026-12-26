@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement-couple.mi",
+  "title": "SSI supplement paid by Michigan, couple living independently",
+  "statement": "Michigan adds $21 a month to SSI for a couple living independently, $10.50 for each.",
+  "program": "ssi",
+  "agency": "Michigan Department of Health and Human Services",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": 2100,
+      "legal_basis": [
+        {
+          "citation": "MDHHS RFT 248, SSI Payment Levels, effective January 1, 2026",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/RF/Public/RFT/248.pdf",
+          "quote": "Independent Living/Couple $1491.00 $21.00 ($10.50 each)",
+          "quote_sha256": "9c621514a4f18d3ea592485e43804a73c4b9d12afaed9a2c0466cc60d16b2cfd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MDHHS RFT 248, SSI Payment Levels, effective January 1, 2027",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/exf/RF/Public/RFT/248.pdf",
+          "quote": "Independent Living/Couple $1544.00 $21.00 ($10.50 each)",
+          "quote_sha256": "520dfa197619e65cc92cb58ab94185796de65802b3471e1382d76f32e708e6b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Michigan, couple living independently",
+      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. SSA listed $28 for a couple in January 2004. The amount is the same in 2027. The amount for one person is in workbook.snap-tanf-config.ssi-state-supplement.mi."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 2100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/ssi/ssi-state-supplement-couple-mi.json"
+    }
+  ]
+}

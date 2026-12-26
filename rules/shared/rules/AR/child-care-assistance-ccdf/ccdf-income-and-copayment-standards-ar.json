@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ar",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Arkansas",
+  "statement": "The income a family may have to start and to keep child care assistance in Arkansas, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,371.66 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Arkansas Office of Early Childhood",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 434849,
+          "3": 537166,
+          "4": 639483
+        },
+        "income_limit_step_per_person_monthly_cents": 102317,
+        "continuing_income_limit_monthly_cents_family_of_3": 537166,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 24651,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.59,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 252784,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3600,
+          "toddler_cents": 3500,
+          "per": "day",
+          "area": "statewide"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Arkansas Office of Early Childhood, Arkansas State Median Income Chart, effective October 1, 2025",
+          "role": "sets",
+          "url": "https://dese.ade.arkansas.gov/Files/AR_SMI_Monthly_Income_Chart_20250916_OEC.pdf",
+          "locator": "Rows for family sizes 3 and 4, 85% SMI column",
+          "quote": "3 $2,527.84 $3,791.76 $5,371.66 $6,319.61 ... 4 $3,009.33 $4,514.00 $6,394.83 $7,523.34",
+          "quote_sha256": "0c0dffe69daf3e0f3947fc9925b10e0bf7ece6ebfc2926cf5b9f419df7560f47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas Office of Early Childhood, Arkansas Sliding Fee Scale (Statewide Full-Time Rates), effective October 1, 2025",
+          "role": "sets",
+          "url": "https://dese.ade.arkansas.gov/Files/AR_Sliding_Fee_Scale_Chart_20250916--Statewide_FullTime_OEC.pdf",
+          "locator": "Infant and toddler rows",
+          "quote": "Statewide $36.00 100% $36.00 $0.00 80% $28.80 $7.20 70% $25.20 $10.80 ... Statewide $35.00 100% $35.00 $0.00 80% $28.00 $7.00 70% $24.50 $10.50",
+          "quote_sha256": "fa9ebc4044a16a0b1e462bfeb5a5f12dfe736f6b8e7678ba56280682d5876487",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas CCDF Plan, FFY 2025 to 2027, Amendment 2 (approved 2026-05-13)",
+          "role": "sets",
+          "url": "https://dese.ade.arkansas.gov/Files/ACF-118_CCDF_FFY_2025-2027_For_Arkansas_OEC.pdf",
+          "locator": "Tables: copayments for a family of three",
+          "quote": "3_ 2527.84 162.36 6.42 5371.66 246.51 4.59",
+          "quote_sha256": "53815e22252c61689d520e53b77482170384b3620d823226bb6b848ed65e7ff0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The copayment is also waived up to 40 percent of the state median income ($2,527.84 for a family of three), except for school age children. A newer chart for October 2026 was not found on the agency site. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arkansas child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 434849,
+          "3": 537166,
+          "4": 639483
+        },
+        "income_limit_step_per_person_monthly_cents": 102317,
+        "continuing_income_limit_monthly_cents_family_of_3": 537166,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 24651,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.59,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 252784,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3600,
+          "toddler_cents": 3500,
+          "per": "day",
+          "area": "statewide"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ar.json"
+    }
+  ]
+}

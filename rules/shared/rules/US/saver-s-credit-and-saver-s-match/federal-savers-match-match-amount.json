@@ -1,0 +1,312 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.savers-match.match-amount",
+  "title": "Saver's Match amount, tax year 2027",
+  "description": "The federal matching contribution for one person's retirement savings, which replaces the Saver's Credit for retirement plans and IRAs from tax year 2027.",
+  "statement": "The government adds 50 percent of up to $2,000 a person puts into a retirement plan or IRA, so at most $1,000. The 50 percent shrinks evenly to nothing over a range of modified adjusted gross income: $41,000 to $71,000 on a joint return or for a surviving spouse, $30,750 to $53,250 for a head of household and $20,500 to $35,500 for everyone else. The points taken off are rounded down to a whole percentage point. The match goes into the person's retirement account. A match under $100 can be taken as a refundable tax credit instead. On a joint return each spouse figures a match on their own contributions.",
+  "program": "saver-s-credit-and-saver-s-match",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualified_retirement_savings_contributions",
+      "unit": "cents"
+    },
+    {
+      "fact": "savers_match_modified_adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "min",
+            "args": [
+              {
+                "fact": "qualified_retirement_savings_contributions"
+              },
+              200000
+            ]
+          },
+          "rate": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sub",
+                "args": [
+                  50,
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "filing_status"
+                              },
+                              "married_filing_jointly"
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "filing_status"
+                              },
+                              "qualifying_surviving_spouse"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "fact": "savers_match_modified_adjusted_gross_income"
+                                      },
+                                      4100000
+                                    ]
+                                  }
+                                ]
+                              },
+                              50
+                            ]
+                          },
+                          3000000
+                        ]
+                      },
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "filing_status"
+                              },
+                              "head_of_household"
+                            ]
+                          },
+                          {
+                            "op": "div",
+                            "args": [
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "max",
+                                    "args": [
+                                      0,
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "fact": "savers_match_modified_adjusted_gross_income"
+                                          },
+                                          3075000
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  50
+                                ]
+                              },
+                              2250000
+                            ]
+                          },
+                          {
+                            "op": "div",
+                            "args": [
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "max",
+                                    "args": [
+                                      0,
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "fact": "savers_match_modified_adjusted_gross_income"
+                                          },
+                                          2050000
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  50
+                                ]
+                              },
+                              1500000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6433(a)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6433",
+          "locator": "6433(a)(1)",
+          "quote": "Any eligible individual who makes qualified retirement savings contributions for the taxable year shall be allowed a matching contribution for such taxable year in an amount equal to the applicable percentage of so much of the qualified retirement savings contributions made by such eligible individual for the taxable year as does not exceed $2,000.",
+          "quote_sha256": "bd9bd590b16a8ca178ccb5448191d56b772bd05ecd8b505082de92605ca2819f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 6433(b)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6433",
+          "locator": "6433(b)(2)",
+          "quote": "If any reduction determined under this paragraph is not a whole percentage point, such reduction shall be rounded to the next lowest whole percentage point.",
+          "quote_sha256": "d7b922dbfdcdcae5d05c9980c273dc9edc138668443a556901c51f2e63d580bb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-48",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-48.pdf",
+          "locator": "Section 6433(b)(3)(A)",
+          "quote": "for individuals who are either married filing jointly or surviving spouses, the phaseout range is $30,000, beginning at the applicable dollar amount of $41,000 and ending at $71,000.",
+          "quote_sha256": "cbc7c9d035742ad43d9d58bbe64f92f9e37dcfdc25b0cb0b4e044998114459da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-48",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-48.pdf",
+          "locator": "Section 6433(b)(3)(B)(i)",
+          "quote": "for heads of household, the phaseout range is $22,500 (calculated as \u00be of the $30,000 phaseout range), beginning at the applicable dollar amount of $30,750 (calculated as \u00be of the $41,000 applicable dollar amount) and ending at $53,250.",
+          "quote_sha256": "78bd047e2a78cf3666c87b7fbc4cc6ab605f51b90dfad039a2378795488edcbd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-48",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-48.pdf",
+          "locator": "Section 6433(b)(3)(B)(ii)",
+          "quote": "for individuals who are not married filing jointly, heads of household, or surviving spouses, the phaseout range is $15,000 (calculated as \u00bd of the $30,000 phaseout range), beginning at the applicable dollar amount of $20,500 (calculated as \u00bd of the $41,000 applicable dollar amount) and ending at $35,500.",
+          "quote_sha256": "d061b1068cf8b9061670c4191f2ff146ae66cfbf4313b841f3a0c0ba12dde08d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 6433, effective date note",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s6433",
+          "locator": "Effective Date",
+          "quote": "shall apply to taxable years beginning after December 31, 2026.",
+          "quote_sha256": "9439c62bb091afe18d2c28e50bdb43daf42bd7904277d4456307ae68dab1ee7e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "Modified adjusted gross income here adds back pre-tax contributions to retirement plans and deducted IRA contributions, and on a joint return it is both spouses' income together. The person must be 18 or older, not a student and not claimed as a dependent. The $41,000 is raised for inflation after 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "IRS example 1: single, $30,000, $1,500 put in: 19 percent is $285",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 150000,
+        "savers_match_modified_adjusted_gross_income": 3000000,
+        "filing_status": "single"
+      },
+      "expect": 28500
+    },
+    {
+      "name": "IRS example 2: joint, $63,000, $1,000 put in: 14 percent is $140",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 100000,
+        "savers_match_modified_adjusted_gross_income": 6300000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 14000
+    },
+    {
+      "name": "Head of household, $30,750, $3,000 put in: 50 percent of $2,000 is $1,000",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 300000,
+        "savers_match_modified_adjusted_gross_income": 3075000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 100000
+    },
+    {
+      "name": "Head of household, $42,000, $2,000 put in: 25 percent is $500",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 200000,
+        "savers_match_modified_adjusted_gross_income": 4200000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 50000
+    },
+    {
+      "name": "Single, $35,500: past the range, no match",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 200000,
+        "savers_match_modified_adjusted_gross_income": 3550000,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's savers_match figures. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

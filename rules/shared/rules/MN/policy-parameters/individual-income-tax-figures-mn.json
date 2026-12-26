@@ -1,0 +1,754 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.mn",
+  "title": "Individual income tax figures by tax year, Minnesota",
+  "description": "Holds, by tax year, what Minnesota's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Minnesota, tax year 2025: rates of 5.35 to 9.85 percent; a standard deduction of $14,950 single, $29,900 joint, $22,500 head of household; $5,200 for each dependent. Tax year 2026: rates of 5.35 to 9.85 percent; a standard deduction of $15,300 single, $30,600 joint, $23,000 head of household; $5,300 for each dependent. Tax year 2027: rates of 5.35 to 9.85 percent; a standard deduction of $15,800 single, $31,600 joint, $23,750 head of household; $5,500 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Minnesota Department of Revenue",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3257000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 10699000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 19863000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4762000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 18918000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 33041000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2381000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9459000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 16520500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4010000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 16113000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 26405000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1495000,
+          "married_filing_jointly": 2990000,
+          "married_filing_separately": 1495000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 520000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 155000,
+            "married_filing_separately": 155000,
+            "head_of_household": 200000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. 290.06, 290.0121 and 290.0123; Department of Revenue, 2025 amounts",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/press-release/2024-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption",
+          "locator": "Brackets, standard deduction and dependent exemption",
+          "quote": "* Dependent exemption - $5,200",
+          "quote_sha256": "394a4f366450c52f7bfd256393c35b1837b939196ed83fce0c66cdd917c1088e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2026 Desk Reference Chart",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/tax-year-2026-tax-professional-desk-reference-chart-final.pdf",
+          "locator": "2025 rows: $2,000 single and head of household, $1,550 married",
+          "quote": "Additional Minnesota Standard Deduction",
+          "quote_sha256": "fdc00429e21d2fe91cfb1fa8e3180e826ebe40a9c0d01b75f99d42d6dd0ba571",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Minnesota has no personal exemption."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3331000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 10943000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 20315000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4870000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 19348000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 33793000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2435000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9674000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 16896500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4101000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 16480000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 27006000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1530000,
+          "married_filing_jointly": 3060000,
+          "married_filing_separately": 1530000,
+          "head_of_household": 2300000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 530000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. 290.06, 290.0121 and 290.0123; Department of Revenue, 2026 amounts",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption",
+          "locator": "Brackets, standard deduction and dependent exemption",
+          "quote": "* Dependent exemption - $5,300",
+          "quote_sha256": "f53834a07e3fd81b0243a5c42972c5905d4e061bf669952e2b0e3dddcd308193",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2026 Desk Reference Chart",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/tax-year-2026-tax-professional-desk-reference-chart-final.pdf",
+          "locator": "Additional Minnesota Standard Deduction, 2026, second figure",
+          "quote": "Married Filing Jointly and Qualifying Surviving Spouse $1,650 $1,600",
+          "quote_sha256": "3122f31001ac7241c90b923d20c127b44248a0f52945175745ca30e4a94f6ea5",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Minnesota has no personal exemption."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3439000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 11298000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 20974000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5028000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 19975000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 34889000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2514000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9987500,
+              "rate": 6.8
+            },
+            {
+              "upTo": 17444500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4234000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 17014000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 27881000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1580000,
+          "married_filing_jointly": 3160000,
+          "married_filing_separately": 1580000,
+          "head_of_household": 2375000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 550000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 210000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. 290.06, 290.0121 and 290.0123; Department of Revenue, 2027 amounts",
+          "role": "sets",
+          "url": "https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption",
+          "locator": "Brackets, standard deduction and dependent exemption",
+          "quote": "* Dependent exemption - $5,500",
+          "quote_sha256": "89142a0b3540fa71f00432d6ef5c049ff366afad90af48285519a23293ddf6f3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Tax Rates and Brackets",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+          "locator": "2027, Married Filing Separately",
+          "quote": "|7.85% |$99,876 |$174,445 |",
+          "quote_sha256": "6c79d4ce0cb00525ab1cc0dc135347adc3182bb65efe97d3bad5dd3aab7646c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2027 Inflation-Adjusted Amounts",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "Additional Standard Deduction for Aged or Blind",
+          "quote": "Single, Head of Household 2023 $2,100",
+          "quote_sha256": "8b0b2a91eac005574d0d42c0b286a2cc4a98e7afdfee7e7ba4940f5c320a38e9",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Minnesota has no personal exemption. The press release misprints two of the married filing separately edges ($9,876 and $175,445). The rates page gives $99,876 and $174,445."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minnesota individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3257000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 10699000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 19863000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4762000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 18918000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 33041000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2381000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9459000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 16520500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4010000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 16113000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 26405000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1495000,
+          "married_filing_jointly": 2990000,
+          "married_filing_separately": 1495000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 520000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 155000,
+            "married_filing_separately": 155000,
+            "head_of_household": 200000
+          }
+        }
+      }
+    },
+    {
+      "name": "Minnesota individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3331000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 10943000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 20315000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4870000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 19348000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 33793000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2435000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9674000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 16896500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4101000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 16480000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 27006000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1530000,
+          "married_filing_jointly": 3060000,
+          "married_filing_separately": 1530000,
+          "head_of_household": 2300000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 530000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      }
+    },
+    {
+      "name": "Minnesota individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3439000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 11298000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 20974000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5028000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 19975000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 34889000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2514000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 9987500,
+              "rate": 6.8
+            },
+            {
+              "upTo": 17444500,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4234000,
+              "rate": 5.35
+            },
+            {
+              "upTo": 17014000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 27881000,
+              "rate": 7.85
+            },
+            {
+              "upTo": null,
+              "rate": 9.85
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1580000,
+          "married_filing_jointly": 3160000,
+          "married_filing_separately": 1580000,
+          "head_of_household": 2375000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 550000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and the dependent exemption shrink at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 210000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.revenue.state.mn.us",
+      "path": "Minn. Stat. 290.06, 290.0121 and 290.0123; Department of Revenue, 2027 amounts",
+      "locator": "Brackets, standard deduction and dependent exemption"
+    }
+  ]
+}

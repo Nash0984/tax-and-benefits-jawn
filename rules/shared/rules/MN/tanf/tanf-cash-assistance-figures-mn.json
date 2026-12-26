@@ -1,0 +1,181 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.mn",
+  "title": "Cash assistance (TANF) figures, Minnesota",
+  "statement": "The main cash assistance (TANF) figures for Minnesota: the grant for each family size is in the linked rules; each person from size 11 on adds $68; the resource limit is $10,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Minnesota Department of Children, Youth, and Families",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 136300,
+          "10": 143400
+        },
+        "maximum_grant_each_added_person_cents": 6800,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each member aged 16 or older is not counted. The trade in value of any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mn"
+          ],
+          "time_limit": [
+            "fr-mn-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.mn",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mn"
+          ],
+          "income_limits": [
+            "tanf.family-wage-level.mn"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Combined Manual, October 2026 revisions",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-087592.pdf",
+          "locator": "MFIP standards",
+          "quote": "8 $3,123 $2,839 $1,283 $1,556 9 $3,413 $3,103 $1,363 $1,740 10 $3,360 $3,360 $1,434 $1,926 Each add'l person $282 $256 $68 $188",
+          "quote_sha256": "6946e2d4190dd7b092fe170a1b8e079ae5d7056ef95312fa0a22cda047db4822",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 256P.02",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/256P.02",
+          "locator": "Subd. 2",
+          "quote": "personal property listed in clauses (1) to (5) must not exceed $10,000 for applicants and participants.",
+          "quote_sha256": "c39a5c8ab59acf31674974d59b710fd11762a198666b7c264c99aa5e1f0e281b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 256P.02",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/256P.02",
+          "locator": "Subd. 3",
+          "quote": "One vehicle per assistance unit member age 16 or older shall be excluded when determining the equity value of personal property.",
+          "quote_sha256": "1a74fe68166ce693e9e1cf163f696e6200a28023c77d4cb7df7104e8afd45875",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 142G.40",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/142G.40",
+          "locator": "Subd. 1(a)",
+          "quote": "an assistance unit in which any adult caregiver has received 60 months of cash assistance",
+          "quote_sha256": "6a02f6e79f6be0d316ebbde5cb9a9f6f3ebbad0ee1f1c73a16bfed6b90c8170f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. Cash part of the grant only. The food part is separate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minnesota on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 136300,
+          "10": 143400
+        },
+        "maximum_grant_each_added_person_cents": 6800,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each member aged 16 or older is not counted. The trade in value of any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mn",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mn"
+          ],
+          "time_limit": [
+            "fr-mn-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.mn",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mn"
+          ],
+          "income_limits": [
+            "tanf.family-wage-level.mn"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/tanf/tanf-cash-assistance-figures-mn.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

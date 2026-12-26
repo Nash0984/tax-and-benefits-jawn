@@ -1,0 +1,205 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.me",
+  "title": "Cash assistance (TANF) figures, Maine",
+  "statement": "The main cash assistance (TANF) figures for Maine: the most a family of 3 can get is $943 a month; each person from size 9 on adds $241; the resource limit is $10,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 44800,
+          "2": 70500,
+          "3": 94300,
+          "4": 118700,
+          "5": 142500,
+          "6": 166500,
+          "7": 190800,
+          "8": 215000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 24100,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "child_only": {
+            "1": 26700,
+            "2": 50900,
+            "3": 75000,
+            "4": 98600,
+            "5": 123200,
+            "6": 147100,
+            "7": 171300,
+            "8": 195000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each licensed driver is not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$108 and half of the rest, in the linked rules. A recipient who starts work or earns more while in the work program leaves out all of that person's earnings for three months, then 75 percent for the next three, when that gives a larger grant.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-me-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.me",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.me"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.me"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Maine Public Assistance Manual, 10-144 CMR ch. 331, Charts Appendix (August 2026)",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-08/TANF%20127A%20Rule%20Pages%20(Clean).pdf",
+          "locator": "FFY 2027, Adult Included",
+          "quote": "### **STANDARD OF NEED** 512 805 1,078 1,356 1,630 1,905 2,182 2,459 276 ### **BASIC MAX GRANT** 448 705 943 1,187 1,425 1,665 1,908 2,150 241",
+          "quote_sha256": "128110fe130a19ddab987f6ff6fd9a900615236154f68c06d5aac1d086ee582f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine Public Assistance Manual, 10-144 CMR ch. 331, Charts Appendix (August 2026)",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-08/TANF%20127A%20Rule%20Pages%20(Clean).pdf",
+          "locator": "FFY 2027, Child Only",
+          "quote": "### **BASIC MAX GRANT** 267 509 750 986 1,232 1,471 1,713 1,950 241",
+          "quote_sha256": "c6e5442957c96f9588ed2216ca215a2fa31b1bf89ea5b51a03316466af50d007",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3762",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "locator": "3-B",
+          "quote": "the department shall impose an asset limit of $10,000 per family and must exempt from the asset limit one vehicle for each licensed driver in the family.",
+          "quote_sha256": "2b26fa261bc61f7a0198ae6f427c0a500ac08b4a072919ac69cc8a53ddc693f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3762",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "locator": "18",
+          "quote": "When an adult has received TANF assistance for 60 months, unless the adult has been exempted or granted an extension by the department, the family unit in which the adult is a member is ineligible for assistance.",
+          "quote_sha256": "d33dfb4dabce537ce4da38de9535d7d32016f9e55bc7414158f5ed2887a4df07",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 331, chapter IV, Step Disregard",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/C-M-R-10-144-ch-331-IV",
+          "locator": "B(3)(c)(i)(a)",
+          "quote": "Step one: 100% of\nearned income for the individual is disregarded for a maximum of three months\nfor either an applicant with earned income or for a recipient with a change of\nearned income.",
+          "quote_sha256": "4008ad5d902395bb2ea932cc922bf1488ef1573ace7230e2143bd5e91efc4c5b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the six month step disregard for new or higher earnings, which this rule left out."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. Adult included amounts for October 2026 to September 2027. Child only amounts are in maximum_grant_other_tables_cents, with the same $241 for each added child. A family with high housing costs gets $300 more. The older TANF plan still prints a $2,000 asset limit; the statute sets $10,000."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maine on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 44800,
+          "2": 70500,
+          "3": 94300,
+          "4": 118700,
+          "5": 142500,
+          "6": 166500,
+          "7": 190800,
+          "8": 215000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 24100,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "child_only": {
+            "1": 26700,
+            "2": 50900,
+            "3": 75000,
+            "4": 98600,
+            "5": 123200,
+            "6": 147100,
+            "7": 171300,
+            "8": 195000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each licensed driver is not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$108 and half of the rest, in the linked rules. A recipient who starts work or earns more while in the work program leaves out all of that person's earnings for three months, then 75 percent for the next three, when that gives a larger grant.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-me-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.me",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.me"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.me"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/tanf/tanf-cash-assistance-figures-me.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

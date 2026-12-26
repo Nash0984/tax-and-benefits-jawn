@@ -1,0 +1,363 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.age-rating-factor",
+  "title": "Age factor for one person's health plan premium",
+  "statement": "The number, in thousandths, that a health plan's base rate is multiplied by for one person's age where that person lives. It uses the jurisdiction's own curve where there is one and the federal default elsewhere. New York and Vermont do not rate by age, so the factor there is 1000 at every age.",
+  "program": "aca-marketplace",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "count",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    },
+    {
+      "fact": "age",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "aca.age-curve-used"
+                },
+                "no-age-rating"
+              ]
+            },
+            1000,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "aca.age-curve-used"
+                    },
+                    "al"
+                  ]
+                },
+                {
+                  "op": "lookup",
+                  "table": "aca.age-curve.al",
+                  "key": {
+                    "fact": "age"
+                  },
+                  "clamp": 64
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "aca.age-curve-used"
+                        },
+                        "dc"
+                      ]
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "aca.age-curve.dc",
+                      "key": {
+                        "fact": "age"
+                      },
+                      "clamp": 64
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "ref": "aca.age-curve-used"
+                            },
+                            "ma"
+                          ]
+                        },
+                        {
+                          "op": "lookup",
+                          "table": "aca.age-curve.ma",
+                          "key": {
+                            "fact": "age"
+                          },
+                          "clamp": 64
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "ref": "aca.age-curve-used"
+                                },
+                                "mn"
+                              ]
+                            },
+                            {
+                              "op": "lookup",
+                              "table": "aca.age-curve.mn",
+                              "key": {
+                                "fact": "age"
+                              },
+                              "clamp": 64
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "ref": "aca.age-curve-used"
+                                    },
+                                    "ms"
+                                  ]
+                                },
+                                {
+                                  "op": "lookup",
+                                  "table": "aca.age-curve.ms",
+                                  "key": {
+                                    "fact": "age"
+                                  },
+                                  "clamp": 64
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "ref": "aca.age-curve-used"
+                                        },
+                                        "or"
+                                      ]
+                                    },
+                                    {
+                                      "op": "lookup",
+                                      "table": "aca.age-curve.or",
+                                      "key": {
+                                        "fact": "age"
+                                      },
+                                      "clamp": 64
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "ref": "aca.age-curve-used"
+                                            },
+                                            "ut"
+                                          ]
+                                        },
+                                        {
+                                          "op": "lookup",
+                                          "table": "aca.age-curve.ut",
+                                          "key": {
+                                            "fact": "age"
+                                          },
+                                          "clamp": 64
+                                        },
+                                        {
+                                          "op": "lookup",
+                                          "table": "aca.param.age-curve-federal-default",
+                                          "key": {
+                                            "fact": "age"
+                                          },
+                                          "clamp": 64
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 147.102(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "Each State may establish a uniform age rating curve in the individual or small group market, or both markets, for rating purposes under paragraph (a)(1)(iii) of this section. If a State does not establish a uniform age rating curve or provide information on such age curve in accordance with § 147.103, a default uniform age rating curve specified in guidance by the Secretary to reflect market patterns in the individual and small group markets will apply in that State that takes into account the rating variation permitted for age under State law.",
+          "quote_sha256": "824208cd517c18b116658bee90f7caf83b5462bcc4a37dd061808eeaea9a33eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 147.102(a)(1)(iii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "For purposes of identifying the appropriate age adjustment under this paragraph and the age band under paragraph (d) of this section applicable to a specific enrollee, the enrollee's age as of the date of policy issuance or renewal must be used.",
+          "quote_sha256": "ebc9b2a5c8ebc90b10007a1b9be9b7025028339fb8f5d1d73366c3f8479c2fca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Market Rating Reforms, State Specific Rating Variations (updated December 10, 2021)",
+          "role": "sets",
+          "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/state-rating",
+          "quote": "The table below includes only states that have implemented standards other than the federal defaults. If a cell is blank or a state is not listed, the federal default applies.",
+          "quote_sha256": "2e0856f8c98e4214fbe8bd04f1a73983b61e5ccb30069bf479814c1c130c0374",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Age factor for one person's health plan premium",
+      "notes": "Individual market. Use the person's age when the policy starts or renews. To move a benchmark premium from age 40 to another age, multiply by that age's factor and divide by the factor for 40. In New York and Vermont a family premium comes from the family tier factors instead of a sum of each person's premium. A territory gets no answer."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas, age 40: 1.278",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "age": 40
+      },
+      "expect": 1278
+    },
+    {
+      "name": "Texas, age 10: 0.765",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "age": 10
+      },
+      "expect": 765
+    },
+    {
+      "name": "Texas, age 70 uses the factor for 64",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "age": 70
+      },
+      "expect": 3000
+    },
+    {
+      "name": "Alabama, age 20: 0.635",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AL",
+        "age": 20
+      },
+      "expect": 635
+    },
+    {
+      "name": "District of Columbia, age 21: 0.727",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "DC",
+        "age": 21
+      },
+      "expect": 727
+    },
+    {
+      "name": "Massachusetts, age 60: 2.365",
+      "on": "2027-01-01",
+      "facts": {
+        "jurisdiction_code": "MA",
+        "age": 60
+      },
+      "expect": 2365
+    },
+    {
+      "name": "Minnesota, age 5: 0.890",
+      "on": "2027-01-01",
+      "facts": {
+        "jurisdiction_code": "MN",
+        "age": 5
+      },
+      "expect": 890
+    },
+    {
+      "name": "Mississippi, age 18: 0.635",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MS",
+        "age": 18
+      },
+      "expect": 635
+    },
+    {
+      "name": "Oregon, age 45: 1.444",
+      "on": "2027-01-01",
+      "facts": {
+        "jurisdiction_code": "OR",
+        "age": 45
+      },
+      "expect": 1444
+    },
+    {
+      "name": "Utah, age 59: 3.000",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "UT",
+        "age": 59
+      },
+      "expect": 3000
+    },
+    {
+      "name": "New York, age 64: no age rating",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NY",
+        "age": 64
+      },
+      "expect": 1000
+    },
+    {
+      "name": "Vermont, age 30: no age rating",
+      "on": "2027-01-01",
+      "facts": {
+        "jurisdiction_code": "VT",
+        "age": 30
+      },
+      "expect": 1000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/aca-marketplace/aca-age-rating-factor.json"
+    }
+  ]
+}

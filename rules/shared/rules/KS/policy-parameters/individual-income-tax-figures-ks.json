@@ -1,0 +1,260 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ks",
+  "title": "Individual income tax figures by tax year, Kansas",
+  "description": "Holds, by tax year, what Kansas's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Kansas, tax years 2025 to 2027: rates of 5.2 to 5.58 percent; a standard deduction of $3,605 single, $8,240 joint, $6,180 head of household; a personal exemption of $9,160 for a single filer and $11,480 for a head of household; $2,320 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Kansas Department of Revenue",
+  "jurisdiction": "KS",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4600000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 360500,
+          "married_filing_jointly": 824000,
+          "married_filing_separately": 412000,
+          "head_of_household": 618000
+        },
+        "personal_exemption_cents": {
+          "single": 916000,
+          "married_filing_jointly": 1832000,
+          "married_filing_separately": 916000,
+          "head_of_household": 1148000
+        },
+        "dependent_exemption_cents": 232000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The head of household exemption is $11,480: the $9,160 personal exemption and an added $2,320."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 85000,
+            "married_filing_jointly": 70000,
+            "married_filing_separately": 70000,
+            "head_of_household": 85000
+          },
+          "added_exemption_disabled_veteran_cents": 232000,
+          "added_exemption_child_born_in_the_year_cents": 232000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "K.S.A. 79-32,110",
+          "role": "sets",
+          "url": "https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_032_0000_article/079_032_0110_section/079_032_0110_k",
+          "locator": "Subsection (a)(1)(B)",
+          "quote": "Over $46,000 $2,392 plus 5.58% of excess",
+          "quote_sha256": "ef5b09fb274983ed74cb2c769745ff674fefa9c3f60e40ec4992b469723234a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "K.S.A. 79-32,121",
+          "role": "sets",
+          "url": "https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_032_0000_article/079_032_0121_section/079_032_0121_k",
+          "locator": "Subsection (a)",
+          "quote": "In the case of married individuals filing a joint return, a personal exemption of $18,320;",
+          "quote_sha256": "6c9e209d9e15a1fa6f77775b5e5c9152107a31955a48456aadd77c78a20d8085",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "K.S.A. 79-32,119; 2026 Individual Income Tax booklet",
+          "role": "implements",
+          "url": "https://www.ksrevenue.gov/pdf/ip26.pdf",
+          "locator": "Important Information",
+          "quote": "Married Filing Joint ...................... $8,240",
+          "quote_sha256": "b05b50ae5eedd543f7a58b38c72dcc8fd5689abe22770587b65a31a308aaa859",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "K.S.A. 79-32,110c; Notice 26-11",
+          "role": "explains",
+          "url": "https://www.ksrevenue.gov/taxnotices/notice26-11.pdf",
+          "locator": "Last paragraph",
+          "quote": "there will be no rate reduction for tax year 2027.",
+          "quote_sha256": "e938fe11259f05811d76a81c7734e13b00dfeb8888410915295c1567746f0140",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "K.S.A. 79-32,121",
+          "role": "sets",
+          "url": "https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_032_0000_article/079_032_0121_section/079_032_0121_k",
+          "locator": "Additional exemptions, paragraph (1)",
+          "quote": "Any individual filing a federal income tax return under the status of head of household, as defined in 26 U.S.C. § 2(b), shall be allowed an additional Kansas exemption of $2,320 for tax year 2024 and all tax years thereafter",
+          "quote_sha256": "9764b1b10b46f789fcc90a36fb98777338c45f75dfddd30a3132a47d4a80ac7b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 Individual Income Tax booklet",
+          "role": "implements",
+          "url": "https://www.ksrevenue.gov/pdf/ip26.pdf",
+          "locator": "K-40 instructions, exemptions",
+          "quote": "If your filing status is Head of Household, you are allowed an additional exemption of $2,320.",
+          "quote_sha256": "438ca38d8bd9218c23b42cda421e5683c1aed136476580d5210af03357902ad0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 Individual Income Tax booklet",
+          "role": "implements",
+          "url": "https://www.ksrevenue.gov/pdf/ip26.pdf",
+          "locator": "Worksheet, standard deduction for people 65 or older or blind",
+          "quote": "Single 1 $ 4,455 2 $ 5,305",
+          "quote_sha256": "f7d1e563ccca08fe24d3fe96585caabae2678e4d667138a379d96637cf74bfff",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Corrects the head of household exemption: the law adds $2,320 to the $9,160."
+      },
+      "notes": "In effect by 2025-01-01; the rates began with tax year 2024. A revenue test each August can cut the rates for the next year. It was not met for 2026 or 2027. The added deduction for age 65 or blindness is worked out from the 2026 booklet's chart: each box adds $850 for single filers and heads of household and $700 for married filers."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kansas individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 4600000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2300000,
+              "rate": 5.2
+            },
+            {
+              "upTo": null,
+              "rate": 5.58
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 360500,
+          "married_filing_jointly": 824000,
+          "married_filing_separately": 412000,
+          "head_of_household": 618000
+        },
+        "personal_exemption_cents": {
+          "single": 916000,
+          "married_filing_jointly": 1832000,
+          "married_filing_separately": 916000,
+          "head_of_household": 1148000
+        },
+        "dependent_exemption_cents": 232000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The head of household exemption is $11,480: the $9,160 personal exemption and an added $2,320."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 85000,
+            "married_filing_jointly": 70000,
+            "married_filing_separately": 70000,
+            "head_of_household": 85000
+          },
+          "added_exemption_disabled_veteran_cents": 232000,
+          "added_exemption_child_born_in_the_year_cents": 232000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.kslegislature.gov",
+      "path": "K.S.A. 79-32,110",
+      "locator": "Subsection (a)(1)(B)"
+    }
+  ]
+}

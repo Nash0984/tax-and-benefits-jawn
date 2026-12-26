@@ -1,0 +1,877 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.savers-credit.credit-amount",
+  "title": "Saver's Credit amount, tax years 2025 to 2027",
+  "description": "The federal credit for retirement savings contributions of one person, before it is limited to the tax owed.",
+  "statement": "The credit is 50, 20 or 10 percent of up to $2,000 of a person's qualified contributions ($2,100 from tax year 2027). In tax year 2026 the rate is 50 percent up to $48,500 of adjusted gross income on a joint return, $36,375 for a head of household and $24,250 for everyone else; 20 percent up to $52,500, $39,375 and $26,250; and 10 percent up to $80,500, $60,375 and $40,250. Above that there is no credit. On a joint return each spouse figures a credit on their own contributions. It is not refundable. From tax year 2027 it covers only contributions to an ABLE account, because the Saver's Match takes over for retirement plans and IRAs.",
+  "program": "saver-s-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualified_retirement_savings_contributions",
+      "unit": "cents"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "min",
+            "args": [
+              {
+                "fact": "qualified_retirement_savings_contributions"
+              },
+              200000
+            ]
+          },
+          "rate": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "fact": "filing_status"
+                  },
+                  "married_filing_jointly"
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "adjusted_gross_income"
+                      },
+                      4750000
+                    ]
+                  },
+                  50,
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          5100000
+                        ]
+                      },
+                      20,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              7900000
+                            ]
+                          },
+                          10,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "fact": "filing_status"
+                      },
+                      "head_of_household"
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          3562500
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              3825000
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  5925000
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          2375000
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              2550000
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  3950000
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Notice 2024-80, joint returns, 2025",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for married taxpayers filing a joint return is increased from $46,000 to $47,500; the limitation under section 25B(b)(1)(B) is increased from $50,000 to $51,000; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $76,500 to $79,000.",
+          "quote_sha256": "26f71bf378708e28710547c8420c9ce04dcfa6542c5dc2eebb4531fb79afc799",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2024-80, heads of household, 2025",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for taxpayers filing as head of household is increased from $34,500 to $35,625; the limitation under section 25B(b)(1)(B) is increased from $37,500 to $38,250; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $57,375 to $59,250.",
+          "quote_sha256": "e8e0726cec95d459b03f5456caf7203f5670d67056c032230874010648c9e426",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2024-80, all other taxpayers, 2025",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-24-80.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for all other taxpayers is increased from $23,000 to $23,750; the limitation under section 25B(b)(1)(B) is increased from $25,000 to $25,500; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $38,250 to $39,500.",
+          "quote_sha256": "697399ea09d91a8f12be6fc488618cb05cfcf200e8c7865a299b5b89f663661f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25B(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25B",
+          "locator": "25B(a)",
+          "quote": "an amount equal to the applicable percentage of so much of the qualified retirement savings contributions of the eligible individual for the taxable year as do not exceed $2,000.",
+          "quote_sha256": "21adf5efb42ba81a19cd154b2fc193beed7ec820c497db281f308366b5f7cca8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25B(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25B",
+          "locator": "25B(b)(1)",
+          "quote": "(A) if the adjusted gross income of the taxpayer is not over $30,000, 50 percent, (B) if the adjusted gross income of the taxpayer is over $30,000 but not over $32,500, 20 percent, (C) if the adjusted gross income of the taxpayer is over $32,500 but not over $50,000, 10 percent, and (D) if the adjusted gross income of the taxpayer is over $50,000, zero percent.",
+          "quote_sha256": "0de9771904d4e6715723f61a4edb18e86100301424a3e7f8f5e7f1391af948b9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The person must be 18 or older, not a full-time student and not claimed as a dependent. Recent distributions lower the contributions that count. This rule does not test those."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "min",
+            "args": [
+              {
+                "fact": "qualified_retirement_savings_contributions"
+              },
+              {
+                "ref": "drive.fact-register.saver-s-credit-contribution-cap.us"
+              }
+            ]
+          },
+          "rate": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "fact": "filing_status"
+                  },
+                  "married_filing_jointly"
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "adjusted_gross_income"
+                      },
+                      4850000
+                    ]
+                  },
+                  50,
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          5250000
+                        ]
+                      },
+                      20,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              8050000
+                            ]
+                          },
+                          10,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "fact": "filing_status"
+                      },
+                      "head_of_household"
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          3637500
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              3937500
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  6037500
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          2425000
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              2625000
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  4025000
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Notice 2025-67, joint returns, 2026",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for married taxpayers filing a joint return is increased from $47,500 to $48,500; the limitation under section 25B(b)(1)(B) is increased from $51,000 to $52,500; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $79,000 to $80,500.",
+          "quote_sha256": "056565f2f9a86330eadb2bc15cc9160c3710d38ed4f2096c2534f5eeec2bf228",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2025-67, heads of household, 2026",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for taxpayers filing as head of household is increased from $35,625 to $36,375; the limitation under section 25B(b)(1)(B) is increased from $38,250 to $39,375; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $59,250 to $60,375.",
+          "quote_sha256": "13e8d3c07a223797133c9b1a48eb99452293203e7bed5769c9f9e451bbd48d93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2025-67, all other taxpayers, 2026",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the retirement savings contributions credit for all other taxpayers is increased from $23,750 to $24,250; the limitation under section 25B(b)(1)(B) is increased from $25,500 to $26,250; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $39,500 to $40,250.",
+          "quote_sha256": "7fa1efae5d41200f7f14df4cf621bc7c47645d4d520a558ef24b7d5a1d1768bb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25B(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25B",
+          "locator": "25B(a)",
+          "quote": "an amount equal to the applicable percentage of so much of the qualified retirement savings contributions of the eligible individual for the taxable year as do not exceed $2,000.",
+          "quote_sha256": "21adf5efb42ba81a19cd154b2fc193beed7ec820c497db281f308366b5f7cca8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25B(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25B",
+          "locator": "25B(b)(1)",
+          "quote": "(A) if the adjusted gross income of the taxpayer is not over $30,000, 50 percent, (B) if the adjusted gross income of the taxpayer is over $30,000 but not over $32,500, 20 percent, (C) if the adjusted gross income of the taxpayer is over $32,500 but not over $50,000, 10 percent, and (D) if the adjusted gross income of the taxpayer is over $50,000, zero percent.",
+          "quote_sha256": "0de9771904d4e6715723f61a4edb18e86100301424a3e7f8f5e7f1391af948b9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Internal Revenue Service raised the income limits for tax year 2026."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "min",
+            "args": [
+              {
+                "fact": "qualified_retirement_savings_contributions"
+              },
+              {
+                "ref": "drive.fact-register.saver-s-credit-contribution-cap.us"
+              }
+            ]
+          },
+          "rate": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "fact": "filing_status"
+                  },
+                  "married_filing_jointly"
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "fact": "adjusted_gross_income"
+                      },
+                      5000000
+                    ]
+                  },
+                  50,
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          5400000
+                        ]
+                      },
+                      20,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              8300000
+                            ]
+                          },
+                          10,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "fact": "filing_status"
+                      },
+                      "head_of_household"
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          3750000
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              4050000
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  6225000
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "fact": "adjusted_gross_income"
+                          },
+                          2500000
+                        ]
+                      },
+                      50,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "fact": "adjusted_gross_income"
+                              },
+                              2700000
+                            ]
+                          },
+                          20,
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "fact": "adjusted_gross_income"
+                                  },
+                                  4150000
+                                ]
+                              },
+                              10,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Notice 2026-66, joint returns, 2027",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the Saver\u2019s Credit for married taxpayers filing a joint return is increased from $48,500 to $50,000; the limitation under section 25B(b)(1)(B) is increased from $52,500 to $54,000; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $80,500 to $83,000.",
+          "quote_sha256": "7f5f58de24a8a7cc850602f66887674ac9d9560249d291d5890aade6107ccd34",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-66, heads of household, 2027",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "$36,375 to $37,500; the limitation under section 25B(b)(1)(B) is increased from $39,375 to $40,500; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $60,375 to $62,250.",
+          "quote_sha256": "c3ad47dd997e916460c4ea751ce4f43f99a772427efd7f623b65777046e02526",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-66, all other taxpayers, 2027",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "locator": "Section 25B(b)(1)",
+          "quote": "for determining the Saver\u2019s Credit for all other taxpayers is increased from $24,250 to $25,000; the limitation under section 25B(b)(1)(B) is increased from $26,250 to $27,000; and the limitation under sections 25B(b)(1)(C) and 25B(b)(1)(D) is increased from $40,250 to $41,500.",
+          "quote_sha256": "712209fcbee23f9c4b5de8c6eae4fdbf1b51fbbe8daeb0d5a82e22e599f1e102",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Notice 2026-66, footnote 2",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "locator": "Footnote 2",
+          "quote": "However, the Saver\u2019s Credit continues to be available after December 31, 2026, with respect to contributions made to ABLE accounts described in section 529A.",
+          "quote_sha256": "493ba72cc674609f83dc61c9120fe8e21338427600302ed91464c601b483a602",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25B(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25B",
+          "locator": "25B(b)(1)",
+          "quote": "(A) if the adjusted gross income of the taxpayer is not over $30,000, 50 percent, (B) if the adjusted gross income of the taxpayer is over $30,000 but not over $32,500, 20 percent, (C) if the adjusted gross income of the taxpayer is over $32,500 but not over $50,000, 10 percent, and (D) if the adjusted gross income of the taxpayer is over $50,000, zero percent.",
+          "quote_sha256": "0de9771904d4e6715723f61a4edb18e86100301424a3e7f8f5e7f1391af948b9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Internal Revenue Service raised the income limits for tax year 2027, and the law raised the contribution limit to $2,100."
+      },
+      "notes": "Count only contributions to an ABLE account of which the person is the beneficiary. For retirement plans and IRAs use the Saver's Match (federal.savers-match.match-amount)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Joint, $47,500, $2,500 put in: 50 percent of $2,000 is $1,000",
+      "on": "2025-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 250000,
+        "adjusted_gross_income": 4750000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 100000
+    },
+    {
+      "name": "Head of household, $38,250, $1,000 put in: 20 percent is $200",
+      "on": "2025-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 100000,
+        "adjusted_gross_income": 3825000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 20000
+    },
+    {
+      "name": "Single, $39,501: past the last limit, no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 200000,
+        "adjusted_gross_income": 3950100,
+        "filing_status": "single"
+      },
+      "expect": 0
+    },
+    {
+      "name": "Head of household, $36,375 in 2026, $1,500 put in: 50 percent is $750",
+      "on": "2026-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 150000,
+        "adjusted_gross_income": 3637500,
+        "filing_status": "head_of_household"
+      },
+      "expect": 75000
+    },
+    {
+      "name": "Joint, $52,500 in 2026, $1,000 put in: 20 percent is $200",
+      "on": "2026-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 100000,
+        "adjusted_gross_income": 5250000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 20000
+    },
+    {
+      "name": "Single, $40,250 in 2026, $2,000 put in: 10 percent is $200",
+      "on": "2026-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 200000,
+        "adjusted_gross_income": 4025000,
+        "filing_status": "single"
+      },
+      "expect": 20000
+    },
+    {
+      "name": "Single, $40,251 in 2026: past the last limit, no credit",
+      "on": "2026-12-31",
+      "facts": {
+        "qualified_retirement_savings_contributions": 200000,
+        "adjusted_gross_income": 4025100,
+        "filing_status": "single"
+      },
+      "expect": 0
+    },
+    {
+      "name": "Joint, $50,000 in 2027, $2,100 put in an ABLE account: 50 percent is $1,050",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 210000,
+        "adjusted_gross_income": 5000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 105000
+    },
+    {
+      "name": "Head of household, $62,250 in 2027, $1,000 put in: 10 percent is $100",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 100000,
+        "adjusted_gross_income": 6225000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 10000
+    },
+    {
+      "name": "Single, $41,501 in 2027: past the last limit, no credit",
+      "on": "2027-06-30",
+      "facts": {
+        "qualified_retirement_savings_contributions": 100000,
+        "adjusted_gross_income": 4150100,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's savers_25b figures. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

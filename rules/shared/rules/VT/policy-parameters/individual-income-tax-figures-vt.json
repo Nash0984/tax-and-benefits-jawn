@@ -1,0 +1,542 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.vt",
+  "title": "Individual income tax figures by tax year, Vermont",
+  "description": "Holds, by tax year, what Vermont's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Vermont, tax year 2025: rates of 3.35 to 8.75 percent; a standard deduction of $7,650 single, $15,300 joint, $11,450 head of household; a personal exemption of $5,300 for a single filer; $5,300 for each dependent. Tax year 2026: rates of 3.35 to 8.75 percent; a standard deduction of $7,850 single, $15,700 joint, $11,800 head of household; a personal exemption of $5,400 for a single filer; $5,400 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Vermont Department of Taxes",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 4940000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 11970000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 24970000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8250000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 19945000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 30400000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4125000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 9972500,
+              "rate": 6.6
+            },
+            {
+              "upTo": 15200000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 6620000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 17100000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 27685000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 765000,
+          "married_filing_jointly": 1530000,
+          "married_filing_separately": 765000,
+          "head_of_household": 1145000
+        },
+        "personal_exemption_cents": {
+          "single": 530000,
+          "married_filing_jointly": 1060000,
+          "married_filing_separately": 530000,
+          "head_of_household": 530000
+        },
+        "dependent_exemption_cents": 530000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 125000,
+            "married_filing_jointly": 125000,
+            "married_filing_separately": 125000,
+            "head_of_household": 125000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5822; 2025 Vermont Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/TaxRateSched-2025.pdf",
+          "locator": "Schedules X, Y-1, Y-2 and Z",
+          "quote": "171,000 276,850 9,135.00 7.60% 171,000",
+          "quote_sha256": "9d7e836a871cd099d9b0846ea9f69f22beb5ff0d9612a15486e3c73dc2fb4f26",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. 5811(21); Filing Season FAQs",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/individual/filing-season-update",
+          "locator": "Personal Exemption",
+          "quote": "The Vermont personal exemption is $5,300 for tax year 2025.",
+          "quote_sha256": "0b1c645e14a97778a16c39eade2ed8e0845bd630461a8a16ac62066048537289",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form IN-111 instructions",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf",
+          "locator": "Line 4",
+          "quote": "You also receive an additional deduction of $1,250 for each standard deduction box checked on the federal Form 1040.",
+          "quote_sha256": "3bd1127ae454f358bd46cbb51cce2dd44073aba271adb26b55fb21f9532ecae7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 5075000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 12285000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 25630000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8470000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 20475000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 31205000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4235000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 10237500,
+              "rate": 6.6
+            },
+            {
+              "upTo": 15602500,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 6800000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 17550000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 28415000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 785000,
+          "married_filing_jointly": 1570000,
+          "married_filing_separately": 785000,
+          "head_of_household": 1180000
+        },
+        "personal_exemption_cents": {
+          "single": 540000,
+          "married_filing_jointly": 1080000,
+          "married_filing_separately": 540000,
+          "head_of_household": 540000
+        },
+        "dependent_exemption_cents": 540000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 130000,
+            "married_filing_jointly": 130000,
+            "married_filing_separately": 130000,
+            "head_of_household": 130000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5822; 2026 Form IN-114 instructions",
+          "role": "sets",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-114-Instr-2026.pdf",
+          "locator": "2026 Preliminary Vermont Tax Rates",
+          "quote": "175,500 284,150 9,373.00 7.60% 175,500",
+          "quote_sha256": "e118e45b04f6f18bd7858960b85a1924bfba566cb5b9316819a2b0545d4de280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Fall Tax Symposium, Department of Taxes",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf",
+          "locator": "2026 Personal Income Tax, Form IN-111",
+          "quote": "Vermont Personal Exemption has increased to $5,400 for 2026.",
+          "quote_sha256": "a1cd396a28f5a27c0558f801e10333571b611ea9a9503e0f1542314dc1ac8509",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Fall Tax Symposium, Department of Taxes",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf",
+          "locator": "2026 Personal Income Tax, Form IN-111",
+          "quote": "Additional Standard Deduction $1,300",
+          "quote_sha256": "831e3be4b24ae556b6a52f7f4aab2714905fe743e3378c0ea56867f98094793b",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "The department heads the 2026 income levels \"2026 Preliminary Vermont Tax Rates\", and the deduction and exemption come from its October 2026 slides for tax preparers. Check them against the 2026 return booklet. The department has posted a 2027 withholding guide, but its site refused the request to read it, so there is no 2027 version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vermont individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 4940000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 11970000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 24970000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8250000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 19945000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 30400000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4125000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 9972500,
+              "rate": 6.6
+            },
+            {
+              "upTo": 15200000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 6620000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 17100000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 27685000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 765000,
+          "married_filing_jointly": 1530000,
+          "married_filing_separately": 765000,
+          "head_of_household": 1145000
+        },
+        "personal_exemption_cents": {
+          "single": 530000,
+          "married_filing_jointly": 1060000,
+          "married_filing_separately": 530000,
+          "head_of_household": 530000
+        },
+        "dependent_exemption_cents": 530000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 125000,
+            "married_filing_jointly": 125000,
+            "married_filing_separately": 125000,
+            "head_of_household": 125000
+          }
+        }
+      }
+    },
+    {
+      "name": "Vermont individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 5075000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 12285000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 25630000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8470000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 20475000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 31205000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 4235000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 10237500,
+              "rate": 6.6
+            },
+            {
+              "upTo": 15602500,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 6800000,
+              "rate": 3.35
+            },
+            {
+              "upTo": 17550000,
+              "rate": 6.6
+            },
+            {
+              "upTo": 28415000,
+              "rate": 7.6
+            },
+            {
+              "upTo": null,
+              "rate": 8.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 785000,
+          "married_filing_jointly": 1570000,
+          "married_filing_separately": 785000,
+          "head_of_household": 1180000
+        },
+        "personal_exemption_cents": {
+          "single": 540000,
+          "married_filing_jointly": 1080000,
+          "married_filing_separately": 540000,
+          "head_of_household": 540000
+        },
+        "dependent_exemption_cents": 540000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 130000,
+            "married_filing_jointly": 130000,
+            "married_filing_separately": 130000,
+            "head_of_household": 130000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "tax.vermont.gov",
+      "path": "32 V.S.A. 5822; 2026 Form IN-114 instructions",
+      "locator": "2026 Preliminary Vermont Tax Rates"
+    }
+  ]
+}

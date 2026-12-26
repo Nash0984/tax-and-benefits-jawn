@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement-couple.nj",
+  "title": "SSI supplement paid by New Jersey, couple living independently",
+  "statement": "New Jersey adds $25.35 a month to SSI for a couple living alone or with others.",
+  "program": "ssi",
+  "agency": "New Jersey Department of Human Services",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": 2535,
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01415.058, supplement levels for January 2026",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415058",
+          "quote": "| | B | All | 1491.00 | 25.35 | 1516.35",
+          "quote_sha256": "a4f07614bc37c843fef7a242dfe5cfe335dcdc8183b551c8007503f9983b33f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, supplement levels for January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "quote": "| | B | All | 1544.00 | 25.35 | 1569.35",
+          "quote_sha256": "c563ccc9c4e636046d5e475ff11a7b596d2769f4beb43627ecf683a9ea980d62",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, supplement levels for January 2027",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "quote": "This amount is the total of the federal payment, the state supplement amount, and the lifeline payment.",
+          "quote_sha256": "6b67e1acaebd16297307ce3b81838ce60f2d31da038a6eda78ab222ceaf26e96",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by New Jersey, couple living independently",
+      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. SSA listed $25.36 in January 2004. The amount includes the Lifeline utility payment. SSA rounds a half cent up when it pays each spouse. The amount for one person is in workbook.snap-tanf-config.ssi-state-supplement.nj."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 2535
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NJ/ssi/ssi-state-supplement-couple-nj.json"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.param.children-under-21-charged-maximum",
+  "title": "Most children under 21 a family premium counts",
+  "statement": "A family health plan premium counts no more than the three oldest covered children under 21. Younger children are covered at no added premium.",
+  "program": "aca-marketplace",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2014-01-01"
+      },
+      "status": "active",
+      "value": 3,
+      "legal_basis": [
+        {
+          "citation": "45 CFR 147.102(c)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "The total premium for family coverage must be determined by summing the premiums for each individual family member. With respect to family members under the age of 21, the premiums for no more than the three oldest covered children must be taken into account in determining the total family premium.",
+          "quote_sha256": "714d8dd1501f8d1e4e2480cd0d506e89c9af12f1d1d386b92488a0ffb1a86e94",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 147.102(g)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "The provisions of this section apply for plan years (in the individual market, policy years) beginning on or after January 1, 2014.",
+          "quote_sha256": "a436e394c8f319b014bbc0fdbd21c41d4a801853719f4f48033071f315a5d561",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Most children under 21 a family premium counts",
+      "notes": "It does not decide premiums in New York and Vermont, which use family tiers. Everyone 21 or older is always counted."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three children",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 3
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/aca-marketplace/aca-param-children-under-21-charged-maximum.json"
+    }
+  ]
+}

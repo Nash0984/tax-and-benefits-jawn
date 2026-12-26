@@ -1,0 +1,578 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ms",
+  "title": "Individual income tax figures by tax year, Mississippi",
+  "description": "Holds, by tax year, what Mississippi's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Mississippi, tax year 2025: rates of 0 to 4.4 percent; a standard deduction of $2,300 single, $4,600 joint, $3,400 head of household; a personal exemption of $6,000 for a single filer; $1,500 for each dependent. Tax year 2026: rates of 0 to 4 percent; a standard deduction of $2,300 single, $4,600 joint, $3,400 head of household; a personal exemption of $6,000 for a single filer; $1,500 for each dependent. Tax year 2027: rates of 0 to 3.75 percent; a standard deduction of $2,300 single, $4,600 joint, $3,400 head of household; a personal exemption of $6,000 for a single filer; $1,500 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Mississippi Department of Revenue",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code 27-7-5; Mississippi Department of Revenue, General Information",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "|Tax Year 2025 |Excess of $10,000 of Taxable Income is taxed @ 4.4% |",
+          "quote_sha256": "8a12e5aa13d5099eea3a63aa7d1107417070022ead85d8353799ecddc772ef7f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Miss. Code 27-7-17 and 27-7-21",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Exemptions and standard deduction",
+          "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
+          "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code 27-7-5; Mississippi Department of Revenue, General Information",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "|Tax Year 2026 |Excess of $10,000 of Taxable Income is taxed @ 4% |",
+          "quote_sha256": "e880c0967af74fbd4f5897ce8cbf70aa4c086be73ae0731e622450b5dff7dac5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Miss. Code 27-7-17 and 27-7-21",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Exemptions and standard deduction",
+          "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
+          "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code 27-7-5; Mississippi Department of Revenue, General Information",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "|Tax Year 2027 |Excess of $10,000 of Taxable Income is taxed @ 3.75% |",
+          "quote_sha256": "32038c799359aab8c01d1a5c2a73742bccddb37c65f7be823ba643094f1c858f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Miss. Code 27-7-17 and 27-7-21",
+          "role": "sets",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Exemptions and standard deduction",
+          "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
+          "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
+      },
+      "notes": "The law sets later cuts to 3.5 percent for 2028, 3.25 percent for 2029 and 3 percent for 2030."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Mississippi individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4.4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      }
+    },
+    {
+      "name": "Mississippi individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      }
+    },
+    {
+      "name": "Mississippi individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 3.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 230000,
+          "married_filing_jointly": 460000,
+          "married_filing_separately": 230000,
+          "head_of_household": 340000
+        },
+        "personal_exemption_cents": {
+          "single": 600000,
+          "married_filing_jointly": 1200000,
+          "married_filing_separately": 600000,
+          "head_of_household": 800000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 150000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.dor.ms.gov",
+      "path": "Miss. Code 27-7-5; Mississippi Department of Revenue, General Information",
+      "locator": "Tax Rates"
+    }
+  ]
+}

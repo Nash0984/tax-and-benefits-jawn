@@ -1,0 +1,772 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ny",
+  "title": "Individual income tax figures by tax year, New York",
+  "description": "Holds, by tax year, what New York's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "New York, tax year 2025: rates of 4 to 10.9 percent; a standard deduction of $8,000 single, $16,050 joint, $11,200 head of household; $1,000 for each dependent. Tax year 2026: rates of 3.9 to 10.9 percent; a standard deduction of $8,000 single, $16,050 joint, $11,200 head of household; $1,000 for each dependent. Tax year 2027: rates of 3.8 to 10.9 percent; a standard deduction of $8,000 single, $16,050 joint, $11,200 head of household; $1,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "New York State Department of Taxation and Finance",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 4
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.25
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 32320000,
+              "rate": 6
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 4
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.25
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 26930000,
+              "rate": 6
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 601; 2025 Form IT-201 instructions",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "New York State tax rate schedule",
+          "quote": "|12,800 |17,650 |$512 |plus |4.5% |of the excess over |$12,800 |",
+          "quote_sha256": "b24c4c66cf01123e81a4a7a91753d3f2c8206eacdbd3f148729f0113599dfa9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 614 and 616; 2025 Form IT-201 instructions",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "New York State standard deduction table; line 36",
+          "quote": "The value of each New York State dependent exemption is $1,000.",
+          "quote_sha256": "29a9ba4865bdae39c4200eebe9ca23cd602b57d9f62dcc89585ab5deeff01937",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "There is no exemption for the filer or spouse. New York City and Yonkers taxes are in ny.local-income-tax.rates."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 3.9
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.15
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.4
+            },
+            {
+              "upTo": 32320000,
+              "rate": 5.9
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 3.9
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.15
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.4
+            },
+            {
+              "upTo": 26930000,
+              "rate": 5.9
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 601; 2026 instructions for Form IT-2105",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf",
+          "locator": "Tax rate schedules",
+          "quote": "12,800 17,650 $ 499 plus 4.40% of the excess over $12,800",
+          "quote_sha256": "78d6c757d33c9a57b401b0fdd43ffc5da89ea153ece6b78251139386fd9fb3c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 personal income tax changes",
+          "role": "explains",
+          "url": "https://www.tax.ny.gov/guidance/new/2026/income.htm",
+          "locator": "Personal income tax rates",
+          "quote": "These rate reductions will be phased in over a two-year period and fully implemented by 2027.",
+          "quote_sha256": "11f67b8de8cb933fb927b504c4b674ad29d2117685974d72956a38099629733f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 614 and 616; 2026 Form IT-201 instructions",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+          "locator": "New York State standard deduction table; line 36",
+          "quote": "The value of each New York State dependent exemption is $1,000.",
+          "quote_sha256": "29a9ba4865bdae39c4200eebe9ca23cd602b57d9f62dcc89585ab5deeff01937",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Points the deduction and exemption to the 2026 instructions, now published."
+      },
+      "notes": "There is no exemption for the filer or spouse. New York City and Yonkers taxes are in ny.local-income-tax.rates."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 3.8
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.05
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.3
+            },
+            {
+              "upTo": 32320000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 3.8
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.05
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.3
+            },
+            {
+              "upTo": 26930000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 601(a), (b) and (c)",
+          "role": "sets",
+          "url": "https://nysenate.gov/legislation/laws/TAX/601",
+          "locator": "Subparagraph (viii) of each subsection",
+          "quote": "Not over $12,800 3.80% of the New York taxable income",
+          "quote_sha256": "04bf005d4c7c5a0a740b1065cf8503cf9de1286adaada227eb24020944cfaadc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 614 and 616; 2025 Form IT-201 instructions",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "New York State standard deduction table; line 36",
+          "quote": "The value of each New York State dependent exemption is $1,000.",
+          "quote_sha256": "29a9ba4865bdae39c4200eebe9ca23cd602b57d9f62dcc89585ab5deeff01937",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "There is no exemption for the filer or spouse. New York City and Yonkers taxes are in ny.local-income-tax.rates. The 2027 standard deduction is the amount in force since 2018; it is not indexed."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 4
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.25
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 32320000,
+              "rate": 6
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 4
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.25
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 26930000,
+              "rate": 6
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      }
+    },
+    {
+      "name": "New York individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 3.9
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.15
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.4
+            },
+            {
+              "upTo": 32320000,
+              "rate": 5.9
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 3.9
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.15
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.4
+            },
+            {
+              "upTo": 26930000,
+              "rate": 5.9
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      }
+    },
+    {
+      "name": "New York individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 1715000,
+              "rate": 3.8
+            },
+            {
+              "upTo": 2360000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 2790000,
+              "rate": 5.05
+            },
+            {
+              "upTo": 16155000,
+              "rate": 5.3
+            },
+            {
+              "upTo": 32320000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 215535000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ny"
+          },
+          "head_of_household": [
+            {
+              "upTo": 1280000,
+              "rate": 3.8
+            },
+            {
+              "upTo": 1765000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 2090000,
+              "rate": 5.05
+            },
+            {
+              "upTo": 10765000,
+              "rate": 5.3
+            },
+            {
+              "upTo": 26930000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 161645000,
+              "rate": 6.85
+            },
+            {
+              "upTo": 500000000,
+              "rate": 9.65
+            },
+            {
+              "upTo": 2500000000,
+              "rate": 10.3
+            },
+            {
+              "upTo": null,
+              "rate": 10.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1605000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1120000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is $3,100 for a single filer whom another taxpayer can claim as a dependent.",
+          "When New York adjusted gross income is over $107,650, a tax computation takes back the benefit of the lower brackets. This rule leaves it out."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "nysenate.gov",
+      "path": "N.Y. Tax Law 601(a), (b) and (c)",
+      "locator": "Subparagraph (viii) of each subsection"
+    }
+  ]
+}

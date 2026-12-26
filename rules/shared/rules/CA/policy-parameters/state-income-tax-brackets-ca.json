@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.ca",
-  "title": "CA State Income Tax Brackets (TY2025)",
-  "statement": "CA state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "California income tax brackets, a single filer or a married person filing separately, tax years 2025, 2026",
+  "statement": "California's individual income tax brackets for a single filer or a married person filing separately. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "California Franchise Tax Board",
   "jurisdiction": "CA",
   "kind": "parameter",
   "entity": "household",
@@ -18,35 +19,35 @@
       "status": "active",
       "value": [
         {
-          "upTo": 1041200,
+          "upTo": 1107900,
           "rate": 1
         },
         {
-          "upTo": 2468400,
+          "upTo": 2626400,
           "rate": 2
         },
         {
-          "upTo": 3895900,
+          "upTo": 4145200,
           "rate": 4
         },
         {
-          "upTo": 5408100,
+          "upTo": 5754200,
           "rate": 6
         },
         {
-          "upTo": 6835000,
+          "upTo": 7272400,
           "rate": 8
         },
         {
-          "upTo": 34913700,
+          "upTo": 37147900,
           "rate": 9.3
         },
         {
-          "upTo": 41896100,
+          "upTo": 44577100,
           "rate": 10.3
         },
         {
-          "upTo": 69827400,
+          "upTo": 74295300,
           "rate": 11.3
         },
         {
@@ -56,15 +57,177 @@
       ],
       "legal_basis": [
         {
-          "citation": "Cal. Rev. & Tax. Code § 17041(a)(1); Cal. Rev. & Tax. Code § 17041(a)(2); Cal. Rev. & Tax. Code § 17041(a)(3)",
-          "role": "sets"
+          "citation": "Cal. Rev. & Tax. Code 17041; 2025 California Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-540-tax-rate-schedules.pdf",
+          "locator": "Schedule X",
+          "quote": "11,079 26,264 110.79 + 2.00% 11,079",
+          "quote_sha256": "402fc440fc20749e59aa0b3b096b126ebf6c7c9db1eb50212839e42f2a9d1696",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 CA state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the 2023 income levels. These are the levels the Franchise Tax Board prints for the year."
       }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 1145600,
+          "rate": 1
+        },
+        {
+          "upTo": 2715700,
+          "rate": 2
+        },
+        {
+          "upTo": 4286100,
+          "rate": 4
+        },
+        {
+          "upTo": 5949800,
+          "rate": 6
+        },
+        {
+          "upTo": 7519700,
+          "rate": 8
+        },
+        {
+          "upTo": 38410900,
+          "rate": 9.3
+        },
+        {
+          "upTo": 46092700,
+          "rate": 10.3
+        },
+        {
+          "upTo": 76821300,
+          "rate": 11.3
+        },
+        {
+          "upTo": null,
+          "rate": 12.3
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code 17041; 2026 California Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf",
+          "locator": "Schedule X",
+          "quote": "11,456 27,157 114.56 + 2.00% 11,456",
+          "quote_sha256": "6d1c0789397ebbfa0be25b7ebb553cd734a39192110afe50d6ce8ac9cb13902d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the 2023 income levels. These are the levels the Franchise Tax Board prints for the year."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "California brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 1107900,
+          "rate": 1
+        },
+        {
+          "upTo": 2626400,
+          "rate": 2
+        },
+        {
+          "upTo": 4145200,
+          "rate": 4
+        },
+        {
+          "upTo": 5754200,
+          "rate": 6
+        },
+        {
+          "upTo": 7272400,
+          "rate": 8
+        },
+        {
+          "upTo": 37147900,
+          "rate": 9.3
+        },
+        {
+          "upTo": 44577100,
+          "rate": 10.3
+        },
+        {
+          "upTo": 74295300,
+          "rate": 11.3
+        },
+        {
+          "upTo": null,
+          "rate": 12.3
+        }
+      ]
+    },
+    {
+      "name": "California brackets for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 1145600,
+          "rate": 1
+        },
+        {
+          "upTo": 2715700,
+          "rate": 2
+        },
+        {
+          "upTo": 4286100,
+          "rate": 4
+        },
+        {
+          "upTo": 5949800,
+          "rate": 6
+        },
+        {
+          "upTo": 7519700,
+          "rate": 8
+        },
+        {
+          "upTo": 38410900,
+          "rate": 9.3
+        },
+        {
+          "upTo": 46092700,
+          "rate": 10.3
+        },
+        {
+          "upTo": 76821300,
+          "rate": 11.3
+        },
+        {
+          "upTo": null,
+          "rate": 12.3
+        }
+      ]
     }
   ],
   "origin": [

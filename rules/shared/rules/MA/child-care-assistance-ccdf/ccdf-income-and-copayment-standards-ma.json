@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ma",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Massachusetts",
+  "statement": "The income a family may have to start and to keep child care assistance in Massachusetts, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $10,219 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Massachusetts Department of Early Education and Care",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 827300,
+          "3": 1021900,
+          "4": 1216600
+        },
+        "income_limit_step_per_person_monthly_cents": 194700,
+        "continuing_income_limit_monthly_cents_family_of_3": 1021900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 123895,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 12.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 11080,
+          "toddler_cents": 8696,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Massachusetts Department of Early Education and Care, Income Eligibility Table, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/fy27-smi-chart/download",
+          "locator": "85% SMI row, monthly column for families of two, three and four",
+          "quote": "85% SMI $99,271 $8,273 $122,629 $10,219 $145,987 $12,166 $169,345 $14,112 ... Effective October 1, 2026",
+          "quote_sha256": "949d7f3ec9d50ce78c9f1701684fb12ac355020baf9af605b1062f7e31fe48c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Early Education and Care, EEC Financial Assistance Parent Fee Table, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/fy27-parent-fee-chart/download",
+          "locator": "Fee level 28 and instructions",
+          "quote": "EEC FINANCIAL ASSISTANCE PARENT FEE TABLE - EFFECTIVE OCTOBER 1, 2026 ... | 85% SMI | 28 | 8044 | 8272.6 | 9922 | 10219.1 | 11825 | 12165.6 |",
+          "quote_sha256": "93cb26160d09c788d65ce5f466d18d72b6e0c60f4f573e4b354de595a1823eb1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts CCDF Plan, FFY 2025 to 2027, Amendment 3 (approved 2026-08-31)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/ma-eec-ccdf-state-plan-ffy-2025-2027-amend-3/download",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 2222.00 0.04 0.00 9874.00 1193.87 12.10 ... Center Care for Infants (6 months) 110.80 Per Day ... Center Care for Toddlers (18 months) 86.96 Per Day",
+          "quote_sha256": "773e1c4ce65351950b9828384a057dc325809f7c0549fd8807fd0904a927951d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee table for October 2026 replaces the fee at the October 2025 limit from the plan."
+      },
+      "notes": "Families may enter and continue up to 85 percent of the state median income since January 1, 2026. The copayment is worked out from the fee table: 15.6 percent of the part of $10,219 above the poverty guideline of $2,277, for full time care. Further children pay less. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 827300,
+          "3": 1021900,
+          "4": 1216600
+        },
+        "income_limit_step_per_person_monthly_cents": 194700,
+        "continuing_income_limit_monthly_cents_family_of_3": 1021900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 123895,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 12.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 11080,
+          "toddler_cents": 8696,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ma.json"
+    }
+  ]
+}

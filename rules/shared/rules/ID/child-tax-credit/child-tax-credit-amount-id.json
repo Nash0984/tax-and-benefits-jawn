@@ -1,0 +1,157 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.id",
+  "title": "Idaho Child Tax Credit, ended after tax year 2025",
+  "description": "The Idaho credit for each qualifying child, before it is limited to the tax owed. It ended after tax year 2025.",
+  "statement": "The credit was $205 for each qualifying child under 17 for tax years 2018 to 2025. The law ends it for tax years that start on or after January 1, 2026, so there is no credit from tax year 2026. It was not refundable: it could not be more than the Idaho tax owed, which this rule does not compute.",
+  "program": "child-tax-credit",
+  "agency": "Idaho State Tax Commission",
+  "jurisdiction": "ID",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "ctc_qualifying_children",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            20500,
+            {
+              "fact": "ctc_qualifying_children"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Idaho Code 63-3029L(1)",
+          "role": "sets",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/",
+          "locator": "63-3029L(1)",
+          "quote": "For taxable years beginning on or after January 1, 2018, and before January 1, 2026, there shall be allowed to a taxpayer a nonrefundable credit against the tax imposed by this chapter in the amount of two hundred five dollars ($205) with respect to each qualifying child of the taxpayer.",
+          "quote_sha256": "3a7edaa4fbc5becce75a56b716e9530dcce8cfdb54c746579812da69bad48bc6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Idaho individual income tax instructions, Form 40, line 24",
+          "role": "implements",
+          "url": "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046%5F03-02-2026.pdf",
+          "locator": "Line 24 Idaho Child Tax Credit Worksheet",
+          "quote": "Age 16 or under as of December 31, 2025.",
+          "quote_sha256": "04830c1aa900f6ce128855a882ead72c986412f54412bdba10827cc75fa73c01",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "Not refundable. A part-year resident gets a share of the credit, which this rule does not work out."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            0,
+            {
+              "fact": "ctc_qualifying_children"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Idaho Code 63-3029L(1)",
+          "role": "sets",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/",
+          "locator": "63-3029L(1)",
+          "quote": "For taxable years beginning on or after January 1, 2018, and before January 1, 2026, there shall be allowed to a taxpayer a nonrefundable credit against the tax imposed by this chapter in the amount of two hundred five dollars ($205) with respect to each qualifying child of the taxpayer.",
+          "quote_sha256": "3a7edaa4fbc5becce75a56b716e9530dcce8cfdb54c746579812da69bad48bc6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho State Tax Commission, Withholding tables updated for 2026",
+          "role": "explains",
+          "url": "https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/",
+          "quote": "The Idaho Child Tax Credit has sunsetted per Idaho Code section 63-3029L.",
+          "quote_sha256": "381ab999190cc776217aad5de0c39ba7d0dcd5a7f12c570bf48f28fbd5991567",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law ends the credit for tax years starting on or after January 1, 2026. Two 2026 bills to extend it (S1450 and H0782) did not become law."
+      },
+      "notes": "The credit is $0 from tax year 2026 because the law no longer allows it."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three children in 2025: $615",
+      "on": "2025-12-31",
+      "facts": {
+        "ctc_qualifying_children": 3
+      },
+      "expect": 61500
+    },
+    {
+      "name": "No children: no credit",
+      "on": "2025-12-31",
+      "facts": {
+        "ctc_qualifying_children": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Three children in 2026: the credit has ended",
+      "on": "2026-12-31",
+      "facts": {
+        "ctc_qualifying_children": 3
+      },
+      "expect": 0
+    },
+    {
+      "name": "One child in 2027: the credit has ended",
+      "on": "2027-06-30",
+      "facts": {
+        "ctc_qualifying_children": 1
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for ID. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

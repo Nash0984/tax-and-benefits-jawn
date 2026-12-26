@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2018-01-01"
       },
       "status": "active",
       "value": 1000000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Pennsylvania Unemployment Compensation Law, section 4(x)(1)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, PA row: \"18-26 Any size $10,000\" | July 2025 table: \"18-26 Any size $10,000\"",
-          "quote_sha256": "77ffd0676993879e3df7455df0f5ad6466f963c7867151bf367e007726eb883a"
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf",
+          "quote": "ten thousand dollars ($10,000) for calendar year 2018 and thereafter",
+          "quote_sha256": "e9ba158b9b32538f1f8f732e5d68e520f9e479d058e1de3ec4fb8a4e1be826f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Labor and Industry, Yearly Tax Highlights",
+          "role": "explains",
+          "url": "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights",
+          "locator": "2020 through 2027",
+          "quote": "The taxable wage base is $10,000 per employee per calendar year.",
+          "quote_sha256": "8e989a128df3c5f89d4978a25977ce86fb687ecc01ffb333ef68e729cc2aef1d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.75% 8.95%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The statute sets the amount for 2018 and every later year. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.75% 8.95%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2018-01-01",
+      "on": "2018-01-01",
+      "facts": {},
+      "expect": 1000000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 1000000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, PA row: \"18-26 Any size $10,000\" | July 2025 table: \"18-26 Any size $10,000\"",
-          "quote_sha256": "77ffd0676993879e3df7455df0f5ad6466f963c7867151bf367e007726eb883a"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.75% 8.95%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 1000000
     }
   ],
   "origin": [

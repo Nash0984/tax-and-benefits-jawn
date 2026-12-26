@@ -1,0 +1,377 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.nj",
+  "title": "Individual income tax figures by tax year, New Jersey",
+  "description": "Holds, by tax year, what New Jersey's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "New Jersey, tax years from 2025: rates of 1.4 to 10.75 percent; no standard deduction; a personal exemption of $1,000 for a single filer; $1,500 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "New Jersey Division of Taxation",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3500000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 7500000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 5000000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 7000000,
+              "rate": 2.45
+            },
+            {
+              "upTo": 8000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 15000000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3500000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 7500000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 5000000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 7000000,
+              "rate": 2.45
+            },
+            {
+              "upTo": 8000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 15000000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_or_disabled_cents": 100000,
+          "added_exemption_veteran_cents": 600000,
+          "added_exemption_dependent_in_college_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 54A:2-1; 2025 Form NJ-1040-X instructions",
+          "role": "sets",
+          "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040xi.pdf",
+          "locator": "2025 Tax Rate Schedules",
+          "quote": "40,000 75,000 .05525 – 1,492.50",
+          "quote_sha256": "9b7dba62c329200dcdb70d8c958670e081f80064e27a3881d164cafee9ce95ce",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 54A:3-1; New Jersey Income Tax, Exemptions",
+          "role": "sets",
+          "url": "https://www.nj.gov/treasury/taxation/njit2.shtml",
+          "locator": "Regular and dependent exemptions",
+          "quote": "You can claim a $1,500 exemption for each dependent child who qualifies as your dependent for federal tax purposes.",
+          "quote_sha256": "c92f8a206dd4dfa5fd9695d8283eb5a9c524c131f4fc0d04d1818e58fafbd6c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 NJ-1040NR instructions",
+          "role": "implements",
+          "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040nri.pdf",
+          "locator": "New Jersey Tax Rate Schedules 2026",
+          "quote": "$ 1,000,000 and over x .1075 = – $ 34,842.50 =",
+          "quote_sha256": "bc1cfc65851997342ad809d99e4e81a0999c12e8763bc3d94691a3b8255617a9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier. New Jersey has no standard deduction. The amounts are fixed in statute and are not indexed."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Jersey individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3500000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 7500000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 5000000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 7000000,
+              "rate": 2.45
+            },
+            {
+              "upTo": 8000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 15000000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3500000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 7500000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2000000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 5000000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 7000000,
+              "rate": 2.45
+            },
+            {
+              "upTo": 8000000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 15000000,
+              "rate": 5.525
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.37
+            },
+            {
+              "upTo": 100000000,
+              "rate": 8.97
+            },
+            {
+              "upTo": null,
+              "rate": 10.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 150000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_or_disabled_cents": 100000,
+          "added_exemption_veteran_cents": 600000,
+          "added_exemption_dependent_in_college_cents": 100000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.nj.gov",
+      "path": "N.J.S.A. 54A:2-1; 2025 Form NJ-1040-X instructions",
+      "locator": "2025 Tax Rate Schedules"
+    }
+  ]
+}

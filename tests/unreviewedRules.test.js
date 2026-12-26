@@ -52,7 +52,7 @@ test('a locally published release keeps the same rule for tables it has not revi
 
 test('every current shared rule that only lacks a review can be resolved, and is marked', () => {
   const release = installedSharedRules();
-  const asOf = '2026-12-25';
+  const asOf = '2026-12-26';
   const { counts } = release.currentness({ asOf, limit: 1 });
   // The only other unresolved rows are 8 retired rules that record no end date.
   assert.equal(counts.unresolved, 8);
@@ -78,7 +78,7 @@ test('every current shared rule that only lacks a review can be resolved, and is
 test('a shared evaluation and the rule list both say which rules are not yet reviewed', async () => {
   const release = installedSharedRules();
   const result = await evaluateSharedRules({
-    scope: { program: 'medicaid', jurisdiction: 'US', on: '2026-12-25' },
+    scope: { program: 'medicaid', jurisdiction: 'US', on: '2026-12-26' },
     targets: ['fr-us-medicaid-overall-eligible-gate'],
     facts: Object.fromEntries(['medicaid_category_ok', 'medicaid_income_ok', 'medicaid_residency_ok']
       .map((name) => [name, { value: true, unit: 'bool', period: 'none' }])),

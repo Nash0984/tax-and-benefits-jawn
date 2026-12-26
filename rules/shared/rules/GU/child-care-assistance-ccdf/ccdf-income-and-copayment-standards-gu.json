@@ -1,0 +1,193 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.gu",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Guam",
+  "statement": "The income a family may have to start and to keep child care assistance in Guam, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,455.63 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Guam Department of Public Health and Social Services",
+  "jurisdiction": "GU",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-04-04",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 522599,
+          "3": 645563,
+          "4": 768528
+        },
+        "income_limit_step_per_person_monthly_cents": 122965,
+        "continuing_income_limit_monthly_cents_family_of_3": 645563,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7500,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 441500,
+        "center_full_time_payment_rate": {
+          "infant_cents": 70000,
+          "toddler_cents": 63000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Guam CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2026-03-26)",
+          "role": "sets",
+          "url": "https://guamchildcare.com/sites/default/files/ccdf_state_plan_ffy_2025-2027_for_guam_amendment_01.pdf",
+          "locator": "Tables: income limits for families of three and four; copayments for a family of three; base payment rates for centers",
+          "quote": "3 7594.86 85.00 6455.63 ... 4 9041.50 85.00 7685.28 ... 3_ 4416.00 75.00 1.40 7685.00 75.00 0.70 ... Center Care for Infants (6 months) 700.00 Per Month ... Center Care for Toddlers (18 months) 630.00 Per Month",
+          "quote_sha256": "0bf90d2a262ca28a51c8ca5197862156cece7a877dcdb3055ea6dee3ae5565cb",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Guam bases its limit on the state median income of Hawaii for federal fiscal year 2022."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 433620,
+          "3": 535649,
+          "4": 637680
+        },
+        "income_limit_step_per_person_monthly_cents": 102031,
+        "continuing_income_limit_monthly_cents_family_of_3": 535649,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 2500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 366300,
+        "center_full_time_payment_rate": {
+          "infant_cents": 70000,
+          "toddler_cents": 63000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Guam Department of Public Health and Social Services, press release PR26-159 (September 3, 2026)",
+          "role": "sets",
+          "url": "https://www.guamchildcare.com/sites/default/files/pr26-159_dphss_announces_waitlist_for_ccdf_new_applicants_and_updated_income_guidelines_effective_october_1_2026.pdf",
+          "locator": "Income eligibility guidelines effective October 1, 2026",
+          "quote": "2 $ 52,034.45 $ 4,336.20 ... 3 $ 64,277.85 $ 5,356.49 ... 4 $ 76,521.55 $ 6,376.80",
+          "quote_sha256": "9987fa87ff126ff5058a6c72ee5146034331033a248a6adb951ea37849e882dd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Guam Child Care and Development Fund, sliding fee scale and maximum rates, fiscal year 2027",
+          "role": "sets",
+          "url": "https://guamchildcare.com/child-care-assistance-program",
+          "locator": "Sliding Fee Scale (Co-Pay Table) and maximum rates",
+          "quote": "| 3 | $0 - $3,663 | $3,664 - $5,357 | ... | Co-Pay per child | $0 | $25 | ... | Co-Pay Max per family | $0 | $75 | ... | 0-11 Months | $700 | $500 | $0 | ... | 12-35 Months | $630 | $472 | $0 |",
+          "quote_sha256": "b4f4bf8cb32abca5331771a6319b3f6bb8543584beddd6c24cb157e54bab13c1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A newer chart, for October 1, 2026, was found while checking every jurisdiction for newer charts."
+      },
+      "notes": "Guam now uses the state median income of Mississippi. The same limits apply at review. A family pays at most $75 a month for all its children, and nothing up to $3,663, which is above the poverty guideline. New families go on a waiting list."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Guam child care income and copayment standards on September 30, 2026",
+      "on": "2026-09-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 522599,
+          "3": 645563,
+          "4": 768528
+        },
+        "income_limit_step_per_person_monthly_cents": 122965,
+        "continuing_income_limit_monthly_cents_family_of_3": 645563,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7500,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 441500,
+        "center_full_time_payment_rate": {
+          "infant_cents": 70000,
+          "toddler_cents": 63000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    },
+    {
+      "name": "Guam child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 433620,
+          "3": 535649,
+          "4": 637680
+        },
+        "income_limit_step_per_person_monthly_cents": 102031,
+        "continuing_income_limit_monthly_cents_family_of_3": 535649,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 2500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 366300,
+        "center_full_time_payment_rate": {
+          "infant_cents": 70000,
+          "toddler_cents": 63000,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GU/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-gu.json"
+    }
+  ]
+}

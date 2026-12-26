@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2023-07-01"
       },
       "status": "active",
       "value": 66200,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "W. Va. Code 21A-6-10",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "WV $2,200 and wages in 2 qtrs 55% of 1/52 of median wages in worker's wage class $24 $662 $60 N/A Uniform duration 26 20 weeks or $1,500 in any qtr $9,500 1.40% 7.00% 2.50%",
-          "quote_sha256": "0dbffe77665b3b8aa9a5e4ef79265db3a9e69f0dfbc541794cd80441c77a7700"
+          "url": "https://code.wvlegislature.gov/21A-6-10/",
+          "quote": "For individuals with base period wages of $62,650 or more, the weekly benefit amount shall be $662.",
+          "quote_sha256": "e36e272e06a1dcefd2650ee6a28a52aa7763d242cf90c8229ad4009485a1736e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2023",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2023.pdf",
+          "locator": "West Virginia row, Weekly Benefit Amount, Maximum",
+          "quote": "wages in worker’s wage class $24 $662 $60 N/A Uniform duration 26",
+          "quote_sha256": "6cc0407acbed6b77265247c15ced45295f3d4d2387b457a82911924afd78e5de",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $24. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by July 1, 2023; the true start is not shown and may be earlier. The Labor Department table for January 2023 shows $630. The 2024 amendments to the section took effect on July 1, 2024 and kept $662. Minimum WBA July 2026: $24. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2023-07-01",
+      "on": "2023-07-01",
+      "facts": {},
+      "expect": 66200
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 66200,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "WV $2,200 and wages in 2 qtrs 55% of 1/52 of median wages in worker's wage class $24 $662 $60 N/A Uniform duration 26 20 weeks or $1,500 in any qtr $9,500 1.40% 7.00% 2.50%",
-          "quote_sha256": "0dbffe77665b3b8aa9a5e4ef79265db3a9e69f0dfbc541794cd80441c77a7700"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $24. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 66200
     }
   ],
   "origin": [

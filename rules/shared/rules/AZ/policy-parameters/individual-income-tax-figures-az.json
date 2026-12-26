@@ -1,0 +1,354 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.az",
+  "title": "Individual income tax figures by tax year, Arizona",
+  "description": "Holds, by tax year, what Arizona's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Arizona, tax year 2025: a flat 2.5 percent; a standard deduction of $15,750 single, $31,500 joint, $23,625 head of household; a credit of $100 for each dependent. Tax year 2026: a flat 2.5 percent; a standard deduction of $16,100 single, $32,200 joint, $24,150 head of household; a credit of $125 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Arizona Department of Revenue",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1575000,
+          "married_filing_jointly": 3150000,
+          "married_filing_separately": 1575000,
+          "head_of_household": 2362500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": 10000,
+        "limits": [
+          "The dependent credit of $100 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
+        ],
+        "other_figures": {
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. 43-1011, 43-1041 and 43-1073.01; 2025 Form 140 instructions",
+          "role": "sets",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf",
+          "locator": "Lines 43, 46 and 49",
+          "quote": "$ 31,500 for a married couple filing a joint return; and",
+          "quote_sha256": "af506416a0f32e244e84fbe951d03b6370ecf8dc26da33ee3f33d8c9eacfbfa4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1041",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01041.htm",
+          "locator": "Subsection A",
+          "quote": "In the case of a single person who is a head of a household, the standard deduction is $23,625, subject to subsection H of this section.",
+          "quote_sha256": "d0fd2e739bad030c330227f6e38cad10d7f19f0b9d02aeb1137477b6adda9e2f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 140 instructions",
+          "role": "implements",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf",
+          "locator": "Line 46",
+          "quote": "Multiply line 45 by 2.5% (.025) and enter the result.",
+          "quote_sha256": "ff4959aef6f4060503a8b6156c850bcb56a12aacb89cf9501a6f4325c752f262",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection E",
+          "quote": "A taxpayer is allowed an exemption of $2,100:",
+          "quote_sha256": "a80ef75ea14f596dec5cb828ad9a3c78eda0b34b5b79b1397f68034553b8b9db",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection A",
+          "quote": "A taxpayer is allowed an exemption of $1,500:",
+          "quote_sha256": "8192ae7bf2d4b8b3dde83b8432f05fb6bfa461973fbc7790363530d90110581c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1610000,
+          "married_filing_jointly": 3220000,
+          "married_filing_separately": 1610000,
+          "head_of_household": 2415000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": 12500,
+        "limits": [
+          "The dependent credit of $125 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
+        ],
+        "other_figures": {
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. 43-1041; 2026 Form 140 instructions",
+          "role": "sets",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf",
+          "locator": "Lines 43, 46 and 49",
+          "quote": "$125 for each qualifying dependent who is under 17 years of age at the end of the taxable year.",
+          "quote_sha256": "a62f1bfebde312c3139168546be85ba5f59cb8d1f041bb20ecc460714c7a0007",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1073.01",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01073-01.htm",
+          "locator": "Subsection B",
+          "quote": "$125 for each dependent who is under seventeen years of age at the end of the taxable year.",
+          "quote_sha256": "524e8dbf2a8b1c0330fee9b15e5f69ae55d57d1932d5f9e1249c56d0bcc07d78",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 140EZ instructions",
+          "role": "implements",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140EZ_i.pdf",
+          "locator": "Lines 7 and 9",
+          "quote": "Multiply line 8 by 2.5% (.025).",
+          "quote_sha256": "b0291c4d32c8cfdedbfc01711607e0021ad4f83ced3f0aaaa186871ffe6556c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection E",
+          "quote": "A taxpayer is allowed an exemption of $2,100:",
+          "quote_sha256": "a80ef75ea14f596dec5cb828ad9a3c78eda0b34b5b79b1397f68034553b8b9db",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection A",
+          "quote": "A taxpayer is allowed an exemption of $1,500:",
+          "quote_sha256": "8192ae7bf2d4b8b3dde83b8432f05fb6bfa461973fbc7790363530d90110581c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "HB 4168 of 2026 raised the dependent credit from $100 to $125 from January 1, 2026. The 2027 standard deduction had not been published when this was read. The rate for 2027 stays 2.5 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arizona individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1575000,
+          "married_filing_jointly": 3150000,
+          "married_filing_separately": 1575000,
+          "head_of_household": 2362500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": 10000,
+        "limits": [
+          "The dependent credit of $100 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
+        ],
+        "other_figures": {
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
+        }
+      }
+    },
+    {
+      "name": "Arizona individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 2.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1610000,
+          "married_filing_jointly": 3220000,
+          "married_filing_separately": 1610000,
+          "head_of_household": 2415000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": 12500,
+        "limits": [
+          "The dependent credit of $125 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
+        ],
+        "other_figures": {
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "azdor.gov",
+      "path": "A.R.S. 43-1041; 2026 Form 140 instructions",
+      "locator": "Lines 43, 46 and 49"
+    }
+  ]
+}

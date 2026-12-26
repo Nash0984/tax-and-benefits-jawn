@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "nyc.rent-freeze.income-limit",
+  "title": "NYC Rent Freeze Program (SCRIE and DRIE) yearly household income limit",
+  "statement": "The Rent Freeze Program is open to renters 62 or older, and to renters with disabilities, whose yearly household income is $75,000 or less. The limit was $50,000 before July 1, 2026.",
+  "program": "policy-parameters",
+  "agency": "New York City Department of Finance",
+  "jurisdiction": "NYC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2014-07-01",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": 5000000,
+      "legal_basis": [
+        {
+          "citation": "N.Y. Real Prop. Tax Law 467-b(3)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/RPT/467-B",
+          "quote": "fifty thousand dollars beginning July first, two thousand fourteen",
+          "quote_sha256": "cd9116352020f9a49e0d52176a49658684cce493aee3f71b574b228284c70e5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NYC Mayor's Office, November 25, 2026",
+          "role": "explains",
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mamdani-administration-and-city-legislative-partners-expand-rent",
+          "quote": "from $50,000 to $75,000",
+          "quote_sha256": "6075f56a14acbd4f4e6fb54b4adab129c47338346cd3e09addf029c6066aa97f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "NYC Rent Freeze Program (SCRIE and DRIE) yearly household income limit"
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": 7500000,
+      "legal_basis": [
+        {
+          "citation": "N.Y. Real Prop. Tax Law 467-b(3)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/RPT/467-B",
+          "quote": "seventy-five thousand dollars beginning July first, two thousand twenty-six.",
+          "quote_sha256": "7595270bed2bb7bb005cf76d4ceea840af5352abf45ead4f994dbc4c3112baad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NYC Department of Finance, Rent Freeze qualifications",
+          "role": "sets",
+          "url": "https://www.nyc.gov/site/rentfreeze/qualifications/qualifications.page",
+          "quote": "Income: The total combined income of all household members must be $75,000 or less",
+          "quote_sha256": "4f44127899ed639db49a8a8d279de3bf91a99e87e9002f3febc44b90bd223cb7",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "NYC Rent Freeze Program (SCRIE and DRIE) yearly household income limit",
+      "notes": "The City passed its law on October 22, 2026 and applied it back to July 1, 2026. The New York law that allows $75,000 runs to June 30, 2028."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-06-30",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": 5000000
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 7500000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NYC/policy-parameters/nyc-rent-freeze-income-limit.json"
+    }
+  ]
+}

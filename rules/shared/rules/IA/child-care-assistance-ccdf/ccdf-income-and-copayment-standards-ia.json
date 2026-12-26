@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ia",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Iowa",
+  "statement": "The income a family may have to start and to keep child care assistance in Iowa, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,642.67 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Iowa Department of Health and Human Services",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 288600,
+          "3": 364300,
+          "4": 440000
+        },
+        "income_limit_step_per_person_monthly_cents": 75700,
+        "continuing_income_limit_monthly_cents_family_of_3": 512300,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 445,
+          "per": "half day unit of care",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227699,
+        "center_full_time_payment_rate": {
+          "infant_cents": 25660,
+          "toddler_cents": 25660,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Department of Health and Human Services, Employees' Manual 13-G, Child Care Assistance (revised December 25, 2026)",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/3816/download",
+          "locator": "Income limits, Columns A, C and D",
+          "quote": "2 members $2,886 $3,608 ... 3 members $3,643 $4,554 ... 4 members $4,400 $5,500 ... 3 members $5,123 $5,693 $6,262",
+          "quote_sha256": "ff5860f8931034586608521817efc48193ae28718dc722f3cff99b53de9aee36",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Iowa Code section 237A.13(2)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/code/237A.13.pdf",
+          "locator": "Subsection 2",
+          "quote": "One hundred sixty percent of the federal poverty level applicable to the family size for children needing basic care.",
+          "quote_sha256": "45b855aa219ab47285433b75a317203accb2b0136335a4947007a37d5f2b8d72",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Department of Health and Human Services, CCA and CCA Plus Family Fee Chart, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/18656/download",
+          "locator": "Levels B and S",
+          "quote": "S 2,114 2,868 3,620 4,372 5,125 5,877 6,629 7,382 8,134 8,886 9,640 10,392 11,144 $4.45 $4.70 $4.95",
+          "quote_sha256": "ff7eb365eb884bcfbfac094f0be408763d92c3a36b0dc33636242f4619ad6bd9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Iowa CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2026-03-26)",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/13429/download?inline",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 2152.00 18.00 0.80 3443.00 188.00 5.50 ... Center Care for Infants (6 months) 256.60 Per Week ... Center Care for Toddlers (18 months) 256.60 Per Week",
+          "quote_sha256": "bb3fa62d9020ea0c4d64f426578f5a6601d5daadd9e5681f022149a13194b91b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The dollar limits printed in the agency's manual and the fee chart for July 2026 replace figures worked out or taken from the plan."
+      },
+      "notes": "The limits are 160 percent of the 2026 poverty guideline, which the statute sets; income must be less than the figure. A child with special needs may enter at 200 percent ($4,554). The continuing limit is 225 percent. Above it a family may stay in the exit program up to 250 percent ($5,693) and pays 33 to 60 percent of the cost of care. The copayment is for one child in care, and the fee starts at $2,277. The share of income is worked out for two units a day, five days a week. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 288600,
+          "3": 364300,
+          "4": 440000
+        },
+        "income_limit_step_per_person_monthly_cents": 75700,
+        "continuing_income_limit_monthly_cents_family_of_3": 512300,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 445,
+          "per": "half day unit of care",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227699,
+        "center_full_time_payment_rate": {
+          "infant_cents": 25660,
+          "toddler_cents": 25660,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ia.json"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.dc",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, District of Columbia",
+  "statement": "The income a family may have to start and to keep child care assistance in District of Columbia, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,455 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Office of the State Superintendent of Education",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-25"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 511000,
+          "3": 645500,
+          "4": 780000
+        },
+        "income_limit_step_per_person_monthly_cents": 134500,
+        "continuing_income_limit_monthly_cents_family_of_3": 946733,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1043,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 150,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 322750,
+        "center_full_time_payment_rate": {
+          "infant_cents": 9865,
+          "toddler_cents": 9865,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Office of the State Superintendent of Education, Sliding Fee Scale, effective October 25, 2024",
+          "role": "sets",
+          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/Sliding%20Fee%20Scale.pdf",
+          "locator": "Sliding fee scale and notes",
+          "quote": "291-300% $45,180 $61,320 $77,460 $93,600 $109,740 $10.43 $3.72 $5.21 $1.86 ... 431-440% $66,264 $89,936 $113,608 n/a n/a $17.84 $6.37 $8.92 $3.19",
+          "quote_sha256": "b4d65bc764a75e934a5d4ede712a26a2af8b08c44024d936e52b4a46ee40bb28",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "District of Columbia CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/CCDF%20FFY%202025-2027%20For%20District%20of%20Columbia.pdf",
+          "locator": "Tables: state median income and limit for a family of three; copayments for a family of three; base payment rates for centers",
+          "quote": "3 11176.00 58.00 6455.00 ... 3_ 3443.00 40.16 1.20 6455.00 225.90 3.50 ... Center Care for Infants (6 months) 98.65 Per Day ... Center Care for Toddlers (18 months) 98.65 Per Day",
+          "quote_sha256": "a3cc3b3631d65e05a8622fb84605b7261883a98f2f51c616b258af02cdd1b471",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The limit and the daily copayment printed in the agency's own scale replace figures worked out from the plan."
+      },
+      "notes": "The District publishes yearly limits; the monthly figures are one twelfth. The scale is on the 2024 poverty guideline and no newer one is posted. The continuing limit is the last income the scale serves for a family of three ($113,608 a year). The rule behind it is 85 percent of the state median income, $9,499.60 a month on the plan's median of $11,176. The copayment is for the first child in full time care; the second pays $3.72 and further children pay nothing. New families have been on a waiting list since May 12, 2026. D.C. Code 4-410.03 would raise the entry limit to 400 percent, but it is marked as not funded. A weekly amount is turned into a monthly one at 52 weeks over 12 months, and a daily one at 5 days a week, only to work out the share of income. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "District of Columbia child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 511000,
+          "3": 645500,
+          "4": 780000
+        },
+        "income_limit_step_per_person_monthly_cents": 134500,
+        "continuing_income_limit_monthly_cents_family_of_3": 946733,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1043,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 150,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 322750,
+        "center_full_time_payment_rate": {
+          "infant_cents": 9865,
+          "toddler_cents": 9865,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-dc.json"
+    }
+  ]
+}

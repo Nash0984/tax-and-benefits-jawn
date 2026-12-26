@@ -15,59 +15,53 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-02-02"
       },
       "status": "active",
       "value": 35000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "South Carolina Revenue and Fiscal Affairs Office, fiscal impact statement on S. 0274",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, SC row: \"50% of HQ avg weekly wage $42 $350 1/4 WBA\" | July 2025 table: \"50% of HQ avg weekly wage $42 $350 1/4 WBA\"",
-          "quote_sha256": "1b05781e9d6b34a24b647995642aace2be4407ff3939c40301086a1916567151"
+          "url": "https://www.scstatehouse.gov/sess126_2025-2026/fiscalimpactstatements/S0274%202025-01-28%20introduced.pdf",
+          "quote": "all new unemployment insurance claims with an effective date on or after February 2, 2025",
+          "quote_sha256": "d0a1e72e0ecd2449f2e2bf9dce6cbf39968ec7a77cb25874f4b9c1f1a3da6a60",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Carolina Department of Employment and Workforce, Weekly Benefit Amount",
+          "role": "sets",
+          "url": "https://dew.sc.gov/individuals/how-unemployment-insurance-works/weekly-benefit-amount",
+          "quote": "ranges from a minimum of $42 a week to a maximum of $350 a week, before taxes",
+          "quote_sha256": "c097ff9f309b8b4939653ef87a747e5060821de93fd18c272df8886019df170c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $42. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims with an effective date on or after February 2, 2025. The agency sets the amount and raised it from $326. Minimum WBA July 2026: $42. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-02-02",
+      "on": "2025-02-02",
+      "facts": {},
+      "expect": 35000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 35000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, SC row: \"50% of HQ avg weekly wage $42 $350 1/4 WBA\" | July 2025 table: \"50% of HQ avg weekly wage $42 $350 1/4 WBA\"",
-          "quote_sha256": "1b05781e9d6b34a24b647995642aace2be4407ff3939c40301086a1916567151"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $42. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 35000
     }
   ],
   "origin": [

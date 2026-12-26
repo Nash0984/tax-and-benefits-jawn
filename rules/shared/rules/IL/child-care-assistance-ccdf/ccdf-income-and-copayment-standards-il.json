@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.il",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Illinois",
+  "statement": "The income a family may have to start and to keep child care assistance in Illinois, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,123 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Illinois Department of Early Childhood",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 405800,
+          "3": 512300,
+          "4": 618800
+        },
+        "income_limit_step_per_person_monthly_cents": 106500,
+        "continuing_income_limit_monthly_cents_family_of_3": 626100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 35100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6700,
+          "toddler_cents": 6700,
+          "per": "day",
+          "area": "the most populous region"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Illinois Department of Early Childhood, CCAP Eligibility Rates, 2026 FPL and SMI levels",
+          "role": "sets",
+          "url": "https://idec.illinois.gov/forparents/child-care-assistance-program/ccap-eligibility-rates.html",
+          "locator": "Monthly Income Guideline",
+          "quote": "|2 |$4,058 |$4,959 |$6,172 | ... |3 |$5,123 |$6,261 |$7,624 | ... |4 |$6,188 |$7,563 |$9,077 |",
+          "quote_sha256": "1ebb2f37467e976fa0961f353c9cfef5f6eff871ec0252fc9dfc95e6027e31f8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois Department of Early Childhood, form IL444-3455B, Important Parent Co-Payment Information, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://idec.illinois.gov/content/dam/soi/en/web/idec/documents/pages/ccap-for-providers/IL444-3455B%20DEC%20-%20Important%20Parent%20Co-Payment%20Information%207.1.26.pdf",
+          "locator": "Table A, family size 3",
+          "quote": "0 - 2277 1.00 ... 5010 - 5123 351.00 ... 6148 - 6261 430.00",
+          "quote_sha256": "29e28e13a6359a4774ab28fa1565fdd478efe00aaa91356fa71ff5914bcf331e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois CCDF Plan, FFY 2025 to 2027",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=163746",
+          "locator": "Questions 3.1.2 and 4.3.2",
+          "quote": "|3 |1.00 |1.00 |0.04% |$4,881 |$335.00 |6.80% | ... Center Care for Infants (6 months) |$67.00/day ... Center Care for Toddlers (18 months) |$67.00/day",
+          "quote_sha256": "059d0bf445661a4668f6438f4ed86d83f7f3d6b035bd1fe192b4e465cde0ef34",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The agency's own tables for July 2026 fill the continuing limit and replace the 2024 copayment."
+      },
+      "notes": "The continuing limit is 275 percent of the poverty guideline, for another 12 months. A family between that and 85 percent of the state median income ($7,624) keeps help for three more months. The lowest incomes pay $1 a month. The copayment is half as much in school months when every child is of school age and in part day care. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 405800,
+          "3": 512300,
+          "4": 618800
+        },
+        "income_limit_step_per_person_monthly_cents": 106500,
+        "continuing_income_limit_monthly_cents_family_of_3": 626100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 35100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6700,
+          "toddler_cents": 6700,
+          "per": "day",
+          "area": "the most populous region"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-il.json"
+    }
+  ]
+}

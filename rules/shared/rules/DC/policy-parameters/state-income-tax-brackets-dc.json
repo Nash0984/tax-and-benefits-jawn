@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.dc",
-  "title": "DC State Income Tax Brackets (TY2025)",
-  "statement": "DC state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "District of Columbia income tax brackets, every filing status, tax years from 2025",
+  "statement": "District of Columbia's individual income tax brackets for every filing status. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "DC Office of Tax and Revenue",
   "jurisdiction": "DC",
   "kind": "parameter",
   "entity": "household",
@@ -12,8 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": [
@@ -48,15 +48,71 @@
       ],
       "legal_basis": [
         {
-          "citation": "D.C. Code § 47-1806.03(a)(1); D.C. Code § 47-1806.03(a)(2); D.C. Code § 47-1806.03(a)(3)",
-          "role": "sets"
+          "citation": "D.C. Code 47-1806.03; DC Individual and Fiduciary Income Tax Rates",
+          "role": "sets",
+          "url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+          "locator": "Tax rates for tax years beginning after 12/31/2021",
+          "quote": "|Over $40,000 but not over $60,000 |$2,200, plus 6.5% of the excess over $40,000. |",
+          "quote_sha256": "dab9d41e003b80b40e4f63027eb85420d921971b8bf4d3766b12648f1aaa9bae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 D-40ES booklet",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf",
+          "locator": "Tax Rate Table",
+          "quote": "Over $60,000 but not over $250,000 $3,500, plus 8.5% of the excess over $60,000",
+          "quote_sha256": "d0252fcc6b1fe7511a15f0c0a25581ff26c593b8209ae9874fe496c5cb1619b4",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 DC state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figures were right but had no link and ended with 2025. The same rates have applied since tax year 2022 and have no end date."
+      },
+      "notes": "The rates have applied since tax years beginning after December 31, 2021; the record starts with 2025."
+    }
+  ],
+  "tests": [
+    {
+      "name": "District of Columbia brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 1000000,
+          "rate": 4
+        },
+        {
+          "upTo": 4000000,
+          "rate": 6
+        },
+        {
+          "upTo": 6000000,
+          "rate": 6.5
+        },
+        {
+          "upTo": 25000000,
+          "rate": 8.5
+        },
+        {
+          "upTo": 50000000,
+          "rate": 9.25
+        },
+        {
+          "upTo": 100000000,
+          "rate": 9.75
+        },
+        {
+          "upTo": null,
+          "rate": 10.75
+        }
+      ]
     }
   ],
   "origin": [

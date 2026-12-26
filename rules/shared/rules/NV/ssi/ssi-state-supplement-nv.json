@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.nv",
+  "title": "SSI supplement paid by Nevada, person or couple living independently",
+  "statement": "Nevada adds $36.40 a month to SSI for a person 65 or older living independently and $74.46 for a couple who are both 65 or older. A blind person gets $109.30 and a blind couple $374.60. People who get SSI because of another disability get no supplement.",
+  "program": "ssi",
+  "agency": "Nevada Division of Social Services",
+  "jurisdiction": "NV",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-01-01"
+      },
+      "status": "active",
+      "value": {
+        "aged_individual_cents": 3640,
+        "aged_couple_cents": 7446,
+        "blind_individual_cents": 10930,
+        "blind_couple_cents": 37460,
+        "disabled_individual_cents": 0,
+        "disabled_couple_cents": 0
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004, Nevada",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/nv.html",
+          "quote": "| Aged | | 600.40 | 920.46 | 36.40 | 74.46 |",
+          "quote_sha256": "0f8e27643c5b204fe5186acf5cad9bd9056612d111140322ff49e8fafd0fea98",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004, Nevada",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/nv.html",
+          "quote": "| Blind | | 673.30 | 1,220.60 a | 109.30 | 374.60 a |",
+          "quote_sha256": "aeeda5a76166738e5ac2dbecea209885576982ad755c6a6d07cbb6ac091a0294",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004, Nevada",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/nv.html",
+          "quote": "State does not have an assistance program for disabled persons.",
+          "quote_sha256": "4243bd795782f911cdbd0bf71918c5939f90f7c414a137711261cbe7715e63d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, supplement levels for January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "quote": "| A | A | Aged | 1029.00 | 36.40 | 1065.40 |",
+          "quote_sha256": "716d2d291d93f8f200a754554d4468c5aa9682165c7ab46a6b02bd42a230b06f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01415.059, supplement levels for January 2027",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501415059",
+          "quote": "| | A | Aged/Aged | 1544.00 | 74.46 | 1618.46 |",
+          "quote_sha256": "55af76d9d33d228eef11233e4001b06861001036e9c4151e4155555901aa791c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Nevada, person or couple living independently",
+      "notes": "In effect by January 1, 2004; the true start is not shown and may be earlier. The amounts are the same in 2026 and 2027. A couple in two different groups gets a different amount, such as $224.53 for one aged and one blind spouse. The amounts differ for people living in someone else's household."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "aged_individual_cents": 3640,
+        "aged_couple_cents": 7446,
+        "blind_individual_cents": 10930,
+        "blind_couple_cents": 37460,
+        "disabled_individual_cents": 0,
+        "disabled_couple_cents": 0
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NV/ssi/ssi-state-supplement-nv.json"
+    }
+  ]
+}

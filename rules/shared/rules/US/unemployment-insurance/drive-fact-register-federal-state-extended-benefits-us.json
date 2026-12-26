@@ -16,7 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-10-22"
+        "from": "1970-08-10"
       },
       "status": "active",
       "value": "Permanent program under Pub. L. 91-373; payable when a jurisdiction's indicators are on (20 CFR 615.12)",
@@ -26,20 +26,35 @@
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleC-chap23-sec3304.htm",
           "quote": "(11) extended compensation shall be payable as provided by the Federal-State Extended Unemployment Compensation Act of 1970; ... The Federal-State Extended Unemployment Compensation Act of 1970, referred to in subsecs. (a)(11) and (c), is Pub. L. 91-373, title II, Aug. 10, 1970, 84 Stat. 708, which is set out as a note below.",
-          "quote_sha256": "93483231329304fb9962de372786af05e717b46e3c2b308de6b6cccf3f494ee4"
+          "quote_sha256": "93483231329304fb9962de372786af05e717b46e3c2b308de6b6cccf3f494ee4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The record began on the day it was imported. The program dates from Pub. L. 91-373, approved August 10, 1970."
       },
       "title": "Federal-State Extended Benefits",
-      "notes": "Trigger thresholds not captured. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: eCFR Part 615; 26 U.S.C. 3304 LII notes."
+      "notes": "The act was approved on August 10, 1970. The first weeks payable came later, on dates each jurisdiction and the act set. Trigger thresholds not captured."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 1970-08-10",
+      "on": "1970-08-10",
+      "facts": {},
+      "expect": "Permanent program under Pub. L. 91-373; payable when a jurisdiction's indicators are on (20 CFR 615.12)"
+    },
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Permanent program under Pub. L. 91-373; payable when a jurisdiction's indicators are on (20 CFR 615.12)"
     }
   ],
   "origin": [

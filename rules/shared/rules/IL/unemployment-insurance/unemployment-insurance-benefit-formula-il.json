@@ -1,0 +1,383 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.il",
+  "title": "Unemployment insurance benefit formula and wage tests, Illinois",
+  "statement": "Illinois pays 47 percent of the average weekly wage in the two highest quarters, at least $51, rounded up. A person needs $1,600 in the base period with $440 outside the highest quarter. Half the weekly benefit in earnings is ignored. Benefit years that begin in 2029 pay 40.8 percent.",
+  "program": "unemployment-insurance",
+  "agency": "Illinois Department of Employment Security",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.2,
+        "employer_contribution_percent_maximum": 6.5,
+        "employer_contribution_percent_new_employer": 2.8,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      },
+      "legal_basis": [
+        {
+          "citation": "820 ILCS 405/401(I)(B), text after amendment by P.A. 104-839",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082004050K401.htm",
+          "quote": "Except as otherwise provided in this Section, with respect to any benefit year beginning on or after January 6, 2008, an individual's weekly benefit amount shall be 47% of the individual's prior average weekly wage, rounded (if not already a multiple of one dollar) to the next higher dollar; provided, however, that the weekly benefit amount cannot exceed the maximum weekly benefit amount and cannot be less than $51.",
+          "quote_sha256": "c8f053eacc35390ced27eba742fd63eb78ef87a6d471f54345281b936c051661",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDES, Table of Weekly Benefit Amounts, CLI110L (benefit years from January 1, 2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/CLI110L.pdf",
+          "quote": "Minimum Qualifying Wages: In Base Period = $1600 Outside High Quarter = $440 ... | $800.00 - $2,820.99 | $31.00 - $108.00 | $51.00 | $15.00 | $66.00 | $26.00 | $77.00 |",
+          "quote_sha256": "fe933a84ce99cead5cfd70430086931f4bd81ef3ca754eea330b7b07e9c7a85e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "IL | $1,600; $440 outside HQ | 47% of claimant’s AWW in 2 highest qtrs | $51 - $77 | $628 - $859 | 1/2 WBA | Lesser of 26 x WBA (plus DA) or BP wages | Uniform duration 26 | 20 weeks or $1,500 in any qtr | $14,250 | 0.20% 6.50% 2.80%",
+          "quote_sha256": "342d9d7b1404c328a91e7675bcf1a71165e118863544f3fb19bc44fb9f4bb9e7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois Public Act 104-839 (SB 807, enrolled), sections 401 and 403",
+          "role": "changes",
+          "url": "https://ilga.gov/Legislation/BillStatus/FullText?DocName=10400SB0807enr&DocNum=807&DocTypeID=SB&GAID=18&LegDocId=198308&LegID=158518&Print=1&Session=&SessionID=114&SpecSess=",
+          "locator": "The bill prints the new words next to the struck ones: 2029 replaces 2027, 2030 replaces 2028 and 40.8% replaces 40.6%",
+          "quote": "With respect to any benefit year beginning on or after January 1, 2029 2027 and before January 1, 2030 2028, an individual's weekly benefit amount shall be 40.8% 40.6% of the individual's prior average weekly wage ... Section 99. Effective date. This Act takes effect January 1, 2027.",
+          "quote_sha256": "dd7956c373c4540b8c33dd19ee533e93dcfe47d809c471aba0170bd43f4c26a3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2026 contribution rates had been carried through 2028. This version now ends with 2026."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Illinois",
+      "notes": "The average weekly wage is the two highest quarters divided by 26. A dependent spouse or child adds an allowance. An earlier law would have cut 2027 to 40.6 percent and 23 weeks. Public Act 104-839 moved that cut to 2029. The contribution rates are those of 2026. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.2,
+        "employer_contribution_percent_maximum": 7.6,
+        "employer_contribution_percent_new_employer": 3.2,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      },
+      "legal_basis": [
+        {
+          "citation": "820 ILCS 405/401(I)(B), text after amendment by P.A. 104-839",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082004050K401.htm",
+          "quote": "Except as otherwise provided in this Section, with respect to any benefit year beginning on or after January 6, 2008, an individual's weekly benefit amount shall be 47% of the individual's prior average weekly wage, rounded (if not already a multiple of one dollar) to the next higher dollar; provided, however, that the weekly benefit amount cannot exceed the maximum weekly benefit amount and cannot be less than $51.",
+          "quote_sha256": "c8f053eacc35390ced27eba742fd63eb78ef87a6d471f54345281b936c051661",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois Public Act 104-839 (SB 807, enrolled), sections 401 and 403",
+          "role": "changes",
+          "url": "https://ilga.gov/Legislation/BillStatus/FullText?DocName=10400SB0807enr&DocNum=807&DocTypeID=SB&GAID=18&LegDocId=198308&LegID=158518&Print=1&Session=&SessionID=114&SpecSess=",
+          "locator": "The bill prints the new words next to the struck ones: 2029 replaces 2027, 2030 replaces 2028 and 40.8% replaces 40.6%",
+          "quote": "With respect to any benefit year beginning on or after January 1, 2029 2027 and before January 1, 2030 2028, an individual's weekly benefit amount shall be 40.8% 40.6% of the individual's prior average weekly wage ... Section 99. Effective date. This Act takes effect January 1, 2027.",
+          "quote_sha256": "dd7956c373c4540b8c33dd19ee533e93dcfe47d809c471aba0170bd43f4c26a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDES, Table of Weekly Benefit Amounts, CLI110L (benefit years from January 1, 2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/CLI110L.pdf",
+          "quote": "Minimum Qualifying Wages: In Base Period = $1600 Outside High Quarter = $440 ... | $800.00 - $2,820.99 | $31.00 - $108.00 | $51.00 | $15.00 | $66.00 | $26.00 | $77.00 |",
+          "quote_sha256": "fe933a84ce99cead5cfd70430086931f4bd81ef3ca754eea330b7b07e9c7a85e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDES, 2027 State Experience Factor and Employers' UI Contribution Rates, EA-50 (11/2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/EA-50-2027.pdf",
+          "quote": "The minimum contribution rate for 2027 is 0.750% (0.2% x 118% plus the 0.550% Fund Building Rate). The maximum contribution rate for 2027 is 8.150% (6.400% x 118% plus the 0.550% Fund Building Rate).",
+          "quote_sha256": "610f1a22fdad48f3ac06114bb0dca2d547f7cf55fca591f2618c09a118a382b9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IDES, 2027 State Experience Factor and Employers' UI Contribution Rates, EA-50 (11/2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/EA-50-2027.pdf",
+          "quote": "The above entry rate of 3.750% includes the 0.550% Fund Building Rate in effect for 2027.",
+          "quote_sha256": "9b06458eeb1b58c2c4ad6fb4d9d1250461c03755047c1632a3d9ae45e4e3f584",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2026 contribution rates had been carried through 2028. The agency has published the 2027 rates."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Illinois",
+      "notes": "The average weekly wage is the two highest quarters divided by 26. A dependent spouse or child adds an allowance. An earlier law would have cut 2027 to 40.6 percent and 23 weeks. Public Act 104-839 moved that cut to 2029. The contribution rates are the agency's 2027 rates less the 0.55 percent fund building rate: 0.75, 8.15 and 3.75 percent become 0.2, 7.6 and 3.2. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2028-01-01",
+        "to": "2028-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      },
+      "legal_basis": [
+        {
+          "citation": "820 ILCS 405/401(I)(B), text after amendment by P.A. 104-839",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082004050K401.htm",
+          "quote": "Except as otherwise provided in this Section, with respect to any benefit year beginning on or after January 6, 2008, an individual's weekly benefit amount shall be 47% of the individual's prior average weekly wage, rounded (if not already a multiple of one dollar) to the next higher dollar; provided, however, that the weekly benefit amount cannot exceed the maximum weekly benefit amount and cannot be less than $51.",
+          "quote_sha256": "c8f053eacc35390ced27eba742fd63eb78ef87a6d471f54345281b936c051661",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois Public Act 104-839 (SB 807, enrolled), sections 401 and 403",
+          "role": "changes",
+          "url": "https://ilga.gov/Legislation/BillStatus/FullText?DocName=10400SB0807enr&DocNum=807&DocTypeID=SB&GAID=18&LegDocId=198308&LegID=158518&Print=1&Session=&SessionID=114&SpecSess=",
+          "locator": "The bill prints the new words next to the struck ones: 2029 replaces 2027, 2030 replaces 2028 and 40.8% replaces 40.6%",
+          "quote": "With respect to any benefit year beginning on or after January 1, 2029 2027 and before January 1, 2030 2028, an individual's weekly benefit amount shall be 40.8% 40.6% of the individual's prior average weekly wage ... Section 99. Effective date. This Act takes effect January 1, 2027.",
+          "quote_sha256": "dd7956c373c4540b8c33dd19ee533e93dcfe47d809c471aba0170bd43f4c26a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDES, Table of Weekly Benefit Amounts, CLI110L (benefit years from January 1, 2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/CLI110L.pdf",
+          "quote": "Minimum Qualifying Wages: In Base Period = $1600 Outside High Quarter = $440 ... | $800.00 - $2,820.99 | $31.00 - $108.00 | $51.00 | $15.00 | $66.00 | $26.00 | $77.00 |",
+          "quote_sha256": "fe933a84ce99cead5cfd70430086931f4bd81ef3ca754eea330b7b07e9c7a85e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2026 contribution rates had been carried through 2028. The 2028 rates are not published."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Illinois",
+      "notes": "The average weekly wage is the two highest quarters divided by 26. A dependent spouse or child adds an allowance. An earlier law would have cut 2027 to 40.6 percent and 23 weeks. Public Act 104-839 moved that cut to 2029. The 2028 contribution rates are not published yet. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2029-01-01",
+        "to": "2029-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 40.8,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      },
+      "legal_basis": [
+        {
+          "citation": "Illinois Public Act 104-839 (SB 807, enrolled), sections 401 and 403",
+          "role": "changes",
+          "url": "https://ilga.gov/Legislation/BillStatus/FullText?DocName=10400SB0807enr&DocNum=807&DocTypeID=SB&GAID=18&LegDocId=198308&LegID=158518&Print=1&Session=&SessionID=114&SpecSess=",
+          "locator": "The bill prints the new words next to the struck ones: 2029 replaces 2027, 2030 replaces 2028 and 40.8% replaces 40.6%",
+          "quote": "With respect to any benefit year beginning on or after January 1, 2029 2027 and before January 1, 2030 2028, an individual's weekly benefit amount shall be 40.8% 40.6% of the individual's prior average weekly wage ... Section 99. Effective date. This Act takes effect January 1, 2027.",
+          "quote_sha256": "dd7956c373c4540b8c33dd19ee533e93dcfe47d809c471aba0170bd43f4c26a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "820 ILCS 405/401(I)(B), text after amendment by P.A. 104-839",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082004050K401.htm",
+          "quote": "Except as otherwise provided in this Section, with respect to any benefit year beginning on or after January 6, 2008, an individual's weekly benefit amount shall be 47% of the individual's prior average weekly wage, rounded (if not already a multiple of one dollar) to the next higher dollar; provided, however, that the weekly benefit amount cannot exceed the maximum weekly benefit amount and cannot be less than $51.",
+          "quote_sha256": "c8f053eacc35390ced27eba742fd63eb78ef87a6d471f54345281b936c051661",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDES, Table of Weekly Benefit Amounts, CLI110L (benefit years from January 1, 2026)",
+          "role": "sets",
+          "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/CLI110L.pdf",
+          "quote": "Minimum Qualifying Wages: In Base Period = $1600 Outside High Quarter = $440 ... | $800.00 - $2,820.99 | $31.00 - $108.00 | $51.00 | $15.00 | $66.00 | $26.00 | $77.00 |",
+          "quote_sha256": "fe933a84ce99cead5cfd70430086931f4bd81ef3ca754eea330b7b07e9c7a85e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Illinois",
+      "notes": "Enacted law for benefit years that begin in 2029. The total payable is also cut to 24 weeks that year. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.2,
+        "employer_contribution_percent_maximum": 6.5,
+        "employer_contribution_percent_new_employer": 2.8,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.2,
+        "employer_contribution_percent_maximum": 7.6,
+        "employer_contribution_percent_new_employer": 3.2,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      }
+    },
+    {
+      "name": "In force on 2028-01-01",
+      "on": "2028-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": 7700,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 47,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      }
+    },
+    {
+      "name": "In force on 2029-01-01",
+      "on": "2029-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 5100,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 40.8,
+        "base_period_wages_minimum_cents": 160000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 50,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "wages_outside_high_quarter_minimum_cents": 44000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/unemployment-insurance/unemployment-insurance-benefit-formula-il.json"
+    }
+  ]
+}

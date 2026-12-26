@@ -1,0 +1,195 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.va",
+  "title": "Cash assistance (TANF) figures, Virginia",
+  "statement": "The main cash assistance (TANF) figures for Virginia: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Virginia Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": {
+          "most_any_unit_gets_group_ii": {
+            "any": 72300
+          },
+          "most_any_unit_gets_group_iii": {
+            "any": 86100
+          }
+        },
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": 24,
+        "periodic_window_months": 48,
+        "months_off_after_periodic_limit": 24,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.va"
+          ],
+          "time_limit": [
+            "ontology.va-tanf-time-limit-24"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.va"
+          ],
+          "income_limits": [
+            "tanf.gross-income-limit.va"
+          ]
+        },
+        "not_found": [
+          "earned_income_flat_deduction_cents"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia TANF Manual, chapter 300",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304, Appendix 2, Group II",
+          "quote": "8 **951** 9 **1035** 10 **1127** Each person above 10 **$95** ### MAXIMUM REIMBURSABLE PAYMENT $ **723**",
+          "quote_sha256": "40fb8220ec8d1594cedde4e5b3e49697a97851a44e390ede820404b7d4c01800",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual, chapter 300",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "304, Appendix 2, Group III",
+          "quote": "8 **1079** 9 **1164** 10 **1254** Each person above 10 **$95** ### MAXIMUM REIMBURSABLE PAYMENT **$861**",
+          "quote_sha256": "029b265b995593a3bd845f20967d4752650f4246beacda4fa6bdadf821b5b069",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Va. Code 63.2-612",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/63.2-612",
+          "locator": "63.2-612",
+          "quote": "VIEW participants and their families may receive TANF financial assistance for a maximum of 24 months only",
+          "quote_sha256": "aa6e416ed751380bd450504171dcac51acc7599ed190033679abc72b5b2bf21d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Va. Code 63.2-612",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/63.2-612",
+          "locator": "63.2-612",
+          "quote": "VIEW participants and their families may receive TANF financial assistance, if otherwise eligible, after a subsequent period of 24 months.",
+          "quote_sha256": "6a98b71e617480104b83f34c7602f85222deca7f0eff1e703e1041b8b03abb81",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf",
+          "locator": "201, receipt of TANF",
+          "quote": "\"An assistance unit that includes an adult\" means an assistance unit where the adult's needs are included in the payment or a case where the adult's needs are not included in the payment but the adult is required to participate in VIEW.",
+          "quote_sha256": "09d7262aa6aac2b6fed4642a1f6a2f262216c78f2423f028a2123caa14f0fdd4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual, chapter 300",
+          "role": "sets",
+          "url": "https://dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "303",
+          "quote": "**303 – RESOURCES AFFECTING ELIGIBILITY - Repealed effective December 1, 2003.**",
+          "quote_sha256": "9ea3447de6fceeb35173dd486afee6acd90fea35ab490972abd3f872c04d6e80",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual shows its resource section repealed in 2003, which settles a point this rule had left open."
+      },
+      "notes": "July 1, 2022 is when the newest figure here began; the others are older. The flat deduction equals the SNAP standard deduction for the unit size. The manual still prints the amounts for the year to September 30, 2026 ($198 for 1 to 3 people), so no current figure is stored. No unit gets more than $723 (Group II) or $861 (Group III) whatever its size, so the $95 the standard adds for each person above 10 does not raise the grant. The resource section of the manual was repealed December 1, 2003, so there has been no resource test since. The 60 months apply only to a unit that includes an adult, or whose adult must take part in the work program (VIEW)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": {
+          "most_any_unit_gets_group_ii": {
+            "any": 72300
+          },
+          "most_any_unit_gets_group_iii": {
+            "any": 86100
+          }
+        },
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": 24,
+        "periodic_window_months": 48,
+        "months_off_after_periodic_limit": 24,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.va"
+          ],
+          "time_limit": [
+            "ontology.va-tanf-time-limit-24"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.va"
+          ],
+          "income_limits": [
+            "tanf.gross-income-limit.va"
+          ]
+        },
+        "not_found": [
+          "earned_income_flat_deduction_cents"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/tanf/tanf-cash-assistance-figures-va.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

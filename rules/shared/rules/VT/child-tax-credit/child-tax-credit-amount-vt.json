@@ -1,0 +1,180 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.vt",
+  "title": "Vermont Child Tax Credit, tax years 2025 and later",
+  "description": "The Vermont credit for each child age 6 or younger.",
+  "statement": "The credit is $1,000 for each qualifying child age 6 or younger at the end of the calendar year. For each child it goes down $20 for each $1,000, or part of $1,000, of adjusted gross income over $125,000, so it is gone at $175,000. The limit is the same for every filing status. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "Vermont Department of Taxes",
+  "jurisdiction": "VT",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_7",
+      "unit": "count"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "fact": "qualifying_children_under_7"
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    100000,
+                    {
+                      "op": "mul",
+                      "args": [
+                        2000,
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "adjusted_gross_income"
+                                        },
+                                        12500000
+                                      ]
+                                    }
+                                  ]
+                                },
+                                99999
+                              ]
+                            },
+                            100000
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "32 V.S.A. 5830f(a)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f",
+          "locator": "5830f(a)",
+          "quote": "The total credit per taxable year shall be in the amount of $1,000.00 per qualifying child, as defined under 26 U.S.C. \u00a7 152(c) but notwithstanding the taxpayer identification number requirements under 26 U.S.C. \u00a7 24(e) and (h)(7), who is six years of age or younger as of the close of the calendar year in which the taxable year of the taxpayer begins.",
+          "quote_sha256": "f27449228ef2e130e1c062b851cadd824bf348b8f8cedcb168833696dd42cbbc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. 5830f(b)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f",
+          "locator": "5830f(b)",
+          "quote": "the amount of the credit per child under this section shall be reduced, but not below zero, by $20.00 for each $1,000.00, or fraction thereof, by which the individual\u2019s adjusted gross income exceeds $125,000.00, irrespective of the individual\u2019s filing status.",
+          "quote_sha256": "c7326f2d9399ec10b58287ff14fc87fa1252341dd2dce17cdc2aa755955535a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. 5830f(a)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05830f",
+          "locator": "5830f(a)",
+          "quote": "shall be entitled to a refundable credit against the tax imposed by section 5822 of this title for the taxable year.",
+          "quote_sha256": "1d7b3b2cbd9231f89408a5e28f7c8bf5786b7576b0d6ebfe5039a252ab2faf17",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Act No. 71, section 6",
+          "role": "changes",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT071/ACT071%20As%20Enacted.pdf",
+          "locator": "Section 6",
+          "quote": "this act shall take effect retroactively on January 1, 2025 and apply to taxable years beginning on and after January 1, 2025.",
+          "quote_sha256": "706c25272392bf0e4b08d3ce41645eae21334db5c8924d08544920ec1ba41261",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Department of Taxes, Tax Credits and Adjustments for Individuals",
+          "role": "explains",
+          "url": "https://tax.vermont.gov/individuals/personal-income-tax/tax-credits",
+          "locator": "Vermont Child Tax Credit",
+          "quote": "Thomas\u2019 parent(s) will not receive a Child Tax Credit for Thomas when they file their tax year 2026 return in early 2027 because Thomas was seven at the close of the 2026 tax year.",
+          "quote_sha256": "e766277996f6cf77a0fe0c1a6014b7a4b1c741aab2c8927a57a6a53e89b9c819",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The law sets no end year and no yearly adjustment. The oldest age that counts rose from 5 to 6 from tax year 2025. A part-year resident gets a share of the credit, which this rule does not work out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$100,000, two children: $2,000",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_7": 2,
+        "adjusted_gross_income": 10000000
+      },
+      "expect": 200000
+    },
+    {
+      "name": "$130,500 in 2026, one child: six steps take off $120, leaving $880",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_7": 1,
+        "adjusted_gross_income": 13050000
+      },
+      "expect": 88000
+    },
+    {
+      "name": "$175,000 in 2027: no credit left",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_7": 2,
+        "adjusted_gross_income": 17500000
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for VT. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

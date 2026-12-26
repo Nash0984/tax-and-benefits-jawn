@@ -1,0 +1,209 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.ny",
+  "title": "Unemployment insurance benefit formula and wage tests, New York",
+  "statement": "New York pays 1/26 of the highest quarter's wages each week, or 1/25 when that quarter is $3,575 or less, at least $140. A person needs wages in two quarters, $3,500 in the highest and base period wages of 1.5 times that quarter. A person can work up to 10 hours a week with no cut.",
+  "program": "unemployment-insurance",
+  "agency": "New York State Department of Labor",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 14000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 350000,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 2.025,
+        "employer_contribution_percent_maximum": 9.825,
+        "employer_contribution_percent_new_employer": 4.025,
+        "high_quarter_divisor_lowest_wages": 25,
+        "partial_hours_allowed": 10
+      },
+      "legal_basis": [
+        {
+          "citation": "NYSDOL, How Your Weekly Unemployment Insurance Benefit Payment is Calculated, P832 (2/26)",
+          "role": "sets",
+          "url": "https://dol.ny.gov/system/files/documents/2026/03/p832-how-your-weekly-ui-benefits-are-calculated-2-26.pdf",
+          "quote": "For claims filed in 2026, you must have been paid at least $3,500 in one calendar quarter ... The total wages paid to you must be at least 1.5 times the amount paid to you in your high quarter. ... Your benefit amount is your high quarter wages divided by 26. ... The minimum benefit rate is $140 as of January 2026.",
+          "quote_sha256": "90e19bdd0ca93b9414a7d6fe0f1ee958105362569da23947e401adf11845fc5a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Labor Law 527(1)(d)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/LAB/527",
+          "quote": "at least two hundred twenty-one times the minimum wage established under subdivision one of section six hundred fifty-two of this chapter rounded down to the nearest one hundred dollars of such remuneration being paid during the high calendar quarter of such base period",
+          "quote_sha256": "a6b9d99d89cfb2e542c07de70ac122fc26077efea4459b54dcabc134753f68b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NYSDOL, Minimum Wage",
+          "role": "sets",
+          "url": "https://dol.ny.gov/minimum-wage",
+          "quote": "On January 1, 2027, New York’s minimum wage will stay the same. The minimum wage rates will be: $17.00 per hour in New York City, Long Island, and Westchester County $16.00 per hour in the rest of New York State",
+          "quote_sha256": "c7dbd651098d4e676dc74e029711d96dc27d3459ae4b561d1275ccbc4308f76c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "NY | 1½ x HQW; $3,500 in HQ | 1/25 to 1/26 HQW | $140 | $869 | Up to 10 hrs of work as long as earnings at or below WBA Max | N/A | Uniform duration 26 | $300 in any qtr | $17,600 | ... | 2.025% 9.825%",
+          "quote_sha256": "45d212220f495eda14bb87f32b113ee1416d444c2451f2a2404254b75cf488c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "$300 in any qtr $17,600 2.025% 9.825% 4.025%",
+          "quote_sha256": "2cdd341b68cd3d9a777ed75365a519ec1ed423bb1940a17cb4b9e1b3d428af68",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rate for new employers was in the source and had been left out. The 2027 figures moved to their own version."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, New York",
+      "notes": "$3,500 is 221 x $16.00, rounded down to $100. A person paid in only two or three quarters gets 1/26 of the average of the two highest. A person with $19,118 or more in the highest quarter needs $9,559 in the others. The contribution rates are those of 2026. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 14000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 350000,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "high_quarter_divisor_lowest_wages": 25,
+        "partial_hours_allowed": 10
+      },
+      "legal_basis": [
+        {
+          "citation": "NYSDOL, How Your Weekly Unemployment Insurance Benefit Payment is Calculated, P832 (2/26)",
+          "role": "sets",
+          "url": "https://dol.ny.gov/system/files/documents/2026/03/p832-how-your-weekly-ui-benefits-are-calculated-2-26.pdf",
+          "quote": "For claims filed in 2026, you must have been paid at least $3,500 in one calendar quarter ... The total wages paid to you must be at least 1.5 times the amount paid to you in your high quarter. ... Your benefit amount is your high quarter wages divided by 26. ... The minimum benefit rate is $140 as of January 2026.",
+          "quote_sha256": "90e19bdd0ca93b9414a7d6fe0f1ee958105362569da23947e401adf11845fc5a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Labor Law 527(1)(d)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/LAB/527",
+          "quote": "at least two hundred twenty-one times the minimum wage established under subdivision one of section six hundred fifty-two of this chapter rounded down to the nearest one hundred dollars of such remuneration being paid during the high calendar quarter of such base period",
+          "quote_sha256": "a6b9d99d89cfb2e542c07de70ac122fc26077efea4459b54dcabc134753f68b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NYSDOL, Minimum Wage",
+          "role": "sets",
+          "url": "https://dol.ny.gov/minimum-wage",
+          "quote": "On January 1, 2027, New York’s minimum wage will stay the same. The minimum wage rates will be: $17.00 per hour in New York City, Long Island, and Westchester County $16.00 per hour in the rest of New York State",
+          "quote_sha256": "c7dbd651098d4e676dc74e029711d96dc27d3459ae4b561d1275ccbc4308f76c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2026 contribution rates had been carried into 2027, which no source supports, so 2027 has its own version."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, New York",
+      "notes": "$3,500 is 221 x $16.00, rounded down to $100. The minimum wage does not change in 2027, so the amount stays. A person paid in only two or three quarters gets 1/26 of the average of the two highest. A person with $19,118 or more in the highest quarter needs $9,559 in the others. Worked out: $3,500 / 25 = $140, the lowest benefit. The department has not posted a 2027 minimum benefit or 2027 contribution rates on the pages read. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 14000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 350000,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 2.025,
+        "employer_contribution_percent_maximum": 9.825,
+        "employer_contribution_percent_new_employer": 4.025,
+        "high_quarter_divisor_lowest_wages": 25,
+        "partial_hours_allowed": 10
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 14000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 350000,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "high_quarter_divisor_lowest_wages": 25,
+        "partial_hours_allowed": 10
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/unemployment-insurance/unemployment-insurance-benefit-formula-ny.json"
+    }
+  ]
+}

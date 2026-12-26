@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.sd",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, South Dakota",
+  "statement": "The income a family may have to start and to keep child care assistance in South Dakota, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,758 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "South Dakota Department of Social Services",
+  "jurisdiction": "SD",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 376900,
+          "3": 475800,
+          "4": 574800
+        },
+        "income_limit_step_per_person_monthly_cents": 99000,
+        "continuing_income_limit_monthly_cents_family_of_3": 661555,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 4400,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.93,
+        "no_copayment_up_to_percent_of_poverty_guideline": 170,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 387000,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27209,
+          "toddler_cents": 27209,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "South Dakota Department of Social Services, Child Care Assistance Sliding Fee Scale",
+          "role": "sets",
+          "url": "https://dss.sd.gov/docs/childcare/assistance/Sliding_Fee_Scale.pdf",
+          "locator": "Family size 3, 170% and 209% columns",
+          "quote": "3 $3,870 $3,893 $3,916 ... co-pay $0 $1 $2 $3 $4 $5 $11 $17 $22 $28 $34 $39 $40 $42 $43 $44 ... Families with adjusted gross income at or below 170% of the Federal Poverty Level (FPL) do not have a co-payment.",
+          "quote_sha256": "7b77b66b0b5710314a8300a147ff2b5a625e5c7eeb24f4c702ff1cd9c022cff5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Dakota CCDF Plan, FFY 2025 to 2027, Amendment 4 (approved 2026-09-10)",
+          "role": "sets",
+          "url": "https://dss.sd.gov/docs/childcare/state_plan/2025-2027/Amendment_4.pdf",
+          "locator": "Tables: income limits for families of three and four; base payment rates for centers",
+          "quote": "3 7783.00 61.10 4758.00 ... 4 9265.00 62.00 5748.00 ... Center Care for Infants (6 months) 272.09 Per Week ... Center Care for Toddlers (18 months) 272.09 Per Week",
+          "quote_sha256": "b1c2cc4551c6135c2606cd88af3cd39cba4f963071cb45eae2d85a7e910be231",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The continuing limit is 85 percent of the $7,783 state median income in the plan. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Dakota child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 376900,
+          "3": 475800,
+          "4": 574800
+        },
+        "income_limit_step_per_person_monthly_cents": 99000,
+        "continuing_income_limit_monthly_cents_family_of_3": 661555,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 4400,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.93,
+        "no_copayment_up_to_percent_of_poverty_guideline": 170,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 387000,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27209,
+          "toddler_cents": 27209,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SD/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-sd.json"
+    }
+  ]
+}

@@ -16,35 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
-      },
-      "status": "active",
-      "value": "6.0 percent",
-      "legal_basis": [
-        {
-          "citation": "26 U.S.C. 3301",
-          "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t26/s3301",
-          "quote": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year",
-          "quote_sha256": "42c05fd5616f134e937cd3a9932b1122b3eaf9a1ce757d72ab5e62690c856d90"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
-      },
-      "title": "FUTA gross tax rate",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3301 LII text."
-    },
-    {
-      "effective": {
-        "from": "2027-01-01"
+        "from": "2011-07-01"
       },
       "status": "active",
       "value": "6.0 percent",
@@ -57,6 +29,15 @@
           "quote": "equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
           "quote_sha256": "c8f8e064bf49b46271d97342f04ea207ae628c6f0a8b8065ec3e9d7aca79a757",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 3301, as in force before the 2018 amendment",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3301",
+          "locator": "Amendment notes; the rate was 6.2 percent through the first 6 months of 2011",
+          "quote": "6.0 percent in the case of the remainder of calendar year 2011 and each calendar year thereafter",
+          "quote_sha256": "211963feeba40c89005bd05022949155630306bbd1c817263601a5609fa14c56",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -66,13 +47,19 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+        "reason": "Two versions with the same rate and a borrowed January 1, 2026 start became one that starts when the rate did."
       },
       "title": "FUTA gross tax rate",
-      "notes": "No end date because the law has none."
+      "notes": "The rate fell from 6.2 to 6.0 percent on July 1, 2011. No end date because the law has none."
     }
   ],
   "tests": [
+    {
+      "name": "From 2011-07-01",
+      "on": "2011-07-01",
+      "facts": {},
+      "expect": "6.0 percent"
+    },
     {
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",

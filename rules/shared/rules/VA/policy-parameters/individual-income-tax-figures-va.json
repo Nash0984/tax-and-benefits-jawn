@@ -1,0 +1,266 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.va",
+  "title": "Individual income tax figures by tax year, Virginia",
+  "description": "Holds, by tax year, what Virginia's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Virginia, tax years 2025 to 2026: rates of 2 to 5.75 percent; a standard deduction of $8,750 single, $17,500 joint, $8,750 head of household; a personal exemption of $930 for a single filer; $930 for each dependent. Tax year 2027: rates of 2 to 5.75 percent; a standard deduction of $9,200 single, $18,400 joint, $9,200 head of household; a personal exemption of $930 for a single filer; $930 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Virginia Department of Taxation",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.va"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 875000,
+          "married_filing_jointly": 1750000,
+          "married_filing_separately": 875000,
+          "head_of_household": 875000
+        },
+        "personal_exemption_cents": {
+          "single": 93000,
+          "married_filing_jointly": 186000,
+          "married_filing_separately": 93000,
+          "head_of_household": 93000
+        },
+        "dependent_exemption_cents": 93000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 80000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Va. Code 58.1-322.03; Virginia Tax, Deductions",
+          "role": "sets",
+          "url": "https://www.tax.virginia.gov/deductions",
+          "locator": "Standard Deduction",
+          "quote": "|2 |All Returns - Married, Filing Jointly |$17,500 |",
+          "quote_sha256": "49956e450f10e9685d90d4d70d9c51698a77aa8d68419a2823af9061e85602fe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Va. Code 58.1-322.03; Virginia Tax, Exemptions",
+          "role": "sets",
+          "url": "https://www.tax.virginia.gov/exemptions",
+          "locator": "Exemptions",
+          "quote": "An exemption may be claimed for each dependent claimed on your federal income tax return.",
+          "quote_sha256": "662880d273ab853e9c841b423832464f40a81c8fd0c411000d19a0501b86b93d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 760 instructions, early release",
+          "role": "implements",
+          "url": "https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-760-instructions-early-release.pdf",
+          "locator": "Exemptions",
+          "quote": "Multiply the sum of exemptions claimed in the “You,” “Spouse” and “Dependents” boxes by $930.",
+          "quote_sha256": "e8e7335e3be260c20b0ed8ea46cddf6d569d293ceeb85206e7b6520ddfb01378",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Virginia has no head of household status; those filers use the single amounts."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.va"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 920000,
+          "married_filing_jointly": 1840000,
+          "married_filing_separately": 920000,
+          "head_of_household": 920000
+        },
+        "personal_exemption_cents": {
+          "single": 93000,
+          "married_filing_jointly": 186000,
+          "married_filing_separately": 93000,
+          "head_of_household": 93000
+        },
+        "dependent_exemption_cents": 93000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 80000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2026 Appropriation Act (HB 30, Special Session I, Chapter 1); Virginia Tax Legislative Summary 26-82",
+          "role": "changes",
+          "url": "https://www.tax.virginia.gov/laws-rules-decisions/legislative-summaries/26-82",
+          "locator": "Standard Deduction Extended and Increased",
+          "quote": "increases the standard deduction from $8,750 to $9,200 for single filers and from $17,500 to $18,400 for married filers filing jointly, effective for taxable years beginning on and after January 1, 2027, but before January 1, 2028.",
+          "quote_sha256": "3f5ebe5eb74ae1c5ac228a98d21b343cbbd4381884c1ce3db40455256b2a3159",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Va. Code 58.1-322.03; Virginia Tax, Exemptions",
+          "role": "sets",
+          "url": "https://www.tax.virginia.gov/exemptions",
+          "locator": "Exemptions",
+          "quote": "An exemption may be claimed for each dependent claimed on your federal income tax return.",
+          "quote_sha256": "662880d273ab853e9c841b423832464f40a81c8fd0c411000d19a0501b86b93d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The law raises the standard deduction again to $9,300 and $18,600 for 2028 and 2029. Virginia has no head of household status; those filers use the single amounts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.va"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 875000,
+          "married_filing_jointly": 1750000,
+          "married_filing_separately": 875000,
+          "head_of_household": 875000
+        },
+        "personal_exemption_cents": {
+          "single": 93000,
+          "married_filing_jointly": 186000,
+          "married_filing_separately": 93000,
+          "head_of_household": 93000
+        },
+        "dependent_exemption_cents": 93000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 80000
+        }
+      }
+    },
+    {
+      "name": "Virginia individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.va"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.va"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 920000,
+          "married_filing_jointly": 1840000,
+          "married_filing_separately": 920000,
+          "head_of_household": 920000
+        },
+        "personal_exemption_cents": {
+          "single": 93000,
+          "married_filing_jointly": 186000,
+          "married_filing_separately": 93000,
+          "head_of_household": 93000
+        },
+        "dependent_exemption_cents": 93000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 80000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.tax.virginia.gov",
+      "path": "2026 Appropriation Act (HB 30, Special Session I, Chapter 1); Virginia Tax Legislative Summary 26-82",
+      "locator": "Standard Deduction Extended and Increased"
+    }
+  ]
+}

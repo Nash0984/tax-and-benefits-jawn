@@ -1,0 +1,509 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ky",
+  "title": "Individual income tax figures by tax year, Kentucky",
+  "description": "Holds, by tax year, what Kentucky's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Kentucky, tax year 2025: a flat 4 percent; a standard deduction of $3,270 single, $3,270 joint, $3,270 head of household. Tax year 2026: a flat 3.5 percent; a standard deduction of $3,360 single, $3,360 joint, $3,360 head of household. Tax year 2027: a flat 3.5 percent; a standard deduction of $3,470 single, $3,470 joint, $3,470 head of household.",
+  "program": "policy-parameters",
+  "agency": "Kentucky Department of Revenue",
+  "jurisdiction": "KY",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 327000,
+          "married_filing_jointly": 327000,
+          "married_filing_separately": 327000,
+          "head_of_household": 327000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS 141.020 and 141.081; 2025 Form 740 instructions",
+          "role": "sets",
+          "url": "https://revenue.ky.gov/Forms/740%20Packet%20Instructions.pdf",
+          "locator": "What's New",
+          "quote": "For 2025, the tax rate for individual income tax is 4%.",
+          "quote_sha256": "8be1f37d7797a11fc4194c29d0417f5ab36a5bcab2568429f8c2a89c4f051a50",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.081",
+          "role": "sets",
+          "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2025-Standard-Deduction.aspx",
+          "locator": "Announcement",
+          "quote": "After adjusting for inflation, the standard deduction for 2025 is $3,270, an increase of $110.",
+          "quote_sha256": "81be73fc3b380ca0e90af73497b8ab398e11ad828bdad9be11bc754ad4a8096b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional forty dollars ($40) credit if the taxpayer has attained the age of sixty-five (65) before the close of the taxable year;",
+          "quote_sha256": "571b5aea355f8853d7f27eb21ab2ebb520a168e537cf75b9954b0e372a54f857",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional twenty dollars ($20) credit shall be allowed if the taxpayer is a member of the Kentucky National Guard at the close of the taxable year.",
+          "quote_sha256": "2caa1661b2ceddc7f555f25617e7d9268caab180b5f388c0b958bfbe096abb08",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 Form 740 instructions",
+          "role": "implements",
+          "url": "https://revenue.ky.gov/Forms/740%20Packet%20Instructions.pdf",
+          "locator": "Line 10",
+          "quote": "If married filing separately on a combined return, enter $3,270 in both Columns A and B.",
+          "quote_sha256": "7b73487ed626a6a9cd3751f6774c9d08b1210c0b7ecc5f976118adeba6f6f45a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 336000,
+          "married_filing_jointly": 336000,
+          "married_filing_separately": 336000,
+          "head_of_household": 336000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS 141.020(2)",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Subsection (2)(e) and (f)",
+          "quote": "For taxable years beginning on or after January 1, 2026, the tax shall be three and one-half percent (3.5%) of net income.",
+          "quote_sha256": "d1ed71eff84e28697c7b851903c52a00f5b6e27f3b4f5d185b681da7e313c4c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.081",
+          "role": "sets",
+          "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx",
+          "locator": "Announcement",
+          "quote": "After adjusting for inflation, the standard deduction for 2026 is $3,360, an increase of $90.",
+          "quote_sha256": "2ec2158497aa5497546d3b605a13a815ba7d8fe57ed7e843b60c987c750cbf8c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional forty dollars ($40) credit if the taxpayer has attained the age of sixty-five (65) before the close of the taxable year;",
+          "quote_sha256": "571b5aea355f8853d7f27eb21ab2ebb520a168e537cf75b9954b0e372a54f857",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional twenty dollars ($20) credit shall be allowed if the taxpayer is a member of the Kentucky National Guard at the close of the taxable year.",
+          "quote_sha256": "2caa1661b2ceddc7f555f25617e7d9268caab180b5f388c0b958bfbe096abb08",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 347000,
+          "married_filing_jointly": 347000,
+          "married_filing_separately": 347000,
+          "head_of_household": 347000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS 141.020(2)",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Subsection (2)(e) and (f)",
+          "quote": "For taxable years beginning on or after January 1, 2026, the tax shall be three and one-half percent (3.5%) of net income.",
+          "quote_sha256": "d1ed71eff84e28697c7b851903c52a00f5b6e27f3b4f5d185b681da7e313c4c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.081; Department of Revenue announcement, September 11, 2026",
+          "role": "sets",
+          "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx",
+          "locator": "2027 Standard Deduction",
+          "quote": "is $3,470.00, an increase of $110.00.",
+          "quote_sha256": "8989caee25ee3d6be7d9f639cc46a22a366f094867e5e2ae8bfc1d0ec836336c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2027 Kentucky Withholding Tax Formula, 42A003 (TCF)",
+          "role": "sets",
+          "url": "https://revenue.ky.gov/Forms/2027%20Withholding%20Comp%20Formula%2042A003%20TCF.pdf",
+          "locator": "First lines",
+          "quote": "2027 Kentucky Standard Deduction: $3,470",
+          "quote_sha256": "03fde28426faf7565c85b90e26b9d721dc694fb4d989de4aa390ac196dbd238b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional forty dollars ($40) credit if the taxpayer has attained the age of sixty-five (65) before the close of the taxable year;",
+          "quote_sha256": "571b5aea355f8853d7f27eb21ab2ebb520a168e537cf75b9954b0e372a54f857",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "KRS 141.020",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339",
+          "locator": "Individual tax credits",
+          "quote": "An additional twenty dollars ($20) credit shall be allowed if the taxpayer is a member of the Kentucky National Guard at the close of the taxable year.",
+          "quote_sha256": "2caa1661b2ceddc7f555f25617e7d9268caab180b5f388c0b958bfbe096abb08",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "A further cut needs an act of the General Assembly. None had passed when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kentucky individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 327000,
+          "married_filing_jointly": 327000,
+          "married_filing_separately": 327000,
+          "head_of_household": 327000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      }
+    },
+    {
+      "name": "Kentucky individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 336000,
+          "married_filing_jointly": 336000,
+          "married_filing_separately": 336000,
+          "head_of_household": 336000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      }
+    },
+    {
+      "name": "Kentucky individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 347000,
+          "married_filing_jointly": 347000,
+          "married_filing_separately": 347000,
+          "head_of_household": 347000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "A joint return gets one standard deduction, not two. Spouses who file separately, on one combined form or on two, each take one."
+        ],
+        "other_figures": {
+          "credit_age_65_or_older_cents": 4000,
+          "credit_blind_cents": 4000,
+          "credit_national_guard_member_cents": 2000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "apps.legislature.ky.gov",
+      "path": "KRS 141.020(2)",
+      "locator": "Subsection (2)(e) and (f)"
+    }
+  ]
+}

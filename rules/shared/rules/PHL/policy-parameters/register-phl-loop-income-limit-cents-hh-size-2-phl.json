@@ -16,58 +16,105 @@
     {
       "effective": {
         "from": "2025-01-01",
-        "to": "2025-12-31"
+        "to": "2025-06-29"
       },
       "status": "active",
-      "value": 11780000,
+      "value": 11010000,
       "legal_basis": [
         {
-          "citation": "City of Philadelphia LOOP Household Income Limits (120% AMI)",
+          "citation": "City of Philadelphia, LOOP income limits, Internet Archive copy of March 1, 2025",
           "role": "sets",
-          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/",
-          "quote": "Philadelphia LOOP Household Income Limit (120% AMI, hh_size:2): $117,800",
-          "quote_sha256": "266c965f5c300922903b0096b8d0f996e141fcf6842f9854458d8ae56c80f8d1"
+          "url": "https://web.archive.org/web/20250301000000/https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/",
+          "quote": "| 2 person | $110,100 | $137,650 |",
+          "quote_sha256": "25ce26898677d9a91b3424adb9246b3ec28e69edf3549c3c6dd677492a93505f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The earlier versions repeated the figures the City adopted on June 30, 2026. These are the City's figures for the time."
       },
       "title": "PHL phl_loop_income_limit_cents (hh_size:2)",
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
+      "notes": "The City still used its 2024 limits until it adopted the 2025 ones."
     },
     {
       "effective": {
-        "from": "2026-01-01",
+        "from": "2025-06-30",
+        "to": "2026-06-29"
+      },
+      "status": "active",
+      "value": 11460000,
+      "legal_basis": [
+        {
+          "citation": "City of Philadelphia, LOOP income limits, Internet Archive copy of December 15, 2025",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20251215000000/https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/",
+          "quote": "| 2 | $114,600 | $143,300 |",
+          "quote_sha256": "425bff931ca1f9d5fda7af12d855b5da6f64bcf8a1a7b2cd7c2e4987791e0218",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, LOOP flyer, version of June 30, 2025",
+          "role": "explains",
+          "url": "https://www.phila.gov/media/20250630093532/UPDATED-Longtime-Owner-Occupants-Program-2025-LOOP-flyer.pdf",
+          "quote": "Version: 20250630",
+          "quote_sha256": "9afdcd4dfa01ef4af9148ea7f3b9d4d6c4d89ed671f536bc9e77b79d669a7144",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The earlier versions repeated the figures the City adopted on June 30, 2026. These are the City's figures for the time."
+      },
+      "title": "PHL phl_loop_income_limit_cents (hh_size:2)",
+      "notes": "The City's flyer with the new limits is dated June 30, 2025, so they were in effect by then. The federal area income figures came out in April 2025."
+    },
+    {
+      "effective": {
+        "from": "2026-06-30",
         "to": "2026-12-31"
       },
       "status": "active",
       "value": 11780000,
       "legal_basis": [
         {
-          "citation": "City of Philadelphia LOOP Household Income Limits (120% AMI)",
+          "citation": "City of Philadelphia, LOOP income limits",
           "role": "sets",
-          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/",
-          "quote": "Philadelphia LOOP Household Income Limit (120% AMI, hh_size:2): $117,800",
-          "quote_sha256": "266c965f5c300922903b0096b8d0f996e141fcf6842f9854458d8ae56c80f8d1"
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop",
+          "quote": "|2 |$117,800 |$147,250 |",
+          "quote_sha256": "1b3c31ddf9dbf4c34907d9e5f94586a645d8ecd138a505fa7293c70a5eb6a308",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Department of Revenue, June 30, 2026",
+          "role": "explains",
+          "url": "https://www.phila.gov/2026-06-30-philadelphia-announces-increased-income-caps-for-relief-programs",
+          "quote": "The City of Philadelphia has increased the income limits for three property tax relief programs.",
+          "quote_sha256": "9fedb8bc4b217f6a69514f61fc6d1f53f2811bed5abaf0efa005cd56eaed8d36",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The earlier versions repeated the figures the City adopted on June 30, 2026. These are the City's figures for the time."
       },
       "title": "PHL phl_loop_income_limit_cents (hh_size:2)",
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop/."
+      "notes": "The City announced the new limits on June 30, 2026."
     },
     {
       "effective": {
@@ -108,6 +155,24 @@
     }
   ],
   "tests": [
+    {
+      "name": "In force on 2025-03-01",
+      "on": "2025-03-01",
+      "facts": {},
+      "expect": 11010000
+    },
+    {
+      "name": "In force on 2025-12-15",
+      "on": "2025-12-15",
+      "facts": {},
+      "expect": 11460000
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 11780000
+    },
     {
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",

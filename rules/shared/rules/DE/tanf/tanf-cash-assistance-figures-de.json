@@ -1,0 +1,177 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.de",
+  "title": "Cash assistance (TANF) figures, Delaware",
+  "statement": "The main cash assistance (TANF) figures for Delaware: the grant for each family size is in the linked rules; each person from size 9 on adds $83; the resource limit is $10,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Delaware Division of Social Services",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 8300,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$90 for each worker, then $30 and one third of the rest where the time allowed for that has not run out.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.de"
+          ],
+          "time_limit": [
+            "fr-de-tanf-48-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.de"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Delaware TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Payment Standard",
+          "quote": "### 8 $817 For each additional person add: ### $83",
+          "quote_sha256": "b221cf6be949fff0d182e22a496147962e60a63bc12e53d387dec6e0ff5be807",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Resources",
+          "quote": "• The equity value of real and personal property owned by a family budget group cannot exceed $10,000.00;",
+          "quote_sha256": "ac690a656031383691b358cbcebcd0120074419fb5846a59711e8d3215d6ab9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Vehicles",
+          "quote": "• The values of automobiles owned by members of a TANF household are disregarded.",
+          "quote_sha256": "ab2ff050f74dfe5bf90464f162bb62b7cc1a58fa846cac6a3a2ddcbe2b117c1b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Earned income",
+          "quote": "the ### standard work deduction ($90.00), childcare, and the $30 plus 1/3 disregard (if applicable) are subtracted from each earner's earned income.",
+          "quote_sha256": "53c2a8701074c89162400b63ca1b2e7c90bddbdce032995f0dcc7454e42fdeda",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Delaware TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/10/TANF-State-Plan-2026-2029.pdf",
+          "locator": "Non-time-limited program",
+          "quote": "• Families headed by a non-needy, non-parent caretaker.;",
+          "quote_sha256": "948c3245dd18c8cce97f6f9137c95d7386e522cf35cbdbac7da910c7caad77ac",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. The amounts change each October 1. The time limit is for adults who can work. A family headed by a relative who is not a parent and not in need is in the program with no time limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Delaware on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 8300,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$90 for each worker, then $30 and one third of the rest where the time allowed for that has not run out.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.de",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.de"
+          ],
+          "time_limit": [
+            "fr-de-tanf-48-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.de"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DE/tanf/tanf-cash-assistance-figures-de.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

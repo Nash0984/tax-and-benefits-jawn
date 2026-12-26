@@ -1,0 +1,220 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ri",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Rhode Island",
+  "statement": "The income a family may have to start and to keep child care assistance in Rhode Island, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,942.10 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Rhode Island Department of Human Services",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-15",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 470700,
+          "3": 594200,
+          "4": 717800
+        },
+        "income_limit_step_per_person_monthly_cents": 123600,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9600,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27800,
+          "toddler_cents": null,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rhode Island Department of Human Services, Child Care Assistance Program Family Co-Share Levels (effective February 15, 2026)",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/10606/download?language=en",
+          "locator": "Monthly and annual tables",
+          "quote": "3 150 % - 261 % 7 % $4,707 $5,942 $7,178 ... 4 261 % - 300 % 7 % $5,410 $6,830 $8,250 ... Co-Share $44 - $76 $55 - $96 $67 - $116",
+          "quote_sha256": "fbcbd3e2221ca611e9518563ea95d6415f5db6578dedcd7e441e060e0395d839",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "218-RICR-20-00-4.6, Criteria for Income Eligibility",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/rhode-island/218-RICR-20-00-4.6",
+          "locator": "Paragraph A.1.a",
+          "quote": "shall be at or below two hundred sixty-one percent (261%) of the Federal poverty level (FPL), based on family size. ... as long as income remains below three hundred percent (300%) FPL.",
+          "quote_sha256": "e4ede55a7e52b7b7b22dc8fdfb076289994c8cfeb39c8a1784b5e17afb4a523a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Table 2",
+          "quote": "Rhode Island $278 34% $263 57%",
+          "quote_sha256": "5ec1d6ed91b54a7f00d6d1f870ab5fde0445ece8cacd176b3e4b89bbb9e67942",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The agency's chart gives the true start date of these dollars, February 15, 2026, and the weekly copayment."
+      },
+      "notes": "The limits are 261 percent of the 2026 poverty guideline at the start and 300 percent for families already in the program. The payment rate is from the ACF fact sheet and can be older than the income chart."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 513950,
+          "3": 648850,
+          "4": 783750
+        },
+        "income_limit_step_per_person_monthly_cents": 134900,
+        "continuing_income_limit_monthly_cents_family_of_3": 739917,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27800,
+          "toddler_cents": null,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws section 40-5.2-20",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-20.htm",
+          "locator": "Subsection (b)",
+          "quote": "The department shall provide child care to all other working families with incomes at or below two hundred eighty-five percent (285%) of the federal poverty level if, and to the extent, these other families require child care in order to work at paid employment as defined in the department’s rules and regulations.",
+          "quote_sha256": "fb84071041fcb90291aaaabbc08865a0b6e776f7aaa225165f5a4fbde85b9858",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "218-RICR-20-00-4, amendment effective January 1, 2027",
+          "role": "sets",
+          "url": "https://rules.sos.ri.gov/Regulations/part/218-20-00-4?reg_id=13610",
+          "locator": "Purpose and Reason",
+          "quote": "increasing the household income limit for eligible families from two hundred sixty-one percent (261%) to two hundred eighty-five percent (285%) of the federal poverty level (FPL), effective January 1, 2027. ... The budget also increases the income threshold for Transitional Child Care from three hundred percent (300%) to three hundred twenty-five percent (325%) of FPL.",
+          "quote_sha256": "2a575db3bfcdd2649ebc2cb04f422c04954f9f6c0a0fc2c5913440357bfacd66",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Table 2",
+          "quote": "Rhode Island $278 34% $263 57%",
+          "quote_sha256": "5ec1d6ed91b54a7f00d6d1f870ab5fde0445ece8cacd176b3e4b89bbb9e67942",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The continuing limit rises to 325 percent on the same day, which the first reading had missed, and the final rule was found."
+      },
+      "notes": "The statute and the final rule raise the entry limit to 285 percent and the continuing limit to 325 percent of the poverty guideline on January 1, 2027, for working families, families in short term training and families with a member in a Rhode Island public college. The dollar figures are worked out from the 2026 guideline ($27,320 a year for a family of three), divided by 12; the agency has not posted its 2027 chart, and the 2027 guideline is not published yet. The highest family share stays 7 percent, about $105 a week at the entry limit. Child care educators may enter up to 300 percent and pay nothing. The payment rate is from the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island child care income and copayment standards on December 31, 2026",
+      "on": "2026-12-31",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 470700,
+          "3": 594200,
+          "4": 717800
+        },
+        "income_limit_step_per_person_monthly_cents": 123600,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9600,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27800,
+          "toddler_cents": null,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    },
+    {
+      "name": "Rhode Island child care income and copayment standards on January 1, 2027",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 513950,
+          "3": 648850,
+          "4": 783750
+        },
+        "income_limit_step_per_person_monthly_cents": 134900,
+        "continuing_income_limit_monthly_cents_family_of_3": 739917,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 27800,
+          "toddler_cents": null,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ri.json"
+    }
+  ]
+}

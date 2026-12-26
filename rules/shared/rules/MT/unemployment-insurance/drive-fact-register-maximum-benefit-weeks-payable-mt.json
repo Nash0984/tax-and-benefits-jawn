@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2024-01-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,54 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Montana Department of Labor and Industry, Claimant Handbook",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MT row: \"Weighted schedule of BPW to HQW for # of weeks x WBA 8-24\" | July 2025 table: \"Weighted schedule of BPW to HQW for # of weeks x WBA 8-24\"",
-          "quote_sha256": "2c34cc4dd1d405bfc4772ddf2446e1605235ebd70397ba8219c6b836e43c40df"
+          "url": "https://uid.dli.mt.gov/_docs/claims-processing/claimant-handbook.pdf",
+          "quote": "that you can draw out for a number of weeks (24 maximum)",
+          "quote_sha256": "09bbabf1e30a47b631aed34d4fdc20b48713fdb953bb1462cbb5267a242b6e8a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2024",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2024.pdf",
+          "locator": "Montana row, Benefit Weeks Payable",
+          "quote": "for # of weeks x WBA 8-24 $1,000 in cur- rent or",
+          "quote_sha256": "816a0f1a1c86caa571844d0b1e2a1a06294920aeeeef6b2faa905a6437e935f0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2024; the true start is not shown and may be earlier. The table for July 2023 shows 8 to 26, and the statute (Mont. Code 39-51-2204) was last amended by Ch. 731, L. 2023. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2024-01-01",
+      "on": "2024-01-01",
+      "facts": {},
+      "expect": {
+        "min": 8,
+        "max": 24
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 8,
         "max": 24
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MT row: \"Weighted schedule of BPW to HQW for # of weeks x WBA 8-24\" | July 2025 table: \"Weighted schedule of BPW to HQW for # of weeks x WBA 8-24\"",
-          "quote_sha256": "2c34cc4dd1d405bfc4772ddf2446e1605235ebd70397ba8219c6b836e43c40df"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

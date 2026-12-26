@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.income-limit.vi",
+  "title": "LIHEAP income limit, U.S. Virgin Islands",
+  "statement": "The Virgin Islands pay LIHEAP through the Energy Crisis Assistance Program. Yearly income must be under $25,000 for one person, or under $40,000 for a household of two or more. Someone in the home must be 60 or older, or have a disability.",
+  "program": "liheap",
+  "agency": "Virgin Islands Department of Human Services",
+  "jurisdiction": "VI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-04-21"
+      },
+      "status": "active",
+      "value": {
+        "basis": "fixed-amount",
+        "household_of_1_yearly_income_under_cents": 2500000,
+        "household_of_2_or_more_yearly_income_under_cents": 4000000
+      },
+      "legal_basis": [
+        {
+          "citation": "Virgin Islands DHS, ECAP Checklist and Criteria, revised September 2026",
+          "role": "sets",
+          "url": "https://dhs.vi.gov/wp-content/uploads/2026/09/DFA_ECAP-Checklist-and-Criteria-Rev-Sept2026-FY2027.pdf",
+          "quote": "Household of 1 - (<$25,000 before taxes) • Household of 2 or more – (<$40,000 before taxes)",
+          "quote_sha256": "008b50e1bf4d872f4404060133f026a9a8b07300d810566aa4706df2c97eb341",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands DHS, ECAP Checklist and Criteria, revised September 2026",
+          "role": "explains",
+          "url": "https://dhs.vi.gov/wp-content/uploads/2026/09/DFA_ECAP-Checklist-and-Criteria-Rev-Sept2026-FY2027.pdf",
+          "quote": "Applicant must be 60 years or older or have a senior residing in the household or 18 years & older with a",
+          "quote_sha256": "5bd7aad04553a98a9660d4efbab902d8968ce84a92e628a3afc835be908b6e89",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands DHS, fiscal year 2027 budget testimony, August 5, 2026",
+          "role": "explains",
+          "url": "https://legvi.org/committeemeetings/Budget,%20Appropriations%20and%20Finance/FY%202027%20Budget%20Hearings/August%205,%202026%20DOH%20DHS%20VIHA/Block%20II/VI%20Department%20of%20Human%20Services/Testimony/VIDHS%20FY2027%20Budget%20Testimony-REV.pdf",
+          "quote": "Energy Crisis Assistance (ECAP / LIHEAP)",
+          "quote_sha256": "9d2211cfa7f5febf3edc5cd0de3bd019ab3bdda6cd3c926bfc9848d9ee3eefef",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, U.S. Virgin Islands",
+      "notes": "In effect by April 21, 2023, the date of an older copy with the same amounts; the true start is not shown and may be earlier. The amounts are before taxes and do not follow the poverty guideline. The agency's budget testimony names the program as its LIHEAP program. Its fiscal year 2027 plan was not found, and the LIHEAP Clearinghouse table drawn from the 2027 plans has no line for the Virgin Islands. Federal law caps LIHEAP at the higher of 150 percent of the poverty guideline or 60 percent of median income, so whether these dollar limits match the plan is not settled."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "basis": "fixed-amount",
+        "household_of_1_yearly_income_under_cents": 2500000,
+        "household_of_2_or_more_yearly_income_under_cents": 4000000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VI/liheap/liheap-income-limit-vi.json"
+    }
+  ]
+}

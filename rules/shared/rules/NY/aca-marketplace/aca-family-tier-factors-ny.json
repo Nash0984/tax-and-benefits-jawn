@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.family-tier-factors.ny",
+  "title": "Family tier factors for health plan premiums, New York",
+  "statement": "New York does not let age or tobacco use change a premium. A family pays the one adult rate times a set factor: 1.00 for one adult, 2.00 for two adults, 1.70 for one adult with children, 2.85 for two adults with children. A child only policy costs 0.412 of the one adult rate.",
+  "program": "aca-marketplace",
+  "agency": "New York State Department of Financial Services",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "one_adult": 1000,
+        "two_adults": 2000,
+        "one_adult_with_children": 1700,
+        "two_adults_with_children": 2850,
+        "child_only_policy": 412
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Financial Services, Instructions for the Filing of 2027 Premium Rates (May 7, 2026), section M",
+          "role": "sets",
+          "url": "https://www.dfs.ny.gov/system/files/documents/2026/05/2027_rate_filing_instructions_05072026.pdf",
+          "quote": "• Single = 1.00 • Single + Spouse = 2.00 • Single + Child(ren) = 1.70 • Single + Spouse + Child(ren) = 2.85 • Child only = 0.412 Rating tier factors for calendar year 2027 are unchanged from 2026.",
+          "quote_sha256": "bd4910b453ee3ecadcb155595b8fcb6dcbf0ad65c202ff6565b18c2b106aa6f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Insurance Law 3231(a)(4)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/ISC/3231",
+          "quote": "\"community rated\" means a rating methodology in which the premium for all persons covered by a policy form is the same based on the experience of the entire pool of risks of all individuals or small groups covered by the insurer without regard to age, sex, health status, tobacco usage or occupation",
+          "quote_sha256": "a7a4633c2c45cb64ebaa30c261fd496acb35e7034ab9e8dd18099dd7ee8d165b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 147.102(c)(2)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "If a state does not permit any rating variation for the factors described in paragraphs (a)(1)(iii) and (a)(1)(iv) of this section, the state may require that premiums for family coverage be determined by using uniform family tiers and the corresponding multipliers established by the state.",
+          "quote_sha256": "b14d0ea440207fca9fff4a8ecb4d8b0b79eb9d170fe6c3d06eb7c8ef8913d110",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Family tier factors for health plan premiums, New York",
+      "notes": "Each factor is in thousandths. In effect by January 1, 2026; the true start is not shown and may be earlier. A child only policy for two children costs twice that rate, and for three or more children three times. Children never add a premium of their own to a parent's policy."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The factors in 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "one_adult": 1000,
+        "two_adults": 2000,
+        "one_adult_with_children": 1700,
+        "two_adults_with_children": 2850,
+        "child_only_policy": 412
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/aca-marketplace/aca-family-tier-factors-ny.json"
+    }
+  ]
+}

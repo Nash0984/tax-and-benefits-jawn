@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.tx",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Texas",
+  "statement": "The income a family may have to start and to keep child care assistance in Texas, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,678 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Texas Workforce Commission",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 540600,
+          "3": 667800,
+          "4": 795000
+        },
+        "income_limit_step_per_person_monthly_cents": 127200,
+        "continuing_income_limit_monthly_cents_family_of_3": 667800,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 46700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5060,
+          "toddler_cents": 4860,
+          "per": "day",
+          "area": "the Gulf Coast board area, licensed center with no quality rating"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Workforce Commission, Income Eligibility Limits and Maximum Parent Share of Cost, Board Contract Year 2027",
+          "role": "sets",
+          "url": "https://www.twc.texas.gov/sites/default/files/ccel/docs/bcy27-income-eligibility-and-maximum-psoc.pdf",
+          "locator": "Family sizes 2, 3 and 4",
+          "quote": "2 $64,874 $5,406 ... 3 $80,139 $6,678 ... 4 $95,403 $7,950 ... 3 $5,610 $467",
+          "quote_sha256": "6f08119b8c1243b608e6647485b4af522a046fe4d32491916dda394f05420aa3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Workforce Commission, Board Contract Year 2027 provider payment rates",
+          "role": "sets",
+          "url": "https://www.twc.texas.gov/sites/default/files/ccel/docs/bcy27-provider-payment-rates-wd-16-26-att1-twc.pdf",
+          "locator": "Gulf Coast (28), LCCC Reg, 0 to 11 months and 18 to 23 months, full time",
+          "quote": "LCCC Reg $50.60 $45.80 $50.20 $45.60 $48.60 $44.20",
+          "quote_sha256": "da91879f3017e132d75073d5836c721cf42d200aab1498edbea56174d4fbcfdd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Each local workforce board sets its own copayment, up to this maximum share."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 540600,
+          "3": 667800,
+          "4": 795000
+        },
+        "income_limit_step_per_person_monthly_cents": 127200,
+        "continuing_income_limit_monthly_cents_family_of_3": 667800,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 46700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5060,
+          "toddler_cents": 4860,
+          "per": "day",
+          "area": "the Gulf Coast board area, licensed center with no quality rating"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-tx.json"
+    }
+  ]
+}

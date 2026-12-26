@@ -1,0 +1,360 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.oh",
+  "title": "Cash assistance (TANF) figures, Ohio",
+  "statement": "The main cash assistance (TANF) figures for Ohio: the grant for each family size is in the linked rules; each person from size 16 on adds $159 ($165 from January 1, 2027); there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Ohio Department of Job and Family Services",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 140000,
+          "10": 152700,
+          "11": 165000,
+          "12": 177700,
+          "13": 190400,
+          "14": 202700,
+          "15": 215700
+        },
+        "maximum_grant_each_added_person_cents": 15900,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.oh"
+          ],
+          "time_limit": [
+            "fr-oh-tanf-36-month-limit"
+          ],
+          "child_only": [
+            "ontology.oh-tanf-child-only"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.oh",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.oh"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "ODJFS Cash Assistance Action Change Transmittal 297",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1764089750/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Cash/Cash%20Assistance%20Action%20Change%20letter/2025/ACT_297_-_January_1_2026_Ohio_Works_First_and_Refugee_Cash_Assistance_Cost-of-Living_Increase.pdf",
+          "locator": "Payments as of January 1, 2026",
+          "quote": "7 $1149 8 $1275 9 $1400 10 $1527 11 $1650 12 $1777 13 $1904 14 $2027 15 $2157 +15 ADD $159",
+          "quote_sha256": "dd979de6966449c5db6c0fd4dfc0eadd8eb111333754e894cd47d0a445547811",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Title IV-A State Plan (2024)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/OWF/tanf/2024%20TANF%20State%20Plan%20Combined.pdf",
+          "locator": "Ohio Works First eligibility",
+          "quote": "There is no resource limit/asset test in the OWF program.",
+          "quote_sha256": "9a7f493ec3410fa91121bd1ae1c5b69b7c604b467fa5485edff5517eeb286df1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Title IV-A State Plan (2024)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/OWF/tanf/2024%20TANF%20State%20Plan%20Combined.pdf",
+          "locator": "Ohio Works First",
+          "quote": "Non-time-limited OWF cash assistance is also provided to child-only cases.",
+          "quote_sha256": "17c4bf703f4111e5fdd19259ef9ac45540dbb41cc835c6456fc7dc4aaefadfe9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.18",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
+          "locator": "(A)",
+          "quote": "an assistance group is ineligible to participate in Ohio works first if the assistance group includes an individual who has participated in the program for thirty-six months as any of the following: an adult head of household, minor head of household, or spouse of an adult head of household or minor head of household.",
+          "quote_sha256": "77f67ff7b7a36be5970253721c33f0650acfce05c55136a3deefe03561325769",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The state plan says in words that there is no asset test and that child only cases have no time limit, both of which this rule had left open."
+      },
+      "notes": "January 1, 2026 is when the newest figure here began; the others are older. The state plan says in words that there is no asset test, and the agency's fact sheet says a car or home is not considered. The whole group stops at 36 months unless the county grants an extension."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 145000,
+          "10": 158200,
+          "11": 170900,
+          "12": 184100,
+          "13": 197300,
+          "14": 210000,
+          "15": 223500
+        },
+        "maximum_grant_each_added_person_cents": 16500,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.oh"
+          ],
+          "time_limit": [
+            "fr-oh-tanf-36-month-limit"
+          ],
+          "child_only": [
+            "ontology.oh-tanf-child-only"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.oh",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.oh"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "ODJFS Cash Assistance Action Change Transmittal 301",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Cash/Cash%20Assistance%20Action%20Change%20letter/2026/ACT_301_January_1_2027_Ohio_Works_First_and_Refugee_Cash_Assistance_Cost-of-Living_Increase.pdf",
+          "locator": "Payments as of January 1, 2027",
+          "quote": "7 $1190 8 $1321 9 $1450 10 $1582 11 $1709 12 $1841 13 $1973 14 $2100 15 $2235 +15 ADD $165",
+          "quote_sha256": "becd4dc0dfee8d518daa2022681cc36904014848e7130258af2adaf347cbe5df",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Title IV-A State Plan (2024)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/OWF/tanf/2024%20TANF%20State%20Plan%20Combined.pdf",
+          "locator": "Ohio Works First eligibility",
+          "quote": "There is no resource limit/asset test in the OWF program.",
+          "quote_sha256": "9a7f493ec3410fa91121bd1ae1c5b69b7c604b467fa5485edff5517eeb286df1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Title IV-A State Plan (2024)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/OWF/tanf/2024%20TANF%20State%20Plan%20Combined.pdf",
+          "locator": "Ohio Works First",
+          "quote": "Non-time-limited OWF cash assistance is also provided to child-only cases.",
+          "quote_sha256": "17c4bf703f4111e5fdd19259ef9ac45540dbb41cc835c6456fc7dc4aaefadfe9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.18",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
+          "locator": "(A)",
+          "quote": "an assistance group is ineligible to participate in Ohio works first if the assistance group includes an individual who has participated in the program for thirty-six months as any of the following: an adult head of household, minor head of household, or spouse of an adult head of household or minor head of household.",
+          "quote_sha256": "77f67ff7b7a36be5970253721c33f0650acfce05c55136a3deefe03561325769",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The state plan says in words that there is no asset test and that child only cases have no time limit, both of which this rule had left open."
+      },
+      "notes": "January 1, 2027 is when the newest figure here began; the others are older. The state plan says in words that there is no asset test, and the agency's fact sheet says a car or home is not considered. The whole group stops at 36 months unless the county grants an extension."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Ohio on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 140000,
+          "10": 152700,
+          "11": 165000,
+          "12": 177700,
+          "13": 190400,
+          "14": 202700,
+          "15": 215700
+        },
+        "maximum_grant_each_added_person_cents": 15900,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.oh"
+          ],
+          "time_limit": [
+            "fr-oh-tanf-36-month-limit"
+          ],
+          "child_only": [
+            "ontology.oh-tanf-child-only"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.oh",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.oh"
+          ]
+        },
+        "not_found": null
+      }
+    },
+    {
+      "name": "Ohio on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 145000,
+          "10": 158200,
+          "11": 170900,
+          "12": 184100,
+          "13": 197300,
+          "14": 210000,
+          "15": 223500
+        },
+        "maximum_grant_each_added_person_cents": 16500,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.oh",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.oh"
+          ],
+          "time_limit": [
+            "fr-oh-tanf-36-month-limit"
+          ],
+          "child_only": [
+            "ontology.oh-tanf-child-only"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.oh",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.oh"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OH/tanf/tanf-cash-assistance-figures-oh.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.id",
+  "title": "Individual income tax figures by tax year, Idaho",
+  "description": "Holds, by tax year, what Idaho's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Idaho, tax year 2025: rates of 0 to 5.3 percent; a standard deduction of $15,750 single, $31,500 joint, $23,625 head of household. Tax year 2026: a rate of 5.3 percent; the federal standard deduction.",
+  "program": "policy-parameters",
+  "agency": "Idaho State Tax Commission",
+  "jurisdiction": "ID",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 481100,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 962200,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 481100,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 962200,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": 1575000,
+          "married_filing_jointly": 3150000,
+          "married_filing_separately": 1575000,
+          "head_of_household": 2362500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "food_tax_credit_per_person_cents": 15500
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Idaho Code 63-3024; 2025 individual income tax instructions",
+          "role": "sets",
+          "url": "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf",
+          "locator": "Form 40, line 20 worksheet",
+          "quote": "• Married filing jointly, head of household, or qualifying surviving spouse, enter $9,622",
+          "quote_sha256": "74a0694f1a13b7a8176f27349832b8a9ceb7c04f0cd5340f9ce051572b6dc06b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 40",
+          "role": "implements",
+          "url": "https://tax.idaho.gov/wp-content/uploads/forms/EFO00089/EFO00089_03-02-2026.pdf",
+          "locator": "Standard Deduction Worksheet, line 1",
+          "quote": "• Single or married filing separately, enter $15,750",
+          "quote_sha256": "ac31edbf7130d0b1858834ba428231e74bcdb527dc6daf67fba524aed912c27a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho Code 63-3024A",
+          "role": "sets",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A",
+          "locator": "Subsection (1)",
+          "quote": "For tax year 2025 and each year thereafter, the credit is one hundred fifty-five dollars ($155).",
+          "quote_sha256": "52362d7ca7538e750150be4a633b5702224d12c37f2c494f03b83884dc015910",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Heads of household use the joint level."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": null,
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The brackets are left empty for 2026. The rate is 5.3 percent, but the income level where it starts is raised with inflation each year ($4,811 single and $9,622 joint for 2025) and the 2026 level had not been published when this was read."
+        ],
+        "other_figures": {
+          "rate_percent": 5.3,
+          "food_tax_credit_per_person_cents": 15500
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Idaho Code 63-3024(2)",
+          "role": "sets",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024",
+          "locator": "Subsection (2)(a)",
+          "quote": "The tax imposed upon individuals, trusts, and estates shall be computed at the rate of five and three-tenths percent (5.3%) of taxable income over two thousand five hundred dollars ($2,500).",
+          "quote_sha256": "c52e3acb7815ad63c5739a69ee59463c7871d03b70242cb189cbac39694bc5a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 individual income tax instructions",
+          "role": "explains",
+          "url": "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf",
+          "locator": "What's New",
+          "quote": "Idaho conforms to the IRC as of January 1, 2026.",
+          "quote_sha256": "ced3c4f6304f96c70775940eb995ca1390da7c9b7d9f8d98a66505c946b095ba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Table for Percentage Computation Method of Withholding, EPB00744, July 23, 2026",
+          "role": "implements",
+          "url": "https://tax.idaho.gov/wp-content/uploads/pubs/EPB00744/EPB00744_07-23-2026.pdf",
+          "locator": "Annual payroll tables",
+          "quote": "$16,100 5.3% of the amount over $16,100",
+          "quote_sha256": "dad334b14b7b7a0853790573e51be2a0f498b205e1968b7261fe8ac39eea1d37",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho Code 63-3024A",
+          "role": "sets",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A",
+          "locator": "Subsection (1)",
+          "quote": "For tax year 2025 and each year thereafter, the credit is one hundred fifty-five dollars ($155).",
+          "quote_sha256": "52362d7ca7538e750150be4a633b5702224d12c37f2c494f03b83884dc015910",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Idaho individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 481100,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 962200,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 481100,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 962200,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 5.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": 1575000,
+          "married_filing_jointly": 3150000,
+          "married_filing_separately": 1575000,
+          "head_of_household": 2362500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "food_tax_credit_per_person_cents": 15500
+        }
+      }
+    },
+    {
+      "name": "Idaho individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": null,
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The brackets are left empty for 2026. The rate is 5.3 percent, but the income level where it starts is raised with inflation each year ($4,811 single and $9,622 joint for 2025) and the 2026 level had not been published when this was read."
+        ],
+        "other_figures": {
+          "rate_percent": 5.3,
+          "food_tax_credit_per_person_cents": 15500
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "legislature.idaho.gov",
+      "path": "Idaho Code 63-3024(2)",
+      "locator": "Subsection (2)(a)"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.mi",
-  "title": "MI State Income Tax Brackets (TY2025)",
-  "statement": "MI state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "Michigan income tax brackets, every filing status, tax years 2025, 2026",
+  "statement": "Michigan's individual income tax brackets for every filing status. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "Michigan Department of Treasury",
   "jurisdiction": "MI",
   "kind": "parameter",
   "entity": "household",
@@ -19,20 +20,87 @@
       "value": [
         {
           "upTo": null,
-          "rate": 4.05
+          "rate": 4.25
         }
       ],
       "legal_basis": [
         {
-          "citation": "MCL § 206.51 (2023 PA 4)",
-          "role": "sets"
+          "citation": "MCL 206.51; notice of May 1, 2025",
+          "role": "sets",
+          "url": "https://www.michigan.gov/treasury/reference/taxpayer-notices/2025-tax-year-income-tax-rate-for-individuals-and-fiduciaries",
+          "locator": "Last paragraph",
+          "quote": "The rate in effect under Section 51 for the 2025 tax year is therefore 4.25%.",
+          "quote_sha256": "0bfcd4b9a73c5643a56f5383969b730e307eafa88ffe7dc92094aa7a6b3fcfbe",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 MI state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held 4.05 percent, the one year rate for 2023. The Treasury set 4.25 percent for 2025 and for 2026."
       }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": null,
+          "rate": 4.25
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "MCL 206.51; notice of April 15, 2026",
+          "role": "sets",
+          "url": "https://www.michigan.gov/treasury/reference/taxpayer-notices/2026/04/15/425-income-tax-rate-for-individuals-and-fiduciaries-in-2026-tax-year",
+          "locator": "Last paragraph",
+          "quote": "As a result, the rate in effect under Section 51 for the 2026 tax year is 4.25%.",
+          "quote_sha256": "150fb14f1570c348176b52803d848b598419f7857c25a9dfa2b553a454fce255",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held 4.05 percent, the one year rate for 2023. The Treasury set 4.25 percent for 2025 and for 2026."
+      },
+      "notes": "Each spring the Treasury tests whether the rate must drop for that year, so the 2027 rate is not yet set."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": null,
+          "rate": 4.25
+        }
+      ]
+    },
+    {
+      "name": "Michigan brackets for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": null,
+          "rate": 4.25
+        }
+      ]
     }
   ],
   "origin": [

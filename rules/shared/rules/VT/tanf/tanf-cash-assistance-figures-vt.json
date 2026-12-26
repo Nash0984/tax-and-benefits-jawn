@@ -1,0 +1,269 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.vt",
+  "title": "Cash assistance (TANF) figures, Vermont",
+  "statement": "The main cash assistance (TANF) figures for Vermont: the grant for each family size is in the linked rules; there has been no resource limit since July 1, 2026 (it was $9,000); the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Vermont Department for Children and Families, Economic Services Division",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-08-01",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 900000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One running vehicle for each adult and each child of driving age who needs one for school or work is not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.vt"
+          ],
+          "time_limit": [
+            "fr-vt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.vt",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.vt"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Vermont Act 136 of 2026, section 1, text of 33 V.S.A. 1103(c)(5) that it struck",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT136/ACT136%20As%20Enacted.pdf",
+          "locator": "Sec. 1, 33 V.S.A. 1103(c)(5)(A)",
+          "quote": "(5)(A) The asset limitation shall be $9,000.00 for families for the",
+          "quote_sha256": "19795ba37e9d0fb052593580da2289435e662559d450ff04ef5170382df7eca5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Reach Up Rules 2200",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/ESD/Rules/2200-Reach-Up.pdf",
+          "locator": "2256.5(c)",
+          "quote": "c. The equity value of one operable motor vehicle for each adult and each child of driving age in the Reach Up household, who needs a vehicle to attend school or work, is excluded as a resource.",
+          "quote_sha256": "de2419d7afeb7a906cf70ebb683854f15517d88ca1dd0bb02078a9fb7af6e668",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "33 V.S.A. 1108",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/33/011/01108",
+          "locator": "(a)",
+          "quote": "(a) Except for grants to children in the care of persons other than their parents, only participating families who have received fewer than 60 cumulative months of financial assistance",
+          "quote_sha256": "a23b705f0306c870793d0ddcbc4858f30a17428902cab852816abddcd7cbf6cf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The second reading found that Act 136 of 2026 ended the asset test on July 1, 2026. This rule still had the $9,000 limit in force."
+      },
+      "notes": "August 1, 2024 is when the newest figure here began; the others are older. The $9,000 limit ended June 30, 2026. The grant turns on size, housing cost and county, so it is in the linked rule as a formula. A child cared for by someone other than a parent has no time limit. After 8 people each person adds $236 of basic need, which is about $117 of grant (worked out: $236 times 0.496)."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.vt"
+          ],
+          "time_limit": [
+            "fr-vt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.vt",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.vt"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "33 V.S.A. 1103",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/33/011/01103",
+          "locator": "(c)(5)",
+          "quote": "The Department shall not impose an asset limit for the purpose of initial and continuing\n  eligibility for the Reach Up program.",
+          "quote_sha256": "fd7951184e7dfc65d9fd790da099b675cd38b2149e2ab5714a93792b6a5359c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont DCF Interpretive Memo 2248.1(e), 2254.1 (July 1, 2026)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Policies%20Procedures%20Guidance/IM-2248.1e-2254.1.pdf",
+          "locator": "memo",
+          "quote": "Effective July 1, 2026, the Reach Up program will no longer evaluate resources to determine eligibility.",
+          "quote_sha256": "06a1f8f97868b63f5e7df78e9c6e7fdebf31ec6eae2678ec0d2b16ade5b30ad4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "33 V.S.A. 1108",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/33/011/01108",
+          "locator": "(a)",
+          "quote": "(a) Except for grants to children in the care of persons other than their parents, only participating families who have received fewer than 60 cumulative months of financial assistance",
+          "quote_sha256": "a23b705f0306c870793d0ddcbc4858f30a17428902cab852816abddcd7cbf6cf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The second reading found that Act 136 of 2026 ended the asset test on July 1, 2026. This rule still had the $9,000 limit in force."
+      },
+      "notes": "Act 136 of 2026 ended the asset test on July 1, 2026; the limit was $9,000 and vehicles past the first for each adult counted. The other figures are older. The grant turns on size, housing cost and county, so it is in the linked rule as a formula. A child cared for by someone other than a parent has no time limit. After 8 people each person adds $236 of basic need, which is about $117 of grant (worked out: $236 times 0.496)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vermont on 2026-06-30",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 900000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One running vehicle for each adult and each child of driving age who needs one for school or work is not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.vt"
+          ],
+          "time_limit": [
+            "fr-vt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.vt",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.vt"
+          ]
+        },
+        "not_found": null
+      }
+    },
+    {
+      "name": "Vermont on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.vt"
+          ],
+          "time_limit": [
+            "fr-vt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.vt",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.vt"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/tanf/tanf-cash-assistance-figures-vt.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

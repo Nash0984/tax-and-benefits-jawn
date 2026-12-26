@@ -15,65 +15,89 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2023-12-01"
       },
       "status": "active",
       "value": {
         "min": 12,
-        "max": 20
+        "max": 12
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Tenn. Public Chapter 560 (2021), HB 1039",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, TN row: \"12-20 5 20 weeks or $1,500 in any qtr $7,000 ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.\" | July 2025 table: \"12-20 5 20 weeks or $1,500 in any qtr $7,000 ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.\"",
-          "quote_sha256": "da015a9af2117de8929d69da49d04efe6e4cc08a1e129924763b9ac486b150a1"
+          "url": "https://legiscan.com/TN/text/HB1039/id/2410269/Tennessee-2021-HB1039-Chaptered.pdf",
+          "locator": "Section 2",
+          "quote": "Twelve (12) weeks, if the state average unemployment rate is at or below five and five-tenths percent (5.5%); and",
+          "quote_sha256": "f413bd3a64cfd939e78e5da9331477853569813fc66ca381c129f3473ece3e59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tenn. Public Chapter 560 (2021), HB 1039",
+          "role": "sets",
+          "url": "https://legiscan.com/TN/text/HB1039/id/2410269/Tennessee-2021-HB1039-Chaptered.pdf",
+          "locator": "Section 2",
+          "quote": "Up to a maximum of twenty (20) weeks if the state's average unemployment rate exceeds nine percent (9%).",
+          "quote_sha256": "d04eaaa995ebc573e25c1464b58b5a5e78665cfd4a5a72d1e60ec9ca4655131a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tenn. Public Chapter 560 (2021), HB 1039",
+          "role": "sets",
+          "url": "https://legiscan.com/TN/text/HB1039/id/2410269/Tennessee-2021-HB1039-Chaptered.pdf",
+          "locator": "Section 4",
+          "quote": "Section 1 and Section 2 take effect December 1, 2023, the public welfare requiring it;",
+          "quote_sha256": "c50fc17f4f71b1da9e250786ee1acb15b75986ba46cf80228cf4206c757b0bb2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee Department of Labor and Workforce Development, Apply for Unemployment Benefits",
+          "role": "explains",
+          "url": "https://www.tn.gov/workforce/unemployment/apply-for-benefits.html",
+          "quote": "Qualified applicants are only eligible for a maximum of 12 weeks of unemployment insurance in a year if the state average unemployment rate is at or below 5.5%.",
+          "quote_sha256": "1a751da6486116194521f97792418ba6215570e0c615c7679ac5bd4adf6dbca1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/TNUR.txt",
+          "quote": "| 2026-11-01 | 3.5 |",
+          "quote_sha256": "fc37ad5848e94fcd8fc0448f411c4156f3a6152b2e0606b9026360f46d178793",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The range covered every unemployment rate. It now gives the weeks that apply at the rate in force."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 12-20 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The act took effect on December 1, 2023. Every claimant gets the same number of weeks: 12 at 5.5 percent unemployment or less, and one more week for each half point above that, up to 20 weeks above 9 percent. The agency sets the rate twice a year. Every monthly rate from December 2023 to November 2026 is 3.6 percent or less, so 12 weeks applies as 2027 opens. Check again if the rate nears 5.5 percent. The Labor Department table prints 12 to 20, which covers every rate. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2023-12-01",
+      "on": "2023-12-01",
+      "facts": {},
+      "expect": {
+        "min": 12,
+        "max": 12
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 12,
-        "max": 20
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, TN row: \"12-20 5 20 weeks or $1,500 in any qtr $7,000 ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.\" | July 2025 table: \"12-20 5 20 weeks or $1,500 in any qtr $7,000 ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.\"",
-          "quote_sha256": "da015a9af2117de8929d69da49d04efe6e4cc08a1e129924763b9ac486b150a1"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 12-20 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+        "max": 12
+      }
     }
   ],
   "origin": [

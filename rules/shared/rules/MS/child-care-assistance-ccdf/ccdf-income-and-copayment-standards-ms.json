@@ -1,0 +1,211 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ms",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Mississippi",
+  "statement": "The income a family may have to start and to keep child care assistance in Mississippi, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,322 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 349800,
+          "3": 432200,
+          "4": 514500
+        },
+        "income_limit_step_per_person_monthly_cents": 82300,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 24500,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 16700,
+          "toddler_cents": 16000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ACF Office of Child Care, CCDF Family Co-Payments by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Co-Payments-by-State.pdf",
+          "locator": "Table 1",
+          "quote": "Mississippi $245 6% $261 5.5%",
+          "quote_sha256": "98405ccf582919c9a1ecaa81db01308067b5a54c534a1ce3aa0d335ce22fad23",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Mississippi $167 100% $140 100% ... Mississippi $160",
+          "quote_sha256": "90cbe5cc991e867fb484aee3aaed165c634946e2c8d4891a114103555ce8132e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/document/2025-2027-ccdf-triennial-state-plan",
+          "locator": "Tables: income limits for families of three and four",
+          "quote": "3 5763.00 75.00 4322.00 ... 4 6860.00 75.00 5145.00",
+          "quote_sha256": "9717dcfce838afe75944292077f7e4820e3a127514bea620168283b413bcd1a6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The plan limits entry to 75 percent of the state median income. The 2025 program manual allows priority families up to 85 percent. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart. Not sourced and left empty: the continuing limit in dollars."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 433620,
+          "3": 535649,
+          "4": 637677
+        },
+        "income_limit_step_per_person_monthly_cents": 102028,
+        "continuing_income_limit_monthly_cents_family_of_3": 535649,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 32000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 16700,
+          "toddler_cents": 16000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi Department of Human Services, Child Care Payment Program, Monthly Copayments by Household Size, Federal Fiscal Year 2027",
+          "role": "sets",
+          "url": "https://mdhs.ms.gov/document/ccpp-fee-scale/",
+          "locator": "Income Eligibility Limits and the $64,000 row",
+          "quote": "$64,000 $64,999 $320.00 $293.33 $266.67 $240.00 $240.00 $240.00 $240.00 $0.00 ... $61,217.00 $52,034.45 ... $75,621.00 $64,277.85 ... $90,025.00 $76,521.25",
+          "quote_sha256": "fbdd357fd82aab9b82a9f87a9fc33c09696c97f9f21f0528e8c39a801e0cb503",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Mississippi $167 100% $140 100% ... Mississippi $160",
+          "quote_sha256": "90cbe5cc991e867fb484aee3aaed165c634946e2c8d4891a114103555ce8132e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A newer chart, for federal fiscal year 2027, was found while checking every jurisdiction for newer charts."
+      },
+      "notes": "The agency publishes yearly limits; the monthly figures are one twelfth. The chart calls 85 percent of the state median income the maximum income for eligibility, and the program manual uses it both at the start and at review. Families between 50 and 85 percent are served only as money allows. The CCDF plan had set entry at 75 percent. No copayment is charged up to the poverty guideline ($27,320 a year for a family of three). The payment rate is from the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Mississippi child care income and copayment standards on September 30, 2026",
+      "on": "2026-09-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 349800,
+          "3": 432200,
+          "4": 514500
+        },
+        "income_limit_step_per_person_monthly_cents": 82300,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 24500,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 16700,
+          "toddler_cents": 16000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    },
+    {
+      "name": "Mississippi child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 433620,
+          "3": 535649,
+          "4": 637677
+        },
+        "income_limit_step_per_person_monthly_cents": 102028,
+        "continuing_income_limit_monthly_cents_family_of_3": 535649,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 32000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 16700,
+          "toddler_cents": 16000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ms.json"
+    }
+  ]
+}

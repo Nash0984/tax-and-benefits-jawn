@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "nyc.school-tax-credit.fixed-amount",
+  "title": "New York City school tax credit, fixed amount",
+  "description": "The refundable credit a full year New York City resident gets on the New York return, in cents, by filing status, and the income limit. A resident for part of the year gets a share of it by month.",
+  "statement": "A full year New York City resident whom no one else can claim as a dependent gets $125 on a joint return or $63 on any other return when income is $250,000 or less.",
+  "program": "policy-parameters",
+  "agency": "New York State Department of Taxation and Finance",
+  "jurisdiction": "NYC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "single": 6300,
+        "married_filing_jointly": 12500,
+        "married_filing_separately": 6300,
+        "head_of_household": 6300,
+        "income_limit_cents": 25000000
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 1310(e)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/1310",
+          "locator": "Subsection (e)",
+          "quote": "income of more than two hundred fifty thousand dollars shall not receive a credit.",
+          "quote_sha256": "bf602c0d1c471f9d9f9beab4b3edc5b8f12922d03594f7cea1dffd2cdc617ed3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York City credits",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm",
+          "locator": "School tax credit (fixed amount)",
+          "quote": "* All other taxpayers: up to $63",
+          "quote_sha256": "559090711fb498a028e11a723a9787b33bb1148623e3d2203b66d4ac9d5f8e3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form IT-201 instructions",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+          "locator": "Line 69, Table 1",
+          "quote": "|Married filing joint return, filing status ②; Qualifying surviving spouse, filing status ⑤ |$250,000 or less |$125 |",
+          "quote_sha256": "e613b270b8fbcb3ac3f4938b276fc3f73ef958da5867e38cfd658c8e1aa19440",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds figures the Navigator holds, read again in the official source."
+      },
+      "notes": "In effect by 2025-01-01; the true start is not shown and may be earlier. The department rounds the statutory amounts to $63 and $125. A second part of the credit, the rate reduction amount, is left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York City school tax credit for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "single": 6300,
+        "married_filing_jointly": 12500,
+        "married_filing_separately": 6300,
+        "head_of_household": 6300,
+        "income_limit_cents": 25000000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.tax.ny.gov",
+      "path": "New York City credits",
+      "locator": "School tax credit (fixed amount)"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.life-insurance-face-value-exclusion",
+  "title": "SSI: total face value of life insurance at which the cash value does not count",
+  "statement": "When all the life insurance on one person has a total face value of $1,500 or less, SSI does not count its cash value. Over $1,500, the cash value counts.",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "1974-01-01"
+      },
+      "status": "active",
+      "value": 150000,
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1382b(a)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382b",
+          "quote": "is $1,500 or less, no part of the value of any such policy shall be taken into account.",
+          "quote_sha256": "3a7199c655756b2138f62e29683db3270fdd6b1b854caa957721b8573b5956f8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382b, effective date note",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382b",
+          "quote": "provided that this section is effective Jan. 1, 1974.",
+          "quote_sha256": "f3a1f0d76ea3406a4fe4cded419020ae8bd2d33389a120778e060160e3724416",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1230(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1230",
+          "quote": "If, however, the total face value of all life insurance policies on any person does not exceed $1,500, no part of the cash surrender value of such life insurance will be taken into account in determining the resources of the individual (and spouse, if any).",
+          "quote_sha256": "2ea462231030917ec4d9254b0b3d12957d30ca706b8ba701ceaf3db951ab4e61",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01130.300, section C.2.a",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501130300",
+          "quote": "if the cumulative FV of all policies held on that one person amounts to $1500 or less",
+          "quote_sha256": "cecd4e2f70abbe40ee97935c464481a76f4f9185c650c01475dbd612e76906b9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI: total face value of life insurance at which the cash value does not count",
+      "notes": "Term insurance and burial insurance do not go into the total face value."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 150000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/ssi/ssi-life-insurance-face-value-exclusion.json"
+    }
+  ]
+}

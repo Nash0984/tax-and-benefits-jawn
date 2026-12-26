@@ -1,0 +1,199 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ut",
+  "title": "Cash assistance (TANF) figures, Utah",
+  "statement": "The main cash assistance (TANF) figures for Utah: the grant for each family size is in the linked rules; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Utah Department of Workforce Services",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-10-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 111600,
+          "10": 116200,
+          "11": 121000,
+          "12": 125800,
+          "13": 130600,
+          "14": 135400,
+          "15": 140300,
+          "16": 145000
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.ut"
+          ],
+          "resource_limit": [
+            "workbook.tanf-adapter.asset-limit.ut"
+          ],
+          "time_limit": [
+            "ontology.ut-tanf-time-limit-36"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ut",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ut"
+          ],
+          "child_only": [
+            "ontology.ut-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah DWS, Eligibility Manual Table 1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "Table 1",
+          "quote": "|8 |1690 |914 |1065 | | |9 |1770 |957 |1116 | | |10 |1844 |997 |1162 | | |11 |1920 |1038 |1210 | | |12 |1996 |1079 |1258 | | |13 |2072 |1120 |1306 | | |14 |2147 |1161 |1354 | | |15 |2225 |1203 |1403 | | |16 |2301 |1244 |1450 |",
+          "quote_sha256": "e948fafc0b7fc85d5e019086ec824ea69464131defcbf6eb5f9c06418b09ca93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah TANF State Plan",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/edo/stateplans/tanfstateplan.pdf",
+          "locator": "Resources",
+          "quote": "motorized vehicles exempt",
+          "quote_sha256": "880930aa59700c28d9a3d5b9c2998bf13492ec7d97378b3cf29df303a941249d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-217",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R986-200-217",
+          "locator": "(3)(a)",
+          "quote": "(a) months where both\nparents were absent from the home and dependent children were cared for by a\nspecified relative who elected to be excluded from the household\nunit;",
+          "quote_sha256": "82ab8920b750d2fe03773806cdf8d991367b146d1ddfdcfc015c8e0110715303",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-217",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R986-200-217",
+          "locator": "(1)",
+          "quote": "a family cannot\nreceive financial assistance under the FEP or FEPTP for more than 36\nmonths.",
+          "quote_sha256": "b2007adbb314a3622732067e2ef17659e7211211d9a031bab2a279b78a6d5936",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The regulation answers both time limit points that this rule had left open."
+      },
+      "notes": "October 1, 2022 is when the newest figure here began; the others are older. Added people bring $46 to $51 after the eighth, and the table stops at 16. Months with a parent on SSI do not count. Months do count when a parent in the home is off the grant as an ineligible noncitizen or for fraud, even though only the children are paid."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 111600,
+          "10": 116200,
+          "11": 121000,
+          "12": 125800,
+          "13": 130600,
+          "14": 135400,
+          "15": 140300,
+          "16": 145000
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.ut",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.ut"
+          ],
+          "resource_limit": [
+            "workbook.tanf-adapter.asset-limit.ut"
+          ],
+          "time_limit": [
+            "ontology.ut-tanf-time-limit-36"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ut",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ut"
+          ],
+          "child_only": [
+            "ontology.ut-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/tanf/tanf-cash-assistance-figures-ut.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

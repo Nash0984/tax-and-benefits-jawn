@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement-couple.mn",
+  "title": "SSI supplement paid by Minnesota, couple living independently",
+  "statement": "Minnesota Supplemental Aid brings a married couple living alone on full SSI up to its own standard, which comes to $111 a month.",
+  "program": "ssi",
+  "agency": "Minnesota Department of Human Services",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 11100,
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Combined Manual 0020.21 (01/2026)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf",
+          "quote": "Married couple living alone $1,582.00",
+          "quote_sha256": "85ed76e3a154b0c79990e5de950a90367ff0e5ce103664f73adcd0d9af472baf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Minnesota, couple living independently",
+      "notes": "$1,582 less the $1,491 federal payment, plus the $20 general exclusion. The rule for one person works the same way."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 11100,
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. 256D.44, subd. 1",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/256D.44",
+          "quote": "The state standards of assistance for basic needs must increase by an amount equal to the dollar value, rounded up to the nearest dollar, of any cost of living increases in the Supplemental Security Income program.",
+          "quote_sha256": "2364aa672d5f30741f7e6460d9e7eaf4d1f5f82f182b95c1ba67b5cc70d629a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota DHS Combined Manual 0020.21 (01/2026)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf",
+          "quote": "Married couple living alone $1,582.00",
+          "quote_sha256": "85ed76e3a154b0c79990e5de950a90367ff0e5ce103664f73adcd0d9af472baf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota DHS Combined Manual 0020.21, draft for issue 01/2027",
+          "role": "explains",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-088214.pdf",
+          "quote": "Married couple living alone\n$1,635.00",
+          "quote_sha256": "a215100687e3b76ac4328a896c678e40bd30d2d77ee3b1c24f845067b6cd17fd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Minnesota, couple living independently",
+      "notes": "The federal couple payment rises $53, from $1,491 to $1,544, so the standard rises to $1,635. $1,635 less $1,544, plus $20, is $111. The agency's draft manual pages for January 2027 print the same standard."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 11100
+    },
+    {
+      "name": "In force on 2027-12-31",
+      "on": "2027-12-31",
+      "facts": {},
+      "expect": 11100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/ssi/ssi-state-supplement-couple-mn.json"
+    }
+  ]
+}

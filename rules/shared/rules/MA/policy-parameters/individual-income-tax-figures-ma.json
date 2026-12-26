@@ -1,0 +1,371 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ma",
+  "title": "Individual income tax figures by tax year, Massachusetts",
+  "description": "Holds, by tax year, what Massachusetts's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Massachusetts, tax year 2025: rates of 5 to 9 percent; no standard deduction; a personal exemption of $4,400 for a single filer; $1,000 for each dependent. Tax year 2026: rates of 5 to 9 percent; no standard deduction; a personal exemption of $4,400 for a single filer; $1,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Massachusetts Department of Revenue",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 680000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 70000,
+          "added_exemption_blind_cents": 220000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 62, section 4; Massachusetts 4% Surtax on Taxable Income",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income",
+          "locator": "Surtax threshold",
+          "quote": "* Tax year 2026 is $1,107,750 * Tax year 2025 is $1,083,150",
+          "quote_sha256": "1e69c3aba8e1919b99a3abb12621c478dfa3d042aa0d44fe82c064d8e0ead9c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Revenue, Tax Rates",
+          "role": "implements",
+          "url": "https://www.mass.gov/info-details/tax-rates",
+          "locator": "Personal income",
+          "quote": "Tax year 2025 : For income exceeding $1,083,150, there is an additional surtax of 4%",
+          "quote_sha256": "86a875789e3dc26eee025b0eee1cad9b5ccda4aa5d8b13bda87c036d5ac97367",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "M.G.L. c. 62, section 3; Personal Income Tax Exemptions",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions",
+          "locator": "Personal and dependent exemptions",
+          "quote": "|Head of household |$6,800 |",
+          "quote_sha256": "7967a6583a1c534c4eaef225aeeb6dfa551ef91efd9643e05ef71c9fb86b9d54",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The quote now shows the 2025 threshold."
+      },
+      "notes": "The 9 percent is the 5 percent rate plus the 4 percent surtax on taxable income over the threshold, which is the same for every filing status. Massachusetts has no standard deduction. Short term capital gains are taxed at 8.5 percent and are left out."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 680000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 70000,
+          "added_exemption_blind_cents": 220000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 62, section 4; Massachusetts 4% Surtax on Taxable Income",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income",
+          "locator": "Surtax threshold",
+          "quote": "* Tax year 2026 is $1,107,750 * Tax year 2025 is $1,083,150",
+          "quote_sha256": "1e69c3aba8e1919b99a3abb12621c478dfa3d042aa0d44fe82c064d8e0ead9c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Revenue, Tax Rates",
+          "role": "implements",
+          "url": "https://www.mass.gov/info-details/tax-rates",
+          "locator": "Personal income",
+          "quote": "Tax year 2026 : For income exceeding $1,107,750, there is an additional",
+          "quote_sha256": "740804d28a36d27074a149b34cee894e6dcd3537cafac83395d6405245cc2b6c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "M.G.L. c. 62, section 3; Personal Income Tax Exemptions",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions",
+          "locator": "Personal and dependent exemptions",
+          "quote": "|Head of household |$6,800 |",
+          "quote_sha256": "7967a6583a1c534c4eaef225aeeb6dfa551ef91efd9643e05ef71c9fb86b9d54",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The 9 percent is the 5 percent rate plus the 4 percent surtax on taxable income over the threshold, which is the same for every filing status. Massachusetts has no standard deduction. Short term capital gains are taxed at 8.5 percent and are left out. The 2027 threshold was not published when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 108315000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 680000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 70000,
+          "added_exemption_blind_cents": 220000
+        }
+      }
+    },
+    {
+      "name": "Massachusetts individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 110775000,
+              "rate": 5
+            },
+            {
+              "upTo": null,
+              "rate": 9
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 680000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 70000,
+          "added_exemption_blind_cents": 220000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.mass.gov",
+      "path": "M.G.L. c. 62, section 4; Massachusetts 4% Surtax on Taxable Income",
+      "locator": "Surtax threshold"
+    }
+  ]
+}

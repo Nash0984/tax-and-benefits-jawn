@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.liability.ny",
-  "title": "NY State Income Tax Liability (TY2025)",
-  "statement": "Computes NY state income tax liability in whole cents by applying the TY2025 marginal brackets to state taxable income.",
+  "title": "New York income tax before credits, a single filer or a married person filing separately",
+  "statement": "Figures New York's individual income tax before credits, in cents, for a single filer or a married person filing separately, by applying the brackets for the tax year to taxable income.",
   "program": "policy-parameters",
+  "agency": "New York State Department of Taxation and Finance",
   "jurisdiction": "NY",
   "kind": "computation",
   "entity": "household",
@@ -19,7 +20,7 @@
     {
       "effective": {
         "from": "2025-01-01",
-        "to": "2025-12-31"
+        "to": "2032-12-31"
       },
       "status": "active",
       "logic": {
@@ -33,28 +34,61 @@
       },
       "legal_basis": [
         {
-          "citation": "NY Tax Law § 601(a)(i); NY Tax Law § 601(a)(ii); NY Tax Law § 601(a)(iii)",
-          "role": "sets"
+          "citation": "N.Y. Tax Law 601(c)(1)(viii)",
+          "role": "sets",
+          "url": "https://nysenate.gov/legislation/laws/TAX/601",
+          "locator": "Subsection (c), table for years after 2026 and before 2033",
+          "quote": "Not over $8,500 3.80% of the New York taxable income",
+          "quote_sha256": "e78fdf41bdb0bf83931c3db7d99a5b8122e8fa8c43ba4e85a7abc11a9567ceb5",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Added TY2025 progressive tax liability computation for NY."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Reads the corrected brackets, which now also cover the years after 2025."
       }
     }
   ],
   "tests": [
     {
-      "name": "TY2025 NY $10,000 taxable income",
+      "name": "Tax year 2025, $10,000 of taxable income owes $407.50",
       "on": "2025-06-15",
       "facts": {
         "taxable_income_cents": 1000000
       },
-      "expect": 40000
+      "expect": 40750
     },
     {
-      "name": "TY2025 NY $0 taxable income owes $0",
+      "name": "Tax year 2025, $50,000 of taxable income owes $2,585.00",
+      "on": "2025-06-15",
+      "facts": {
+        "taxable_income_cents": 5000000
+      },
+      "expect": 258500
+    },
+    {
+      "name": "Tax year 2026, $10,000 of taxable income owes $397.50",
+      "on": "2026-06-15",
+      "facts": {
+        "taxable_income_cents": 1000000
+      },
+      "expect": 39750
+    },
+    {
+      "name": "Tax year 2027, $10,000 of taxable income owes $387.50",
+      "on": "2027-06-15",
+      "facts": {
+        "taxable_income_cents": 1000000
+      },
+      "expect": 38750
+    },
+    {
+      "name": "No taxable income owes nothing",
       "on": "2025-06-15",
       "facts": {
         "taxable_income_cents": 0

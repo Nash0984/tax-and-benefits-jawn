@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.lawfully-residing-pregnant-women-covered-with-no-five-year-wait",
+  "title": "Lawfully residing pregnant women are covered with no five year wait",
+  "statement": "True when the jurisdiction covers lawfully residing pregnant women in Medicaid with no five year wait, from its code. It is about the jurisdiction. The person must still be lawfully present and meet the other tests.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-02"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "medicaid.param.lawfully-residing-pregnant-women-covered-with-no-five-year-wait-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+          "locator": "Whole table",
+          "quote": "States providing Medicaid or CHIP coverage to lawfully residing children and/or pregnant women include: |State |CHIP |Medicaid | |American Samoa*** | |Children and pregnant women | |Arkansas |Children |Children and pregnant women* | |California |Children |Children and pregnant women | |Colorado |Children and pregnant women |Children and pregnant women* | |Connecticut |Children |Children and pregnant women | |Commonwealth of the Northern Mariana Islands (CNMI)*** | |Children and pregnant women* | |Washington, D.C.*** | |Children and pregnant women | |Delaware |Children |Children and pregnant women | |Florida |Children |Children* | |Georgia |Children |Children and pregnant women* | |Hawaii*** | |Children and pregnant women* | |Illinois*** | |Children* | |Iowa |Children |Children | |Kentucky*** |Pregnant women |Children and pregnant women* | |Louisiana |Children |Children* | |Maine*** | |Children and pregnant women | |Maryland*** | |Children and pregnant women | |Massachusetts |Children |Children and pregnant women | |Michigan*** | |Children and pregnant women | |Minnesota*** | |Children and pregnant women | |Montana |Children |Children* | |Nebraska*** | |Children and pregnant women* | |New Hampshire*** | |Children and pregnant women* | |New Jersey |Children and pregnant women |Children and pregnant women | |New Mexico*** | |Children and pregnant women | |New York |Children |Children and pregnant women | |Nevada |Children |Children and pregnant women* | |North Carolina*** | |Children and pregnant women* | |North Dakota | |Pregnant women | |Ohio*** | |Children and pregnant women | |Oregon*** | |Children* | |Pennsylvania |Children |Children and pregnant women | |Rhode Island*** |Pregnant women |Children and pregnant women* | |South Carolina*** | |Children and pregnant women | |Texas |Children |Children* | |U.S. Virgin Islands*** | |Children and pregnant women | |Utah |Children |Children* | |Vermont*** | |Children and pregnant women | |Virginia** |Children and pregnant women |Children and pregnant women* | |Washington |Children |Children and pregnant women | |West Virginia |Children and pregnant women |Children and pregnant women* | |Wisconsin |Children |Children and pregnant women* | |Wyoming | |Pregnant women | Updated as of April 2, 2026. * These states cover children in Medicaid up to age 19. ** Virginia is using an 1115 demonstration to cover pregnant women.",
+          "quote_sha256": "818b7079111223d59a659873d3899dc07d1348fcc49c9ad2712079d218caaf66",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid Updates Webinar (October 2026)",
+          "role": "explains",
+          "url": "https://www.cms.gov/files/document/medicaid-updates-webinar.pdf",
+          "quote": "This coverage option for Medicaid and CHIP remains unchanged by section 71109 of the WFTCL and continues to apply on and after October 1, 2026.",
+          "quote_sha256": "f69d416c4672bce50d4edf7a65df532628831533c618729e199c17a858a85bcd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Lawfully residing pregnant women are covered with no five year wait",
+      "notes": "It reads the table by jurisdiction, which begins April 2, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wyoming: covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WY"
+      },
+      "expect": true
+    },
+    {
+      "name": "Florida: not covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "FL"
+      },
+      "expect": false
+    },
+    {
+      "name": "Virgin Islands: covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "VI"
+      },
+      "expect": true
+    },
+    {
+      "name": "Guam: not covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "GU"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-lawfully-residing-pregnant-women-covered-with-no-five-year-wait.json"
+    }
+  ]
+}

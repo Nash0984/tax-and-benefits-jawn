@@ -15,59 +15,71 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2013-01-01"
       },
       "status": "active",
       "value": 950000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "O.C.G.A. 34-8-49(b)(1)(E)",
           "role": "sets",
+          "url": "https://law.justia.com/codes/georgia/title-34/chapter-8/article-2/section-34-8-49/",
+          "quote": "January 1, 2013, and thereafter — $9,500.00",
+          "quote_sha256": "e0ee8385788a67fd9b0b9ecb3a3248d1aa3a6acfa3d3b1fedd11164fc5b3966c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Georgia Department of Labor, Employers FAQs, Unemployment Insurance",
+          "role": "explains",
+          "url": "https://dol.georgia.gov/faqs-employers/employers-faqs-unemployment-insurance",
+          "quote": "Effective January 1, 2013, the taxable wage base in Georgia is $9,500 in accordance with 2012 GA House Bill 347.",
+          "quote_sha256": "7e68d5b18120a1cac281d9d94cc78eb3001272c38e3b280b3a03f40bcd5649af",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2015",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2015.pdf",
+          "locator": "Georgia row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $9,500 0.02% 5.40% 2.62%",
+          "quote_sha256": "ed93b2a49c939b3161d58c2a08267c626f384988aef5f028af7aa087bd779b8c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "explains",
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... GA ... $9,500 ... [July 2025 edition: GA ... $9,500]",
-          "quote_sha256": "5fa07f0c40727b16d3747928d65ec32dbe320fbc763cbccead9c2f338217f60f"
+          "locator": "Georgia row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $9,500 0.04% 8.10% 2.64%",
+          "quote_sha256": "17749c91b21c95d449ab98b7d2c70ecf50ed7c0e01a4b79d33b81e34e041adcc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found the true start date, now read in the statute."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.04% 8.10%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The statute sets the amount for 2013 and every later year, so it also covers 2027. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.04% 8.10%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2013-01-01",
+      "on": "2013-01-01",
+      "facts": {},
+      "expect": 950000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 950000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... GA ... $9,500 ... [July 2025 edition: GA ... $9,500]",
-          "quote_sha256": "5fa07f0c40727b16d3747928d65ec32dbe320fbc763cbccead9c2f338217f60f"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.04% 8.10%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 950000
     }
   ],
   "origin": [

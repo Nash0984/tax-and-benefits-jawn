@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.family-tier-factors.vt",
+  "title": "Family tier factors for health plan premiums, Vermont",
+  "statement": "Vermont does not let age or tobacco use change a premium. A family pays the one person rate times a set factor: 1.00 for one person, 2.00 for a couple, 1.93 for one adult with children, 2.81 for two parents with children.",
+  "program": "aca-marketplace",
+  "agency": "Vermont Department of Financial Regulation",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2014-01-01"
+      },
+      "status": "active",
+      "value": {
+        "one_adult": 1000,
+        "two_adults": 2000,
+        "one_adult_with_children": 1930,
+        "two_adults_with_children": 2810
+      },
+      "legal_basis": [
+        {
+          "citation": "Vermont Department of Financial Regulation, Docket No. 13-002-I, Order Establishing Tier Rate Structure and Multipliers (March 13, 2013)",
+          "role": "sets",
+          "url": "https://dfr.vermont.gov/sites/finreg/files/regbul/dfr-order-docket-13-002-i-vermont-health-benefits-exchange.pdf",
+          "quote": "when determining premiums for all non-grandfathered health insurance products offered in the individual or small group markets on the Vermont Health Benefits Exchange during the 2014 calendar year and thereafter",
+          "quote_sha256": "efcb2603f8d0ee03d1a95d70af904ccfd407173ffacbd8f604423afbe0757902",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "33 V.S.A. 1811(f)(1)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/33/018/01811",
+          "quote": "the following risk classification factors are prohibited from use in rating individuals, small employers, or employees of small employers, or the dependents of such individuals or employees: (A) demographic rating, including age and gender rating",
+          "quote_sha256": "0529f7623ab624b2e1c36af22370b553a6110ca009731c869020a7ff3f20d2b9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Market Rating Reforms, State Specific Family Tier Ratios",
+          "role": "sets",
+          "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/state-rating",
+          "quote": "| New York | 1 | 2 | 1.7 | 2.85 | | Vermont | 1 | 2 | 1.93 | 2.81 |",
+          "quote_sha256": "09e631b8104b849a17f78834965f9ff5032ef4f561303b06432cb692eaad7605",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Blue Cross and Blue Shield of Vermont, 2027 actuarial memorandum, filed with the rate review program",
+          "role": "explains",
+          "url": "https://ratereview.vermont.gov/sites/dfr/files/documents/BCBSVT-Ind-Actuarial%20Memo-COMBINED.pdf",
+          "quote": "Age, tobacco, and geographic factors are not allowed in Vermont.",
+          "quote_sha256": "95c5333c542a978b1f44217fd681c891af290cab689a080ceb1ee3b333af0f2b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 147.102(c)(2)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "If a state does not permit any rating variation for the factors described in paragraphs (a)(1)(iii) and (a)(1)(iv) of this section, the state may require that premiums for family coverage be determined by using uniform family tiers and the corresponding multipliers established by the state.",
+          "quote_sha256": "b14d0ea440207fca9fff4a8ecb4d8b0b79eb9d170fe6c3d06eb7c8ef8913d110",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Family tier factors for health plan premiums, Vermont",
+      "notes": "Each factor is in thousandths. Executive Order 8-01 (No. 05-26, July 8, 2026) tells the department to plan rules by December 31, 2026 that would let premiums vary by age by no more than 20 percent. No such rule was found in force."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The factors in 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "one_adult": 1000,
+        "two_adults": 2000,
+        "one_adult_with_children": 1930,
+        "two_adults_with_children": 2810
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/aca-marketplace/aca-family-tier-factors-vt.json"
+    }
+  ]
+}

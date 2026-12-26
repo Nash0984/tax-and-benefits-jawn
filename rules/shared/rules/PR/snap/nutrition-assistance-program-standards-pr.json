@@ -1,0 +1,484 @@
+{
+  "format": "rule-record/1",
+  "id": "nutrition-assistance-program.standards.pr",
+  "title": "Nutrition Assistance Program block grant standards, Puerto Rico",
+  "statement": "Puerto Rico runs its own nutrition program, called PAN, in place of SNAP. It is open to all households with low incomes. Monthly net income can be up to $619 for one person and $2,206 for four. The most a household gets is $183 for one person and $612 for four, plus $37 for each person 60 or older. Resources can be up to $5,000, or $15,000 with a member 60 or older or totally disabled. Half of earnings, up to $1,400, and a standard $279 come off income first.",
+  "program": "snap",
+  "agency": "Puerto Rico Administration for Socioeconomic Development of the Family (ADSEF)",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-07-31"
+      },
+      "status": "active",
+      "value": {
+        "only_people_elderly_blind_or_disabled": false,
+        "net_income_limit_cents_by_household_size": {
+          "1": 61900,
+          "2": 117900,
+          "3": 170600,
+          "4": 220600,
+          "5": 266600,
+          "6": 319900,
+          "7": 359900,
+          "8": 411200,
+          "9": 463200,
+          "10": 515200,
+          "11": 566600,
+          "12": 618600,
+          "13": 669900,
+          "14": 721900,
+          "15": 773200,
+          "16": 825200,
+          "17": 876600,
+          "18": 928600
+        },
+        "largest_monthly_benefit_cents_by_household_size": {
+          "1": 18300,
+          "2": 33700,
+          "3": 48200,
+          "4": 61200,
+          "5": 72700,
+          "6": 87300,
+          "7": 96500,
+          "8": 110300,
+          "9": 124100,
+          "10": 137900,
+          "11": 151700,
+          "12": 165500,
+          "13": 179200,
+          "14": 193000,
+          "15": 206800,
+          "16": 220600,
+          "17": 234400,
+          "18": 248200
+        },
+        "largest_monthly_benefit_vieques_and_culebra_cents_by_household_size": {
+          "1": 21900,
+          "2": 40400,
+          "3": 57800,
+          "4": 73400,
+          "5": 87200,
+          "6": 104700,
+          "7": 115800,
+          "8": 132300,
+          "9": 148900,
+          "10": 165400,
+          "11": 182000,
+          "12": 198600,
+          "13": 215000,
+          "14": 231600,
+          "15": 248100,
+          "16": 264700,
+          "17": 281200,
+          "18": 297800
+        },
+        "added_for_each_person_60_or_older_cents": 3700,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_member_60_or_older_or_totally_disabled_cents": 1500000,
+        "earned_income_deduction_percent": 50,
+        "earned_income_deduction_most_cents": 110000,
+        "standard_deduction_cents": 19800
+      },
+      "legal_basis": [
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Table of net income limits and largest benefits, pages 30 and 31",
+          "quote": "| 4 | $2,206 | $612 | $734 |",
+          "quote_sha256": "36f7b4efd1f8b97e9521fbc1fd925090d7e58c1984306fa69f7e17a17271c1c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "quote": "(1) Se suman $37 por cada persona de edad avanzada",
+          "quote_sha256": "ac9c338cc9191bd1105495dcacb945520cfa89ad8e8b874a40d43d4a596961e6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Columns are 2021, 2022, 2023 and 2024",
+          "quote": "| Deducción Máxima de Ingreso por Salario (50%) | | | $600 | $900 | $1,100 | $1,400 |",
+          "quote_sha256": "425dba7698999fb2a75dd8c3f62b910f8aea5d2c41dd5d034d63867661ee8de3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Columns are 2021, 2022, 2023 and 2024",
+          "quote": "| Deducción Fija | | | $100 | $184 | $198 | $279 |",
+          "quote_sha256": "d199909d45b602ace0a959664cef54643c547f0ec2f1ceb38f1853c7161e1b27",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico NAP State Plan of Operations, fiscal year 2024 (USDA copy)",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/puerto-rico-spo-2024.pdf",
+          "locator": "net income table, effective October 2023",
+          "quote": "1\n$619\n$1,133\n$1,416\n$1,303\n2\n$1,179\n$1,526\n$1,908\n$1,755\n3\n$1,706\n$1,920\n$2,400\n$2,208\n4\n$2,206",
+          "quote_sha256": "1db6d4668da3ebb93f700b06cdf4d860ecad50c1aca02e74b504ab68f9572754",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico NAP State Plan of Operations, fiscal year 2024 (USDA copy)",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/puerto-rico-spo-2024.pdf",
+          "quote": "The maximum allowable resources for a household is $5,000 except for households with a 60+\nyear-old member, in which that case can go up to $15,000.",
+          "quote_sha256": "2ff288c85e00ff7e931081beb734843c6bb4414ccaef0fe8c7c269ab96a3983d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico NAP State Plan of Operations, fiscal year 2024 (USDA copy)",
+          "role": "explains",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/puerto-rico-spo-2024.pdf",
+          "quote": "composition (effective date October 2023)",
+          "quote_sha256": "1291b649a4e8f82437461710e3cbb779d968f5cec9d077a16404c4957df0c4ae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading found that the limits and benefits were in force before August 2024, with smaller deductions."
+      },
+      "title": "Nutrition Assistance Program block grant standards, Puerto Rico",
+      "notes": "In effect by October 1, 2023, the date on the fiscal year 2024 plan; parts are older. A regulation the agency filed in June 2024 prints the same table of limits and benefits."
+    },
+    {
+      "effective": {
+        "from": "2024-08-01"
+      },
+      "status": "active",
+      "value": {
+        "only_people_elderly_blind_or_disabled": false,
+        "net_income_limit_cents_by_household_size": {
+          "1": 61900,
+          "2": 117900,
+          "3": 170600,
+          "4": 220600,
+          "5": 266600,
+          "6": 319900,
+          "7": 359900,
+          "8": 411200,
+          "9": 463200,
+          "10": 515200,
+          "11": 566600,
+          "12": 618600,
+          "13": 669900,
+          "14": 721900,
+          "15": 773200,
+          "16": 825200,
+          "17": 876600,
+          "18": 928600
+        },
+        "largest_monthly_benefit_cents_by_household_size": {
+          "1": 18300,
+          "2": 33700,
+          "3": 48200,
+          "4": 61200,
+          "5": 72700,
+          "6": 87300,
+          "7": 96500,
+          "8": 110300,
+          "9": 124100,
+          "10": 137900,
+          "11": 151700,
+          "12": 165500,
+          "13": 179200,
+          "14": 193000,
+          "15": 206800,
+          "16": 220600,
+          "17": 234400,
+          "18": 248200
+        },
+        "largest_monthly_benefit_vieques_and_culebra_cents_by_household_size": {
+          "1": 21900,
+          "2": 40400,
+          "3": 57800,
+          "4": 73400,
+          "5": 87200,
+          "6": 104700,
+          "7": 115800,
+          "8": 132300,
+          "9": 148900,
+          "10": 165400,
+          "11": 182000,
+          "12": 198600,
+          "13": 215000,
+          "14": 231600,
+          "15": 248100,
+          "16": 264700,
+          "17": 281200,
+          "18": 297800
+        },
+        "added_for_each_person_60_or_older_cents": 3700,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_member_60_or_older_or_totally_disabled_cents": 1500000,
+        "earned_income_deduction_percent": 50,
+        "earned_income_deduction_most_cents": 140000,
+        "standard_deduction_cents": 27900
+      },
+      "legal_basis": [
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Table of net income limits and largest benefits, pages 30 and 31",
+          "quote": "| 4 | $2,206 | $612 | $734 |",
+          "quote_sha256": "36f7b4efd1f8b97e9521fbc1fd925090d7e58c1984306fa69f7e17a17271c1c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "quote": "(1) Se suman $37 por cada persona de edad avanzada",
+          "quote_sha256": "ac9c338cc9191bd1105495dcacb945520cfa89ad8e8b874a40d43d4a596961e6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Columns are 2021, 2022, 2023 and 2024",
+          "quote": "| Deducción Máxima de Ingreso por Salario (50%) | | | $600 | $900 | $1,100 | $1,400 |",
+          "quote_sha256": "425dba7698999fb2a75dd8c3f62b910f8aea5d2c41dd5d034d63867661ee8de3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "sets",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "locator": "Columns are 2021, 2022, 2023 and 2024",
+          "quote": "| Deducción Fija | | | $100 | $184 | $198 | $279 |",
+          "quote_sha256": "d199909d45b602ace0a959664cef54643c547f0ec2f1ceb38f1853c7161e1b27",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico NAP State Plan of Operations, fiscal year 2024 (USDA copy)",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/puerto-rico-spo-2024.pdf",
+          "locator": "net income table, effective October 2023",
+          "quote": "1\n$619\n$1,133\n$1,416\n$1,303\n2\n$1,179\n$1,526\n$1,908\n$1,755\n3\n$1,706\n$1,920\n$2,400\n$2,208\n4\n$2,206",
+          "quote_sha256": "1db6d4668da3ebb93f700b06cdf4d860ecad50c1aca02e74b504ab68f9572754",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico NAP State Plan of Operations, fiscal year 2024 (USDA copy)",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/puerto-rico-spo-2024.pdf",
+          "quote": "The maximum allowable resources for a household is $5,000 except for households with a 60+\nyear-old member, in which that case can go up to $15,000.",
+          "quote_sha256": "2ff288c85e00ff7e931081beb734843c6bb4414ccaef0fe8c7c269ab96a3983d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Secretary of the Family, statement printed in Primera Hora, December 7, 2026",
+          "role": "sets",
+          "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/cualifico-para-recibir-el-pan-departamento-de-la-familia-explica-los-criterios",
+          "quote": "una persona sola recibe un pago base de $183 mensuales, mientras que una familia de cuatro personas recibe $612.",
+          "quote_sha256": "f3b24371f495dd8a9fb8d31ed40022aa1061366e168fb051e85c3d5de6c002de",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Secretary of the Family, statement printed in Primera Hora, December 7, 2026",
+          "role": "explains",
+          "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/cualifico-para-recibir-el-pan-departamento-de-la-familia-explica-los-criterios",
+          "quote": "las tablas de elegibilidad están vigentes desde agosto de 2024",
+          "quote_sha256": "dfc53f0b65c89afe5d90250b286792e9d5f2cd4ee4c8beec08bef792eab4f497",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADSEF, government transition report, October 2024",
+          "role": "explains",
+          "url": "https://transicion2024.pr.gov/Agencias/127/Informe%20status%20planes%20unidades%20administrativas/INFORME%20%20TRANSICI%C3%93N.pdf",
+          "quote": "Estas nuevas\nregulaciones fueron efectivas en agosto de 2024.",
+          "quote_sha256": "e617d9b7a4b0656cfebb9ef3905dbd20328833583f73f2ee2d9a0e3527dbbea6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked USDA copy of the plan, and in the linked newspaper and research copies where the notes say so",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading led to the agency's own table. It corrects the most that comes off earnings from $600 to $1,400, adds the $279 standard deduction, and adds larger households."
+      },
+      "title": "Nutrition Assistance Program block grant standards, Puerto Rico",
+      "notes": "ADSEF's own report prints the table for households of 1 to 18. The agency said in December 2026 that the tables in force since August 2024 still apply. USDA approved the fiscal year 2026 plan on December 17, 2025, but the plan itself was not found on a government site. Two points are not settled. First, news reports of the August 11, 2024 announcement gave $633 as the new net income limit for one person, while the agency's report of October 2024 still prints $619, which is kept here. Second, a December 2026 news story gave $600 as the most that can come off earnings. That is the amount in the 2015 regulation; the yearly plans raised it to $1,400 in August 2024. The plan also takes set deductions, such as $100 for a student or an older adult."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2024-07-31",
+      "on": "2024-07-31",
+      "facts": {},
+      "expect": {
+        "only_people_elderly_blind_or_disabled": false,
+        "net_income_limit_cents_by_household_size": {
+          "1": 61900,
+          "2": 117900,
+          "3": 170600,
+          "4": 220600,
+          "5": 266600,
+          "6": 319900,
+          "7": 359900,
+          "8": 411200,
+          "9": 463200,
+          "10": 515200,
+          "11": 566600,
+          "12": 618600,
+          "13": 669900,
+          "14": 721900,
+          "15": 773200,
+          "16": 825200,
+          "17": 876600,
+          "18": 928600
+        },
+        "largest_monthly_benefit_cents_by_household_size": {
+          "1": 18300,
+          "2": 33700,
+          "3": 48200,
+          "4": 61200,
+          "5": 72700,
+          "6": 87300,
+          "7": 96500,
+          "8": 110300,
+          "9": 124100,
+          "10": 137900,
+          "11": 151700,
+          "12": 165500,
+          "13": 179200,
+          "14": 193000,
+          "15": 206800,
+          "16": 220600,
+          "17": 234400,
+          "18": 248200
+        },
+        "largest_monthly_benefit_vieques_and_culebra_cents_by_household_size": {
+          "1": 21900,
+          "2": 40400,
+          "3": 57800,
+          "4": 73400,
+          "5": 87200,
+          "6": 104700,
+          "7": 115800,
+          "8": 132300,
+          "9": 148900,
+          "10": 165400,
+          "11": 182000,
+          "12": 198600,
+          "13": 215000,
+          "14": 231600,
+          "15": 248100,
+          "16": 264700,
+          "17": 281200,
+          "18": 297800
+        },
+        "added_for_each_person_60_or_older_cents": 3700,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_member_60_or_older_or_totally_disabled_cents": 1500000,
+        "earned_income_deduction_percent": 50,
+        "earned_income_deduction_most_cents": 110000,
+        "standard_deduction_cents": 19800
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "only_people_elderly_blind_or_disabled": false,
+        "net_income_limit_cents_by_household_size": {
+          "1": 61900,
+          "2": 117900,
+          "3": 170600,
+          "4": 220600,
+          "5": 266600,
+          "6": 319900,
+          "7": 359900,
+          "8": 411200,
+          "9": 463200,
+          "10": 515200,
+          "11": 566600,
+          "12": 618600,
+          "13": 669900,
+          "14": 721900,
+          "15": 773200,
+          "16": 825200,
+          "17": 876600,
+          "18": 928600
+        },
+        "largest_monthly_benefit_cents_by_household_size": {
+          "1": 18300,
+          "2": 33700,
+          "3": 48200,
+          "4": 61200,
+          "5": 72700,
+          "6": 87300,
+          "7": 96500,
+          "8": 110300,
+          "9": 124100,
+          "10": 137900,
+          "11": 151700,
+          "12": 165500,
+          "13": 179200,
+          "14": 193000,
+          "15": 206800,
+          "16": 220600,
+          "17": 234400,
+          "18": 248200
+        },
+        "largest_monthly_benefit_vieques_and_culebra_cents_by_household_size": {
+          "1": 21900,
+          "2": 40400,
+          "3": 57800,
+          "4": 73400,
+          "5": 87200,
+          "6": 104700,
+          "7": 115800,
+          "8": 132300,
+          "9": 148900,
+          "10": 165400,
+          "11": 182000,
+          "12": 198600,
+          "13": 215000,
+          "14": 231600,
+          "15": 248100,
+          "16": 264700,
+          "17": 281200,
+          "18": 297800
+        },
+        "added_for_each_person_60_or_older_cents": 3700,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_member_60_or_older_or_totally_disabled_cents": 1500000,
+        "earned_income_deduction_percent": 50,
+        "earned_income_deduction_most_cents": 140000,
+        "standard_deduction_cents": 27900
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PR/snap/nutrition-assistance-program-standards-pr.json"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.nv",
+  "title": "Individual income tax figures by tax year, Nevada",
+  "description": "Holds, by tax year, what Nevada's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Nevada, tax years from 2025: no individual income tax.",
+  "program": "policy-parameters",
+  "agency": "Nevada Department of Taxation",
+  "jurisdiction": "NV",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "Nev. Const. art. 10, section 1; Nevada Department of Taxation",
+          "role": "sets",
+          "url": "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada",
+          "locator": "Income Tax in Nevada",
+          "quote": "The State of Nevada does not impose a state income tax on individuals",
+          "quote_sha256": "ce889079ffd97812f56fa4f741229598f11c57497a4cf06645a83097f2505765",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nevada individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "tax.nv.gov",
+      "path": "Nev. Const. art. 10, section 1; Nevada Department of Taxation",
+      "locator": "Income Tax in Nevada"
+    }
+  ]
+}

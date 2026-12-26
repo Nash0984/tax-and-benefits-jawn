@@ -1,0 +1,185 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ms",
+  "title": "Cash assistance (TANF) figures, Mississippi",
+  "statement": "The main cash assistance (TANF) figures for Mississippi: the most a family of 3 can get is $260 a month; each person from size 9 on adds $24; the resource limit is $2,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2021-04-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 20000,
+          "2": 23600,
+          "3": 26000,
+          "4": 28400,
+          "5": 30800,
+          "6": 33200,
+          "7": 35600,
+          "8": 38000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 2400,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Ordinary cars, trucks, vans and motorcycles are not counted. Recreational vehicles are.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ms-tanf-state-24month-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ms",
+            "tanf.gross-income-limit.ms"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Senate Bill 2759 (2021), amending Miss. Code 43-17-5",
+          "role": "sets",
+          "url": "https://billstatus.ls.state.ms.us/documents/2021/html/SB/2700-2799/SB2759SG.htm",
+          "locator": "Section 1, 43-17-5(1)",
+          "quote": "Two Hundred Dollars ($200.00) per month; the second family member in the dependent child's budget may receive an amount not to exceed Thirty-six Dollars ($36.00) per month; and each additional family member in the dependent child's budget an amount not to exceed Twenty-four Dollars ($24.00) per month.",
+          "quote_sha256": "06a611e4ca744a0006734978d88450a9f67703a8b66c0690ca634ceba32984f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, TANF",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/help/tanf/",
+          "locator": "Eligibility",
+          "quote": "Have no more than $2,000 in resources, like property or cash, excluding a personal home and car.",
+          "quote_sha256": "c6135d94c8981f0292a746a65528690da4f7eecd5d19f7ec2443976c35063593",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 19",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 5, Automobiles and Other Vehicles",
+          "quote": "Most automobiles and other vehicles, whether licensed or unlicensed, are totally excluded in the resource determination.",
+          "quote_sha256": "7b8c519e5e8c1cef8e9c079833b4b840e81fc2a30013bf75ffad1435266b5178",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 19",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 4",
+          "quote": "a. Standard deduction of $90 for work expenses.",
+          "quote_sha256": "9cfafbe8554286b36fd7169d612e50f72fb30795c2095b8fd172a7512c678c54",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 19",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 3, TANF Time Limits",
+          "quote": "The 60-month time limit does not apply to child only cases.",
+          "quote_sha256": "297752c1b3bda603b0d5d661fff906a8cafb5f2150cdfc086d1d3c7818908c67",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, Historic TANF increase (April 30, 2021)",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/post/historic-tanf-increase-delivered-to-mississippi-tanf-recipients-beginning-today",
+          "locator": "April 2021 payments",
+          "quote": "On April 30, payments will be issued to make up the difference between the TANF benefit amount issued April 1 and the new amount for which the household will be eligible.",
+          "quote_sha256": "59fde92fb577f8b9845e71ffa29db16d6525c9d18cefc21155b20761d5e3bff2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The agency's notice shows that the higher amounts were paid from April 2021, three months before the July 1 date this rule had."
+      },
+      "notes": "April 1, 2021 is the first month paid at these amounts; the agency topped up April's payment on April 30, 2021. The other figures here are older. The amount for three people was $170 before. It sets $200 for the first person, $36 for the second and $24 for each one after. A new worker may leave out all earnings once, for six months. The lifetime limit of 60 months, cut to 24 for an adult not in an approved work activity, is in the linked rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Mississippi on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 20000,
+          "2": 23600,
+          "3": 26000,
+          "4": 28400,
+          "5": 30800,
+          "6": 33200,
+          "7": 35600,
+          "8": 38000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 2400,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Ordinary cars, trucks, vans and motorcycles are not counted. Recreational vehicles are.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ms-tanf-state-24month-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ms",
+            "tanf.gross-income-limit.ms"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/tanf/tanf-cash-assistance-figures-ms.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

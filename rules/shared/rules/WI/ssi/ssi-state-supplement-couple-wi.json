@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement-couple.wi",
+  "title": "SSI supplement paid by Wisconsin, couple living independently",
+  "statement": "Wisconsin adds $145.26 a month to SSI for a couple who both qualify.",
+  "program": "ssi",
+  "agency": "Wisconsin Department of Health Services",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-01"
+      },
+      "status": "active",
+      "value": 14526,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-12",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-12.pdf",
+          "quote": "Eligible couple $132.05 $145.26",
+          "quote_sha256": "926dc127b30fdfefb70f6daf7e65666cdc4b9ec04ea4db34a106a82aad7e0cb6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-12",
+          "role": "explains",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-12.pdf",
+          "quote": "May 1, 2026",
+          "quote_sha256": "c2c8e63a3a8e94be59c2a544e0c3c18885d60f4fc38b4f3cad622068ebf5db16",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Wisconsin, couple living independently",
+      "notes": "The amount was $132.05 before May 1, 2026; the memo does not show when that amount began. A couple with one spouse who qualifies gets $143.47 when they live independently. The amount for one person is in workbook.snap-tanf-config.ssi-state-supplement.wi."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 14526
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/ssi/ssi-state-supplement-couple-wi.json"
+    }
+  ]
+}

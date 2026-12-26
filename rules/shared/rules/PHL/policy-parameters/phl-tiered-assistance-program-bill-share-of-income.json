@@ -1,0 +1,131 @@
+{
+  "format": "rule-record/1",
+  "id": "phl.tiered-assistance-program.bill-share-of-income",
+  "title": "Philadelphia Tiered Assistance Program (TAP) water bill, share of income by poverty level",
+  "statement": "The Tiered Assistance Program sets a monthly water bill by household income. It is 2 percent of income up to 50 percent of the poverty guideline, 2.5 percent up to 100 percent, and 3 percent up to 150 percent. Above 150 percent, a household with a special hardship pays 4 percent. The bill is never less than $12.",
+  "program": "policy-parameters",
+  "agency": "Philadelphia Water Department and Water Revenue Bureau",
+  "jurisdiction": "PHL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-09-01"
+      },
+      "status": "active",
+      "value": {
+        "tiers": [
+          {
+            "income_over_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 50,
+            "bill_percent_of_income": 2
+          },
+          {
+            "income_over_percent_of_poverty": 50,
+            "income_up_to_percent_of_poverty": 100,
+            "bill_percent_of_income": 2.5
+          },
+          {
+            "income_over_percent_of_poverty": 100,
+            "income_up_to_percent_of_poverty": 150,
+            "bill_percent_of_income": 3
+          }
+        ],
+        "special_hardship_bill_percent_of_income": 4,
+        "special_hardship_income_up_to_percent_of_poverty": 250,
+        "least_monthly_bill_cents": 1200
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Water Department Rates and Charges, September 1, 2026, section 5.2(h)(2)",
+          "role": "sets",
+          "url": "https://water.phila.gov/wp-content/uploads/files/rates-and-charges-2026-09-01.pdf",
+          "quote": "(i) Group V-A: 2.0% of household income. (ii) Group V-B: 2.5% of household income. (iii) Group V-C: 3% of household income.",
+          "quote_sha256": "e20813967dde55931e551f67076563ae20831e25ece5983b4dcdd2272caaf9f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Water Department Rates and Charges, September 1, 2026, section 5.2(e)",
+          "role": "sets",
+          "url": "https://water.phila.gov/wp-content/uploads/files/rates-and-charges-2026-09-01.pdf",
+          "quote": "subject to a minimum bill amount of $12 per month.",
+          "quote_sha256": "4d012649004821fd401acc8df34b5a6c8aee372faf10c69a297aecc3a4b51af8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Water Department Rates and Charges, September 1, 2022, section 5.2(e)",
+          "role": "sets",
+          "url": "https://www.phila.gov/media/20220901140346/rates-and-charges-2022-09-01.pdf",
+          "quote": "verified as being from 0% of FPL and up to and including 50% of FPL",
+          "quote_sha256": "f6dc26d9e96ff0198ed84c1c05b08243ab48daa365fa1a337615b733f90f737f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Water Department Regulations 206.4(b)",
+          "role": "sets",
+          "url": "https://water.phila.gov/wp-content/uploads/files/pwd-regulations-2026-07-01.pdf",
+          "quote": "TAP Bills for Special Hardship Customers whose Monthly Household Income is greater than 150% of FPL will be calculated at 4% of the Customer’s Monthly Household Income.",
+          "quote_sha256": "b5e12e435a50426bced665d30b2bcda19a937ea003014fb0429edb6265bd38bd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Water Bill Assistance Eligibility",
+          "role": "sets",
+          "url": "https://cap.phila.gov/eligibility",
+          "quote": "**If your income is between 150-250% of FPL** , you may still be eligible for monthly payments of about 4% of household income.",
+          "quote_sha256": "5bf74278507115d5d1410006f77ceeb73d2ef91739c4b472981aaeb283a69c93",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Another of the owner's tools needs this figure and the shared rules did not hold it."
+      },
+      "title": "Philadelphia Tiered Assistance Program (TAP) water bill, share of income by poverty level",
+      "notes": "In effect by September 1, 2022, the date of the oldest rate schedule read; the true start is not shown and may be earlier. The tiers and the $12 are the same in the schedule for September 1, 2026. The regulations set no upper income limit for a special hardship; the 250 percent comes from the City's eligibility page."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "tiers": [
+          {
+            "income_over_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 50,
+            "bill_percent_of_income": 2
+          },
+          {
+            "income_over_percent_of_poverty": 50,
+            "income_up_to_percent_of_poverty": 100,
+            "bill_percent_of_income": 2.5
+          },
+          {
+            "income_over_percent_of_poverty": 100,
+            "income_up_to_percent_of_poverty": 150,
+            "bill_percent_of_income": 3
+          }
+        ],
+        "special_hardship_bill_percent_of_income": 4,
+        "special_hardship_income_up_to_percent_of_poverty": 250,
+        "least_monthly_bill_cents": 1200
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PHL/policy-parameters/phl-tiered-assistance-program-bill-share-of-income.json"
+    }
+  ]
+}

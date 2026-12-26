@@ -16,35 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
-      },
-      "status": "active",
-      "value": "5.4 percent (net federal rate 0.6 percent)",
-      "legal_basis": [
-        {
-          "citation": "26 U.S.C. 3302; 20 CFR 606.2",
-          "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-20/chapter-V/part-606/subpart-A/section-606.2",
-          "quote": "The total credits allowed to an employer subject to the tax imposed by section 3301 of the Federal Unemployment Tax Act shall not exceed 5.4 percent with respect to taxable years beginning after December 31, 1984.",
-          "quote_sha256": "e7962a22cc35ed36493a357353987d9dc8b6fdc32b3044c433bbe0fce1cc32c4"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
-      },
-      "title": "FUTA maximum credit for state contributions",
-      "notes": "Net 0.6 percent is arithmetic from 6.0 minus 5.4. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3302; eCFR 606.2."
-    },
-    {
-      "effective": {
-        "from": "2027-01-01"
+        "from": "2011-07-01"
       },
       "status": "active",
       "value": "5.4 percent (net federal rate 0.6 percent)",
@@ -66,6 +38,21 @@
           "quote": "equal to 6 percent of the total wages",
           "quote_sha256": "5c2571b0808b9f9887786fcc7f2efa70878dda04ff68a74514738f7052256267",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 3302; 20 CFR 606.2",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/chapter-V/part-606/subpart-A/section-606.2",
+          "quote": "The total credits allowed to an employer subject to the tax imposed by section 3301 of the Federal Unemployment Tax Act shall not exceed 5.4 percent with respect to taxable years beginning after December 31, 1984.",
+          "quote_sha256": "e7962a22cc35ed36493a357353987d9dc8b6fdc32b3044c433bbe0fce1cc32c4"
+        },
+        {
+          "citation": "26 U.S.C. 3301, as in force before the 2018 amendment",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/26/3301",
+          "quote": "6.0 percent in the case of the remainder of calendar year 2011 and each calendar year thereafter",
+          "quote_sha256": "211963feeba40c89005bd05022949155630306bbd1c817263601a5609fa14c56",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -75,13 +62,19 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+        "reason": "Two versions with the same rates and a borrowed January 1, 2026 start became one that starts when both rates did."
       },
       "title": "FUTA maximum credit for state contributions",
-      "notes": "90 percent of the 6 percent tax is 5.4 percent. The credit is smaller in a jurisdiction that owes the federal government for unemployment advances (3302(c)(2)). No end date because the law has none."
+      "notes": "The 5.4 percent credit applies to taxable years after December 31, 1984. The net rate has been 0.6 percent since the gross rate fell to 6.0 percent on July 1, 2011, so the pair starts then. The credit is smaller in a jurisdiction that owes the federal government for unemployment advances (3302(c)(2))."
     }
   ],
   "tests": [
+    {
+      "name": "From 2011-07-01",
+      "on": "2011-07-01",
+      "facts": {},
+      "expect": "5.4 percent (net federal rate 0.6 percent)"
+    },
     {
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",

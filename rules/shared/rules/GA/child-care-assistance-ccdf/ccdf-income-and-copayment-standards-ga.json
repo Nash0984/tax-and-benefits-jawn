@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ga",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Georgia",
+  "statement": "The income a family may have to start and to keep child care assistance in Georgia, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,029.17 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Georgia Department of Early Care and Learning",
+  "jurisdiction": "GA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-05"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 326175,
+          "3": 402917,
+          "4": 479658
+        },
+        "income_limit_step_per_person_monthly_cents": 76741,
+        "continuing_income_limit_monthly_cents_family_of_3": 684958,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6500,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 22767,
+        "center_full_time_payment_rate": {
+          "infant_cents": 26000,
+          "toddler_cents": 24800,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Georgia Department of Early Care and Learning, CAPS Appendix A, Maximum Income Limits, effective October 5, 2026",
+          "role": "sets",
+          "url": "https://caps.decal.ga.gov/assets/downloads/CAPS/AppendixA-CAPS%20Maximum%20Income%20Limits%20by%20Family%20Size.pdf",
+          "locator": "Rows for family unit sizes 3 and 4",
+          "quote": "effective October 5, 2026 ... 3 $13,660 $48,350 $82,195 ... 4 $16,500 $57,559 $97,851",
+          "quote_sha256": "b1cfb7ec49e8aa96fe084030cd6cd0fb68307e5787deb3ca3b05c2fb98dc79d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia Department of Early Care and Learning, CAPS Appendix D, Family Fee, effective March 2, 2026",
+          "role": "sets",
+          "url": "https://caps.decal.ga.gov/assets/downloads/CAPS/AppendixD-Family%20Fee%20Assessment%20Chart.pdf",
+          "locator": "Row for family unit size 3",
+          "quote": "3 $0 to $2,732 $2,733 to $13,660 $13,661 to $27,320 $27,321 or more ... Weekly family fee = annual gross applicable income x .03, .05, or .07",
+          "quote_sha256": "01692463cb101522e8b4ebcfb1ee61b48d0e8629e81ddc46645850e6b77154b5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia CCDF Plan, FFY 2025 to 2027, Amendment 2 (approved 2026-02-13)",
+          "role": "sets",
+          "url": "https://www.decal.ga.gov/documents/attachments/CCDFStatePlan25-27.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 215.00 6.00 3.00 3333.00 233.00 7.00 ... Center Care for Infants (6 months) 260.00 Per Week ... Center Care for Toddlers (18 months) 248.00 Per Week",
+          "quote_sha256": "f492b7d61a5e5671849eb8fd9dce145f28d059368fc18fad4809164ff8e11c5d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee under the March 2026 formula replaces the older monthly fee from the plan."
+      },
+      "notes": "Georgia publishes yearly limits: $48,350 at first, $82,195 to continue, for a family of three. The monthly figures are one twelfth of those. No fee is charged up to 10 percent of the poverty guideline ($2,732 a year). The weekly fee is worked out from the agency's formula: 7 percent of $48,350, divided by 52, rounded down. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Georgia child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 326175,
+          "3": 402917,
+          "4": 479658
+        },
+        "income_limit_step_per_person_monthly_cents": 76741,
+        "continuing_income_limit_monthly_cents_family_of_3": 684958,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6500,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 22767,
+        "center_full_time_payment_rate": {
+          "infant_cents": 26000,
+          "toddler_cents": 24800,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ga.json"
+    }
+  ]
+}

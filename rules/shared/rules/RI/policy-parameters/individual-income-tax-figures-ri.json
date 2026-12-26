@@ -1,0 +1,619 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ri",
+  "title": "Individual income tax figures by tax year, Rhode Island",
+  "description": "Holds, by tax year, what Rhode Island's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Rhode Island, tax year 2025: rates of 3.75 to 5.99 percent; a standard deduction of $10,900 single, $21,800 joint, $16,350 head of household; a personal exemption of $5,100 for a single filer; $5,100 for each dependent. Tax year 2026: rates of 3.75 to 5.99 percent; a standard deduction of $11,200 single, $22,400 joint, $16,800 head of household; a personal exemption of $5,250 for a single filer; $5,250 for each dependent. Tax year 2027: rates of 3.75 to 5.99 percent; a standard deduction of $11,550 single, $23,150 joint, $17,350 head of household; a personal exemption of $5,400 for a single filer; $5,400 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Rhode Island Division of Taxation",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1090000,
+          "married_filing_jointly": 2180000,
+          "married_filing_separately": 1090000,
+          "head_of_household": 1635000
+        },
+        "personal_exemption_cents": {
+          "single": 510000,
+          "married_filing_jointly": 1020000,
+          "married_filing_separately": 510000,
+          "head_of_household": 510000
+        },
+        "dependent_exemption_cents": 510000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6; ADV 2025-22",
+          "role": "sets",
+          "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf",
+          "locator": "Tables, 2025 column",
+          "quote": "Head of household $16,350 $16,800",
+          "quote_sha256": "f006360dd5c4b42c3688c7bdf719ae8d2dad477fc8408833b69509ec8b865e16",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1120000,
+          "married_filing_jointly": 2240000,
+          "married_filing_separately": 1120000,
+          "head_of_household": 1680000
+        },
+        "personal_exemption_cents": {
+          "single": 525000,
+          "married_filing_jointly": 1050000,
+          "married_filing_separately": 525000,
+          "head_of_household": 525000
+        },
+        "dependent_exemption_cents": 525000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6; ADV 2025-22",
+          "role": "sets",
+          "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf",
+          "locator": "Tables, 2026 column",
+          "quote": "82,050 186,450 3,076.88 4.75% 82,050",
+          "quote_sha256": "1e7fcaa1844e38888c57c6f7fa842a6196cde3f65d40954812983b674ec432d3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1155000,
+          "married_filing_jointly": 2315000,
+          "married_filing_separately": 1157500,
+          "head_of_household": 1735000
+        },
+        "personal_exemption_cents": {
+          "single": 540000,
+          "married_filing_jointly": 1080000,
+          "married_filing_separately": 540000,
+          "head_of_household": 540000
+        },
+        "dependent_exemption_cents": 540000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surtax_percent": 1,
+          "surtax_over_taxable_income_cents": 100000000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6; ADV 2026-24",
+          "role": "sets",
+          "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf",
+          "locator": "Tables, 2027 column",
+          "quote": "$ 84,700 $ 192,550 $ 3,176.25 4.75% $ 84,700",
+          "quote_sha256": "d46b2dddfb7d2578dd16eac6408e19b23e8072bc64eddbf6b4597d0efc5bb32b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Summary of Legislative Changes",
+          "role": "changes",
+          "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf",
+          "locator": "High-Income Surtax",
+          "quote": "imposes a surtax of 1% on personal income over $1 million for the tax year beginning January 1, 2027.",
+          "quote_sha256": "0da2ad9a81883545ff8e8da08f236398eb061e486479c1bed461c7b1e258ce0c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The advisory prints $11,575 for married filing separately, $25 more than for single filers. The surtax rises to 2 percent for 2028 and 3 percent for 2029."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 7990000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18165000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1090000,
+          "married_filing_jointly": 2180000,
+          "married_filing_separately": 1090000,
+          "head_of_household": 1635000
+        },
+        "personal_exemption_cents": {
+          "single": 510000,
+          "married_filing_jointly": 1020000,
+          "married_filing_separately": 510000,
+          "head_of_household": 510000
+        },
+        "dependent_exemption_cents": 510000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ]
+      }
+    },
+    {
+      "name": "Rhode Island individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 8205000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 18645000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1120000,
+          "married_filing_jointly": 2240000,
+          "married_filing_separately": 1120000,
+          "head_of_household": 1680000
+        },
+        "personal_exemption_cents": {
+          "single": 525000,
+          "married_filing_jointly": 1050000,
+          "married_filing_separately": 525000,
+          "head_of_household": 525000
+        },
+        "dependent_exemption_cents": 525000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ]
+      }
+    },
+    {
+      "name": "Rhode Island individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 8470000,
+              "rate": 3.75
+            },
+            {
+              "upTo": 19255000,
+              "rate": 4.75
+            },
+            {
+              "upTo": null,
+              "rate": 5.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1155000,
+          "married_filing_jointly": 2315000,
+          "married_filing_separately": 1157500,
+          "head_of_household": 1735000
+        },
+        "personal_exemption_cents": {
+          "single": 540000,
+          "married_filing_jointly": 1080000,
+          "married_filing_separately": 540000,
+          "head_of_household": 540000
+        },
+        "dependent_exemption_cents": 540000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and exemptions phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surtax_percent": 1,
+          "surtax_over_taxable_income_cents": 100000000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "tax.ri.gov",
+      "path": "R.I. Gen. Laws 44-30-2.6; ADV 2026-24",
+      "locator": "Tables, 2027 column"
+    }
+  ]
+}

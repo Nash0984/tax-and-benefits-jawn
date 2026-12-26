@@ -15,59 +15,75 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-07-06",
+        "to": "2026-07-04"
       },
       "status": "active",
       "value": 72000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Kentucky Office of Unemployment Insurance, Claimant Guide PAM400, February 2026",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KY ... $39 $720 ... [July 2025 edition: KY ... $39 $720]",
-          "quote_sha256": "19d3e12ca02cfd285c6849df8400d0dc591ae41d1dad1f5f1d540a27230df7a8"
+          "url": "https://kcc.ky.gov/career/Documents/PAM400_en_2-26.pdf",
+          "quote": "The maximum benefit amount is $720 per week for claims filed on or after July 6, 2025.",
+          "quote_sha256": "e349cba922ace9ed3ce7ab68ebbe8ebaaf00a3208f171345aff6e39218ee08ff",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $39. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to claims filed on or after July 6, 2025. Minimum WBA July 2026: $39. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2026-07-05",
+        "to": "2027-07-03"
       },
       "status": "active",
-      "value": 72000,
+      "value": 74600,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Kentucky Office of Unemployment Insurance, Claimant Guide PAM400, July 2026",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KY ... $39 $720 ... [July 2025 edition: KY ... $39 $720]",
-          "quote_sha256": "19d3e12ca02cfd285c6849df8400d0dc591ae41d1dad1f5f1d540a27230df7a8"
+          "url": "https://kcc.ky.gov/career/individuals/Documents/PAM400.pdf",
+          "quote": "The maximum benefit amount is $746 per week for claims filed on or after July 5, 2026.",
+          "quote_sha256": "cdfc0047e1802b40d0cb1f6d343a7c8ef05240c156bc869820e35b43d0cb7841",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was missing or wrong, so it was added from the linked source with the dates that source sets."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $39. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to claims filed on or after July 5, 2026. The Labor Department table for July 2026 still prints the earlier $720. The yearly change has fallen on the first Sunday of July, which is July 4 in 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-06",
+      "on": "2025-07-06",
+      "facts": {},
+      "expect": 72000
+    },
+    {
+      "name": "From 2026-07-05",
+      "on": "2026-07-05",
+      "facts": {},
+      "expect": 74600
     }
   ],
   "origin": [

@@ -1,0 +1,192 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.la",
+  "title": "Cash assistance (TANF) figures, Louisiana",
+  "statement": "The main cash assistance (TANF) figures for Louisiana: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Louisiana Department of Health",
+  "jurisdiction": "LA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 95400,
+          "10": 102400,
+          "11": 110200,
+          "12": 118000,
+          "13": 126000,
+          "14": 134000,
+          "15": 142400,
+          "16": 151400,
+          "17": 158200,
+          "18": 167800
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 12000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "Each worker may also leave out $900 a month for six months.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": 24,
+        "periodic_window_months": 60,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.la"
+          ],
+          "time_limit": [
+            "fr-la-tanf-state-time-limit"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Louisiana Economic Stability Policy Manual B-640-FITAP (January 1, 2023)",
+          "role": "sets",
+          "url": "https://public.powerdms.com/LADCFS/documents/398921",
+          "locator": "B-641-1-1",
+          "quote": "### 8 $882 ### 9 $954 ### 10 $1,024 ### 11 $1,102 ### 12 $1,180 ### 13 $1,260 ### 14 $1,340 ### 15 $1,424 ### 16 $1,514 ### 17 $1,582 ### 18 $1,678",
+          "quote_sha256": "9f5f359b33b8635d3e99060383e21cdcf53edd944e428aa3bd6b6b5c4793549e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Health, FITAP",
+          "role": "sets",
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "Deductions",
+          "quote": "+ Standard earned income deduction of $120 for each employed member",
+          "quote_sha256": "10d4a1104df8d19d59e6fae1144ad92f6a5824d1ea9d9c20ae5e4fb8abf8fe8f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Health, FITAP",
+          "role": "sets",
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "Deductions",
+          "quote": "+ Time-limited deduction of $900 for six months for each employed member.",
+          "quote_sha256": "5a10b6b441a9157d90fd5a083a9820616511f6fe723819e797a308d95a2d2f46",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Health, FITAP",
+          "role": "sets",
+          "url": "https://ldh.la.gov/page/fitap",
+          "locator": "Time limits",
+          "quote": "has received benefits for 24 of the prior 60 months. There is a 60-month lifetime limit if the assistance unit includes a parent/caretaker relative.",
+          "quote_sha256": "318b586af33f7480a3b8d00244b80a3bab4dd383611a0f9910befd512ec0ba62",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana TANF section, WIOA Combined State Plan, program years 2024 to 2027",
+          "role": "sets",
+          "url": "https://www.laworks.net/Downloads/WIOA/WIOA_Appendix_4_2024.pdf",
+          "locator": "Family Independence Temporary Assistance Program",
+          "quote": "Resources are assets or possessions that a household can convert to cash to meet needs. All resources are\nexcluded when determining eligibility.",
+          "quote_sha256": "32e32b60e9dad8f970800fc34b4fff473fb5fc34a8c0cadd46ae57801880f3a2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The state plan says that all resources are left out, a point this rule had left open."
+      },
+      "notes": "January 1, 2023 is when the newest figure here began; the others are older. Above 18 people the manual adds the grant for the extra number to the grant for 18 and takes off $100. The 24 month limit looks back 60 months. There is also a 60 month lifetime limit when a parent or relative is on the grant."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Louisiana on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 95400,
+          "10": 102400,
+          "11": 110200,
+          "12": 118000,
+          "13": 126000,
+          "14": 134000,
+          "15": 142400,
+          "16": 151400,
+          "17": 158200,
+          "18": 167800
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 12000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "Each worker may also leave out $900 a month for six months.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": 24,
+        "periodic_window_months": 60,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.la",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.la"
+          ],
+          "time_limit": [
+            "fr-la-tanf-state-time-limit"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/LA/tanf/tanf-cash-assistance-figures-la.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

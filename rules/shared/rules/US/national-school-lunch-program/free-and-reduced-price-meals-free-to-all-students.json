@@ -1,0 +1,127 @@
+{
+  "format": "rule-record/1",
+  "id": "free-and-reduced-price-meals.free-to-all-students",
+  "title": "School breakfast and lunch are free to every student where the child lives",
+  "statement": "True when the jurisdiction makes both school breakfast and school lunch free to every public school student, so a family does not need to qualify by income. False when lunch still depends on income, even if breakfast is free.",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "geoLookup",
+              "table": "free-and-reduced-price-meals.param.free-to-all-students-by-jurisdiction",
+              "levels": [
+                "state"
+              ],
+              "keys": {
+                "state": {
+                  "fact": "jurisdiction_code"
+                }
+              }
+            },
+            "breakfast-and-lunch"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Educ. Code 49501.5, as explained by the California Department of Education",
+          "role": "sets",
+          "url": "https://www.cde.ca.gov/LS/NU/SN/mbsnp052026.asp",
+          "locator": "California",
+          "quote": "These meals must be made available free of charge regardless of the student’s eligibility for a federally funded free or reduced-price meal.",
+          "quote_sha256": "94655a71e3e11e8c5e2b1a3ac7f3589d675740a0c289e2d8fefe3b489bcd6d5b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Department of Education, news release of July 2, 2026",
+          "role": "sets",
+          "url": "https://ed.cde.state.co.us/newsbureau/newsrelease/co-free-reduced-price-school-meal-policy-2026-27",
+          "locator": "Colorado",
+          "quote": "Colorado public school districts may opt into the state's Healthy School Meals for All program, which provides free meals to students regardless of household income.",
+          "quote_sha256": "834f4efd2c8bcf3b8a67fa465179e9176986ceeb6b373364d7d2c3b406a1bc05",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "D.C. Code 38-822.03(a)(1)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/38-822.03",
+          "locator": "District of Columbia, breakfast only",
+          "quote": "Public schools, public charter schools, and participating private schools shall offer free breakfast to all students.",
+          "quote_sha256": "a77246a51efccb569eee3d54a8fe527792928099ed0ae2b8a623153fface9f65",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "School breakfast and lunch are free to every student where the child lives",
+      "notes": "It reads the table by jurisdiction. In Colorado it is true where the school district joined the program."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California: free to everyone",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CA"
+      },
+      "expect": true
+    },
+    {
+      "name": "Virgin Islands: free to everyone",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "VI"
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania: breakfast only",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "PA"
+      },
+      "expect": false
+    },
+    {
+      "name": "Texas: by income",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/national-school-lunch-program/free-and-reduced-price-meals-free-to-all-students.json"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.me",
+  "title": "SSI supplement paid by Maine, person or couple living independently",
+  "statement": "Maine adds $10 a month to SSI for a person living alone or with others, and $20 for a couple. Before July 29, 2026 a couple got $15.",
+  "program": "ssi",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2011-01-01",
+        "to": "2026-07-28"
+      },
+      "status": "active",
+      "value": {
+        "individual_cents": 1000,
+        "couple_cents": 1500
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2011, Maine",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2011/me.html",
+          "quote": "Living alone or with others | 684.00 | 1,026.00 | 10.00 | 15.00",
+          "quote_sha256": "a47d022bcd5d6a0e7c3abebe4c11f409d1dd815b7c777d7195a612e334449ccd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Maine, person or couple living independently",
+      "notes": "In effect by January 1, 2011; the true start is not shown and may be earlier."
+    },
+    {
+      "effective": {
+        "from": "2026-07-29"
+      },
+      "status": "active",
+      "value": {
+        "individual_cents": 1000,
+        "couple_cents": 2000
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 C.M.R. ch. 332, Chart 3.6",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/C-M-R-10-144-ch-332-144-332-3",
+          "quote": "|A | |$10.00 |Sum of Column B and C |",
+          "quote_sha256": "e3094f8b3517637572dd428d58a15d865862dbee764fcf0a9a7f40566e8c8ba3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3271",
+          "role": "sets",
+          "url": "https://www.mainelegislature.org/LEGIS/STATUTES/22/title22sec3271.html",
+          "quote": "Benefits for a couple must be equal to the sum of the amount of benefit for each individual in the couple.",
+          "quote_sha256": "2a46822b923e78388998a75ac3cf0ec86539133e6749d3fc270f76f4e90b070a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fiscal note on LD 840, enacted as P.L. 2025, ch. 753",
+          "role": "explains",
+          "url": "https://legislature.maine.gov/legis/bills/bills_132nd/fiscalnotes/FN084005.htm",
+          "quote": "is equal to the sum of the benefit amount for each individual in the couple. Under current law, the benefit for a couple is equal to 150% of the benefit for an individual.",
+          "quote_sha256": "85f1aee36e6154a4fb4c45990e5795357af0686e7039f46ce55fd6d34d116b3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Laws of Maine 2025, title page, on P.L. 2025, ch. 753",
+          "role": "explains",
+          "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c752.pdf",
+          "quote": "THE GENERAL EFFECTIVE DATE FOR SECOND REGULAR SESSION NONEMERGENCY LAWS IS JULY 29, 2026",
+          "quote_sha256": "bd0f3a622b82367ba328ee1dfd633d6a16229086a448ba59b2819d98b153e96f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Checked again after a second reading: the law sets $20 for a couple, though the agency's chart still prints $15."
+      },
+      "title": "SSI supplement paid by Maine, person or couple living independently",
+      "notes": "P.L. 2025, ch. 753 makes the couple amount the sum of the two single amounts from July 29, 2026, so it is $10 twice, or $20. The legislature paid for the change from fiscal year 2026-27. The agency's chart still printed $15 on December 25, 2026, and no agency notice of the $20 was found. The law governs. No change for 2027 was found."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-07-28",
+      "on": "2026-07-28",
+      "facts": {},
+      "expect": {
+        "individual_cents": 1000,
+        "couple_cents": 1500
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 1000,
+        "couple_cents": 2000
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "individual_cents": 1000,
+        "couple_cents": 2000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/ssi/ssi-state-supplement-me.json"
+    }
+  ]
+}

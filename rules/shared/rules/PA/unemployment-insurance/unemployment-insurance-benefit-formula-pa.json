@@ -1,0 +1,161 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.pa",
+  "title": "Unemployment insurance benefit formula and wage tests, Pennsylvania",
+  "statement": "Pennsylvania pays about 4 percent of the highest quarter's wages each week, at least $68. A person needs $1,688 in the highest quarter, $2,718 in the base year, 37 percent of wages outside the highest quarter and 18 weeks at $116. The greater of $21 or 30 percent of the weekly benefit in earnings is ignored.",
+  "program": "unemployment-insurance",
+  "agency": "Pennsylvania Department of Labor and Industry",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 6800,
+        "weekly_benefit_minimum_with_dependents_cents": 7600,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 271800,
+        "high_quarter_wages_minimum_cents": 168800,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 30,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": 2100,
+        "employer_contribution_percent_minimum": 0.75,
+        "employer_contribution_percent_maximum": 8.95,
+        "employer_contribution_percent_new_employer": 3.822,
+        "percent_of_high_quarter": 4,
+        "percent_of_base_period_outside_high_quarter": 37,
+        "credit_weeks_minimum": 18,
+        "credit_week_cents": 11600
+      },
+      "legal_basis": [
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "PA | $1,688 in HQ; $2,718 in BP; at least 37% of BPW outside HQ; 18 credit weeks in BP | (4% HQW + 2) x 0.98 + 2 DA; $5 for 1st dep; $3 for 2nd dep | $68 - $76 | $605 - $613 | Greater of $21 or 30% WBA | Actual number of credit weeks in BP x WBA | 18-26 | Any size | $10,000 | 0.75% 8.95% 3.8220%",
+          "quote_sha256": "07f809c8e791a5434ac1c27c1666b63a2eae1620e605cad419da7cab9b7a84b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Labor and Industry, Eligibility Information and Financial Charts",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/benefit-guide/eligibility-information",
+          "quote": "| 1688 - 1712 | $68 | $2,718 | ... not less than thirty-seven per centum (37%) of the employee's total base year wages have been paid in one or more quarters, other than the highest quarter in such employee's base year. ... A credit week is any calendar week (Sunday through Saturday) within the base year in which an individual earned $116 or more",
+          "quote_sha256": "f7ad4ab5e04050ae3470b72ab02958d4a616d843596e2f63215d792d3d2626a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Unemployment Compensation Law, section 404(e)(1), and compiler's note on Act 144 of 2016",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1936/2/0001.004.000.004.000..HTM",
+          "quote": "| $1,688 - $1,712 | $68 | $2,718 | ... the amendment of subsec. (e)(1) and (2) shall apply to benefit years which begin after December 31, 2016.",
+          "quote_sha256": "5dbc697c4ed66dd9ece8d05a3361a0b50c5fae92eb680f31e81e082ae6f1539e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Department of Labor and Industry, Types of UC Tax Rates",
+          "role": "sets",
+          "url": "https://www.uc.pa.gov/employers-uc-services-uc-tax/uc-tax-rates/Pages/Types-of-Rates.aspx",
+          "quote": "|2023 and thereafter |3.8220% |10.5924% |",
+          "quote_sha256": "8254c407ae1ed550220777165ab3a2e38b3e514a9034cd087a48b8e68be9ee1e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Department of Labor and Industry, UC-749 Contribution Rate Chart (rev. 10-26), lines 7 and 8",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2010-26.pdf",
+          "quote": "Basic Rate [H] minimum [H] maximum .0075 .0895",
+          "quote_sha256": "25522e01d46229975325172ccaa6f9151e92e67a0b4356d5f9551ea4cd60a403",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Department of Labor and Industry, Actuarial Evaluation 2025, Table A-1",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/cwia/products/actuarial-evaluation/actuarialevaluation.pdf",
+          "quote": "2023 68 1,688-1,712 2,718 605 15,388 24,426",
+          "quote_sha256": "47c6024188a77201ce80aee580dd21a6f7592afdaa0b919d60fa0f34a297728b",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version started July 1, 2026, the date of a Labor Department table. The statute and the department's rate charts give the true dates."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Pennsylvania",
+      "notes": "The benefit table and the 37 percent test apply to benefit years that begin after December 31, 2016. The version starts January 1, 2023, the first year of the 3.822 percent rate for new employers. The table and the rates are already set for 2027. The formula is (4 percent of the highest quarter, plus $2) x 0.98. Dependents add $5 and $3. 37 percent outside the highest quarter means base year wages of about 159 percent of that quarter. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "First day in force, 2023-01-01",
+      "on": "2023-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6800,
+        "weekly_benefit_minimum_with_dependents_cents": 7600,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 271800,
+        "high_quarter_wages_minimum_cents": 168800,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 30,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": 2100,
+        "employer_contribution_percent_minimum": 0.75,
+        "employer_contribution_percent_maximum": 8.95,
+        "employer_contribution_percent_new_employer": 3.822,
+        "percent_of_high_quarter": 4,
+        "percent_of_base_period_outside_high_quarter": 37,
+        "credit_weeks_minimum": 18,
+        "credit_week_cents": 11600
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6800,
+        "weekly_benefit_minimum_with_dependents_cents": 7600,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 271800,
+        "high_quarter_wages_minimum_cents": 168800,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 30,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": 2100,
+        "employer_contribution_percent_minimum": 0.75,
+        "employer_contribution_percent_maximum": 8.95,
+        "employer_contribution_percent_new_employer": 3.822,
+        "percent_of_high_quarter": 4,
+        "percent_of_base_period_outside_high_quarter": 37,
+        "credit_weeks_minimum": 18,
+        "credit_week_cents": 11600
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/unemployment-insurance/unemployment-insurance-benefit-formula-pa.json"
+    }
+  ]
+}

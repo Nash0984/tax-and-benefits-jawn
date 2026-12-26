@@ -1,0 +1,118 @@
+{
+  "format": "rule-record/1",
+  "id": "medicare-savings-programs.asset-test-lifted",
+  "title": "Medicare Savings Programs asset test is lifted",
+  "statement": "True when the jurisdiction does not look at assets for the Medicare Savings Programs, from its code. It is about the jurisdiction. The income test still applies. A territory gets no answer.",
+  "program": "medicare-savings-programs",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "medicare-savings-programs.param.asset-test-lifted-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS HI 00815.023, February 26, 2026",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
+          "quote": "Some states have used this authority to effectively eliminate resources tests when determining eligibility for these MSP eligibility groups.",
+          "quote_sha256": "3ea28bba4686213d823e2a9c6f3ad0d2d36208cbe38ff1546574bfe13ef4c034",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama Administrative Code chapter 560-X-25",
+          "role": "sets",
+          "url": "https://file.admincode.legislature.state.al.us/docs/med/560-X-25.pdf",
+          "quote": "Resource standards for Qualified Medicare Beneficiaries, Specified Low Income Medicare Beneficiaries and Qualifying Individuals are a federal requirement but are not an eligibility requirement for Alabama’s Medicare Savings Programs.",
+          "quote_sha256": "f14b07f42960f22914d3952c9b46a6088b3ea705a011e4947f8b1774eacd0913",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "California All County Welfare Directors Letter 25-27 (December 2, 2025)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-27.pdf",
+          "quote": "Effective January 1, 2026, the asset limits used to determine MSP eligibility are $130,000 for an individual, $195,000 for a couple.",
+          "quote_sha256": "1f6a0e2b415d9fa4ff34b2aef8901e342c808073b9d0f049bf7dd4c352500937",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Medicare Savings Programs asset test is lifted",
+      "notes": "It reads the table by jurisdiction, which begins March 1, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alabama: no asset test",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AL"
+      },
+      "expect": true
+    },
+    {
+      "name": "New York City uses the answer for New York",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NYC"
+      },
+      "expect": true
+    },
+    {
+      "name": "California: a limit applies",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CA"
+      },
+      "expect": false
+    },
+    {
+      "name": "Texas: a limit applies",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicare-savings-programs/medicare-savings-programs-asset-test-lifted.json"
+    }
+  ]
+}

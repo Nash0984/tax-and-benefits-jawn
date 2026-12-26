@@ -1,0 +1,304 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ut",
+  "title": "Individual income tax figures by tax year, Utah",
+  "description": "Holds, by tax year, what Utah's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Utah, tax year 2025: a flat 4.5 percent; a taxpayer credit in place of a standard deduction. Tax year 2026: a flat 4.45 percent; a taxpayer credit in place of a standard deduction.",
+  "program": "policy-parameters",
+  "agency": "Utah State Tax Commission",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.ut"
+          }
+        },
+        "standard_deduction_basis": "credit",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The credit is 6 percent of the federal standard deduction (or Utah itemized deductions) plus the Utah personal exemption for each dependent. It falls by 1.3 cents for each dollar of Utah taxable income over the base."
+        ],
+        "other_figures": {
+          "taxpayer_tax_credit_percent": 6,
+          "taxpayer_tax_credit_phaseout_percent_of_income_over_base": 1.3,
+          "taxpayer_tax_credit_phaseout_base_cents": {
+            "single": 1821300,
+            "married_filing_jointly": 3642600,
+            "married_filing_separately": 1821300,
+            "head_of_household": 2732000
+          },
+          "taxpayer_tax_credit_counts_federal_standard_deduction": {
+            "single": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "married_filing_jointly": {
+              "rule": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            "married_filing_separately": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "head_of_household": {
+              "rule": "register.fed-standard-deduction-cents.hoh.us"
+            }
+          },
+          "utah_personal_exemption_per_dependent_cents": 211100
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1018; 2025 TC-40 instructions",
+          "role": "sets",
+          "url": "https://files.tax.utah.gov/tax/forms/current/tc-40inst.pdf",
+          "locator": "Lines 11 to 20",
+          "quote": "The Utah personal exemption is $2,111 per dependent.",
+          "quote_sha256": "fcfe13d5730ab148af0e5899d81ace41d47b49746d5591503315aa9f0ff0a672",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Utah has no standard deduction. The taxpayer tax credit does that job."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.ut"
+          }
+        },
+        "standard_deduction_basis": "credit",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The credit is 6 percent of the federal standard deduction (or Utah itemized deductions) plus the Utah personal exemption for each dependent. It falls by 1.3 cents for each dollar of Utah taxable income over the base."
+        ],
+        "other_figures": {
+          "taxpayer_tax_credit_percent": 6,
+          "taxpayer_tax_credit_phaseout_percent_of_income_over_base": 1.3,
+          "taxpayer_tax_credit_phaseout_base_cents": {
+            "single": 1869600,
+            "married_filing_jointly": 3739200,
+            "married_filing_separately": 1869600,
+            "head_of_household": 2804500
+          },
+          "taxpayer_tax_credit_counts_federal_standard_deduction": {
+            "single": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "married_filing_jointly": {
+              "rule": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            "married_filing_separately": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "head_of_household": {
+              "rule": "register.fed-standard-deduction-cents.hoh.us"
+            }
+          },
+          "utah_personal_exemption_per_dependent_cents": 216700
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1018; 2026 Tax Credit Review",
+          "role": "sets",
+          "url": "https://le.utah.gov/interim/2026/pdf/00003360.pdf",
+          "locator": "Taxpayer Tax Credit",
+          "quote": "• Single = $18,696 • Head of household = $28,045 • Married filing jointly (MFJ) = $37,392",
+          "quote_sha256": "d35992b4d4dd3a0384e5db9ffd73af3940d7006441599e4c9805c1a58d86edb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 TC-40, draft",
+          "role": "implements",
+          "url": "https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf",
+          "locator": "Lines 8 to 18",
+          "quote": "Phase-out amount - multiply line 16 by 1.3% (.013)",
+          "quote_sha256": "07b2b976265d8b69f0e0381bca3d95c9375a66a6554f8989b2a076970833e6db",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says plainly which 2026 figures come from a draft."
+      },
+      "notes": "Utah has no standard deduction. The taxpayer tax credit does that job. The base amounts and the $2,167 exemption come from the department's draft 2026 instructions of December 22, 2026 and a legislative report of 2026 that agree. Check them against the final booklet. The 2027 amounts had not been published when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.ut"
+          }
+        },
+        "standard_deduction_basis": "credit",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The credit is 6 percent of the federal standard deduction (or Utah itemized deductions) plus the Utah personal exemption for each dependent. It falls by 1.3 cents for each dollar of Utah taxable income over the base."
+        ],
+        "other_figures": {
+          "taxpayer_tax_credit_percent": 6,
+          "taxpayer_tax_credit_phaseout_percent_of_income_over_base": 1.3,
+          "taxpayer_tax_credit_phaseout_base_cents": {
+            "single": 1821300,
+            "married_filing_jointly": 3642600,
+            "married_filing_separately": 1821300,
+            "head_of_household": 2732000
+          },
+          "taxpayer_tax_credit_counts_federal_standard_deduction": {
+            "single": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "married_filing_jointly": {
+              "rule": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            "married_filing_separately": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "head_of_household": {
+              "rule": "register.fed-standard-deduction-cents.hoh.us"
+            }
+          },
+          "utah_personal_exemption_per_dependent_cents": 211100
+        }
+      }
+    },
+    {
+      "name": "Utah individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ut"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.ut"
+          }
+        },
+        "standard_deduction_basis": "credit",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The credit is 6 percent of the federal standard deduction (or Utah itemized deductions) plus the Utah personal exemption for each dependent. It falls by 1.3 cents for each dollar of Utah taxable income over the base."
+        ],
+        "other_figures": {
+          "taxpayer_tax_credit_percent": 6,
+          "taxpayer_tax_credit_phaseout_percent_of_income_over_base": 1.3,
+          "taxpayer_tax_credit_phaseout_base_cents": {
+            "single": 1869600,
+            "married_filing_jointly": 3739200,
+            "married_filing_separately": 1869600,
+            "head_of_household": 2804500
+          },
+          "taxpayer_tax_credit_counts_federal_standard_deduction": {
+            "single": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "married_filing_jointly": {
+              "rule": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            "married_filing_separately": {
+              "rule": "register.fed-standard-deduction-cents.single.us"
+            },
+            "head_of_household": {
+              "rule": "register.fed-standard-deduction-cents.hoh.us"
+            }
+          },
+          "utah_personal_exemption_per_dependent_cents": 216700
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "le.utah.gov",
+      "path": "Utah Code 59-10-1018; 2026 Tax Credit Review",
+      "locator": "Taxpayer Tax Credit"
+    }
+  ]
+}

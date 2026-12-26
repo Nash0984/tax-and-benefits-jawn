@@ -1,0 +1,192 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.md",
+  "title": "Cash assistance (TANF) figures, Maryland",
+  "statement": "The main cash assistance (TANF) figures for Maryland: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Maryland Department of Human Services",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 157400,
+          "10": 170100,
+          "11": 185500,
+          "12": 194000,
+          "13": 205900,
+          "14": 217900,
+          "15": 230400,
+          "16": 245000
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.md"
+          ],
+          "time_limit": [
+            "fr-md-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.md"
+          ],
+          "child_only": [
+            "ontology.md-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland FIA Information Memo 26-13",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-13-IM-2026-TCA-TDAP-Benefit-Increase.pdf",
+          "locator": "Payment schedule",
+          "quote": "### 8 $1,459 $2,322 ### 7 ### 9 $1,574 $2,558 ### 8 ### 10 $1,701 $2,795 ### 9 ### 11 $1,855 $3,032 ### 10 ### 12 $1,940 $4,925 ### 11 ### 13 $2,059 $5,162 ### 12 ### 14 $2,179 $5,398 ### 13 ### 15 $2,304 $3,978 ### 14 ### 16 $2,450 $4,215",
+          "quote_sha256": "b4a2d53cfd616b85e6861371470d8fbc7018e360b95c843aabb0266bab8a7f5d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "COMAR 07.03.03.12",
+          "role": "sets",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.03.12",
+          "locator": "A",
+          "quote": "A. Exclude assets of an individual when determining TCA eligibility;",
+          "quote_sha256": "909240cf2b7bd6c7cfab6dccdbe58613583db92977bc44e3e88318fc437ae6c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland TCA Manual 313, Time Limits (September 2026)",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Temporary-Cash-Assistance-Manual/0300-Technical-Eligibility/0313-Time-Limits%20edit.1.pdf",
+          "locator": "313.2(B)(1)",
+          "quote": "Received TCA as a caretaker relative other than a parent and did not have a child(ren) of their own on the TCA case.",
+          "quote_sha256": "2a828ba8a54f99d45d89f2649a1d82dad0602197203111e586b1482bffa3e3c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland TCA Manual 313, Time Limits (September 2026)",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Manuals/Temporary-Cash-Assistance-Manual/0300-Technical-Eligibility/0313-Time-Limits%20edit.1.pdf",
+          "locator": "313.2(C)",
+          "quote": "once one parent reaches the 60-month time limit, even if the other parent does not, the entire family becomes ineligible for federally funded TANF assistance",
+          "quote_sha256": "20b0a95f94061fa72e3674ad608c586666bfb69469cab0133bdb593c56e32ae9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual answers both time limit points that this rule had left open."
+      },
+      "notes": "January 1, 2026 is when the newest figure here began; the others are older. The amount added for each person changes with size ($115 to $154), so the sizes are listed. The 2027 amounts are drafts in the linked rules, because the agency says funding must still be confirmed. Months count for a parent, so a relative who is not a parent has no limit. Months still count when a parent is off the grant because of a sanction."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 157400,
+          "10": 170100,
+          "11": 185500,
+          "12": 194000,
+          "13": 205900,
+          "14": 217900,
+          "15": 230400,
+          "16": 245000
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.md",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.md"
+          ],
+          "time_limit": [
+            "fr-md-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.md"
+          ],
+          "child_only": [
+            "ontology.md-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/tanf/tanf-cash-assistance-figures-md.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

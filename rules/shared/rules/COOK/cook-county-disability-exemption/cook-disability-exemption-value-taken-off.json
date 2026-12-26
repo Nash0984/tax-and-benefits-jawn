@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "cook.disability-exemption.value-taken-off",
+  "title": "Cook County exemption for persons with disabilities, equalized assessed value taken off",
+  "statement": "The Exemption for Persons with Disabilities takes $2,000 off the equalized assessed value of a home each year.",
+  "program": "cook-county-disability-exemption",
+  "agency": "Cook County Assessor",
+  "jurisdiction": "COOK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2007-01-01"
+      },
+      "status": "active",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-168(a)",
+          "role": "sets",
+          "url": "https://ilga.gov/legislation/ilcs/fulltext?DocName=003502000K15-168",
+          "quote": "Beginning with taxable year 2007, an\nannual homestead exemption is granted to persons with disabilities in\nthe amount of $2,000",
+          "quote_sha256": "7a89591c91a68cce34a3c1a7873ccabe53c652a7b5263f19b7124addd9ab5db2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Cook County exemption for persons with disabilities, equalized assessed value taken off",
+      "notes": "The date is the first taxable year. The amount is the same in every Illinois county."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 200000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/COOK/cook-county-disability-exemption/cook-disability-exemption-value-taken-off.json"
+    }
+  ]
+}

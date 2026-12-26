@@ -15,59 +15,75 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-06-29",
+        "to": "2026-06-27"
       },
       "status": "active",
       "value": 87200,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Oregon Employment Department, press release, June 3, 2025",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, OR row: \"1.25% BPW $211 $902 Greater of 1/3 WBA or $168\" | July 2025 table: \"1.25% BPW $204 $872\"",
-          "quote_sha256": "09182d2d5c48797faa173a42d2e57d83e3672ff5733c245d809c3e750e78577a"
+          "url": "https://www.oregon.gov/employ/NewsAndMedia/Documents/2025-06-03-Minimum-Maximum-Weekly-Benefit-Amounts.pdf",
+          "quote": "Unemployment Insurance $196 → $204 per week $836 → $872 per week ... New Unemployment Insurance claims filed on or after June 29, 2025",
+          "quote_sha256": "dfb3f4dae71d34da95e0a1c0b56467ec96143fdb7f187c19df1eea2bd556b324",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $211. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims filed on or after June 29, 2025. Minimum WBA July 2026: $211. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2026-06-28",
+        "to": "2027-06-26"
       },
       "status": "active",
       "value": 90200,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Oregon Employment Department, Employer News, June 11, 2026",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, OR row: \"1.25% BPW $211 $902 Greater of 1/3 WBA or $168\" | July 2025 table: \"1.25% BPW $204 $872\"",
-          "quote_sha256": "09182d2d5c48797faa173a42d2e57d83e3672ff5733c245d809c3e750e78577a"
+          "url": "https://www.oregon.gov/employ/Businesses/Documents/Employer%20News%20Archived%20issues/Employer%20News%2006.11.2026.pdf",
+          "quote": "Unemployment $211 (up from $204) $902 (up from $872) ... New UI claims filed on or after June 28, 2026",
+          "quote_sha256": "3267c0cbfc39f98dcfc0199e800b86a0d8cec716521e0e55fb6e74a6a985e0e2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $211. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims filed on or after June 28, 2026. The yearly change has fallen on the Sunday of the week that includes July 1, which is June 27 in 2027. Minimum WBA July 2026: $211. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-06-29",
+      "on": "2025-06-29",
+      "facts": {},
+      "expect": 87200
+    },
+    {
+      "name": "From 2026-06-28",
+      "on": "2026-06-28",
+      "facts": {},
+      "expect": 90200
     }
   ],
   "origin": [

@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-income-standards.gu",
+  "title": "Medicaid and CHIP MAGI income standards, Guam (percent of Guam's own poverty level)",
+  "statement": "Every main MAGI group in Guam has the same limit: 133 percent of Guam's own poverty level, plus the 5 point disregard. That is children, pregnant women, parents and caretaker relatives, and adults. It is not a percent of the federal guideline. For one person it comes to $1,595.28 a month with the disregard. Guam has no separate CHIP.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "GU",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2021-01-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2021-01-01",
+        "medicaid_infants_under_1": 133,
+        "medicaid_children_1_to_5": 133,
+        "medicaid_children_6_to_18": 133,
+        "chip_children": null,
+        "medicaid_pregnant_women": 133,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 133,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false,
+        "percents_are_of": "local_poverty_level",
+        "local_poverty_level_monthly_cents_by_household_size": {
+          "1": 115600,
+          "2": 156200,
+          "3": 196700,
+          "4": 237300,
+          "5": 277900,
+          "6": 318500,
+          "7": 359100,
+          "8": 399600,
+          "9": 440200,
+          "10": 480800,
+          "11": 521400,
+          "12": 562000,
+          "13": 602500,
+          "14": 643100,
+          "15": 683700
+        },
+        "local_poverty_level_each_more_person_monthly_cents": 40600
+      },
+      "legal_basis": [
+        {
+          "citation": "Guam State Plan Amendment GU-21-0002, effective January 1, 2021",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/GU-21-0002.pdf",
+          "quote": "to increase the LPL such that the MAGI income standard of 138% of the LPL is equivalent to 150% of the FPL",
+          "quote_sha256": "16d8098ba6e6b56eceed75e185b8071e993a00676b6d6756c573c1313e83c37c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam State Plan Amendment GU-21-0002, effective January 1, 2021",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/GU-21-0002.pdf",
+          "locator": "Territory Poverty Level",
+          "quote": "Household Size Amount 1 $1156.00 2 $1562.00 3 $1967.00 4 $2373.00 5 $2779.00 6 $3185.00 7 $3591.00 8 $3996.00 9 $4402.00 10 $4808.00 11 $5214.00 12 $5620.00 13 $6025.00 14 $6431.00 15 $6837.00",
+          "quote_sha256": "ce0fdc79afdad1e63caaebaa4b360d1f8d1f57b03938912368740350c3bdd619",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam State Plan Amendment GU-21-0002, effective January 1, 2021",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/GU-21-0002.pdf",
+          "quote": "Wherever FPL is referenced in the other sections of the state plan, it means the Local Poverty Level.",
+          "quote_sha256": "9a8452df9f54a687c87096198ac8e4c95bf53a085a336c4ab14c2ce7d324c91d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam State Plan Amendment GU-15-0002, effective January 1, 2015, page S25",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/GU/GU-15-0002.pdf",
+          "locator": "Parents and Other Caretaker Relatives",
+          "quote": "Enter the amount of the maximum income standard: A percentage of the federal poverty level: 133 %",
+          "quote_sha256": "e44885041d1e6ffcdd112a85eac9560c42a056d21537faffc1823e837449a605",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam State Plan Amendment GU-15-0002, effective January 1, 2015, page S28T",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/GU/GU-15-0002.pdf",
+          "locator": "Pregnant Women, and again for infants under age one on page S30T",
+          "quote": "A percentage of the poverty level: 133 %",
+          "quote_sha256": "41d771145dc1d21962b173b39c9c828e7fa583e8d82351b44f7dbbe10fe049e9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid & CHIP in Guam",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/state-overviews/guam.html",
+          "quote": "Guam elected to expand Medicaid to the Adult Group effective January 1, 2014.",
+          "quote_sha256": "de2160151e661aa2464dc518331a30f48e713f684587e8c880e6d8d59c0f6bc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.119(b)(5)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.119",
+          "quote": "Have household income that is at or below 133 percent FPL for the applicable family size.",
+          "quote_sha256": "8a13698e17fb17a606ae828f246be6057d2ad4db4a6ea82a6f7fa5df9de07abf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid & CHIP in Guam",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/state-overviews/guam.html",
+          "quote": "|Household Size | | |Medicaid | |$406.00 per additional household member |",
+          "quote_sha256": "55fe0a7a385667f846b9c868bb2f352e32415d822b3c4effcbdd8a0ad57be493",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Medicaid and CHIP MAGI income standards, Guam (percent of Guam's own poverty level)",
+      "notes": "The percents are of Guam's own poverty level, so do not apply them to the federal guideline. The amounts are monthly: CMS shows the same figures under its heading for monthly levels. Guam has not changed them since January 1, 2021 in any plan change read, and CMS's page still showed them in December 2026. The Navigator's 200 percent for children, pregnant women and CHIP is not in Guam's plan. The copy of the 2015 plan pages that could be read stops before the entries for children 1 to 5 and 6 to 18, so those two rest on the 2021 plan change, which gives one standard for all the MAGI groups. Guam uses CHIP money for children who already fit Medicaid, so CHIP has no higher limit. The 5 point disregard is also taken from Guam's own level."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "as_of": "2021-01-01",
+        "medicaid_infants_under_1": 133,
+        "medicaid_children_1_to_5": 133,
+        "medicaid_children_6_to_18": 133,
+        "chip_children": null,
+        "medicaid_pregnant_women": 133,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 133,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false,
+        "percents_are_of": "local_poverty_level",
+        "local_poverty_level_monthly_cents_by_household_size": {
+          "1": 115600,
+          "2": 156200,
+          "3": 196700,
+          "4": 237300,
+          "5": 277900,
+          "6": 318500,
+          "7": 359100,
+          "8": 399600,
+          "9": 440200,
+          "10": 480800,
+          "11": 521400,
+          "12": 562000,
+          "13": 602500,
+          "14": 643100,
+          "15": 683700
+        },
+        "local_poverty_level_each_more_person_monthly_cents": 40600
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GU/medicaid/medicaid-magi-income-standards-gu.json"
+    }
+  ]
+}

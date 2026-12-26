@@ -15,29 +15,40 @@
   "versions": [
     {
       "effective": {
-        "from": "2022-01-01"
+        "from": "2022-06-01"
       },
       "status": "active",
       "value": 60000,
       "legal_basis": [
         {
-          "citation": "Welf. & Inst. Code Sec. 11451.5; MPP Sec. 44-111.23; 45 CFR Sec. 260.30",
+          "citation": "Los Angeles County DPSS, CalWORKs policy 44-111.23, Earned Income Disregards; Welf. & Inst. Code 11451.5",
           "role": "sets",
-          "quote": "Effective June 1, 2022, the EID increased from $550 to $600. ... If the AU has earned income only, the first $600 and 50 percent of the remaining earned income is disregarded when calculating the MAP.",
-          "quote_sha256": "8e95c84821aed1182b24900a81451c906a7bfa625fff9bf33d60f4c41a936e11"
+          "url": "https://my.dpss.lacounty.gov/public/en/home/epolicy/program/calworks/income/earned-income-disregards.html",
+          "locator": "Policy",
+          "quote": "Effective June 1, 2022, the EID increased from $550 to $600.",
+          "quote_sha256": "1fa91a1aa96ff6a9e5847866ce60eb64153b69119f2a49da3c26a6290c260703",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source this rule quoted gives June 1, 2022 as the start of $600. The rule had January 1, 2022, when the amount was $550."
       },
       "title": "TANF tanf_eid_flat_cents",
-      "notes": "Source publication: California CalWORKs State Plan 2022 (raised from $225 to $600); WRD 2023. Status in the source: approved."
+      "notes": "Source publication: California CalWORKs State Plan 2022 (raised from $225 to $600); WRD 2023. Status in the source: approved. The amount was $500 from June 1, 2020 and $550 from June 1, 2021."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The first $600 is left out on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 60000
     }
   ],
   "origin": [

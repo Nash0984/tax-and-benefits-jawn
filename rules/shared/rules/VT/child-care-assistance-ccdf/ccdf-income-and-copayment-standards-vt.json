@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.vt",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Vermont",
+  "statement": "The income a family may have to start and to keep child care assistance in Vermont, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $13,091 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Vermont Child Development Division",
+  "jurisdiction": "VT",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-22"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 1309100,
+          "3": 1309100,
+          "4": 1581300
+        },
+        "income_limit_step_per_person_monthly_cents": 272200,
+        "continuing_income_limit_monthly_cents_family_of_3": 1309100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 42500,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 14.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 175,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 398400,
+        "center_full_time_payment_rate": {
+          "infant_cents": 47100,
+          "toddler_cents": 44300,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Vermont Child Development Division, Child Care Financial Assistance Income Guidelines, effective March 22, 2026",
+          "role": "sets",
+          "url": "https://dcf.vermont.gov/benefits/ccfap/income-guidelines",
+          "locator": "Family size of 3 or less, and family size of 4",
+          "quote": "Effective March 22, 2026 ... |$3,984 |175% |$0 | ... |$13,091 |575% |$425 | ... |$15, 813 |575% |$425 |",
+          "quote_sha256": "cdbfa570757d56bb59d66c4abd091aae5a5fdf4aa220f66ae944f362d5e22f53",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://outside.vermont.gov/dept/DCF/Shared%20Documents/CDD/Reports/CCDF-Plans/CCDF-Plan-2025-2027-Approved.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 471.00 Per Week ... Center Care for Toddlers (18 months) 443.00 Per Week",
+          "quote_sha256": "0eb41705347b50f634b38451e89f7b75365f86b2eacb0246cfe01fcbec011e59",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Families of two and three share one table. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vermont child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 1309100,
+          "3": 1309100,
+          "4": 1581300
+        },
+        "income_limit_step_per_person_monthly_cents": 272200,
+        "continuing_income_limit_monthly_cents_family_of_3": 1309100,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 42500,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 14.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 175,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 398400,
+        "center_full_time_payment_rate": {
+          "infant_cents": 47100,
+          "toddler_cents": 44300,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VT/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-vt.json"
+    }
+  ]
+}

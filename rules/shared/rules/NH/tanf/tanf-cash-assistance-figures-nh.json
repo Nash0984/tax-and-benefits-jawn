@@ -1,0 +1,157 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.nh",
+  "title": "Cash assistance (TANF) figures, New Hampshire",
+  "statement": "The main cash assistance (TANF) figures for New Hampshire: the grant for each family size is in the linked rules; each person from size 13 on adds $284; the resource limit is $1,000 for an applicant and $5,000 for a recipient; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "New Hampshire Department of Health and Human Services",
+  "jurisdiction": "NH",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 28400,
+        "maximum_grant_added_person_counts_from_size": 13,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 100000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each parent or caretaker relative is not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.nh"
+          ],
+          "time_limit": [
+            "fr-nh-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nh"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "New Hampshire Family Assistance Manual, 601 Table B (March 2026)",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/fam_htm/html/601_table_b_fanf_maximum_payment_standard_fam.htm",
+          "locator": "Table B",
+          "quote": "|3 |$1,366 | |4 |$1,650 | |5 |$1,934 | |6 |$2,218 | |7 |$2,502 | |8 |$2,786 | |9 |$3,070 | |10 |$3,354 | |11 |$3,638 | |12 |$3,922 | |Each Additional Person add |$284 |",
+          "quote_sha256": "cd5a0862df66a0040d10496618faca1d1e9510bde3041ab120c61ac5eaaad1ba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Family Assistance Manual 403",
+          "role": "sets",
+          "url": "https://dhhs.nh.gov/fam_htm/html/403_resource_limits_fam.htm",
+          "locator": "403",
+          "quote": "Applicant $1,000 Recipient $5,000",
+          "quote_sha256": "84988fdb980280491d6645f932922b3d6835755116b4ad0578c19a87213a3838",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Rev. Stat. 167:81",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rsa/html/XII/167/167-81.htm",
+          "locator": "IV(b)",
+          "quote": "vehicle per parent or caretaker relative.",
+          "quote_sha256": "5374f3dd0e802caea36878a118a007429c278a0ca7e2c7a2a582efbe0f3cef42",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Family Assistance Manual 203",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/fam_htm/html/203_tanf_temporary_assistance_for_needy_families_fam.htm",
+          "locator": "203",
+          "quote": "although FAP cases are exempt from the lifetime limit.",
+          "quote_sha256": "5f7c66bbdb899ff0970a26486da923d3bf2ab554997b11a872e6a9ffc1cdfa0e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "March 1, 2026 is when the newest figure here began; the others are older. The grant equals the payment standard in the linked rule: $1,366 for 3 people. Each person adds $284. The Family Assistance Program (FAP) is for children with a relative or parent who does not have to work, and it has no lifetime limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Hampshire on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 28400,
+        "maximum_grant_added_person_counts_from_size": 13,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 100000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each parent or caretaker relative is not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.nh"
+          ],
+          "time_limit": [
+            "fr-nh-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nh"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NH/tanf/tanf-cash-assistance-figures-nh.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

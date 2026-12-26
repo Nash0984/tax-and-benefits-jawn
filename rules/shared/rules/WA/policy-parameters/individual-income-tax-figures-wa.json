@@ -1,0 +1,203 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.wa",
+  "title": "Individual income tax figures by tax year, Washington",
+  "description": "Holds, by tax year, what Washington's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Washington, tax years 2025 to 2027: no individual income tax. Tax years from 2028: a flat 9.9 percent; a standard deduction of $1,000,000 single, $1,000,000 joint, $1,000,000 head of household.",
+  "program": "policy-parameters",
+  "agency": "Washington Department of Revenue",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "Washington Department of Revenue, Income tax",
+          "role": "sets",
+          "url": "https://dor.wa.gov/taxes-rates/income-tax",
+          "locator": "First paragraph",
+          "quote": "Washington does not currently have an individual income tax.",
+          "quote_sha256": "2360479fd5fce2ec4cb6f9da001ed4680f9a07ff72a9539ea46b2fd20329b781",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier. Washington taxes long term capital gains above a high threshold under a separate law, which this rule leaves out."
+    },
+    {
+      "effective": {
+        "from": "2028-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 100000000,
+          "married_filing_jointly": 100000000,
+          "married_filing_separately": 100000000,
+          "head_of_household": 100000000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "RCW 82A.04.030 (2026 c 238 s 201)",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82A.04.030",
+          "locator": "Subsection (1)",
+          "quote": "Only individuals are subject to payment of the tax, which equals 9.90 percent multiplied by an individual's Washington taxable income.",
+          "quote_sha256": "01862e81d5605dce8e6b947df2e2296208e496bfe0adc7e9f38b2a7ad99bd4ba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax Reference Manual, Individual Income Tax",
+          "role": "implements",
+          "url": "https://dor.wa.gov/about/statistics-reports/tax-manuals/tax-reference-manual/individual-income-tax",
+          "locator": "History",
+          "quote": "A standard deduction of $1 million is provided, adjusted for inflation annually.",
+          "quote_sha256": "939bf47c28038439a172efadc5be9113ac4bc5ad8c235234cad9811e43f535b4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The $1,000,000 deduction is for the household and is adjusted for inflation each year; the amount for 2028 was not published when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Washington individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    },
+    {
+      "name": "Washington individual income tax figures for tax year 2028",
+      "on": "2028-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 9.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 100000000,
+          "married_filing_jointly": 100000000,
+          "married_filing_separately": 100000000,
+          "head_of_household": 100000000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "app.leg.wa.gov",
+      "path": "RCW 82A.04.030 (2026 c 238 s 201)",
+      "locator": "Subsection (1)"
+    }
+  ]
+}

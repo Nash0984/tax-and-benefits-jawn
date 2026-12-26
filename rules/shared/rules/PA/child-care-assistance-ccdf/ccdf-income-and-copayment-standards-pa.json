@@ -1,0 +1,143 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.pa",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Pennsylvania",
+  "statement": "The income a family may have to start and to keep child care assistance in Pennsylvania, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,553.33 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Pennsylvania Office of Child Development and Early Learning",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-04"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360667,
+          "3": 455333,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94667,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6900,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 13375,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5958,
+          "toddler_cents": 5626,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        },
+        "redetermination_limit_percent_of_poverty_guideline": 300,
+        "exit_limit_percent_of_state_median_income": 85
+      },
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Human Services, Income Limits and Co-payments for the Subsidized Child Care Program, 56 Pa.B. 3922 (July 4, 2026)",
+          "role": "sets",
+          "url": "https://pacodeandbulletin.gov/Display/pabull?d=reduce&file=%2Fsecure%2Fpabulletin%2Fdata%2Fvol56%2F56-27%2F951.html",
+          "locator": "Notice and copayment chart",
+          "quote": "Effective May 4, 2026, the income guidelines for the subsidized child care program are being raised due to increases in the FPIG.",
+          "quote_sha256": "418fe8228c4b80d89dd834987518af6bf2965e30742a8f174248e6f1ec63b6cf",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "55 Pa. Code Chapter 3042, Appendix B, Copayment Chart",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/055/chapter3042/s3042.AppendixB.html",
+          "locator": "Family size 3",
+          "quote": "$69 | $54,572.01 | $56,177",
+          "quote_sha256": "de9fc853b0206ba4cb2860e1e5e8c411d258ca89db2a2706d06c41cd90a4a59d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Department of Human Services, Child Care Works, maximum yearly family income (May 2026)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/early-learning-child-care/child-care-works",
+          "locator": "Income guidelines table",
+          "quote": "| 2 | $43,280 | ... | 3 | $54,640 | ... | 4 | $66,000 |",
+          "quote_sha256": "11b0b95e5b4f64773cd8d5f94041f11295954270af1096b47fa7816c1ac005e8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Montgomery County Early Learning Resource Center Region 17, provider meeting of March 11, 2026, 2026 Subsidy Income Guidelines",
+          "role": "sets",
+          "url": "https://assets.montgomerycountypa.gov/files/2026-05/Provider%20Meeting%2003.11.2026.pdf",
+          "locator": "Slide: 2026 Subsidy Income Guidelines, May",
+          "quote": "for new applications processed after 5/1/2026 ... At application, gross annual household income must be below 200% of the Federal Poverty Income Guideline (FPIG) and 85% of the State Median Income (SMI) for the family size. ... At redetermination, gross annual household income must be below 300% FPIG and 85% SMI for the family size.",
+          "quote_sha256": "ce326ef7dc88ee72541edb939b4ecdbff0568d37a01b851e1d57f61349523fee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/children/documents/2025-2027-ocdel-ccdf-state-plan.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 1.00 22.00 2200.00 4303.00 281.00 6.50 ... Center Care for Infants (6 months) 59.58 Per Day ... Center Care for Toddlers (18 months) 56.26 Per Day",
+          "quote_sha256": "d97e312944321406a2dce9240b047b8d8d2af29b370fd091fa15e06b7f1b503b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The official notice gives the true start date, May 4, 2026, and the weekly copayment."
+      },
+      "notes": "Pennsylvania publishes yearly limits; the monthly figures are one twelfth. The continuing limit is 300 percent of the poverty guideline ($81,960 a year), where the copayment is $187 a week. The statute pays for families from 235 to 300 percent only to the extent money is set aside for them. A family with $1,605 a year or less pays nothing. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360667,
+          "3": 455333,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94667,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6900,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 13375,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5958,
+          "toddler_cents": 5626,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        },
+        "redetermination_limit_percent_of_poverty_guideline": 300,
+        "exit_limit_percent_of_state_median_income": 85
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-pa.json"
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ca",
+  "title": "Individual income tax figures by tax year, California",
+  "description": "Holds, by tax year, what California's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "California, tax year 2025: rates of 1 to 12.3 percent; a standard deduction of $5,706 single, $11,412 joint, $11,412 head of household; a personal credit of $153 for a single filer; a credit of $475 for each dependent. Tax year 2026: rates of 1 to 12.3 percent; a standard deduction of $5,900 single, $11,800 joint, $11,800 head of household; a personal credit of $158 for a single filer; a credit of $491 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "California Franchise Tax Board",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 2215800,
+              "rate": 1
+            },
+            {
+              "upTo": 5252800,
+              "rate": 2
+            },
+            {
+              "upTo": 8290400,
+              "rate": 4
+            },
+            {
+              "upTo": 11508400,
+              "rate": 6
+            },
+            {
+              "upTo": 14544800,
+              "rate": 8
+            },
+            {
+              "upTo": 74295800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 89154200,
+              "rate": 10.3
+            },
+            {
+              "upTo": 148590600,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "head_of_household": [
+            {
+              "upTo": 2217300,
+              "rate": 1
+            },
+            {
+              "upTo": 5253000,
+              "rate": 2
+            },
+            {
+              "upTo": 6771600,
+              "rate": 4
+            },
+            {
+              "upTo": 8380500,
+              "rate": 6
+            },
+            {
+              "upTo": 9899000,
+              "rate": 8
+            },
+            {
+              "upTo": 50520800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 60625100,
+              "rate": 10.3
+            },
+            {
+              "upTo": 101041700,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 570600,
+          "married_filing_jointly": 1141200,
+          "married_filing_separately": 570600,
+          "head_of_household": 1141200
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 15300,
+          "married_filing_jointly": 30600,
+          "married_filing_separately": 15300,
+          "head_of_household": 15300
+        },
+        "dependent_exemption_credit_cents": 47500,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15300
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code 17041; 2025 California Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+          "locator": "Schedules Y and Z",
+          "quote": "|$0 |$22,173 |$0.00 + 1.00% of the amount over $0 |",
+          "quote_sha256": "c98b781320c9f68314c1040ea5aac1446e8ea40c35cf3e61ca78f0889513a7aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. & Tax. Code 17054 and 17073.5",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2025/10.html",
+          "locator": "2025 indexing table",
+          "quote": "|Dependent exemption credit |$461 |$475 |",
+          "quote_sha256": "5e48e470c9edd0ed02a762eb94335216b15867b2a4d347eb7453d17089f1f381",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 540 booklet",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+          "locator": "Line 9, Senior Exemptions; the $153 is in the description of fund code 400",
+          "quote": "If you were 65 years of age or older by December 31, 2025*, you should claim an additional exemption credit on line 9.",
+          "quote_sha256": "609fda9dd8e7d83915936dcf025200c9132997b98d36027d8406d4aedf8845d2",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Leaves out the added 1 percent Behavioral Health Services Tax on taxable income over $1,000,000, and the drop in exemption credits at high incomes."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 2291200,
+              "rate": 1
+            },
+            {
+              "upTo": 5431400,
+              "rate": 2
+            },
+            {
+              "upTo": 8572200,
+              "rate": 4
+            },
+            {
+              "upTo": 11899600,
+              "rate": 6
+            },
+            {
+              "upTo": 15039400,
+              "rate": 8
+            },
+            {
+              "upTo": 76821800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 92185400,
+              "rate": 10.3
+            },
+            {
+              "upTo": 153642600,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "head_of_household": [
+            {
+              "upTo": 2292700,
+              "rate": 1
+            },
+            {
+              "upTo": 5431600,
+              "rate": 2
+            },
+            {
+              "upTo": 7001800,
+              "rate": 4
+            },
+            {
+              "upTo": 8665400,
+              "rate": 6
+            },
+            {
+              "upTo": 10235600,
+              "rate": 8
+            },
+            {
+              "upTo": 52238500,
+              "rate": 9.3
+            },
+            {
+              "upTo": 62686400,
+              "rate": 10.3
+            },
+            {
+              "upTo": 104477100,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 590000,
+          "married_filing_jointly": 1180000,
+          "married_filing_separately": 590000,
+          "head_of_household": 1180000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 15800,
+          "married_filing_jointly": 31600,
+          "married_filing_separately": 15800,
+          "head_of_household": 15800
+        },
+        "dependent_exemption_credit_cents": 49100,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15800
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code 17041; 2026 California Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf",
+          "locator": "Schedules Y and Z",
+          "quote": "$ 0 $ 22,927 $ 0.00 + 1.00% $ 0",
+          "quote_sha256": "079c76e2d68ee977b00e2b713b25e087cbbca8c31fd813aaf6050f1518783a14",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Cal. Rev. & Tax. Code 17054 and 17073.5",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+          "locator": "2026 Indexing",
+          "quote": "| Personal exemption credit amount for single, separate, and head of household taxpayers | $153 | $158 |",
+          "quote_sha256": "83fdc4ecfec15ee129ca44ec6190c0c3ee7bc3dbd49a86bb83ebc7be154d03f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax News, October 2026, 2026 Indexing",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+          "locator": "$316 for two, so $158 for each",
+          "quote": "Personal and senior exemption credit amount for joint filers or surviving spouses",
+          "quote_sha256": "756c9ba2cd182a89da54af0aa19ad76563e5685512eab174a93692fa46c42ab8",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Leaves out the added 1 percent Behavioral Health Services Tax on taxable income over $1,000,000, and the drop in exemption credits at high incomes."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 2215800,
+              "rate": 1
+            },
+            {
+              "upTo": 5252800,
+              "rate": 2
+            },
+            {
+              "upTo": 8290400,
+              "rate": 4
+            },
+            {
+              "upTo": 11508400,
+              "rate": 6
+            },
+            {
+              "upTo": 14544800,
+              "rate": 8
+            },
+            {
+              "upTo": 74295800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 89154200,
+              "rate": 10.3
+            },
+            {
+              "upTo": 148590600,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "head_of_household": [
+            {
+              "upTo": 2217300,
+              "rate": 1
+            },
+            {
+              "upTo": 5253000,
+              "rate": 2
+            },
+            {
+              "upTo": 6771600,
+              "rate": 4
+            },
+            {
+              "upTo": 8380500,
+              "rate": 6
+            },
+            {
+              "upTo": 9899000,
+              "rate": 8
+            },
+            {
+              "upTo": 50520800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 60625100,
+              "rate": 10.3
+            },
+            {
+              "upTo": 101041700,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 570600,
+          "married_filing_jointly": 1141200,
+          "married_filing_separately": 570600,
+          "head_of_household": 1141200
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 15300,
+          "married_filing_jointly": 30600,
+          "married_filing_separately": 15300,
+          "head_of_household": 15300
+        },
+        "dependent_exemption_credit_cents": 47500,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15300
+        }
+      }
+    },
+    {
+      "name": "California individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 2291200,
+              "rate": 1
+            },
+            {
+              "upTo": 5431400,
+              "rate": 2
+            },
+            {
+              "upTo": 8572200,
+              "rate": 4
+            },
+            {
+              "upTo": 11899600,
+              "rate": 6
+            },
+            {
+              "upTo": 15039400,
+              "rate": 8
+            },
+            {
+              "upTo": 76821800,
+              "rate": 9.3
+            },
+            {
+              "upTo": 92185400,
+              "rate": 10.3
+            },
+            {
+              "upTo": 153642600,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ],
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.ca"
+          },
+          "head_of_household": [
+            {
+              "upTo": 2292700,
+              "rate": 1
+            },
+            {
+              "upTo": 5431600,
+              "rate": 2
+            },
+            {
+              "upTo": 7001800,
+              "rate": 4
+            },
+            {
+              "upTo": 8665400,
+              "rate": 6
+            },
+            {
+              "upTo": 10235600,
+              "rate": 8
+            },
+            {
+              "upTo": 52238500,
+              "rate": 9.3
+            },
+            {
+              "upTo": 62686400,
+              "rate": 10.3
+            },
+            {
+              "upTo": 104477100,
+              "rate": 11.3
+            },
+            {
+              "upTo": null,
+              "rate": 12.3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 590000,
+          "married_filing_jointly": 1180000,
+          "married_filing_separately": 590000,
+          "head_of_household": 1180000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 15800,
+          "married_filing_jointly": 31600,
+          "married_filing_separately": 15800,
+          "head_of_household": 15800
+        },
+        "dependent_exemption_credit_cents": 49100,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15800
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.ftb.ca.gov",
+      "path": "Cal. Rev. & Tax. Code 17041; 2026 California Tax Rate Schedules",
+      "locator": "Schedules Y and Z"
+    }
+  ]
+}

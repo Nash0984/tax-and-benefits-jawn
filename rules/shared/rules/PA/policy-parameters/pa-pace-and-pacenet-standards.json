@@ -1,0 +1,127 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.pace-and-pacenet.standards",
+  "title": "PACE and PACENET income limits, age and copays",
+  "statement": "PACE and PACENET help Pennsylvanians 65 or older pay for prescriptions. PACE takes a single person with yearly income up to $14,500, or a married couple up to $17,700. PACENET takes a single person up to $33,500, or a couple up to $41,500. PACE copays are $6 for a generic and $9 for a brand name. PACENET copays are $8 and $15.",
+  "program": "policy-parameters",
+  "agency": "Pennsylvania Department of Aging",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-02-21"
+      },
+      "status": "active",
+      "value": {
+        "least_age": 65,
+        "least_days_living_in_pennsylvania": 90,
+        "pace_income_limit_single_cents": 1450000,
+        "pace_income_limit_married_cents": 1770000,
+        "pacenet_income_limit_single_cents": 3350000,
+        "pacenet_income_limit_married_cents": 4150000,
+        "pace_copay_generic_cents": 600,
+        "pace_copay_brand_cents": 900,
+        "pacenet_copay_generic_cents": 800,
+        "pacenet_copay_brand_cents": 1500
+      },
+      "legal_basis": [
+        {
+          "citation": "72 P.S. 3761-519(b), State Lottery Law section 519",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0091.&chpt=005.&subchpt=000.&sctn=019.&subsctn=000.",
+          "quote": "A person with an annual income of not less than $14,500 and not more than $33,500 in the case of a single person and of not less than $17,700 and not more than $41,500 in the case of the combined income of persons married to each other shall be eligible for enhanced pharmaceutical assistance under this section.",
+          "quote_sha256": "1e67479a42eb3a4d7baec25ac16b678ab589376f0ca03589916261d781a64dd3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Aging, PACE",
+          "role": "sets",
+          "url": "https://www.pa.gov/services/aging/apply-for-the-pharmaceutical-assistance-contract-for-the-elderly",
+          "quote": "For a single person, total income must be $14,500 or less",
+          "quote_sha256": "843ed64bf5ca32801b7b7c630beea8661fb9de27ea2f93575b674603abc2a5e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Aging, PACE",
+          "role": "sets",
+          "url": "https://www.pa.gov/services/aging/apply-for-the-pharmaceutical-assistance-contract-for-the-elderly",
+          "quote": "For a married couple, combined total income must be $17,700 or less",
+          "quote_sha256": "6b811370a5e0c5c67d2256e066c4e8a2de4ee97802427027a47ecee6be5d8cb6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Aging, PACE",
+          "role": "sets",
+          "url": "https://www.pa.gov/services/aging/apply-for-the-pharmaceutical-assistance-contract-for-the-elderly",
+          "quote": "Must be 65 years of age or older",
+          "quote_sha256": "c02bc72a1322dd3e3b2b13a95b43624d5a083837d8ee5844f7569a3bcb914c36",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PACE program, Frequently Asked Questions",
+          "role": "sets",
+          "url": "https://pacecares.primetherapeutics.com/Frequently-Asked-Questions.html",
+          "quote": "If you are in the PACE program, your co-payments at the pharmacy will be no more than $6 for generic medications and $9 for brand names for a 30-day supply. PACENET co-payments are no more than $8 for generics and $15 for brand names for a 30-day supply.",
+          "quote_sha256": "439efc9a490c4ecbfff2fcbee196304e192534ce933104a9084e9452fb745409",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Health Law Project, on the PACENET change",
+          "role": "explains",
+          "url": "https://phlp.org/en/news/pacenet-income-eligibility-limit-increased",
+          "quote": "Starting February 21, 2022, the income limits for the PACENET program will be as follows:",
+          "quote_sha256": "06b86ec9fcdb33ab474b7ceed8378ed12cec49afbda384ec2666a5712e1806d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania General Assembly, Senate Bill 731 of 2025",
+          "role": "explains",
+          "url": "https://www.palegis.us/legislation/bills/2025/sb731",
+          "quote": "Referred to RULES AND EXECUTIVE NOMINATIONS, Nov. 12, 2025",
+          "quote_sha256": "bea647dd9e322cda181c7b1d7d3f0c35bfd9a141a0972253294f44f4b6eb9acc",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Another of the owner's tools needs this figure and the shared rules did not hold it."
+      },
+      "title": "PACE and PACENET income limits, age and copays",
+      "notes": "The date is when the PACENET limits last rose. PACE limits and the copays are older; their start was not looked up. Income is last calendar year's, and Medicare Part B premiums do not count. No change for 2027 has been enacted. Senate Bill 731, which would raise the PACENET limits to $45,000 and $55,000, passed both chambers in different forms but is not law; its last action is a Senate committee referral on November 12, 2025. Through December 31, 2027, a member whose Social Security raise puts them over the limit keeps the benefit, under Act 49 of 2025. A copay covers a 30 day supply."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "least_age": 65,
+        "least_days_living_in_pennsylvania": 90,
+        "pace_income_limit_single_cents": 1450000,
+        "pace_income_limit_married_cents": 1770000,
+        "pacenet_income_limit_single_cents": 3350000,
+        "pacenet_income_limit_married_cents": 4150000,
+        "pace_copay_generic_cents": 600,
+        "pace_copay_brand_cents": 900,
+        "pacenet_copay_generic_cents": 800,
+        "pacenet_copay_brand_cents": 1500
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/policy-parameters/pa-pace-and-pacenet-standards.json"
+    }
+  ]
+}

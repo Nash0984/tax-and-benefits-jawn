@@ -1,0 +1,501 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ct",
+  "title": "Individual income tax figures by tax year, Connecticut",
+  "description": "Holds, by tax year, what Connecticut's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Connecticut, tax years 2025 to 2027: rates of 2 to 6.99 percent; no standard deduction; a personal exemption of $15,000 for a single filer.",
+  "program": "policy-parameters",
+  "agency": "Connecticut Department of Revenue Services",
+  "jurisdiction": "CT",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2000000,
+              "rate": 2
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 100000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1600000,
+              "rate": 2
+            },
+            {
+              "upTo": 8000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 16000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 32000000,
+              "rate": 6
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 80000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 2400000,
+          "married_filing_separately": 1200000,
+          "head_of_household": 1900000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The personal exemption falls by $1,000 for each $1,000 of Connecticut adjusted gross income over $30,000 (single), $48,000 (joint), $24,000 (separate) or $38,000 (head of household), down to zero.",
+          "At higher incomes the benefit of the 2 percent rate and of the lower brackets is added back, and at lower incomes a personal tax credit of up to 75 percent of the tax applies. This rule leaves both out."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Conn. Gen. Stat. 12-700 and 12-702; 2026 Tax Calculation Schedule, CT-1040 TCS",
+          "role": "sets",
+          "url": "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040-tcs_1226.pdf?rev=912e13c2228e4c80b61b9d25f362b609",
+          "locator": "Tables A and B",
+          "quote": "$ 0 $30,000 $15,000 $ 0 $48,000 $24,000 $ 0 $24,000 $12,000 $ 0 $38,000 $19,000",
+          "quote_sha256": "afbd2b85796b576b80fba2d867aec82c310ae8ba0bbcc5a691a26c2d9848caa0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form CT-1040 instructions",
+          "role": "implements",
+          "url": "https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf",
+          "locator": "Tax Calculation Schedule, Table B",
+          "quote": "More than $50,000, but less than or equal to ................. $100,000 ..............$2,000 plus 5.5% of the excess over $50,000",
+          "quote_sha256": "8d98f4d243478a255444c81a946f9a76fabd5c1199d5af83556bbe7be5b6db0e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Withholding Calculation Rules, TPG-211",
+          "role": "implements",
+          "url": "https://portal.ct.gov/-/media/drs/forms/2026/wth/tpg-211_1226.pdf?rev=28ebdb064a7f45cbaa497a29be68d4ae&hash=E16EAE19727D6CCE2E5F55E978052484",
+          "locator": "Page 1",
+          "quote": "The 2027 withholding calculation rules and 2027 withholding tables are unchanged from 2026.",
+          "quote_sha256": "09f188845e06b1174555c7ba7b33486e9ef5f58a6c61a089290ef64c4777d6ec",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Carries the figures through 2027, which the second reading found unchanged."
+      },
+      "notes": "Connecticut has no standard deduction. The personal exemption replaces it. The law sets these rates for 2024 and each later year. For 2027 the figures were read in the department's withholding tables, because the 2027 return schedule is not out yet."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Connecticut individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2000000,
+              "rate": 2
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 100000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1600000,
+              "rate": 2
+            },
+            {
+              "upTo": 8000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 16000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 32000000,
+              "rate": 6
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 80000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 2400000,
+          "married_filing_separately": 1200000,
+          "head_of_household": 1900000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The personal exemption falls by $1,000 for each $1,000 of Connecticut adjusted gross income over $30,000 (single), $48,000 (joint), $24,000 (separate) or $38,000 (head of household), down to zero.",
+          "At higher incomes the benefit of the 2 percent rate and of the lower brackets is added back, and at lower incomes a personal tax credit of up to 75 percent of the tax applies. This rule leaves both out."
+        ]
+      }
+    },
+    {
+      "name": "Connecticut individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2000000,
+              "rate": 2
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 100000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1000000,
+              "rate": 2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 10000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 20000000,
+              "rate": 6
+            },
+            {
+              "upTo": 25000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 50000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1600000,
+              "rate": 2
+            },
+            {
+              "upTo": 8000000,
+              "rate": 4.5
+            },
+            {
+              "upTo": 16000000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 32000000,
+              "rate": 6
+            },
+            {
+              "upTo": 40000000,
+              "rate": 6.5
+            },
+            {
+              "upTo": 80000000,
+              "rate": 6.9
+            },
+            {
+              "upTo": null,
+              "rate": 6.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 2400000,
+          "married_filing_separately": 1200000,
+          "head_of_household": 1900000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The personal exemption falls by $1,000 for each $1,000 of Connecticut adjusted gross income over $30,000 (single), $48,000 (joint), $24,000 (separate) or $38,000 (head of household), down to zero.",
+          "At higher incomes the benefit of the 2 percent rate and of the lower brackets is added back, and at lower incomes a personal tax credit of up to 75 percent of the tax applies. This rule leaves both out."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "portal.ct.gov",
+      "path": "Conn. Gen. Stat. 12-700 and 12-702; 2026 Tax Calculation Schedule, CT-1040 TCS",
+      "locator": "Tables A and B"
+    }
+  ]
+}

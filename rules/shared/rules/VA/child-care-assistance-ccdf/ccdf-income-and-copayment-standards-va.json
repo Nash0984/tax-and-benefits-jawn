@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.va",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Virginia",
+  "statement": "The income a family may have to start and to keep child care assistance in Virginia, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $8,539.20 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Virginia Department of Education",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 691300,
+          "3": 853900,
+          "4": 1016600
+        },
+        "income_limit_step_per_person_monthly_cents": 162700,
+        "continuing_income_limit_monthly_cents_family_of_3": 853900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 37500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.4,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Department of Education, Child Care Subsidy Program eligibility information",
+          "role": "sets",
+          "url": "https://childcare.virginia.gov/home/showpublisheddocument/57736/638633886494370000",
+          "locator": "Households with young children",
+          "quote": "may be eligible for assistance if the household income is up to 85 percent of the state median income",
+          "quote_sha256": "0456b11843a8c7b95fe3dbc3827c1dcbd3bc16619e1142b774602ac43a6b5f6e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Child Care Subsidy Program, Eligibility and Income Limits 2026 (state flyer, copy on a provider's website)",
+          "role": "sets",
+          "url": "https://bloomingbabiesdaycare.com/virginia-child-care-subsidy-flyer-2026.pdf",
+          "locator": "85 percent of state median income table",
+          "quote": "2 $6,913 $82,952 ... 3 $8,539 $102,470 ... 4 $10,166 $121,989",
+          "quote_sha256": "6d0e2d090f8a3bafb9b887c8353b222c572183d9e455b3bf34ad00ef67e276e3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 4 (April 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+          "locator": "Row Virginia, median income of a household of four",
+          "quote": "Virginia $143,516 $44,776 $58,554 $72,331 $86,109",
+          "quote_sha256": "0d3f79d5bf8c8ce0a272a7c5c4558450c5658bd7265811e34ce232ac6a6c09d7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia Department of Education, Child Care Subsidy Program Per-Child Copayment Amounts by Family Income (updated income levels effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://www.childcare.virginia.gov/home/showpublisheddocument/65775/639251696801000000",
+          "locator": "Table 1",
+          "quote": "351% FPG - 85% SMI | $375 ... The monthly total is not to exceed 5% of family income.",
+          "quote_sha256": "f404bc3c84037560c972178cfbc7b3be47a1db8443cecdfd052043716eb11b92",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The two agree on the amounts. The state's printed whole dollars replace the ones worked out from the federal table."
+      },
+      "notes": "The limit is 85 percent of the state median income for a family with a child not yet in kindergarten. The dollars are printed in the state's 2026 flyer, read in a copy on a provider's website because the agency's site refused the reader; they match the federal median income table for Virginia. The agency's page says its limits were updated in September 2026, so the true start may be a few weeks earlier. The manual on the Virginia Regulatory Town Hall, from October 2025, still prints $7,973. Families with only school age children have lower limits that vary by locality. The copayment is for each child, up to three children, and the family pays at most 5 percent of its income in all. Not sourced and left empty: a payment rate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 691300,
+          "3": 853900,
+          "4": 1016600
+        },
+        "income_limit_step_per_person_monthly_cents": 162700,
+        "continuing_income_limit_monthly_cents_family_of_3": 853900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 37500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.4,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-va.json"
+    }
+  ]
+}

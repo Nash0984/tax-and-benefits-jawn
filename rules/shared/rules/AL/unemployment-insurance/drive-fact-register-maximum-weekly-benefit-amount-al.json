@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2020-01-01"
       },
       "status": "active",
       "value": 27500,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Code of Alabama 25-4-72(b)(5)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AL ... $45 $275 ... [July 2025 edition: AL ... $45 $275]",
-          "quote_sha256": "9cefa551c7c299597b028d7031b9eaeeb990e26e0479c9f83d10bb00524823be"
+          "url": "https://law.justia.com/codes/alabama/title-25/chapter-4/article-4/section-25-4-72/",
+          "locator": "Benefit years beginning on or after January 1, 2020",
+          "quote": "the weekly maximum benefit shall be two hundred seventy-five dollars ($275).",
+          "quote_sha256": "0df5dc43e2e69cc8ee9b993722270e9c650dc83572d58cdb3eff3ec98c436370",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama Department of Workforce, unemployment FAQ",
+          "role": "explains",
+          "url": "https://adol.alabama.gov/faq/",
+          "quote": "Benefits per week range from a minimum of $45 to a maximum of $275 (effective January 1, 2020)",
+          "quote_sha256": "abeef1c5b4d75a7924d224a0aeb936100e43abf00ee1499c5b481d5893e8c4db",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $45. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to benefit years that begin on or after January 1, 2020. Minimum WBA July 2026: $45. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2020-01-01",
+      "on": "2020-01-01",
+      "facts": {},
+      "expect": 27500
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 27500,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AL ... $45 $275 ... [July 2025 edition: AL ... $45 $275]",
-          "quote_sha256": "9cefa551c7c299597b028d7031b9eaeeb990e26e0479c9f83d10bb00524823be"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $45. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 27500
     }
   ],
   "origin": [

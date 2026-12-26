@@ -1,0 +1,235 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.tx",
+  "title": "Cash assistance (TANF) figures, Texas",
+  "statement": "The main cash assistance (TANF) figures for Texas: the grant for each family size is in the linked rules; each person from size 16 on adds $89; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 78800,
+          "10": 87700,
+          "11": 93000,
+          "12": 101900,
+          "13": 107300,
+          "14": 116200,
+          "15": 121500
+        },
+        "maximum_grant_each_added_person_cents": 8900,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle used to earn income is not counted. For any other vehicle, fair market value up to the cap is not counted, for as many as the family has.",
+        "vehicle_value_not_counted_cents": 465000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 33.3,
+        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest in the first test. For the grant, $120 and then 90 percent of the rest, up to $1,400, is left out for 4 months in any 12. In other months only the $120 comes off.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.tx"
+          ],
+          "resource_limit": [
+            "fr-tx-tanf-no-asset-test"
+          ],
+          "time_limit": [
+            "ontology.tx-tanf-time-limit-60",
+            "fr-tx-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.tx",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.tx"
+          ],
+          "child_only": [
+            "ontology.tx-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook C-110",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "Caretaker Cases Without Second Parent",
+          "quote": "|**9** |$1346 |$337 |$694 |$1528 |$382 |$788 |$1595 |$399 |$822 | |**10** |$1450 |$363 |$748 |$1701 |$425 |$877 |$1698 |$425 |$875 | |**11** |$1623 |$406 |$837 |$1804 |$451 |$930 |$1871 |$468 |$964 | |**12** |$1726 |$432 |$890 |$1977 |$494 |$1019 |$1975 |$494 |$1018 | |**13** |$1899 |$475 |$979 |$2080 |$520 |$1073 |$2147 |$537 |$1107 | |**14** |$2003 |$501 |$1033 |$2253 |$563 |$1162 |$2251 |$563 |$1160 |",
+          "quote_sha256": "b16bc88d94b93d38de0d4ba18b7b43e0e60cdcdca3ddf5bc1c77a30f0b7e1865",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook C-110",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "Caretaker Cases Without Second Parent",
+          "quote": "|**15** |$2174 |$544 |$1121 |$2356 |$589 |$1215 |",
+          "quote_sha256": "7a382af8d1fa40e7f87a441212acbc365f33e3f22bcf336cfbeaa6fc05bd4abc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook C-110",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "locator": "C-111",
+          "quote": "|**Each additional person** |$173 |$43 |$89 |$173 |$43 |$89 |$173 |$43 |$89 |",
+          "quote_sha256": "56abf73a7eb3393c5b0164dde366508a002c86c0b0ee57fd5e1e73e8449937f7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1238",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/node/285151",
+          "locator": "A-1238",
+          "quote": "Vehicles with an FMV of less than $4,650 are excluded, regardless of the number of vehicles owned by a TANF-certified or disqualified household member. The FMV over $4,650 counts toward the household's resource limit.",
+          "quote_sha256": "3ed2dd8bfc65e4fb2a48322e3cfcd52c342973c8796835a32ab0d4472aeb36ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1420",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1420",
+          "quote": "* standard work-related expense (up to $120); * 1/3 earned income disregard for applicants; * 90 percent earned income deduction;",
+          "quote_sha256": "4696881c1214bc480b2c8237a9d6713aa3ef6f373defc72d15d3ec91d7dcd8fb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1425.3",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1425.3",
+          "quote": "After subtracting the standard work-related expense, 90 percent of the remaining earnings (up to a cap of $1,400) is subtracted.",
+          "quote_sha256": "61f8889aac8bd6eb8ff71c6dd09eaf12e1aacb9c91ec85e83df361d06e64d418",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1910",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1910-general-policy",
+          "locator": "TANF",
+          "quote": "A household with a caretaker or second parent is limited to receiving TANF for 60 months.",
+          "quote_sha256": "fe91efc9c0fd54d821d2bf39d2622bef71a3bd9faf9895f282afa7f3b6f56169",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-2510",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy",
+          "locator": "TANF",
+          "quote": "When a caretaker or second parent receives 60 months of benefits, their entire household is ineligible.",
+          "quote_sha256": "382d8d4ad0be3020e5357d407f9e7148c1d50f4e2d6d272f78178558463f25fd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The handbook limits only households with a caretaker or second parent, stops the whole household at 60 months, and caps the 90 percent deduction at $1,400."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. One caretaker with no second parent. Two limits run. The first is 12, 24 or 36 months by tier, set by work history and schooling; the adult then comes off for 5 years and the children stay on. The second is 60 months, when the whole household stops. The linked rule holds the tiers. The 33.3 percent is the applicant's; the linked rules hold it as a divisor."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 78800,
+          "10": 87700,
+          "11": 93000,
+          "12": 101900,
+          "13": 107300,
+          "14": 116200,
+          "15": 121500
+        },
+        "maximum_grant_each_added_person_cents": 8900,
+        "maximum_grant_added_person_counts_from_size": 16,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle used to earn income is not counted. For any other vehicle, fair market value up to the cap is not counted, for as many as the family has.",
+        "vehicle_value_not_counted_cents": 465000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 33.3,
+        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest in the first test. For the grant, $120 and then 90 percent of the rest, up to $1,400, is left out for 4 months in any 12. In other months only the $120 comes off.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.tx",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.tx"
+          ],
+          "resource_limit": [
+            "fr-tx-tanf-no-asset-test"
+          ],
+          "time_limit": [
+            "ontology.tx-tanf-time-limit-60",
+            "fr-tx-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.tx",
+            "workbook.yaml.tanf-tanf-eid-remainder-divisor.tx"
+          ],
+          "child_only": [
+            "ontology.tx-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/tanf/tanf-cash-assistance-figures-tx.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

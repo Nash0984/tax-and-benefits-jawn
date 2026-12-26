@@ -1,0 +1,897 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.mn",
+  "title": "Minnesota Child Tax Credit and Working Family Credit together, tax years 2025 to 2027",
+  "description": "The two Minnesota credits added together, because the law phases them out as one amount.",
+  "statement": "The Child Tax Credit is $1,750 (2025), $1,800 (2026) or $1,860 (2027) for each qualifying child under 18. The Working Family Credit is 4 percent of the first $9,480 (2025), $9,690 (2026) or $10,010 (2027) of earned income, plus a set amount for one, two, or three or more qualifying children who are 18 or older. The two are added, then go down 12 percent of the larger of earned income and adjusted gross income over the threshold: $37,910 on a joint return and $31,950 otherwise in 2025, $38,770 and $32,680 in 2026, $40,030 and $33,740 in 2027. The rate is 9 percent when every qualifying child is 18 or older. Both are refundable.",
+  "program": "child-tax-credit",
+  "agency": "Minnesota Department of Revenue",
+  "jurisdiction": "MN",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_18",
+      "unit": "count"
+    },
+    {
+      "fact": "qualifying_children_18_or_older",
+      "unit": "count"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "min",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "fact": "earned_income"
+                              }
+                            ]
+                          },
+                          948000
+                        ]
+                      },
+                      "rate": 4,
+                      "mode": "half-up"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "qualifying_children_18_or_older"
+                            },
+                            0
+                          ]
+                        },
+                        0,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "qualifying_children_18_or_older"
+                                },
+                                1
+                              ]
+                            },
+                            100000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "qualifying_children_18_or_older"
+                                    },
+                                    2
+                                  ]
+                                },
+                                227000,
+                                271000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        175000,
+                        {
+                          "fact": "qualifying_children_under_18"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "fact": "earned_income"
+                              },
+                              {
+                                "fact": "adjusted_gross_income"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "fact": "filing_status"
+                                  },
+                                  "married_filing_jointly"
+                                ]
+                              },
+                              3791000,
+                              3195000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "ge",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_18_or_older"
+                              },
+                              1
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_under_18"
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      9,
+                      12
+                    ]
+                  },
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tax Year 2025 Inflation-Adjusted Amounts, 290.0661, subd. 4",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2024-12/inflation-adjusted-amounts-2025.pdf",
+          "locator": "290.0661, Subd. 4",
+          "quote": "| 290.0661, Subd. 4 | Child and WFC Phase-out Threshold | | | | | Married Joint | 2023 | $37,910 | | | All Other Filers | 2023 | $31,950 |",
+          "quote_sha256": "c16f809d74d3f90780e8cae6dbaaff6cd4169f31120f3d4fbec5ffe58602fbbd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Schedule M1CWFC instructions",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Minnesota Child Tax Credit is $1,750 for each qualifying child under the age of 18.",
+          "quote_sha256": "7de3c16a933c46cf60f2e5da6426057c0cb044d8575d8ce218998e68edffcbc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Schedule M1CWFC, line 5",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf",
+          "locator": "Line 5",
+          "quote": "One qualifying older child, enter $1,000 \u2022 Two qualifying older children, enter $2,270 \u2022 Three or more qualifying older children, enter $2,710",
+          "quote_sha256": "3fdf0748a062606bf8d8dfde54cd4db1f3bb6af1c9c7ea1e15b5f2a185e7d36a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Schedule M1CWFC instructions",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Working Family Credit is four percent of your first $9,480 of earned income plus an additional amount for up to three qualifying older children.",
+          "quote_sha256": "05bbdc71c9bfb9e22bb387182e7166ba0eb7f0070a88eae3b0727d5845161f95",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 4",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 4",
+          "quote": "The combined amount of the credits is reduced by 12 percent of earned income or adjusted gross income, whichever is greater, in excess of the phaseout threshold.",
+          "quote_sha256": "70dbcbbabcb80b01202078ad6da2e11f7388efb7dca25388aef43f700475b7d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0671, subd. 1(d)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0671",
+          "locator": "Subd. 1(d)",
+          "quote": "For a taxpayer with one or more qualifying older children who did not qualify for the credit under section 290.0661, the phaseout rate equals nine percent.",
+          "quote_sha256": "c521c91220a89634fb2ec6cb1b3d32767117f05398de07a7bd4e75a2d39425c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 1",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 1(1)",
+          "quote": "excluding individuals who attained the age of 18 or greater in the taxable year",
+          "quote_sha256": "cbbe9d67568cf211e56c80d9efb872f78c8382b732d699900ca19596dbc11751",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 6",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 6",
+          "quote": "If the amount of credit which the claimant is eligible to receive under this section exceeds the claimant's tax liability under this chapter, the commissioner shall refund the excess to the claimant.",
+          "quote_sha256": "4d57b64e9b435a18ccc856a5b875330a60140c7392b4dd04f2425b083dd63d78",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The filer must meet the federal earned income credit tests as Minnesota changes them, such as an investment income limit and, with no qualifying child, an age from 19 to 64. This rule does not test those, or the smallest credit for a filer who took advance payments."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "min",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "fact": "earned_income"
+                              }
+                            ]
+                          },
+                          969000
+                        ]
+                      },
+                      "rate": 4,
+                      "mode": "half-up"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "qualifying_children_18_or_older"
+                            },
+                            0
+                          ]
+                        },
+                        0,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "qualifying_children_18_or_older"
+                                },
+                                1
+                              ]
+                            },
+                            102000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "qualifying_children_18_or_older"
+                                    },
+                                    2
+                                  ]
+                                },
+                                233000,
+                                277000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        180000,
+                        {
+                          "fact": "qualifying_children_under_18"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "fact": "earned_income"
+                              },
+                              {
+                                "fact": "adjusted_gross_income"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "fact": "filing_status"
+                                  },
+                                  "married_filing_jointly"
+                                ]
+                              },
+                              3877000,
+                              3268000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "ge",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_18_or_older"
+                              },
+                              1
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_under_18"
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      9,
+                      12
+                    ]
+                  },
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2026 Schedule M1CWFC instructions",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Working Family Credit and Child Tax Credit are reduced when your adjusted gross income exceeds $32,680 ($38,770 if married filing jointly).",
+          "quote_sha256": "a3c90905d9bf4a7e4bba01e0d6318ad3eadc6b37881e8c91eeaac6c0312de984",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Schedule M1CWFC instructions",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Minnesota Child Tax Credit is $1,800 for each qualifying child under the age of 18.",
+          "quote_sha256": "30b02eaee84c49f8c04dc4bf25baff459d8f3b62755e15c28bc0a5151b670972",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Schedule M1CWFC, line 5",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Line 5",
+          "quote": "One qualifying older child, enter $1,020 \u2022 Two qualifying older children, enter $2,330 \u2022 Three or more qualifying older children, enter $2,770",
+          "quote_sha256": "1e9ef5ba9649be7321c7f0b324c4f26d5d42b3e61144d94f23946aa3ede47091",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Schedule M1CWFC instructions",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf",
+          "locator": "Purpose of this Schedule",
+          "quote": "The Working Family Credit is four percent of your first $9,690 of earned income plus an additional amount for up to three qualifying older children.",
+          "quote_sha256": "7f9ca7fdb2c0ad5935dc6de5b0f468163977146e1c74e350348208b33ce5d833",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 4",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 4",
+          "quote": "The combined amount of the credits is reduced by 12 percent of earned income or adjusted gross income, whichever is greater, in excess of the phaseout threshold.",
+          "quote_sha256": "70dbcbbabcb80b01202078ad6da2e11f7388efb7dca25388aef43f700475b7d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0671, subd. 1(d)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0671",
+          "locator": "Subd. 1(d)",
+          "quote": "For a taxpayer with one or more qualifying older children who did not qualify for the credit under section 290.0661, the phaseout rate equals nine percent.",
+          "quote_sha256": "c521c91220a89634fb2ec6cb1b3d32767117f05398de07a7bd4e75a2d39425c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 1",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 1(1)",
+          "quote": "excluding individuals who attained the age of 18 or greater in the taxable year",
+          "quote_sha256": "cbbe9d67568cf211e56c80d9efb872f78c8382b732d699900ca19596dbc11751",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 6",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 6",
+          "quote": "If the amount of credit which the claimant is eligible to receive under this section exceeds the claimant's tax liability under this chapter, the commissioner shall refund the excess to the claimant.",
+          "quote_sha256": "4d57b64e9b435a18ccc856a5b875330a60140c7392b4dd04f2425b083dd63d78",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Department of Revenue raised the amounts for inflation for tax year 2026."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "min",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "fact": "earned_income"
+                              }
+                            ]
+                          },
+                          1001000
+                        ]
+                      },
+                      "rate": 4,
+                      "mode": "half-up"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "qualifying_children_18_or_older"
+                            },
+                            0
+                          ]
+                        },
+                        0,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "qualifying_children_18_or_older"
+                                },
+                                1
+                              ]
+                            },
+                            106000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "qualifying_children_18_or_older"
+                                    },
+                                    2
+                                  ]
+                                },
+                                240000,
+                                286000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        186000,
+                        {
+                          "fact": "qualifying_children_under_18"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "fact": "earned_income"
+                              },
+                              {
+                                "fact": "adjusted_gross_income"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "fact": "filing_status"
+                                  },
+                                  "married_filing_jointly"
+                                ]
+                              },
+                              4003000,
+                              3374000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "ge",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_18_or_older"
+                              },
+                              1
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "fact": "qualifying_children_under_18"
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      9,
+                      12
+                    ]
+                  },
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tax Year 2027 Inflation-Adjusted Amounts, 290.0661, subd. 4",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "290.0661, Subd. 4",
+          "quote": "Married Joint 2023 $40,030 All Other Filers 2023 $33,740",
+          "quote_sha256": "17a854ad0701048d9237d0614873a42d07d3215f34e3915a3ea6ef9cb31b0f63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax Year 2027 Inflation-Adjusted Amounts, 290.0661, subd. 3",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "290.0661, Subd. 3",
+          "quote": "Maximum Credit 2025 $1,860",
+          "quote_sha256": "c6be30fba08580e556f571e0f0d908221be33c0041fe560165b3ff1bbeca31fa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax Year 2027 Inflation-Adjusted Amounts, 290.0671, subd. 1",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "290.0671, Subd. 1",
+          "quote": "Earned Income for Maximum Credit 2023 $10,010",
+          "quote_sha256": "0fad3a102faa95637204d8674917c9e6ee141a3f61da3967eaf347cfb4731983",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax Year 2027 Inflation-Adjusted Amounts, 290.0671, subd. 1",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "290.0671, Subd. 1",
+          "quote": "One Qualifying Older Child 2023 $1,060 Two Qualifying Older Children 2023 $2,400 Three or More Qualifying Older Children 2023 $2,860",
+          "quote_sha256": "74951ca7be3cbb11defadb0469d00196be94a264a612895582c53ec43b14df93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 4",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 4",
+          "quote": "The combined amount of the credits is reduced by 12 percent of earned income or adjusted gross income, whichever is greater, in excess of the phaseout threshold.",
+          "quote_sha256": "70dbcbbabcb80b01202078ad6da2e11f7388efb7dca25388aef43f700475b7d0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0671, subd. 1(d)",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0671",
+          "locator": "Subd. 1(d)",
+          "quote": "For a taxpayer with one or more qualifying older children who did not qualify for the credit under section 290.0661, the phaseout rate equals nine percent.",
+          "quote_sha256": "c521c91220a89634fb2ec6cb1b3d32767117f05398de07a7bd4e75a2d39425c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 1",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 1(1)",
+          "quote": "excluding individuals who attained the age of 18 or greater in the taxable year",
+          "quote_sha256": "cbbe9d67568cf211e56c80d9efb872f78c8382b732d699900ca19596dbc11751",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0661, subd. 6",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/290.0661",
+          "locator": "Subd. 6",
+          "quote": "If the amount of credit which the claimant is eligible to receive under this section exceeds the claimant's tax liability under this chapter, the commissioner shall refund the excess to the claimant.",
+          "quote_sha256": "4d57b64e9b435a18ccc856a5b875330a60140c7392b4dd04f2425b083dd63d78",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Department of Revenue raised the amounts for inflation for tax year 2027."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Head of household, $20,000, two children under 18: $379.20 plus $3,500",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_18": 2,
+        "qualifying_children_18_or_older": 0,
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2000000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 387920
+    },
+    {
+      "name": "Joint, $50,000, two children under 18: $12,090 over at 12 percent takes off $1,450.80",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_18": 2,
+        "qualifying_children_18_or_older": 0,
+        "earned_income": 5000000,
+        "adjusted_gross_income": 5000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 242840
+    },
+    {
+      "name": "Head of household, $40,000, one older child only: $8,050 over at 9 percent takes off $724.50",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_18": 0,
+        "qualifying_children_18_or_older": 1,
+        "earned_income": 4000000,
+        "adjusted_gross_income": 4000000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 65470
+    },
+    {
+      "name": "$30,000 in 2026, one child under 18 and two older: $387.60 plus $2,330 plus $1,800",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_18": 1,
+        "qualifying_children_18_or_older": 2,
+        "earned_income": 3000000,
+        "adjusted_gross_income": 3000000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 451760
+    },
+    {
+      "name": "$42,680 in 2026, one child under 18: $10,000 over takes off $1,200",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_18": 1,
+        "qualifying_children_18_or_older": 0,
+        "earned_income": 4268000,
+        "adjusted_gross_income": 4268000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 98760
+    },
+    {
+      "name": "Joint, $50,030 in 2027, two children under 18: $10,000 over takes off $1,200",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_18": 2,
+        "qualifying_children_18_or_older": 0,
+        "earned_income": 5003000,
+        "adjusted_gross_income": 5003000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 292040
+    },
+    {
+      "name": "Single, $60,000 in 2027, no children: no credit left",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_18": 0,
+        "qualifying_children_18_or_older": 0,
+        "earned_income": 6000000,
+        "adjusted_gross_income": 6000000,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's mn_wfc_phaseout_start_cents and state_ctc figures for MN. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

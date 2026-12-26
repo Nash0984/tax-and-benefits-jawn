@@ -1,0 +1,324 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.nd",
+  "title": "Cash assistance (TANF) figures, North Dakota",
+  "statement": "The main cash assistance (TANF) figures for North Dakota: the grant for each family size is in the linked rules; the resource limit for a family of 3 is $15,500; the parts are $9,000 (one person), $15,000 (two people), $500 (each added person); the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "North Dakota Department of Health and Human Services",
+  "jurisdiction": "ND",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-03-31"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 602500,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 300000,
+          "two_people": 600000,
+          "each_added_person": 2500
+        },
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 18000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "The first $180, or 27 percent of earnings if that is more. Then 50 percent of the rest for months 1 to 6, 35 percent for months 7 to 9 and 25 percent for months 10 to 12.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.standard-of-need.nd"
+          ],
+          "time_limit": [
+            "fr-nd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nd"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.nd"
+          ]
+        },
+        "not_found": [
+          "vehicles_not_counted"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "North Dakota TANF Manual Letter, Release 26.1 (April 1, 2026)",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/MLs/2026/TANF%20Release%2026.1%20Effective%204.1.2026.pdf",
+          "locator": "31. Asset Limits 400-19-55-05-05",
+          "quote": "• $3,000 9,000 for one person; • $6,000 15,000 for two-person household; and • $25 500 for each additional person.",
+          "quote_sha256": "a6ebaf28fb70fc3300ecdfd672e598f5a63631c44e5a1539c675bb80b918856d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-105-25 (April 1, 2026)",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/400_19_105_25.htm",
+          "locator": "Standard Employment Expense Allowance",
+          "quote": "of 27% or $180.00 whichever is greater of gross earnings has been established to defray costs associated with employment",
+          "quote_sha256": "6271694917a2664d1483dcccf3c37da1d629573583bc908d70623bf7e33ce266",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2",
+          "role": "sets",
+          "url": "https://ndlegis.gov/information/acdata/pdf/75-02-01.2.pdf",
+          "locator": "75-02-01.2-01",
+          "quote": "\"Child only case\" means a case in which the only eligible individual is a dependent child and the caretaker relative is ineligible",
+          "quote_sha256": "0f05e0ea1515d0554641aa10193528c1110639ebcd0021a9a23a3508136eba5f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The second reading found the limits that applied before April 1, 2026 in the manual release that changed them."
+      },
+      "notes": "In effect by October 1, 2025, when the grant table in the linked rule began; the asset limits are older. The release prints each old amount followed by the new one: $3,000, $6,000 and $25 until March 31, 2026. resource_limit_cents is for a family of 3, worked out as $6,000 plus $25. The vehicle rule before April 1, 2026 was not read."
+    },
+    {
+      "effective": {
+        "from": "2026-04-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1550000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 900000,
+          "two_people": 1500000,
+          "each_added_person": 50000
+        },
+        "vehicles_not_counted": "One car, van or pickup is not counted, whatever its value; it is the one with the most equity. A vehicle used to earn income or for a job is also not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 18000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "The first $180, or 27 percent of earnings if that is more. Then 50 percent of the rest for months 1 to 6, 35 percent for months 7 to 9 and 25 percent for months 10 to 12.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.standard-of-need.nd"
+          ],
+          "time_limit": [
+            "fr-nd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nd"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.nd"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2",
+          "role": "sets",
+          "url": "https://ndlegis.gov/information/acdata/pdf/75-02-01.2.pdf",
+          "locator": "75-02-01.2-22",
+          "quote": "does not exceed nine thousand dollars for a household consisting of one individual, fifteen thousand dollars for households consisting of two individuals, and an additional five hundred dollars for each additional individual.",
+          "quote_sha256": "ac11a39c88b7db540c33e3612fc1480b943ef7a0fd477a2de5338942bb0ecd96",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2",
+          "role": "sets",
+          "url": "https://ndlegis.gov/information/acdata/pdf/75-02-01.2.pdf",
+          "locator": "75-02-01.2-23",
+          "quote": "10. Any property, equipment, or vehicle used for the purpose of producing income, including vehicles used for employment",
+          "quote_sha256": "65a13b70095401656392863ab73c7558062341cfa6001ff3258cf97b8a78b7ed",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Policy Manual 400-19-105-25 (April 1, 2026)",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/400_19_105_25.htm",
+          "locator": "Standard Employment Expense Allowance",
+          "quote": "of 27% or $180.00 whichever is greater of gross earnings has been established to defray costs associated with employment",
+          "quote_sha256": "6271694917a2664d1483dcccf3c37da1d629573583bc908d70623bf7e33ce266",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2",
+          "role": "sets",
+          "url": "https://ndlegis.gov/information/acdata/pdf/75-02-01.2.pdf",
+          "locator": "75-02-01.2-01",
+          "quote": "\"Child only case\" means a case in which the only eligible individual is a dependent child and the caretaker relative is ineligible",
+          "quote_sha256": "0f05e0ea1515d0554641aa10193528c1110639ebcd0021a9a23a3508136eba5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2",
+          "role": "sets",
+          "url": "https://ndlegis.gov/information/acdata/pdf/75-02-01.2.pdf",
+          "locator": "75-02-01.2-23(3)",
+          "quote": "3. One car, van, or pickup of any equity value;",
+          "quote_sha256": "cdeaccbb979bd1aa8e4d58e9ff0669b8856edb4c6e66145f6d91b8619c2c1935",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota TANF Policy Manual (April 1, 2026)",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/PD/TANF%20Effective%20April.1.2026.pdf",
+          "locator": "Exempt assets, 37",
+          "quote": "One vehicle limited to car, van, or pick-up normally used as a family vehicle of any equity value. The vehicle with the greatest equity value will be exempted.",
+          "quote_sha256": "962a08d5ae6f8e836510820c89af9af51e07778f1d7ba37e30d68ee549e4bc14",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The main limit held the one person amount; it now holds the amount for a family of 3. The regulation also leaves out one family vehicle at any value."
+      },
+      "notes": "April 1, 2026 is when the newest figure here began; the others are older. The asset limits went up on April 1, 2026: $9,000 for one person, $15,000 for two and $500 for each one more. resource_limit_cents is for a family of 3, worked out as $15,000 plus $500; resource_limit_parts_cents holds the printed parts. The grant with no income is the standard of need for the number of caretakers and children, in the linked rule. The table stops at 10 children."
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Dakota on 2026-03-31",
+      "on": "2026-03-31",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 602500,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 300000,
+          "two_people": 600000,
+          "each_added_person": 2500
+        },
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 18000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "The first $180, or 27 percent of earnings if that is more. Then 50 percent of the rest for months 1 to 6, 35 percent for months 7 to 9 and 25 percent for months 10 to 12.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.standard-of-need.nd"
+          ],
+          "time_limit": [
+            "fr-nd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nd"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.nd"
+          ]
+        },
+        "not_found": [
+          "vehicles_not_counted"
+        ]
+      }
+    },
+    {
+      "name": "North Dakota on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1550000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 900000,
+          "two_people": 1500000,
+          "each_added_person": 50000
+        },
+        "vehicles_not_counted": "One car, van or pickup is not counted, whatever its value; it is the one with the most equity. A vehicle used to earn income or for a job is also not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 18000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "The first $180, or 27 percent of earnings if that is more. Then 50 percent of the rest for months 1 to 6, 35 percent for months 7 to 9 and 25 percent for months 10 to 12.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.standard-of-need.nd"
+          ],
+          "time_limit": [
+            "fr-nd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.nd"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.nd"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ND/tanf/tanf-cash-assistance-figures-nd.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}
