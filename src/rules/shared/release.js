@@ -221,7 +221,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
         const candidate = candidates[0];
-        const hold = ruleHold(candidate.record, candidate.version);
+        const hold = ruleHold(candidate.record, candidate.version, scope.on);
         if (hold) {
           fail('rule_on_hold', hold.reason,
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, source: { ...hold.source } });
