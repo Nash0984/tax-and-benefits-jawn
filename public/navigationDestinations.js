@@ -60,6 +60,8 @@ export const DESTINATIONS = [
     description: 'Inspect cited SNAP income limits, deductions, and rule calculations.' },
   { id: 'jurisdiction-rules', href: '/jurisdiction-rules.html', title: 'Jurisdiction rule sources', audience: 'sources', section: 'sources',
     description: 'Compare dated rule parameters across states and service areas.' },
+  { id: 'rule-changes', href: '/rule-changes.html', title: 'Rule changes', audience: 'staff', section: 'sources', showInEntry: false,
+    description: 'See what changed in the rules, when it starts and why.' },
   { id: 'vita-test', href: '/vita-practice', title: 'VITA test workflow', audience: 'vita-test', section: 'test', showInEntry: false },
 ];
 
