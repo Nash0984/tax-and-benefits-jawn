@@ -4,7 +4,9 @@ import { evaluateSharedRules } from '../rules/shared/index.js';
 import { reviewMark } from '../rules/shared/currentness.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
+import { residentFactLine, residentFactRequest } from '../../public/residentFactWords.js';
 import { communityEngagementGap, isMedicaidProgramCode } from './communityEngagementNotice.js';
+import { courtOrderGaps, legalStatusDays } from './ruleLegalStatus.js';
 
 export const MEDICAID_EX_PARTE_RULE_ID = 'medicaid.renewal.ex-parte-sufficiency';
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -156,7 +158,7 @@ function validRuleFactValue(value, unit) {
   return false;
 }
 
-function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
+function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn, reviewedAt) {
   const gaps = [];
   if (!pkg || !sameCode(pkg.jurisdictionCode, jurisdiction)) {
     return [{
@@ -184,6 +186,7 @@ function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
   }
   const engagementGap = communityEngagementGap(pkg, jurisdiction, effectiveOn, 'renewal');
   if (engagementGap) gaps.push(engagementGap);
+  gaps.push(...courtOrderGaps(pkg, legalStatusDays(effectiveOn, new Date(reviewedAt))));
   if (pkg.manualRules?.length) {
     gaps.push({
       criterion: `The Medicaid package for ${jurisdiction} has criteria that require staff review.`,
@@ -303,6 +306,41 @@ export function validateExParteReviewInput(body) {
   };
 }
 
+const longDate = (value) => new Date(`${value}T00:00:00Z`)
+  .toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+// The first reason found for a fact decides where it is listed. Any other reason is for staff to settle.
+const REQUEST_REASONS = new Map([
+  ['missing', 'We need to know:'],
+  ['conflicting', 'Our records do not match on:'],
+  ['stale', 'Our records are out of date on:'],
+  ['unverified', 'We could not confirm:'],
+  ['invalid_value', 'We could not confirm:'],
+]);
+
+/** Starts the message to the resident. It lists only what the resident can tell the agency, in plain words. */
+export function residentRenewalRequest(missingInformation) {
+  const asked = new Set();
+  const groups = new Map([...REQUEST_REASONS.values()].map((heading) => [heading, []]));
+  for (const { item, reason } of missingInformation) {
+    const request = REQUEST_REASONS.has(reason) ? residentFactRequest(item) : null;
+    if (!request || asked.has(request)) continue;
+    asked.add(request);
+    groups.get(REQUEST_REASONS.get(reason)).push(`- ${request}`);
+  }
+  if (!asked.size) return null;
+  return ['We need some information to finish your Medicaid renewal. Please send us only what is listed here.',
+    ...[...groups].filter(([, lines]) => lines.length).map(([heading, lines]) => [heading, ...lines].join('\n')),
+  ].join('\n\n');
+}
+
+function verifiedFactLines(factProvenance) {
+  return factProvenance.filter((item) => item.verificationStatus === 'verified' && item.reliable)
+    .map((item) => ({ line: residentFactLine(item.factName, item.value), item }))
+    .filter(({ line }) => line)
+    .map(({ line, item }) => `${line} (from ${item.sourceName}${item.observedOn ? `, ${longDate(item.observedOn)}` : ''})`);
+}
+
 export async function evaluateMedicaidExParteRenewal({
   caseRow,
   pkg,
@@ -327,7 +365,7 @@ export async function evaluateMedicaidExParteRenewal({
     ? availableNonMagiGroups.find((group) => group.id === reviewInput.coverageGroup) ?? null
     : null;
   const magiPackageGaps = reviewInput.pathway === 'magi'
-    ? medicaidMagiPackageGaps(pkg, caseRow.jurisdiction_code, reviewInput.effectiveOn)
+    ? medicaidMagiPackageGaps(pkg, caseRow.jurisdiction_code, reviewInput.effectiveOn, reviewedAt)
     : [];
   const requiredNames = reviewInput.pathway === 'magi'
     ? (pkg?.requiredFacts ?? [])
@@ -522,12 +560,7 @@ export async function evaluateMedicaidExParteRenewal({
 
   const reviewOutcome = sufficient ? 'review_ready' : 'staff_review_required';
   const nextResponsibleRole = sufficient ? 'authorized_caseworker' : 'caseworker';
-  // This text starts the message to the resident, so it leaves out what only the agency can settle.
-  const staffOnlyItems = new Set(magiPackageGaps.map(({ criterion }) => criterion));
-  const requestItems = missingInformation.filter(({ item }) => !staffOnlyItems.has(item));
-  const focusedRequestSuggestion = sufficient || !requestItems.length
-    ? null
-    : `Please provide only the following information needed to complete your Medicaid renewal: ${requestItems.map((entry) => entry.item).join(', ')}.`;
+  const focusedRequestSuggestion = sufficient ? null : residentRenewalRequest(missingInformation);
 
   const resolvedRule = sharedEvaluation.evidence?.rules?.find(({ record }) => record.id === MEDICAID_EX_PARTE_RULE_ID);
   const resolvedNonMagiRule = nonMagiRule
@@ -565,13 +598,11 @@ export async function evaluateMedicaidExParteRenewal({
     effectiveOn: reviewInput.effectiveOn,
     reviewOutcome,
     otherBasesConsidered: reviewInput.otherBasesConsidered,
-    verifiedFactsSummary: reviewInput.factProvenance
-      .filter((item) => item.verificationStatus === 'verified' && item.reliable)
-      .map((item) => `${item.factName}: ${String(item.value)} (source: ${item.sourceName}, observed ${item.observedOn})`),
+    verifiedFactsSummary: verifiedFactLines(reviewInput.factProvenance),
     ruleCitation: legalBasis.map((entry) => entry.citation).join('; ') || '42 CFR § 435.916',
     ruleReleaseRevision: release.identity.revision,
-    correctionInstructions: 'If any information listed in this renewal basis is inaccurate or has changed, contact your agency or submit an update in your account so staff can review and correct your record.',
-    deliveryBoundary: 'Publishing a notice to your resident account provides in-app access only and is not postal mail or external legal service.',
+    correctionInstructions: 'If any of this information is wrong or has changed, contact your agency or send an update in your account. If all of it is right, you do not need to sign or return anything.',
+    deliveryBoundary: 'This notice is in your online account only. It is not sent by mail.',
     ...reviewMark(sharedEvaluation.reviewMark || nonMagiRule?.reviewMark),
   };
 
@@ -621,29 +652,27 @@ export async function evaluateMedicaidExParteRenewal({
   };
 }
 
-export function buildMedicaidRenewalNoticeDraft(caseRow, exParte, decision) {
+export function buildMedicaidRenewalNoticeDraft(exParte, decision) {
   if (!exParte || !decision || decision.decision !== 'approve') return null;
-  const pathwayLabel = exParte.pathway === 'non_magi' ? 'Non-MAGI Medicaid' : 'MAGI Medicaid';
-  const basisLines = exParte.noticeBasis.verifiedFactsSummary.length
-    ? exParte.noticeBasis.verifiedFactsSummary.map((line) => `- ${line}`).join('\n')
-    : '- Verified case-scoped information reviewed by authorized agency staff.';
+  // Read from the saved review, so a review saved with the rule's own fact names still gives plain words.
+  const facts = verifiedFactLines(exParte.factProvenance);
+  const starts = longDate(exParte.effectiveOn);
   return {
     kind: 'approval',
-    title: `${pathwayLabel} renewal approved (effective ${exParte.effectiveOn})`,
+    title: `Your Medicaid is renewed starting ${starts}`,
     body: [
-      `Authorized agency staff reviewed your ${pathwayLabel} renewal for ${caseRow.program_code} (${caseRow.jurisdiction_code}) effective ${exParte.effectiveOn} and approved continued coverage.`,
+      `We reviewed your Medicaid renewal and approved it. Your coverage continues from ${starts}.`,
       '',
-      'Basis for this renewal decision:',
-      basisLines,
-      `Applicable federal renewal standard: ${exParte.noticeBasis.ruleCitation} (rule release ${exParte.noticeBasis.ruleReleaseRevision.slice(0, 12)}).`,
-      ...(exParte.noticeBasis.reviewMark ? [`Review status of the policy rule used: ${exParte.noticeBasis.reviewMark}.`] : []),
+      'Why we approved it:',
+      ...(facts.length ? facts.map((line) => `- ${line}`) : ['- Agency staff checked the information in your case.']),
+      `The rules we used: ${exParte.noticeBasis.ruleCitation}.`,
+      ...(exParte.noticeBasis.reviewMark ? [`Review status of the rule we used: ${exParte.noticeBasis.reviewMark}.`] : []),
       '',
-      'How to correct inaccurate information:',
+      'If something here is wrong:',
       exParte.noticeBasis.correctionInstructions,
       '',
-      'Account notice availability:',
+      'Where to find this notice:',
       exParte.noticeBasis.deliveryBoundary,
     ].join('\n'),
   };
 }
-

@@ -13,6 +13,7 @@ import { staffReviewReasons } from './staffReviewReasons.js';
 import { packageDateIssue } from '../rules/packagePeriod.js';
 import { informationOnFile, recordFactHistory } from './informationOnFile.js';
 import { taxCreditRefundNote } from './taxCreditRefundNote.js';
+import { legalStatusDays, ruleLegalStatuses } from './ruleLegalStatus.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -194,7 +195,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
       ...(interview ? { residentInterview: JSON.parse(interview.interview) } : {}),
       ...(intakePolicy ? { intakePolicy } : {}),
-      ...(applicant ? {} : staffReviewReasons(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application')),
+      ...(applicant ? {} : {
+        ...staffReviewReasons(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application', clock()),
+        legalStatuses: ruleLegalStatuses(catalog.get(row.package_id), legalStatusDays(row.policy_date, clock())),
+      }),
       ...(refundNote ? { staffNotes: [refundNote] } : {}),
       ...(applicant ? {} : { informationOnFile: onFile(row) }),
       ...programLifecycle(db, agencyId, row, applicant) };

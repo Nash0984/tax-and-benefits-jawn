@@ -976,7 +976,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   assert.equal(magiExParte.json.exParte.ruleCheck.sufficient, true);
   assert.equal(magiExParte.json.exParte.ruleCheck.humanDecision, null);
   assert.ok(magiExParte.json.exParte.ruleCheck.release.revision);
-  assert.ok(magiExParte.json.exParte.noticeBasis.correctionInstructions.includes('inaccurate'));
+  assert.ok(magiExParte.json.exParte.noticeBasis.correctionInstructions.includes('wrong or has changed'));
 
   // Confirm no automatic eligibility decision was created on the case
   const magiDetailBeforeDecision = await call(`/api/program-cases/${magiCase.id}`);
@@ -1025,8 +1025,12 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   );
   assert.equal(processedMagi.status, 200, JSON.stringify(processedMagi.json));
   assert.ok(processedMagi.json.noticeDraftSuggestion, 'Expected accessible notice draft suggestion after approval');
-  assert.match(processedMagi.json.noticeDraftSuggestion.body, /How to correct inaccurate information/);
-  assert.match(processedMagi.json.noticeDraftSuggestion.body, /in-app access only/i);
+  assert.equal(processedMagi.json.noticeDraftSuggestion.title, 'Your Medicaid is renewed starting December 8, 2026');
+  assert.match(processedMagi.json.noticeDraftSuggestion.body, /If something here is wrong:/);
+  assert.match(processedMagi.json.noticeDraftSuggestion.body, /online account only\. It is not sent by mail\./);
+  for (const { factName } of magiProvenance) {
+    assert.equal(processedMagi.json.noticeDraftSuggestion.body.includes(factName), false, `${factName} is a code name`);
+  }
 
   // Connect accessible resident-account notice flow with independent reviewer
   const draftNotice = await call(`/api/program-cases/${magiCase.id}/notices`, {
@@ -1200,7 +1204,9 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   assert.equal(conflictExParte.status, 201, JSON.stringify(conflictExParte.json));
   assert.equal(conflictExParte.json.exParte.reviewOutcome, 'staff_review_required');
   assert.equal(conflictExParte.json.exParte.routingReason, 'conflicting_facts');
-  assert.ok(conflictExParte.json.exParte.focusedRequestSuggestion.includes(conflictProvenance[0].factName));
+  assert.match(conflictExParte.json.exParte.focusedRequestSuggestion, /Our records do not match on:\n- [a-z]/);
+  assert.equal(conflictExParte.json.exParte.focusedRequestSuggestion.includes(conflictProvenance[0].factName), false,
+    'the resident reads plain words, not the rule’s name for the fact');
 
   // Verify queue surfaces routing reason and next responsible role
   const queue = await call('/api/program-cases/lifecycle-queue', { as: refreshedAdminCookie });

@@ -1,5 +1,6 @@
 import { AppError } from '../errors.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { residentFactName } from '../../public/residentFactWords.js';
 
 // What one program case already holds, so staff see it before they ask a household for papers.
 // Only this case is read. Using another program's records needs the agency's own authorization, so
@@ -156,7 +157,8 @@ export function requestedFacts(selected, onFile, responsibleParty) {
       throw new AppError(409, 'program_information_on_file',
         `${fact.label} is already on file and verified. To ask again, say whether it is incomplete, inaccurate, inconsistent or outdated.`);
     }
-    return { name: fact.name, reason, item: reason ? `${fact.label}. What we have on file is ${reason}.` : fact.label };
+    const label = responsibleParty === 'applicant' ? residentFactName(fact) : fact.label;
+    return { name: fact.name, reason, item: reason ? `${label}. What we have on file is ${reason}.` : label };
   });
 }
 

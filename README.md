@@ -216,7 +216,7 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 - **Audit log.** A refusal is written to the audit log, so 20 refusals a minute for one partner ID are logged one by one. After that the log gets a single `partner.rejections_suppressed` line for the minute, and a `partner.rate_limited` line when a partner first hits the cap.
 - **Public routes.** 300 POSTs a minute per sender address across partner records, consents and applicant uploads, and 30 sign-in attempts a minute. Staff invitations are limited to 5 an hour, and 3 an hour for one recipient.
 - **Where counts are kept.** The public route, sign-in and invitation counts are kept in PostgreSQL when the server uses it, so instances share them and a restart keeps them. Partner record counts and rule test counts live in each server's memory and reset on restart.
-- **Addresses and emails.** The database holds only an HMAC of each one, keyed with `RATE_LIMIT_SECRET` (at least 32 random characters). Without it the server still starts, logs a warning and uses a random key, so counts reset on restart and instances do not share them. Set it on every hosted copy. Expired rows are deleted at start and every five minutes.
+- **Addresses and emails.** The database holds only an HMAC of each one, keyed with `RATE_LIMIT_SECRET` (at least 32 random characters). Without it the server still starts, logs a warning and uses a random key, so counts reset on restart and instances do not share them. Set it on every hosted copy. Expired rows are deleted at start and once after each stretch of use, never on a repeating timer, so a database that sleeps when idle can sleep.
 - **Windows.** Counts use fixed one-minute windows (one hour for invitations), so a burst at a window edge can briefly pass double the limit. Set different numbers with the `partnerLimits` and `rateLimits` options of `createServer`.
 - **Behind a proxy.** With `TRUST_PROXY=true`, or on Cloud Run, the sender is the last address in `X-Forwarded-For`. Otherwise it is the connecting address. Check this against the hosting proxy before real use.
 
@@ -224,7 +224,7 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 
 A rule or program table answers if it has a legal source and is in date. When no record says who reviewed it and when, every result that uses it says **not yet reviewed**. Pages show the words, and API and tool answers carry `reviewMark: "not yet reviewed"`. The mark does not mean the value is wrong or right.
 
-On December 26, 2026 this covers 1 of the 6,340 current shared rules and all 50 built-in program tables. Another 5,997 record who checked them and when.
+On December 26, 2026 this covers 1 of the 6,348 current shared rules and all 50 built-in program tables. Another 6,005 record who checked them and when.
 
 The other 342 are settings an app chose, such as a risk weight or a sample result. No law sets them, so there is nothing to review them against. They say **app setting, no law sets it** instead, and API and tool answers carry `settingMark`.
 

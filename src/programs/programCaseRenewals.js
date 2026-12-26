@@ -62,12 +62,16 @@ function applicantExParte(exParte) {
   };
 }
 
-// A report keeps the case's earlier checks. The notes that staff saw with them stay out of what the applicant can read.
+// What staff were told to check or know with a result stays out of what the applicant can read.
+function applicantResult(result) {
+  if (!result) return result;
+  const { staffNotes, staffReviewReasons: reasons, ...visible } = result;
+  return visible;
+}
+
 function applicantPrior(prior) {
-  return !prior?.evaluations ? prior : { ...prior, evaluations: prior.evaluations.map((evaluation) => {
-    const { staffNotes, staffReviewReasons: reasons, ...result } = evaluation.result ?? {};
-    return { ...evaluation, result: evaluation.result ? result : evaluation.result };
-  }) };
+  return !prior?.evaluations ? prior : { ...prior,
+    evaluations: prior.evaluations.map((evaluation) => ({ ...evaluation, result: applicantResult(evaluation.result) })) };
 }
 
 function applicantSnapshot(snapshot) {
@@ -239,8 +243,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const caseRow = store.find(row.case_id);
     let packageCurrent = false;
     try { store.currentPackage(caseRow); packageCurrent = true; } catch { /* display the old proof, but never call it current */ }
+    const result = record.result_json ? JSON.parse(record.result_json) : null;
     return { id: record.id, status: record.status, inputHash: record.input_hash, ruleHash: record.rule_hash,
-      input: JSON.parse(record.input_json), result: record.result_json ? JSON.parse(record.result_json) : null,
+      input: JSON.parse(record.input_json), result: applicant ? applicantResult(result) : result,
       errorCode: record.error_code, createdAt: record.created_at, completedAt: record.completed_at,
       ...caseInputMarks(JSON.parse(record.input_json)),
       current: record.status === 'completed'
@@ -276,7 +281,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const caseRow = !applicant && snapshot.exParte ? store.find(row.case_id) : null;
     const currentDecision = caseRow?.decision_json ? JSON.parse(caseRow.decision_json) : null;
     const noticeDraftSuggestion = !applicant && snapshot.exParte
-      ? buildMedicaidRenewalNoticeDraft(caseRow, snapshot.exParte, currentDecision) : null;
+      ? buildMedicaidRenewalNoticeDraft(snapshot.exParte, currentDecision) : null;
     return { ...(applicant ? applicantSnapshot(snapshot) : snapshot),
       correctionRequest: returned?.snapshot.correctionRequest ?? null,
       dueDateChanges: dueDateChanges(db, agencyId, row.event_type, row.id),
@@ -510,7 +515,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
         completeEligibilityDetermination: false, staffDeterminationRequired: true,
-        ...staffReviewReasons(pkg, caseRow.jurisdiction_code, row.effective_on, row.event_type),
+        ...staffReviewReasons(pkg, caseRow.jurisdiction_code, row.effective_on, row.event_type, clock()),
         explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
       const current = findEvent(caseId, eventId);
       assertEventVersion(current, row.version);
