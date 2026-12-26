@@ -514,19 +514,21 @@ test('the business mileage rate follows the day the miles were driven, and has n
   assert.throws(() => release.resolve(id, on('2027-01-01')), { code: 'rule_expired' });
 });
 
-test('a rule keeps its legal status, which never changes the answer', () => {
+test('a legal status leaves the answer alone, until a court stops the rule', () => {
   const release = installedSharedRules();
   const id = 'snap.qc.obbb-abawd-misapplication-exclusion-end';
   const on = (day) => release.resolve(id, { program: 'snap', jurisdiction: 'US', on: day }).version;
-  assert.equal(on('2026-11-18').value, '2025-11-01');
-  assert.equal(on('2026-11-19').value, '2027-04-02');
-  assert.deepEqual(on('2026-11-18').legal_status.steps.map(({ state }) => state), ['final', 'challenged', 'stopped']);
+  assert.equal(on('2026-09-16').value, '2025-11-01', 'a challenge alone changes nothing');
+  assert.deepEqual(on('2026-09-16').legal_status.steps.map(({ state }) => state), ['final', 'challenged', 'stopped']);
+  for (const day of ['2026-09-17', '2026-11-18']) assert.throws(() => on(day), { code: 'rule_stopped_by_court' }, day);
+  assert.equal(on('2026-11-19').value, '2027-04-02', 'the reissued date answers again');
+  const step = (state, date) => ({ state, on: date, citation: 'Fictional notice', url: 'https://www.federalregister.gov/fictional' });
   const rule = (extra) => {
     const plain = record('limit', { op: 'add', args: [100, 50] }, 'count', 'none');
     Object.assign(plain.versions[0], extra);
     return compileSharedRules({ release: fixtureRelease([plain]), scope, targets: ['limit'], facts: {} }).smtlib;
   };
-  assert.equal(rule({ legal_status: { checked_on: '2026-12-26', steps: [{ state: 'stopped', on: '2026-12-11', covers: 'everyone' }] } }), rule({}));
+  assert.equal(rule({ legal_status: { checked_on: '2026-10-20', steps: [step('final', '2026-10-01'), step('challenged', '2026-10-15')] } }), rule({}));
 });
 
 test('Nevada’s Medicaid pregnancy limit follows CMS’s approvals, before the 5 point disregard', () => {

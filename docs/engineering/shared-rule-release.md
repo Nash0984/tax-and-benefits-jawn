@@ -72,10 +72,6 @@ new release corrects the figure, as the sign to remove the hold. A hold can also
 name one `place` that a wider rule answers wrongly for, such as Texas under a
 national rule. That rule still answers for every other jurisdiction.
 
-A version can carry `legal_status`: the day it was checked, and dated steps such as
-`proposed`, `final`, `challenged` or `stopped`. It describes the rule and never
-changes an answer.
-
 The program packages in `rules/portfolio/` are older copies of some of the same
 checks. When every version of the matching shared rule is retired,
 `portfolioCatalog.js` stops running the package's copy and lists it for staff
