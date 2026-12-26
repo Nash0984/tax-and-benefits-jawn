@@ -301,6 +301,9 @@ function reportCard(view, report, applicant, context) {
       h('p', { class: 'pc-muted' }, 'This check is not a benefits decision. Authorized staff make that decision separately.'),
       reviewMarkNote(report.evaluation),
       report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`)),
+      !applicant && report.evaluation.result?.staffReviewReasons?.length ? h('div', { class: 'message message-warning' },
+        h('strong', {}, 'Staff must check this before finishing the renewal'),
+        report.evaluation.result.staffReviewReasons.map((reason) => h('p', {}, `${reason.criterion} ${reason.detail}`))) : null,
       h('details', {}, h('summary', {}, 'How this rule check was recorded'), portfolioProofHelp(report.evaluation.result?.solver)),
       report.evaluation.errorCode ? h('p', { class: 'message message-warning' }, `Last check could not finish (${report.evaluation.errorCode}).`) : null) : null);
   if (applicant && ['draft', 'needs_information'].includes(report.status)) card.append(applicantForm(view, report, context));

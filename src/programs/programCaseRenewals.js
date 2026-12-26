@@ -14,6 +14,7 @@ import { exactProgramInput } from './programCaseStore.js';
 import {
   assertMedicaidExParteCase,
   buildMedicaidRenewalNoticeDraft,
+  communityEngagementGap,
   evaluateMedicaidExParteRenewal,
   listMedicaidNonMagiRenewalGroups,
   validateExParteReviewInput,
@@ -492,10 +493,13 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         || !pkg.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');
       }
+      const engagementGap = row.event_type === 'renewal'
+        ? communityEngagementGap(pkg, caseRow.jurisdiction_code, row.effective_on) : null;
       const result = { compilerVersion: 'portfolio-smtlib-v1', solver: solved,
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
         completeEligibilityDetermination: false, staffDeterminationRequired: true,
+        ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}),
         explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
       const current = findEvent(caseId, eventId);
       assertEventVersion(current, row.version);

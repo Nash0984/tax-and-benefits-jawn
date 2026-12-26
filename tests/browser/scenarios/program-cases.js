@@ -136,6 +136,28 @@ try {
       `the ${policyDate} case ${shown ? 'says' : 'does not say'} it uses carried figures`);
   }
   await responsive('Case on figures carried into 2027');
+
+  // Staff see that a 2027 adult Medicaid renewal still needs the community engagement check, though its income passes.
+  const post = async (path, body, options = {}) => {
+    const response = await app.call(path, { method: 'POST', body, ...options });
+    assert.ok([200, 201].includes(response.status), response.text);
+    return response.json;
+  };
+  const access = await post(`/api/program-cases/${view.id}/access-code`, {});
+  const resident = { as: (await app.personSignIn(access.personId, access.code)).cookie };
+  const residentReports = `/api/person/program-cases/${view.id}/lifecycle-events`;
+  const draft = await post(residentReports, { eventType: 'renewal' }, resident);
+  const saved = await app.call(`${residentReports}/${draft.id}`, { method: 'PUT', ...resident,
+    body: { version: draft.version, effectiveOn: '2027-01-01', summary: 'Income is the same.', facts: { magiIncome: 50000 } } });
+  assert.equal(saved.status, 200, saved.text);
+  const sent = await post(`${residentReports}/${draft.id}/submit`, { version: saved.json.version }, resident);
+  await post(`/api/program-cases/${view.id}/lifecycle-events/${draft.id}/evaluate`, { version: sent.version });
+  await setStaffCookie();
+  await navigate(`${app.baseUrl}/program-cases.html?case=${view.id}`);
+  await wait("!!document.querySelector('.pc-renewal-evaluation .message-warning')");
+  assert.match(await evaluate("document.querySelector('.pc-renewal-evaluation .message-warning').textContent"),
+    /Staff must check this before finishing the renewal.*community engagement requirement has not been checked for this NM renewal.*435\.557\(c\)/s);
+  await responsive('Renewal that needs the community engagement check');
   assert.deepEqual(browser.exceptions, []);
   console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {

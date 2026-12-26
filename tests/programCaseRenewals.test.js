@@ -473,3 +473,36 @@ test('staff renewal queue filters by status and keeps captured due dates and exa
   assert.equal(betaQueue.status, 200, betaQueue.text);
   assert.deepEqual(betaQueue.json.events, [], 'queue results are isolated to the agency selected for this request');
 });
+
+test('a 2027 adult Medicaid renewal tells staff that community engagement has not been checked', async (t) => {
+  const app = await startTestServer(); t.after(() => app.close());
+  const view = await createCase(app);
+  const person = await personFor(app, view);
+  const own = `/api/person/program-cases/${view.id}/lifecycle-events`;
+  const check = async (eventType, effectiveOn) => {
+    let event = (await post(app, own, { eventType }, { as: person.cookie })).json;
+    const saved = await app.call(`${own}/${event.id}`, { method: 'PUT', as: person.cookie, body: {
+      version: event.version, effectiveOn, summary: 'Income is the same as last year.', facts: { magiIncome: 50000 },
+      ...(eventType === 'change_report' ? { changeCategory: 'income' } : {}) } });
+    assert.equal(saved.status, 200, saved.text);
+    const submitted = await post(app, `${own}/${event.id}/submit`, { version: saved.json.version }, { as: person.cookie });
+    assert.equal(submitted.status, 200, submitted.text);
+    event = submitted.json;
+    const checked = await post(app, `/api/program-cases/${view.id}/lifecycle-events/${event.id}/evaluate`, { version: event.version });
+    assert.equal(checked.status, 200, checked.text);
+    const { result } = checked.json.evaluation;
+    assert.equal(result.ruleChecks.every(({ met }) => met), true, 'the income check itself is still met');
+    const closed = await post(app, `/api/program-cases/${view.id}/lifecycle-events/${event.id}/status`,
+      { version: checked.json.version, status: 'closed', note: 'Closed so that the next report can start.' });
+    assert.equal(closed.status, 200, closed.text);
+    return result.staffReviewReasons;
+  };
+  assert.equal(await check('renewal', '2026-12-31'), undefined);
+  assert.equal(await check('change_report', '2027-01-01'), undefined);
+  for (const effectiveOn of ['2027-01-01', null]) {
+    const [reason, ...others] = await check('renewal', effectiveOn);
+    assert.deepEqual(others, []);
+    assert.equal(reason.criterion, 'The community engagement requirement has not been checked for this NM renewal.');
+    assert.match(reason.detail, /42 CFR § 435\.557\(c\)/);
+  }
+});
