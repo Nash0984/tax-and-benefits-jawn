@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.or",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Oregon",
+  "statement": "The programs in Oregon that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Oregon Health Plan pregnancy coverage (unborn option), delivered through Healthier Oregon. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "OR",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Oregon Health Plan pregnancy coverage (unborn option), delivered through Healthier Oregon",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 185,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 190,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "No rule against other insurance is printed for pregnant people; the 2026 income guide bars it only for children.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "ONE.Oregon.gov",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Oregon CHIP State Plan Amendment OR-23-0136, effective July 1, 2023",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-23-0136.pdf",
+          "quote": "There are approximately 25,200 individuals enrolled in Oregon’s Unborn Option with income from 0 up 185 percent of the FPL served annually.",
+          "quote_sha256": "517c5b3c23b62829bccf323200081651fee56ff275f504ed0cebe610b0a028e5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon CHIP State Plan Amendment OR-23-0136, effective July 1, 2023; same amendment, section 2.2",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/OR-23-0136.pdf",
+          "quote": "Effective July 1, 2023, the state will use up to 10 percent of federal CHIP administrative funds under the Health Services Initiatives for extending postpartum coverage to 12 months from the end of the pregnancy through the end of the month in which the 12th month falls, for the individuals covered under the conception to end of pregnancy option",
+          "quote_sha256": "c8dbc8b2ac979df9b623f8e71df24772864bae4fbb64e816013d20d942cd672e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon, 2026 Income Guide for MAGI Oregon Health Plan Programs (LE 9954d)",
+          "role": "explains",
+          "url": "https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/le9954d.pdf",
+          "quote": "Healthier Oregon provides OHP Plus-level coverage for individuals who meet income and other criteria, regardless of immigration status.",
+          "quote_sha256": "0e16e07555e49e034551291ee2672eecce7eaaf81ce02eb8a5a4c1b0abbaa60d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oregon Health Authority, Apply for the Oregon Health Plan",
+          "role": "explains",
+          "url": "https://oregon.gov/oha/HSD/OHP/Pages/Apply.aspx",
+          "quote": "It covers medical, dental, prescription and behavioral health care at no cost to members.",
+          "quote_sha256": "889fc4f61c5c6e449fa4ba550218f791ee4b16fd675db0fe7cb11961a401f063",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Oregon Health Plan pregnancy coverage (unborn option), delivered through Healthier Oregon: Whatever the immigration status. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Oregon"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oregon on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Oregon Health Plan pregnancy coverage (unborn option), delivered through Healthier Oregon",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 185,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 190,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "No rule against other insurance is printed for pregnant people; the 2026 income guide bars it only for children.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "ONE.Oregon.gov",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OR/chip/pregnancy-coverage-beyond-medicaid-or.json"
+    }
+  ]
+}

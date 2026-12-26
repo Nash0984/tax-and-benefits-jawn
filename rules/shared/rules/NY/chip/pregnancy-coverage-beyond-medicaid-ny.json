@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ny",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, New York",
+  "statement": "The programs in New York that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Medicaid for pregnant people, CHIP conception group. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Medicaid for pregnant people, CHIP conception group",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 218,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 223,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "This CHIP group is for people with no insurance; New York says people with other insurance may still get Medicaid.",
+            "cost": "No cost.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "NY State of Health",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "New York CHIP State Plan Amendments NY-23-0034-CHIP and NY-23-0034A-CHIP, effective April 1, 2022",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/sites/default/files/2024-01/NY-23-0034-CHIP%20and%20NY-23-0034A-CHIP.pdf",
+          "quote": "Effective April 1, 2022, New York added prenatal coverage from conception to the end of pregnancy (FCEP) for uninsured pregnant consumers with income from 0 to 218% FPL, plus 5% deduction, who are not otherwise eligible for Medicaid or CHIP.",
+          "quote_sha256": "20ad585ae829a142d1cca179d9063c7e438b03fd7ac8edb3e747a589df6c4940",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York CHIP State Plan Amendments NY-23-0034-CHIP and NY-23-0034A-CHIP, effective April 1, 2022; same amendment, section 8.2.1",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/sites/default/files/2024-01/NY-23-0034-CHIP%20and%20NY-23-0034A-CHIP.pdf",
+          "quote": "No cost-sharing imposed on the FCEP population.",
+          "quote_sha256": "bb4a27175800d57ed9bf6886d263f8c183fb8fd617a134c5f7eb602276852b60",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York GIS 23 MA/07, effective March 1, 2023",
+          "role": "explains",
+          "url": "https://health.ny.gov/health_care/medicaid/publications/docs/gis/23ma07.pdf",
+          "quote": "Pregnant individuals who apply for ongoing coverage will continue to be entitled to full Medicaid coverage, regardless of their citizenship or immigration status, if otherwise eligible.",
+          "quote_sha256": "078ff8765bf2479a7b6848f97f8852930b35f2febe6e655f7ff1cced32544d76",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York CHIP State Plan Amendment NY-25-0041-CHIP, approved May 12, 2026, effective April 1, 2024",
+          "role": "explains",
+          "url": "https://health.ny.gov/regulations/state_plans/chp/amendments/docs/approval/2026-05-12_spa_25-41.pdf",
+          "quote": "New York creates a new Health Services Initiative (HSI) to provide comprehensive coverage during the 12-month postpartum period for mothers whose newborns had been eligible as targeted low-income children under the from-conception-to-end-of- pregnancy (FCEP) option.",
+          "quote_sha256": "35d490cace1eb3337017aef824a303804c13ba1c2510395da53cc2baf1d071c0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York 23 OHIP/ADM-02 (March 7, 2023)",
+          "role": "explains",
+          "url": "https://health.ny.gov/health_care/medicaid/publications/docs/adm/23adm02.pdf",
+          "quote": "The change in length of the postpartum period in state statute ensures all pregnant consumers, who are state residents, will receive the same length of coverage at the conclusion of a pregnancy, regardless of their immigration status.",
+          "quote_sha256": "0a7cf4b8ef5f39f4b0d56ed265d22da6037dcdc75c18cc47ae6c5815fb66cac8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York GIS 26 MA/14, Attachment I (October 2026)",
+          "role": "explains",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+          "quote": "≤ 223% FPL Pregnant (Full coverage)",
+          "quote_sha256": "b899e2a1577e919f537b8227c3548df3146342bc48b4e04998bc6e2c8f27815d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York 23 OHIP/ADM-02",
+          "role": "explains",
+          "url": "https://health.ny.gov/health_care/medicaid/publications/docs/adm/23adm02.pdf",
+          "quote": "in all instances where a consumer was eligible and enrolled in Medicaid prior to the end of their pregnancy, including any retroactive period",
+          "quote_sha256": "2fbe7d05daf5f7e7114487be37822972ff381c54462d61531f4b3f4280ceb52f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Medicaid for pregnant people, CHIP conception group: Whatever the citizenship or immigration status; since March 1, 2023 applicants must state their status and give a Social Security number or an attestation. The program began 2022-04-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, New York"
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Medicaid for pregnant people, CHIP conception group",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 218,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 223,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "This CHIP group is for people with no insurance; New York says people with other insurance may still get Medicaid.",
+            "cost": "No cost.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "NY State of Health",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/chip/pregnancy-coverage-beyond-medicaid-ny.json"
+    }
+  ]
+}

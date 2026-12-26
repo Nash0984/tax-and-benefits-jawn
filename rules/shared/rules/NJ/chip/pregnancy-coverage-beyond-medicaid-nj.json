@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.nj",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, New Jersey",
+  "statement": "The programs in New Jersey that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: NJ FamilyCare for pregnant people (CHIP) and New Jersey Supplemental Prenatal and Contraceptive Program (NJSPCP). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "NJ FamilyCare for pregnant people (CHIP)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 194,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Not covered if the person already has a group health plan or Medicare.",
+            "cost": "No premiums or copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "NJ FamilyCare, njfamilycare.org",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "New Jersey Supplemental Prenatal and Contraceptive Program (NJSPCP)",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "No separate insurance rule is printed; the person must meet every NJ FamilyCare rule except immigration status.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "A hospital, clinic or health center that takes part in the program",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "New Jersey DMAHS, Pregnant Women",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/pregnant-women",
+          "quote": "To qualify for NJ FamilyCare, the total family income must be at or below 205% of the Federal Poverty Level.",
+          "quote_sha256": "97181009ded94623f6e0a53bc3039e3477451d56bf5fc40f93f5a29680ba82ba",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey Department of Health, Reproductive Health Care Coverage Options",
+          "role": "explains",
+          "url": "https://www.nj.gov/health/reproductivehealth/coverage-options",
+          "quote": "Pregnant NJ FamilyCare members are guaranteed coverage throughout the pregnancy and for 12 months postpartum",
+          "quote_sha256": "d7768e892c7d1faa595ef37651b759af275a6510dcb266dc18bda74a7cf55e71",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey DMAHS Medicaid Communication 26-03, Income Standards Effective January 1, 2026",
+          "role": "explains",
+          "url": "https://www.nj.gov/humanservices/dmahs/documents/providers-stakeholders/resources/medicaid/2026/26-03_Income_Eligibility_Standards_Effective_January-1-2026.pdf",
+          "quote": "CHIP Pregnant Women - A Plan First - Family Planning 205% FPL*",
+          "quote_sha256": "d8eb4de2cecd70cb000d58bf2b201256551e3dcae923aaf4bfad1eaa3e1718da",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey CHIP State Plan Amendment NJ-22-0031, section 8",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/NJ-22-0031.pdf",
+          "quote": "are no premiums, co-payments, or any cost sharing for pregnant women eligible",
+          "quote_sha256": "fbc02cf2482263ef91384330d55acb2b75ee8874742469de515737513ff6c7f9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey DMAHS Medicaid Communication 22-03",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/dmahs/documents/providers-stakeholders/resources/medicaid/2022/22-03_New_Jersey_Supplemental_Prenatal_and_Contraceptive_Program.pdf",
+          "quote": "• Individuals who can become pregnant with household income up to 205% FPL. • Meets all other qualifications for NJ FamilyCare, except for immigration status.",
+          "quote_sha256": "3df91bfe853dee4da3f371ede1569a1d8b5cc7f5bdd68609d50a00b30c816d20",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "NJSPCP Frequently Asked Questions, revised January 26, 2026",
+          "role": "explains",
+          "url": "https://njfamilycare.dhs.state.nj.us/docs/NJSPCP_FAQs.pdf",
+          "quote": "Income up to $2,727 monthly for a household of 1; $3,697 for a household of 2; and so on (2026)",
+          "quote_sha256": "dc873578d05d4cac5015673bbdfae61d178a871cb1251bc3d3a2298e170e703b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey DHS, Non-citizen FAQs (November 2, 2026)",
+          "role": "explains",
+          "url": "https://www.nj.gov/humanservices/dmahs/documents/providers-stakeholders/obbba/Non-citizen%20Frequently%20Asked%20Questions%20(FAQs).pdf",
+          "quote": "The NJ Supplemental Prenatal and Contraceptive Program (NJSPCP) provides prenatal and family planning services to women who do not qualify for NJ FamilyCare because of their immigration status.",
+          "quote_sha256": "00a8e33905da2bea6ca32010478cf6070ddcbedc4abbc190ad66b664c6348dd2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Jersey DMAHS Medicaid Communication 22-03",
+          "role": "explains",
+          "url": "https://www.nj.gov/humanservices/dmahs/documents/providers-stakeholders/resources/medicaid/2022/22-03_New_Jersey_Supplemental_Prenatal_and_Contraceptive_Program.pdf",
+          "quote": "Coverage for this program will terminate each year on June 30, the end of the NJ Fiscal Year, because the funding must be renewed annually in the NJ state budget.",
+          "quote_sha256": "226060cef62c29f0212cd28b898938ba62cfd5fcc93dac62b1cb213647c45b9a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "| New Jersey | 194% | 142% | 142% | 350% | 194% | 200% | 26%($) | 133% |",
+          "quote_sha256": "98dc7686db274924e3623cb08d714a2d62f260429a52d4c634be82dd12482ae4",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "NJ FamilyCare for pregnant people (CHIP): Citizens and lawfully present immigrants, with no five year wait. No page read gives its first day. New Jersey Supplemental Prenatal and Contraceptive Program (NJSPCP): Ineligible for NJ FamilyCare because of immigration status. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, New Jersey"
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Jersey on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "NJ FamilyCare for pregnant people (CHIP)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 194,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Not covered if the person already has a group health plan or Medicare.",
+            "cost": "No premiums or copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "NJ FamilyCare, njfamilycare.org",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "New Jersey Supplemental Prenatal and Contraceptive Program (NJSPCP)",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "No separate insurance rule is printed; the person must meet every NJ FamilyCare rule except immigration status.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "A hospital, clinic or health center that takes part in the program",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NJ/chip/pregnancy-coverage-beyond-medicaid-nj.json"
+    }
+  ]
+}

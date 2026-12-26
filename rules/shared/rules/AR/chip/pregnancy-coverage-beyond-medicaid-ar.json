@@ -1,0 +1,122 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ar",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Arkansas",
+  "statement": "The programs in Arkansas that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Unborn Child (Pregnant Woman). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Unborn Child (Pregnant Woman)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 209,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 214,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Cannot have other insurance that covers pregnancy services.",
+            "cost": "No premiums or copays.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "Access Arkansas, or a county office of the Department of Human Services",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Arkansas Medical Services Policy Manual, MS B-250 (January 1, 2022)",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/MS-Policy-9.26-New.pdf",
+          "quote": "This group consists of non-citizen pregnant women who do not meet the alienage requirements for Health Care and whose household income is at or below two hundred and nine percent (209%) of the federal poverty level for the appropriate household size.",
+          "quote_sha256": "c45371e32ac5f313ffd878360513942a6ed8aa7a12f7f444cd42e217a523d552",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas Medical Services Policy Manual, MS B-250",
+          "role": "explains",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/MS-Policy-9.26-New.pdf",
+          "quote": "The CHIP enhanced funding coverage is available only to pregnant women who have no other insurance that covers pregnancy related services. The non-citizen pregnant woman will receive postpartum coverage. Postpartum coverage is through the end of the month in which the sixtieth day from the date of delivery falls.",
+          "quote_sha256": "92aa5608f126b634d103efa20f0035fad114ab76229725e4f74b0a3cbdfbee5c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas DHS, Medicaid Quick Reference Chart",
+          "role": "explains",
+          "url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/medicaid-quick-reference-chart",
+          "quote": "214% of FPL Additional 5% Income Disregard if needed",
+          "quote_sha256": "1709cb2e069dcd1a926a6dc9618b848fc9a35820a8023580bf8a539326128a02",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas Medical Services Policy Manual, MS C-205",
+          "role": "explains",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/MS-Policy-9.26-New.pdf",
+          "quote": "A pregnant woman who applies after the birth of the child and is found eligible in the birth month for Unborn Child will be given full postpartum coverage.",
+          "quote_sha256": "622c3f75d52348a3042874668d1317030c0836a1b7181e04558880278d43b0eb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Arkansas CHIP State Plan Amendment AR-23-0006, section 8.1.1",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AR-23-0006.pdf",
+          "quote": "NOTE: There is no cost-sharing imposed on beneficiaries of the Title XXI CHIP Unborn Child separate child health program",
+          "quote_sha256": "22ce2dc4633ef9de4c30f4653f63dc91597cdab238ff5077a7c55764aa334bc0",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Unborn Child (Pregnant Woman): Lawfully admitted people still inside the five year wait, or undocumented people. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Arkansas"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arkansas on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Unborn Child (Pregnant Woman)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 209,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 214,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Cannot have other insurance that covers pregnancy services.",
+            "cost": "No premiums or copays.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "Access Arkansas, or a county office of the Department of Human Services",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/chip/pregnancy-coverage-beyond-medicaid-ar.json"
+    }
+  ]
+}

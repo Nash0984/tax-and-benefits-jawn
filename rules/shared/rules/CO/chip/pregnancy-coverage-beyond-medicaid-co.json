@@ -1,0 +1,198 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.co",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Colorado",
+  "statement": "The programs in Colorado that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Child Health Plan Plus (CHP+) Prenatal Care Program and Cover All Coloradans, pregnant people. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Child Health Plan Plus (CHP+) Prenatal Care Program",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 195,
+            "income_up_to_percent_of_poverty": 260,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 265,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Cannot have other health insurance.",
+            "cost": "Free to join, with no copays for people in the pregnancy program.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Colorado PEAK",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "Cover All Coloradans, pregnant people",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 260,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 265,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "At CHP+ income levels (above 195 percent) the person cannot have other health insurance; the pages read state no such test at Health First Colorado income levels.",
+            "cost": "Free: same as Health First Colorado and CHP+ pregnancy care.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Colorado PEAK",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "10 CCR 2505-3, section 110.1",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/10%20CCR%202505-3.pdf?fileName=10%20CCR%202505-3&ruleVersionId=12687",
+          "quote": "Have a household income greater than 195% but not exceeding 260% of the Federal Poverty Level, adjusted for household size for pregnant women.",
+          "quote_sha256": "80197afb80263d85d3cf0a3a573b48d2d8806a354e28cdf0a9a2055a03a120a0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Child Health Plan Plus",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/chp",
+          "quote": "It is free to enroll in CHP+ and you do not have co-pays. All pregnancy care is free, including prenatal care, labor and delivery, and visits after you deliver.",
+          "quote_sha256": "932fcf331c1e7e057d0268959623d87e5ec00a05ce6ae34a185c6ac651eab3b0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "10 CCR 2505-3, section 330.4",
+          "role": "explains",
+          "url": "https://www.sos.state.co.us/CCR/10%20CCR%202505-3.pdf?fileName=10%20CCR%202505-3&ruleVersionId=12687",
+          "quote": "Prenatal Care Program clients shall be exempt from cost sharing requirements.",
+          "quote_sha256": "790efc278c22ffcf806867bba0b34ce276f614ed7c977b791a95a46b8f63c900",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "10 CCR 2505-10, section 8.100.4.D (July 2026)",
+          "role": "explains",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?ruleVersionId=12573",
+          "quote": "If an individual’s MAGI-based countable income is above the income threshold for the applicable MAGI program under title XIX (Medicaid) or title XXI (CHP+) of the Social Security Act, the five percent (5%) disregard will be applied for each qualifying MAGI program as the last step to determine eligibility.",
+          "quote_sha256": "799716996c4be5737c7882c29a76511fab37675ed3b89445f45153cddb96fde2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Child Health Plan Plus",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/chp",
+          "quote": "Applicants who do not have other health insurance",
+          "quote_sha256": "17359040de6087f35e09d1fd6a228d9dcc0d7e51e49fd6d03d34d55009e52c52",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado CHIP State Plan Amendment CO-26-0045, effective January 1, 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CO-26-0045-CHIP.pdf",
+          "quote": "from-conception-to-end-of-pregnancy children of families with a household income up to 260% FPL who are not otherwise eligible for Health First Colorado or CHP+.",
+          "quote_sha256": "139d0be58bb3ceabb202a0af3a8efb4b5625e22075abb0ad1d71d861cf6b4bc6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Cover All Coloradans",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/coverallcoloradans",
+          "quote": "expand health coverage to children and pregnant people, no matter what their immigration status is.",
+          "quote_sha256": "f8c536656880811b891804708b425592858d8f92719d70dc6eefa0fac4fa8315",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Cover All Coloradans FAQ",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/cac-frequently-asked-questions",
+          "quote": "Prenatal care, labor and delivery will be jointly funded with state and federal dollars under federal CHIP authority. The 12-month postpartum period will be covered by the CHIP Health Services Initiative (CHIP HSI).",
+          "quote_sha256": "516b294ed9b1bd335a78a1d662c9f6ae853d8a9fcdb3007419da545357ee8bb8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Key Messages: Changes to Cover All Coloradans (July 2026)",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/sites/hcpf/files/FINAL_HB1411%20English%20Key%20Messages_Updated%20July%202026%20%281%29.pdf",
+          "quote": "If you or a family member is not already enrolled, you can still apply. These groups should continue to apply, no matter their immigration status: Pregnant people People whose pregnancy recently ended Any child 18 or younger",
+          "quote_sha256": "4614ce4dae71034f0edec975c5f4e5edd4a133b2fc22013becc3e1c7221e9b45",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Cover All Coloradans FAQ",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/cac-frequently-asked-questions",
+          "quote": "Yes, if someone is within their 12 month postpartum period when they apply for Cover All Coloradans, and they qualify, they may get benefits until the end of their 12th month.",
+          "quote_sha256": "d2c30a0bcd2336cd96e57e839f083c5f8c7acc2ad68d96cc4429b1a67747c0d7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Colorado HCPF, Cover All Coloradans FAQ",
+          "role": "explains",
+          "url": "https://hcpf.colorado.gov/cac-frequently-asked-questions",
+          "quote": "Members of CHP+ cannot have other health insurance.",
+          "quote_sha256": "076bfb3719705db80bbc0310b77e613d2d259e1beeadf3e92fc15c5eee4531a6",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Child Health Plan Plus (CHP+) Prenatal Care Program: United States citizen or lawfully residing immigrant. Others go to Cover All Coloradans. No page read gives its first day. Cover All Coloradans, pregnant people: Whatever the immigration status. The program began 2025-01-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Colorado"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Child Health Plan Plus (CHP+) Prenatal Care Program",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 195,
+            "income_up_to_percent_of_poverty": 260,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 265,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Cannot have other health insurance.",
+            "cost": "Free to join, with no copays for people in the pregnancy program.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Colorado PEAK",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "Cover All Coloradans, pregnant people",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 260,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 265,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "At CHP+ income levels (above 195 percent) the person cannot have other health insurance; the pages read state no such test at Health First Colorado income levels.",
+            "cost": "Free: same as Health First Colorado and CHP+ pregnancy care.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Colorado PEAK",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/chip/pregnancy-coverage-beyond-medicaid-co.json"
+    }
+  ]
+}

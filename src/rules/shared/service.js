@@ -5,6 +5,7 @@ import { createRateLimiter } from '../../server/rateLimiter.js';
 import { installedSharedRules, SharedRuleError, sharedRuleHash, validRuleDate } from './release.js';
 import { evaluateSharedRules } from './evaluator.js';
 import { requiredFacts } from './requiredFacts.js';
+import { unsettledFields } from './unsettledFields.js';
 
 export const SHARED_POLICY_TEST_SCHEMA = `
 CREATE TABLE IF NOT EXISTS shared_policy_test_runs (
@@ -65,7 +66,10 @@ export function createSharedPolicyService({
     try {
       const selected = installed.resolve(body.ruleId, body.scope);
       const facts = requiredFacts(installed, body.ruleId, body.scope);
+      const unsettled = unsettledFields(selected.record, selected.version);
       return { release: installed.identity, ...selected, legalCoverageVerified: false,
+        ...(unsettled.length ? { unsettled: { staffReviewRequired: true, fields: unsettled,
+          message: 'The sources leave these parts open. Treat them as unknown and ask the program. They do not mean none or no.' } } : {}),
         // A rule that depends on facts has no one figure to look up. Say what to collect, so nobody uses a guess.
         ...(facts.length ? { needsFacts: { code: 'facts_required', staffReviewRequired: true, facts,
           message: 'This rule has no single answer. It depends on the facts listed here. Run it with those facts, or send the case to staff.' } } : {}) };

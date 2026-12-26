@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.md",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Maryland",
+  "statement": "The programs in Maryland that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Healthy Babies (separate CHIP, coverage group X11, then X12 after birth). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Healthy Babies (separate CHIP, coverage group X11, then X12 after birth)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 259,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 264,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "A person with income from 133 percent of poverty up to the limit cannot be covered by an employer health plan; no test is printed below 133 percent.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 4,
+            "apply_at": "Maryland Health Connection, or a local health or social services department",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland CHIP State Plan Amendment MD-24-0005-CHIP, effective July 1, 2024",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MD-24-0005-CHIP.pdf",
+          "quote": "For the unborn child option, individuals will be covered up to 259% FPL.",
+          "quote_sha256": "07e034d58ca2e5da8e605936e78708b74f06fcb5903d399c742da1516efd942a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland Coverage Group Guide, March 2025",
+          "role": "explains",
+          "url": "https://health.maryland.gov/mmcp/Coverage%20Groups/coverage-group-guide.pdf",
+          "quote": "Provides 4 months of postpartum coverage for mothers with income up to 264% FPL.",
+          "quote_sha256": "94fa644719b2d6d5b4941ed52ab2b510f5ce6dc60eacc900002ccbc4e48d9194",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "COMAR 10.09.62.08",
+          "role": "explains",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/10.09.62/index.full.html",
+          "quote": "does not exceed 250 percent of the federal poverty level for a family size equal to the size of the family of the applicant.",
+          "quote_sha256": "4196359304059294d72b425c0a246846ac092987eb4229e52ef6d389dbb14315",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland Department of Health, Medicaid Changes for Noncitizens (October 9, 2026)",
+          "role": "explains",
+          "url": "https://health.maryland.gov/mmcp/eligibility/Documents/Provider_CBO-Audience-FAQ-Immigrant-Status-Changes-English.pdf",
+          "quote": "This covers care during pregnancy and for up to four months following the birth of a baby.",
+          "quote_sha256": "3f81ecc6f973429c244a2341b08d5b567cfe6045eca2ed9dcf930afc1d841029",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "COMAR 10.09.62.06F",
+          "role": "explains",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/10.09.62/index.full.html",
+          "quote": "a targeted low-income child or birthing parent whose income is equal to 133 percent but less than 250 percent of the Federal Poverty Level may not be covered by an employer-sponsored health benefit plan.",
+          "quote_sha256": "0ba9cbc73efecc76a51cee32a6fb5eea5d4e1550e27d4a82aaeb726bffaffd6f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland Medicaid transmittal PT 62-23 (June 2023)",
+          "role": "explains",
+          "url": "https://health.maryland.gov/mmcp/provider/Documents/Transmittals_FY2023/PT%2062-23%20Update%20to%20PT%2055-23%20Healthy%20Babies%20Equity%20Act.pdf",
+          "quote": "Effective July 1, 2023, non-citizen, pregnant individuals no longer need to apply before their pregnancy end date in order to receive benefits.",
+          "quote_sha256": "784d36bb4ac836b7e1623ad3b8abd1097ad1294765b7a8635ed31c58ea3814b7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Maryland Department of Health, Healthy Babies",
+          "role": "explains",
+          "url": "https://health.maryland.gov/mmcp/medicaid-mch-initiatives/Pages/healthybabies.aspx",
+          "quote": "You may get free health care if you are not a U.S. citizen.",
+          "quote_sha256": "11c6e2807f30305013c1e7f207d20efa923421586b2fa113365fedef109f9bcf",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Healthy Babies (separate CHIP, coverage group X11, then X12 after birth): Noncitizens of any status; no Social Security number or satisfactory status is asked for. The program began 2023-07-01. The regulation still prints 250 percent; the approved plan and the agency's 2026 dollar table give 259. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Maryland"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Healthy Babies (separate CHIP, coverage group X11, then X12 after birth)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 259,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 264,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "A person with income from 133 percent of poverty up to the limit cannot be covered by an employer health plan; no test is printed below 133 percent.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 4,
+            "apply_at": "Maryland Health Connection, or a local health or social services department",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/chip/pregnancy-coverage-beyond-medicaid-md.json"
+    }
+  ]
+}

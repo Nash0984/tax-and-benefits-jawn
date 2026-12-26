@@ -10,6 +10,7 @@ import {
 } from './currentness.js';
 import { validRuleDate } from './dates.js';
 import { ruleHold } from './holds.js';
+import { unsettledFields } from './unsettledFields.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -452,6 +453,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           effective: structuredClone(version.effective ?? null),
           value: structuredClone(version.value ?? null),
           logic: structuredClone(version.logic ?? null),
+          unsettled: unsettledFields(record, version),
           evidence: {
             tier: version.evidence?.tier ?? null,
             verifiedAt: currentness.verifiedAt,

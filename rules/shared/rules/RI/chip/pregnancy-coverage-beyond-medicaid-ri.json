@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ri",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Rhode Island",
+  "statement": "The programs in Rhode Island that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: RIte Care for pregnant people (CHIP) and RIte Care for pregnant people (unborn child basis). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "RIte Care for pregnant people (CHIP)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 190,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "RIte Care for pregnant people (unborn child basis)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The rule prints no insurance test for this group.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "210-RICR-30-00-1.6(A)(2)(b)(1), final text effective August 17, 2025",
+          "role": "sets",
+          "url": "https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_13314_20250728104245127.pdf",
+          "quote": "Meet Medicaid citizenship and immigration requirements (see § 1.7 of this Part) have income between 190 and 253% FPL, and do not have third party liability insurance",
+          "quote_sha256": "7a2d92982399b68d5af6c2520805eba19592e0b255740b0d4641c4f8a87ed6f9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.5",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2025-05/210-RICR-30-00-1_2025-05-8-AMD_AGY.pdf",
+          "quote": "Eligibility extends for the duration of the pregnancy and, as of October 1, 2022, twelve (12) months post-partum.",
+          "quote_sha256": "a52773d035362b7229ed2ba71e2287164bfd384a050d8564cfcfa5a32be3e6bd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rhode Island CHIP State Plan Amendment RI-22-0026",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/RI-22-0026.pdf",
+          "quote": "Effective date for Amendment #8, to eliminate CHIP premiums, is 1 July 2014.",
+          "quote_sha256": "b91ebb7a36c03b46ddd47ac728c1813e1f4d6cf23ad1d4992a8e550bebf712a1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.6(A)(2)(a)(2), final text effective August 17, 2025",
+          "role": "explains",
+          "url": "https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_13314_20250728104245127.pdf",
+          "quote": "Have income under 253% FPL and also have third-party liability insurance.",
+          "quote_sha256": "06db93a6862e0777d47fc2f289fd7a6767b515abcb8a04a24b9f28447a8a9f58",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rhode Island EOHHS, RIte Care",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/Consumer/FamilieswithChildren/RIteCare.aspx",
+          "quote": "There is no cost for families or children who enroll in a RIte Care health plan.",
+          "quote_sha256": "0254e1a3b00795bfaf66a74e0168e96bec6b812c116082f7d80f01bd9b05d451",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.6(B), final text effective August 17, 2025",
+          "role": "sets",
+          "url": "https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_13314_20250728104245127.pdf",
+          "quote": "c. Pregnant People 253% 258%",
+          "quote_sha256": "6b23b640d375beae47e902a2762881e2a7fb856482322b6a4bea195a900d5784",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.5, post-partum",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2025-05/210-RICR-30-00-1_2025-05-8-AMD_AGY.pdf",
+          "quote": "Do not have qualified non-citizen status for Medicaid, whose births are financed by Medicaid through coverage of the child and who, before October 1, 2022, were only eligible to receive State-only extended family planning benefits postpartum",
+          "quote_sha256": "9016af540865060b2a5879a476340e083799a44d7ea5eff6b1527a30178bd692",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Rhode Island CHIP State Plan Amendment RI-22-0026",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/RI-22-0026.pdf",
+          "quote": "Through this SPA, Rhode Island implements a Health Services Initiative (HSI) to provide 12 months of postpartum coverage for individuals covered under the from conception group (also known as the “unborn” option).",
+          "quote_sha256": "85b2a712f6a670fe8bbf33fbc7eba6c7c3aa1f82ddca4cb76607dc6aabb6db71",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.6(A)(2)(c), final text effective August 17, 2025",
+          "role": "explains",
+          "url": "https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_13314_20250728104245127.pdf",
+          "quote": "CHIP medical coverage for those pregnant people who do not meet Medicaid or CHIP requirements for citizenship/immigration status (see § 1.7 of this Part) is based on the eligibility status of the unborn child.",
+          "quote_sha256": "671d83402c6cab9e0632844c6bc1fe675e9b29b06c4adda5d3ebcd1f675e888f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "RIte Care for pregnant people (CHIP): Meets Medicaid citizenship and immigration rules (190 to 253 percent), or lawfully present under CHIPRA 214 (0 to 253 percent). No page read gives its first day. RIte Care for pregnant people (unborn child basis): Eligibility rests on the unborn child, who is treated as a citizen and resident. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Rhode Island"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "RIte Care for pregnant people (CHIP)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 190,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "RIte Care for pregnant people (unborn child basis)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The rule prints no insurance test for this group.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/chip/pregnancy-coverage-beyond-medicaid-ri.json"
+    }
+  ]
+}

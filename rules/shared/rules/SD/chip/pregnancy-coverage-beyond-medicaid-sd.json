@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.sd",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, South Dakota",
+  "statement": "The programs in South Dakota that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Unborn Children Prenatal Care Program (CHIP). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "SD",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Unborn Children Prenatal Care Program (CHIP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 133,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 138,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must have no other health insurance.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "South Dakota Department of Social Services",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "South Dakota CHIP State Plan Amendment SD-25-0004",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/SD-25-0004.pdf",
+          "quote": "The state provides coverage for unborn children in households with income up to and including 133% FPL whose mothers are not otherwise eligible for Medicaid.",
+          "quote_sha256": "00ed2074bdd057bb471f45bfc88d7639ac51363905b93dc472208f66c412054a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "South Dakota CHIP State Plan Amendment SD-25-0004; same amendment, section 8.2",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/SD-25-0004.pdf",
+          "quote": "Unborn children are excluded from cost-sharing requirements.",
+          "quote_sha256": "4bb18905c4a1be5190bedd2fa5b222366a6152a75431abea30b53d3193267287",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "South Dakota Medicaid Recipient Handbook",
+          "role": "explains",
+          "url": "https://dss.sd.gov/formsandpubs/docs/MEDSRVCS/MedicalAssistanceRecipientHdbk.pdf",
+          "quote": "Once you have your baby, your coverage ends.",
+          "quote_sha256": "e16086b50991c8ede3ed0851581640b557958ff40eb46167116bc57f32db2d98",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "SDCL 28-6B-5",
+          "role": "explains",
+          "url": "https://sdlegislature.gov/Statutes/Codified_Laws/2051676",
+          "quote": "The department shall determine eligibility for this program using the same income limits and methodology used to determine eligibility for the pregnancy program under Title XIX.",
+          "quote_sha256": "80a3ae15293c96924f9721b0bad8fcecb5a1e2f82c74239b9fb4dc8feb0524b3",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Unborn Children Prenatal Care Program (CHIP): For people whom citizenship rules keep out of Medicaid. The program began 2016-07-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, South Dakota"
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Dakota on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Unborn Children Prenatal Care Program (CHIP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 133,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 138,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must have no other health insurance.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "South Dakota Department of Social Services",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SD/chip/pregnancy-coverage-beyond-medicaid-sd.json"
+    }
+  ]
+}

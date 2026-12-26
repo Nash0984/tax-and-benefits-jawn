@@ -1,0 +1,214 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ca",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, California",
+  "statement": "The programs in California that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Medi-Cal Access Program (MCAP) and Medi-Cal pregnancy coverage, Population 2 (unborn option, lower income). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Medi-Cal Access Program (MCAP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 208,
+            "income_up_to_percent_of_poverty": 317,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 322,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Cannot have other health insurance, unless that plan does not cover maternity care or has a maternity-only deductible or copay above $500.",
+            "cost": "No cost: no premium, copay or deductible.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Covered California",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "Medi-Cal pregnancy coverage, Population 2 (unborn option, lower income)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Having other insurance, such as a job plan, does not by itself rule out Medi-Cal; the other plan is billed first.",
+            "cost": "No premium during pregnancy and for one year after.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Covered California",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "California DHCS, Full Scope Medi-Cal Coverage and Affordability and Benefit Program",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/Pages/Affordability-and-Benefit-Program.aspx",
+          "quote": "Pregnant individuals who have income over 213 percent up to 322 percent of the FPL may be eligible for the Medi-Cal Access Program (MCAP).",
+          "quote_sha256": "bfd143a177ba0ce7bbed18332d904316f57fd1c67794ca24b10ce93a4aad6345",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Who Qualifies for MCAP?",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/MCAP/Pages/Qualifying.aspx",
+          "quote": "You cannot have other health insurance, unless your other health insurance plan doesn’t cover maternity services or has a maternity-only deductible or copayment greater than $500 as of your date of application.",
+          "quote_sha256": "db1c32c6d8cba60018d9b91f0008999cfedf1e8c77b84b4ad663ec2f80f2a4e7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, MCAP flyer",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/toolkits/Keep-medi-cal-coverage/Documents/EnglishMCAPMCAIPFlyer.pdf",
+          "quote": "MCAP provides comprehensive health care coverage at no cost through your pregnancy and lasts for one year after your pregnancy, regardless of your immigration status or the result of your pregnancy.",
+          "quote_sha256": "1898693a08d283bbd4e286a9949261a4e83500cad09639961fe42a850b83cd5d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan Amendment CA-24-0012",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "Population 3/MCAP: Provides low cost health insurance coverage to uninsured, unborn children (pregnant women) with income from 208 up to 317 percent FPL.",
+          "quote_sha256": "8847c6e0cfd1372b448a34ab6c52c7bbebec9a925dcd6ce314c8252343dca79d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, My-MCAP",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/MCAP/Pages/My-MCAP.aspx",
+          "quote": "MCAP is only for one pregnancy at a time and cannot cover services received after the last day of the month in which the 365th day from when your pregnancy ended.",
+          "quote_sha256": "06196c844a0dfb2a74a863bb94709eac0183f0b8a7ae93a35510e89c6b6e57d3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Program Descriptions by FPL, Enclosure 3 (April 27, 2026), table row",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/program-descriptions-by-fpl-enclosure-3",
+          "quote": "Above 213% to 322% FPL",
+          "quote_sha256": "c7d725e721f8b8b27ab9de44938cb548caeda6fe6f923c655e0825e4a6823da6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Applying for MCAP",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/MCAP/Pages/Apply.aspx",
+          "quote": "To apply for Medi-Cal Access Program go to Coveredca.com .",
+          "quote_sha256": "1d96ef55decfa09f90318e793b073ced9b308550a622058fbe87916397880311",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Affordability and Benefit Program",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/Pages/Affordability-and-Benefit-Program.aspx",
+          "quote": "Pregnant individuals who are not eligible for full-scope or pregnancy-related Medi-Cal may qualify for the MCAP, regardless of citizenship and immigration status.",
+          "quote_sha256": "6021455e583281d379fd6ff250553f14825ec6096753dd046859cef49ab26d2d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CHIP State Plan Amendment CA-24-0012",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CA-24-0012.pdf",
+          "quote": "Unborn Children (pregnant women) with income from 0 up to 208 percent of the FPL and who are not eligible for Medi-Cal.",
+          "quote_sha256": "e21b658a624b2cafd7a4971bdeb7b0870b91d63d2a0d6e01b5e821f8cd6d72ed",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Covered California, Pregnancy Coverage for Certified Enrollers Quick Guide (October 21, 2026)",
+          "role": "explains",
+          "url": "https://hbex.coveredca.com/toolkit/downloads/Pregnancy_Coverage_Quick_Guide.pdf",
+          "quote": "Consumers will remain covered throughout their pregnancy and the 12-month extended postpartum coverage period regardless of income changes, citizenship or immigration status.",
+          "quote_sha256": "339607125798cedb89288f7d7694f091d9aca94c47f734e561e19e3ba63c69a1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Immigration Status and Changes to Medi-Cal Eligibility",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/isc",
+          "quote": "No matter your immigration status, you can still apply for full Medi-Cal if you are:",
+          "quote_sha256": "502a903fb0962c1840e7dc11e3d61758a7711424985e106ef454623d6790348b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Medi-Cal Immigrant Eligibility FAQs",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/medi-cal-immigrant-eligibility-faqs",
+          "quote": "You are pregnant or your pregnancy ended within the past year; or",
+          "quote_sha256": "63fa3139a33df3707f1702e1c64bc9607c9c18228ac316393e2b9d3e69034d48",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California DHCS, Medi-Cal Help Center",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/medi-cal/help",
+          "quote": "You may be able to get Medi-Cal even if you have health insurance from your job.",
+          "quote_sha256": "0a6054ea351e64eaccc260cea7d5b31ee7a740f658e10004fb5356d80f6fee8c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Medi-Cal Access Program (MCAP): Not a test. DHCS flyer: \"A California resident (immigration status doesn't matter.)\" No page read gives its first day. Medi-Cal pregnancy coverage, Population 2 (unborn option, lower income): Covers people whom immigration status keeps out of federal Medi-Cal. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, California"
+    }
+  ],
+  "tests": [
+    {
+      "name": "California on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Medi-Cal Access Program (MCAP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 208,
+            "income_up_to_percent_of_poverty": 317,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 322,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Cannot have other health insurance, unless that plan does not cover maternity care or has a maternity-only deductible or copay above $500.",
+            "cost": "No cost: no premium, copay or deductible.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Covered California",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "Medi-Cal pregnancy coverage, Population 2 (unborn option, lower income)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Having other insurance, such as a job plan, does not by itself rule out Medi-Cal; the other plan is billed first.",
+            "cost": "No premium during pregnancy and for one year after.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Covered California",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/chip/pregnancy-coverage-beyond-medicaid-ca.json"
+    }
+  ]
+}

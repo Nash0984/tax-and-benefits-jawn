@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.al",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Alabama",
+  "statement": "The programs in Alabama that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: ALL Babies. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "AL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "ALL Babies",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 312,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 317,
+            "immigration_status_rule": "sources_disagree",
+            "other_insurance_rule": "Cannot have comprehensive health coverage, and cannot be covered by or eligible for Medicaid.",
+            "cost": "No premium; some services need copays, most from $0 to $13.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "ALL Babies online application, or the paper application to ALL Kids",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Alabama CHIP State Plan Amendments AL-24-0031-FCEP and AL-24-0031-ABSC, effective October 1, 2024",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/sites/default/files/2024-05/AL-24-0031-FCEP%20and%20AL-24-0031-ABSC.pdf",
+          "quote": "Alabama expands CHIP eligibility from 36 counties to statewide for the from-conception-to-end-of-pregnancy (FCEP) coverage group with family incomes up to and including 312 percent of the federal poverty level (FPL) whose birth parent is not otherwise eligible for Medicaid or CHIP.",
+          "quote_sha256": "4dc71fd36e091b931dc1405a5ab856e4200907b80451c3e5853dd9a006f693e0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama CHIP State Plan Amendments AL-24-0031-FCEP and AL-24-0031-ABSC, effective October 1, 2024; same amendment, health services initiative",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AL-24-0031-FCEP%20and%20AL-24-0031-ABSC.pdf",
+          "quote": "Coverage begins upon enrollment and will continue until the last day of the month in which the 60-day postpartum period has elapsed after the end of a pregnancy.",
+          "quote_sha256": "484e844c5aab33c7258e7bfdd6db11ed7c84b2a30c0be1888d87d3db0bbd3289",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama Department of Public Health, public notice on the ALL Kids page (page updated October 13, 2026)",
+          "role": "explains",
+          "url": "https://www.alabamapublichealth.gov/allkids/index.html",
+          "quote": "Effective October 1, 2026, Section 71109 of Public Law 119-21 alters the federal funding landscape by restricting Federal Financial Participation (FFP) for full Medicaid and Children's Health Insurance Program (both ALL Kids and ALL Babies) benefits. Federal funding for full-scope coverage will be restricted to:",
+          "quote_sha256": "cc4d052cd916c78f7ff422df41c3a653a01b9d0337720f813ea63578ae9d4bcb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama Department of Public Health, ALL Babies, About Us (updated April 2, 2026)",
+          "role": "explains",
+          "url": "https://www.alabamapublichealth.gov/allbabies/about.html",
+          "quote": "Not be covered by or eligible for Medicaid",
+          "quote_sha256": "2e686d43ffa4242a5ca1657e5202d3fef38b3e18757a9ac4cbe25ede9ffeff65",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama Department of Public Health, ALL Babies FAQ (updated October 6, 2026)",
+          "role": "explains",
+          "url": "https://www.alabamapublichealth.gov/allbabies/faq.html",
+          "quote": "Yes, some services will require copays, but there is no premium for ALL Babies. Most copays range from $0 to $13.",
+          "quote_sha256": "0ad1c4721feabee30e887ccffb4344e0d3d8f32c381d7ba73ac0dd6ef2a56262",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alabama Department of Public Health, ALL Babies FAQ (updated October 6, 2026)",
+          "role": "explains",
+          "url": "https://www.alabamapublichealth.gov/allbabies/faq.html",
+          "quote": "Coverage continues for two months after the month the baby is born or for two months after the month the pregnancy ends.",
+          "quote_sha256": "e2d41b849e74e5f180cb17aea8a56ff159407193096176c937328a01f32c598d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Pregnancy and Newborn Health Coverage Options Job Aid (August 2026)",
+          "role": "explains",
+          "url": "https://www.cms.gov/marketplace/technical-assistance-resources/pregnancy-newborn-coverage.pdf",
+          "quote": "Because FCEP eligibility is based on the unborn child, citizenship or immigration status is not considered for eligibility for the FCEP option.",
+          "quote_sha256": "82217489d6ac4b259b2665028dd46653fc995e1245bf984a001da94d23126805",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "ALL Babies: The agency's notice says that from October 1, 2026 federal funding for ALL Babies is limited to U.S. citizens and nationals, green card holders past the five year wait, Cuban/Haitian entrants, and Compact of Free Association citizens. The notice does not say whether Alabama pays for anyone else itself. Before that date the plan had no status test. The program began 2024-10-01. CMS's August 2026 job aid says status is not considered for coverage from conception, so the Alabama agency should confirm. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Alabama"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alabama on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "ALL Babies",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 312,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 317,
+            "immigration_status_rule": "sources_disagree",
+            "other_insurance_rule": "Cannot have comprehensive health coverage, and cannot be covered by or eligible for Medicaid.",
+            "cost": "No premium; some services need copays, most from $0 to $13.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "ALL Babies online application, or the paper application to ALL Kids",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AL/chip/pregnancy-coverage-beyond-medicaid-al.json"
+    }
+  ]
+}

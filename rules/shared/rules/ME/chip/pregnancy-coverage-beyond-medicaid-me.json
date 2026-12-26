@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.me",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Maine",
+  "statement": "The programs in Maine that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: MaineCare for federally non-qualified pregnant people (CHIP). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "MaineCare for federally non-qualified pregnant people (CHIP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured, meaning no health insurance that covers prenatal care.",
+            "cost": "No copays during pregnancy and for 12 months after.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "My Maine Connection, or a district office of the Department of Health and Human Services",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Maine CHIP State Plan Amendment ME-22-0020, effective July 1, 2022",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/ME-22-0020.pdf",
+          "quote": "Maine extends CHIP eligibility to children from conception to the end of pregnancy (otherwise known as “unborn”) whose parent is not otherwise eligible for Medicaid or CHIP with incomes up to and including 208 percent of the federal poverty level (FPL).",
+          "quote_sha256": "d9a9e854425497129a5e4406197904d9ad9e4f451f6f6d0276f5019fa8b4564f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 MaineCare Eligibility Guidelines (June 23, 2026)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/2026%20MaineCare%20Eligibility%20Guidelines%206.23..26_0.pdf",
+          "quote": "213% $2,834 $3,842 $4,850 $5,858 $1,008 Pregnant people who are not eligible for federal Medicaid benefits due to their immigration status, are eligible for MaineCare under the federal Children’s Health Insurance Program.",
+          "quote_sha256": "fd5c8cfecd24ad3aa2e618d39395ec241e32dd41b9b081c6aa163d3eabf8b8b8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, MaineCare Eligibility Manual (August 2026 rule pages)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-08/MC%20313%20Rule%20Pages%20(TC).pdf",
+          "quote": "B. Effective December 1, 2023, pregnant individuals who are found eligible for the Children’s Health Insurance Program (CHIP), and enrolled in CHIP while pregnant, under Part 3, Section 2.3(III) are continuously eligible for 12 months beyond the date the pregnancy ends.",
+          "quote_sha256": "c47cb78c76440e8de254fde02bc12bf0d4391698f34777f1aaeaea207bd78420",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 332, Part 3, section 2.3(III) (rule 304 pages, 2024)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-03/MC%20304P%20Rule%20Pages%20(TC).pdf",
+          "quote": "Uninsured. Applicants are considered to be uninsured if they do not have credible health insurance that provides coverage of prenatal care services.",
+          "quote_sha256": "a61e7c32d69b8b3eb8205b2c9c2ede3c76c873162994f10e202a3aae4b34460c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MaineCare Rule 313A pages (October 2026)",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/MC%20313A%20Rule%20Pages%20(Clean).pdf",
+          "quote": "EXCEPTION: Individuals under the age of 21 described in Part 3, Section 2.1(V) and pregnant individuals described in Part 3, Section 2.3(III) may be eligible for full healthcare coverage independent of having a satisfactory immigration status described in Part 2, Section 3.4(I).",
+          "quote_sha256": "f6833c584e098785e36cff6b31f48c5577ce5a5cd89b8ec52bd54b9fb27ffd5a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MaineCare Member Handbook, people with no copayments",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/inline-files/mainecare-member-handbook.pdf",
+          "quote": "Pregnant, including 12 months after the pregnancy ends",
+          "quote_sha256": "fb91e66da7072921b501e5d4ae110861df575209d6f31464dfdf69f98d76c7df",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "MaineCare for federally non-qualified pregnant people (CHIP): Whatever the immigration status. The program began 2022-07-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Maine"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maine on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "MaineCare for federally non-qualified pregnant people (CHIP)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured, meaning no health insurance that covers prenatal care.",
+            "cost": "No copays during pregnancy and for 12 months after.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "My Maine Connection, or a district office of the Department of Health and Human Services",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/chip/pregnancy-coverage-beyond-medicaid-me.json"
+    }
+  ]
+}
