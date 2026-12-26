@@ -463,7 +463,7 @@ test('a retired rule never answers, even inside its own period', async () => {
   assert.equal(result.status, 'needs_attention'); assert.equal(result.code, 'rule_not_available'); assert.equal(result.values, null);
 });
 
-test('a children’s limit that is right for only some children is held for staff, with the reason', async () => {
+test('a figure that is wrong for some people is held for staff, with the reason', async () => {
   const release = installedSharedRules();
   for (const hold of RULE_HOLDS) {
     const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
@@ -487,6 +487,21 @@ test('a children’s limit that is right for only some children is held for staf
   const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
   assert.throws(() => figure(hold.value).resolve(hold.id, heldScope), { code: 'rule_on_hold' });
   assert.equal(figure(266).resolve(hold.id, heldScope).version.value, 266);
+});
+
+test('Nevada’s out-of-date pregnancy limit is held from the day it was replaced', () => {
+  const release = installedSharedRules();
+  const id = 'medicaid.magi-income-standards.nv';
+  const on = (day) => ({ program: 'medicaid', jurisdiction: 'NV', on: day });
+  assert.equal(release.resolve(id, on('2023-12-31')).version.value.medicaid_pregnant_women, 160, 'right until 2024');
+  for (const day of ['2024-01-01', '2025-07-01', '2026-12-26']) {
+    assert.throws(() => release.resolve(id, on(day)), (error) => error.code === 'rule_on_hold'
+      && /200% since July 1, 2025/.test(error.message) && /NV-25-0006/.test(error.details.source.citation), day);
+  }
+  const table = (percent) => fixtureRelease([{ ...record(id, null, 'json', 'none'), kind: 'parameter', program: 'medicaid', jurisdiction: 'NV',
+    versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value: { medicaid_pregnant_women: percent } }] }]);
+  assert.throws(() => table(160).resolve(id, on('2026-12-26')), { code: 'rule_on_hold' });
+  assert.equal(table(200).resolve(id, on('2026-12-26')).version.value.medicaid_pregnant_women, 200);
 });
 
 test('an unemployment amount that ended with 2026 is refused in 2027 until a new one is published', () => {
