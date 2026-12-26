@@ -86,6 +86,18 @@ existing entry requirements, not broader account access.
   Publication evidence is distinct from approval and the resident's viewed receipt. It does not send email,
   text, paper mail, or an authority filing, and it does not establish legally
   effective service or calculate appeal dates.
+- Before approving a notice, the reviewer checks each part it must have. The
+  list depends on the program and on whether it is an approval or a denial
+  (`src/programs/noticeChecklist.js`), and names the federal rule for each part.
+  A program with no federal list on file gets a general one that says so. A
+  denial with no recorded appeal date adds one more part. The app does not judge
+  the text; it records which parts the reviewer checked, with the words shown.
+- Someone who already had benefits (an earlier approval on the case, or a
+  renewal) is asked in the review request whether they want them to continue
+  (`src/programs/continuedBenefits.js`). The answer is saved with the request's
+  evidence and shown to staff with the program's rule. No answer counts as yes
+  for SNAP only (7 CFR 273.15(k)(1)). The app never holds or restarts a benefit,
+  and no text on the page says that benefits will continue.
 - A resident review request snapshots the linked notice revision, program case
   facts, policy scope, and decision evidence. Staff can request information and
   prepare a local authority handoff; neither action files with an authority,

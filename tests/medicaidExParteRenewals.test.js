@@ -1053,6 +1053,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
       revision: 1,
       decision: 'approve',
       note: 'Independent staff reviewer verified decision basis, correction instructions, and account-only boundary.',
+      checkedParts: submittedNotice.json.revisions[0].checklist.parts.map(({ id }) => id),
     },
   });
   assert.equal(approvedNotice.status, 200, JSON.stringify(approvedNotice.json));

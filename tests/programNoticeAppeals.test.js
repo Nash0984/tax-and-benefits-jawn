@@ -12,6 +12,8 @@ const deadlineSource = {
   checkedOn: '2026-11-05',
 };
 
+const partIds = (notice) => notice.revisions[0].checklist.parts.map(({ id }) => id);
+
 async function createDecidedCase(app, { host, cookie, db = app.db, agencyId = 'synthetic-demo' } = {}) {
   const headers = host ? { host } : {};
   const created = await app.call('/api/program-cases', {
@@ -99,10 +101,11 @@ test('versioned notice review, resident history, local receipt and appeal handof
     method: 'POST', body: { revision: 2 },
   });
   assert.equal(revisedSubmit.status, 200, revisedSubmit.text);
+  const checkedParts = partIds(revisedSubmit.json);
   const authorView = await app.call(casePath);
   assert.equal(authorView.json.notices[0].revisions[0].canReview, false);
   const selfReview = await app.call(`${casePath}/notices/${notice.id}/review`, {
-    method: 'POST', body: { revision: 2, decision: 'approve', note: 'The author cannot review their own notice.' },
+    method: 'POST', body: { revision: 2, decision: 'approve', note: 'The author cannot review their own notice.', checkedParts },
   });
   assert.equal(selfReview.status, 403);
   assert.equal(selfReview.json.error, 'program_notice_independent_review_required');
@@ -110,7 +113,7 @@ test('versioned notice review, resident history, local receipt and appeal handof
     BEGIN SELECT RAISE(ABORT, 'test publication storage failure'); END`);
   const failedPublication = await app.call(`${casePath}/notices/${notice.id}/review`, {
     method: 'POST', as: reviewer.cookie,
-    body: { revision: 2, decision: 'approve', note: 'Check atomic approval and account publication.' },
+    body: { revision: 2, decision: 'approve', note: 'Check atomic approval and account publication.', checkedParts },
   });
   assert.equal(failedPublication.status, 500);
   assert.equal(app.db.prepare('SELECT status FROM program_case_notice_revisions WHERE id=?')
@@ -120,7 +123,7 @@ test('versioned notice review, resident history, local receipt and appeal handof
   app.db.exec('DROP TRIGGER fail_notice_publication');
   const approved = await app.call(`${casePath}/notices/${notice.id}/review`, {
     method: 'POST', as: reviewer.cookie,
-    body: { revision: 2, decision: 'approve', note: 'The revision matches the synthetic case record.' },
+    body: { revision: 2, decision: 'approve', note: 'The revision matches the synthetic case record.', checkedParts },
   });
   assert.equal(approved.status, 200, approved.text);
   notice = approved.json;
@@ -138,7 +141,7 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(approvedRevision.delivery.channel, 'resident_account');
   const repeatedApproval = await app.call(`${casePath}/notices/${notice.id}/review`, {
     method: 'POST', as: reviewer.cookie,
-    body: { revision: 2, decision: 'approve', note: 'Retry after the approval response was received.' },
+    body: { revision: 2, decision: 'approve', note: 'Retry after the approval response was received.', checkedParts },
   });
   assert.equal(repeatedApproval.status, 409, 'approval cannot be performed a second time');
   assert.equal(app.db.prepare(`SELECT COUNT(*) AS count FROM program_case_notice_deliveries
@@ -301,7 +304,8 @@ test('retained approval supports notice review before or after local packet forw
       assert.equal(submitted.status, 200, submitted.text);
       const reviewer = await app.signIn('worker', TEST_PASSWORD);
       const approved = await app.call(`${path}/notices/${draft.id}/review`, { method: 'POST', as: reviewer.cookie,
-        body: { revision: 1, decision: 'approve', note: 'Independently reviewed against the retained human approval.' } });
+        body: { revision: 1, decision: 'approve', note: 'Independently reviewed against the retained human approval.',
+          checkedParts: partIds(submitted.json) } });
       assert.equal(approved.status, 200, approved.text);
       assert.equal(approved.json.revisions[0].snapshotHash, hash);
       assert.equal(approved.json.revisions[0].snapshotReproducible, true);
@@ -403,4 +407,111 @@ test('a notice cannot be approved after its supporting case decision changes', a
   });
   assert.equal(staleApproval.status, 409);
   assert.equal(staleApproval.json.error, 'program_notice_decision_changed');
+});
+
+async function reviewedNotice(app, view, { kind = 'denial', deadline = true, checkedParts } = {}) {
+  const path = `/api/program-cases/${view.id}/notices`;
+  const created = await app.call(path, { method: 'POST', body: { version: view.version, kind, title: 'Test notice',
+    body: 'This notice explains one recorded decision.',
+    ...(deadline ? { appealDeadlineOn: '2026-12-06', deadlineSource } : {}) } });
+  assert.equal(created.status, 201, created.text);
+  const submitted = await app.call(`${path}/${created.json.id}/submit`, { method: 'POST', body: { revision: 1 } });
+  assert.equal(submitted.status, 200, submitted.text);
+  const { cookie } = await app.signIn('worker', TEST_PASSWORD);
+  const review = (body) => app.call(`${path}/${created.json.id}/review`, { method: 'POST', as: cookie,
+    body: { revision: 1, note: 'The reviewer read the whole notice.', ...body } });
+  return { id: created.json.id, checklist: submitted.json.revisions[0].checklist, review,
+    approve: () => review({ decision: 'approve', checkedParts: checkedParts ?? partIds(submitted.json) }) };
+}
+
+test('a notice cannot be approved until the reviewer has checked every required part', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const view = await createDecidedCase(app);
+  const author = await app.call(`/api/program-cases/${view.id}`);
+  assert.ok(author.json.noticeChecklist.parts.some(({ id }) => id === 'reasons'), 'the author sees the list before writing');
+  const notice = await reviewedNotice(app, view, { deadline: false });
+  const all = notice.checklist.parts.map(({ id }) => id);
+  assert.equal(all.at(-1), 'no-appeal-date', 'a denial with no appeal date adds a part to check');
+
+  for (const checkedParts of [undefined, [], all.slice(0, -1), 'reasons']) {
+    const refused = await notice.review({ decision: 'approve', checkedParts });
+    assert.equal(refused.status, 409, refused.text);
+    assert.equal(refused.json.error, 'program_notice_parts_unchecked');
+    assert.match(refused.json.message, /No appeal date is recorded/);
+  }
+  assert.equal((await notice.review({ decision: 'approve', checkedParts: [...all, 'made-up-part'] })).status, 400);
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM program_case_notice_deliveries').get().count, 0);
+
+  const approved = await notice.approve();
+  assert.equal(approved.status, 200, approved.text);
+  assert.deepEqual(approved.json.revisions[0].checkedParts, notice.checklist.parts, 'the words the reviewer saw are kept');
+  const { details_json: details } = app.db.prepare("SELECT details_json FROM audit_log WHERE event='program.notice_approved'").get();
+  assert.deepEqual(JSON.parse(details).checkedParts, all);
+
+  const issue = await app.call(`/api/program-cases/${view.id}/access-code`, { method: 'POST', body: {} });
+  const resident = await app.personSignIn(issue.json.personId, issue.json.code);
+  const seen = await app.call(`/api/person/program-cases/${view.id}`, { as: resident.cookie });
+  assert.equal(/checkedParts|checklist/i.test(JSON.stringify(seen.json.notices)), false, 'the checklist is for staff');
+  assert.equal(seen.json.noticeChecklist, undefined);
+});
+
+test('a rejected notice needs no checked parts', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const notice = await reviewedNotice(app, await createDecidedCase(app));
+  const rejected = await notice.review({ decision: 'reject' });
+  assert.equal(rejected.status, 200, rejected.text);
+  assert.equal(rejected.json.revisions[0].status, 'rejected');
+});
+
+test('only someone who already had benefits is asked whether they should continue, and staff see the answer', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const residentOf = async (id) => {
+    const issue = await app.call(`/api/program-cases/${id}/access-code`, { method: 'POST', body: {} });
+    return (await app.personSignIn(issue.json.personId, issue.json.code)).cookie;
+  };
+  const appealFor = async ({ earlierDecision, answer }) => {
+    const view = await createDecidedCase(app);
+    if (earlierDecision) {
+      // The case's first decision comes before the denial that the notice is about.
+      app.db.prepare('UPDATE program_case_decisions SET rowid=rowid+1000 WHERE case_id=?').run(view.id);
+      app.db.prepare(`INSERT INTO program_case_decisions(rowid,id,case_id,agency_id,decision_json,created_at) VALUES(
+        (SELECT rowid-500 FROM program_case_decisions WHERE case_id=?),?,?,'synthetic-demo',?,'2026-01-05T15:00:00.000Z')`)
+        .run(view.id, randomUUID(), view.id, JSON.stringify({ decision: earlierDecision }));
+    }
+    const notice = await reviewedNotice(app, view);
+    assert.equal((await notice.approve()).status, 200);
+    const cookie = await residentOf(view.id);
+    const path = `/api/person/program-cases/${view.id}`;
+    const seen = await app.call(path, { as: cookie });
+    const [shown] = seen.json.notices;
+    const filed = await app.call(`${path}/notices/${notice.id}/appeal`, { method: 'POST', as: cookie, body: {
+      revisionId: shown.revisions[0].revisionId, statement: 'Please check the income used in this decision.',
+      ...(answer === undefined ? {} : { continueBenefits: answer }) } });
+    const staffView = await app.call(`/api/program-cases/${view.id}`);
+    return { question: shown.continuedBenefits, filed, staff: staffView.json.appeals[0] };
+  };
+
+  const first = await appealFor({});
+  assert.equal(first.question, undefined, 'a first application has no benefits to continue');
+  assert.equal(first.filed.status, 201, first.filed.text);
+  assert.equal(first.staff.continuedBenefits, undefined);
+  assert.equal((await appealFor({ answer: 'yes' })).filed.status, 400);
+  assert.equal((await appealFor({ earlierDecision: 'deny' })).question, undefined);
+
+  const asked = await appealFor({ earlierDecision: 'approve', answer: 'yes' });
+  assert.equal(asked.question.question, 'Do you want your Medicaid to continue during the review?');
+  assert.equal(asked.filed.status, 201, asked.filed.text);
+  assert.deepEqual(asked.filed.json.continuedBenefits, { question: asked.question.question, answer: 'yes' });
+  assert.equal(asked.staff.continuedBenefits.answer, 'yes');
+  assert.equal(asked.staff.continuedBenefits.citation, '42 CFR 431.230 and 431.231');
+  assert.deepEqual(asked.staff.evidenceSnapshot.continuedBenefits, asked.staff.continuedBenefits, 'the answer is in the saved evidence');
+  assert.equal(asked.staff.evidenceSnapshotReproducible, true);
+
+  assert.equal((await appealFor({ earlierDecision: 'approve', answer: 'maybe' })).filed.status, 400);
+  const blank = await appealFor({ earlierDecision: 'approve' });
+  assert.equal(blank.staff.continuedBenefits.answer, 'not_answered');
+  assert.equal(blank.staff.continuedBenefits.countsAsYes, false);
 });

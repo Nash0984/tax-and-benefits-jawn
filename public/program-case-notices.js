@@ -8,6 +8,11 @@ const formatDate = (value) => value
   : 'No date supplied';
 const statusLabel = (value) => value === 'filed_in_workspace'
   ? 'Recorded for agency review' : String(value || 'unknown').replaceAll('_', ' ');
+const checklistNote = (checklist) => checklist.source === 'general'
+  ? 'No federal list of notice parts is on file for this program. These are the basics. Check your agency’s own rules too.'
+  : 'These come from the federal rules named beside them. Your agency’s own rules may ask for more.';
+const partLabel = (part) => [part.label, part.citation ? h('span', { class: 'pc-source' }, ` ${part.citation}`) : null];
+const continueAnswers = new Map([['yes', 'Yes'], ['no', 'No'], ['not_answered', 'Did not answer']]);
 const decisionKind = (view) => view.decision?.decision === 'approve' ? 'approval' : 'denial';
 
 function savedRecordCheck(matches, fingerprint, applicant, type) {
@@ -49,9 +54,13 @@ function noticeBodyForm(view, actions, { revise = null } = {}) {
       title.value = suggestion.title;
       body.value = suggestion.body;
     },
-  }, 'Fill accessible renewal notice basis') : null;
+  }, 'Fill in the start of a renewal notice') : null;
   const form = h('form', { class: 'pc-form pc-notice-form' },
     h('p', { class: 'pc-muted' }, `Draft type: ${kind}. This must match the current human decision.`),
+    view.noticeChecklist ? h('details', { class: 'disclosure' },
+      h('summary', {}, 'What this notice must say'),
+      h('p', { class: 'pc-muted' }, `A reviewer checks for each part before approving the notice. ${checklistNote(view.noticeChecklist)}`),
+      h('ul', { class: 'pc-list' }, view.noticeChecklist.parts.map((part) => h('li', {}, partLabel(part))))) : null,
     fillSuggestion,
     field(title.id, 'Notice title', title),
     field(body.id, 'Draft notice text', body,
@@ -78,6 +87,40 @@ function noticeBodyForm(view, actions, { revise = null } = {}) {
   return form;
 }
 
+// Benefits may be able to continue only for someone who already had them, so the server sends this question only then.
+function continuedBenefitsField(notice) {
+  if (!notice.continuedBenefits) return { fieldset: null, answer: () => null };
+  const { question, answers, help } = notice.continuedBenefits;
+  const name = `continue-benefits-${notice.id}`;
+  const fieldset = h('fieldset', { class: 'pc-choice-fields', id: name, 'aria-describedby': `${name}-help` },
+    h('legend', {}, question),
+    h('p', { class: 'hint', id: `${name}-help` }, help),
+    answers.map(({ value, label }) => h('label', { class: 'check', for: `${name}-${value}` },
+      h('input', { type: 'radio', name, id: `${name}-${value}`, value }), h('span', {}, label))));
+  return { fieldset, answer: () => fieldset.querySelector('input:checked')?.value ?? null };
+}
+
+function requiredPartsField(revision) {
+  const { parts } = revision.checklist;
+  const id = `notice-parts-${revision.revisionId}`;
+  const count = h('p', { class: 'pc-muted', role: 'status', 'aria-live': 'polite' });
+  const boxes = parts.map((part) => h('input', { type: 'checkbox', id: `${id}-${part.id}`, value: part.id }));
+  const update = () => {
+    count.textContent = `${boxes.filter((box) => box.checked).length} of ${parts.length} checked`;
+    count.classList.remove('pc-choice-error');
+  };
+  const fieldset = h('fieldset', { class: 'pc-choice-fields', id, 'aria-describedby': `${id}-help` },
+    h('legend', {}, 'Required parts of this notice'),
+    h('p', { class: 'hint', id: `${id}-help` },
+      `Tick each part after you find it in the notice. Tick a part that starts with “If” when it does not apply. ${checklistNote(revision.checklist)}`),
+    parts.map((part, index) => h('label', { class: 'check', for: `${id}-${part.id}` }, boxes.at(index), h('span', {}, partLabel(part)))),
+    count);
+  fieldset.addEventListener('change', update);
+  update();
+  return { fieldset, checked: () => boxes.filter((box) => box.checked).map((box) => box.value),
+    firstUnchecked: () => boxes.find((box) => !box.checked) ?? null, count };
+}
+
 function noticeRevisionCard(notice, revision, applicant, actions) {
   const card = h('article', { class: 'pc-notice-revision' },
     h('div', { class: 'pc-panel-head' },
@@ -91,6 +134,9 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
     revision.deadlineSource ? h('p', { class: 'pc-source' },
       `Deadline source: ${revision.deadlineSource.title} · ${revision.deadlineSource.url} · checked ${formatDate(revision.deadlineSource.checkedOn)}`) : null);
   if (!applicant && revision.reviewNote) card.append(h('p', {}, `Staff review note: ${revision.reviewNote}`));
+  if (!applicant && revision.checkedParts) card.append(h('details', { class: 'disclosure' },
+    h('summary', {}, `Required parts the reviewer checked (${revision.checkedParts.length})`),
+    h('ul', { class: 'pc-list' }, revision.checkedParts.map((part) => h('li', {}, partLabel(part))))));
   if (applicant) {
     card.append(h('p', { class: 'pc-muted' },
       `Made available in your account ${revision.delivery?.availableAt || 'at an unrecorded time'}. This is in-app access only, not proof of external legal service.`));
@@ -107,16 +153,19 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
         minlength: '10', maxlength: '5000', required: true, rows: '5' });
       const accessNeeds = h('textarea', { id: `appeal-access-${notice.id}`, class: 'input input-wide',
         maxlength: '1500', rows: '3' });
+      const continued = continuedBenefitsField(notice);
       const submit = h('button', { class: 'button', type: 'submit' }, 'Request staff review');
       const form = h('form', { class: 'pc-form pc-appeal-form' },
         field(statement.id, 'Why are you asking for review?', statement,
           'This request is recorded for agency staff review. It does not file an appeal with an outside authority.'),
+        continued.fieldset,
         field(accessNeeds.id, 'Access needs for possible review (optional)', accessNeeds,
           'Share only what is needed. This does not arrange an accommodation or hearing.'),
         submit);
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        actions.fileAppeal(notice.id, revision.revisionId, statement.value.trim(), accessNeeds.value.trim(), submit);
+        actions.fileAppeal(notice.id, revision.revisionId, statement.value.trim(), accessNeeds.value.trim(),
+          continued.answer(), submit);
       });
       card.append(form);
     }
@@ -136,13 +185,22 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
     } else {
       const note = h('textarea', { id: `notice-review-${revision.revisionId}`, class: 'input input-wide',
         minlength: '10', maxlength: '1500', required: true, rows: '3' });
+      const required = requiredPartsField(revision);
       const review = h('div', { class: 'pc-review-actions' },
-        field(note.id, 'Independent review note', note));
+        required.fieldset, field(note.id, 'Independent review note', note));
       for (const [decision, label] of [['approve', 'Approve for resident history'], ['reject', 'Reject draft']]) {
         const button = h('button', { class: decision === 'approve' ? 'button' : 'button button-secondary',
           type: 'button' }, label);
-        button.addEventListener('click', () => actions.reviewNotice(notice.id, revision.revision,
-          decision, note.value.trim(), button));
+        button.addEventListener('click', () => {
+          const unchecked = decision === 'approve' ? required.firstUnchecked() : null;
+          if (unchecked) {
+            required.count.textContent = `${required.checked().length} of ${revision.checklist.parts.length} checked. Check every part before you approve, or reject the draft and say what is missing.`;
+            required.count.classList.add('pc-choice-error');
+            unchecked.focus();
+            return;
+          }
+          actions.reviewNotice(notice.id, revision.revision, decision, note.value.trim(), required.checked(), button);
+        });
         review.append(button);
       }
       review.append(h('p', { class: 'pc-muted' }, 'The draft author cannot approve or reject their own revision.'));
@@ -156,6 +214,18 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
   return card;
 }
 
+function continuedBenefitsCard({ question, answer, countsAsYes, staffRule, citation }, applicant) {
+  const said = h('p', {}, h('strong', {}, `${question} `), continueAnswers.get(answer));
+  if (applicant) {
+    return h('div', {}, said,
+      answer === 'no' ? null : h('p', { class: 'pc-muted' }, 'The agency must decide this. This request does not make benefits continue by itself.'));
+  }
+  return h('div', { class: `message ${countsAsYes ? 'message-warning' : 'message-info'}` }, said,
+    answer === 'not_answered' && countsAsYes ? h('p', {}, 'For this program, no answer counts as yes.') : null,
+    h('p', {}, staffRule, citation ? ` ${citation}.` : null),
+    h('p', {}, 'This app does not continue, stop or restart benefits. Staff must act on this in the system that issues them.'));
+}
+
 function appealCard(appeal, applicant, actions) {
   const card = h('article', { class: 'pc-appeal-card' },
     h('div', { class: 'pc-panel-head' },
@@ -164,6 +234,7 @@ function appealCard(appeal, applicant, actions) {
     h('p', {}, appeal.statement),
     reviewMarkNote(appeal),
     appeal.accessNeeds ? h('p', {}, h('strong', {}, 'Access needs: '), appeal.accessNeeds) : null,
+    appeal.continuedBenefits ? continuedBenefitsCard(appeal.continuedBenefits, applicant) : null,
     savedRecordCheck(appeal.evidenceSnapshotReproducible, appeal.evidenceHash, applicant, 'This request for review'),
     appeal.appealDeadlineOn ? h('p', { class: 'pc-muted' }, `Notice recorded date: ${formatDate(appeal.appealDeadlineOn)}. The agency must confirm applicable deadlines.`) : null);
   if (!applicant) {

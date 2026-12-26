@@ -10,6 +10,7 @@ const scenarios = [
   ['code delivery', 'code-delivery.js'],
   ['design system', 'design-system.js'],
   ['income evidence', 'income-evidence.js'],
+  ['notices and appeals', 'notices-and-appeals.js'],
   ['partner evaluations', 'partner-evaluations.js'],
   ['platform owner', 'platform-owner.js'],
   ['program cases', 'program-cases.js'],
