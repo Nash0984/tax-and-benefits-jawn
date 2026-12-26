@@ -70,12 +70,12 @@ test('staff see the note on a tax credit case and in its check record, and the a
   const person = { as: (await app.personSignIn(issued.personId, issued.code)).cookie };
   const own = `/api/person/program-cases/${after.id}`;
   const draft = await post(`${own}/lifecycle-events`, { eventType: 'change_report' }, person);
-  const staffCopy = await app.call(`/api/program-cases/${after.id}/lifecycle-events`);
-  assert.deepEqual(staffCopy.json.events[0].prior.evaluations[0].result.staffNotes, after.staffNotes);
   assert.ok(draft.prior.evaluations[0].result.ruleChecks.length, 'the applicant still sees the check itself');
-  for (const path of [own, `${own}/lifecycle-events`]) {
-    const response = await app.call(path, person);
-    assert.equal(response.status, 200, response.text);
-    assert.doesNotMatch(response.text, /staffNotes|immigration/);
-  }
+  assert.doesNotMatch(JSON.stringify(draft), /staffNotes|immigration/);
+  const staffView = await app.call(`/api/program-cases/${after.id}`);
+  assert.deepEqual(staffView.json.lifecycleEvents[0].prior.evaluations[0].result.staffNotes, after.staffNotes);
+  const ownView = await app.call(own, person);
+  assert.equal(ownView.status, 200, ownView.text);
+  assert.equal(ownView.json.lifecycleEvents.length, 1);
+  assert.doesNotMatch(ownView.text, /staffNotes|immigration/);
 });
