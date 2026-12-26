@@ -68,7 +68,13 @@ A figure that is right for some people and wrong for others can be put on hold i
 `src/rules/shared/holds.js` until the rules repository corrects it. A held figure
 returns `rule_on_hold` with the reason and a primary source, never a value, so
 staff decide. The hold matches the wrong value only, and its test fails once a
-new release corrects the figure, as the sign to remove the hold.
+new release corrects the figure, as the sign to remove the hold. A hold can also
+name one `place` that a wider rule answers wrongly for, such as Texas under a
+national rule. That rule still answers for every other jurisdiction.
+
+A version can carry `legal_status`: the day it was checked, and dated steps such as
+`proposed`, `final`, `challenged` or `stopped`. It describes the rule and never
+changes an answer.
 
 The program packages in `rules/portfolio/` are older copies of some of the same
 checks. When every version of the matching shared rule is retired,
@@ -170,6 +176,30 @@ or that legal coverage has been verified. Work remaining within the platform
 rebuild includes reviewed fact bindings and rule applicability, case-history
 integration, replacing overlapping adapters, policy-authoring UI and release
 activation, and verification in the consuming JAWN products.
+
+## Program checks that follow the shared rules
+
+The program checks in `rules/portfolio` are the ones that a case runs. They are
+frozen files, because a saved case keeps the exact check it used. A new shared
+rules release does not change them.
+
+`tests/programCheckLimits.test.js` compares each current check with the shared
+rule of the same id, on every date from October 1, 2025. It fails when both read
+the same facts and give different answers. To correct a check:
+
+1. Read the official source and confirm the new limit.
+2. Add or update its entry in `config/program-check-limits.json`.
+3. Run `node scripts/portfolio/update-program-checks.js`.
+
+The script adds new packages, with one for each period that has its own limits,
+and takes the old package out of the current list. A case opened earlier keeps
+its old package. A new case can use a package only on a date that it covers.
+
+`staffOnly` lists checks that official sources do not settle. Staff see the
+reason and decide. `knownDifferences` lists differences that are not corrected,
+with the reason for each. `tests/fixtures/program-checks-with-other-facts.json`
+lists checks whose shared rule asks for other facts, so a limit alone cannot
+correct them.
 
 ## Reproduce the installation and checks
 

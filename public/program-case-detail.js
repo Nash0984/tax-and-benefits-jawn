@@ -6,7 +6,7 @@ import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evide
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { noticeAppealPanels } from './program-case-notices.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
-import { reviewMarkNote, ruleEvidenceGuideLink } from './evidence-help.js';
+import { reviewMarkNote, ruleEvidenceGuideLink, staffNoteBoxes } from './evidence-help.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -82,7 +82,7 @@ function packagePanel(pkg) {
     h('strong', {}, rule.ruleName || rule.key || rule.id || 'Named rule'),
     h('p', {}, rule.description || 'No description supplied.'),
     rule.statutoryCitation ? h('p', {}, h('strong', {}, 'Citation: '), rule.statutoryCitation) : null,
-    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
+    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
   const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
   return h('details', { class: 'disclosure pc-source-disclosure' },
     h('summary', {}, 'Source package, citations, and provenance'),
@@ -351,7 +351,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
-  children.splice(1, 0, ...reviewMarkNote(view).filter(Boolean));
+  children.splice(1, 0, ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean));
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));

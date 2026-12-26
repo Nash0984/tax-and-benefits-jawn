@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-cf99bd4b7f0b0a8bee5d8692",
+  "programCode": "pa_snap",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_snap_gross_income_160fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_snap",
+      "ruleName": "Pennsylvania SNAP gross income limit: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from October 1, 2022. This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "Pennsylvania DHS, SNAP Handbook 512.1 and Operations Memorandum 22-09-05; USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2022-10-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through Pennsylvania’s broad-based categorical eligibility. Pennsylvania has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "36b81afc9cf1d1aa00d8e95b",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PA/snap/fr-pa-snap-gross-income-160fpl.json",
+        "sha256": "57818f4f462f368a5617793c829336df5c49bfbfa7ac48a6b7b49f311185320f"
+      }
+    },
+    {
+      "id": "fr_pa_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_snap",
+      "ruleName": "Pennsylvania SNAP — Resource Limit ($3,000; 55 Pa. Code § 501.7)",
+      "description": "Pennsylvania SNAP liquid and countable resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit. Households receiving SSI/TANF/GA under BBCE are categorically exempt from the resource test. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "55 Pa. Code § 501.7; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "9835794d996bd07a747c101e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

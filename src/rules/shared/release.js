@@ -217,6 +217,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
   function resolveRule(id, scope, asOf = new Date().toISOString().slice(0, 10)) {
     if (!validRuleDate(asOf)) fail('invalid_scope', 'Choose a valid currentness date.');
     const candidateGroups = applicableVersions(id, scope);
+    const places = jurisdictionTree.chain(scope.jurisdiction).map((layer) => layer.id);
     let selected = null;
     let prior = null;
     const history = [];
@@ -227,7 +228,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
         const candidate = candidates[0];
-        const hold = ruleHold(candidate.record, candidate.version, scope.on);
+        const hold = ruleHold(candidate.record, candidate.version, { on: scope.on, places });
         if (hold) {
           fail('rule_on_hold', hold.reason,
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, source: { ...hold.source } });

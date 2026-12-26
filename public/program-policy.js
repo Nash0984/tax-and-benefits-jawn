@@ -5,6 +5,7 @@ import { mountReferencePublication } from './program-reference-publication.js';
 import { mountReferencePublishers } from './program-reference-publishers.js';
 import { portfolioProofHelp, ruleCheckOutcome } from './portfolio-proof-help.js';
 import { ruleEvidenceGuideLink } from './evidence-help.js';
+import { packagePeriodLabel } from './program-package-period.js';
 
 const referencePublication = '/api/program-reference-publication';
 
@@ -78,7 +79,7 @@ function renderCatalog() {
   const all = Array.isArray(catalog.packages) ? catalog.packages : [];
   const eligible = all.filter((item) => packageCurrent(item) && !item.usesVerifiedReferences);
   packageSelect.replaceChildren(h('option', { value: '' }, eligible.length ? 'Choose a current mapped package' : 'No current mapped packages available'),
-    ...eligible.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode} · ${item.ruleCount ?? item.rules?.length ?? 0} rules`)));
+    ...eligible.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode}${packagePeriodLabel(item, eligible)} · ${item.ruleCount ?? item.rules?.length ?? 0} rules`)));
   const requested = new URLSearchParams(location.search).get('package');
   if (eligible.some((item) => item.id === requested)) packageSelect.value = requested;
   packageSelect.disabled = !eligible.length || !session?.user || !isAdmin();
@@ -88,7 +89,7 @@ function renderCatalog() {
     const packageDisclosure = h('details', { class: 'pp-evidence' }, h('summary', {}, 'Required facts and package disclosures'),
       h('p', {}, `Required facts: ${requiredFields(item).map((field) => `${field.name} (${field.type}, ${field.role}${field.minimum !== undefined ? `, minimum ${field.minimum}` : ''})`).join('; ') || 'None listed.'}`),
       item.manualRules?.length ? h('ul', {}, item.manualRules.map((rule) => h('li', {}, `${rule.ruleName || rule.key || 'Manual review'} — ${rule.reason || 'Reason not supplied.'}`))) : null,
-      item.rules?.length ? h('div', {}, item.rules.map((rule) => h('p', {}, `${rule.ruleName || rule.key || 'Named rule'} · ${rule.statutoryCitation || 'Citation not supplied'} · Effective ${rule.effectiveDate || 'not supplied'}`))) : null,
+      item.rules?.length ? h('div', {}, item.rules.map((rule) => h('p', {}, `${rule.ruleName || rule.key || 'Named rule'} · ${rule.statutoryCitation || 'Citation not supplied'} · Effective ${rule.effectiveDate || 'not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}`))) : null,
       item.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${item.executionIssue}`) : null,
       item.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${item.scopeIssue}`) : null);
     return h('article', { class: 'pp-inspect-item' },
