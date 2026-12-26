@@ -1,6 +1,7 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
+import { packagePeriodLabel } from './program-package-period.js';
 import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals, renderProgramLifecycleQueue } from './program-case-renewals.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
 const residentMode = applicantMode && new URLSearchParams(location.search).get('resident') === '1';
@@ -246,7 +247,7 @@ function renderStartPanel() {
   const packages = allPackages.filter((pkg) => pkg.current === true);
   const sourceOption = (pkg) => h('option', { value: pkg.id }, pkg.usesVerifiedReferences
     ? `${pkg.title} · verified references`
-    : `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`);
+    : `${pkg.programCode} · ${pkg.jurisdictionCode}${packagePeriodLabel(pkg, packages)} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`);
   const choices = h('select', { class: 'input input-wide', id: 'package-choice', required: true },
     h('option', { value: '' }, 'Choose a source package'), packages.map(sourceOption));
   if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
