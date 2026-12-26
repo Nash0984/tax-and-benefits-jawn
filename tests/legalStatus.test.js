@@ -32,7 +32,10 @@ test('the status on a day is the last step on or before it', () => {
   assert.equal(at('2026-02-01').state, 'proposed');
   assert.equal(at('2026-11-12').state, 'final');
   assert.equal(at('2026-12-10').state, 'challenged');
-  assert.deepEqual(at('2026-12-11'), {
+  const { steps, ...stopped } = at('2026-12-11');
+  assert.deepEqual(steps.map(({ label, since }) => [label, since]), [['Proposed', '2026-02-01'], ['Final', '2026-11-12'],
+    ['Challenged in court', '2026-11-20'], ['Stopped by a court', '2026-12-11']]);
+  assert.deepEqual(stopped, {
     state: 'stopped', label: 'Stopped by a court', since: '2026-12-11', checkedOn: '2026-12-26',
     source: { citation: 'Citation for stopped', url: 'https://agency.example.gov/stopped' }, covers: 'everyone', stopsAnswer: true,
   });
@@ -59,6 +62,12 @@ test('an order that covers everyone stops the answer from its date, and staff re
     assert.equal(error.details.legalStatus.since, '2026-12-11');
     return true;
   });
+});
+
+test('a version written after the order answers, because it already says what applies now', () => {
+  const later = { ...version(HISTORY), effective: { from: '2026-12-11' } };
+  assert.equal(legalStatusOn(later, '2026-12-26').state, 'stopped');
+  assert.equal(legalStatusOn(later, '2026-12-26').stopsAnswer, undefined);
 });
 
 test('an order that covers some people keeps the answer, and a lifted order brings it back', () => {

@@ -3,9 +3,9 @@ import { validRuleDate } from './dates.js';
 /** The field on a rule version that the rules library fills in. */
 export const LEGAL_STATUS_FIELD = 'legal_status';
 export const LEGAL_STATUS_LABELS = Object.freeze({
-  proposed: 'Proposed, not in effect',
+  proposed: 'Proposed',
   final: 'Final',
-  challenged: 'Challenged in court, still in effect',
+  challenged: 'Challenged in court',
   stopped: 'Stopped by a court',
   not_recorded: 'Legal status not recorded yet',
 });
@@ -38,19 +38,23 @@ export function legalStatusFault(version) {
 }
 
 /**
- * Where a rule stands on a day: proposed, final, challenged in court or stopped by a court, with the date, the source and
- * the day someone last checked. A lawsuit is only a label. Only an order that covers everyone stops an answer.
+ * Where a rule stands on a day: proposed, final, challenged in court or stopped by a court, with the date, the source,
+ * every step so far and the day someone last checked. A lawsuit is only a label. Only an order that covers everyone stops
+ * an answer, and only the answer of a version that began before the order: the library gives a rule a new version when it
+ * writes down what applies after one.
  */
 export function legalStatusOn(version, on) {
   const recorded = version?.[LEGAL_STATUS_FIELD];
-  const step = recorded?.steps.findLast((item) => item.on <= on);
+  const steps = recorded?.steps.filter((item) => item.on <= on) ?? [];
+  const step = steps.at(-1);
   if (!step) return { state: 'not_recorded', label: LEGAL_STATUS_LABELS.not_recorded };
   return {
     state: step.state,
     label: step.covers === 'some' ? 'Stopped by a court for some people' : LEGAL_STATUS_LABELS[step.state],
     since: step.on, checkedOn: recorded.checked_on, source: { citation: step.citation, url: step.url },
     ...(step.covers ? { covers: step.covers } : {}), ...(step.note ? { note: step.note } : {}),
-    ...(step.covers === 'everyone' ? { stopsAnswer: true } : {}),
+    steps: steps.map(({ state, on: since, citation, url, note }) => ({ label: LEGAL_STATUS_LABELS[state], since, citation, url, ...(note ? { note } : {}) })),
+    ...(step.covers === 'everyone' && version.effective?.from < step.on ? { stopsAnswer: true } : {}),
   };
 }
 

@@ -81,6 +81,12 @@ export function compareRuleRecords(older, newer, loadedOn) {
   const oldByKey = new Map(older.map((record) => [recordKey(record), record]));
   const newByKey = new Map(newer.map((record) => [recordKey(record), record]));
   const merged = new Map();
+  const addRow = (same, change) => {
+    const row = merged.get(same);
+    if (!row) { merged.set(same, change); return; }
+    row.rules.push(...change.rules);
+    if (![row.title, ...row.otherTitles ?? []].includes(change.title)) (row.otherTitles ??= []).push(change.title);
+  };
     for (const key of new Set([...oldByKey.keys(), ...newByKey.keys()])) {
     const was = oldByKey.get(key);
     const now = newByKey.get(key);
@@ -89,7 +95,11 @@ export function compareRuleRecords(older, newer, loadedOn) {
     const later = versions.flatMap(({ effective }) => [effective?.from, validRuleDate(effective?.to) ? shiftDay(effective.to, 1) : null])
       .filter((day) => day > loadedOn);
     const statusChange = legalStatusChange(was, now, loadedOn);
-    if (statusChange) merged.set(`status\n${key}`, statusChange);
+    if (statusChange) {
+      // One order or lawsuit can cover several rules. They share a row.
+      const { title, rules, ...shared } = statusChange;
+      addRow(JSON.stringify(shared), statusChange);
+    }
     let previous = null;
     let listed = false;
     for (const on of [loadedOn, ...new Set(later.sort())]) {
@@ -108,6 +118,8 @@ export function compareRuleRecords(older, newer, loadedOn) {
         ?? now?.versions.at(-1) ?? before;
       // No law sets an app's own setting, so a change to one is not a rule change.
       if (inspectRuleSources(record, told).appSetting) continue;
+      // A first record of a proposal is listed once, as its legal status.
+      if (!was && statusChange) break;
       const kind = !after ? 'ended' : !was ? 'new' : after.logic || before?.logic ? 'test' : 'figure';
       const documented = told.change?.reason !== before?.change?.reason;
       const change = {
@@ -126,12 +138,7 @@ export function compareRuleRecords(older, newer, loadedOn) {
       const oneRow = kind === 'figure' && change.after || kind === 'ended' && change.before;
       const same = JSON.stringify([kind, change.program, change.jurisdiction, change.before, change.after, change.starts, change.ends,
         change.why, change.source?.url ?? change.source?.citation, oneRow ? '' : change.title, oneRow ? '' : change.entries]);
-      const row = merged.get(same);
-      if (!row) merged.set(same, { ...change, rules: [record.id] });
-      else {
-        row.rules.push(record.id);
-        if (![row.title, ...row.otherTitles ?? []].includes(change.title)) (row.otherTitles ??= []).push(change.title);
-      }
+      addRow(same, { ...change, rules: [record.id] });
       if (kind === 'new' || kind === 'ended') break;
     }
   }

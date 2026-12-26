@@ -108,7 +108,7 @@ test('a new lawsuit or court order is listed as a change of legal status, and a 
   const [change, ...others] = compare(recorded(final), recorded(final, challenged));
   assert.equal(others.length, 0, 'a lawsuit changes no figure');
   assert.deepEqual([change.kind, change.before, change.after, change.starts, change.source.citation],
-    ['status', 'Final', 'Challenged in court, still in effect', '2026-12-20', 'Court, No. 1']);
+    ['status', 'Final', 'Challenged in court', '2026-12-20', 'Court, No. 1']);
 });
 
 test('a table lists only the entries that differ, and never guesses the unit of a large number', () => {
