@@ -7,6 +7,7 @@ import {
 import { applicationProgramCatalog } from '../src/applications/applicationProgramCatalog.js';
 import { staffReviewReasons } from '../src/programs/staffReviewReasons.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
+import { inspectPortfolioExpression } from '../src/rules/portfolioExpressions.js';
 import { runZ3 } from '../src/rules/z3Engine.js';
 import { packagePeriodLabel } from '../public/program-package-period.js';
 import { startTestServer } from './helpers/startTestServer.js';
@@ -133,6 +134,84 @@ test('a case keeps the limit for its policy date, and a package cannot open a ca
   assert.equal(income(march), true, '190% is under the March limit of 200%');
   assert.match(march.staffReviewReasons[0].detail, /60 or older or has a disability can still qualify/);
   assert.deepEqual(march.history[0].staffReviewReasons, march.staffReviewReasons);
+});
+
+test('cash assistance time limits match each jurisdiction’s law or plan', async () => {
+  const months = {
+    fr_co_tanf_lifetime_limit: 60, // 9 CCR 2503-6, 3.606.6
+    fr_ct_tanf_state_21month_limit: 36, // Conn. Gen. Stat. 17b-112(a)
+    fr_de_tanf_lifetime_limit: 36, // Delaware TANF State Plan, October 1, 2026
+    fr_de_tanf_48_month_limit: 36,
+    fr_ga_tanf_lifetime_limit: 48, // Ga. Comp. R. & Regs. 290-2-28-.11
+    fr_mo_tanf_lifetime_limit: 45, // Mo. Rev. Stat. 208.040.5(5)
+    fr_ri_tanf_48_month_limit: 60, // R.I. Gen. Laws 40-5.2-10(h)
+    fr_wi_tanf_lifetime_limit: 48, // Wis. Stat. 49.145(2)(n)
+  };
+  for (const [id, limit] of Object.entries(months)) {
+    const pkg = packageOn(id, '2026-12-26');
+    const [fact] = inspectPortfolioExpression(pkg.encodings.find((rule) => rule.id === id).z3Logic).requiredFacts;
+    assert.equal(await met(pkg, id, { [fact.name]: limit }), true, id);
+    assert.equal(await met(pkg, id, { [fact.name]: limit + 1 }), false, id);
+  }
+});
+
+test('dollar limits change on the day the law changes them', async () => {
+  const cases = [
+    // Social Security Administration notices: 90 FR 49047 and 91 FR 67380.
+    ['fr_fed_ssi_individual_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCents: 99400 }],
+    ['fr_fed_ssi_individual_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCents: 102900 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCouple: 149100 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCouple: 154400 }],
+    // IRS Notices 2024-80, 2025-67 and 2026-66.
+    ['fr_tax_savers_credit_agi_ceiling', '2025-12-31', { adjustedGrossIncome: 7900000 }],
+    ['fr_tax_savers_credit_agi_ceiling', '2026-01-01', { adjustedGrossIncome: 8050000 }],
+    ['fr_tax_savers_credit_agi_ceiling', '2027-01-01', { adjustedGrossIncome: 8300000 }],
+    // 35 ILCS 200/15-172(a), as amended by P.A. 104-852.
+    ['fr_cook_senior_freeze_income_cap', '2025-12-31', { annualHouseholdIncomeCents: 6500000 }],
+    ['fr_cook_senior_freeze_income_cap', '2026-01-01', { annualHouseholdIncomeCents: 7500000 }],
+    ['fr_chi_cook_senior_freeze_income', '2027-01-01', { grossAnnualIncomeCents: 7700000 }],
+    ['fr_chi_cook_senior_freeze_income', '2028-01-01', { grossAnnualIncomeCents: 7900000 }],
+  ];
+  for (const [id, date, values] of cases) {
+    const pkg = packageOn(id, date);
+    const [[name, limit]] = Object.entries(values);
+    assert.equal(await met(pkg, id, values), true, `${id} on ${date}`);
+    assert.equal(await met(pkg, id, { [name]: limit + 1 }), false, `${id} on ${date}`);
+  }
+});
+
+test('local and first-application income limits use the measure in force on the date', async () => {
+  // Municipal Code of Chicago 11-12-545(d)(1) follows Illinois LIHEAP: 60% of state median income, then 300% of poverty.
+  const chicago = 'fr_chi_ubr_income_400fpl';
+  assert.equal(await met(packageOn(chicago, '2026-09-30'), chicago, { monthlyGrossIncome: 6000, stateMedianIncome: 10000 }), true);
+  assert.equal(await met(packageOn(chicago, '2026-09-30'), chicago, { monthlyGrossIncome: 6001, stateMedianIncome: 10000 }), false);
+  assert.equal(await met(packageOn(chicago, '2026-10-01'), chicago, { monthlyGrossIncome: 6000, federalPovertyLevel: 2000 }), true);
+  assert.equal(await met(packageOn(chicago, '2026-10-01'), chicago, { monthlyGrossIncome: 6001, federalPovertyLevel: 2000 }), false);
+  // Philadelphia City Council Resolution 250955, adopted December 11, 2025.
+  const repairs = 'fr_phl_bsrp_income_ami80';
+  const income = { grossAnnualIncomeCents: 10000000, ami100PctCents: 10000000 };
+  assert.equal(await met(packageOn(repairs, '2025-12-10'), repairs, income), false);
+  assert.equal(await met(packageOn(repairs, '2025-12-11'), repairs, income), true);
+  // Nevada Eligibility and Payments Manual A-650.2. The limit is for applicants, not for families in the program.
+  const nevada = 'fr_nv_tanf_income_37fpl';
+  const pkg = packageOn(nevada, '2026-12-26');
+  assert.equal(await met(pkg, nevada, { monthlyGrossIncome: 2600, federalPovertyLevel: 2000 }), true);
+  assert.equal(await met(pkg, nevada, { monthlyGrossIncome: 2601, federalPovertyLevel: 2000 }), false);
+  assert.match(staffReviewReasons(pkg, 'nv', '2026-12-26', 'renewal').staffReviewReasons[0].detail, /Do not use its result for a family that already receives TANF/);
+  // 55 Pa. Code 601.104(a) says 2 months. July 1 to September 1 is 62 days.
+  const bill = 'fr_pa_doc_utility_bill_60d';
+  assert.equal(await met(packageOn(bill, '2026-12-26'), bill, { documentAgeDays: 62 }), true);
+  assert.equal(await met(packageOn(bill, '2026-12-26'), bill, { documentAgeDays: 63 }), false);
+});
+
+test('Kansas cash income and the Marketplace floor go to staff with the reason', () => {
+  const kansas = packageOn('fr_ks_tanf_income_38fpl', '2026-12-26');
+  assert.equal(kansas.encodings.some(({ id }) => id === 'fr_ks_tanf_income_38fpl'), false);
+  assert.match(kansas.manualRules[0].reason, /compare countable income with the need standard/);
+  const marketplace = packageOn('fr_fed_cross_marketplace_min_pct', '2026-12-26');
+  assert.equal(marketplace.encodings.some(({ id }) => id === 'fr_fed_cross_marketplace_min_pct'), false);
+  assert.match(marketplace.manualRules[0].reason, /Enter 138 where Medicaid covers adults and 100 elsewhere/);
+  assert.ok(marketplace.requiredFacts.some(({ name }) => name === 'marketplaceMinPct'), 'staff still enter the floor');
 });
 
 test('Kentucky SNAP income goes to staff with the reason, because the manual gives two limits', () => {

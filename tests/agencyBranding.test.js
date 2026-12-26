@@ -111,6 +111,12 @@ test('agency branding supports every mode, keeps tenant settings separate, and a
     body: brandingUpdate(saved.json, { primaryColor: '#FFFFFF' }),
   });
   assert.equal(rejectedInvalidTheme.status, 400);
+  const rejectedOnGrayPages = await call(ALPHA_HOST, '/api/admin/agency-branding', {
+    method: 'PUT', as: alphaAdmin,
+    body: brandingUpdate(saved.json, { primaryColor: '#767676' }),
+  });
+  assert.equal(rejectedOnGrayPages.status, 400);
+  assert.match(rejectedOnGrayPages.json.message, /too faint to read on the darkest part of the gray page/);
   const rejectedActiveContent = await call(ALPHA_HOST, '/api/admin/agency-branding', {
     method: 'PUT', as: alphaAdmin,
     body: brandingUpdate(saved.json, { logoDataUrl: 'data:image/svg+xml,<svg onload=alert(1)>' }),
