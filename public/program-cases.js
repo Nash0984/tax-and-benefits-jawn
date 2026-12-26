@@ -359,7 +359,6 @@ async function staffStart() {
   try {
     const session = await requireStaff();
     activeStaffRole = session.user?.role || null;
-    lifecycleQueueToggle.hidden = false;
     lifecycleQueueToggle.onclick = () => {
       showLifecycleQueue = !showLifecycleQueue;
       showEmergencyOrders = false;
@@ -367,7 +366,6 @@ async function staffStart() {
       if (currentCase) renderSelected();
       else renderStartPanel();
     };
-    emergencyOrdersToggle.hidden = false;
     emergencyOrdersToggle.onclick = () => {
       showEmergencyOrders = !showEmergencyOrders;
       showLifecycleQueue = false;
@@ -394,13 +392,15 @@ async function staffStart() {
     document.getElementById('mode-kicker').textContent = 'CASE MANAGEMENT · SOURCE-BOUND RULE CHECKS';
     document.getElementById('page-description').textContent = 'Create a separate program record, review its named sources, and record an explicit staff decision.';
     await loadCatalog();
+    appealQueue = (await api('/api/program-case-appeals')).appeals || [];
+    // Everything is loaded before the first draw, so nothing a person has started typing is drawn over.
     await refreshCases();
+    lifecycleQueueToggle.hidden = false;
+    emergencyOrdersToggle.hidden = false;
     document.getElementById('case-policy-review-filter').hidden = false;
     document.getElementById('case-evidence-review-filter').hidden = false;
     policyReviewFilter.onchange = filterCases;
     evidenceReviewFilter.onchange = filterCases;
-    appealQueue = (await api('/api/program-case-appeals')).appeals || [];
-    if (!selectedId) renderStartPanel();
   } catch (error) {
     errorScreen('Program cases unavailable', error, staffStart);
   }
