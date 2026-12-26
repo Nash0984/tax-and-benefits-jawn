@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c0bb2e0ede0561228f24ccbe",
+  "programCode": "nc_snap",
+  "jurisdictionCode": "nc",
+  "rules": [
+    {
+      "id": "fr_nc_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_snap",
+      "ruleName": "North Carolina SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "North Carolina SNAP net monthly income must not exceed 100% FPL. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "9bfbe8b70e6216067a6b2030",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-snap-variant-2.rules.ts",
+        "sha256": "975b7af040a79eaa91d977a5f563c1d3b5246c98c1700c04e372dbf483be396d"
+      }
+    },
+    {
+      "id": "fr_nc_snap_gross_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_snap",
+      "ruleName": "North Carolina SNAP gross income limit: 200% of the federal poverty level",
+      "description": "The limit is 200% of the federal poverty level. It applies from July 1, 2010. This limit covers households that qualify through North Carolina’s broad-based categorical eligibility. North Carolina has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "North Carolina DHHS, FNS 220.02(E) and FNS 360.02 (October 1, 2026); USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2010-07-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through North Carolina’s broad-based categorical eligibility. North Carolina has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through North Carolina’s broad-based categorical eligibility. North Carolina has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "bb83d300148ccd79b8286148",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/NC/snap/fr-nc-snap-gross-130fpl.json",
+        "sha256": "16e118f4aa71c5338cd20371a9ceffbef711cb2cce166fe2c8d0a01aed96414d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

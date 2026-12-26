@@ -11,7 +11,7 @@ import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
 import { inspectPortfolioExpression } from '../rules/portfolioExpressions.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { evaluateSnapBenefit } from './snapBenefitEvaluation.js';
-import { communityEngagementGap } from './communityEngagementNotice.js';
+import { staffReviewReasons } from './staffReviewReasons.js';
 
 export function createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver = runZ3 }) {
   const inFlight = new Set();
@@ -71,10 +71,9 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
       : programCaseProviderSnapshot(settings, agencyId);
     const runId = randomUUID();
     const inputHash = evidenceHash(input);
-    const engagementGap = communityEngagementGap(packageValue, row.jurisdiction_code, row.policy_date, 'application');
     const evidence = { compilerVersion: 'portfolio-smtlib-v1', llmStatus: provider.enabled ? 'not_called' : 'disabled', solver: null,
       manualRules: packageValue.manualRules, completeEligibilityDetermination: false,
-      ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}) };
+      ...staffReviewReasons(packageValue, row.jurisdiction_code, row.policy_date, 'application') };
     const persistEvidence = () => db.prepare('UPDATE program_case_evaluations SET result_json=? WHERE id=? AND agency_id=?')
       .run(JSON.stringify(evidence), runId, agencyId);
     const assertCurrent = () => {
