@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseRuntimeConfig } from './config/runtimeConfig.js';
 import { createLogger, safeErrorMessage } from './observability/logger.js';
-import { startRateLimitCleanup } from './server/rateLimiter.js';
+import { deleteExpiredRateLimitRows } from './server/rateLimiter.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { createServer } from './server/createServer.js';
@@ -33,7 +33,6 @@ const bootstrapLogger = createLogger({
 let logger = bootstrapLogger;
 let platformPool = null;
 let server = null;
-let stopRateLimitCleanup = () => {};
 let tenants = [];
 let stage = 'runtime_configuration';
 
@@ -137,7 +136,7 @@ try {
     logger,
   });
 
-  stopRateLimitCleanup = startRateLimitCleanup({ pool: platformPool, logger });
+  await deleteExpiredRateLimitRows({ pool: platformPool, logger });
 
   stage = 'platform_owner_check';
   const ownerClaimed = await platformOwner.hasOwner();
@@ -184,7 +183,6 @@ try {
   for (const signal of ['SIGINT', 'SIGTERM']) {
     process.once(signal, () => {
       logger.info('server.stopping', { message: `Received ${signal}; closing server cleanly.`, signal });
-      stopRateLimitCleanup();
       server.close(async (error) => {
         if (error) logger.error('server.shutdown_failed', { reason: safeErrorMessage(error), error });
         for (const tenant of tenants) {
@@ -206,7 +204,6 @@ try {
     reason: safeErrorMessage(error),
     error,
   });
-  stopRateLimitCleanup();
   if (server?.listening) {
     await new Promise((resolve) => server.close(resolve));
   }

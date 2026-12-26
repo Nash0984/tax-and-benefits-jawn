@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
 import { createServer } from '../src/server/createServer.js';
-import { createPostgresRateLimiter, startRateLimitCleanup } from '../src/server/rateLimiter.js';
+import { createPostgresRateLimiter, deleteExpiredRateLimitRows } from '../src/server/rateLimiter.js';
 import { parseRuntimeConfig } from '../src/config/runtimeConfig.js';
 import { clientIpForRequest } from '../src/server/httpHelpers.js';
 import { createLogger } from '../src/observability/logger.js';
@@ -194,28 +194,60 @@ test('stored keys need the server secret to be matched to an address', async () 
   assert.equal(stored.includes(unkeyed), false);
 });
 
-test('old rows are deleted at start and then on a timer until stopped', async (t) => {
-  t.mock.timers.enable({ apis: ['setInterval'] });
+test('old rows are deleted at start, and a failure there is logged without stopping the server', async () => {
   const deletes = [];
   const lines = [];
   const logger = createLogger({ stdout: { write: (line) => lines.push(line) }, stderr: { write: (line) => lines.push(line) } });
-  let fail = false;
-  const pool = { async query(sql) {
-    deletes.push(sql);
-    if (fail) throw new Error('down');
-    return { rowCount: 0 };
-  } };
-  const stop = startRateLimitCleanup({ pool, intervalMs: 1000, logger });
+  await deleteExpiredRateLimitRows({ pool: { async query(sql) { deletes.push(sql); } }, logger });
   assert.equal(deletes.length, 1);
-  t.mock.timers.tick(1000);
-  assert.equal(deletes.length, 2);
-  fail = true;
-  t.mock.timers.tick(1000);
-  await new Promise(setImmediate);
+  assert.match(deletes[0], /^DELETE FROM platform_rate_limit_windows/);
+  assert.equal(lines.length, 0);
+  await deleteExpiredRateLimitRows({ pool: { async query() { throw new Error('down'); } }, logger });
   assert.equal(lines.some((line) => line.includes('rate_limit.cleanup_failed')), true);
-  stop();
-  t.mock.timers.tick(5000);
-  assert.equal(deletes.length, 3);
+});
+
+test('rows are deleted after their window ends, and an unused limiter never queries', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.parse('2026-12-26T12:00:00.000Z') });
+  const settle = () => new Promise(setImmediate);
+  const rows = new Map();
+  let deletes = 0;
+  const pool = { ending: false, async query(sql, values) {
+    if (sql.startsWith('DELETE')) {
+      deletes += 1;
+      for (const [key, expires] of rows) if (expires <= values[0]) rows.delete(key);
+      return { rowCount: 0 };
+    }
+    rows.set(values[1], values[3]);
+    return { rows: [{ hit_count: '1', expires_at_ms: String(values[3]) }] };
+  } };
+  const logger = { info() {}, error() {} };
+  const limiter = createPostgresRateLimiter({ pool, scope: 'sign_ins', limit: 2, windowMs: 60_000, logger });
+
+  t.mock.timers.tick(3_600_000);
+  await settle();
+  assert.equal(deletes, 0, 'an unused limiter never queries');
+
+  await limiter.hit('203.0.113.1');
+  t.mock.timers.tick(50_000);
+  await limiter.hit('203.0.113.2');
+  t.mock.timers.tick(11_000);
+  await settle();
+  assert.equal(deletes, 1);
+  assert.equal(rows.size, 1, 'the later row has not expired yet');
+  t.mock.timers.tick(61_000);
+  await settle();
+  assert.equal(deletes, 2);
+  assert.equal(rows.size, 0);
+
+  t.mock.timers.tick(24 * 3_600_000);
+  await settle();
+  assert.equal(deletes, 2, 'nothing repeats once the limiter is unused');
+
+  await limiter.hit('203.0.113.3');
+  pool.ending = true;
+  t.mock.timers.tick(61_000);
+  await settle();
+  assert.equal(deletes, 2, 'a server that is closing its database does not query it');
 });
 
 test('a hosted start without a server secret still starts, and says the secret is not set', () => {
