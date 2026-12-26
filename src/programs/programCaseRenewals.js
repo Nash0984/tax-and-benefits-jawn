@@ -22,6 +22,7 @@ import { staffReviewReasons } from './staffReviewReasons.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
 import { buildRenewalReport } from './programRenewalReporting.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
+import { dueDateChanges } from './programEmergencyOrders.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
@@ -88,7 +89,7 @@ function applicantSnapshot(snapshot) {
 }
 
 export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, access,
-  medicaidRenewalRuleStore, solver = runZ3 }) {
+  medicaidRenewalRuleStore, emergencyOrders, solver = runZ3 }) {
   const now = () => clock().toISOString();
   const actorFor = actorIdentifier;
   const findEvent = (caseId, eventId) => {
@@ -219,6 +220,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         eventType: row.event_type, initiationMode: row.initiation_mode ?? 'resident_submitted',
         status: row.status, version: row.version,
         effectiveOn: row.effective_on, changeCategory: row.change_category, dueOn: row.due_on,
+        dueDateChanges: dueDateChanges(db, agencyId, row.event_type, row.event_id),
         deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
         ...(exParte ? { exParteSummary: {
           pathway: exParte.pathway,
@@ -283,6 +285,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       ? buildMedicaidRenewalNoticeDraft(snapshot.exParte, currentDecision) : null;
     return { ...(applicant ? applicantSnapshot(snapshot) : snapshot),
       correctionRequest: returned?.snapshot.correctionRequest ?? null,
+      dueDateChanges: dueDateChanges(db, agencyId, row.event_type, row.id),
       evidence: evidenceRows(row.id, applicant),
       revisions: applicant ? revisions.map(({ snapshot: saved, ...revision }) =>
         ({ ...revision, snapshot: applicantSnapshot(saved) })) : revisions,
@@ -319,6 +322,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       appendRevision(row, 'draft_created', `person:${person.personId}`);
       audit(`person:${person.personId}`, 'program.lifecycle_event_created', caseRow,
         { eventId: id, eventType: body.eventType, dueOn: deadline?.dueOn ?? null, deadlineRevision: deadline?.revision ?? null });
+      emergencyOrders?.applyToCase(caseRow.id);
     });
     return eventView(findEvent(caseId, id), true);
   }
@@ -680,6 +684,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         ruleReleaseRevision: exParte.ruleCheck.release.revision,
         automaticEligibilityDecision: false,
       });
+      emergencyOrders?.applyToCase(caseRow.id);
     });
     return eventView(findEvent(caseId, id));
   }

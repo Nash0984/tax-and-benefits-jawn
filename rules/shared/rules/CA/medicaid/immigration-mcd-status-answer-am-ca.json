@@ -1,0 +1,199 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-am.ca",
+  "title": "California: Medicaid answer for 1 immigration status",
+  "description": "California answer in Medicaid for the statuses am. Any other status takes the federal answer.",
+  "statement": "California keeps full Medi-Cal for Amerasians, with its own money for those without a green card. From July 1, 2027 California law limits a person without a green card to emergency and pregnancy care, and one with a green card keeps full Medi-Cal. Answer: Yes, full Medi-Cal until June 30, 2027, then only with a green card. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: am (Amerasian). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+                "quote": "| Amerasian Immigrant | Yes | Yes | No – Exempt | No | E | N/A | Full Scope | Full Scope | Full Scope |",
+                "quote_sha256": "6800ce0bbcd7292ef391cd8600b2152587bea7ab913409b58571d22461959eda",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+          "quote": "| Amerasian Immigrant | Yes | Yes | No – Exempt | No | E | N/A | Full Scope | Full Scope | Full Scope |",
+          "quote_sha256": "6800ce0bbcd7292ef391cd8600b2152587bea7ab913409b58571d22461959eda",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+          "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The California records for refugees and seven other groups already followed this letter and left Amerasians out.",
+      "title": "California: Medicaid answer for 1 immigration status"
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.5(c)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+                "quote": "(2) Beginning July 1, 2027, an individual who has an immigration status described in Section 1641 of Title 8 of the United States Code, but is not described in Section 1396b(v)(5) of Title 42 of the United States Code shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition",
+                "quote_sha256": "842ccb5e8c714306bc5f3e90719d6d4fa732fa82a9e0b99c952e4f70d861a02d",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants",
+                "quote_sha256": "a13ca6a084e1220db6576d549c7431c95c78247bd01c69250952f556bbfb3653",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.5(c)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+          "quote": "(2) Beginning July 1, 2027, an individual who has an immigration status described in Section 1641 of Title 8 of the United States Code, but is not described in Section 1396b(v)(5) of Title 42 of the United States Code shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition",
+          "quote_sha256": "842ccb5e8c714306bc5f3e90719d6d4fa732fa82a9e0b99c952e4f70d861a02d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants",
+          "quote_sha256": "a13ca6a084e1220db6576d549c7431c95c78247bd01c69250952f556bbfb3653",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "An Amerasian with a green card stays in federal Medicaid. Children, pregnant people and people who receive SSI, CalWORKs or foster care keep full Medi-Cal.",
+      "title": "California: Medicaid answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Amerasian in California: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian in California from 2027-07-01: Some people or some places",
+      "on": "2027-07-01",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/medicaid/immigration-mcd-status-answer-am-ca.json"
+    }
+  ]
+}

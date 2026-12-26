@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-92e6bb113ae363eaf780def8",
+  "programCode": "ct_tanf",
+  "jurisdictionCode": "ct",
+  "rules": [
+    {
+      "id": "fr_ct_tanf_state_21month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ct",
+      "programCode": "ct_tanf",
+      "ruleName": "Connecticut Temporary Family Assistance time limit: 36 months",
+      "description": "The limit is 36 months. It applies from April 1, 2024. The month being checked counts. Some families are exempt from this limit, and others can get six-month extensions. The lifetime maximum is 60 months.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 36))",
+      "statutoryCitation": "Conn. Gen. Stat. 17b-112(a) to (c)",
+      "effectiveDate": "2024-04-01",
+      "limitNotes": {
+        "application": "The month being checked counts. Some families are exempt from this limit, and others can get six-month extensions. The lifetime maximum is 60 months.",
+        "renewal": "The month being checked counts. Some families are exempt from this limit, and others can get six-month extensions. The lifetime maximum is 60 months."
+      },
+      "key": "5c20290b98060e485db5cc40",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/CT/tanf/fr-ct-tanf-state-21month-limit.json",
+        "sha256": "353f44d50c99deb01df07f77485b029452fa49d59e5c9df38165fe430fe8b8f8"
+      }
+    },
+    {
+      "id": "fr_ct_tanf_income_30fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ct",
+      "programCode": "ct_tanf",
+      "ruleName": "Connecticut TFA — Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS § 17b-112)",
+      "description": "Connecticut TFA gross income ceiling: gross monthly income must not exceed the CT DSS TFA payment standard, which for a family of three is approximately $628/month (CT DSS FY2025 TFA payment schedule). This corresponds to approximately 30% of the Federal Poverty Level for a 3-person household ($2,072/month at 100% FPL in 2025). TFA grants are differential payments: benefit = payment_standard − income. Income at or above the payment standard produces zero benefit and categorical ineligibility. Actual standard is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 30 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 30 federalPovertyLevel)))",
+      "statutoryCitation": "CGS § 17b-112; CGS §§ 17b-112 through 17b-112b; CT DSS TFA Policy Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CT_AXIOMS"
+      ],
+      "key": "df75ae69ed3d7c135be1ff7c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ct.rules.ts",
+        "sha256": "35e4de48f9bb0899978f50b74e9a5c2a3391284cc0deb720c023f47a4149212d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

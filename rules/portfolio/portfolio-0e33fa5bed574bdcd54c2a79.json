@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0e33fa5bed574bdcd54c2a79",
+  "programCode": "ccdf_ga",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_ccdf_85smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ccdf_ga",
+      "ruleName": "Georgia CAPS child care income limit to first qualify: 40% of state median income",
+      "description": "The limit is 40% of state median income. It applies from October 6, 2025 through March 1, 2026.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 40 stateMedianIncome)))",
+      "statutoryCitation": "Georgia DECAL, CAPS Policy, Appendix A, and letters to families of October 6, 2025 and March 2, 2026",
+      "effectiveDate": "2025-10-06",
+      "effectiveThrough": "2026-03-01",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. A family already in the program stays eligible up to 85% of state median income."
+      },
+      "key": "8cd5eaea1d30c627410d980a",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/GA/child-care-assistance-ccdf/fr-ga-ccdf-85smi.json",
+        "sha256": "862e445ed0f8fa655e49d87daf4857cfe3cdbf97873f7d913cf518e3f892c925"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

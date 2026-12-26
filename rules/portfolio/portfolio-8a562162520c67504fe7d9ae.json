@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-8a562162520c67504fe7d9ae",
+  "programCode": "ccdf_md",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_ccdf_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "md",
+      "programCode": "ccdf_md",
+      "ruleName": "Maryland Child Care Scholarship income limit to first qualify: 75% of state median income",
+      "description": "The limit is 75% of state median income. It applies from May 23, 2022. Maryland uses the median income table for federal fiscal year 2025.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 75 stateMedianIncome)))",
+      "statutoryCitation": "Maryland State Department of Education, Child Care Scholarship briefing (February 4, 2026) and bill implementation (June 12, 2026)",
+      "effectiveDate": "2022-05-23",
+      "limitNotes": {
+        "application": "Maryland uses the median income table for federal fiscal year 2025.",
+        "renewal": "This limit is for a first application. A family already in the program stays eligible up to 85% of state median income."
+      },
+      "key": "d77c16920ac53901db062601",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/MD/child-care-assistance-ccdf/fr-md-ccdf-60smi.json",
+        "sha256": "52d520e0773dac0b213e4e35e4dec270240bc6a27888558aafc623d0dd7e5d14"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

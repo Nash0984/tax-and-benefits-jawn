@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-097cf2c1585f3fda44ebb022",
+  "programCode": "COOK_SENIOR_FREEZE",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_cook_senior_freeze_age_65",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Age 65+ Requirement (35 ILCS 200/15-172)",
+      "description": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= applicantAge 65))",
+      "statutoryCitation": "35 ILCS 200/15-172",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "4bc97c29975fa97a1d157988",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    },
+    {
+      "id": "fr_cook_senior_freeze_income_cap",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County senior freeze household income limit: $65,000",
+      "description": "The limit is $65,000. It applies from January 1, 2017 through December 31, 2025. Use a policy date in the taxable year, and the household’s income for the calendar year before it.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= annualHouseholdIncomeCents 6500000))",
+      "statutoryCitation": "35 ILCS 200/15-172(a), maximum income limitation, as amended by P.A. 104-852",
+      "effectiveDate": "2017-01-01",
+      "effectiveThrough": "2025-12-31",
+      "limitNotes": {
+        "application": "Use a policy date in the taxable year, and the household’s income for the calendar year before it."
+      },
+      "key": "6047fffa86500338c0790dbf",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/COOK/cook-county-senior-freeze/fr-cook-senior-freeze-income-cap.json",
+        "sha256": "f7cb2a8981f21d78f6d726d47669def732e54c60699f1401bb637dd63331b684"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
