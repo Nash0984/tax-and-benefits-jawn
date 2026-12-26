@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-58c402e3727672c916560abc",
+  "programCode": "ccdf_in",
+  "jurisdictionCode": "in",
+  "rules": [
+    {
+      "id": "fr_in_ccdf_127fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "ccdf_in",
+      "ruleName": "Indiana child care assistance income limit to first qualify: 135% of the federal poverty level",
+      "description": "The limit is 135% of the federal poverty level. It applies from April 5, 2026.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 135 federalPovertyLevel)))",
+      "statutoryCitation": "Indiana FSSA, CCDF and On My Way Pre-K Policy Manual 1.1 (October 4, 2026)",
+      "effectiveDate": "2026-04-05",
+      "limitNotes": {
+        "renewal": "This limit is for a first application. A family already in the program has a higher limit. Check Indiana’s table of income limits to stay on CCDF."
+      },
+      "key": "9fdddc0c96456979ab9b4414",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/IN/child-care-assistance-ccdf/fr-in-ccdf-127fpl.json",
+        "sha256": "2b49969785fb323d79949992e88dda33559da11332ee36639361c9a8aaa141cb"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

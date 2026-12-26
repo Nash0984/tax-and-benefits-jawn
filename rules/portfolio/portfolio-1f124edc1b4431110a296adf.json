@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1f124edc1b4431110a296adf",
+  "programCode": "ccdf_de",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_ccdf_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "ccdf_de",
+      "ruleName": "Delaware Purchase of Care income limit to first qualify: 225% of the federal poverty level",
+      "description": "The limit is 225% of the federal poverty level. It applies from October 1, 2026. Delaware raised this limit from 200% on October 1, 2026. Its manual still prints 200% until it is amended.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 225 federalPovertyLevel)))",
+      "statutoryCitation": "Delaware DSSM 11003.9.1; Delaware DSS, Purchase of Care Income Limits",
+      "effectiveDate": "2026-10-01",
+      "limitNotes": {
+        "application": "Delaware raised this limit from 200% on October 1, 2026. Its manual still prints 200% until it is amended.",
+        "renewal": "This limit is for a first application. At renewal the limit is 325% of the poverty level."
+      },
+      "key": "8136d3216597815dc7796064",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/DE/child-care-assistance-ccdf/fr-de-ccdf-185fpl.json",
+        "sha256": "49b68c7c28ae115674c5089d54bbf4c75fb08f57b322300222d9bcff722e3d1a"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

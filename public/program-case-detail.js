@@ -4,6 +4,7 @@ import { policyBindingPanel } from './program-case-policy.js';
 import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evidence.js';
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
+import { informationOnFilePanel } from './information-on-file.js';
 import { noticeAppealPanels } from './program-case-notices.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote, ruleEvidenceGuideLink, staffNoteBoxes } from './evidence-help.js';
@@ -66,7 +67,7 @@ function caseHeader(view) {
 }
 
 function residentInterviewPanel(interview) {
-  return h('section', { class: 'pc-panel' },
+  return h('section', { class: 'pc-panel', id: 'filed-resident-interview', tabindex: '-1' },
     h('h3', {}, 'Filed resident interview'),
     h('p', { class: 'pc-muted' }, 'Information reported by the resident in the test application. These answers are not staff-verified facts or a state submission.'),
     h('p', {}, `Signed by ${interview.signedName} · ${time(interview.signedAt)}`),
@@ -350,7 +351,8 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const snapWorkflow = view.package?.caseWorkflow === 'snap-benefit';
   const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
-  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
+  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions),
+    ...(!applicant && view.informationOnFile ? [informationOnFilePanel(view, actions)] : []), policyPanel, factsPanel(view, applicant, actions, status)];
   children.splice(1, 0, ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean));
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));

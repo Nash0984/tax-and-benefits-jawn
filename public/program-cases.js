@@ -2,6 +2,7 @@ import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
 import { packagePeriodLabel } from './program-package-period.js';
+import { renderEmergencyOrders } from './emergency-orders.js';
 import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals, renderProgramLifecycleQueue } from './program-case-renewals.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
 const residentMode = applicantMode && new URLSearchParams(location.search).get('resident') === '1';
@@ -15,6 +16,7 @@ const content = document.getElementById('case-content');
 const pageStatus = document.getElementById('page-status');
 const signOut = document.getElementById('sign-out');
 const lifecycleQueueToggle = document.getElementById('lifecycle-queue-toggle');
+const emergencyOrdersToggle = document.getElementById('emergency-orders-toggle');
 let catalog = { packages: [] };
 let cases = [];
 let caseListRequest = 0;
@@ -26,6 +28,7 @@ let staffSignoutWired = false;
 let preselectedPackageId = '';
 let activeStaffRole = null;
 let showLifecycleQueue = false;
+let showEmergencyOrders = !applicantMode && location.hash === '#emergency-orders';
 // Controls only: never retain queue rows or case/person data in this selection.
 let lifecycleQueueSelection = {};
 window.addEventListener('pagehide', () => { lifecycleQueueSelection = {}; });
@@ -158,6 +161,7 @@ function renderRail() {
 
 async function openCase(id) {
   showLifecycleQueue = false;
+  showEmergencyOrders = false;
   updateLifecycleQueueToggle();
   selectedId = id;
   renderRail();
@@ -183,6 +187,7 @@ async function openCase(id) {
 
 async function openQueueCase(id, eventId) {
   showLifecycleQueue = false;
+  showEmergencyOrders = false;
   updateLifecycleQueueToggle();
   await openCase(id);
   const report = content.querySelector(`[data-lifecycle-event="${CSS.escape(eventId)}"]`);
@@ -195,6 +200,7 @@ async function openQueueCase(id, eventId) {
 
 function updateLifecycleQueueToggle() {
   lifecycleQueueToggle.textContent = showLifecycleQueue ? 'Back to program cases' : 'Renewal and change queue';
+  emergencyOrdersToggle.textContent = showEmergencyOrders ? 'Back to program cases' : 'Emergency orders';
 }
 
 function showAccessCode(result, id) {
@@ -212,6 +218,10 @@ function showAccessCode(result, id) {
 function renderSelected() {
   if (showLifecycleQueue && !applicantMode) {
     content.replaceChildren(renderLifecycleQueue());
+    return;
+  }
+  if (showEmergencyOrders) {
+    content.replaceChildren(renderEmergencyOrders({ setStatus }));
     return;
   }
   if (!currentCase) {
@@ -237,6 +247,10 @@ async function reloadSelectedCase() {
 function renderStartPanel() {
   if (showLifecycleQueue && !applicantMode) {
     content.replaceChildren(renderLifecycleQueue());
+    return;
+  }
+  if (showEmergencyOrders) {
+    content.replaceChildren(renderEmergencyOrders({ setStatus }));
     return;
   }
   if (applicantMode) {
@@ -348,9 +362,19 @@ async function staffStart() {
     lifecycleQueueToggle.hidden = false;
     lifecycleQueueToggle.onclick = () => {
       showLifecycleQueue = !showLifecycleQueue;
+      showEmergencyOrders = false;
       updateLifecycleQueueToggle();
       if (currentCase) renderSelected();
       else renderStartPanel();
+    };
+    emergencyOrdersToggle.hidden = false;
+    emergencyOrdersToggle.onclick = () => {
+      showEmergencyOrders = !showEmergencyOrders;
+      showLifecycleQueue = false;
+      updateLifecycleQueueToggle();
+      if (currentCase) renderSelected();
+      else renderStartPanel();
+      if (showEmergencyOrders) document.getElementById('emergency-orders-heading').focus();
     };
     updateLifecycleQueueToggle();
     try {
