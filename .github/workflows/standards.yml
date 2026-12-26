@@ -57,6 +57,11 @@ jobs:
       - name: Fail if a test was skipped
         run: |
           ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rule-changes-pictures
+          path: generated-artifacts/design-rule-changes-*
   tests:
     name: Tests
     runs-on: ubuntu-latest
