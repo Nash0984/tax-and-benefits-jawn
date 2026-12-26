@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-04-02"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,53 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Michigan Department of Labor and Economic Opportunity, March 27, 2025",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MI row: \"14-26 20 weeks or $1,000 in CY\" | July 2025 table: \"14-26 20 weeks or $1,000 in CY\"",
-          "quote_sha256": "788be58f9201ca05f4f13b78dfa1499fae5b4b1116b1ba5106ef42c277d687fa"
+          "url": "https://www.michigan.gov/leo/news/2025/03/27/increased-unemployment-benefits-and-added-weeks-go-into-effect-april-2",
+          "quote": "since the new 26-week maximum applies only to new claims filed on April 2 or later.",
+          "quote_sha256": "848c77a4e3f38a802caf052ee411985efdc1c9299b26c2e5c06a535e0db7fc21",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Department of Labor and Economic Opportunity, March 27, 2025",
+          "role": "sets",
+          "url": "https://www.michigan.gov/leo/news/2025/03/27/increased-unemployment-benefits-and-added-weeks-go-into-effect-april-2",
+          "quote": "(The minimum number of weeks a worker can be eligible for benefits will still be 14.)",
+          "quote_sha256": "c5ed00d2668555e30ab5ca42e7660606984ed91f46a2767df1067c79436c40af",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims filed on or after April 2, 2025. Before that the most was 20 weeks. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-04-02",
+      "on": "2025-04-02",
+      "facts": {},
+      "expect": {
+        "min": 14,
+        "max": 26
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 14,
         "max": 26
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MI row: \"14-26 20 weeks or $1,000 in CY\" | July 2025 table: \"14-26 20 weeks or $1,000 in CY\"",
-          "quote_sha256": "788be58f9201ca05f4f13b78dfa1499fae5b4b1116b1ba5106ef42c277d687fa"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

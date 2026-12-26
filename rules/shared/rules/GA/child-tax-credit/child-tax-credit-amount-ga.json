@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ga",
+  "title": "Georgia tax credit for a qualifying child, tax years 2026 and later",
+  "description": "The Georgia credit for each child under 6, before it is limited to the tax owed.",
+  "statement": "The credit is $250 for each qualifying child who has not reached age 6. It starts with tax year 2026. The law sets no income limit of its own, but the child must meet the federal child tax credit meaning of a qualifying child. It is not refundable: it cannot be more than the Georgia tax owed, which this rule does not compute, and unused credit is lost.",
+  "program": "child-tax-credit",
+  "agency": "Georgia Department of Revenue",
+  "jurisdiction": "GA",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            25000,
+            {
+              "fact": "qualifying_children_under_6"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. 48-7-29.27(b), added by 2025 House Bill 136, section 1-2",
+          "role": "sets",
+          "url": "https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download",
+          "locator": "48-7-29.27(b)",
+          "quote": "For taxable years beginning on or after January 1, 2026, a taxpayer shall be allowed a credit against the tax imposed by Code Section 48-7-20 in an amount equal to $250.00 for each qualifying child of the taxpayer.",
+          "quote_sha256": "e525e2f029522f9fa7087b562cc9def3ab4d02cadc09a5fc6d513346e1d3d482",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "O.C.G.A. 48-7-29.27(a)",
+          "role": "sets",
+          "url": "https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download",
+          "locator": "48-7-29.27(a)",
+          "quote": "As used in this Code section, the term 'qualifying child' shall have the same meaning as set forth in Section 24(c) of the Internal Revenue Code, provided that such child has not yet attained age six.",
+          "quote_sha256": "778444de37af950a2a2804bce49c905b242091a7afa121b4206908aff8d3bd0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "O.C.G.A. 48-7-29.27(e)",
+          "role": "sets",
+          "url": "https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download",
+          "locator": "48-7-29.27(e)",
+          "quote": "In no event shall the total amount of the tax credit under this Code section for a taxable year exceed the taxpayer's income tax liability.",
+          "quote_sha256": "8aa8e6b674fcc34db5333a695cbf9a8c9ed6978c7caf186fde77b95b0890e51c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The law sets no end year. A nonresident or part-year resident gets a share of the credit, which this rule does not work out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Two children under 6 in 2026: $500",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2
+      },
+      "expect": 50000
+    },
+    {
+      "name": "One child under 6 in 2027: $250",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_6": 1
+      },
+      "expect": 25000
+    },
+    {
+      "name": "No child under 6: no credit",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for GA. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

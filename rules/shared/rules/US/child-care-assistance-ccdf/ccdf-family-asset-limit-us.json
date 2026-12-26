@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.family-asset-limit.us",
+  "title": "Child care assistance (CCDF) family asset limit",
+  "statement": "A child qualifies for CCDF child care only when the family certifies that its assets do not exceed $1,000,000.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-11-29"
+      },
+      "status": "active",
+      "value": 100000000,
+      "legal_basis": [
+        {
+          "citation": "45 CFR 98.20(a)(2)(ii); 81 FR 67579 (Sept. 30, 2016)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/section-98.20",
+          "locator": "Paragraph (a)(2)(ii)",
+          "quote": "(ii) Whose family assets do not exceed $1,000,000 (as certified by such family member); and",
+          "quote_sha256": "7173104d2ac586c5b61599f65687c072d0c8e57dec4299f7ec5b7f9a09bc8688",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figure. The Navigator starts it in 2027, but the regulation has carried it since the 2016 rule took effect."
+      },
+      "notes": "The statute, 42 U.S.C. 9858n(4)(B), set the same limit in November 2014. An agency may waive it for a family receiving protective services."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The asset limit on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 100000000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/child-care-assistance-ccdf/ccdf-family-asset-limit-us.json"
+    }
+  ]
+}

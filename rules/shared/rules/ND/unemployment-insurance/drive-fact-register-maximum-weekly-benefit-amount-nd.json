@@ -15,59 +15,77 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-07-06",
+        "to": "2026-07-04"
       },
       "status": "active",
       "value": 81500,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Job Service North Dakota, Unemployment Benefit Chart",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, ND row: \"$43 $815 60% WBA\" | July 2025 table: \"$43 $815 60% WBA\"",
-          "quote_sha256": "de3bbe6210f97c5958982623f9e6e160480244b7c3870cb7c94aadbf0c1055ec"
+          "url": "https://www.jobsnd.com/sites/default/files/documents/jsnd-documents/uiwbabenefitchart.pdf",
+          "locator": "Last row, Benefit Schedule 7/6/2025 to 7/4/2026",
+          "quote": "52,975.00 - 53,039.99 815",
+          "quote_sha256": "160581acb98da176a67981b1a95cd25df7cdab1ccb011f41e80c15c68b933707",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $43. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The chart covers July 6, 2025 to July 4, 2026. Minimum WBA July 2026: $43. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2026-07-05",
+        "to": "2027-07-03"
       },
       "status": "active",
-      "value": 81500,
+      "value": 80000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Job Service North Dakota, Unemployment Benefit Chart",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, ND row: \"$43 $815 60% WBA\" | July 2025 table: \"$43 $815 60% WBA\"",
-          "quote_sha256": "de3bbe6210f97c5958982623f9e6e160480244b7c3870cb7c94aadbf0c1055ec"
+          "url": "https://www.jobsnd.com/sites/default/files/documents/jsnd-documents/2026%20WBA%20Benefit%20Chart.pdf",
+          "locator": "Last row, Benefit Schedule 7/5/2026 to 7/3/2027",
+          "quote": "52,000.00 - 52,064.99 800",
+          "quote_sha256": "6f2337d7d453f3ee220f94df363e935990b71d0262a593e37ad722f6611324ba",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount was missing or wrong, so it was added from the linked source with the dates that source sets."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $43. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The chart covers July 5, 2026 to July 3, 2027. The maximum went down. The Labor Department table for July 2026 still prints the earlier $815."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-06",
+      "on": "2025-07-06",
+      "facts": {},
+      "expect": 81500
+    },
+    {
+      "name": "From 2026-07-05",
+      "on": "2026-07-05",
+      "facts": {},
+      "expect": 80000
     }
   ],
   "origin": [

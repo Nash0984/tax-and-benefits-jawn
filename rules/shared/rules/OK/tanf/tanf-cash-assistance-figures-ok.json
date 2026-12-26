@@ -1,0 +1,230 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ok",
+  "title": "Cash assistance (TANF) figures, Oklahoma",
+  "statement": "The main cash assistance (TANF) figures for Oklahoma: the most a family of 3 can get is $292 a month; the resource limit is $2,250; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Oklahoma Human Services",
+  "jurisdiction": "OK",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-12-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 18000,
+          "2": 22500,
+          "3": 29200,
+          "4": 36100,
+          "5": 42200,
+          "6": 48300,
+          "7": 54400,
+          "8": 59800,
+          "9": 65000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 10,
+        "maximum_grant_other_tables_cents": {
+          "children_only": {
+            "1": 10400,
+            "2": 20500,
+            "3": 28900,
+            "4": 37300,
+            "5": 44800,
+            "6": 52600,
+            "7": 59300,
+            "8": 65800,
+            "9": 72000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 225000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The equity in one vehicle is not counted, up to the cap. Any other vehicle counts.",
+        "vehicle_value_not_counted_cents": 500000,
+        "earned_income_flat_deduction_cents": 24000,
+        "earned_income_percent_deducted": 50,
+        "earned_income_deduction_note": "$240 for someone who works 30 hours a week or more, or 20 hours with a child under 6; $120 for fewer hours. Then half of the rest. A recipient whose earnings would end the grant can leave out all earnings for up to three months in any 12, if the family earns $2,064 a month or less.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ok-tanf-lifetime-limit"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Oklahoma Human Services, income standards (Appendix C-1, Schedule IX)",
+          "role": "sets",
+          "url": "https://www.okdhslive.org/popups/IncomeStandardsPopup.aspx",
+          "locator": "Schedule IX, A",
+          "quote": "|$180 |$225 |$292 |$361 |$422 |$483 |$544 |$598 |$650 |",
+          "quote_sha256": "a9b69e47221e0e27a6900b729533f5171379f5dd34facecd8ae4711f1669c61c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma Human Services, Appendix C-1, Schedule IX (January 1, 2027)",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf",
+          "locator": "Schedule IX, B",
+          "quote": "### TANF Payment standard with no other income (54% need standard) ### $104 $205 $289 $373 $448 $526 $593 $658 $720",
+          "quote_sha256": "4bbd54801d1544fafd4b4e2e299ceb5b01d2c86461e5740daf690b4bf6e3e7a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma Human Services, Appendix C-1, Schedule IX (January 1, 2027)",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf",
+          "locator": "Schedule IX, C",
+          "quote": "The countable reserve must be **equal to or less than** $2,250 per TANF case. Non-liquid resources, ### excluding the home and $5,000 equity in one automobile, cannot exceed $2,250.",
+          "quote_sha256": "522193422209819c065aac7e97b8685535c8635f3382a0e094b9be3e20fde4e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma TANF State Plan (December 1, 2023)",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-pdf-library/adult-and-family-services/OklahomaTANFPlan.pdf",
+          "locator": "Earned Income Disregards",
+          "quote": "the first $120 or $240 and 50 percent of the remaining income is disregarded.",
+          "quote_sha256": "601fbddb1905903ffa505503eadf30d73ca3b544f713a3fd8523c6aae4e8b8fa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma TANF State Plan (December 1, 2023)",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-pdf-library/adult-and-family-services/OklahomaTANFPlan.pdf",
+          "locator": "The Time Limit Does Not Apply to",
+          "quote": "• A parent or caretaker relative not included in TANF Benefit",
+          "quote_sha256": "b591a39a122d5c1c0fc1882075690d8a7fde7bfcd69bec5c85c707487bcbbe46",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OAC 340:10-3-33",
+          "role": "sets",
+          "url": "https://www.oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-10/subchapter-3/parts-3/individual-earned-income-exemptions.html",
+          "locator": "(1)(A)",
+          "quote": "$240 for an applicant or recipient employed a minimum of 30 hours per week;",
+          "quote_sha256": "791617ea2b7dc0950ba84e3254956496ada00d6d11c7d82167c2d031c0c3e870",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OAC 340:10-3-33, instructions to staff",
+          "role": "explains",
+          "url": "https://www.oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-10/subchapter-3/parts-3/individual-earned-income-exemptions.html",
+          "locator": "3",
+          "quote": "An applicant or recipient with a child under six years of age, employed a minimum of 20 hours, is eligible for the $240 work related expense.",
+          "quote_sha256": "befb85b5d9ade428f4e7239f026303b8d9b2978d3fea3363cf15dd9a222f55e2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OAC 340:10-3-31.1",
+          "role": "sets",
+          "url": "https://www.oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-10/subchapter-3/parts-3/earned-income-disregard.html",
+          "locator": "(a)",
+          "quote": "When applied, the EID excludes all earned income from consideration against the cash assistance payment for up to three consecutive months.",
+          "quote_sha256": "8accfc0bc6642590c542b3a5b46415b5b2deec10405a854d55c5176ed5d36253",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma TANF State Plan (December 1, 2023), Appendix C-1 (July 1, 2023)",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-pdf-library/adult-and-family-services/OklahomaTANFPlan.pdf",
+          "locator": "Schedule IX, A",
+          "quote": "Payment standard (45% need standard) $180 $225 $292 $361 $422 $483 $544 $598 $650",
+          "quote_sha256": "e6f482c16a4aa8a267c52a198939668cc2d0e0e5e9e9cff4244a145340f1660f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The regulation sets the $240 by hours of work, not by the child's age alone, and the state plan in force from December 1, 2023 already prints these amounts."
+      },
+      "notes": "In effect by December 1, 2023, the date of the state plan that prints all of these figures; the true start is not shown and may be earlier. The state plan says the $120 or $240 turns on the child's age. The rule and its staff instructions explain that: it turns on hours worked, and the hours needed are fewer with a child under 6. The size 9 amount is for 9 or more. The children only table is in maximum_grant_other_tables_cents. The table for January 1, 2027 has the same amounts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oklahoma on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 18000,
+          "2": 22500,
+          "3": 29200,
+          "4": 36100,
+          "5": 42200,
+          "6": 48300,
+          "7": 54400,
+          "8": 59800,
+          "9": 65000
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 10,
+        "maximum_grant_other_tables_cents": {
+          "children_only": {
+            "1": 10400,
+            "2": 20500,
+            "3": 28900,
+            "4": 37300,
+            "5": 44800,
+            "6": 52600,
+            "7": 59300,
+            "8": 65800,
+            "9": 72000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 225000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The equity in one vehicle is not counted, up to the cap. Any other vehicle counts.",
+        "vehicle_value_not_counted_cents": 500000,
+        "earned_income_flat_deduction_cents": 24000,
+        "earned_income_percent_deducted": 50,
+        "earned_income_deduction_note": "$240 for someone who works 30 hours a week or more, or 20 hours with a child under 6; $120 for fewer hours. Then half of the rest. A recipient whose earnings would end the grant can leave out all earnings for up to three months in any 12, if the family earns $2,064 a month or less.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ok-tanf-lifetime-limit"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OK/tanf/tanf-cash-assistance-figures-ok.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

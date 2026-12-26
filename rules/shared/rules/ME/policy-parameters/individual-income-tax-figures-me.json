@@ -1,0 +1,723 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.me",
+  "title": "Individual income tax figures by tax year, Maine",
+  "description": "Holds, by tax year, what Maine's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Maine, tax year 2025: rates of 5.8 to 7.15 percent; a standard deduction of $15,000 single, $30,000 joint, $22,500 head of household; a personal exemption of $5,150 for a single filer. Tax year 2026: rates of 5.8 to 7.15 percent; a standard deduction of $15,700 single, $31,400 joint, $23,550 head of household; a personal exemption of $5,300 for a single filer. Tax year 2027: rates of 5.8 to 7.15 percent; the federal standard deduction; a personal exemption of $5,450 for a single filer.",
+  "program": "policy-parameters",
+  "agency": "Maine Revenue Services",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2680000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6345000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5360000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 12690000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2680000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6345000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4020000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 9515000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": {
+          "single": 515000,
+          "married_filing_jointly": 1030000,
+          "married_filing_separately": 515000,
+          "head_of_household": 515000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "36 M.R.S. 5111, 5124-C and 5126-A; 2025 Individual Income Tax Rates",
+          "role": "sets",
+          "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2025.pdf",
+          "locator": "Rate schedules, personal exemption and standard deduction",
+          "quote": "$40,200 but less than $95,150 $2,332 plus 6.75% of excess over $40,200",
+          "quote_sha256": "b8a54eb9f13ff2f9a5c38ac9363aac3d9f76cc3c01f782b05ebdce927089018f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Individual Income Tax Rates",
+          "role": "implements",
+          "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2025.pdf",
+          "locator": "Additional Amount for Age or Blindness",
+          "quote": "$2,000 if unmarried (single or head of household).",
+          "quote_sha256": "8f7c809e24db3a9c281879006221650ccd49881d2839303ec768c68a77a66061",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Maine kept its own standard deduction below the federal one for 2025 and 2026. A dependent gives a credit of $305, or $610 under age 6: see child-tax-credit.amount.me."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2740000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6485000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5485000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 12975000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2740000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6485000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4110000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 9730000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1570000,
+          "married_filing_jointly": 3140000,
+          "married_filing_separately": 1570000,
+          "head_of_household": 2355000
+        },
+        "personal_exemption_cents": {
+          "single": 530000,
+          "married_filing_jointly": 1060000,
+          "married_filing_separately": 530000,
+          "head_of_household": 530000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surcharge_percent": 2,
+          "surcharge_over_taxable_income_cents": {
+            "single": 100000000,
+            "married_filing_jointly": 150000000,
+            "married_filing_separately": 75000000,
+            "head_of_household": 150000000
+          },
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 205000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "36 M.R.S. 5111, 5124-C and 5126-A; 2026 Individual Income Tax Rates",
+          "role": "sets",
+          "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+          "locator": "Rate schedules, personal exemption and standard deduction",
+          "quote": "$41,100 but less than $97,300 $2,384 plus 6.75% of excess over $41,100",
+          "quote_sha256": "a67fb01257b15c368fa91a2cc4658e0556f399ab93cfa8373434e363d34e10ff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Individual Income Tax Rates",
+          "role": "implements",
+          "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+          "locator": "Additional Amount for Age or Blindness",
+          "quote": "$2,050 if unmarried (single or head of household).",
+          "quote_sha256": "69c7998d89c154e7dd8623538db8e0995097da8cbc98b17b6b2c2e6bbbe9758f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "A dependent gives a credit in place of an exemption: see child-tax-credit.amount.me. Its 2026 amount had not been published when this was read."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2825000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6685000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5650000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 13375000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2825000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6685000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4235000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 10030000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": {
+          "single": 545000,
+          "married_filing_jointly": 1090000,
+          "married_filing_separately": 545000,
+          "head_of_household": 545000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surcharge_percent": 2,
+          "surcharge_over_taxable_income_cents": {
+            "single": 103040000,
+            "married_filing_jointly": 154560000,
+            "married_filing_separately": 77280000,
+            "head_of_household": 154560000
+          },
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 210000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "36 M.R.S. 5111, 5124-C and 5126-A; 2027 Individual Income Tax Rates",
+          "role": "sets",
+          "url": "https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2027.pdf",
+          "locator": "Rate schedules, personal exemption and standard deduction",
+          "quote": "The Maine standard deduction amount is equal to the federal standard deduction amount.",
+          "quote_sha256": "0eed60856e85cdc78fefc1f57aa0eda63287025a616f298ef1cb446b058e2b95",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Individual Income Tax Rates",
+          "role": "implements",
+          "url": "https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2027.pdf",
+          "locator": "Additional Amount for Age or Blindness",
+          "quote": "$2,100 if unmarried (single or head of household).",
+          "quote_sha256": "39a1b82cdf837e76faf7bfbe4569e9d117d3dca3c4f224d538866fbaf7ff47fd",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "A dependent gives a credit in place of an exemption: see child-tax-credit.amount.me. Its 2027 amount had not been published when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maine individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2680000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6345000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5360000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 12690000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2680000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6345000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4020000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 9515000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": {
+          "single": 515000,
+          "married_filing_jointly": 1030000,
+          "married_filing_separately": 515000,
+          "head_of_household": 515000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      }
+    },
+    {
+      "name": "Maine individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2740000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6485000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5485000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 12975000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2740000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6485000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4110000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 9730000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1570000,
+          "married_filing_jointly": 3140000,
+          "married_filing_separately": 1570000,
+          "head_of_household": 2355000
+        },
+        "personal_exemption_cents": {
+          "single": 530000,
+          "married_filing_jointly": 1060000,
+          "married_filing_separately": 530000,
+          "head_of_household": 530000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surcharge_percent": 2,
+          "surcharge_over_taxable_income_cents": {
+            "single": 100000000,
+            "married_filing_jointly": 150000000,
+            "married_filing_separately": 75000000,
+            "head_of_household": 150000000
+          },
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 205000
+          }
+        }
+      }
+    },
+    {
+      "name": "Maine individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2825000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6685000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 5650000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 13375000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2825000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 6685000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 4235000,
+              "rate": 5.8
+            },
+            {
+              "upTo": 10030000,
+              "rate": 6.75
+            },
+            {
+              "upTo": null,
+              "rate": 7.15
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": {
+          "single": 545000,
+          "married_filing_jointly": 1090000,
+          "married_filing_separately": 545000,
+          "head_of_household": 545000
+        },
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction and personal exemption phase out at higher incomes."
+        ],
+        "other_figures": {
+          "surcharge_percent": 2,
+          "surcharge_over_taxable_income_cents": {
+            "single": 103040000,
+            "married_filing_jointly": 154560000,
+            "married_filing_separately": 77280000,
+            "head_of_household": 154560000
+          },
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 210000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www3.maine.gov",
+      "path": "36 M.R.S. 5111, 5124-C and 5126-A; 2027 Individual Income Tax Rates",
+      "locator": "Rate schedules, personal exemption and standard deduction"
+    }
+  ]
+}

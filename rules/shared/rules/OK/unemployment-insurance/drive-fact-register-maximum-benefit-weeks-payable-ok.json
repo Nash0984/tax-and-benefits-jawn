@@ -15,59 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2023-01-01"
       },
       "status": "active",
       "value": 16,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "40 O.S. 2-106",
           "role": "sets",
+          "url": "https://law.justia.com/codes/oklahoma/title-40/section-40-2-106/",
+          "quote": "If between January 1, 2023, and January 1, 2025, sixteen (16) times the weekly benefit amount of the individual, or",
+          "quote_sha256": "8b814714a51c068b07f5c26c83276c7c59d5891c54c10fccc64059fbb15ac08b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "40 O.S. 2-106",
+          "role": "sets",
+          "url": "https://law.justia.com/codes/oklahoma/title-40/section-40-2-106/",
+          "quote": "If after January 1, 2025, between sixteen (16) and twenty (20) times the weekly benefit amount",
+          "quote_sha256": "4e0afc59c62c90ef9e547e17916a32bacd6d8bf01d19c387beaf53dbf6eee8de",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "explains",
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, OK row: \"1/23 HQW $16 $649 $100 16 X WBA 16\" | July 2025 table: \"1/23 HQW $16 $541 $100 16 X WBA 16\"",
-          "quote_sha256": "13e0f05b80f9496e7f4e34d44603777b99c9a179ecb1f04a7797955cb1769596"
+          "locator": "Oklahoma row, Benefit Weeks Payable",
+          "quote": "effective 1/23 HQW $16 $649 $100 16 X WBA 16 20 weeks or $1,500 in",
+          "quote_sha256": "a4e6151b3746f18458915700ea352ee8305a7d8f56ff238e3dfee837bdaf4a7c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The law cut the most from 26 to 16 weeks on January 1, 2023. Since January 1, 2025 it can rise to 20 weeks with the average number of claims; the Labor Department table for July 2026 shows 16. The 2027 figure of $11,248 in total benefits is 16 times the $703 maximum. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2023-01-01",
+      "on": "2023-01-01",
+      "facts": {},
+      "expect": 16
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 16,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, OK row: \"1/23 HQW $16 $649 $100 16 X WBA 16\" | July 2025 table: \"1/23 HQW $16 $541 $100 16 X WBA 16\"",
-          "quote_sha256": "13e0f05b80f9496e7f4e34d44603777b99c9a179ecb1f04a7797955cb1769596"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 16
     }
   ],
   "origin": [

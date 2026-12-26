@@ -1,0 +1,505 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.wi",
+  "title": "Individual income tax figures by tax year, Wisconsin",
+  "description": "Holds, by tax year, what Wisconsin's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Wisconsin, tax year 2025: rates of 3.5 to 7.65 percent; a standard deduction of $13,560 single, $25,110 joint, $17,520 head of household; a personal exemption of $700 for a single filer; $700 for each dependent. Tax year 2026: rates of 3.5 to 7.65 percent; a standard deduction of $13,960 single, $25,840 joint, $18,030 head of household; a personal exemption of $700 for a single filer; $700 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Wisconsin Department of Revenue",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1468000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5048000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 32329000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1958000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 6730000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 43106000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 979000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 3365000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 21553000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1468000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5048000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 32329000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1356000,
+          "married_filing_jointly": 2511000,
+          "married_filing_separately": 1193000,
+          "head_of_household": 1752000
+        },
+        "personal_exemption_cents": {
+          "single": 70000,
+          "married_filing_jointly": 140000,
+          "married_filing_separately": 70000,
+          "head_of_household": 70000
+        },
+        "dependent_exemption_cents": 70000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount. It falls by 12 percent of Wisconsin income over $19,550 (single), 19.778 percent over $28,210 (joint) or $13,390 (separate), and 22.515 percent over $19,550 (head of household, until it meets the single amount)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 25000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 71.05(22), 71.05(23) and 71.06; 2025 Form 1-ES instructions",
+          "role": "sets",
+          "url": "https://www.revenue.wi.gov/TaxForms2025/2025-Form1-ES-Inst.pdf",
+          "locator": "2025 schedules",
+          "quote": "Your exemptions are $700 for yourself, $700 for your spouse if filing a joint return, and $700 for each dependent.",
+          "quote_sha256": "f9fb072638e006520998d514f5308aca7902da8173a3ca3d650f01d51a23333f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Wis. Act 15; 2025 Wisconsin Tax Update",
+          "role": "changes",
+          "url": "https://www.revenue.wi.gov/Documents/2025-Tax-Update-Three-Slides.pdf",
+          "locator": "Tax Rate Reduction",
+          "quote": "Single, head of household, and fiduciaries: $50,480 (increased from $29,370)",
+          "quote_sha256": "5bade4c4c1b67349f5ea2bd54b4390e0537097532bfa5749483125841644b43a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Heads of household use the single brackets."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1511000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5195000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 33272000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2015000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 6926000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 44363000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1008000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 3463000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 22182000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1511000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5195000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 33272000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1396000,
+          "married_filing_jointly": 2584000,
+          "married_filing_separately": 1228000,
+          "head_of_household": 1803000
+        },
+        "personal_exemption_cents": {
+          "single": 70000,
+          "married_filing_jointly": 140000,
+          "married_filing_separately": 70000,
+          "head_of_household": 70000
+        },
+        "dependent_exemption_cents": 70000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount. It falls by 12 percent of Wisconsin income over $20,120 (single), 19.778 percent over $29,040 (joint) or $13,780 (separate), and 22.515 percent over $20,120 (head of household, until it meets the single amount)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 25000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 71.05(22), 71.05(23) and 71.06; 2026 Form 1-ES instructions",
+          "role": "sets",
+          "url": "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf",
+          "locator": "2026 schedules",
+          "quote": "20,119 58,827 18,030 less 22.515% $ 20,120",
+          "quote_sha256": "5a35dc21618a6eaf7154b498549ed5682bb28e8b08ac2117a3889a40f89ffbb8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DOR, Tax Rates",
+          "role": "implements",
+          "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+          "locator": "2026 tax, joint return",
+          "quote": "|$20,150 |$69,260 |$705.25 + 4.4% |$20,150 |",
+          "quote_sha256": "12349ea533e85aed3ad3ed09784383685666d1703e99ae9264a091831778d126",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Heads of household use the single brackets. The 2027 amounts were not published when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1468000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5048000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 32329000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1958000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 6730000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 43106000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 979000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 3365000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 21553000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1468000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5048000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 32329000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1356000,
+          "married_filing_jointly": 2511000,
+          "married_filing_separately": 1193000,
+          "head_of_household": 1752000
+        },
+        "personal_exemption_cents": {
+          "single": 70000,
+          "married_filing_jointly": 140000,
+          "married_filing_separately": 70000,
+          "head_of_household": 70000
+        },
+        "dependent_exemption_cents": 70000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount. It falls by 12 percent of Wisconsin income over $19,550 (single), 19.778 percent over $28,210 (joint) or $13,390 (separate), and 22.515 percent over $19,550 (head of household, until it meets the single amount)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 25000
+        }
+      }
+    },
+    {
+      "name": "Wisconsin individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1511000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5195000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 33272000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2015000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 6926000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 44363000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1008000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 3463000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 22182000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1511000,
+              "rate": 3.5
+            },
+            {
+              "upTo": 5195000,
+              "rate": 4.4
+            },
+            {
+              "upTo": 33272000,
+              "rate": 5.3
+            },
+            {
+              "upTo": null,
+              "rate": 7.65
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1396000,
+          "married_filing_jointly": 2584000,
+          "married_filing_separately": 1228000,
+          "head_of_household": 1803000
+        },
+        "personal_exemption_cents": {
+          "single": 70000,
+          "married_filing_jointly": 140000,
+          "married_filing_separately": 70000,
+          "head_of_household": 70000
+        },
+        "dependent_exemption_cents": 70000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount. It falls by 12 percent of Wisconsin income over $20,120 (single), 19.778 percent over $29,040 (joint) or $13,780 (separate), and 22.515 percent over $20,120 (head of household, until it meets the single amount)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 25000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.revenue.wi.gov",
+      "path": "Wis. Stat. 71.05(22), 71.05(23) and 71.06; 2026 Form 1-ES instructions",
+      "locator": "2026 schedules"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.id",
+  "title": "SSI supplement paid by Idaho, person or couple living independently",
+  "statement": "Idaho adds up to $53 a month to SSI for a single person and up to $20 for a couple. A person who lives with an essential person can get up to $18. Only people who get SSI for the month can have it.",
+  "program": "ssi",
+  "agency": "Idaho Department of Health and Welfare",
+  "jurisdiction": "ID",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2011-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_cents": 5300,
+        "couple_cents": 2000,
+        "with_essential_person_cents": 1800
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2011, Idaho",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2011/id.html",
+          "quote": "Living independently or in the household of another a | 727.00 | 1,031.00 | 53.00 | 20.00",
+          "quote_sha256": "dcf6e4b01d1f5aad689b1a8a83cb1bfcb495551b7bbc8102a5c3bdece262377a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.05.514.01",
+          "role": "sets",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/16/160305.pdf",
+          "quote": "the maximum monthly AABD cash payment amount is fifty-three dollars ($53).",
+          "quote_sha256": "a3b33bdf22870c1062e4fa1850548732ec416c03849f5d3a6858661dd673e651",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.05.514.02",
+          "role": "sets",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/16/160305.pdf",
+          "quote": "A couple receives twenty dollars ($20); or (7-1-24) b. A participant living with essential person receives eighteen dollars ($18).",
+          "quote_sha256": "70b9dcb65194fddb1696b6df85d97d1da7af896fe4e233d767e3705460b70cb9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Idaho, person or couple living independently",
+      "notes": "In effect by January 1, 2011; the true start is not shown and may be earlier. The program is Aid to the Aged, Blind and Disabled. The payment is the smaller of the limit and the gap between the person's allowances and income."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 5300,
+        "couple_cents": 2000,
+        "with_essential_person_cents": 1800
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ID/ssi/ssi-state-supplement-id.json"
+    }
+  ]
+}

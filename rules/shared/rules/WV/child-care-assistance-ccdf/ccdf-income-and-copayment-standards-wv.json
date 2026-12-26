@@ -1,0 +1,193 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.wv",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, West Virginia",
+  "statement": "The income a family may have to start and to keep child care assistance in West Virginia, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,394 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "West Virginia Bureau for Family Assistance",
+  "jurisdiction": "WV",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-05-01",
+        "to": "2024-09-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 436700,
+          "3": 539400,
+          "4": 642200
+        },
+        "income_limit_step_per_person_monthly_cents": 102800,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": null,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "West Virginia Bureau for Family Assistance, 2024 85% of Median Income",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6781/download",
+          "locator": "Child Care Program Instruction CC-PI-2024-1",
+          "quote": "Begin using the 2024 State Median Income Chart to determine eligibility on May 1, 2024, applications and May Status Reviews. ... 2 $52,402 $4,367 ... 3 $64,732 $5,394 ... 4 $77,062 $6,422",
+          "quote_sha256": "2b214d741ae16b9dab924f26e466f396687f39797276fef6003d0b5e786eee7c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee scale of October 1, 2024 set a lower entry limit, so the figures before it are kept apart."
+      },
+      "notes": "From May 1, 2024 the agency used 85 percent of the state median income for new applications and for reviews. Not sourced and left empty for these months: the copayment and the payment rate."
+    },
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 315100,
+          "3": 398100,
+          "4": 481000
+        },
+        "income_limit_step_per_person_monthly_cents": 82900,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 600,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 40,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 86100,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3900,
+          "toddler_cents": 3700,
+          "per": "day",
+          "area": "statewide, center, tier I"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "West Virginia Child Care Policy, Appendix A, Sliding Fee Scale for Child Day Care Services (effective October 1, 2024)",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6826/download",
+          "locator": "Two, three and four person families, 185 percent rows",
+          "quote": "185% $3,066.01 $3,151 $9.25 ... 185% $3,873.01 $3,981 $6.00 ... 185% $4,680.01 $4,810 $4.75 ... Intake Cap",
+          "quote_sha256": "75303f90c5083aab71ce92356f6926a64dc57299e68d19fbd57bc3aee4ce6154",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Child Care Subsidy Policy (December 1, 2026)",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6771/download?inline",
+          "locator": "Sections 3.2.1 and 4.7.1",
+          "quote": "when the family’s household income exceeds the State’s current income guidelines, , but falls under 85% of the current State Median Income (SMI) the State is required to provide a graduated phase out of assistance.",
+          "quote_sha256": "b34ea86bf0fb936400358181dd88dd830bbf7e97dc11b8bd0241a4b126be863c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Bureau for Family Assistance, 2024 85% of Median Income",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6781/download",
+          "locator": "Child Care Program Instruction CC-PI-2024-1",
+          "quote": "Begin using the 2024 State Median Income Chart to determine eligibility on May 1, 2024, applications and May Status Reviews. ... 2 $52,402 $4,367 ... 3 $64,732 $5,394 ... 4 $77,062 $6,422",
+          "quote_sha256": "2b214d741ae16b9dab924f26e466f396687f39797276fef6003d0b5e786eee7c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Child Care Policy, Appendix B, Child Care Rate Structure",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6831/download?inline",
+          "locator": "Child care center, tier I",
+          "quote": "Child Care Center TierI $39 $37 $35 $32",
+          "quote_sha256": "67c96953343b2c99445b879df5276ac750aa4f9728c90b963cc859fc5dde5744",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A check of every jurisdiction found that the agency's own fee scale sets a lower entry limit than the plan."
+      },
+      "notes": "New families must be at or under the intake cap of the agency's fee scale, 185 percent of the 2024 poverty guideline. The CCDF plan prints 85 percent of the state median income as the entry limit; the agency's scale and its December 2026 manual are followed. Families already in the program may stay up to 85 percent of the state median income. No newer scale was on the agency page on December 23, 2026. The rate for a child of 0 to 24 months is given as the infant rate and the rate for 25 to 36 months as the toddler rate. A weekly amount is turned into a monthly one at 52 weeks over 12 months, and a daily one at 5 days a week, only to work out the share of income."
+    }
+  ],
+  "tests": [
+    {
+      "name": "West Virginia child care income and copayment standards on September 30, 2024",
+      "on": "2024-09-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 436700,
+          "3": 539400,
+          "4": 642200
+        },
+        "income_limit_step_per_person_monthly_cents": 102800,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": null,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      }
+    },
+    {
+      "name": "West Virginia child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 315100,
+          "3": 398100,
+          "4": 481000
+        },
+        "income_limit_step_per_person_monthly_cents": 82900,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 600,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 40,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 86100,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3900,
+          "toddler_cents": 3700,
+          "per": "day",
+          "area": "statewide, center, tier I"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WV/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-wv.json"
+    }
+  ]
+}

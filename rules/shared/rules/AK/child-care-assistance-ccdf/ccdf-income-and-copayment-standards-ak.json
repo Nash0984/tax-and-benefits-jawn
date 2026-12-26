@@ -1,0 +1,222 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ak",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Alaska",
+  "statement": "The income a family may have to start and to keep child care assistance in Alaska, the family's copayment, and what the agency pays a center for full time care.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Alaska Department of Health",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01",
+        "to": "2026-11-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 501200,
+          "3": 619200,
+          "4": 737200
+        },
+        "income_limit_step_per_person_monthly_cents": 118000,
+        "continuing_income_limit_monthly_cents_family_of_3": 619200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 55700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 113500,
+          "toddler_cents": 114800,
+          "per": "month",
+          "area": "the most populous region (Municipality of Anchorage)"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska Department of Health, Family Income and Contribution Schedule (revised February 21, 2022)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/okdlx2xm/alaska-fics.pdf",
+          "locator": "85 percent of state median income row",
+          "quote": "85% 9% $5 012 $451 $6 192 $557 $7 372 $663",
+          "quote_sha256": "b36f0a2909dd47bb5498d6b029bca2c2af246c41840eecc4f83fb5def14881b0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/mnnlid1n/final-ccdf-state-plan_acf-118-ccdf-ffy-2025-2027-for-alaska-1.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 1135.0 0 Per Month ... Center Care for Toddlers (18 months) 1148.0 0 Per Month",
+          "quote_sha256": "528f07e9231c88172d114cc3a52b28d0c6a1726197a9a77185e03cd9f4fb39c2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The schedule took effect January 1, 2023, as the plan says. Families receiving temporary assistance pay no copayment."
+    },
+    {
+      "effective": {
+        "from": "2026-12-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_percent_of_state_median_income": 105,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 765500,
+          "3": 945600,
+          "4": 1125700
+        },
+        "income_limit_step_per_person_monthly_cents": 180100,
+        "continuing_income_limit_monthly_cents_family_of_3": 945600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 66200,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 140000,
+          "toddler_cents": 123000,
+          "per": "month",
+          "area": "the most populous region (Municipality of Anchorage)"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska Department of Health, Family Income and Contribution Schedule (revised January 1, 2026), adopted by reference in 7 AAC 41, filed October 21, 2026",
+          "role": "sets",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=163225",
+          "locator": "105 percent and 1 percent of state median income rows",
+          "quote": "105% 7% $7,655 $536 $9,456 $662 $11,257 $788",
+          "quote_sha256": "c99428683ad6a7aa3fb13e42a5c80c2ecd0cfac7dc9c08aef7d4ec3b88868b3d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alaska Department of Health, regulations on child care assistance program provider rates and family contributions, 7 AAC 41 (filed October 21, 2026)",
+          "role": "sets",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=164625",
+          "locator": "Filing page and 7 AAC 41.335(b)",
+          "quote": "Regulation Filed: 10/21/2026 Effective Date: 12/1/2026",
+          "quote_sha256": "0b0ea0975e2571cc6ffbeb10bce2a9d6a4febe1536adccee18442c02e760dbe5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alaska Department of Health, Child Care Assistance Program Rate Schedule (version July 13, 2026)",
+          "role": "sets",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=164623",
+          "locator": "Municipality of Anchorage, licensed or military center, infant row",
+          "quote": "1400 925 91 56",
+          "quote_sha256": "b1256009002301ba796817dda2e5d2102f21f8bf3b07d003564d39dc618344f3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Alaska Department of Health, Family Child Care Assistance Policies and Procedures Manual, revised December 1, 2026",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/upkhzg4j/family-ccap-policies-and-procedures-manual-eff120126.pdf",
+          "locator": "Sections 4115 and 4240",
+          "quote": "between 86% to 105% of the SMI. ... The Family Income and Contribution Schedule determines the maximum gross monthly family income for participation in the Child Care Assistance Program (CCAP).",
+          "quote_sha256": "40f2e130f03fc687847bf4a4b1f6e14bd568b74d61182b9130df9e80952e0a8e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The adopted schedule and rates were found, so the empty figures are filled."
+      },
+      "notes": "From December 1, 2026 families may enter and renew up to 105 percent of the state median income, and no family pays more than 7 percent of its income. The filed copy of the schedule (attachment 164624 of the same notice) is a scan with the same figures; the link is to the clean copy posted with the proposal. The lowest incomes pay $1 a month. Families receiving temporary assistance and foster families pay no copayment. The scanned rate schedule prints $1,400 a month for an infant and $1,230 for a toddler in a licensed center in Anchorage. Money that is not federal serves families from 86 to 105 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska child care income and copayment standards on November 30, 2026",
+      "on": "2026-11-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 501200,
+          "3": 619200,
+          "4": 737200
+        },
+        "income_limit_step_per_person_monthly_cents": 118000,
+        "continuing_income_limit_monthly_cents_family_of_3": 619200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 55700,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 113500,
+          "toddler_cents": 114800,
+          "per": "month",
+          "area": "the most populous region (Municipality of Anchorage)"
+        }
+      }
+    },
+    {
+      "name": "Alaska child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_percent_of_state_median_income": 105,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 765500,
+          "3": 945600,
+          "4": 1125700
+        },
+        "income_limit_step_per_person_monthly_cents": 180100,
+        "continuing_income_limit_monthly_cents_family_of_3": 945600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 66200,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 140000,
+          "toddler_cents": 123000,
+          "per": "month",
+          "area": "the most populous region (Municipality of Anchorage)"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ak.json"
+    }
+  ]
+}

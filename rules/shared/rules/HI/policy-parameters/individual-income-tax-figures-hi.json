@@ -1,0 +1,1571 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.hi",
+  "title": "Individual income tax figures by tax year, Hawaii",
+  "description": "Holds, by tax year, what Hawaii's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Hawaii, tax year 2025: rates of 1.4 to 11 percent; a standard deduction of $4,400 single, $8,800 joint, $6,424 head of household; a personal exemption of $1,144 for a single filer; $1,144 for each dependent. Tax year 2026: rates of 1.4 to 11 percent; a standard deduction of $8,000 single, $16,000 joint, $12,000 head of household; a personal exemption of $1,144 for a single filer; $1,144 for each dependent. Tax year 2027: rates of 1.4 to 13 percent; a standard deduction of $8,000 single, $16,000 joint, $12,000 head of household; a personal exemption of $1,144 for a single filer; $1,144 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Hawaii Department of Taxation",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1920000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 3840000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 9600000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2160000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2880000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 7200000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 642400
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS 235-51 and 235-2.4, as amended by Act 46 of 2024; Announcement 2024-03",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+          "locator": "Tax years 2025 to 2027",
+          "quote": "For tax year 2025, the standard deduction amounts will be the same as in tax year 2024.",
+          "quote_sha256": "16fd8a8d677db5584af5993e7dea0d35da25da6b4cb857204e435f3dff92eaf5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 tax year information",
+          "role": "implements",
+          "url": "https://tax.hawaii.gov/tax-year-information",
+          "locator": "Standard Deductions",
+          "quote": "$6,424 for Head of Household; or",
+          "quote_sha256": "43dcfbb659c8823d8cd42700ffd336171b2c7eb44ce84fee69ce80b1f2d587e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 235-54; Outline of the Hawaii Tax System as of July 1, 2026",
+          "role": "implements",
+          "url": "https://files.hawaii.gov/tax/news/pubs/26outline.pdf",
+          "locator": "Net income",
+          "quote": "The personal exemption amount is $1,144.",
+          "quote_sha256": "75380df7e4e665e68a1e0696075ec90adcdd5e9a4110215b45df7bffb7a062ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 235-54; Hawaii Department of Taxation, frequently asked questions",
+          "role": "implements",
+          "url": "https://tax.hawaii.gov/faq",
+          "locator": "What is Hawaii's personal exemption amount?",
+          "quote": "The disability exemption is in lieu of the $1,144 personal exemption amount.",
+          "quote_sha256": "b60c698c9cc91a4115bf986686350a4b0bc0965db505228abdefb01b5637071d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1920000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 3840000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 9600000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2160000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2880000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 7200000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1600000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS 235-51 and 235-2.4, as amended by Act 46 of 2024; Announcement 2024-03",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+          "locator": "Tax Year 2026: $16,000 joint, $12,000 head of household, $8,000 single",
+          "quote": "For tax year 2026, the standard deduction amounts will be as follows:",
+          "quote_sha256": "ba61c951f9e7a77734d6557d0775d38eeec9e565e73e2f2d781f3321102490c3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "HRS 235-54; Outline of the Hawaii Tax System as of July 1, 2026",
+          "role": "implements",
+          "url": "https://files.hawaii.gov/tax/news/pubs/26outline.pdf",
+          "locator": "Net income",
+          "quote": "The personal exemption amount is $1,144.",
+          "quote_sha256": "75380df7e4e665e68a1e0696075ec90adcdd5e9a4110215b45df7bffb7a062ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Announcement 2024-03",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+          "locator": "Tax Year 2026",
+          "quote": "The income tax brackets will be the same as in tax year 2025.",
+          "quote_sha256": "0f155017f7d52c64cf923cb62bdec3f729f367df9fef1c5a52432b8b6ee6478c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 235-54; Hawaii Department of Taxation, frequently asked questions",
+          "role": "implements",
+          "url": "https://tax.hawaii.gov/faq",
+          "locator": "What is Hawaii's personal exemption amount?",
+          "quote": "The disability exemption is in lieu of the $1,144 personal exemption amount.",
+          "quote_sha256": "b60c698c9cc91a4115bf986686350a4b0bc0965db505228abdefb01b5637071d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it. The quotes now match the tax year."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1920000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": 50000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2880000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3840000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 5
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 9600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": 100000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1920000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": 50000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2160000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 5
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": 75000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1600000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Act 24 of 2026 (SB 3125 CD2), HRS 235-51; Announcement 2026-06",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/news/announce/ann26-06.pdf",
+          "locator": "Act 24",
+          "quote": "amends the income tax brackets for tax years 2027 and 2029 by lowering the income tax rates for the second bracket from 3.2% to 2.5%, and third bracket from 5.5% to 5%, and adding a new 13% top bracket level for taxable income greater than $500,000 (single filers), $750,000 (head of household filers), and $1 million (joint filers).",
+          "quote_sha256": "bae04e13d6d2bb7d1fec4e363e4e5b53a1ad1e961e70126589ceecba09230e21",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii Department of Taxation, presentation to the Council on Revenues, May 21, 2026",
+          "role": "implements",
+          "url": "https://files.hawaii.gov/tax/useful/cor/2026-05-COR-GF-Presentation-DOTAX.pdf",
+          "locator": "2027-2028 Tax Schedule, SB 3125 CD2",
+          "quote": "$225,000 $275,000 $275,000 $325,000 $325,000 $500,000 $500,000",
+          "quote_sha256": "c74411a689de1a2827e9750441118be3f7d1944336a016a3798f7c690fbbf974",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HRS 235-51 and 235-2.4, as amended by Act 46 of 2024; Announcement 2024-03",
+          "role": "sets",
+          "url": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+          "locator": "Tax Year 2027",
+          "quote": "For tax year 2027, the standard deductions amounts will be the same as in tax year 2026.",
+          "quote_sha256": "c5f66a9e5c73e4abdcb01905176e646ddefff58d0dc3b2ad4b1be213f818dddf",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "HRS 235-54; Hawaii Department of Taxation, frequently asked questions",
+          "role": "implements",
+          "url": "https://tax.hawaii.gov/faq",
+          "locator": "What is Hawaii's personal exemption amount?",
+          "quote": "The disability exemption is in lieu of the $1,144 personal exemption amount.",
+          "quote_sha256": "b60c698c9cc91a4115bf986686350a4b0bc0965db505228abdefb01b5637071d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it. The quotes now match the tax year."
+      },
+      "notes": "The standard deduction stays at the 2026 amounts for 2027 under Act 46 of 2024."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hawaii individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1920000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 3840000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 9600000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2160000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2880000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 7200000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 440000,
+          "married_filing_jointly": 880000,
+          "married_filing_separately": 440000,
+          "head_of_household": 642400
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      }
+    },
+    {
+      "name": "Hawaii individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1920000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 3840000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 9600000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 960000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 1920000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 4800000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2160000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2880000,
+              "rate": 5.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 7200000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.9
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": null,
+              "rate": 11
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1600000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      }
+    },
+    {
+      "name": "Hawaii individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1920000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": 50000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2880000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 3840000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 4800000,
+              "rate": 5
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 9600000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 25000000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 35000000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 45000000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 55000000,
+              "rate": 9
+            },
+            {
+              "upTo": 65000000,
+              "rate": 10
+            },
+            {
+              "upTo": 100000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1440000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 1920000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 2400000,
+              "rate": 5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 4800000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 12500000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 17500000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 22500000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 27500000,
+              "rate": 9
+            },
+            {
+              "upTo": 32500000,
+              "rate": 10
+            },
+            {
+              "upTo": 50000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2160000,
+              "rate": 1.4
+            },
+            {
+              "upTo": 2880000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 3600000,
+              "rate": 5
+            },
+            {
+              "upTo": 5400000,
+              "rate": 6.4
+            },
+            {
+              "upTo": 7200000,
+              "rate": 6.8
+            },
+            {
+              "upTo": 18750000,
+              "rate": 7.2
+            },
+            {
+              "upTo": 26250000,
+              "rate": 7.6
+            },
+            {
+              "upTo": 33750000,
+              "rate": 8.25
+            },
+            {
+              "upTo": 41250000,
+              "rate": 9
+            },
+            {
+              "upTo": 48750000,
+              "rate": 10
+            },
+            {
+              "upTo": 75000000,
+              "rate": 11
+            },
+            {
+              "upTo": null,
+              "rate": 13
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 800000,
+          "married_filing_jointly": 1600000,
+          "married_filing_separately": 800000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": {
+          "single": 114400,
+          "married_filing_jointly": 228800,
+          "married_filing_separately": 114400,
+          "head_of_household": 114400
+        },
+        "dependent_exemption_cents": 114400,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $7,000 exemption for a person who is blind, deaf or totally disabled takes the place of the $1,144 exemptions, including those for dependents."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 114400,
+          "exemption_blind_deaf_or_disabled_cents": 700000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "files.hawaii.gov",
+      "path": "Act 24 of 2026 (SB 3125 CD2), HRS 235-51; Announcement 2026-06",
+      "locator": "Act 24"
+    }
+  ]
+}

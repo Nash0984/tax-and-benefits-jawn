@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createSharedRuleRelease, installedSharedRules, loadSharedRuleRelease, compileSharedRules, evaluateSharedRules,
   JurisdictionTree, parseJurisdictionTree, SharedRuleError } from '../src/rules/shared/index.js';
+import { RULE_HOLDS } from '../src/rules/shared/holds.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { join } from 'node:path';
@@ -40,9 +41,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7276);
-  assert.equal(release.identity.versionCount, 9218);
-  assert.equal(release.identity.revision, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
+  assert.equal(release.identity.recordCount, 7565);
+  assert.equal(release.identity.versionCount, 9602);
+  assert.equal(release.identity.revision, '8e9063c77ca879723be87f0da8147b42186b9168');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -190,7 +191,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 8755, 'active authority_required': 9, 'retired rule_not_available': 404, 'retired rule_expired': 2,
+    'active resolved': 9132, 'active authority_required': 9, 'active rule_on_hold': 6, 'retired rule_not_available': 404, 'retired rule_expired': 2,
   });
 });
 
@@ -225,7 +226,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
+  assert.equal(result.evidence.release.revision, '8e9063c77ca879723be87f0da8147b42186b9168');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -462,6 +463,43 @@ test('a retired rule never answers, even inside its own period', async () => {
   assert.equal(result.status, 'needs_attention'); assert.equal(result.code, 'rule_not_available'); assert.equal(result.values, null);
 });
 
+test('a children’s limit that is right for only some children is held for staff, with the reason', async () => {
+  const release = installedSharedRules();
+  for (const hold of RULE_HOLDS) {
+    const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
+    // If this fails after a new release, the figure was corrected or removed, so remove its hold.
+    assert.throws(() => release.resolve(hold.id, heldScope), (error) => {
+      assert.equal(error.code, 'rule_on_hold', hold.id);
+      assert.equal(error.message, hold.reason);
+      assert.equal(error.details.staffReviewRequired, true);
+      assert.match(error.details.source.url, /^https:\/\/www\.medicaid\.gov\//);
+      return true;
+    });
+    const result = await evaluateSharedRules({ scope: heldScope, targets: [hold.id], facts: {} });
+    assert.equal(result.status, 'needs_attention'); assert.equal(result.code, 'rule_on_hold');
+    assert.equal(result.message, hold.reason); assert.equal(result.values, null);
+  }
+  // A hold matches the wrong figure only. A corrected one answers.
+  const [hold] = RULE_HOLDS;
+  const figure = (value) => fixtureRelease([{ ...record(hold.id, null, 'percent', 'none'), kind: 'parameter',
+    program: hold.program, jurisdiction: hold.jurisdiction,
+    versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value }] }]);
+  const heldScope = { program: hold.program, jurisdiction: hold.jurisdiction, on: '2026-12-26' };
+  assert.throws(() => figure(hold.value).resolve(hold.id, heldScope), { code: 'rule_on_hold' });
+  assert.equal(figure(266).resolve(hold.id, heldScope).version.value, 266);
+});
+
+test('an unemployment amount that ended with 2026 is refused in 2027 until a new one is published', () => {
+  const release = installedSharedRules();
+  for (const [jurisdiction, figure] of [['IL', 'maximum-weekly-benefit-amount'], ['NE', 'maximum-weekly-benefit-amount'],
+    ['UT', 'maximum-weekly-benefit-amount'], ['NM', 'taxable-wage-base-employer-ui-tax'], ['TN', 'taxable-wage-base-employer-ui-tax']]) {
+    const id = `drive.fact-register.${figure}.${jurisdiction.toLowerCase()}`;
+    const on = (day) => ({ program: 'unemployment-insurance', jurisdiction, on: day });
+    assert.ok(release.resolve(id, on('2026-12-31')).version.value, `${jurisdiction} has a 2026 figure`);
+    assert.throws(() => release.resolve(id, on('2027-01-01')), { code: 'rule_expired' }, jurisdiction);
+  }
+});
+
 test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
   const at = (jurisdiction, value, effective, authority) => ({
     ...record('limit', value), jurisdiction, kind: 'parameter', ...(authority ? { authority } : {}),
@@ -616,7 +654,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7276);
+  assert.equal(listed.json.release.recordCount, 7565);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

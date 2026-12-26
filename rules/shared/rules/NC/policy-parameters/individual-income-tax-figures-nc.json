@@ -1,0 +1,1177 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.nc",
+  "title": "Individual income tax figures by tax year, North Carolina",
+  "description": "Holds, by tax year, what North Carolina's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "North Carolina, tax year 2025: a flat 4.25 percent; a standard deduction of $12,750 single, $25,500 joint, $19,125 head of household. Tax year 2026: a flat 3.99 percent; a standard deduction of $12,750 single, $25,500 joint, $19,125 head of household. Tax years 2027 to 2029: a flat 3.49 percent; a standard deduction of $12,750 single, $25,500 joint, $19,125 head of household.",
+  "program": "policy-parameters",
+  "agency": "North Carolina Department of Revenue",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "G.S. 105-153.7(a)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_105/GS_105-153.7.pdf",
+          "locator": "Rate table",
+          "quote": "In 2025 4.25%",
+          "quote_sha256": "5be7236560d82cfd18b3f6c7de3a3a98859ba4ada0f3f3a86cd6b06a9c361e38",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a)(1)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_105.pdf",
+          "locator": "Standard deduction table",
+          "quote": "Head of Household 19,125",
+          "quote_sha256": "dd6912595021caa0e7cbe4426e977e266cd2b63c70323d2952b868634d761853",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a1); 2025 Form D-401 instructions",
+          "role": "sets",
+          "url": "https://www.ncdor.gov/2025-d-401-individual-income-tax-instructions/open",
+          "locator": "Child Deduction Table",
+          "quote": "Up to $40,000 $3,000 Over $40,000 - Up to $60,000 $2,500",
+          "quote_sha256": "ce934caa754447241e337f73e1580580152d1ad4740959a2ebd8a01f6c571572",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The child deduction is for each child who qualifies for the federal child tax credit. There is no personal exemption."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "G.S. 105-153.7(a)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_105/GS_105-153.7.pdf",
+          "locator": "Rate table",
+          "quote": "In 2026 3.99%",
+          "quote_sha256": "2905e48448c4e8fc61506b92cfe1966a67a53be0c3f88ea6c5b2213895a48927",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a)(1)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_105.pdf",
+          "locator": "Standard deduction table",
+          "quote": "Head of Household 19,125",
+          "quote_sha256": "dd6912595021caa0e7cbe4426e977e266cd2b63c70323d2952b868634d761853",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a1); 2025 Form D-401 instructions",
+          "role": "sets",
+          "url": "https://www.ncdor.gov/2025-d-401-individual-income-tax-instructions/open",
+          "locator": "Child Deduction Table",
+          "quote": "Up to $40,000 $3,000 Over $40,000 - Up to $60,000 $2,500",
+          "quote_sha256": "ce934caa754447241e337f73e1580580152d1ad4740959a2ebd8a01f6c571572",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The child deduction is for each child who qualifies for the federal child tax credit. There is no personal exemption."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2029-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "G.S. 105-153.7(a)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_105/GS_105-153.7.pdf",
+          "locator": "Rate table",
+          "quote": "In 2027, 2028, and 2029 3.49%",
+          "quote_sha256": "0406c4280d02b3f11fd84d49a8f3204f4bf098456315aaa29658989aa2d906f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Income Tax Withholding Tables and Instructions for Employers",
+          "role": "implements",
+          "url": "https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open",
+          "locator": "New for 2027",
+          "quote": "tax year 2027 will be 3.49%",
+          "quote_sha256": "c46b0a8f371a7780fedd4ca9d4f1df2fbace39f019be4022c0fb224d23709606",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a)(1)",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_105.pdf",
+          "locator": "Standard deduction table",
+          "quote": "Head of Household 19,125",
+          "quote_sha256": "dd6912595021caa0e7cbe4426e977e266cd2b63c70323d2952b868634d761853",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "G.S. 105-153.5(a1); 2025 Form D-401 instructions",
+          "role": "sets",
+          "url": "https://www.ncdor.gov/2025-d-401-individual-income-tax-instructions/open",
+          "locator": "Child Deduction Table",
+          "quote": "Up to $40,000 $3,000 Over $40,000 - Up to $60,000 $2,500",
+          "quote_sha256": "ce934caa754447241e337f73e1580580152d1ad4740959a2ebd8a01f6c571572",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Settles the 2027 rate at 3.49 percent against the department's older web page."
+      },
+      "notes": "The child deduction is for each child who qualifies for the federal child tax credit. There is no personal exemption. The department's rate page still says 3.99 percent for years after 2025, under Session Law 2023-134. Session Law 2026-41 replaced that. The statute and the department's own 2027 withholding tables both give 3.49 percent for 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Carolina individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.25
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "North Carolina individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "North Carolina individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.49
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1275000,
+          "married_filing_jointly": 2550000,
+          "married_filing_separately": 1275000,
+          "head_of_household": 1912500
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "child_deduction_by_federal_adjusted_gross_income": {
+            "single": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_jointly": [
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 8000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 10000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 12000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 14000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "married_filing_separately": [
+              {
+                "agi_up_to_cents": 2000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 4000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 5000000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 7000000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ],
+            "head_of_household": [
+              {
+                "agi_up_to_cents": 3000000,
+                "cents_per_child": 300000
+              },
+              {
+                "agi_up_to_cents": 4500000,
+                "cents_per_child": 250000
+              },
+              {
+                "agi_up_to_cents": 6000000,
+                "cents_per_child": 200000
+              },
+              {
+                "agi_up_to_cents": 7500000,
+                "cents_per_child": 150000
+              },
+              {
+                "agi_up_to_cents": 9000000,
+                "cents_per_child": 100000
+              },
+              {
+                "agi_up_to_cents": 10500000,
+                "cents_per_child": 50000
+              },
+              {
+                "agi_up_to_cents": null,
+                "cents_per_child": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.ncleg.gov",
+      "path": "G.S. 105-153.7(a)",
+      "locator": "Rate table"
+    }
+  ]
+}

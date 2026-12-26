@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.income-limit.pr",
+  "title": "LIHEAP income limit, Puerto Rico",
+  "statement": "Puerto Rico sets its LIHEAP limit at 60 percent of Puerto Rico's median income for the household's size.",
+  "program": "liheap",
+  "agency": "Puerto Rico Administration for Socioeconomic Development of the Family (ADSEF)",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-26"
+      },
+      "status": "active",
+      "value": {
+        "basis": "state-median-income",
+        "percent": 60
+      },
+      "legal_basis": [
+        {
+          "citation": "ADSEF, LIHEAP 2026 requirements",
+          "role": "sets",
+          "url": "https://serviciosenlinea.adsef.pr.gov/adsefdigital/Pdf/LIHEAP%20Requisitos.pdf",
+          "quote": "que cumplan con las guías federales de pobreza LIHEAP (60% del ingreso medio estatal)",
+          "quote_sha256": "d141e2e8fd0acc3d54612fa62f247d137870ca4e2f9014b50b0ec0185fce8355",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "LIHEAP Clearinghouse for HHS ACF, LIHEAP Income Eligibility for States and Territories, FY 2027, from the FY 2027 model plans",
+          "role": "sets",
+          "url": "https://liheapch.ncat.org/node/606",
+          "quote": "| Puerto Rico i | 60 SMI | 60 SMI | 60 SMI | 60 SMI |",
+          "quote_sha256": "d816ee7889ad7529967903bc65252c086606f5f96c8f062ceed03ee098e26269",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, Puerto Rico",
+      "notes": "In effect by April 26, 2026; the true start is not shown and may be earlier. The dollar amounts for fiscal year 2027 are in liheap.sixty-percent-of-state-median-income.pr."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "basis": "state-median-income",
+        "percent": 60
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PR/liheap/liheap-income-limit-pr.json"
+    }
+  ]
+}

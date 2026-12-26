@@ -1,0 +1,423 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ny",
+  "title": "New York Empire State Child Credit, tax years 2025 to 2027",
+  "description": "The New York credit for each qualifying child under 17.",
+  "statement": "The credit is $1,000 for each qualifying child under 4, plus $500 for each qualifying child from 4 to 16 in tax years 2026 and 2027 ($330 in tax year 2025). The total goes down $16.50 for each full $1,000 of federal adjusted gross income over $110,000 on a joint return, $55,000 for a married person filing separately and $75,000 for everyone else. It is refundable. It is for full-year residents.",
+  "program": "child-tax-credit",
+  "agency": "New York State Department of Taxation and Finance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_4",
+      "unit": "count"
+    },
+    {
+      "fact": "qualifying_children_4_to_16",
+      "unit": "count"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100000,
+                        {
+                          "fact": "qualifying_children_under_4"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        33000,
+                        {
+                          "fact": "qualifying_children_4_to_16"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    1650,
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "filing_status"
+                                        },
+                                        "married_filing_jointly"
+                                      ]
+                                    },
+                                    11000000,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "filing_status"
+                                            },
+                                            "married_filing_separately"
+                                          ]
+                                        },
+                                        5500000,
+                                        7500000
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        100000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2025 instructions for Form IT-213, New for 2025",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it213i-2025.htm",
+          "locator": "New for 2025",
+          "quote": "The New York State credit is now $1,000 for each qualifying child under four years old and $330 for each qualifying child at least age 4 but less than 17 years old, subject to income limitations.",
+          "quote_sha256": "54927ba435905381622838b35bf075f1c73773f75b813fc8cb600aa9dccea17a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 instructions for Form IT-213, New for 2025",
+          "role": "explains",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it213i-2025.htm",
+          "locator": "New for 2025",
+          "quote": "For tax year 2025 New York State has decoupled from the federal child tax credit.",
+          "quote_sha256": "a59eb142e40886707ba037c21b9c8814e7886894cc6d2b1bc31672f10cfe15b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(c-1)(1-a)(C)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(c-1)(1-a)(C)",
+          "quote": "The amount of the credit allowable under subparagraphs (A) and (B) of this paragraph shall be reduced (but not below zero) by sixteen dollars and fifty cents for each one thousand dollars by which the taxpayer's federal adjusted gross income exceeds the threshold amount.",
+          "quote_sha256": "1286ed3432cc6faca5b52ac0f35ca57247186b4b84c145f50100ed083d3d6c0a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(c-1)(1-a)(C)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(c-1)(1-a)(C)",
+          "quote": "(i) one hundred ten thousand dollars in the case of married taxpayers filing jointly; (ii) seventy-five thousand dollars in the case of a taxpayer filing as single, head of household, or qualified surving spouse; and (iii) fifty-five thousand dollars in the case of a married taxpayer filing a separate return.",
+          "quote_sha256": "2f06783965c10d8686c9058f7bd1f22f71da8d31ffb57baa0bfe5a24793ec22d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 instructions for Form IT-213, line 6",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/forms/current-forms/it/it213i.htm",
+          "locator": "Line 6",
+          "quote": "Round down the amount from Form IT-201, line 19 to the nearest $1,000.",
+          "quote_sha256": "6078a662869800c103e05f9898eee7a3bb1fb3c7530ba32e42b037b88da2576f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The credit was 33 percent of the federal child tax credit, or $100 for each child, for tax years before 2025."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100000,
+                        {
+                          "fact": "qualifying_children_under_4"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        50000,
+                        {
+                          "fact": "qualifying_children_4_to_16"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    1650,
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "adjusted_gross_income"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "filing_status"
+                                        },
+                                        "married_filing_jointly"
+                                      ]
+                                    },
+                                    11000000,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "filing_status"
+                                            },
+                                            "married_filing_separately"
+                                          ]
+                                        },
+                                        5500000,
+                                        7500000
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        100000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Taxation and Finance, Empire State child credit",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm",
+          "locator": "How much is the credit?",
+          "quote": "The credit for tax years 2026 and 2027 is: $1,000 per qualifying child under four years old; plus $500 per qualifying child at least age four but less than 17 years old.",
+          "quote_sha256": "e65427c81eaddbbf666c428d2a611e40b30267da651254c6f10562b4753b342d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York State Department of Taxation and Finance, Empire State child credit",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm",
+          "locator": "Introduction",
+          "quote": "This refundable credit provides support to eligible families who file New York State income tax returns",
+          "quote_sha256": "ac1a339fb1458ea66a6c3bc3a1eeaaf4dfc78b878a3fb2c0bc93af482a6cfb47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(c-1)(1-a)(C)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(c-1)(1-a)(C)",
+          "quote": "The amount of the credit allowable under subparagraphs (A) and (B) of this paragraph shall be reduced (but not below zero) by sixteen dollars and fifty cents for each one thousand dollars by which the taxpayer's federal adjusted gross income exceeds the threshold amount.",
+          "quote_sha256": "1286ed3432cc6faca5b52ac0f35ca57247186b4b84c145f50100ed083d3d6c0a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(c-1)(1-a)(C)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(c-1)(1-a)(C)",
+          "quote": "(i) one hundred ten thousand dollars in the case of married taxpayers filing jointly; (ii) seventy-five thousand dollars in the case of a taxpayer filing as single, head of household, or qualified surving spouse; and (iii) fifty-five thousand dollars in the case of a married taxpayer filing a separate return.",
+          "quote_sha256": "2f06783965c10d8686c9058f7bd1f22f71da8d31ffb57baa0bfe5a24793ec22d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 instructions for Form IT-213, line 6",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/forms/current-forms/it/it213i.htm",
+          "locator": "Line 6",
+          "quote": "Round down the amount from Form IT-201, line 19 to the nearest $1,000.",
+          "quote_sha256": "6078a662869800c103e05f9898eee7a3bb1fb3c7530ba32e42b037b88da2576f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The credit for a child from 4 to 16 rose from $330 to $500 for tax years 2026 and 2027."
+      },
+      "notes": "The law returns to the older credit, tied to the federal child tax credit, for tax years from 2028."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, $50,000, one under 4 and one of 9: $1,330",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_4": 1,
+        "qualifying_children_4_to_16": 1,
+        "adjusted_gross_income": 5000000,
+        "filing_status": "single"
+      },
+      "expect": 133000
+    },
+    {
+      "name": "Joint, $130,500, two from 4 to 16: 20 full steps take off $330, leaving $330",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_4": 0,
+        "qualifying_children_4_to_16": 2,
+        "adjusted_gross_income": 13050000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 33000
+    },
+    {
+      "name": "Head of household, $75,999 in 2026: no full step, $500",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_4": 0,
+        "qualifying_children_4_to_16": 1,
+        "adjusted_gross_income": 7599900,
+        "filing_status": "head_of_household"
+      },
+      "expect": 50000
+    },
+    {
+      "name": "Married filing separately, $60,000 in 2026: five steps take off $82.50",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_4": 1,
+        "qualifying_children_4_to_16": 0,
+        "adjusted_gross_income": 6000000,
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 91750
+    },
+    {
+      "name": "Joint, $110,000 in 2027, one under 4 and two older: $2,000",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_4": 1,
+        "qualifying_children_4_to_16": 2,
+        "adjusted_gross_income": 11000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 200000
+    },
+    {
+      "name": "Single, $110,000 in 2027, one of 10: no credit left",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_4": 0,
+        "qualifying_children_4_to_16": 1,
+        "adjusted_gross_income": 11000000,
+        "filing_status": "single"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for NY. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

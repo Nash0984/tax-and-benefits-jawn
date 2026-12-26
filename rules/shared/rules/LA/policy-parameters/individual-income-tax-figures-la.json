@@ -1,0 +1,282 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.la",
+  "title": "Individual income tax figures by tax year, Louisiana",
+  "description": "Holds, by tax year, what Louisiana's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Louisiana, tax year 2025: a flat 3 percent; a standard deduction of $12,500 single, $25,000 joint, $25,000 head of household. Tax year 2026: a flat 3 percent; a standard deduction of $12,838 single, $25,676 joint, $25,676 head of household.",
+  "program": "policy-parameters",
+  "agency": "Louisiana Department of Revenue",
+  "jurisdiction": "LA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1250000,
+          "married_filing_jointly": 2500000,
+          "married_filing_separately": 1250000,
+          "head_of_household": 2500000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "La. R.S. 47:32 and 47:294",
+          "role": "sets",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=101761",
+          "locator": "R.S. 47:294(A)",
+          "quote": "(1) Single Individual and Married-Separate $12,500.00",
+          "quote_sha256": "844c0f03b503756e1a40e0bb1fcfd8befcd9bed7cc26d5578eaab7aff316e565",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Revenue, income tax rates",
+          "role": "sets",
+          "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/what-are-the-individual-income-tax-rates-and-brackets",
+          "locator": "Answer",
+          "quote": "For taxable periods beginning on or after January 1, 2025, the individual income tax rate is a flat 3%.",
+          "quote_sha256": "4b4870f5f5d256307c7349cf690df807dcd880289be8a1ee33558ddccc73ec43",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Act 11 of the 2024 Third Extraordinary Session repealed the personal and dependent exemptions."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1283800,
+          "married_filing_jointly": 2567600,
+          "married_filing_separately": 1283800,
+          "head_of_household": 2567600
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "La. R.S. 47:294(B); Revenue Information Bulletin 26-019",
+          "role": "sets",
+          "url": "https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf",
+          "locator": "2026 amounts",
+          "quote": "$12,500 2.7% $12,838",
+          "quote_sha256": "f166a2111d81902fafbd1514e9921671d0345354a4cb8b7ee99ae08a9e2ed10d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Department of Revenue, income tax rates",
+          "role": "sets",
+          "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/what-are-the-individual-income-tax-rates-and-brackets",
+          "locator": "Answer",
+          "quote": "For taxable periods beginning on or after January 1, 2025, the individual income tax rate is a flat 3%.",
+          "quote_sha256": "4b4870f5f5d256307c7349cf690df807dcd880289be8a1ee33558ddccc73ec43",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Legislature, 2024 State Tax Reform and Recent Federal Tax Updates",
+          "role": "explains",
+          "url": "https://legis.la.gov/LegisDocs/CLE/2025/Tax_Reform.pdf",
+          "locator": "What didn't pass, page 41",
+          "quote": "The constitutional amendment proposed in Act No. 1 was on the ballot of the March 29, 2025, statewide election and was defeated by a vote of 65% against and 35% in favor.",
+          "quote_sha256": "2149bdb2028e29a52f4cdfaa02a00360c52f65d14fa7486e7e6d2dd5ed8b621e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Records why no larger deduction for age 65 is shown."
+      },
+      "notes": "The standard deduction is adjusted each year for inflation. The 2027 amount was not published when this was read. A department web page says the standard deduction doubles at age 65. That was part of a constitutional amendment that voters turned down on March 29, 2025, so it is not law."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Louisiana individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1250000,
+          "married_filing_jointly": 2500000,
+          "married_filing_separately": 1250000,
+          "head_of_household": 2500000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    },
+    {
+      "name": "Louisiana individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1283800,
+          "married_filing_jointly": 2567600,
+          "married_filing_separately": 1283800,
+          "head_of_household": 2567600
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "dam.ldr.la.gov",
+      "path": "La. R.S. 47:294(B); Revenue Information Bulletin 26-019",
+      "locator": "2026 amounts"
+    }
+  ]
+}

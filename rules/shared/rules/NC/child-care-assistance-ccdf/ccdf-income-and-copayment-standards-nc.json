@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.nc",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, North Carolina",
+  "statement": "The income a family may have to start and to keep child care assistance in North Carolina, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,553 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "North Carolina Division of Child Development and Early Education",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360700,
+          "3": 455300,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94700,
+        "continuing_income_limit_monthly_cents_family_of_3": 672400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 45530,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 10.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 32674,
+          "toddler_cents": 31116,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "North Carolina Division of Child Development and Early Education, Federal Poverty Level and State Median Income chart, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/DCDL-2026-10-SMI-FPL-Chart-DCDL-Attachment.pdf",
+          "locator": "200% FPL and 85% SMI columns, family sizes 2, 3 and 4",
+          "quote": "Effective October 01, 2026 ... 2 $2,398 $3,607 $5,443 ... 3 $3,028 $4,553 $6,724 ... 4 $3,658 $5,500 $8,005",
+          "quote_sha256": "a6a6594d04a8196a00af6eb01abf59e5259b279823f39ed5bb204dafc7a2b0d2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Division of Child Development and Early Education, Subsidized Child Care Assistance manual, Chapters 4, 8 and 11 (effective April 30, 2026)",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/CN-26-03-Chapter-4-8-11-effective-4-30-2026.pdf",
+          "locator": "Parent fees",
+          "quote": "All applicants/recipients who are required to pay a parent fee will pay 10% of their gross monthly income.",
+          "quote_sha256": "0fa203f3944899341b8e3b743f95684fb121980edb8df3faedbe6e722d5866b2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "North Carolina CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://ncchildcare.ncdhhs.gov/Portals/0/documents/pdf/A/ACF-118_CCDF_FFY_2025-2027_For_North_Carolina_November_2024.pdf?ver=5Qk3uXFjaCh3xyBqG3faZg%3d%3d",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 1.00 0.10 10.00 4143.00 414.00 10.00 ... Center Care for Infants (6 months) 326.74 Per Week ... Center Care for Toddlers (18 months) 311.16 Per Week",
+          "quote_sha256": "1ef025fb6d6c6c2225a95bc446b618939a18d8a0e5284050c4def3e3a0b5dca1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The copayment at the October 2026 limit replaces the one at the 2024 limit."
+      },
+      "notes": "The entry limit is for children up to age 5 and children with special needs. For other children age 6 to 12 it is 133 percent of the poverty guideline ($3,028 for a family of three). A family over the entry limit at review may continue for 12 months up to 85 percent of the state median income. The copayment is worked out: 10 percent of $4,553. Children in protective services, child welfare and foster care pay nothing. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "North Carolina child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360700,
+          "3": 455300,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94700,
+        "continuing_income_limit_monthly_cents_family_of_3": 672400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 45530,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 10.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 32674,
+          "toddler_cents": 31116,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NC/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-nc.json"
+    }
+  ]
+}

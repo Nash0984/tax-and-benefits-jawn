@@ -64,6 +64,12 @@ refused on every date, including dates inside its own period, because the rules
 repository retires a figure when it was wrong or has been replaced. Drafts do not
 produce outcomes. Overlapping applicable records remain ambiguous.
 
+A figure that is right for some people and wrong for others can be put on hold in
+`src/rules/shared/holds.js` until the rules repository corrects it. A held figure
+returns `rule_on_hold` with the reason and a primary source, never a value, so
+staff decide. The hold matches the wrong value only, and its test fails once a
+new release corrects the figure, as the sign to remove the hold.
+
 Facts are explicit `{ value, unit, period }` objects. The compiler does not infer
 units from fact names or execute source strings. Annotation text such as
 `see facts.json` is preserved as source material, not treated as an executable

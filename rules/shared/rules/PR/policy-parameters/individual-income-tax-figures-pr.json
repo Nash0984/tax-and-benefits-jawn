@@ -1,0 +1,321 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.pr",
+  "title": "Individual income tax figures by tax year, Puerto Rico",
+  "description": "Holds, by tax year, what Puerto Rico's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Puerto Rico, tax years from 2025: rates of 0 to 33 percent; no standard deduction; a personal exemption of $3,500 for a single filer; $2,500 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Puerto Rico Department of the Treasury (Hacienda)",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 350000,
+          "married_filing_jointly": 700000,
+          "married_filing_separately": 350000,
+          "head_of_household": 350000
+        },
+        "dependent_exemption_cents": 250000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The dependent exemption is $1,250 when it is shared or the parents file separately.",
+          "The tax owed is 92 percent of the tax from the brackets when gross income is $100,000 or less, and 95 percent above that.",
+          "Spouses on a joint return may choose to figure the tax on each spouse's own income."
+        ],
+        "other_figures": {
+          "percent_of_table_tax_owed_gross_income_100000_or_less": 92,
+          "percent_of_table_tax_owed_gross_income_over_100000": 95,
+          "added_exemption_veteran_cents": 150000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Puerto Rico Internal Revenue Code of 2011, sections 1021.01 and 1033.18; 2025 individual return instructions",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+          "locator": "Tax table; Encasillado 2, lines 7 and 8",
+          "quote": "Si es casado que vive con su cónyuge y rinde planilla conjunta, anote $7,000; si es contribuyente individual, anote $3,500; si es casado que rinde separado, anote $3,500.",
+          "quote_sha256": "f8392c01460cf32d532fdcb556ee222f7eb84a09e5e5fa51350349f548f02670",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Internal Revenue Code of 2011, section 1021.01; 2025 individual return instructions",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+          "locator": "Tax table",
+          "quote": "Contribución regular a individuos para los años contributivos que comiencen después del 31 de diciembre de 2012:",
+          "quote_sha256": "6def3deac741d0601e420758b0a442f799ed507b41571b5c5a2ff069a35c98a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Joint Resolution 6-2026 guide, May 20, 2026",
+          "role": "explains",
+          "url": "https://hacienda.pr.gov/sites/default/files/guia_sobre_el_alivio_contributivo_2025_rev._5.20.2026_final_0.pdf",
+          "locator": "Table of current and revised rates",
+          "quote": "No mayor de $9,000 0% No mayor de $12,500 0%",
+          "quote_sha256": "5044bf57b88e907bc278f4c2d397d91815642b0937bb87cd770b9a8ebee999ce",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Internal Revenue Code of 2011, section 1021.01(c); 2025 individual return instructions",
+          "role": "sets",
+          "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+          "locator": "Line 17",
+          "quote": "La Sección 1021.01(c) del Código establece que la contribución determinada será el 95% de la suma de la contribución regular y la cantidad de ajuste gradual. Sin embargo, para individuos con un ingreso bruto que no exceda de $100,000, la contribución determinada será el 92% de la suma de la contribución regular y la cantidad de ajuste gradual.",
+          "quote_sha256": "aed47d6dae8fbc12d0f85f2c4cd9f522f38a2ebe5e9b81de183a363577a06de0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 individual return instructions",
+          "role": "implements",
+          "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+          "locator": "Veterans",
+          "quote": "En el caso de una persona casada que viva con su cónyuge y rindan planilla conjunta, si ambos fueren veteranos, la exención personal adicional será de $3,000.",
+          "quote_sha256": "23370347d26892588baa6a15b1d4d9e8518c6f05fb5bda6bd0f64dc00173e172",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Adds the 92 and 95 percent factors that turn the table into the tax, and the veterans' exemption."
+      },
+      "notes": "In effect by 2025-01-01; the table dates from tax years after December 31, 2012. A gradual adjustment at high incomes is left out. For 2025 only, Joint Resolution 6-2026 paid relief through a separate check and did not change the table. Hacienda has no head of household status; the individual amounts are shown there. A tax reform bill was pending in December 2026 and nothing had been enacted for 2027 when this was read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Puerto Rico individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 900000,
+              "rate": 0
+            },
+            {
+              "upTo": 2500000,
+              "rate": 7
+            },
+            {
+              "upTo": 4150000,
+              "rate": 14
+            },
+            {
+              "upTo": 6150000,
+              "rate": 25
+            },
+            {
+              "upTo": null,
+              "rate": 33
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 350000,
+          "married_filing_jointly": 700000,
+          "married_filing_separately": 350000,
+          "head_of_household": 350000
+        },
+        "dependent_exemption_cents": 250000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The dependent exemption is $1,250 when it is shared or the parents file separately.",
+          "The tax owed is 92 percent of the tax from the brackets when gross income is $100,000 or less, and 95 percent above that.",
+          "Spouses on a joint return may choose to figure the tax on each spouse's own income."
+        ],
+        "other_figures": {
+          "percent_of_table_tax_owed_gross_income_100000_or_less": 92,
+          "percent_of_table_tax_owed_gross_income_over_100000": 95,
+          "added_exemption_veteran_cents": 150000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "hacienda.pr.gov",
+      "path": "Puerto Rico Internal Revenue Code of 2011, sections 1021.01 and 1033.18; 2025 individual return instructions",
+      "locator": "Tax table; Encasillado 2, lines 7 and 8"
+    }
+  ]
+}

@@ -23,8 +23,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2024-01-01",
-        "to": "2025-12-31"
+        "from": "2024-01-01"
       },
       "status": "active",
       "logic": {
@@ -41,14 +40,23 @@
       },
       "legal_basis": [
         {
-          "citation": "Md. Code Ann., Tax-Gen. § 10-105",
-          "role": "sets"
+          "citation": "Md. Code, Tax-Gen. 10-105(a)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105",
+          "locator": "Subsection (a)",
+          "quote": "4.75% of Maryland taxable income of $3,001 through $100,000;",
+          "quote_sha256": "e0e2eb0ca75b37e03fbe3bc2c2b785a894090dbfa1d51688c269fe0501de8dd9",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Added progressive bracket computation rule for Maryland state income tax liability."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Reads the brackets, which now also cover the years after 2025."
       }
     }
   ],
@@ -61,6 +69,24 @@
         "filing_status": "single"
       },
       "expect": 42250
+    },
+    {
+      "name": "TY2026 MD single filer with $10,000 taxable income owes $422.50",
+      "on": "2026-06-15",
+      "facts": {
+        "taxable_income_cents": 1000000,
+        "filing_status": "single"
+      },
+      "expect": 42250
+    },
+    {
+      "name": "TY2026 MD joint filers with $200,000 taxable income owe $9,635.00",
+      "on": "2026-06-15",
+      "facts": {
+        "taxable_income_cents": 20000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 963500
     },
     {
       "name": "TY2025 MD zero taxable income owes $0",

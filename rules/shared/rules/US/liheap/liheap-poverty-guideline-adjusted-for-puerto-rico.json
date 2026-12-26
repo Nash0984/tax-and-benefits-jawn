@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.poverty-guideline-adjusted-for-puerto-rico",
+  "title": "LIHEAP poverty guideline adjusted for Puerto Rico, FY2027",
+  "statement": "For LIHEAP, HHS adjusts the poverty guideline for Puerto Rico: $6,105 a year for one person and $1,949 for each person after the first. Puerto Rico must use it when it sets limits by the poverty guideline. HHS recommends it to the other territories, which do not have to use it.",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families, Office of Community Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": {
+        "first_person_cents": 610500,
+        "each_additional_person_cents": 194900
+      },
+      "legal_basis": [
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 3 (April 24, 2026)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+          "locator": "100, 110 and 150 percent, households of 1 to 3",
+          "quote": "**1** $6,105 $6,716 $9,157\n**2** $8,054 $8,860 $12,081\n**3** $10,003 $11,004 $15,004",
+          "quote_sha256": "192eab9c2151cf25d5e979f44c8e8601d1b02eec3ef16cb46098931af1b14e54",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01, Attachment 3 (April 24, 2026)",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+          "quote": "mandatory use in FY27 LIHEAP by the Commonwealth of\nPuerto Rico and recommended for the other territories.",
+          "quote_sha256": "f77d27d57b72b47929e5de3f3a5f5e718221d11a680cdbc5820c95fcaef87cdf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS ACF OCS, LIHEAP IM 2026-01 (April 24, 2026)",
+          "role": "explains",
+          "url": "https://acf.gov/ocs/policy-guidance/liheap-im2026-01-federal-poverty-guidelines-fpg-and-state-median-income-smi",
+          "quote": "OCS recommends that the other territories use the adjusted poverty guidelines provided in",
+          "quote_sha256": "5db44ee0f29932d2488789d914c90d2349efb70c8ad779283293d204765f0af6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP poverty guideline adjusted for Puerto Rico, FY2027",
+      "notes": "Required for fiscal year 2027 and optional in fiscal year 2026. The step between household sizes is the same at every size, $8,054 less $6,105. The Clearinghouse links American Samoa, Guam and the Northern Mariana Islands to the guideline for the 48 contiguous jurisdictions, and Guam and the Northern Mariana Islands publish limits worked out from that one."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "first_person_cents": 610500,
+        "each_additional_person_cents": 194900
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/liheap/liheap-poverty-guideline-adjusted-for-puerto-rico.json"
+    }
+  ]
+}

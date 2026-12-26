@@ -1,0 +1,185 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.nm",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, New Mexico",
+  "statement": "The income a family may have to start and to keep child care assistance in New Mexico, the family's copayment, and what the agency pays a center for full time care. There is no income limit and no copayment.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "New Mexico Early Childhood Education and Care Department",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01",
+        "to": "2027-02-28"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": false,
+        "initial_income_limit_monthly_cents_by_family_size": null,
+        "income_limit_step_per_person_monthly_cents": null,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 0,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "New Mexico Early Childhood Education and Care Department, Universal Child Care",
+          "role": "sets",
+          "url": "https://www.nmececd.org/universal",
+          "locator": "What universal child care means",
+          "quote": "There are no income limits , no copays , and families can choose the care that works best for them",
+          "quote_sha256": "f3cbf616c52dbfa7221d85e44f5c797a2a77af21fbe5abb0d7e92d92225602d8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "New Mexico ended its income limit and copayments on November 1, 2025. Copayments return on March 1, 2027 for families above 600 percent of the poverty guideline. The payment rates after November 2025 were not read."
+    },
+    {
+      "effective": {
+        "from": "2027-03-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": false,
+        "initial_income_limit_monthly_cents_by_family_size": null,
+        "income_limit_step_per_person_monthly_cents": null,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9900,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": 600,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 1366000,
+        "center_full_time_payment_rate": null,
+        "copayment_one_child_monthly_cents_by_percent_of_poverty_guideline": {
+          "0 to 150": 0,
+          "above 150 to 250": 0,
+          "above 250 to 600": 0,
+          "above 600 to 650": 1500,
+          "above 650 to 700": 2500,
+          "above 700 to 750": 3500,
+          "above 750 to 800": 4500,
+          "above 800 to 850": 5500,
+          "above 850 to 900": 6500,
+          "above 900 to 950": 7500,
+          "above 950 to 1000": 8500,
+          "above 1000": 9900
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Mexico Early Childhood Education and Care Department, copayment letter to families (November 24, 2026)",
+          "role": "sets",
+          "url": "https://www.nmececd.org/wp-content/uploads/2026/11/Copayment-Reinstatement-Letter-to-Families-112426-English.pdf",
+          "locator": "First paragraph and questions",
+          "quote": "Beginning March 1, 2027, due to the 12-month average percentage change in the Consumer Price Index (CPI) exceeding three percent, the Early Childhood Education and Care Department (ECECD) will implement copayments for families whose income exceeds 600 percent of the Federal Poverty Level (FPL)",
+          "quote_sha256": "3e2f67ac8c7b272c38f0f7424361d40d02ee3830fff6ad185ec7f1fb31a54c62",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8.9.3.14 NMAC, Copayments, as amended effective December 22, 2026",
+          "role": "sets",
+          "url": "https://www.nmececd.org/wp-content/uploads/2026/12/8.9.3.-NMAC-Final-Rule.pdf",
+          "locator": "Subsections A and D",
+          "quote": "The department pays copayments for all families making six hundred percent or less of the federal poverty level. ... 700.01% to 750% $35 $52.50 ... 1000.01% and higher $99 $148.50",
+          "quote_sha256": "d38795e70c93e2b5dc3dedfc176b2b2dff5d6aaffa1ef01a7df2718ff15c399f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The copayments that return on March 1, 2027 were found while checking every jurisdiction for newer rules."
+      },
+      "notes": "There is still no income limit, so the copayment shown is the highest one, for a family with one child above 1,000 percent of the poverty guideline. A family with two or more children in care pays one and a half times as much. The schedule also lists $2 and $4 for families from 150 to 600 percent, but the agency pays those, so they are shown here as nothing. The $13,660 is 600 percent of the 2026 guideline of $27,320 a year, divided by 12. The agency may cover the higher copayments too when it has the money."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico child care income and copayment standards on February 28, 2027",
+      "on": "2027-02-28",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": false,
+        "initial_income_limit_monthly_cents_by_family_size": null,
+        "income_limit_step_per_person_monthly_cents": null,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 0,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      }
+    },
+    {
+      "name": "New Mexico child care income and copayment standards on March 1, 2027",
+      "on": "2027-03-01",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": false,
+        "initial_income_limit_monthly_cents_by_family_size": null,
+        "income_limit_step_per_person_monthly_cents": null,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9900,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": 600,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 1366000,
+        "center_full_time_payment_rate": null,
+        "copayment_one_child_monthly_cents_by_percent_of_poverty_guideline": {
+          "0 to 150": 0,
+          "above 150 to 250": 0,
+          "above 250 to 600": 0,
+          "above 600 to 650": 1500,
+          "above 650 to 700": 2500,
+          "above 700 to 750": 3500,
+          "above 750 to 800": 4500,
+          "above 800 to 850": 5500,
+          "above 850 to 900": 6500,
+          "above 900 to 950": 7500,
+          "above 950 to 1000": 8500,
+          "above 1000": 9900
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NM/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-nm.json"
+    }
+  ]
+}

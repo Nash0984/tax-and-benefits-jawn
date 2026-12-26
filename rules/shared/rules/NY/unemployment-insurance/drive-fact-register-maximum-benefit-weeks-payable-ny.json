@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2010-01-01"
       },
       "status": "active",
       "value": 26,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "N.Y. Labor Law 590(4)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, NY row: \"Uniform duration 26 $300 in any qtr $17,600\" | July 2025 table: \"Uniform duration 26 $300 in any qtr $12,800\"",
-          "quote_sha256": "e983dbdfada032cc2781cc92937c2f402c1ff9acc191584377275cec319755e9"
+          "url": "https://www.nysenate.gov/legislation/laws/LAB/590",
+          "quote": "Benefits shall not be paid in an amount greater than twenty-six times the claimant's weekly benefit rate",
+          "quote_sha256": "645f1222ee6f8efba23d951a0408d8ea037ffc65a540a9a083a7f14f9277b5ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "New York row, Benefit Weeks Payable",
+          "quote": "$405 None. All employment affects WBA Uniform duration 26 $300 in any qtr $8,500",
+          "quote_sha256": "e7a27ac9c3146fa8234ce550bc233175d21a193591f94d1d94640475502f6929",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2010-01-01",
+      "on": "2010-01-01",
+      "facts": {},
+      "expect": 26
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 26,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, NY row: \"Uniform duration 26 $300 in any qtr $17,600\" | July 2025 table: \"Uniform duration 26 $300 in any qtr $12,800\"",
-          "quote_sha256": "e983dbdfada032cc2781cc92937c2f402c1ff9acc191584377275cec319755e9"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: Uniform duration 26. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 26
     }
   ],
   "origin": [

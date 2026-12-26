@@ -1,0 +1,291 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.md",
+  "title": "Individual income tax figures by tax year, Maryland",
+  "description": "Holds, by tax year, what Maryland's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Maryland, tax year 2025: rates of 2 to 6.5 percent; a standard deduction of $3,350 single, $6,700 joint, $6,700 head of household; a personal exemption of $3,200 for a single filer; $3,200 for each dependent. Tax year 2026: rates of 2 to 6.5 percent; a standard deduction of $3,400 single; a personal exemption of $3,200 for a single filer; $3,200 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Comptroller of Maryland",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "single"
+          },
+          "married_filing_jointly": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_jointly"
+          },
+          "married_filing_separately": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_separately"
+          },
+          "head_of_household": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "head_of_household"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 335000,
+          "married_filing_jointly": 670000,
+          "married_filing_separately": 335000,
+          "head_of_household": 670000
+        },
+        "personal_exemption_cents": {
+          "single": 320000,
+          "married_filing_jointly": 640000,
+          "married_filing_separately": 320000,
+          "head_of_household": 320000
+        },
+        "dependent_exemption_cents": 320000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $3,200 exemption for each person falls to $1,600, $800 and then zero as federal adjusted gross income rises over $100,000, or $150,000 for joint filers, heads of household and surviving spouses. See maryland.income-tax.resident-worksheets."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code, Tax-Gen. 10-217",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217",
+          "locator": "Subsection (b)",
+          "quote": "For an individual described in § 2 of the Internal Revenue Code as a head of household or as a surviving spouse, the standard deduction is $6,700.",
+          "quote_sha256": "619cf99a7075220b1aa109c774eee88ab9171b9189f6c711abfe866a6d034393",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Md. Code, Tax-Gen. 10-211",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&enactments=false&section=10-211",
+          "locator": "Subsection (b)(1)",
+          "quote": "$3,200 for each exemption that the individual may deduct under subsection (a) of this section;",
+          "quote_sha256": "398ed906bdc032c16fc946843f1f94b6eb4af1e0eb5e050a397302172668a69e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "single"
+          },
+          "married_filing_jointly": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_jointly"
+          },
+          "married_filing_separately": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_separately"
+          },
+          "head_of_household": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "head_of_household"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 340000,
+          "married_filing_jointly": null,
+          "married_filing_separately": 340000,
+          "head_of_household": null
+        },
+        "personal_exemption_cents": {
+          "single": 320000,
+          "married_filing_jointly": 640000,
+          "married_filing_separately": 320000,
+          "head_of_household": 320000
+        },
+        "dependent_exemption_cents": 320000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $3,200 exemption for each person falls to $1,600, $800 and then zero as federal adjusted gross income rises over $100,000, or $150,000 for joint filers, heads of household and surviving spouses. See maryland.income-tax.resident-worksheets.",
+          "The 2026 standard deduction for joint filers and heads of household is left empty. The law raises the $6,700 base with inflation and no 2026 amount had been published when this was read."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code, Tax-Gen. 10-217",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217",
+          "locator": "Subsection (b)",
+          "quote": "For an individual described in § 2 of the Internal Revenue Code as a head of household or as a surviving spouse, the standard deduction is $6,700.",
+          "quote_sha256": "619cf99a7075220b1aa109c774eee88ab9171b9189f6c711abfe866a6d034393",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Md. Code, Tax-Gen. 10-211",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&enactments=false&section=10-211",
+          "locator": "Subsection (b)(1)",
+          "quote": "$3,200 for each exemption that the individual may deduct under subsection (a) of this section;",
+          "quote_sha256": "398ed906bdc032c16fc946843f1f94b6eb4af1e0eb5e050a397302172668a69e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form MW507, Personal Exemptions Worksheet",
+          "role": "implements",
+          "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/mw507.pdf",
+          "locator": "Line c, note",
+          "quote": "NOTE: Standard deduction is $3,400",
+          "quote_sha256": "91d142372244f7c2284990588c715a89638c26ddb4ebfbe79009a8f2adaacee6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The $3,400 is the amount the Comptroller prints for 2026 withholding. The 2026 estimated tax worksheet still prints the unadjusted $3,350 and $6,700. Check both when the 2026 resident booklet is out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "single"
+          },
+          "married_filing_jointly": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_jointly"
+          },
+          "married_filing_separately": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_separately"
+          },
+          "head_of_household": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "head_of_household"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 335000,
+          "married_filing_jointly": 670000,
+          "married_filing_separately": 335000,
+          "head_of_household": 670000
+        },
+        "personal_exemption_cents": {
+          "single": 320000,
+          "married_filing_jointly": 640000,
+          "married_filing_separately": 320000,
+          "head_of_household": 320000
+        },
+        "dependent_exemption_cents": 320000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $3,200 exemption for each person falls to $1,600, $800 and then zero as federal adjusted gross income rises over $100,000, or $150,000 for joint filers, heads of household and surviving spouses. See maryland.income-tax.resident-worksheets."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      }
+    },
+    {
+      "name": "Maryland individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "single"
+          },
+          "married_filing_jointly": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_jointly"
+          },
+          "married_filing_separately": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "married_filing_separately"
+          },
+          "head_of_household": {
+            "rule": "maryland.income-tax.brackets",
+            "part": "head_of_household"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 340000,
+          "married_filing_jointly": null,
+          "married_filing_separately": 340000,
+          "head_of_household": null
+        },
+        "personal_exemption_cents": {
+          "single": 320000,
+          "married_filing_jointly": 640000,
+          "married_filing_separately": 320000,
+          "head_of_household": 320000
+        },
+        "dependent_exemption_cents": 320000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $3,200 exemption for each person falls to $1,600, $800 and then zero as federal adjusted gross income rises over $100,000, or $150,000 for joint filers, heads of household and surviving spouses. See maryland.income-tax.resident-worksheets.",
+          "The 2026 standard deduction for joint filers and heads of household is left empty. The law raises the $6,700 base with inflation and no 2026 amount had been published when this was read."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_blind_cents": 100000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "mgaleg.maryland.gov",
+      "path": "Md. Code, Tax-Gen. 10-217",
+      "locator": "Subsection (b)"
+    }
+  ]
+}

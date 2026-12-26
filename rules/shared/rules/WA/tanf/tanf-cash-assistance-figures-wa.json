@@ -1,0 +1,190 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.wa",
+  "title": "Cash assistance (TANF) figures, Washington",
+  "statement": "The main cash assistance (TANF) figures for Washington: the grant for each family size is in the linked rules; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Washington Department of Social and Health Services",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-02-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 152900,
+          "10": 166200
+        },
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle the family uses to get around is not counted, whatever its value. A licensed vehicle needed to move a disabled member is also not counted. Any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.wa"
+          ],
+          "resource_limit": [
+            "fr-wa-tanf-asset-standard-3000"
+          ],
+          "time_limit": [
+            "fr-wa-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.wa",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wa"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-478-0020",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020",
+          "locator": "Payment standards",
+          "quote": "|5 |959 | |10 or more |1,662 |",
+          "quote_sha256": "e2b446b7d8da8f473ef81c7d65c3e8e10a8ee4a1319c243c0e9e0f6cbefece3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-478-0020",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020",
+          "locator": "Payment standards",
+          "quote": "|4 |833 | |9 |1,529 |",
+          "quote_sha256": "fcbf119b9d81f148b0e668588df33861bed9f248dfdae4b201394595297ab913",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-484-0005",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=388-484-0005",
+          "locator": "(3)",
+          "quote": "(ii) A parent who is ineligible due to citizenship, or (iii) A parent who is ineligible due to felony status; (c) An adult caretaker, other than an ineligible parent",
+          "quote_sha256": "04ba894d30fca16bfcf458c67e1077355284ef7d5d226fe7a891e4ca71c4b35d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-470-0070",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0070",
+          "locator": "(3)",
+          "quote": "(3) The entire value of one vehicle is excluded when the vehicle is used by the assistance unit or household as a means of transportation.",
+          "quote_sha256": "8ea640eeddf6ae13708f7e618d117bb8cdc55da3240d4b7dc8e8b434da938572",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RCW 74.08A.010",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=74.08A.010",
+          "locator": "(1)",
+          "quote": "(1) A family that includes an adult who has received temporary assistance for needy families for 60 months after July 27, 1997, shall be ineligible for further temporary assistance for needy families assistance.",
+          "quote_sha256": "7a0a132c35a3132800f8b88d72989b8cdae5622d96666f3fbed6808e8992eb6b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the vehicle rule, which this rule had listed as not found."
+      },
+      "notes": "February 1, 2024 is when the newest figure here, the $12,000 resource limit in the linked rule, began; the grants began January 1, 2024. The linked rule keeps its old id, which says 3000. Many families get more time after 60 months under WAC 388-484-0006. The size 10 amount is for 10 or more."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Washington on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 152900,
+          "10": 166200
+        },
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle the family uses to get around is not counted, whatever its value. A licensed vehicle needed to move a disabled member is also not counted. Any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.wa",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.wa"
+          ],
+          "resource_limit": [
+            "fr-wa-tanf-asset-standard-3000"
+          ],
+          "time_limit": [
+            "fr-wa-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.wa",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wa"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WA/tanf/tanf-cash-assistance-figures-wa.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

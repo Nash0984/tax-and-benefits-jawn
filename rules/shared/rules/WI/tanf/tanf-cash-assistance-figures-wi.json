@@ -1,0 +1,236 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.wi",
+  "title": "Cash assistance (TANF) figures, Wisconsin",
+  "statement": "The main cash assistance (TANF) figures for Wisconsin: the most a family of 3 can get is $653 a month in the usual placement, the same at every size; the resource limit is $2,500; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Wisconsin Department of Children and Families",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 65300,
+          "2": 65300,
+          "3": 65300,
+          "4": 65300,
+          "5": 65300,
+          "6": 65300,
+          "7": 65300,
+          "8": 65300
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "w_2_transition": {
+            "any": 60800
+          },
+          "custodial_parent_of_infant": {
+            "any": 67300
+          },
+          "at_risk_pregnancy": {
+            "any": 67300
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 250000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the group's vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 1000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-wi-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wi"
+          ],
+          "income_limits": [
+            "fr-wi-tanf-income-115fpl"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1)(b)1",
+          "quote": "a monthly grant of $653.",
+          "quote_sha256": "4032f0cc9919fb433b6943ce5db9c98902f2dc328eed5b1f84884557b2d04780",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1)(c)",
+          "quote": "a monthly grant of $608.",
+          "quote_sha256": "af30b24a71365bcee0bcd1b56447ba0b24c4e9f1778265bfe4defdc2de1253d9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1m)(a)",
+          "quote": "(a) Any of the following may receive a monthly grant of $673:",
+          "quote_sha256": "c3297fa34aa44140d4740646eafda6a84f541aa52aab0a6245381f5db10685b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.145",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145",
+          "locator": "(3)(a)",
+          "quote": "whose assets do not exceed $2,500 in combined equity value.",
+          "quote_sha256": "c31d5e5fe5c4b3ecf9088986037db46838c6803e186af9e1d222047b6ef6b1b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.145",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145",
+          "locator": "(3)(a)",
+          "quote": "shall exclude the equity value of vehicles up to a total equity value of $10,000",
+          "quote_sha256": "ecbb8e512025a602ddbff31c836db400f5bf694264e83cc7329854caf4287d2d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Works Manual 10.1, Paid W-2 Employment Positions",
+          "role": "sets",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/10/10.1_Paid_W-2_Employment_Positions.htm",
+          "locator": "10.1",
+          "quote": "| Full CSJ CSJ Community Service Job | $653 |",
+          "quote_sha256": "92cba6d1448f95cb5dea7d7ff53688ebebf5883cf2d8f832b54571cd9cb954c5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Works Manual, Release 26-03",
+          "role": "sets",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2603.pdf",
+          "locator": "2.10.1",
+          "quote": "The 48-month state lifetime limit applies to all adults in the W-2 Group.",
+          "quote_sha256": "ee0f669516be974bf220fc8df046fdd83a9aee5b19a2599b3db51b492590e5a4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Works Manual, Release 26-03",
+          "role": "sets",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2603.pdf",
+          "locator": "2.10.2",
+          "quote": "In W-2 Groups with more than one adult member, the adult member with the greatest number of accumulated months determines the W-2 Group’s 48-month state lifetime limit.",
+          "quote_sha256": "6f70898c324e32fb39b1c128e0c1778917134db7601bd4f8dfa21e2e261840e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DCF, TANF child only cases",
+          "role": "explains",
+          "url": "https://dcf.wisconsin.gov/w2/researchers/stats/childonly",
+          "locator": "TANF child only cases",
+          "quote": "were excluded from Wisconsin Works (W-2) because the parents or adult relatives in these families were not appropriate candidates for the work participation and other requirements of W-2.",
+          "quote_sha256": "b06d11c1fe402f8d852e1d6859ce69791e904c883ce62a72ad453dfdd7d8cbad",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The main table was empty though one amount is paid at every size, and the manual shows that the limit counts only adults' months."
+      },
+      "notes": "July 1, 2023 is when the newest figure here began; the others are older. Wisconsin Works pays one amount for each kind of placement, whatever the family size. The main table is a full community service job, the usual placement; part time ones pay $218, $327 or $435. Wisconsin Works has no child only cases: children with a relative or with a parent on SSI are paid through Kinship Care or the Caretaker Supplement. The 48 months count adults' months only. No page that was read says in words that those two payments have no limit, so the answer on child only cases rests on that count."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 65300,
+          "2": 65300,
+          "3": 65300,
+          "4": 65300,
+          "5": 65300,
+          "6": 65300,
+          "7": 65300,
+          "8": 65300
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": {
+          "w_2_transition": {
+            "any": 60800
+          },
+          "custodial_parent_of_infant": {
+            "any": 67300
+          },
+          "at_risk_pregnancy": {
+            "any": 67300
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 250000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the group's vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 1000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-wi-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wi"
+          ],
+          "income_limits": [
+            "fr-wi-tanf-income-115fpl"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/tanf/tanf-cash-assistance-figures-wi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

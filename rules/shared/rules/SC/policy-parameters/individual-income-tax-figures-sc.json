@@ -1,0 +1,421 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.sc",
+  "title": "Individual income tax figures by tax year, South Carolina",
+  "description": "Holds, by tax year, what South Carolina's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "South Carolina, tax year 2025: rates of 0 to 6 percent; a standard deduction of $15,000 single, $30,000 joint, $22,500 head of household; $4,930 for each dependent. Tax year 2026: rates of 1.99 to 5.21 percent; a standard deduction of $15,000 single, $30,000 joint, $22,500 head of household; $5,040 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "South Carolina Department of Revenue",
+  "jurisdiction": "SC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 493000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_dependent_under_age_6_cents": 493000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code 12-6-510 and 12-6-520; 2025 withholding formula, WH-1603F",
+          "role": "sets",
+          "url": "https://dor.sc.gov/sites/dor/files/forms/WH1603F_2025.pdf",
+          "locator": "Subtraction method, income levels",
+          "quote": "$3,560 $17,830 3%, then subtract $106.80",
+          "quote_sha256": "84085441d457634e72defd20ed43b0d74f5fa239ceab74eb32e362f726717c20",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 SC1040 instructions",
+          "role": "implements",
+          "url": "https://dor.sc.gov/sites/dor/files/forms/IITPacket_2025.pdf",
+          "locator": "What's New",
+          "quote": "For tax year 2025, the top marginal Individual Income Tax rate changed to 6%.",
+          "quote_sha256": "007d415f2c4f76b45d79e645792c5f9b5945ab68659080a4262f4a7724ca4af6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 SC1040 instructions",
+          "role": "implements",
+          "url": "https://dor.sc.gov/sites/dor/files/forms/IITPacket_2025.pdf",
+          "locator": "What's New",
+          "quote": "The South Carolina dependent exemption amount for 2025 is $4,930",
+          "quote_sha256": "8c8be6078be081deb36bb623698c28289459adc6108390902ae463de20c45178",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SC Information Letter 26-4 (revised)",
+          "role": "explains",
+          "url": "https://dor.sc.gov/sites/dor/files/policies/IL26-4(revised).pdf",
+          "locator": "2025 federal provisions, item 1",
+          "quote": "been increased by $750 for Single and Married Filing Separately, $1,125 for Head of Household, and $1,500 for Married Filing Jointly and Qualifying Surviving Spouse.",
+          "quote_sha256": "d6d317504bdac3f45efa44e5c69222be88bd596bf8096c0d8126903f3e6cfa4b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "S.C. Code 12-6-1160; 2025 SC1040 instructions",
+          "role": "implements",
+          "url": "https://dor.sc.gov/sites/dor/files/forms/IITPacket_2025.pdf",
+          "locator": "Lines t and w",
+          "quote": "Claim your deduction for dependents under age 6 on line t.",
+          "quote_sha256": "bb88d3ba06427cbe71b5ae8efe69e60b88012e6a18af1dff93c749d2cb61646d",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "South Carolina started from federal taxable income but did not follow the 2025 federal increase, so the federal amounts less $750, $1,125 and $1,500 apply. The 2025 withholding form used a 6.2 percent top rate; the budget then set 6 percent for the year."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 504000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "This is the South Carolina Income Adjusted Deduction. It falls as adjusted gross income rises: from $40,000 to nothing at $95,000 (single or separate), $60,000 to $142,500 (head of household) and $80,000 to $190,000 (joint)."
+        ],
+        "other_figures": {
+          "added_exemption_dependent_under_age_6_cents": 504000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code 12-6-510(C) and Act 110 of 2026 (H. 4216)",
+          "role": "sets",
+          "url": "https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/Legislative%20Update%20for%202026.pdf",
+          "locator": "House Bill 4216, Section 1",
+          "quote": "$30,000 or more (5.21% times taxable income) minus $966",
+          "quote_sha256": "8e5353183a81f06420e6f86e4b5fcf47316f3199ed6a521d918de9cb610aef9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SCDOR, Individual Income Tax",
+          "role": "implements",
+          "url": "https://www.dor.sc.gov/iit",
+          "locator": "Dependent exemption increase",
+          "quote": "The South Carolina dependent exemption amount for 2026 is $5,040",
+          "quote_sha256": "c971cecfef6fda3ab79edba7a96fbbd942ad0bf449cfcb79331ce9508258ec40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "S.C. Code 12-6-1160",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006",
+          "locator": "Section 12-6-1160",
+          "quote": "The deduction allowed by this section is an amount equal to the South Carolina dependent exemption allowed pursuant to Section 12-6-1140.",
+          "quote_sha256": "ca5d96f4b3252e431fd346d00ff13c9df040f46ad525ce76b31c7599d2c67f6f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Act 110 was signed March 30, 2026 and covers the whole of 2026. South Carolina now uses its own deduction in place of the federal one. The top rate falls for 2027 only if the Board of Economic Advisors projects enough growth. The 2027 withholding formula keeps 5.21 percent but starts it at $19,000 of withholding income, not the $30,000 on the return. The 2027 return brackets are indexed and had not been published when this was read, so there is no 2027 version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Carolina individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 356000,
+              "rate": 0
+            },
+            {
+              "upTo": 1783000,
+              "rate": 3
+            },
+            {
+              "upTo": null,
+              "rate": 6
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 493000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "added_exemption_dependent_under_age_6_cents": 493000
+        }
+      }
+    },
+    {
+      "name": "South Carolina individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 3000000,
+              "rate": 1.99
+            },
+            {
+              "upTo": null,
+              "rate": 5.21
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 504000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "This is the South Carolina Income Adjusted Deduction. It falls as adjusted gross income rises: from $40,000 to nothing at $95,000 (single or separate), $60,000 to $142,500 (head of household) and $80,000 to $190,000 (joint)."
+        ],
+        "other_figures": {
+          "added_exemption_dependent_under_age_6_cents": 504000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "dor.sc.gov",
+      "path": "S.C. Code 12-6-510(C) and Act 110 of 2026 (H. 4216)",
+      "locator": "House Bill 4216, Section 1"
+    }
+  ]
+}

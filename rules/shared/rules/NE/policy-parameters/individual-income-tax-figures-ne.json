@@ -1,0 +1,788 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ne",
+  "title": "Individual income tax figures by tax year, Nebraska",
+  "description": "Holds, by tax year, what Nebraska's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Nebraska, tax year 2025: rates of 2.46 to 5.2 percent; a standard deduction of $8,600 single, $17,200 joint, $12,600 head of household; a personal credit of $171 for a single filer; a credit of $171 for each dependent. Tax year 2026: rates of 2.46 to 4.55 percent; a standard deduction of $8,850 single, $17,700 joint, $12,950 head of household; a personal credit of $176 for a single filer; a credit of $176 for each dependent. Tax year 2027: rates of 2.46 to 3.99 percent; a standard deduction of $9,100 single, $18,200 joint, $13,400 head of household; a personal credit of $181 for a single filer; a credit of $181 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Nebraska Department of Revenue",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 403000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2412000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3887000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 804000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4825000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 7773000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 403000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2412000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3887000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 751000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 3859000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 5763000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 860000,
+          "married_filing_jointly": 1720000,
+          "married_filing_separately": 860000,
+          "head_of_household": 1260000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 17100,
+          "married_filing_jointly": 34200,
+          "married_filing_separately": 17100,
+          "head_of_household": 17100
+        },
+        "dependent_exemption_credit_cents": 17100,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 200000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Neb. Rev. Stat. 77-2715.03; 2025 Tax Calculation Schedule",
+          "role": "sets",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/2025_Tax_Calculation_Schedule.pdf",
+          "locator": "All schedules",
+          "quote": "$ 0 $ 7,510 2.46% of Nebraska Taxable Income, line 14, Form 1040N",
+          "quote_sha256": "fdfae6e2125823ac47517d753b777d0723639785b97a6640831ca8398d8a0c0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska Tax Rate Chronologies, Table 1",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/research/chronology/4-607table1.pdf",
+          "locator": "Row January 1, 2025",
+          "quote": "Jan. 1, 2025 7 2.46 3.51 5.01 5.20 171 8,600 17,200 5.20",
+          "quote_sha256": "32b5ef69d934a7a9d5b44ae97e4d3e95b1e4b9e0fd34712ffce5acb4666c8ead",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Nebraska Individual Income Tax Booklet",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf",
+          "locator": "Nebraska Standard Deduction Chart: each box adds $2,000 unmarried, $1,650 married",
+          "quote": "Married, Filing Separately 0 $8,600",
+          "quote_sha256": "6726ba581f2278a68e78a1e9ddb44bbc4faf88c0f76f441a8a7c15e109926d73",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 413000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2476000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3990000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 825000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4953000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 7980000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 413000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2476000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3990000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 770000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 3962000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 5916000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 885000,
+          "married_filing_jointly": 1770000,
+          "married_filing_separately": 885000,
+          "head_of_household": 1295000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 17600,
+          "married_filing_jointly": 35200,
+          "married_filing_separately": 17600,
+          "head_of_household": 17600
+        },
+        "dependent_exemption_credit_cents": 17600,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 205000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Neb. Rev. Stat. 77-2715.03; 2026 Tax Calculation Schedule",
+          "role": "sets",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf",
+          "locator": "All schedules",
+          "quote": "$ 0 $ 7,700 2.46% of Nebraska Taxable Income, line 14, Form 1040N",
+          "quote_sha256": "9ef6a5f08bdd271df7983ebac08bcdb49deacb92dd99813ee628466d0fd91cba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 1040N",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n.pdf",
+          "locator": "Lines 6 and 18",
+          "quote": "enter $8,850 if single; $17,700 if married, filing jointly or qualifying surviving spouse; $8,850 if married, filing separately; or $12,950 if head of household",
+          "quote_sha256": "71ba89737105565854b9c2c422903bd20fcf2837a0ef2102196290e14277b86c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Nebraska Individual Income Tax Booklet",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_Individual_Income_Tax_Booklet.pdf",
+          "locator": "Nebraska Standard Deduction Chart: each box adds $2,050 unmarried, $1,700 married",
+          "quote": "Married, Filing Separately 0 $8,850",
+          "quote_sha256": "6d275ad2a078508c0c67137a9f9281b6561df78b1f7bd015cdf164372f430c87",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 427000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2557000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 4120000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 852000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 5115000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 8241000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 427000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2557000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 4120000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 796000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4091000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 6110000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 910000,
+          "married_filing_jointly": 1820000,
+          "married_filing_separately": 910000,
+          "head_of_household": 1340000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 18100,
+          "married_filing_jointly": 36200,
+          "married_filing_separately": 18100,
+          "head_of_household": 18100
+        },
+        "dependent_exemption_credit_cents": 18100,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 215000,
+            "married_filing_jointly": 175000,
+            "married_filing_separately": 175000,
+            "head_of_household": 215000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Neb. Rev. Stat. 77-2715.03(2)",
+          "role": "sets",
+          "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03",
+          "locator": "Subsection (2)(b)(iii)",
+          "quote": "3.99% for taxable years beginning or deemed to begin on or after January 1, 2027.",
+          "quote_sha256": "c78e7c5dfd68e10b2b71c7ae98ab0f93ad29ad80051649e9ec224135cbb0389e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Form 1040N-ES",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf",
+          "locator": "2027 Nebraska Estimated Income Tax Rate Schedule",
+          "quote": "Include $181 for each Nebraska personal exemption allowed on line 14 of the",
+          "quote_sha256": "305c0bb9c25837358196d50f688d3402f01e3950aa65e6895a74a0a8fd836942",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Form 1040N-ES",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf",
+          "locator": "Page 5: $2,150 unmarried, $1,750 married",
+          "quote": "Your Nebraska standard deduction is increased by this amount if, at the end of 2027, you will be:",
+          "quote_sha256": "9a1063522d18e2408663187424738852cca5befc5a27433a29871706f0c26b20",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "The 3.99 percent rate is set in law. The 2027 income levels, standard deduction and credit come from the department's published 2027 estimated tax form, which says the schedule is for estimated tax. A draft of that form dated September 25, 2026 has the same figures. Check them against the 2027 return schedule when it is out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nebraska individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 403000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2412000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3887000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 804000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4825000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 7773000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 403000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2412000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3887000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 751000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 3859000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 5763000,
+              "rate": 5.01
+            },
+            {
+              "upTo": null,
+              "rate": 5.2
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 860000,
+          "married_filing_jointly": 1720000,
+          "married_filing_separately": 860000,
+          "head_of_household": 1260000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 17100,
+          "married_filing_jointly": 34200,
+          "married_filing_separately": 17100,
+          "head_of_household": 17100
+        },
+        "dependent_exemption_credit_cents": 17100,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 200000
+          }
+        }
+      }
+    },
+    {
+      "name": "Nebraska individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 413000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2476000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3990000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 825000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4953000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 7980000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 413000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2476000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 3990000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 770000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 3962000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 5916000,
+              "rate": 4.55
+            },
+            {
+              "upTo": null,
+              "rate": 4.55
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 885000,
+          "married_filing_jointly": 1770000,
+          "married_filing_separately": 885000,
+          "head_of_household": 1295000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 17600,
+          "married_filing_jointly": 35200,
+          "married_filing_separately": 17600,
+          "head_of_household": 17600
+        },
+        "dependent_exemption_credit_cents": 17600,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 205000
+          }
+        }
+      }
+    },
+    {
+      "name": "Nebraska individual income tax figures for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 427000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2557000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 4120000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 852000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 5115000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 8241000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 427000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 2557000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 4120000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 796000,
+              "rate": 2.46
+            },
+            {
+              "upTo": 4091000,
+              "rate": 3.51
+            },
+            {
+              "upTo": 6110000,
+              "rate": 3.99
+            },
+            {
+              "upTo": null,
+              "rate": 3.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 910000,
+          "married_filing_jointly": 1820000,
+          "married_filing_separately": 910000,
+          "head_of_household": 1340000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 18100,
+          "married_filing_jointly": 36200,
+          "married_filing_separately": 18100,
+          "head_of_household": 18100
+        },
+        "dependent_exemption_credit_cents": 18100,
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 215000,
+            "married_filing_jointly": 175000,
+            "married_filing_separately": 175000,
+            "head_of_household": 215000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.nebraskalegislature.gov",
+      "path": "Neb. Rev. Stat. 77-2715.03(2)",
+      "locator": "Subsection (2)(b)(iii)"
+    }
+  ]
+}

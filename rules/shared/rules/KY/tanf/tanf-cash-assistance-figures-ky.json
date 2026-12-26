@@ -1,0 +1,167 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ky",
+  "title": "Cash assistance (TANF) figures, Kentucky",
+  "statement": "The main cash assistance (TANF) figures for Kentucky: the grant for each family size is in the linked rules; the resource limit is $10,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Kentucky Cabinet for Health and Family Services",
+  "jurisdiction": "KY",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 8,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted. Only liquid assets count.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 17500,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.ky"
+          ],
+          "time_limit": [
+            "fr-ky-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ky"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "921 KAR 2:016",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016",
+          "locator": "Section 3(2)",
+          "quote": "shall not be in excess of $10,000 in liquid assets",
+          "quote_sha256": "2e9abeb8c60de00b11ba306c58ba069d53a53a5032222c664a8fa2f81c7f5462",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky TANF State Plan, October 2026 to September 2029",
+          "role": "sets",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/fssb/Documents/TANF%20State%20Plan%202026-2029.pdf",
+          "locator": "KTAP Income/Resource",
+          "quote": "All real and personal property are excluded, including all vehicles",
+          "quote_sha256": "d5a67b11c71da30a13c2f7f1afcbdf79369c5bdb24daa0b559d149f917d10b42",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "921 KAR 2:016",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016",
+          "locator": "Section 5(3)(a)",
+          "quote": "(a) Work expense standard deduction of 175 dollars for full-time and part-time employment;",
+          "quote_sha256": "5b6f090c4dcb1da74429479f4c4e052a4c915fb7f27b0a783095162bc2f2f32f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "921 KAR 2:006",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/006",
+          "locator": "Section 20(1)",
+          "quote": "shall not be provided for more than sixty (60) cumulative months to a benefit group that includes: ## (a) An adult; or ## (b) A minor teenage parent who is head of household.",
+          "quote_sha256": "5623ca3f6948fa987b96ac18901aa5b9234109c20656c48bca8756ec6d5bec77",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "November 1, 2025 is when the newest figure here began; the others are older. The grant is the same for 7 or more people ($627). The $175 work expense was raised from $90 in 2023. The time limit is for a benefit group with an adult or a minor parent who heads the home."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kentucky on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 8,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 1000000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted. Only liquid assets count.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 17500,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.ky",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.ky"
+          ],
+          "time_limit": [
+            "fr-ky-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ky"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KY/tanf/tanf-cash-assistance-figures-ky.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

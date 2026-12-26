@@ -1,0 +1,211 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.mo",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Missouri",
+  "statement": "The income a family may have to start and to keep child care assistance in Missouri, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,331 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Missouri Department of Elementary and Secondary Education",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 264400,
+          "3": 333100,
+          "4": 401900
+        },
+        "income_limit_step_per_person_monthly_cents": 68800,
+        "continuing_income_limit_monthly_cents_family_of_3": 537400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 500,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 45000,
+          "toddler_cents": 29500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri Department of Elementary and Secondary Education, Child Care Eligibility Income Guidelines and Sliding Fee Chart (July 1, 2026)",
+          "role": "sets",
+          "url": "https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/07/Income%20Elig%20_Updated%206.29.26.pdf",
+          "locator": "$5.00 row, Transitional Level 2 row, families of 2, 3 and 4",
+          "quote": "$ 5.00 $ 3.25 $ 2.25 918 $ - 1,956 $ 1,200 $ - 2,644 $ 1,483 $ - 3,331 $ 1,765 $ - 4,019 $ ... 2,414 $ - 2,804 $ 3,262 $ - 3,789 $ 4,110 $ - 4,775 $ 4,957 $ - 5,760 $ ... Transitional Level 3 removed July 1, 2026.",
+          "quote_sha256": "d9b31068092dbf52de142cd946d75baf4fa1b28f84545876ea90b0581dc46cb3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Missouri $450 53% $295 53% ... Missouri $295",
+          "quote_sha256": "11859ae3f66f6e5012878a65e9b29f1d24262ca6fec74cc0ca4197ccfd660202",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri Department of Elementary and Secondary Education, Child Care Subsidy Eligibility Policy Manual (May 2026)",
+          "role": "sets",
+          "url": "https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/05/Child%20Care%20Subsidy%20Eligibility%20Policy%20Manual_May%202026.pdf",
+          "locator": "Transitional Child Care Level 3",
+          "quote": "Income eligibility for Transitional Child Care Level 3 (TCC3) shall be two hundred sixteen percent (216%) of the federal poverty level but not to exceed two hundred forty-two percent (242%) of the federal poverty level.",
+          "quote_sha256": "f642c83c43c829378c5a7e0c1de6ecf882ab220227b69c018bc62d21fa12822a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The chart has been in force since November 2025, so a version for the months before July 2026 is added."
+      },
+      "notes": "The continuing limit is Transitional Level 3, for families already in the program. The $5,374 is worked out: 242 percent of the 2025 poverty guideline of $26,650 a year, divided by 12 and rounded as the chart does. The lowest incomes pay $1 a year. The payment rate is from the ACF fact sheet and can be older than the income chart."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 264400,
+          "3": 333100,
+          "4": 401900
+        },
+        "income_limit_step_per_person_monthly_cents": 68800,
+        "continuing_income_limit_monthly_cents_family_of_3": 477500,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 500,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 45000,
+          "toddler_cents": 29500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri Department of Elementary and Secondary Education, Child Care Eligibility Income Guidelines and Sliding Fee Chart (July 1, 2026)",
+          "role": "sets",
+          "url": "https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/07/Income%20Elig%20_Updated%206.29.26.pdf",
+          "locator": "$5.00 row, Transitional Level 2 row, families of 2, 3 and 4",
+          "quote": "$ 5.00 $ 3.25 $ 2.25 918 $ - 1,956 $ 1,200 $ - 2,644 $ 1,483 $ - 3,331 $ 1,765 $ - 4,019 $ ... 2,414 $ - 2,804 $ 3,262 $ - 3,789 $ 4,110 $ - 4,775 $ 4,957 $ - 5,760 $ ... Transitional Level 3 removed July 1, 2026.",
+          "quote_sha256": "d9b31068092dbf52de142cd946d75baf4fa1b28f84545876ea90b0581dc46cb3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Missouri $450 53% $295 53% ... Missouri $295",
+          "quote_sha256": "11859ae3f66f6e5012878a65e9b29f1d24262ca6fec74cc0ca4197ccfd660202",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The figures agree. The note now says why a newer chart may be in use."
+      },
+      "notes": "The continuing limit is Transitional Level 2, for families already in the program. Level 3 ended July 1, 2026. The lowest incomes pay $1 a year. The chart is on the 2025 poverty guideline. A report of the agency from October 2026 gives $4,124 for a family of four, which is 150 percent of the 2026 guideline, so a newer chart may be in use; none was found. The payment rate is from the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Missouri child care income and copayment standards on June 30, 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 264400,
+          "3": 333100,
+          "4": 401900
+        },
+        "income_limit_step_per_person_monthly_cents": 68800,
+        "continuing_income_limit_monthly_cents_family_of_3": 537400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 500,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 45000,
+          "toddler_cents": 29500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    },
+    {
+      "name": "Missouri child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 264400,
+          "3": 333100,
+          "4": 401900
+        },
+        "income_limit_step_per_person_monthly_cents": 68800,
+        "continuing_income_limit_monthly_cents_family_of_3": 477500,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 500,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 45000,
+          "toddler_cents": 29500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-mo.json"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.mi",
+  "title": "Individual income tax figures by tax year, Michigan",
+  "description": "Holds, by tax year, what Michigan's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Michigan, tax year 2025: a flat 4.25 percent; no standard deduction; a personal exemption of $5,800 for a single filer; $5,800 for each dependent. Tax year 2026: a flat 4.25 percent; no standard deduction; a personal exemption of $5,900 for a single filer; $5,900 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Michigan Department of Treasury",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.mi"
+          }
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 580000,
+          "married_filing_jointly": 1160000,
+          "married_filing_separately": 580000,
+          "head_of_household": 580000
+        },
+        "dependent_exemption_cents": 580000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "special_exemption_disabled_cents": 340000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCL 206.30(2); 2025 MI-1040 instructions",
+          "role": "sets",
+          "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf",
+          "locator": "What's New",
+          "quote": "For tax year 2025, the personal and stillbirth exemption allowances are $5,800.",
+          "quote_sha256": "79a6983f5a1a3b9f46af6c72388d5b10593bf9d1c5d33027cd07076fd72a2678",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCL 206.30; Tax Year 2025 Information",
+          "role": "implements",
+          "url": "https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance",
+          "locator": "Special Exemption, $3,400",
+          "quote": "Totally and permanently disabled may not be claimed if the taxpayer was age 66 by February 28, 2025",
+          "quote_sha256": "42bd73c4bb5e27e035dda634ea3e7be6d191ebc48fefbd4105ed09d8f1532d65",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "Michigan has no standard deduction for most filers under 67."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.mi"
+          }
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 590000,
+          "married_filing_jointly": 1180000,
+          "married_filing_separately": 590000,
+          "head_of_household": 590000
+        },
+        "dependent_exemption_cents": 590000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "MCL 206.30(2); 2026 Michigan Income Tax Withholding Guide",
+          "role": "sets",
+          "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf",
+          "locator": "Heading",
+          "quote": "Personal Exemption Amount: $5,900",
+          "quote_sha256": "dc148ad9934f5db156b8669f900ec185bcfdd6c270b8473f46589e1b3b97c04d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Michigan has no standard deduction for most filers under 67. The 2026 special exemption for disabled filers ($3,400 for 2025) was not published where this was read, so it is left out. The 2027 rate is tested each spring and the 2027 exemption was not published."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.mi"
+          }
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 580000,
+          "married_filing_jointly": 1160000,
+          "married_filing_separately": 580000,
+          "head_of_household": 580000
+        },
+        "dependent_exemption_cents": 580000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [],
+        "other_figures": {
+          "special_exemption_disabled_cents": 340000
+        }
+      }
+    },
+    {
+      "name": "Michigan individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.mi"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.mi"
+          }
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 590000,
+          "married_filing_jointly": 1180000,
+          "married_filing_separately": 590000,
+          "head_of_household": 590000
+        },
+        "dependent_exemption_cents": 590000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.michigan.gov",
+      "path": "MCL 206.30(2); 2026 Michigan Income Tax Withholding Guide",
+      "locator": "Heading"
+    }
+  ]
+}

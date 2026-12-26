@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2021-09-05"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,55 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "K.S.A. 44-704(j)(1)",
           "role": "sets",
+          "url": "https://ksrevisor.gov/statutes/chapters/ch44/044_007_0004.html",
+          "locator": "For weeks commencing on and after September 5, 2021",
+          "quote": "Less than 5%, a claimant shall be eligible for a maximum of 16 weeks of benefits;",
+          "quote_sha256": "bef6d094d055eff0cc9d6133410f2fde9eb82d0eaf09e237c4440bbea784e0fd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "explains",
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KS ... 10-16 ... [July 2025 edition: KS ... 10-16]",
-          "quote_sha256": "1c138d5b62104bc1d7b9642d475b53b0d3ee18c45f9e01212fe021c00df0f7f7"
+          "locator": "Kansas row, Benefit Weeks Payable",
+          "quote": "1/3 BPW or 26 x WBA 10-16 20 weeks or $1,500 in",
+          "quote_sha256": "36bb16fe9c4703b40c8260a05fb46b8449992d14f596413a31375f5bec20070f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to weeks that begin on or after September 5, 2021. The most rises to 20 weeks at 5 percent unemployment and 26 weeks at 6 percent. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2021-09-05",
+      "on": "2021-09-05",
+      "facts": {},
+      "expect": {
+        "min": 10,
+        "max": 16
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 10,
         "max": 16
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KS ... 10-16 ... [July 2025 edition: KS ... 10-16]",
-          "quote_sha256": "1c138d5b62104bc1d7b9642d475b53b0d3ee18c45f9e01212fe021c00df0f7f7"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

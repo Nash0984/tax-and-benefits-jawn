@@ -19,8 +19,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "logic": {
@@ -39,12 +38,25 @@
         {
           "citation": "72 P.S. § 7302; 72 P.S. § 7303",
           "role": "sets"
+        },
+        {
+          "citation": "Tax Reform Code sec. 302(a) (72 P.S. 7302)",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/consolidated/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002.&chpt=003.&subchpt=000.&sctn=002.&subsctn=000.",
+          "locator": "Section 302(a)",
+          "quote": "a tax upon each dollar of income received by that resident during that resident's taxable year at the rate of three and seven hundredths per cent.",
+          "quote_sha256": "60e87840e56735a3b5f09d8c78e489e60a9a78bab045d52a3c76fa4121003fb5",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Added PA-40 personal income tax computation rule."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Carries the calculation past 2025, with the rate rule, and adds a source that can be opened."
       }
     }
   ],
@@ -64,6 +76,22 @@
         "pa_taxable_income_cents": 0
       },
       "expect": 0
+    },
+    {
+      "name": "Tax year 2026: $50,000 of PA taxable income owes $1,535.00",
+      "on": "2026-06-15",
+      "facts": {
+        "pa_taxable_income_cents": 5000000
+      },
+      "expect": 153500
+    },
+    {
+      "name": "Tax year 2027: $50,000 of PA taxable income owes $1,535.00",
+      "on": "2027-06-15",
+      "facts": {
+        "pa_taxable_income_cents": 5000000
+      },
+      "expect": 153500
     }
   ],
   "origin": [

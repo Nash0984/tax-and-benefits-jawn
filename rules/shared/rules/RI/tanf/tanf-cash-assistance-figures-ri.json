@@ -1,0 +1,173 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ri",
+  "title": "Cash assistance (TANF) figures, Rhode Island",
+  "statement": "The main cash assistance (TANF) figures for Rhode Island: the grant for each family size is in the linked rules; each person from size 4 on adds $125; the resource limit is $5,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Rhode Island Department of Human Services",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 12500,
+        "maximum_grant_added_person_counts_from_size": 4,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each adult is not counted, up to two for the household. Vehicles used for work, as a home or for a disabled member are also not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$525 and half of the rest, in the linked rules. An adult who gets a job while on the program leaves out those earnings for the first six months, or until the family's gross income passes 185 percent of poverty.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.ri"
+          ],
+          "time_limit": [
+            "fr-ri-tanf-48-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ri",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ri"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-11",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm",
+          "locator": "(e)",
+          "quote": "five hundred ten dollars ($510) (four hundred forty-five dollars ($445) for a family residing in subsidized housing) for the first person; one hundred ninety-one dollars ($191) for the second person; one hundred sixty-four dollars ($164) for the third person; and one hundred twenty-five dollars ($125) for each additional person.",
+          "quote_sha256": "f715aa902d2250c7c280a9af42a7c6343593d9edf5b19380c1b795149cf5f5b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(f)(2)",
+          "quote": "exceeds five thousand dollars ($5,000).",
+          "quote_sha256": "a9d46046d2a5049a8b2b11005ecc72760ff58a766620bd5b85a2c6d0cbf4f94d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(f)(3)(v)",
+          "quote": "One vehicle for each adult household member, but not to exceed two (2) vehicles per household",
+          "quote_sha256": "8a88fe429f498d26029e3b24302da9b212d7a586f8d7082d5ec2dd293b15647c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(h)(1)",
+          "quote": "to a family or assistance unit that includes an adult member who has received cash assistance for a total of sixty (60) months",
+          "quote_sha256": "820970850c079c83915ef651f355cf05d2fde557147d09f5215e9201a51cefd5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(g)(3)(xiii)",
+          "quote": "This income is excluded for the first six (6) months of\nemployment in which the income is earned, or until the household’s total gross income\nexceeds one hundred eighty-five percent (185%) of the federal poverty level, unless\nthe household reaches its sixty-month (60) time limit first;",
+          "quote_sha256": "a414af6e40e3a19a573524cf8d218e649cc5a92713fbaf68db73e082b5a705f3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(h)(3)",
+          "quote": "shall not apply only in the instances\nof a minor child(ren) living with a parent who receives SSI benefits and a minor child(ren)\nliving with a responsible adult non-parent caretaker relative who is not in the cash\nassistance payment.",
+          "quote_sha256": "256644aaf910e92ffed5f9997fe0265126ee396ee4f97536e325fa9bf69e5590",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The statute leaves out earnings from a new job for six months, and it names which child only cases have no limit."
+      },
+      "notes": "July 1, 2024 is when the newest figure here began; the others are older. The grant with no income is the payment standard in the linked rule, $865 for 3 people. The limit stops a family that includes an adult member with 60 months. Subsection (h)(3) takes children living with a parent on SSI, or with a relative who is not on the grant, out of the limit. No other child only case is named there."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 12500,
+        "maximum_grant_added_person_counts_from_size": 4,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 500000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle for each adult is not counted, up to two for the household. Vehicles used for work, as a home or for a disabled member are also not counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": "$525 and half of the rest, in the linked rules. An adult who gets a job while on the program leaves out those earnings for the first six months, or until the family's gross income passes 185 percent of poverty.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.ri"
+          ],
+          "time_limit": [
+            "fr-ri-tanf-48-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ri",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ri"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/tanf/tanf-cash-assistance-figures-ri.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

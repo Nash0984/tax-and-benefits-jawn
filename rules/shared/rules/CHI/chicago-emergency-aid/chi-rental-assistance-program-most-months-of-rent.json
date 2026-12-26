@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "chi.rental-assistance-program.most-months-of-rent",
+  "title": "Chicago Rental Assistance Program, most months of rent it pays",
+  "statement": "The Rental Assistance Program can pay up to six months of rent in three years. It has no dollar limit of its own, but the rent cannot be more than the fair market rent.",
+  "program": "chicago-emergency-aid",
+  "agency": "City of Chicago Department of Family and Support Services",
+  "jurisdiction": "CHI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-02-14"
+      },
+      "status": "active",
+      "value": 6,
+      "legal_basis": [
+        {
+          "citation": "City of Chicago DFSS, Rental Assistance Program FAQ, updated February 2025",
+          "role": "sets",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/DFSS_RAP_FAQ.pdf",
+          "quote": "Rental assistance is available for up to six (6) months of rent with no more than three (3) months in future rent, barring funding availability and need.",
+          "quote_sha256": "6f60de21041b47ccfc21429bf2963351705eeacd7faa09fd725af54a5e08087b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Chicago DFSS, Rental Assistance Program FAQ, updated March 2026",
+          "role": "sets",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/RAP%20FAQ%20English%202026_Rev2.pdf",
+          "quote": "Rental assistance is available for up to six (6) months of rental assistance within a 3-year\n\nperiod, barring funding availability and need.",
+          "quote_sha256": "392169c4f693ceb0a12f01ab3f4235ea047dd12627e168ef0137a7947a911e7a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Chicago Rental Assistance Program, most months of rent it pays",
+      "notes": "In effect by February 14, 2025; the true start is not shown and may be earlier. The FAQ dated February 2025 also held future rent to three months; the March 2026 one does not say so."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 6
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CHI/chicago-emergency-aid/chi-rental-assistance-program-most-months-of-rent.json"
+    }
+  ]
+}

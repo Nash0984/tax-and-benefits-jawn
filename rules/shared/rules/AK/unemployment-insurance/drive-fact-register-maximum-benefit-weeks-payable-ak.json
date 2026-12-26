@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "1980-10-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,64 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "AS 23.20.350(e)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AK ... 16-26 ... [July 2025 edition: AK ... 16-26]",
-          "quote_sha256": "a5d421cc0cdfa2ebed123185c74e624e47eb43d93e62bea59e1a0eecc5f6b824"
+          "url": "https://codes.findlaw.com/ak/title-23-labor-and-workers-compensation/ak-st-sect-23-20-350/",
+          "locator": "Earnings ratio table: 16 weeks for a ratio under 1.50, 26 weeks for 3.50 or more",
+          "quote": "3.50 or more",
+          "quote_sha256": "e2df22b70a69af723994c2cc2248f876d2fadf2225992189da83937059701167",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2010",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2010.pdf",
+          "locator": "Alaska row, Benefit Weeks Payable",
+          "quote": "Weighted schedule of BPW to HQW 16-26 Any size $34,100 1.00% 5.40%",
+          "quote_sha256": "ec486668768550c9ef9c2562d7cba2e580adf73e0fd333c39b4fcb42bf002182",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Department of Labor and Workforce Development, Unemployment Insurance Actuarial Report 2025",
+          "role": "explains",
+          "url": "https://live.laborstats.alaska.gov/sites/default/files/2026-12/UI%20Actuarial%20Study%202025.pdf",
+          "locator": "Table 2.4, Schedule of Weekly Benefits Duration, effective October 1, 1980",
+          "quote": "ranges from 16 weeks with a ratio of less than 1.50 to 26 weeks with a ratio of 3.50 or more.",
+          "quote_sha256": "6b1cf51fe5b70a5f904c9e372c193fd3816451a970007d4eeb1859047fda9671",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The true start date was found in the agency report."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The schedule took effect on October 1, 1980 (Ch. 9, SLA 1980). The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 1980-10-01",
+      "on": "1980-10-01",
+      "facts": {},
+      "expect": {
+        "min": 16,
+        "max": 26
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 16,
         "max": 26
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AK ... 16-26 ... [July 2025 edition: AK ... 16-26]",
-          "quote_sha256": "a5d421cc0cdfa2ebed123185c74e624e47eb43d93e62bea59e1a0eecc5f6b824"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

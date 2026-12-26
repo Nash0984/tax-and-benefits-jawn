@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.fl",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Florida",
+  "statement": "The income a family may have to start and to keep child care assistance in Florida, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,162.67 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Florida Division of Early Learning",
+  "jurisdiction": "FL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 336983,
+          "3": 416267,
+          "4": 495558
+        },
+        "income_limit_step_per_person_monthly_cents": 79291,
+        "continuing_income_limit_monthly_cents_family_of_3": 643325,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5520,
+          "toddler_cents": 4080,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Florida Division of Early Learning, Sliding Fee Schedule for School Readiness Program, FFY 2027 state median income, effective July 1, 2026 (posted by the Early Learning Coalition of Hillsborough County)",
+          "role": "sets",
+          "url": "https://www.elchc.org/wp-content/uploads/2026/06/ELCHC-2026-2027-Sliding-Fee-FY-2027.pdf",
+          "locator": "55% SMI and 85% SMI rows",
+          "quote": "55% SMI 30,923 40,438 49,952 59,467 68,982 78,497 ... 85% SMI 47,790 62,495 77,199 91,904 106,609 121,313 ... 4.0% 2.0%",
+          "quote_sha256": "95e6579d6209cfc842e67b144262548b9643467b324485b8a83b4d118b8e07d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://www.fldoe.org/file/20628/2025-2027CCDFStatePlan.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 55.20 Per Day ... Center Care for Toddlers (18 months) 40.80 Per Day",
+          "quote_sha256": "2f7c794adea5291984ef879ecfc8e3bee547a11b34971a555c30b536a66520ca",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Florida publishes yearly limits; the monthly figures are one twelfth. Each early learning coalition may set its own copayments and may waive them; the 4 percent is from the Hillsborough County schedule. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Florida child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 336983,
+          "3": 416267,
+          "4": 495558
+        },
+        "income_limit_step_per_person_monthly_cents": 79291,
+        "continuing_income_limit_monthly_cents_family_of_3": 643325,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 5520,
+          "toddler_cents": 4080,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/FL/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-fl.json"
+    }
+  ]
+}

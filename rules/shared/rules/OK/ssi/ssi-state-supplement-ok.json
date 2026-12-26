@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.ok",
+  "title": "SSI supplement paid by Oklahoma, person or couple living independently",
+  "statement": "Oklahoma adds up to $40 a month to SSI for a person and up to $80 for a couple, $40 for each.",
+  "program": "ssi",
+  "agency": "Oklahoma Human Services",
+  "jurisdiction": "OK",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_cents": 4000,
+        "couple_cents": 8000
+      },
+      "legal_basis": [
+        {
+          "citation": "OKDHS Appendix C-1, July 1, 2026 edition",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf",
+          "quote": "SSP categorically needy standard $1,034 $1,532 $1,571 ($785 for one spouse and $786 for the other spouse)",
+          "quote_sha256": "8d34c330ebdf7bb34c39bd9a59a03248a717ae5fa33c15ae3606c122510be970",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OKDHS Appendix C-1, January 1, 2027 edition",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf",
+          "quote": "SSP categorically needy standard $1,069 $1,585 $1,624 ($812 for one spouse and $812 for the other spouse)",
+          "quote_sha256": "d0b257455cf53dc0e1d5bad71abbf38489581b2dc36730c133d2cec8a5e3d658",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OKDHS Appendix C-1, January 1, 2027 edition",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf",
+          "quote": "SSP amount is determined by deducting countable income from the appropriate standard, but cannot exceed $40.",
+          "quote_sha256": "db736c66d5c255bfd7924e5a68c17e9e9f277d3ed85e2241fc977156b7b4706e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Oklahoma, person or couple living independently",
+      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. The 2026 full SSI payment is $994 for one person and $1,491 for a couple. The standard less full SSI is $40 and $80 in 2026, and again in 2027, when full SSI is $1,029 and $1,544. SSA reported $41 and $82 from April 2011."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 4000,
+        "couple_cents": 8000
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "individual_cents": 4000,
+        "couple_cents": 8000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OK/ssi/ssi-state-supplement-ok.json"
+    }
+  ]
+}

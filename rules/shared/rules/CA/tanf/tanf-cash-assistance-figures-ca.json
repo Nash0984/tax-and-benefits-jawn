@@ -1,0 +1,251 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ca",
+  "title": "Cash assistance (TANF) figures, California",
+  "statement": "The main cash assistance (TANF) figures for California: the most a family of 3 can get is $1,196 a month; the time limit does not apply when only the children are on the grant; children keep aid when the adult reaches the limit. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 74700,
+          "2": 94700,
+          "3": 119600,
+          "4": 144100,
+          "5": 168900,
+          "6": 193600,
+          "7": 218400,
+          "8": 243200,
+          "9": 267800,
+          "10": 292800
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": {
+          "exempt_region_1": {
+            "1": 82400,
+            "2": 105800,
+            "3": 133800,
+            "4": 160700,
+            "5": 188300,
+            "6": 216100,
+            "7": 243800,
+            "8": 271700,
+            "9": 299200,
+            "10": 327300
+          },
+          "exempt_region_2": {
+            "1": 78400,
+            "2": 100500,
+            "3": 127000,
+            "4": 152500,
+            "5": 179000,
+            "6": 205400,
+            "7": 231500,
+            "8": 258300,
+            "9": 284100,
+            "10": 310900
+          },
+          "non_exempt_region_2": {
+            "1": 70800,
+            "2": 90000,
+            "3": 113500,
+            "4": 137000,
+            "5": 160600,
+            "6": 184100,
+            "7": 207600,
+            "8": 231200,
+            "9": 254600,
+            "10": 278000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle used for one of the listed purposes, or received as a gift, is not counted. For any other vehicle, only the equity over the cap counts.",
+        "vehicle_value_not_counted_cents": 3362600,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": true,
+        "held_in_other_rules": {
+          "resource_limit": [
+            "fr-ca-tanf-no-asset-test"
+          ],
+          "time_limit": [
+            "fr-ca-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ca",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ca"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS All County Letter 26-66 (October 1, 2026)",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-66.pdf",
+          "locator": "Attachment, Region 1",
+          "quote": "### **Region 1, Exempt MAP** ### **Person(s)** ### **on aid** ### **Old MAP** ### **New MAP** ### **Increase in MAP** ### 1 $809 $824 $15 ### 2 $1,039 $1,058 $19 ### 3 $1,314 $1,338 $24 ### 4 $1,579 $1,607 $28 ### 5 $1,850 $1,883 $33 ### 6 $2,123 $2,161 $38 ### 7 $2,395 $2,438 $43 ### 8 $2,669 $2,717 $48 ### 9 $2,939 $2,992 $53 ### 10 or more ### $3,215 $3,273 $58 ### **Region 1, Non-Exempt MAP** ### **Person(s)** ### **on aid** ### **Old** **MAP** ### **New MAP** ### **Increase** **in MAP** ### 1 $734 $747 $13 ### 2 $930 $947 $17 ### 3 $1,175 $1,196 $21 ### 4 $1,416 $1,441 $25 ### 5 $1,659 $1,689 $30 ### 6 $1,902 $1,936 $34 ### 7 $2,145 $2,184 $39 ### 8 $2,389 $2,432 $43 ### 9 $2,631 $2,678 $47 ### 10 or more ### $2,876 $2,928",
+          "quote_sha256": "72843b76356e06e9edbf6ff036eafdf0cf9e997b9fb4f877c268b00b0a657960",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS All County Letter 26-66 (October 1, 2026)",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-66.pdf",
+          "locator": "Attachment, Region 2",
+          "quote": "### **Region 2, Exempt** ### **Person(s)** ### **on aid** ### **Old MAP** ### **New MAP** ### **Increase in MAP** ### 1 $770 $784 $14 ### 2 $987 $1,005 $18 ### 3 $1,248 $1,270 $22 ### 4 $1,498 $1,525 $27 ### 5 $1,758 $1,790 $32 ### 6 $2,018 $2,054 $36 ### 7 $2,274 $2,315 $41 ### 8 $2,537 $2,583 $46 ### 9 $2,791 $2,841 $50 ### 10 or more $3,054 $3,109 $55 ### **Region 2, Non-Exempt** ### **Person(s)** ### **on aid** ### **Old** **MAP** ### **New MAP** ### **Increase** **in MAP** ### 1 $695 $708 $13 ### 2 $884 $900 $16 ### 3 $1,115 $1,135 $20 ### 4 $1,346 $1,370 $24 ### 5 $1,578 $1,606 $28 ### 6 $1,808 $1,841 $33 ### 7 $2,039 $2,076 $37 ### 8 $2,271 $2,312 $41 ### 9 $2,501 $2,546 $45 ### 10 or more ### $2,731 $2,780",
+          "quote_sha256": "976767dcf451fa9a0dd9aca76f541c85561232a2168fa3f1c74449cb12f24120",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS All County Letter 26-38 (June 10, 2026)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-38.pdf",
+          "locator": "New limit",
+          "quote": "The new maximum non-exempt vehicle value limit will be **$33,626.** The equity value for each motor vehicle more than **$33,626** will be counted towards the maximum asset limit for CalWORKs applicants and recipients.",
+          "quote_sha256": "8d2b8be5574bdfc111f7a5c6f478111a6208a2a64f92dd04a4ca5007d1ea73d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CDSS, CalWORKs summary, eligibility and participation",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/inforesources/calworks-summary/program-overview/eligibility-and-participation-program-requirements",
+          "locator": "60-month time limit",
+          "quote": "Once the 60-month time limit is reached for the adult, aid can continue for an eligible child or children until they reach age 18 or 19, if enrolled in secondary school.",
+          "quote_sha256": "e4cd6e074a5cff744004a0b978140fe2b50f344f017cde686a88fc4d024b7745",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. The main table is Region 1, the higher cost counties, for a family that is not exempt from work. The other three tables are in maximum_grant_other_tables_cents. The size 10 amount is for 10 or more people. AB 152 raised the amounts 1.8 percent on October 1, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 74700,
+          "2": 94700,
+          "3": 119600,
+          "4": 144100,
+          "5": 168900,
+          "6": 193600,
+          "7": 218400,
+          "8": 243200,
+          "9": 267800,
+          "10": 292800
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": {
+          "exempt_region_1": {
+            "1": 82400,
+            "2": 105800,
+            "3": 133800,
+            "4": 160700,
+            "5": 188300,
+            "6": 216100,
+            "7": 243800,
+            "8": 271700,
+            "9": 299200,
+            "10": 327300
+          },
+          "exempt_region_2": {
+            "1": 78400,
+            "2": 100500,
+            "3": 127000,
+            "4": 152500,
+            "5": 179000,
+            "6": 205400,
+            "7": 231500,
+            "8": 258300,
+            "9": 284100,
+            "10": 310900
+          },
+          "non_exempt_region_2": {
+            "1": 70800,
+            "2": 90000,
+            "3": 113500,
+            "4": 137000,
+            "5": 160600,
+            "6": 184100,
+            "7": 207600,
+            "8": 231200,
+            "9": 254600,
+            "10": 278000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle used for one of the listed purposes, or received as a gift, is not counted. For any other vehicle, only the equity over the cap counts.",
+        "vehicle_value_not_counted_cents": 3362600,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": true,
+        "held_in_other_rules": {
+          "resource_limit": [
+            "fr-ca-tanf-no-asset-test"
+          ],
+          "time_limit": [
+            "fr-ca-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.ca",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.ca"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/tanf/tanf-cash-assistance-figures-ca.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "aca.age-curve-used",
+  "title": "Age curve used where the person lives",
+  "statement": "The age curve that sets individual health plan premiums where the person lives, from the jurisdiction code. A territory gets no answer.",
+  "program": "aca-marketplace",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "aca.param.age-curve-used-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Market Rating Reforms, State Specific Rating Variations (updated December 10, 2021)",
+          "role": "sets",
+          "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/state-rating",
+          "quote": "The table below includes only states that have implemented standards other than the federal defaults. If a cell is blank or a state is not listed, the federal default applies.",
+          "quote_sha256": "2e0856f8c98e4214fbe8bd04f1a73983b61e5ccb30069bf479814c1c130c0374",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 147.102(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+          "quote": "Each State may establish a uniform age rating curve in the individual or small group market, or both markets, for rating purposes under paragraph (a)(1)(iii) of this section. If a State does not establish a uniform age rating curve or provide information on such age curve in accordance with § 147.103, a default uniform age rating curve specified in guidance by the Secretary to reflect market patterns in the individual and small group markets will apply in that State that takes into account the rating variation permitted for age under State law.",
+          "quote_sha256": "824208cd517c18b116658bee90f7caf83b5462bcc4a37dd061808eeaea9a33eb",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Age curve used where the person lives"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": "federal-default"
+    },
+    {
+      "name": "Utah",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "UT"
+      },
+      "expect": "ut"
+    },
+    {
+      "name": "New York City",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NYC"
+      },
+      "expect": "no-age-rating"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/aca-marketplace/aca-age-curve-used.json"
+    }
+  ]
+}

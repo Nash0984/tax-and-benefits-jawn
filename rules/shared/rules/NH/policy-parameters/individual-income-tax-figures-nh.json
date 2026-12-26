@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.nh",
+  "title": "Individual income tax figures by tax year, New Hampshire",
+  "description": "Holds, by tax year, what New Hampshire's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "New Hampshire, tax years from 2025: no individual income tax.",
+  "program": "policy-parameters",
+  "agency": "New Hampshire Department of Revenue Administration",
+  "jurisdiction": "NH",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "Laws of 2023, chapter 79, repealing RSA 77; Interest and Dividends Tax page",
+          "role": "sets",
+          "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
+          "locator": "First paragraphs",
+          "quote": "The State of New Hampshire does not have an income tax on an individual's reported W-2 wages.",
+          "quote_sha256": "c8cfee7dd9702bc0ce1b73ba81de1599e338ca381f5e2e518cf9fdbb4591d46f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "TIR 2025-001",
+          "role": "changes",
+          "url": "https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/2025-001-technical-information-release-repeal.pdf",
+          "locator": "First page",
+          "quote": "Effective for taxable periods beginning after December 31, 2024, the I&D Tax has been repealed.",
+          "quote_sha256": "2e004e9bb182d234e2a3201c34c54126ec8e0ecacd87d05dbf7f2c313825d975",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The 3 percent tax on interest and dividends ended with 2024. Wages were never taxed."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Hampshire individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.revenue.nh.gov",
+      "path": "Laws of 2023, chapter 79, repealing RSA 77; Interest and Dividends Tax page",
+      "locator": "First paragraphs"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ga",
+  "title": "Individual income tax figures by tax year, Georgia",
+  "description": "Holds, by tax year, what Georgia's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Georgia, tax year 2025: a flat 5.19 percent; a standard deduction of $12,000 single, $24,000 joint, $12,000 head of household; $4,000 for each dependent. Tax year 2026: a flat 4.99 percent; a standard deduction of $15,000 single, $30,000 joint, $15,000 head of household; $5,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Georgia Department of Revenue",
+  "jurisdiction": "GA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1200000,
+          "married_filing_jointly": 2400000,
+          "married_filing_separately": 1200000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 400000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. 48-7-20 and 48-7-26; 2025 IT-511 booklet",
+          "role": "sets",
+          "url": "https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download",
+          "locator": "What's New; Lines 11 and 14",
+          "quote": "Effective January 1, 2025, the income tax rate is 5.19%.",
+          "quote_sha256": "5cc3b9b4ba9fd5fff755407f87faba89845a7f9b66ad5774d28ad7eb9f4bc843",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 1500000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 500000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. 48-7-20(a.1), 48-7-26(b) and 48-7-27(a), as amended by HB 463 of 2026",
+          "role": "sets",
+          "url": "https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-20",
+          "locator": "Subsection (a.1)",
+          "quote": "On and after January 1, 2026, the tax imposed pursuant to subsection (a) of this Code section shall be 4.99 percent for taxable years beginning on or after January 1, 2026",
+          "quote_sha256": "878308df13656ebb38185f8e54c887b79a736be909b87283bca53dee00989dc8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Employer's Withholding Tax Guide 2026, updated September 2026",
+          "role": "implements",
+          "url": "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download",
+          "locator": "What's New for Tax Year 2026",
+          "quote": "The dependent deduction was raised from $4,000 to $5,000.",
+          "quote_sha256": "d2ab439033ba0d706e899b595f2b8d0eabf0f19b26c70a55761fbea43e3e849c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia Department of Revenue, 2026 Income Tax Changes",
+          "role": "implements",
+          "url": "https://dor.georgia.gov/taxes/important-tax-updates",
+          "locator": "2026 Income Tax Changes",
+          "quote": "The Georgia income tax rate has been reduced to a flat rate of 4.99%.",
+          "quote_sha256": "c64bde4d493c727dde7b375843adb26740048b068aae2b1642c59bf530d81628",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Records that no finding on the 2027 cut had been published."
+      },
+      "notes": "HB 463 was signed May 11, 2026 and reaches back to January 1, 2026. It schedules a cut to 4.865 percent and higher deductions for 2027, but delays both by a year if any of three revenue tests fails on December 1, 2026. The Office of Planning and Budget reports the result to the department and the legislature. Its finding was looked for on December 26, 2026 and not found, so there is no 2027 version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Georgia individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 5.19
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1200000,
+          "married_filing_jointly": 2400000,
+          "married_filing_separately": 1200000,
+          "head_of_household": 1200000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 400000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    },
+    {
+      "name": "Georgia individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 4.99
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 1500000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 500000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "law.justia.com",
+      "path": "O.C.G.A. 48-7-20(a.1), 48-7-26(b) and 48-7-27(a), as amended by HB 463 of 2026",
+      "locator": "Subsection (a.1)"
+    }
+  ]
+}

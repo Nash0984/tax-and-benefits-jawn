@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.nv",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Nevada",
+  "statement": "The income a family may have to start and to keep child care assistance in Nevada, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,014 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Nevada Division of Social Services",
+  "jurisdiction": "NV",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 244000,
+          "3": 301400,
+          "4": 358800
+        },
+        "income_limit_step_per_person_monthly_cents": 57400,
+        "continuing_income_limit_monthly_cents_family_of_3": 360200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 242600,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6250,
+          "toddler_cents": 5700,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Nevada Division of Social Services, CCDP Household Size and Monthly Income Limits, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/ccdp-annual-income-changes-2026_1.pdf",
+          "locator": "Intake chart (41% SMI), renewal chart (49% SMI)",
+          "quote": "$ 1,503 – $ 1,866 $ 1,965 – $ 2,440 $ 2,427 – $ 3,014 ... $ 2,889 – $ 3,588 $ 3,351 – $ 4,163 $ 3,813 – $ 4,737 ... $ 1,912 – $ 2,230 $ 2,501 – $ 2,916 $ 3,089 – $ 3,602",
+          "quote_sha256": "9aa3151527e2f015627a3df4f5ee1c0fdb9642881e39d8a64884b51485c0053d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nevada CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/uploadedFiles/dwssnvgov/content/Care/ACF-118%20CCDF%20FFY%202025-2027%20For%20Nevada_Final%20Submission.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 62.50 Per Day ... Center Care for Toddlers (18 months) 57.00 Per Day",
+          "quote_sha256": "2de20cbd8989a3d5880cd6a7e88e59581f428d06681d4ccd6bb9b4812136aedd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The continuing limit is the limit at renewal (49 percent of the state median income). During an open certificate a family of three may have up to $6,249 a month. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nevada child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 244000,
+          "3": 301400,
+          "4": 358800
+        },
+        "income_limit_step_per_person_monthly_cents": 57400,
+        "continuing_income_limit_monthly_cents_family_of_3": 360200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 9000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 242600,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6250,
+          "toddler_cents": 5700,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NV/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-nv.json"
+    }
+  ]
+}

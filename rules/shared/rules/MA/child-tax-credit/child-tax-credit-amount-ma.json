@@ -1,0 +1,166 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ma",
+  "title": "Massachusetts Child and Family Tax Credit, tax years 2024 and later",
+  "description": "The Massachusetts credit for each child under 13, each dependent who is 65 or older, and each dependent or spouse with a disability.",
+  "statement": "The credit is $440 for each dependent child under 13, each dependent 65 or older and each dependent or spouse with a disability. There is no limit on the number of people and no income limit. A married person who files a separate return gets no credit. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "Massachusetts Department of Revenue",
+  "jurisdiction": "MA",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "dependents_under_13",
+      "unit": "count"
+    },
+    {
+      "fact": "dependents_65_or_older_or_with_a_disability",
+      "unit": "count"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "filing_status"
+                },
+                "married_filing_separately"
+              ]
+            },
+            0,
+            {
+              "op": "mul",
+              "args": [
+                44000,
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "dependents_under_13"
+                    },
+                    {
+                      "fact": "dependents_65_or_older_or_with_a_disability"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 62, section 6(x)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6",
+          "locator": "6(x)",
+          "quote": "shall be allowed a credit in an amount equal to $440 for each such dependent or qualifying individual with respect to the taxpayer",
+          "quote_sha256": "6103b5cf81986f93b7a015288cf9b12ec1ff80e10ffac56e8d20040c733f0c4b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "M.G.L. c. 62, section 6(x)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6",
+          "locator": "6(x)(i)",
+          "quote": "under the age of 13 who qualifies for exemption as a dependent under section 151 of the Code",
+          "quote_sha256": "aca95fd56d86775d05ddb87f4519bc38191d165c57f8e696213b3a4b77cce53d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "M.G.L. c. 62, section 6(x)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6",
+          "locator": "6(x)",
+          "quote": "If the amount of the credit allowed under this subsection exceeds the taxpayer\u2019s tax liability, the commissioner shall treat the excess as an overpayment and shall pay the taxpayer the entire amount of the excess without interest.",
+          "quote_sha256": "919f98ef42cdce362f3f4e3720ac52730f739ae99b3b5a1f155c9f13e9cbd10a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Revenue, Child and Family Tax Credit",
+          "role": "implements",
+          "url": "https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit",
+          "locator": "Qualifying Individuals",
+          "quote": "For the 2024 tax year and thereafter, the credit is $440 for each eligible individual for which a taxpayer can claim a credit.",
+          "quote_sha256": "095818fd5e20fb5502f3ebeb3b83ea9549f9dedf1afe59c28c6194f4a4eb22be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Revenue, Child and Family Tax Credit",
+          "role": "implements",
+          "url": "https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit",
+          "locator": "Overview",
+          "quote": "Married taxpayers filing separate returns do not qualify for this credit.",
+          "quote_sha256": "da4f39ed980048f4aa610bec44d524ea5c8991f2900a0b34af20ea56187dfa1d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "Count each person once. The dependent count for age 65 or a disability includes a spouse with a disability. The law sets no end year and no yearly adjustment. A part-year resident gets a share of the credit, which this rule does not work out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Two children under 13 and a parent of 70: $1,320",
+      "on": "2025-12-31",
+      "facts": {
+        "dependents_under_13": 2,
+        "dependents_65_or_older_or_with_a_disability": 1,
+        "filing_status": "head_of_household"
+      },
+      "expect": 132000
+    },
+    {
+      "name": "One child under 13 in 2026: $440",
+      "on": "2026-12-31",
+      "facts": {
+        "dependents_under_13": 1,
+        "dependents_65_or_older_or_with_a_disability": 0,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 44000
+    },
+    {
+      "name": "Married filing separately in 2027: no credit",
+      "on": "2027-06-30",
+      "facts": {
+        "dependents_under_13": 2,
+        "dependents_65_or_older_or_with_a_disability": 0,
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for MA. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

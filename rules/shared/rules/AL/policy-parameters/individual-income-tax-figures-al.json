@@ -1,0 +1,260 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.al",
+  "title": "Individual income tax figures by tax year, Alabama",
+  "description": "Holds, by tax year, what Alabama's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Alabama, tax years from 2025: rates of 2 to 5 percent; a standard deduction of $3,000 single, $8,500 joint, $5,200 head of household; a personal exemption of $1,500 for a single filer; $1,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Alabama Department of Revenue",
+  "jurisdiction": "AL",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 100000,
+              "rate": 2
+            },
+            {
+              "upTo": 600000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 300000,
+          "married_filing_jointly": 850000,
+          "married_filing_separately": 425000,
+          "head_of_household": 520000
+        },
+        "personal_exemption_cents": {
+          "single": 150000,
+          "married_filing_jointly": 300000,
+          "married_filing_separately": 150000,
+          "head_of_household": 300000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount and falls as Alabama adjusted gross income rises: from $26,000 for single, joint and head of family filers (from $13,000 when married filing separately) down to $2,500, or $5,000 on a joint return, at $35,500 ($17,750 when married filing separately).",
+          "The dependent exemption is $1,000 when Alabama adjusted gross income is $50,000 or less, $500 from $50,001 to $100,000 and $300 above $100,000."
+        ],
+        "other_figures": {
+          "minimum_standard_deduction_cents": {
+            "single": 250000,
+            "married_filing_jointly": 500000,
+            "married_filing_separately": 250000,
+            "head_of_household": 250000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Code of Alabama 40-18-5",
+          "role": "sets",
+          "url": "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information",
+          "locator": "Individual Income Tax Rate",
+          "quote": "2% First $500 of taxable income",
+          "quote_sha256": "417452e78313ebd0aed6b306826de4f9f70cad7692b36eb0d78966f5aecb8bd8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Code of Alabama 40-18-19",
+          "role": "sets",
+          "url": "https://www.revenue.alabama.gov/faqs/what-personal-exemptions-am-i-entitled-to",
+          "locator": "Answer",
+          "quote": "Taxpayers using the Single and Married Filing Separately filing statuses are entitled to a $1,500 personal exemption. Taxpayers using the Married Filing Jointly and Head of Family filing statuses are entitled to a $3,000 personal exemption.",
+          "quote_sha256": "72ce32b250dfd9984e1c278e1ac6706feb37e33080e0f39593b5b344c48b5c8f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Code of Alabama 40-18-15 and 40-18-19; 2025 Form 40 booklet",
+          "role": "implements",
+          "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf",
+          "locator": "Page 9, Standard Deduction chart, and Line 14 Dependent Exemption chart",
+          "quote": "$8,500 $8,325 $8,150 $7,975 $7,800",
+          "quote_sha256": "290efcf245e22f2e2cb14ff0f2a4d76ac8e840b25253073d41a24692584778f8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alabama 2026 Regular Session, HB 527 (enrolled)",
+          "role": "explains",
+          "url": "https://alaleg.gov/files/pdf/SearchableInstruments/2026RS/HB527-enr.pdf",
+          "locator": "Section 40-18-15(b), restated without change",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier. The amounts are fixed in statute and are not indexed. Alabama also allows a deduction for federal income tax paid, which this rule leaves out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alabama individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 100000,
+              "rate": 2
+            },
+            {
+              "upTo": 600000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 50000,
+              "rate": 2
+            },
+            {
+              "upTo": 300000,
+              "rate": 4
+            },
+            {
+              "upTo": null,
+              "rate": 5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 300000,
+          "married_filing_jointly": 850000,
+          "married_filing_separately": 425000,
+          "head_of_household": 520000
+        },
+        "personal_exemption_cents": {
+          "single": 150000,
+          "married_filing_jointly": 300000,
+          "married_filing_separately": 150000,
+          "head_of_household": 300000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The standard deduction is the largest amount and falls as Alabama adjusted gross income rises: from $26,000 for single, joint and head of family filers (from $13,000 when married filing separately) down to $2,500, or $5,000 on a joint return, at $35,500 ($17,750 when married filing separately).",
+          "The dependent exemption is $1,000 when Alabama adjusted gross income is $50,000 or less, $500 from $50,001 to $100,000 and $300 above $100,000."
+        ],
+        "other_figures": {
+          "minimum_standard_deduction_cents": {
+            "single": 250000,
+            "married_filing_jointly": 500000,
+            "married_filing_separately": 250000,
+            "head_of_household": 250000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.revenue.alabama.gov",
+      "path": "Code of Alabama 40-18-5",
+      "locator": "Individual Income Tax Rate"
+    }
+  ]
+}

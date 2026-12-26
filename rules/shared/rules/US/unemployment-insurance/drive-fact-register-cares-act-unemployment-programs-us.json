@@ -16,7 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-10-22"
+        "from": "2021-09-07"
       },
       "status": "active",
       "value": "Ended: add-on and pandemic emergency programs covered weeks only through September 6, 2021",
@@ -26,20 +26,35 @@
           "role": "sets",
           "url": "https://www.govinfo.gov/link/uscode/15/9023",
           "quote": "15 U.S.C. 9023(e): \"An agreement entered into under this section shall apply ... (2) to weeks of unemployment beginning after December 26, 2020 ... and ending on or before September 6, 2021.\" 15 U.S.C. 9025: \"An agreement entered into under this section shall apply to weeks of unemployment - (1) beginning after the date on which such agreement is entered into; and (2) ending on or before September 6, 2021.\"",
-          "quote_sha256": "6c01961b8f6effef3d9a81107279f53ea1eeec663b4bfbf235628d1e56da0231"
+          "quote_sha256": "6c01961b8f6effef3d9a81107279f53ea1eeec663b4bfbf235628d1e56da0231",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The record began on the day it was imported. The programs ended on September 6, 2021."
       },
       "title": "CARES Act unemployment programs",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 15 U.S.C. 9023 and 9025 LII text."
+      "notes": "The last week covered ended on September 6, 2021, so the statement holds from the next day."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2021-09-07",
+      "on": "2021-09-07",
+      "facts": {},
+      "expect": "Ended: add-on and pandemic emergency programs covered weeks only through September 6, 2021"
+    },
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Ended: add-on and pandemic emergency programs covered weeks only through September 6, 2021"
     }
   ],
   "origin": [

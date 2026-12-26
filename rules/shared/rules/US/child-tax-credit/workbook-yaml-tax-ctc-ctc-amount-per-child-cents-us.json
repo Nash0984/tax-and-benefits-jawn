@@ -41,7 +41,8 @@
     },
     {
       "effective": {
-        "from": "2025-01-01"
+        "from": "2025-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 220000,
@@ -59,12 +60,56 @@
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$2,200 holds for tax years 2025 and 2026. The 2027 amount is $2,300."
       },
       "title": "TAX_CTC: ctc_amount_per_child_cents",
       "notes": "Start date corrected from 2026-01-01 (V-008). Indexed for taxable years beginning after 2025 (26 U.S.C. 24(i)(2)); the 2026 amount was not confirmed here. Labeled approved in source but no evidence (Q-010)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 230000,
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.05(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.05(1)",
+          "quote": "For taxable years beginning in 2027, the maximum amount of the credit allowed under § 24(a) is $2,300.",
+          "quote_sha256": "aa248faabcb0adc87c94b91aa06f67299460613cc7932879453c97f73cd49122",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule had no 2027 amount and went on giving $2,200."
+      },
+      "title": "US ctc_max_per_child_cents (default)",
+      "notes": "Tax year 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Tax year 2026: $2,200",
+      "on": "2026-12-31",
+      "facts": {},
+      "expect": 220000
+    },
+    {
+      "name": "Tax year 2027: $2,300",
+      "on": "2027-12-31",
+      "facts": {},
+      "expect": 230000
     }
   ],
   "origin": [

@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "cook.senior-exemption.most-value-taken-off",
+  "title": "Cook County Senior Exemption, most equalized assessed value taken off",
+  "statement": "The Senior Exemption takes up to $8,000 more off the equalized assessed value of a home in Cook County for an owner 65 or older.",
+  "program": "cook-county-senior-exemption",
+  "agency": "Cook County Assessor",
+  "jurisdiction": "COOK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2017-01-01"
+      },
+      "status": "active",
+      "value": 800000,
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-170",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003502000K15-170.htm",
+          "quote": "For taxable years 2017 through 2022, the maximum reduction is $8,000 in counties with 3,000,000 or more inhabitants",
+          "quote_sha256": "a04760228ce20e2ca556a4a53dba5c4ccd581d9d4af96aee749c32ebe25bcd77",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 200/15-170",
+          "role": "sets",
+          "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003502000K15-170.htm",
+          "quote": "For taxable years 2023 and thereafter, the maximum reduction is $8,000 in counties with 3,000,000 or more inhabitants",
+          "quote_sha256": "3bfbd26002a2a051e6fe5aab42a83570191e3b5631f92d102ac611f912aacc01",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Cook County Senior Exemption, most equalized assessed value taken off",
+      "notes": "The date is the first taxable year."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 800000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/COOK/cook-county-senior-exemption/cook-senior-exemption-most-value-taken-off.json"
+    }
+  ]
+}

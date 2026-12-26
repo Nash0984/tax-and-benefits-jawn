@@ -1,0 +1,292 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.nh",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, New Hampshire",
+  "statement": "The income a family may have to start and to keep child care assistance in New Hampshire, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $7,940 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "New Hampshire Department of Health and Human Services",
+  "jurisdiction": "NH",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-07-01",
+        "to": "2025-06-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 642800,
+          "3": 794000,
+          "4": 945300
+        },
+        "income_limit_step_per_person_monthly_cents": 151300,
+        "continuing_income_limit_monthly_cents_family_of_3": 794000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 55580,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Hampshire Bureau of Child Development and Head Start Collaboration, BCDHSC Form 2533, Maximum Weekly Standard Rates, effective August 26, 2024",
+          "role": "sets",
+          "url": "https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents2/bcdhsc-form-2533.pdf",
+          "locator": "Licensed child care center, full time",
+          "quote": "Full Time Birth – 17 $344.42 Full Time 18 – 35 $317.26",
+          "quote_sha256": "e0c7ce199d0aede2d19cc3792fcc7aaf06bbeda01e8c0448755609143d2e977e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire CCDF Plan, FFY 2025 to 2027, Initial Plan (certified 2024-09-26)",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/ccdf-state-plan-2025-2027.pdf",
+          "locator": "Tables: income limits for families of three and four; copayments for a family of three",
+          "quote": "3 9341.00 85.00 7940.00 ... 4 11121.00 85.00 9453.00 ... 3_ 2153.00 5.00 0.23 7940.00 555.80 7.00",
+          "quote_sha256": "5cead5cfbe6a1958e49dd330f07823bf9c691d1d1fe28318dd18aadb63aa4d78",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The payment rates took effect August 26, 2024."
+    },
+    {
+      "effective": {
+        "from": "2025-07-01",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 706000,
+          "3": 872200,
+          "4": 1038300
+        },
+        "income_limit_step_per_person_monthly_cents": 166100,
+        "continuing_income_limit_monthly_cents_family_of_3": 872200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 61054,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Hampshire Department of Health and Human Services, Supervisory Release SR 25-21 (July 2025)",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sr_htm/html/sr_25-21_dated_07_25.htm",
+          "locator": "State median income table",
+          "quote": "|2 |$7,060 |$84,724 | ... |3 |$8,722 |$104,660 | ... |4 |$10,383 |$124,595 |",
+          "quote_sha256": "28e7def380c99df187b329bdec728a6da757737886e1fdaa75d8da2dc817e799",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Hampshire Bureau of Child Development and Head Start Collaboration, BCDHSC Form 2533, Maximum Weekly Standard Rates, effective August 26, 2024",
+          "role": "sets",
+          "url": "https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents2/bcdhsc-form-2533.pdf",
+          "locator": "Licensed child care center, full time",
+          "quote": "Full Time Birth – 17 $344.42 Full Time 18 – 35 $317.26",
+          "quote_sha256": "e0c7ce199d0aede2d19cc3792fcc7aaf06bbeda01e8c0448755609143d2e977e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Newer agency charts were found while checking every jurisdiction for newer charts."
+      },
+      "notes": "The limit is the same at the start and at review. The copayment is worked out: 7 percent of the limit. The rule charges it by the week. Families up to 138 percent of the poverty guideline pay $5 a week, and those up to 100 percent pay nothing."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 735000,
+          "3": 907900,
+          "4": 1080800
+        },
+        "income_limit_step_per_person_monthly_cents": 172900,
+        "continuing_income_limit_monthly_cents_family_of_3": 907900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 63553,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Hampshire Department of Health and Human Services, Form 2532, Child Care Scholarship Income Eligibility Levels, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://nheasy.nh.gov/forms/E/2532.pdf",
+          "locator": "State median income table and cost share steps",
+          "quote": "2 $7,350 $88,192 ... 3 $9,079 $108,943 ... 4 $10,808 $129,693",
+          "quote_sha256": "dcbc7b763f4c67e3975820cb8334c5195c11805297b830ee2c949dd14a94e707",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New Hampshire Bureau of Child Development and Head Start Collaboration, BCDHSC Form 2533, Maximum Weekly Standard Rates, effective August 26, 2024",
+          "role": "sets",
+          "url": "https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents2/bcdhsc-form-2533.pdf",
+          "locator": "Licensed child care center, full time",
+          "quote": "Full Time Birth – 17 $344.42 Full Time 18 – 35 $317.26",
+          "quote_sha256": "e0c7ce199d0aede2d19cc3792fcc7aaf06bbeda01e8c0448755609143d2e977e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Newer agency charts were found while checking every jurisdiction for newer charts."
+      },
+      "notes": "The limit is the same at the start and at review. The copayment is worked out: 7 percent of the limit. The rule charges it by the week. Families up to 138 percent of the poverty guideline pay $5 a week, and those up to 100 percent pay nothing."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Hampshire child care income and copayment standards on June 30, 2025",
+      "on": "2025-06-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 642800,
+          "3": 794000,
+          "4": 945300
+        },
+        "income_limit_step_per_person_monthly_cents": 151300,
+        "continuing_income_limit_monthly_cents_family_of_3": 794000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 55580,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      }
+    },
+    {
+      "name": "New Hampshire child care income and copayment standards on June 30, 2026",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 706000,
+          "3": 872200,
+          "4": 1038300
+        },
+        "income_limit_step_per_person_monthly_cents": 166100,
+        "continuing_income_limit_monthly_cents_family_of_3": 872200,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 61054,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      }
+    },
+    {
+      "name": "New Hampshire child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 735000,
+          "3": 907900,
+          "4": 1080800
+        },
+        "income_limit_step_per_person_monthly_cents": 172900,
+        "continuing_income_limit_monthly_cents_family_of_3": 907900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 63553,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 34442,
+          "toddler_cents": 31726,
+          "per": "week",
+          "area": "statewide"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NH/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-nh.json"
+    }
+  ]
+}

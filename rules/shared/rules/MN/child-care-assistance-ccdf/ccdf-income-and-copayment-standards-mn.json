@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.mn",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Minnesota",
+  "statement": "The income a family may have to start and to keep child care assistance in Minnesota, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,867.17 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Minnesota Department of Children, Youth, and Families",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-12"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 394017,
+          "3": 486717,
+          "4": 579425
+        },
+        "income_limit_step_per_person_monthly_cents": 92708,
+        "continuing_income_limit_monthly_cents_family_of_3": 693833,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 11500,
+          "per": "two weeks",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 75,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 170742,
+        "center_full_time_payment_rate": {
+          "infant_cents": 51240,
+          "toddler_cents": 46200,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Department of Children, Youth, and Families, Child Care Assistance Program Copayment Schedules (DHS-6413O), effective October 12, 2026",
+          "role": "sets",
+          "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-6413O-ENG",
+          "locator": "Three person and four person schedules",
+          "quote": "Three Person Household 47% Entrance Level: $58,406 67% Exit Level (at redetermination): $83,260 ... $0 $20,489 $0 ... $57,437 $59,076 $115 ... Four person household 47% entrance level $69,531",
+          "quote_sha256": "98a8284580f2b1b08cec37923247bd3d37516dc17e4ac04e2b322edd73aa0a01",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Department of Children, Youth, and Families, Child Care Assistance Program",
+          "role": "sets",
+          "url": "https://dcyf.mn.gov/node/716",
+          "locator": "Income limit table, two people",
+          "quote": "|2 |$47,282 |",
+          "quote_sha256": "3b4fd0e540370a10025ccd8d8b5607d636694b2ec03031fa8370b57784aaeae2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota CCDF Plan, FFY 2025 to 2027, Amendment 2 (approved 2025-11-14)",
+          "role": "sets",
+          "url": "https://dcyf.mn.gov/sites/default/files/2026-04/25-27_Plan_round_2_amendments.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 512.40 Per Week ... Center Care for Toddlers (18 months) 462.00 Per Week",
+          "quote_sha256": "bd55dcefc3ae1832df2f55052481d37b9d66c99bb8413d60cd764e3280350772",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Minnesota publishes yearly limits; the monthly figures are one twelfth. No copayment is charged up to 75 percent of the poverty guideline. Between reviews a family of three may have up to $105,629 a year. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minnesota child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 394017,
+          "3": 486717,
+          "4": 579425
+        },
+        "income_limit_step_per_person_monthly_cents": 92708,
+        "continuing_income_limit_monthly_cents_family_of_3": 693833,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 11500,
+          "per": "two weeks",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.1,
+        "no_copayment_up_to_percent_of_poverty_guideline": 75,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 170742,
+        "center_full_time_payment_rate": {
+          "infant_cents": 51240,
+          "toddler_cents": 46200,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-mn.json"
+    }
+  ]
+}

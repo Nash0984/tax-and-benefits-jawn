@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "nyc.rent-freeze.least-rent-share-of-income",
+  "title": "NYC Rent Freeze Program (SCRIE and DRIE) rent compared with income",
+  "statement": "To join the Rent Freeze Program, a renter must pay more than one third of monthly household income in rent. Exactly one third is not enough.",
+  "program": "policy-parameters",
+  "agency": "New York City Department of Finance",
+  "jurisdiction": "NYC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "numerator": 1,
+        "denominator": 3,
+        "rent_must_be": "more-than"
+      },
+      "legal_basis": [
+        {
+          "citation": "NYC Department of Finance, Rent Freeze qualifications",
+          "role": "sets",
+          "url": "https://www.nyc.gov/site/rentfreeze/qualifications/qualifications.page",
+          "quote": "Spending on rent: You must spend more than one-third of your monthly household income on rent.",
+          "quote_sha256": "c5bcc652910708bec911a15d446a9e25392c47f964d1ee69961e673389a22c74",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Real Prop. Tax Law 467-b(2)(a)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/RPT/467-B",
+          "quote": "to exceed one-third of the combined income of all members of the household.",
+          "quote_sha256": "a4c09ace6edc584fc03459c8445646a78ded3207a644cf2ffe0cea6588eb307b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "NYC Rent Freeze Program (SCRIE and DRIE) rent compared with income",
+      "notes": "In effect by July 1, 2026; the true start is not shown and is years earlier. The share is kept as one third, because 33.33 percent would let in a rent that is just under one third."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "numerator": 1,
+        "denominator": 3,
+        "rent_must_be": "more-than"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NYC/policy-parameters/nyc-rent-freeze-least-rent-share-of-income.json"
+    }
+  ]
+}

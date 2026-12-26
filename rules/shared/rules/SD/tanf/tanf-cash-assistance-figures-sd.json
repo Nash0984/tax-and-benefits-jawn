@@ -1,0 +1,219 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.sd",
+  "title": "Cash assistance (TANF) figures, South Dakota",
+  "statement": "The main cash assistance (TANF) figures for South Dakota: the grant for each family size is in the linked rules; each person from size 13 on adds $53; the resource limit is $2,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "South Dakota Department of Social Services",
+  "jurisdiction": "SD",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 5300,
+        "maximum_grant_added_person_counts_from_size": 13,
+        "maximum_grant_other_tables_cents": {
+          "no_parent_in_unit": {
+            "1": 41400,
+            "2": 48600,
+            "3": 55700,
+            "4": 62700,
+            "5": 69700,
+            "6": 76700,
+            "7": 83900,
+            "8": 90900,
+            "9": 97700,
+            "10": 104700,
+            "11": 111800,
+            "12": 119000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted, nor is one that earns income or that carries water or heating fuel to a home without them.",
+        "vehicle_value_not_counted_cents": 465000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.sd"
+          ],
+          "time_limit": [
+            "fr-sd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.sd"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "ARSD 67:10:05:03",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05:03",
+          "locator": "67:10:05:03",
+          "quote": "For a unit size greater than twelve eligible persons, add fifty-three dollars for each additional person",
+          "quote_sha256": "8ef2f6b0716343a9eb4cb7699300c1cfec08e23ba4ed2e75866231a6d1f1654a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:05:05",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05:05",
+          "locator": "67:10:05:05",
+          "quote": "|1 child |$ 414 | |2 children |486 | |3 children |557 | |4 children |627 | |5 children |697 | |6 children |767 | |7 children |839 | |8 children |909 | |9 children |977 | |10 children |1,047 | |11 children |1,118 | |12 children |1, 190 |",
+          "quote_sha256": "1371d9f8bbde3581004268a9b2356ea8f3eed53b7aa8b206b2e1f1ecb5419349",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD chapter 67:10:04",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:04",
+          "locator": "67:10:04:03",
+          "quote": "The maximum resource limit for an assistance unit is $2,000.",
+          "quote_sha256": "d15176d08fc86aa05b4da34ae4ae04aa6a85962f24a7b2133b49d1ce0cbc5267",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD chapter 67:10:04",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:04",
+          "locator": "67:10:04, exempt resources",
+          "quote": "(3) One primary vehicle; (4) A vehicle that has a fair market value of no more than $4,650",
+          "quote_sha256": "4399630b21e399d43bfe15ab2389b230ec785eebe4a07e0aea5941990045e15d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:03:05",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05",
+          "locator": "67:10:03:05",
+          "quote": "is allowed a standard earned income deduction of $90 plus 20 percent of the individual's remaining gross earned income.",
+          "quote_sha256": "29f37c35ed2eda58dd4b12e263787e447f449f5091d2a579a0ee295de177ae6d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:01:16",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:01:16",
+          "locator": "67:10:01:16",
+          "quote": "An assistance unit that includes a parent who has received assistance for 60 months is ineligible for assistance",
+          "quote_sha256": "882d833aa4db2863df959ea69f1cfed1a0909ff20973f08878a372f05721e0ee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD chapter 67:10:04",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:04",
+          "locator": "67:10:04, exempt resources",
+          "quote": "(7)  An income-producing vehicle;",
+          "quote_sha256": "72c76f15a3f38213344ffe2f5fe57e6c1075d8d98651912edafa955d50309138",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:01:16",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:01:16",
+          "locator": "67:10:01:16",
+          "quote": "This limit applies to those cases in which the parent is ineligible for assistance under the provisions of subdivision 67:10:01:05(1), (2), or (4) and to those cases in which the parent is disqualified from assistance under the provisions of chapter 67:10:09.",
+          "quote_sha256": "b9992ff134918d8a21958f8591c426a2c30f96005fdd838f165deecdb28d4e66",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The rule holds some child only cases to the 60 months, those with an ineligible or disqualified parent in the home, and it leaves out more kinds of vehicle."
+      },
+      "notes": "July 1, 2026 is when the newest figure here began; the others are older. The linked rule holds the amounts for a family with a parent ($672 for 3 people living on their own) up to 12 people. Each person after the twelfth adds $53. The 60 months do apply to a case with only children on the grant when a parent in the home is ineligible or disqualified. They do not when the children live with a relative who is not a parent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "South Dakota on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 5300,
+        "maximum_grant_added_person_counts_from_size": 13,
+        "maximum_grant_other_tables_cents": {
+          "no_parent_in_unit": {
+            "1": 41400,
+            "2": 48600,
+            "3": 55700,
+            "4": 62700,
+            "5": 69700,
+            "6": 76700,
+            "7": 83900,
+            "8": 90900,
+            "9": 97700,
+            "10": 104700,
+            "11": 111800,
+            "12": 119000
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted, nor is one that earns income or that carries water or heating fuel to a home without them.",
+        "vehicle_value_not_counted_cents": 465000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "tanf.payment-standard.sd"
+          ],
+          "time_limit": [
+            "fr-sd-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.sd"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SD/tanf/tanf-cash-assistance-figures-sd.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

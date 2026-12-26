@@ -1,0 +1,555 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.wv",
+  "title": "Individual income tax figures by tax year, West Virginia",
+  "description": "Holds, by tax year, what West Virginia's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "West Virginia, tax year 2025: rates of 2.22 to 4.82 percent; no standard deduction; a personal exemption of $2,000 for a single filer; $2,000 for each dependent. Tax years 2026 to 2027: rates of 2.11 to 4.58 percent; no standard deduction; a personal exemption of $2,000 for a single filer; $2,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "West Virginia Tax Division",
+  "jurisdiction": "WV",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 500000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 1250000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 2000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 3000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 200000,
+          "married_filing_jointly": 400000,
+          "married_filing_separately": 200000,
+          "head_of_household": 200000
+        },
+        "dependent_exemption_cents": 200000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The exemption is $500 for a filer whom someone else can claim."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "W. Va. Code 11-21-4i; 2025 Tax Rate Schedules",
+          "role": "sets",
+          "url": "https://tax.wv.gov/Documents/PIT/2025/it140.TaxRateSchedules.2025.pdf",
+          "locator": "Rate Schedule I",
+          "quote": "$25,000 $40,000 $666.00 plus 3.33% of excess over $25,000",
+          "quote_sha256": "8905ef289d5b501f33d6c3699da98d0d5e81a24dcdaad6edb0803f73b148902b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fifty-Sixth Biennial Report, West Virginia Tax Laws",
+          "role": "implements",
+          "url": "https://www.wvlegislature.gov/legisdocs/reports/agency/T07_FY_2025_26833.pdf",
+          "locator": "Page 60, Married Filing Separately Only",
+          "quote": "$12,500 $20,000 $333.00 3.33% $12,500",
+          "quote_sha256": "5f1ffde334d71ef7b1bd2477c1d3b06ed9449c2173609ef7c81007c99d4595da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "W. Va. Code 11-21-16; 2025 Personal Income Tax Forms and Instructions",
+          "role": "sets",
+          "url": "https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf",
+          "locator": "Exemptions",
+          "quote": "The West Virginia personal exemption allowance is $2,000 per allowable exemption, or $500 if someone else can claim an exemption for you on their return",
+          "quote_sha256": "38f8a12807b1b66b60a3009c0ff03e91970a3d4d91f83f15839d65b8f198ed69",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "West Virginia has no standard deduction."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 500000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 1250000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 2000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 3000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 200000,
+          "married_filing_jointly": 400000,
+          "married_filing_separately": 200000,
+          "head_of_household": 200000
+        },
+        "dependent_exemption_cents": 200000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The exemption is $500 for a filer whom someone else can claim."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "W. Va. Code 11-21-4j",
+          "role": "sets",
+          "url": "https://code.wvlegislature.gov/11-21-4J",
+          "locator": "Subsections (a), (b) and (e)",
+          "quote": "Over $25,000 but not over $40,000 $632.50 plus 3.16% of excess over $25,000",
+          "quote_sha256": "2b6298d1e23fcdcc8e761b5b329a16ff3282239fa538fd77b1b8e86045359ff6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "W. Va. Code 11-21-4h(b)",
+          "role": "explains",
+          "url": "https://code.wvlegislature.gov/11-21-4h",
+          "locator": "Subsection (b)",
+          "quote": "there will be a reduction in the personal income tax rates as determined under this section beginning the second taxable year following the determination.",
+          "quote_sha256": "6c6bcd01ec4e3c0a7f7f396ae974ba9071c91d941b524b5c06005ea42b27fbf8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "W. Va. Code 11-21-16; 2025 Personal Income Tax Forms and Instructions",
+          "role": "sets",
+          "url": "https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf",
+          "locator": "Exemptions",
+          "quote": "The West Virginia personal exemption allowance is $2,000 per allowable exemption, or $500 if someone else can claim an exemption for you on their return",
+          "quote_sha256": "38f8a12807b1b66b60a3009c0ff03e91970a3d4d91f83f15839d65b8f198ed69",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "SB 392 of 2026 cut every rate by 5 percent from January 1, 2026. The first revenue test was on August 15, 2026 and can change rates no earlier than 2028, so these rates also hold for 2027. West Virginia has no standard deduction."
+    }
+  ],
+  "tests": [
+    {
+      "name": "West Virginia individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 500000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 1250000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 2000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 3000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 2.22
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.96
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.33
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.44
+            },
+            {
+              "upTo": null,
+              "rate": 4.82
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 200000,
+          "married_filing_jointly": 400000,
+          "married_filing_separately": 200000,
+          "head_of_household": 200000
+        },
+        "dependent_exemption_cents": 200000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The exemption is $500 for a filer whom someone else can claim."
+        ]
+      }
+    },
+    {
+      "name": "West Virginia individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 500000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 1250000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 2000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 3000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1000000,
+              "rate": 2.11
+            },
+            {
+              "upTo": 2500000,
+              "rate": 2.81
+            },
+            {
+              "upTo": 4000000,
+              "rate": 3.16
+            },
+            {
+              "upTo": 6000000,
+              "rate": 4.22
+            },
+            {
+              "upTo": null,
+              "rate": 4.58
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 200000,
+          "married_filing_jointly": 400000,
+          "married_filing_separately": 200000,
+          "head_of_household": 200000
+        },
+        "dependent_exemption_cents": 200000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The exemption is $500 for a filer whom someone else can claim."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "code.wvlegislature.gov",
+      "path": "W. Va. Code 11-21-4j",
+      "locator": "Subsections (a), (b) and (e)"
+    }
+  ]
+}

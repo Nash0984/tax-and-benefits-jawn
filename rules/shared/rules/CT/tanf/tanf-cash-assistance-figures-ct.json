@@ -1,0 +1,201 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ct",
+  "title": "Cash assistance (TANF) figures, Connecticut",
+  "statement": "The main cash assistance (TANF) figures for Connecticut: the most a family of 3 can get is $915 a month; the resource limit is $6,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Connecticut Department of Social Services",
+  "jurisdiction": "CT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 53500,
+          "2": 72500,
+          "3": 91500,
+          "4": 110500,
+          "5": 129600,
+          "6": 148500,
+          "7": 167500,
+          "8": 186600
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 600000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle with equity up to the cap, or used to move a disabled family member, is not counted.",
+        "vehicle_value_not_counted_cents": 950000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 100,
+        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A family that earns more can stay on for up to six months while its earnings are no more than 230 percent of the guideline; the grant is cut 20 percent in months between 171 and 230 percent. A new applicant gets $90 for each worker instead.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ct-tanf-state-21month-limit"
+          ],
+          "income_limits": [
+            "fr-ct-tanf-income-30fpl"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Connecticut TANF State Plan 2027 to 2029",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Addendum A",
+          "quote": "**EFFECTIVE October 1, 2026** ### **Family Size Payment Standard** ### 1 $535 ### 2 $725 ### 3 $915 ### 4 $1,105 ### 5 $1,296 ### 6 $1,485 ### 7 $1,675 ### 8 $1,866",
+          "quote_sha256": "851c6749b1f348ee665e0024c3ddbf8223b5692eec215d362b794945194a1150",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027 to 2029",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Resource limit",
+          "quote": "The resource limit is $6,000. Families are allowed to own a vehicle with an equity value less than $9,500 or a vehicle used to transport a disabled family member.",
+          "quote_sha256": "4587884652efd9bf30c83137f1b59ca775abccd2a4a1a37374df448fd63cdc59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027 to 2029",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Jobs First",
+          "quote": "State laws limit TFA for non-exempt households to a time limit of 36-months",
+          "quote_sha256": "bbcd06abbab6c8313dd1900595e4169915ee125d160eb99984c78411fe2ee167",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027 to 2029",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Exemptions",
+          "quote": "• a non-parent caretaker relative who does not receive assistance;",
+          "quote_sha256": "a8b2b985080b4422f7eb95fe70075b095bd6b438e7560b0499e25117db1cdeae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut TANF State Plan 2027 to 2029",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/tanf-state-plan-2027--2029.pdf?rev=d00cbad482154a0faffd6a4f90063f9d",
+          "locator": "Earned income",
+          "quote": "Once enrolled, a household’s earned income is excluded up to 100% FPL.",
+          "quote_sha256": "c1c5073975408ccfd1439569454cc55152906977ccf591940416a4ff6c6df155",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS Program Standards Chart (October 1, 2026)",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-100126.pdf",
+          "locator": "TFA payment standard, 73 percent of the standard of need",
+          "quote": "eff. 3/1/2026 eff. 3/1/2026 eff. 03/01/2026 eff. 03/01/2026 ... 3 2,960 4,554 2,277 808 2,277 ... 915 841",
+          "quote_sha256": "340e2ef46ee25877532ba8bf909f77849a1d1e0f6933cee9b298ac219db480b0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 17b-112(d)",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_319s.htm",
+          "locator": "subsection (d)",
+          "quote": "the department shall reduce the household's benefit by twenty per cent for the months in which earnings are between one hundred seventy-one per cent and two hundred thirty per cent of the federal poverty level.",
+          "quote_sha256": "a6571d8e1845ba0c0677a70b8320f63b8d9c162fdbfce105363c712b24fc6464",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, Temporary Family Assistance fact sheet",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/fact-sheets-and-brochures-articles/fact-sheets-articles/tfa-fact-sheet",
+          "locator": "Time limit",
+          "quote": "Recipients cannot receive more than 60 months of TFA in a lifetime, counting benefits received in other states (federal rule).",
+          "quote_sha256": "291e8056b5e03ac160438b59e3727d1a0289a903b941e8ea8af2beb6aecf123c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The agency's standards chart dates these amounts March 1, 2026, and the earnings rule now gives the six months between 100 and 230 percent of poverty."
+      },
+      "notes": "March 1, 2026 is when the newest figure here began; the others are older. The state plan prints the same amounts as effective October 1, 2026, the first day of the plan. The amounts are set each year from 55 percent of the poverty guideline and change with it. The table stops at 8 people. The time limit is 36 months since April 1, 2024 (the linked rule keeps its old id, which says 21). There is also a 60 month lifetime limit, which counts aid from other jurisdictions; extensions past 36 months cannot pass it. A family in subsidized housing gets 92 percent of the amount ($841 for 3)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Connecticut on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 53500,
+          "2": 72500,
+          "3": 91500,
+          "4": 110500,
+          "5": 129600,
+          "6": 148500,
+          "7": 167500,
+          "8": 186600
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 600000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle with equity up to the cap, or used to move a disabled family member, is not counted.",
+        "vehicle_value_not_counted_cents": 950000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 100,
+        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A family that earns more can stay on for up to six months while its earnings are no more than 230 percent of the guideline; the grant is cut 20 percent in months between 171 and 230 percent. A new applicant gets $90 for each worker instead.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ct-tanf-state-21month-limit"
+          ],
+          "income_limits": [
+            "fr-ct-tanf-income-30fpl"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CT/tanf/tanf-cash-assistance-figures-ct.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

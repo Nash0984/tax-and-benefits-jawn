@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.income-limit.mp",
+  "title": "LIHEAP income limit, Northern Mariana Islands",
+  "statement": "The Northern Mariana Islands set the LIHEAP limit at 150 percent of the poverty guideline in the fiscal year 2027 plan. Before that the limit was 110 percent, or $17,215 a year for one person.",
+  "program": "liheap",
+  "agency": "CNMI Department of Community and Cultural Affairs",
+  "jurisdiction": "MP",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-09-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "basis": "poverty-guideline",
+        "percent": 110
+      },
+      "legal_basis": [
+        {
+          "citation": "CNMI DCCA, LIHEAP Checklist, September 1, 2025",
+          "role": "sets",
+          "url": "https://cnmidcca.org/resources/files/LIHEAP%20CHECKLIST_9_1_25.pdf",
+          "quote": "**1** $ 17,215\n\n**2** $ 23,265",
+          "quote_sha256": "6ee3bf2a9f7e279eb968b1bc39f98f5bd0c6460cc0a8d29cbe9ba2d787343115",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, Northern Mariana Islands",
+      "notes": "In effect by September 1, 2025; the true start is not shown and may be earlier. $17,215 is 110 percent of $15,650, the 2025 poverty guideline for the 48 contiguous jurisdictions."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "basis": "poverty-guideline",
+        "percent": 150
+      },
+      "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS ACF, LIHEAP Income Eligibility for States and Territories, FY 2027, from the FY 2027 model plans",
+          "role": "sets",
+          "url": "https://liheapch.ncat.org/node/606",
+          "quote": "| Northern Mariana Islands | | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "4c2dbea89835544f0cd085c14d1d7207c60cbd2bb748868b91e93d4c39e34da1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, Northern Mariana Islands",
+      "notes": "From the fiscal year 2027 plan. No newer checklist from the agency was found."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-09-30",
+      "on": "2026-09-30",
+      "facts": {},
+      "expect": {
+        "basis": "poverty-guideline",
+        "percent": 110
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "basis": "poverty-guideline",
+        "percent": 150
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MP/liheap/liheap-income-limit-mp.json"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.tn",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Tennessee",
+  "statement": "The income a family may have to start and to keep child care assistance in Tennessee, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,266 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Tennessee Department of Human Services",
+  "jurisdiction": "TN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 507300,
+          "3": 626600,
+          "4": 746000
+        },
+        "income_limit_step_per_person_monthly_cents": 119400,
+        "continuing_income_limit_monthly_cents_family_of_3": 626600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 25900,
+          "toddler_cents": 23500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tennessee Department of Human Services, Income Eligibility Limits and Parent Co-Pay Fees Effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/Income%20Eligibility%20and%20Co-Pay%20Chart.pdf",
+          "locator": "Household sizes 2, 3 and 4",
+          "quote": "2 $0 to $3,581 $3,582 to $5,073 $5,074 to $5,968 ... 3 $0 to $4,423 $4,424 to $6,266 $6,267 to $7,372 ... 4 $0 to $5,266 $5,267 to $7,460 $7,461 to $8,777 ... your copay will be 5% of your gross monthly income.",
+          "quote_sha256": "65cd4bdbffa99fd10fdccef5112d12cd63e7748703e60df25b423e5923ad4b9e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/CCDF%20State%20Plan%20FFY%202025-2027%20Tennessee.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 259.00 Per Week ... Center Care for Toddlers (18 months) 235.00 Per Week",
+          "quote_sha256": "7ab7bb1ffb7b940de56d2bd58ab1a55f43009b9242378ea9fca4851e9d9cc626",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "A family already in the program that adds a spouse may stay up to 100 percent of the state median income ($7,372). Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Tennessee child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 507300,
+          "3": 626600,
+          "4": 746000
+        },
+        "income_limit_step_per_person_monthly_cents": 119400,
+        "continuing_income_limit_monthly_cents_family_of_3": 626600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 25900,
+          "toddler_cents": 23500,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TN/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-tn.json"
+    }
+  ]
+}

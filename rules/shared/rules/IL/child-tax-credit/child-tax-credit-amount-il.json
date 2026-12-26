@@ -1,0 +1,146 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.il",
+  "title": "Illinois Child Tax Credit, tax years 2025 and later",
+  "description": "The Illinois credit for a filer who gets the Illinois Earned Income Tax Credit and has a child under 12.",
+  "statement": "The credit is 40 percent of the filer's Illinois Earned Income Tax Credit, which is 20 percent of the federal credit, so 8 percent of the federal credit. It is one amount for the return, not an amount for each child. The filer needs at least one qualifying child under 12 on the last day of the year. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "Illinois Department of Revenue",
+  "jurisdiction": "IL",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_12",
+      "unit": "count"
+    },
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifying_children_under_12"
+                },
+                1
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "op": "pct",
+                "of": {
+                  "fact": "federal_eitc"
+                },
+                "rate": 20,
+                "mode": "half-up"
+              },
+              "rate": 40,
+              "mode": "half-up"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 5/244(a)",
+          "role": "sets",
+          "url": "https://ilga.gov/legislation/ilcs/documents/003500050K244.htm",
+          "locator": "5/244(a)",
+          "quote": "For tax years beginning on or after January 1, 2025, the amount of the credit shall be equal to 40% of the credit allowed to the taxpayer under Section 212 of this Act for that taxable year.",
+          "quote_sha256": "19519468a8846d896838794a28dad24eb5243022ca736ee367dce0cd61820ad6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 5/244(a)",
+          "role": "sets",
+          "url": "https://ilga.gov/legislation/ilcs/documents/003500050K244.htm",
+          "locator": "5/244(a)",
+          "quote": "For the taxable years beginning on or after January 1, 2024, each individual taxpayer who has at least one qualifying child who is younger than 12 years of age as of the last day of the taxable year is entitled to a credit against the tax imposed by subsections (a) and (b) of Section 201.",
+          "quote_sha256": "64a4ac0897302c6ca1ba32f8dc961d9f9eea71149c604521255a3420cc51ea40",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 5/244(b)",
+          "role": "sets",
+          "url": "https://ilga.gov/legislation/ilcs/documents/003500050K244.htm",
+          "locator": "5/244(b)",
+          "quote": "If the amount of the credit exceeds the income tax liability for the applicable tax year, then the excess credit shall be refunded to the taxpayer.",
+          "quote_sha256": "413bdc2538d5a51558d32fd586da657fbd3e0a194bff08a2432c11c1097c4f59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 5/212(a)",
+          "role": "sets",
+          "url": "https://ilga.gov/documents/legislation/ilcs/documents/003500050K212.htm",
+          "locator": "5/212(a)(vi)",
+          "quote": "(vi) 20% of the federal tax credit for each taxable year beginning on or after January 1, 2023.",
+          "quote_sha256": "e13800d6818db5481e8d94563d951c938b6873f2ff5e382b124f609b099ca4a4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The law sets no end year. Illinois also gives its Earned Income Tax Credit to some filers who cannot get the federal credit, such as filers with an Individual Taxpayer Identification Number; for them `federal_eitc` is the federal credit they would have had."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$4,000 federal credit, one child under 12: 40 percent of $800 is $320",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_12": 1,
+        "federal_eitc": 400000
+      },
+      "expect": 32000
+    },
+    {
+      "name": "$5,000 federal credit in 2026, three children under 12: 40 percent of $1,000 is $400",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_12": 3,
+        "federal_eitc": 500000
+      },
+      "expect": 40000
+    },
+    {
+      "name": "Only children 12 or older: no credit",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_12": 0,
+        "federal_eitc": 500000
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for IL. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

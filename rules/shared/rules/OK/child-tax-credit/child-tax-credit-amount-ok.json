@@ -1,0 +1,161 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ok",
+  "title": "Oklahoma child care/child tax credit",
+  "description": "The Oklahoma credit figured from the federal child tax credit or the federal child care credit, before it is limited to the tax owed.",
+  "statement": "The credit is the larger of 5 percent of the federal child tax credit, counting both its nonrefundable and refundable parts, and 20 percent of the federal credit for child care expenses. There is no credit when federal adjusted gross income is over $100,000; nothing phases out below that. It is not refundable: it cannot be more than the Oklahoma tax owed, which this rule does not compute.",
+  "program": "child-tax-credit",
+  "agency": "Oklahoma Tax Commission",
+  "jurisdiction": "OK",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_child_tax_credit",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_child_and_dependent_care_credit",
+      "unit": "cents"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2008-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "adjusted_gross_income"
+                },
+                10000000
+              ]
+            },
+            0,
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "pct",
+                  "of": {
+                    "fact": "federal_child_and_dependent_care_credit"
+                  },
+                  "rate": 20,
+                  "mode": "half-up"
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "fact": "federal_child_tax_credit"
+                  },
+                  "rate": 5,
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "2026 Form 511 packet, Schedule 511-F",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+          "locator": "Schedule 511-F, F1",
+          "quote": "5% of the child tax credit allowed by the IRC. This includes both the nonrefundable child tax credit and the refundable additional child tax credit.",
+          "quote_sha256": "60bc02977a548b3c1ecf81c9ae1bf60d53f83e522a0c7f4ffba66f55b62e96ca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 511 packet, Schedule 511-F",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+          "locator": "Schedule 511-F, F1",
+          "quote": "If your Federal AGI is greater than $100,000, no credit is allowed.",
+          "quote_sha256": "31070da0b7751b77c7b903f64e6b1e44959073bed54943edc70238323feac9fd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma Administrative Code 710:50-15-71",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter50-Income-2026.pdf",
+          "locator": "710:50-15-71",
+          "quote": "equal to the greater of twenty percent (20%) of the credit for child care expenses allowed under the Internal Revenue Code of the United States or five percent (5%) of the child tax credit allowed under the Internal Revenue Code, whichever amount is greater.",
+          "quote_sha256": "6ecd7b1593a431859f1283c85ebe109cb84842270dc26e340a1da0577ce8d0ef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma Tax Commission presentation to the Oklahoma Senate, 68 O.S. 2357",
+          "role": "explains",
+          "url": "https://oksenate.gov/sites/default/files/2025-10/OTC%20Presentation%20IS-25-064.pdf",
+          "locator": "Slide 3",
+          "quote": "Beginning in 2008, Oklahoma income tax credit for a % of the federal credits",
+          "quote_sha256": "b72975efe616b1148daa07226dad0f78584a36aac0850396be457419672b10a4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The law is 68 O.S. 2357(B)(2). When Oklahoma adjusted gross income is less than federal adjusted gross income, the credit is cut by the same share, which this rule does not work out. The law sets no end year."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$60,000, $4,400 federal child tax credit, $600 care credit: 5 percent is $220",
+      "on": "2025-12-31",
+      "facts": {
+        "federal_child_tax_credit": 440000,
+        "federal_child_and_dependent_care_credit": 60000,
+        "adjusted_gross_income": 6000000
+      },
+      "expect": 22000
+    },
+    {
+      "name": "$100,000 in 2026, $3,000 care credit: 20 percent is $600",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_child_tax_credit": 220000,
+        "federal_child_and_dependent_care_credit": 300000,
+        "adjusted_gross_income": 10000000
+      },
+      "expect": 60000
+    },
+    {
+      "name": "$100,001 in 2027: no credit",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_child_tax_credit": 460000,
+        "federal_child_and_dependent_care_credit": 0,
+        "adjusted_gross_income": 10000100
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for OK. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

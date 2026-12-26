@@ -1,0 +1,213 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.mt",
+  "title": "Cash assistance (TANF) figures, Montana",
+  "statement": "The main cash assistance (TANF) figures for Montana: the most a family of 3 can get is $725 a month; the resource limit is $3,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Montana Department of Public Health and Human Services",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 42500,
+          "2": 57500,
+          "3": 72500,
+          "4": 87500,
+          "5": 102500,
+          "6": 117500,
+          "7": 132500,
+          "8": 147500,
+          "9": 162500,
+          "10": 177500,
+          "11": 192400,
+          "12": 207400,
+          "13": 222400,
+          "14": 237400,
+          "15": 252400,
+          "16": 267400,
+          "17": 282400,
+          "18": 297400,
+          "19": 312400,
+          "20": 327400
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 300000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle, the one with the most equity, is not counted. Vehicles used to earn income, or one used as a home, are also not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 20000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-mt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mt"
+          ],
+          "income_limits": [
+            "tanf.payment-standard.mt"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Montana TANF Manual 001",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf",
+          "locator": "Payment Standards",
+          "quote": "### **PAYMENT STANDARDS:** (Based on 35% of 2023 FPL) ### Household ### Size ### Payment Standards ### 1 425 ### 2 575 ### 3 725 ### 4 875 ### 5 1,025 ### Household ### Size ### Payment Standards ### 6 1,175 ### 7 1,325 ### 8 1,475 ### 9 1,625 ### 10 1,775 ### 11 1,924 ### 12 2,074 ### 13 2,224 ### 14 2,374 ### 15 2,524 ### 16 2,674 ### 17 2,824 ### 18 2,974 ### 19 3,124 ### 20 3,274",
+          "quote_sha256": "934d289f97c8c00964fdf4611e8e52b6749236a76600c935f9b3666b6d439732",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF State Plan (January 1, 2024)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "C",
+          "quote": "C. Resource limitations for the TANF Cash program are $3000.",
+          "quote_sha256": "9674b69294364676bd26871f7540ed27a9d35054df4fd261e89927bfde908806",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF State Plan (January 1, 2024)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "F",
+          "quote": "a. $200 work expense. b. Twenty-five percent (25%) of the balance;",
+          "quote_sha256": "94fe4a7d91f094ed59f86d9cf390444e87b96075cf8a8a0eab5bb7e849e0e30f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF State Plan (January 1, 2024)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf",
+          "locator": "Ineligible",
+          "quote": "11. All members of a household which includes an adult who has received assistance ### for 60 months or more",
+          "quote_sha256": "d3fd92b7f78590488f1ffac101c9ec3b3c0f6fe2485ab115194c3e844e8bfac2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF Manual 403-1, Vehicles (January 1, 2018)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF403-1Jan012018.pdf",
+          "locator": "Excluded vehicles",
+          "quote": "One vehicle with the highest equity value.",
+          "quote_sha256": "5f0fdd0d8e2c1137084bff286a1c3e1a3da30f5ac52e6782a3e7cfe9494d3bcd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF Manual 801-1, Incrementing Time Clock (May 1, 2020)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF801-1May012020.pdf",
+          "locator": "Clients not subject to time limits",
+          "quote": "Minor child(ren) living with a caretaker relative, who are under age 18 or up to age 19 and attending school full time;",
+          "quote_sha256": "0ce3947fc106fb8866e1eb9b16e52fa6399be6b40b650aa377c13752b23018f0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual answers the child only and vehicle points, which this rule had listed as not found."
+      },
+      "notes": "In effect by January 1, 2024; the true start is not shown and may be earlier. These are the payment standards. The linked rule holds the lower benefit standards that countable income must be under. Each larger size adds about $150 up to 20 people."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Montana on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 42500,
+          "2": 57500,
+          "3": 72500,
+          "4": 87500,
+          "5": 102500,
+          "6": 117500,
+          "7": 132500,
+          "8": 147500,
+          "9": 162500,
+          "10": 177500,
+          "11": 192400,
+          "12": 207400,
+          "13": 222400,
+          "14": 237400,
+          "15": 252400,
+          "16": 267400,
+          "17": 282400,
+          "18": 297400,
+          "19": 312400,
+          "20": 327400
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 300000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle, the one with the most equity, is not counted. Vehicles used to earn income, or one used as a home, are also not counted. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 20000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-mt-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mt"
+          ],
+          "income_limits": [
+            "tanf.payment-standard.mt"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MT/tanf/tanf-cash-assistance-figures-mt.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

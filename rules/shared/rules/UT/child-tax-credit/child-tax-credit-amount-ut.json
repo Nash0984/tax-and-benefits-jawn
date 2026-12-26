@@ -1,0 +1,424 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.ut",
+  "title": "Utah Child Tax Credit, tax years 2025 and later",
+  "description": "The Utah credit for each child under 6, before it is limited to the tax owed.",
+  "statement": "The credit is $1,000 for each qualifying child under 6 on the last day of the year. The total goes down 10 cents for each dollar of modified adjusted gross income over $49,000 for a single filer or head of household, $61,000 on a joint return and $30,500 for a married person filing separately. In tax year 2025 those limits were $43,000, $54,000 and $27,000. It is not refundable: it cannot be more than the Utah tax owed, which this rule does not compute.",
+  "program": "child-tax-credit",
+  "agency": "Utah State Tax Commission",
+  "jurisdiction": "UT",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    },
+    {
+      "fact": "ut_modified_adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100000,
+                    {
+                      "fact": "qualifying_children_under_6"
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "ut_modified_adjusted_gross_income"
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "or",
+                                "args": [
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "married_filing_jointly"
+                                    ]
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "qualifying_surviving_spouse"
+                                    ]
+                                  }
+                                ]
+                              },
+                              5400000,
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "married_filing_separately"
+                                    ]
+                                  },
+                                  2700000,
+                                  4300000
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": 10,
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah State Tax Commission, July 2026 webinar, Utah Child Tax Credit",
+          "role": "implements",
+          "url": "https://files.tax.utah.gov/tax/train/webinars/2026-07-16-presentation.pdf",
+          "locator": "Utah Child Tax Credit (code AT)",
+          "quote": "| Married filing separately | $27,000 | $30,500 | | Single or head of household | $43,000 | $49,000 | | Joint filing status | $54,000 | $61,000 |",
+          "quote_sha256": "c9612f888fbf20ba516a53478a8e3042fc759f4b2922afecc345003ce053d9b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 House Bill 106, section 9",
+          "role": "changes",
+          "url": "https://le.utah.gov/Session/2025/bills/enrolled/HB0106.pdf",
+          "locator": "Section 9",
+          "quote": "This bill has retrospective operation for a taxable year beginning on or after January 1, 2025.",
+          "quote_sha256": "4eb9f8ba7d8e9cd0db968b8ff3eeb8b5e18961d1c63c678ebb0bd7fbee136ef1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(1)(e)(ii)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(1)(e)(ii)",
+          "quote": "who is under six years old on the last day of the claimant's taxable year.",
+          "quote_sha256": "ca8b89aff5de039de94c16ee8d27e0af343274e28e886ae386b6059ceb0b3a2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(2)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(2)",
+          "quote": "Subject to Section 59-10-1002.2, a claimant may claim a nonrefundable tax credit of $1,000 for each qualifying child.",
+          "quote_sha256": "1174796336dbdf5f0c4006751e6e63c06645542a1e31b898b4472006fe9c0c88",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(4)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(4)",
+          "quote": "The tax credit allowed by Subsection (2) claimed on a return filed under this chapter shall be reduced by $.10 for each dollar by which modified adjusted gross income for purposes of the return exceeds",
+          "quote_sha256": "e75af0cc073f6019c99ad9d0018a60b28c9f41412546b1f49f7c9ae4d82806e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1018(1)(b)(ii)",
+          "role": "explains",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1018.html",
+          "locator": "59-10-1018(1)(b)(ii)",
+          "quote": "a surviving spouse, as defined in Section 2(a), Internal Revenue Code, who files a single federal individual income tax return for the taxable year.",
+          "quote_sha256": "54e8e0f1ee8248abc99f499d5e213553790a6cdff26d7b0cb59b633addb657aa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "Modified adjusted gross income adds tax-exempt interest and Utah additions to federal adjusted gross income. House Bill 106 of 2025 opened the credit to every child under 6; before tax year 2025 it covered ages 1 to 4 only."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100000,
+                    {
+                      "fact": "qualifying_children_under_6"
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "ut_modified_adjusted_gross_income"
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "or",
+                                "args": [
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "married_filing_jointly"
+                                    ]
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "qualifying_surviving_spouse"
+                                    ]
+                                  }
+                                ]
+                              },
+                              6100000,
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "eq",
+                                    "args": [
+                                      {
+                                        "fact": "filing_status"
+                                      },
+                                      "married_filing_separately"
+                                    ]
+                                  },
+                                  3050000,
+                                  4900000
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": 10,
+                  "mode": "half-up"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1047(4)(b), as amended by Chapter 360, 2026 General Session",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(4)(b)",
+          "quote": "for a federal individual income tax return that is allowed a single filing status or head of household filing status, $49,000",
+          "quote_sha256": "e3c0278ab9ac787d92d5adaf8e91257896e43bc3fb7b307a5a07671d6343d4e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(4)(c)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(4)(c)",
+          "quote": "for a federal individual income tax return that is allowed a joint filing status, $61,000.",
+          "quote_sha256": "a761fa053631c641f6c386e37d5df627420525d1ca892e521cffbfc3bd22af17",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(4)(a)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(4)(a)",
+          "quote": "for a federal individual income tax return that is allowed a married filing separately status, $30,500",
+          "quote_sha256": "39afddc871d229b32c2988ef84677cddbeede05cfd7f2a13a5fecb300ca34653",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 House Bill 290, section 3",
+          "role": "changes",
+          "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0290.pdf",
+          "locator": "Section 3",
+          "quote": "This bill has retrospective operation for a taxable year beginning on or after January 1, 2026.",
+          "quote_sha256": "c78f9aa7cd567c05dd8b6c1991805d8700cf77cd3f24f5f1e7c79052ff2d34b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(1)(e)(ii)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(1)(e)(ii)",
+          "quote": "who is under six years old on the last day of the claimant's taxable year.",
+          "quote_sha256": "ca8b89aff5de039de94c16ee8d27e0af343274e28e886ae386b6059ceb0b3a2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(2)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(2)",
+          "quote": "Subject to Section 59-10-1002.2, a claimant may claim a nonrefundable tax credit of $1,000 for each qualifying child.",
+          "quote_sha256": "1174796336dbdf5f0c4006751e6e63c06645542a1e31b898b4472006fe9c0c88",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1047(4)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.html",
+          "locator": "59-10-1047(4)",
+          "quote": "The tax credit allowed by Subsection (2) claimed on a return filed under this chapter shall be reduced by $.10 for each dollar by which modified adjusted gross income for purposes of the return exceeds",
+          "quote_sha256": "e75af0cc073f6019c99ad9d0018a60b28c9f41412546b1f49f7c9ae4d82806e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1018(1)(b)(ii)",
+          "role": "explains",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1018.html",
+          "locator": "59-10-1018(1)(b)(ii)",
+          "quote": "a surviving spouse, as defined in Section 2(a), Internal Revenue Code, who files a single federal individual income tax return for the taxable year.",
+          "quote_sha256": "54e8e0f1ee8248abc99f499d5e213553790a6cdff26d7b0cb59b633addb657aa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "House Bill 290 of 2026 raised the income limits from tax year 2026."
+      },
+      "notes": "The law sets no end year and no yearly adjustment."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, $40,000, two children: $2,000",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "ut_modified_adjusted_gross_income": 4000000,
+        "filing_status": "single"
+      },
+      "expect": 200000
+    },
+    {
+      "name": "Head of household, $48,000, two children: $5,000 over takes off $500",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "ut_modified_adjusted_gross_income": 4800000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 150000
+    },
+    {
+      "name": "Joint, $64,000, one child: no credit left",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "ut_modified_adjusted_gross_income": 6400000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 0
+    },
+    {
+      "name": "Joint, $64,000 in 2026, one child: $3,000 over takes off $300",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "ut_modified_adjusted_gross_income": 6400000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 70000
+    },
+    {
+      "name": "Single, $60,000 in 2027, two children: $11,000 over takes off $1,100",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "ut_modified_adjusted_gross_income": 6000000,
+        "filing_status": "single"
+      },
+      "expect": 90000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for UT. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

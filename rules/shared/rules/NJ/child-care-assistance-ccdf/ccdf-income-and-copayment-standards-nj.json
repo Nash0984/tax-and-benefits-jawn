@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.nj",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, New Jersey",
+  "statement": "The income a family may have to start and to keep child care assistance in New Jersey, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $4,553.33 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "New Jersey Department of Human Services",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-03-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360667,
+          "3": 455333,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94667,
+        "continuing_income_limit_monthly_cents_family_of_3": 569167,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 159166,
+          "toddler_cents": 141754,
+          "per": "month",
+          "area": "statewide, licensed center"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Jersey Department of Human Services, 2026-2027 Income Eligibility Schedules for Publicly Subsidized Child Care Assistance (CC-229)",
+          "role": "sets",
+          "url": "https://www.childcarenj.gov/ChildCareNJ/media/media_library/Income_Eligibility_Schedule.pdf",
+          "locator": "Family sizes 2, 3 and 4",
+          "quote": "Eff.: 3/1/26 ... 2 $21,640 $32,460 $37,870 $43,280 $54,100 ... 3 $27,320 $40,980 $47,810 $54,640 $68,300 ... 4 $33,000 $49,500 $57,750 $66,000 $82,500",
+          "quote_sha256": "affb2ee0b247cf910bbf39febcbe50a7a735a952ae3187e302061c5ae515e6b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey Department of Human Services, Example Copayment Schedule for Subsidized Child Care Assistance, effective March 1, 2026",
+          "role": "sets",
+          "url": "https://www.childcarenj.gov/ChildCareNJ/media/media_library/Copayment_Schedule.pdf",
+          "locator": "Families at 101 percent to 200 percent of the poverty level, one child in full time care",
+          "quote": "4.0% 6.0% 4.0% 6.0% 2.0% 3.0% 2.0% 3.0% N/A 5.0% N/A 5.0% ... FAMILIES AT 101% FPL & UP TO 200% FPL",
+          "quote_sha256": "95261e5b47a90986f9e2f469719f3225a0ba005c273c971bfba9a6980f20388f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey Department of Human Services, Maximum Child Care Payment Rates, effective April 1, 2026",
+          "role": "sets",
+          "url": "https://www.childcarenj.gov/ChildCareNJ/media/media_library/Max_CC_Payment_Rates.pdf",
+          "locator": "Licensed centers, infants and toddlers, full time",
+          "quote": "_Full Time Care (30 hrs or more)_ 1,591.66 367.59 73.52 ... _Full Time Care (30 hrs or more)_ 1,417.54 327.38 65.48",
+          "quote_sha256": "98f6eeec4f8282c768c63c22696a1780fd21598ced7fb977f4d016622923b798",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "New Jersey publishes yearly limits; the monthly figures are one twelfth. Two children pay 6 percent. A family over 250 percent of the poverty guideline at review, and under 85 percent of the state median income ($9,464.75 a month for a family of three), keeps help for one more year."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Jersey child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 360667,
+          "3": 455333,
+          "4": 550000
+        },
+        "income_limit_step_per_person_monthly_cents": 94667,
+        "continuing_income_limit_monthly_cents_family_of_3": 569167,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 4,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 159166,
+          "toddler_cents": 141754,
+          "per": "month",
+          "area": "statewide, licensed center"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NJ/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-nj.json"
+    }
+  ]
+}

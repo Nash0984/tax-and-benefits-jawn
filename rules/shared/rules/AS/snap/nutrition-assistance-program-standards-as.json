@@ -1,0 +1,136 @@
+{
+  "format": "rule-record/1",
+  "id": "nutrition-assistance-program.standards.as",
+  "title": "Nutrition Assistance Program block grant standards, American Samoa",
+  "statement": "American Samoa runs its own nutrition program in place of SNAP. It is open only to people with low incomes who are 60 or older, blind or disabled. In fiscal year 2025 monthly gross income could be up to $2,306 and resources up to $4,250, and a person got $94 to $177 a month.",
+  "program": "snap",
+  "agency": "American Samoa Department of Human and Social Services",
+  "jurisdiction": "AS",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": {
+        "only_people_elderly_blind_or_disabled": true,
+        "min_age_if_not_blind_or_disabled": 60,
+        "gross_income_limit_cents": 230600,
+        "resource_limit_cents": 425000,
+        "monthly_benefit_amounts_cents": [
+          9400,
+          10900,
+          12700,
+          14900,
+          17700
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "American Samoa DHSS announcement, printed in Samoa News, October 1, 2024",
+          "role": "sets",
+          "url": "https://www.samoanews.com/local-news/income-limit-asnap-food-stamp-benefits-increases",
+          "quote": "with a gross income that is equal to or less than $2,306 as of October 1, 2024, and whose resources are equal to or less than $4,250.",
+          "quote_sha256": "5caa6418423fc036c80439cdc99a3a3e2365b3c48c2f678d5cd921d8a156f4a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "American Samoa DHSS announcement, printed in Samoa News, October 1, 2024",
+          "role": "sets",
+          "url": "https://www.samoanews.com/local-news/income-limit-asnap-food-stamp-benefits-increases",
+          "quote": "monthly benefits of $94, $109, $127, $149, or $177 depending on their gross monthly income.",
+          "quote_sha256": "0eeab7d8cf52f2faafb6fa17eaf59bd7b2871c7cf55c131b284969318c977145",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked newspaper copy of the agency's announcement",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Nutrition Assistance Program block grant standards, American Samoa",
+      "notes": "The limits come from the agency's announcement as a newspaper printed it. The agency's own copy was not found. USDA approves the terms one year at a time, so this version covers fiscal year 2025."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": {
+        "only_people_elderly_blind_or_disabled": true,
+        "min_age_if_not_blind_or_disabled": 60,
+        "gross_income_limit_cents": null,
+        "resource_limit_cents": null,
+        "monthly_benefit_amounts_cents": null
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Summary of Nutrition Assistance Program, American Samoa, page updated March 30, 2026",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/nap/american-samoa-summary",
+          "quote": "Only low-income elderly (over 60), blind, or disabled individuals are eligible for the NAP program.",
+          "quote_sha256": "3d7f49447c732f71fed2b7a8c4de3b538319ab3060601b20d447c97eca8d16c3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Nutrition Assistance Program block grant standards, American Samoa",
+      "notes": "The limits and amounts for fiscal years 2026 and 2027 were not found, so they are left empty. USDA says over 60; the agency says 60 or older."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2025-09-30",
+      "on": "2025-09-30",
+      "facts": {},
+      "expect": {
+        "only_people_elderly_blind_or_disabled": true,
+        "min_age_if_not_blind_or_disabled": 60,
+        "gross_income_limit_cents": 230600,
+        "resource_limit_cents": 425000,
+        "monthly_benefit_amounts_cents": [
+          9400,
+          10900,
+          12700,
+          14900,
+          17700
+        ]
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "only_people_elderly_blind_or_disabled": true,
+        "min_age_if_not_blind_or_disabled": 60,
+        "gross_income_limit_cents": null,
+        "resource_limit_cents": null,
+        "monthly_benefit_amounts_cents": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AS/snap/nutrition-assistance-program-standards-as.json"
+    }
+  ]
+}

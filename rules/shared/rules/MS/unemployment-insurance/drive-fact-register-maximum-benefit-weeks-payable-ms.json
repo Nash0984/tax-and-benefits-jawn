@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "1983-10-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,55 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Miss. Code 71-5-507",
           "role": "sets",
+          "url": "https://law.justia.com/codes/mississippi/2018/title-71/chapter-5/article-11/section-71-5-507/",
+          "locator": "Effective on or after October 1, 1983",
+          "quote": "equal to twenty-six (26) times his weekly benefit amount or one-third (⅓) of his total wages",
+          "quote_sha256": "71d83b6986d46a9ea5e955612ad25c57feb837bfaffa69c1906176ccb474c6b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "explains",
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MS row: \"Lesser of 1/3 BPW or 26 x WBA 13-26\" | July 2025 table: \"Lesser of 1/3 BPW or 26 x WBA 13-26\"",
-          "quote_sha256": "cd332de9745421a1d1aad975061731d7be8a3f1d8dc9a75312311d4dd55397ea"
+          "locator": "Mississippi row, Benefit Weeks Payable",
+          "quote": "1/3 BPW or 26 x WBA 13-26 20 weeks or $1,500 in",
+          "quote_sha256": "3e6b3a06de4d1d424b5717972ba27adaefecb38a5bc1313b25394796ca83b2db",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The section sets this limit for benefit years effective on or after October 1, 1983. It was read in the 2018 code. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 1983-10-01",
+      "on": "1983-10-01",
+      "facts": {},
+      "expect": {
+        "min": 13,
+        "max": 26
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 13,
         "max": 26
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, MS row: \"Lesser of 1/3 BPW or 26 x WBA 13-26\" | July 2025 table: \"Lesser of 1/3 BPW or 26 x WBA 13-26\"",
-          "quote_sha256": "cd332de9745421a1d1aad975061731d7be8a3f1d8dc9a75312311d4dd55397ea"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

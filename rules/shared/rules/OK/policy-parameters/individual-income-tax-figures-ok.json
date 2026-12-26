@@ -1,0 +1,626 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ok",
+  "title": "Individual income tax figures by tax year, Oklahoma",
+  "description": "Holds, by tax year, what Oklahoma's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Oklahoma, tax year 2025: rates of 0.25 to 4.75 percent; a standard deduction of $6,350 single, $12,700 joint, $9,350 head of household; a personal exemption of $1,000 for a single filer; $1,000 for each dependent. Tax years 2026 to 2027: rates of 0 to 4.5 percent; a standard deduction of $6,350 single, $12,700 joint, $9,350 head of household; a personal exemption of $1,000 for a single filer; $1,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Oklahoma Tax Commission",
+  "jurisdiction": "OK",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 100000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 250000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 375000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 200000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 500000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 750000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 100000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 250000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 375000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 200000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 500000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 750000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 635000,
+          "married_filing_jointly": 1270000,
+          "married_filing_separately": 635000,
+          "head_of_household": 935000
+        },
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The added $1,000 for age 65 or older needs federal adjusted gross income of $15,000 or less (single), $25,000 (joint), $12,500 (separate) or $19,000 (head of household)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "68 O.S. 2355(C)",
+          "role": "sets",
+          "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2764%20ENR.PDF",
+          "locator": "Subsection C",
+          "quote": "(a) 0.25% tax on first $1,000.00 or part thereof, (b) 0.75% tax on next $1,500.00 or part thereof",
+          "quote_sha256": "790611da29935832c8e5a764d4df45cad8739fb1f69ded2498c9197cc6b98728",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "68 O.S. 2358(E); 2025 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf",
+          "locator": "Line 10",
+          "quote": "your Oklahoma standard deduction is $9,350.",
+          "quote_sha256": "3cfd1f0ab0f14f412cc0d410a10cc88a478659a535cc964dc032c24b50c6173a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf",
+          "locator": "Exemptions",
+          "quote": "An additional exemption may be claimed for each taxpayer or spouse who is legally blind.",
+          "quote_sha256": "258bf7734023c091b51eac2f8f474817b825306ced17c5e8ff1e5d773c7243f4",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf",
+          "locator": "Special exemption",
+          "quote": "Head of household return with line 1 equal to $19,000 or less.",
+          "quote_sha256": "264079a29a51fd49a79787c85f917ce7344eb8c551383876fbdb6a5b20a57a77",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 375000,
+              "rate": 0
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 750000,
+              "rate": 0
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 375000,
+              "rate": 0
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 750000,
+              "rate": 0
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 635000,
+          "married_filing_jointly": 1270000,
+          "married_filing_separately": 635000,
+          "head_of_household": 935000
+        },
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The added $1,000 for age 65 or older needs federal adjusted gross income of $15,000 or less (single), $25,000 (joint), $12,500 (separate) or $19,000 (head of household)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_cents": 100000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "68 O.S. 2355(D), as amended by HB 2764 of 2025",
+          "role": "sets",
+          "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2764%20ENR.PDF",
+          "locator": "Subsection D",
+          "quote": "(a) 0% tax on first $3,750.00 or part thereof, (b) 2.5% tax on the next $1,150.00 or part thereof, (c) 3.5% tax on next $2,300.00 or part thereof, and (d) 4.5% tax on the remainder.",
+          "quote_sha256": "5eeb703328e0031d2125d4c6d0a9a9623202cdfec780b41604083e9d73e99b47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+          "locator": "Lines 10 and 11",
+          "quote": "Oklahoma allows $1,000 for each exemption claimed on the top of the return.",
+          "quote_sha256": "0678da49e09efc89f6e7c6c8e41330d92db8a8b59d7d6b2270a58048e888ddc6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "62 O.S. 34.103(D)(2)",
+          "role": "explains",
+          "url": "https://www.oscn.net/applications/oscn/deliverdocument.asp?id=478553",
+          "locator": "Paragraph 2",
+          "quote": "any reduction in such rates shall become effective on the January 1 date following the final February certification by the State Board of Equalization",
+          "quote_sha256": "421c27ead6ab317afa6394add2323e7688fdea4fc06e44fa09309f3dc8031297",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+          "locator": "Exemptions",
+          "quote": "An additional exemption may be claimed for each taxpayer or spouse who is legally blind.",
+          "quote_sha256": "258bf7734023c091b51eac2f8f474817b825306ced17c5e8ff1e5d773c7243f4",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 Form 511 packet",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+          "locator": "Special exemption",
+          "quote": "Head of household return with line 1 equal to $19,000 or less.",
+          "quote_sha256": "264079a29a51fd49a79787c85f917ce7344eb8c551383876fbdb6a5b20a57a77",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2027 Form OW-8-ES",
+          "role": "implements",
+          "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/OW-8-ES.pdf",
+          "locator": "2027 Tax Rate Brackets",
+          "quote": "$7,201 and above $109.25 4.50% $7,200",
+          "quote_sha256": "49093e3bcfbf233c17a2b6aaa30e82f844849e45de60e799f77014ce41f196d7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
+      },
+      "notes": "The first possible cut under the revenue test follows a February 2027 certification and would start January 1, 2028, so the 2026 rates also hold for 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oklahoma individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 100000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 250000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 375000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 200000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 500000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 750000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 100000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 250000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 375000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 200000,
+              "rate": 0.25
+            },
+            {
+              "upTo": 500000,
+              "rate": 0.75
+            },
+            {
+              "upTo": 750000,
+              "rate": 1.75
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.75
+            },
+            {
+              "upTo": null,
+              "rate": 4.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 635000,
+          "married_filing_jointly": 1270000,
+          "married_filing_separately": 635000,
+          "head_of_household": 935000
+        },
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The added $1,000 for age 65 or older needs federal adjusted gross income of $15,000 or less (single), $25,000 (joint), $12,500 (separate) or $19,000 (head of household)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_cents": 100000
+        }
+      }
+    },
+    {
+      "name": "Oklahoma individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 375000,
+              "rate": 0
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 750000,
+              "rate": 0
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 375000,
+              "rate": 0
+            },
+            {
+              "upTo": 490000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 720000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 750000,
+              "rate": 0
+            },
+            {
+              "upTo": 980000,
+              "rate": 2.5
+            },
+            {
+              "upTo": 1440000,
+              "rate": 3.5
+            },
+            {
+              "upTo": null,
+              "rate": 4.5
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 635000,
+          "married_filing_jointly": 1270000,
+          "married_filing_separately": 635000,
+          "head_of_household": 935000
+        },
+        "personal_exemption_cents": {
+          "single": 100000,
+          "married_filing_jointly": 200000,
+          "married_filing_separately": 100000,
+          "head_of_household": 100000
+        },
+        "dependent_exemption_cents": 100000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The added $1,000 for age 65 or older needs federal adjusted gross income of $15,000 or less (single), $25,000 (joint), $12,500 (separate) or $19,000 (head of household)."
+        ],
+        "other_figures": {
+          "added_exemption_age_65_or_older_cents": 100000,
+          "added_exemption_blind_cents": 100000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "www.oklegislature.gov",
+      "path": "68 O.S. 2355(D), as amended by HB 2764 of 2025",
+      "locator": "Subsection D"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.co",
+  "title": "Cash assistance (TANF) figures, Colorado",
+  "statement": "The main cash assistance (TANF) figures for Colorado: the grant for each family size is in the linked rules; each person from size 12 on adds $90; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Colorado Department of Human Services",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 135900,
+          "10": 146700,
+          "11": 157400
+        },
+        "maximum_grant_each_added_person_cents": 9000,
+        "maximum_grant_added_person_counts_from_size": 12,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.co"
+          ],
+          "time_limit": [
+            "fr-co-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.co"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "9 CCR 2503-6",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.1.F, One Caretaker, Grant Standard",
+          "quote": "Grant Standard 374 488 620 754 894 1031 1138 1248 1359 1467 1574 90",
+          "quote_sha256": "5b8ea44f0c3e55802d5ba349eac69a456c1374e9e802e92367dd5480a8d4661a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "9 CCR 2503-6",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.6.A",
+          "quote": "Each month for which a basic cash assistance grant is received shall be counted toward the time limits of adult members who are part of the assistance unit",
+          "quote_sha256": "ca1ab49731b6ae0b927b6a3f7bf46f02549b43044ec6cc26ae3b15cdb6acae2c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "9 CCR 2503-6",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.6.A",
+          "quote": "Any assistance unit containing an adult may receive Federal TANF grant payments for up to sixty (60) cumulative months.",
+          "quote_sha256": "b374b4ef456a8ca6f9a7a282b18bcb0c1d58b4255261af3d12b3cf63af298939",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "C.R.S. 26-2-706",
+          "role": "sets",
+          "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-26.pdf",
+          "locator": "26-2-706",
+          "quote": "An asset test shall not be applied as a condition of eligibility for participation in the works program.",
+          "quote_sha256": "f99b36e57b8a1ec75ccbe83a76a19d4fa4b65ca4511883adf475ddbf2d9cc81e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. One caretaker. The chart has other rows for no caretaker and two caretakers. The time limit runs for adult members of the assistance unit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 135900,
+          "10": 146700,
+          "11": 157400
+        },
+        "maximum_grant_each_added_person_cents": 9000,
+        "maximum_grant_added_person_counts_from_size": 12,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.co",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.co"
+          ],
+          "time_limit": [
+            "fr-co-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.co"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/tanf/tanf-cash-assistance-figures-co.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

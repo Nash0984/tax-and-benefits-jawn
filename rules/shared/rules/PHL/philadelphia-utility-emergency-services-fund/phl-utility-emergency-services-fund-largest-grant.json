@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "phl.utility-emergency-services-fund.largest-grant",
+  "title": "Utility Emergency Services Fund (UESF) largest utility grant",
+  "statement": "A UESF utility grant can be up to $1,250 for a PECO bill and up to $3,000 for a Philadelphia Water Department bill. The grant, with the household's own payment, must bring the bill to zero.",
+  "program": "philadelphia-utility-emergency-services-fund",
+  "agency": "Utility Emergency Services Fund",
+  "jurisdiction": "PHL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-11-02"
+      },
+      "status": "active",
+      "value": {
+        "peco_cents": 125000,
+        "water_cents": 300000
+      },
+      "legal_basis": [
+        {
+          "citation": "UESF, Utility Grant Program",
+          "role": "sets",
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/",
+          "quote": "Owe an amount that is not in excess of the utility grant, $1250 for Peco, and $3000 for PWD.",
+          "quote_sha256": "18900107816dbc8289ec8c1b3615fe67b623b82a08d5e3b93ffe0b02190652c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Corporation for Aging, November 2, 2026",
+          "role": "explains",
+          "url": "https://pcacares.org/news/winter-heating-and-emergency-assistance",
+          "quote": "The program can provide up to $1,250 toward electric bills and up to $3,000 toward water bills through matching funds from PECO and the Philadelphia Water Department.",
+          "quote_sha256": "0826c46b5c68706335c4f94ee2884b47c7c74919d9f8e67f520eecdcf3e005ce",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Another of the owner's tools needs this figure and the shared rules did not hold it."
+      },
+      "title": "Utility Emergency Services Fund (UESF) largest utility grant",
+      "notes": "In effect by November 2, 2026; the true start is not shown and may be earlier. The amounts include the match that PECO or the water department pays. A household can have a water grant once in 24 months and a PECO grant once in 12 months. Older pages elsewhere still show $1,500 for gas or electric; UESF's current page names only PECO and water."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "peco_cents": 125000,
+        "water_cents": 300000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PHL/philadelphia-utility-emergency-services-fund/phl-utility-emergency-services-fund-largest-grant.json"
+    }
+  ]
+}

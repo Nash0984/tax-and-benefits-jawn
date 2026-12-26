@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.wy",
+  "title": "Individual income tax figures by tax year, Wyoming",
+  "description": "Holds, by tax year, what Wyoming's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Wyoming, tax years from 2025: no individual income tax.",
+  "program": "policy-parameters",
+  "agency": "Wyoming Department of Revenue",
+  "jurisdiction": "WY",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "Wyoming Legislative Service Office, Wyoming Statutory Tax Structure: Title 39",
+          "role": "sets",
+          "url": "https://wyoleg.gov/InterimCommittee/2025/03-202506032-01WyomingtaxstructureratesandcollectionsJune32025.pdf",
+          "locator": "Wyoming Tax Rates and Collections",
+          "quote": "Individual Income Tax 0% (Note Art. 15, Sec. 18) $0",
+          "quote_sha256": "c1232eef82b97c3382cdfef1f21ba3e72233220265068cd3351d7df633369fbf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "State of Wyoming, About Wyoming",
+          "role": "explains",
+          "url": "https://www.wyo.gov/about-wyoming",
+          "locator": "Economy",
+          "quote": "Wyoming does not possess an individual or corporate income tax.",
+          "quote_sha256": "f844a1914241a68117801edf07ef93bb5f3ae633fc39eadbfc997f327b7743be",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wyoming individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "wyoleg.gov",
+      "path": "Wyoming Legislative Service Office, Wyoming Statutory Tax Structure: Title 39",
+      "locator": "Wyoming Tax Rates and Collections"
+    }
+  ]
+}

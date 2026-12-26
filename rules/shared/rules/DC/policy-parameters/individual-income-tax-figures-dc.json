@@ -1,0 +1,292 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.dc",
+  "title": "Individual income tax figures by tax year, District of Columbia",
+  "description": "Holds, by tax year, what District of Columbia's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "District of Columbia, tax years 2025 and 2026: rates of 4 to 10.75 percent; a standard deduction of $15,000 single, $30,000 joint, $22,500 head of household.",
+  "program": "policy-parameters",
+  "agency": "DC Office of Tax and Revenue",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.dc"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "Spouses or registered domestic partners who file separately on the same return run each person's own income through the brackets and share the joint deduction."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Code 47-1801.04(3A)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04",
+          "locator": "Paragraph (3A)(A)",
+          "quote": "In the case of a return filed by a single individual or married individual filing a separate return, $15,000;",
+          "quote_sha256": "51935cbb509b40f5e51ca9b1ff1f10cd84ff1b041a32ab99c7352751cf30f353",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 D-40 booklet",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "locator": "DC Basic Standard Deduction",
+          "quote": "$22,500 for head of household filers; and",
+          "quote_sha256": "e33760d1e470a0da82d42de4353c6ec35fef5121ad198199cde62726272611a4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 D-40 booklet",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "locator": "Standard Deduction",
+          "quote": "An additional standard deduction amount of $1,600 ($2,000 if single, head of household, or dependent claimed by someone else and are not married) is allowed if you were born before January 2, 1961, or are blind.",
+          "quote_sha256": "ce6d7a341b5331a9d6805234328d2d1e6ba81611e44305210f712cad684e2c20",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 D-40 booklet",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf",
+          "locator": "Filing separately on the same return",
+          "quote": "Before completing Calculation J, the tax computation, on Schedule S, you must determine each person's separate federal AGI, additions to income, subtractions from income, and deductions.",
+          "quote_sha256": "46fdc2606ba4233172068615c80602abd4a8399b7cbbfb5acfa8958ed125cefe",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Splits 2025 from 2026 and adds the amount for age 65 or blindness."
+      },
+      "notes": "DC set its own standard deduction below the federal one from tax year 2025. The District repealed its personal exemption."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.dc"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "Spouses or registered domestic partners who file separately on the same return run each person's own income through the brackets and share the joint deduction."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 205000
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Code 47-1801.04(3A)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04",
+          "locator": "Paragraph (3A)(A)",
+          "quote": "In the case of a return filed by a single individual or married individual filing a separate return, $15,000;",
+          "quote_sha256": "51935cbb509b40f5e51ca9b1ff1f10cd84ff1b041a32ab99c7352751cf30f353",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OTR Notice of Oct. 1, 2026, Tax Changes, November 23, 2026",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+          "locator": "Individual Income Tax, Standard Deduction",
+          "quote": "Single/Married Filing Separately/Registered Domestic Partner Filing Separately: $15,000",
+          "quote_sha256": "f54ca2ce40a6351ec660cf57b245a9914e7207d77d361013428db7f80a7a7640",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "D.C. Code 47-1801.04(44)(A)(v); 2026 D-40ES booklet",
+          "role": "implements",
+          "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf",
+          "locator": "Worksheet, line h",
+          "quote": "Multiply $1,650 (or $2,050 if the individual is also unmarried and not a surviving spouse)",
+          "quote_sha256": "cbe95918f576eb67cb8091b6cb68d3328bf7cc1ae8448cc78687f793a58c5ba4",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Settles the 2026 standard deduction at $15,000: the law and the later tax office notice agree."
+      },
+      "notes": "The 2026 D-40ES booklet (March 2026) and the Chief Financial Officer's 2026 Tax Facts print the federal amounts, $16,100, $24,150 and $32,200. They are not used. D.C. Code 47-1801.04(3A), last amended October 2, 2026, sets $15,000, $22,500 and $30,000, and the tax office notice of November 23, 2026 prints those for 2026. The law's yearly increase is measured from 2025, so it adds nothing for 2026. No 2027 amount was published when this was read. The District repealed its personal exemption."
+    }
+  ],
+  "tests": [
+    {
+      "name": "District of Columbia individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.dc"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "Spouses or registered domestic partners who file separately on the same return run each person's own income through the brackets and share the joint deduction."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
+      }
+    },
+    {
+      "name": "District of Columbia individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_jointly": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "married_filing_separately": {
+            "rule": "state.income-tax.brackets.dc"
+          },
+          "head_of_household": {
+            "rule": "state.income-tax.brackets.dc"
+          }
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 1500000,
+          "married_filing_jointly": 3000000,
+          "married_filing_separately": 1500000,
+          "head_of_household": 2250000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "Spouses or registered domestic partners who file separately on the same return run each person's own income through the brackets and share the joint deduction."
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 205000
+          }
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "code.dccouncil.gov",
+      "path": "D.C. Code 47-1801.04(3A)",
+      "locator": "Paragraph (3A)(A)"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ny",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, New York",
+  "statement": "The income a family may have to start and to keep child care assistance in New York, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $8,154.48 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "New York Office of Children and Family Services",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-06-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 660124,
+          "3": 815448,
+          "4": 970771
+        },
+        "income_limit_step_per_person_monthly_cents": 155323,
+        "continuing_income_limit_monthly_cents_family_of_3": 815448,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1350,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 50000,
+          "toddler_cents": 45000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York Office of Children and Family Services, 26-OCFS-INF-06 (May 5, 2026)",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf",
+          "locator": "Section III, table of 85% SMI levels",
+          "quote": "from June 1, 2026, through May 31, 2027 ... 3 $115,122.00 $97,853.70 ... 4 $137,050.00 $116,492.50",
+          "quote_sha256": "ac506e94cfd3fe4fced41f16b45c97d5ad9024422fd5d4b7a3cb71aaf91fa1b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York Office of Children and Family Services, Help Paying for Child Care, family share examples",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/programs/childcare/ccap/help.php",
+          "locator": "Family share table, family size 3",
+          "quote": "| 3 | $27,320 | $0.00 | $2.50 | $6.50 | $10.00 | N/A | $97,853.70 | $13.50 |",
+          "quote_sha256": "38abb6513e5541f732350134f92bf4f94d59574cea1f2a7af53ccc02fc2c2aeb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "New York CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2026-04-27)",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 2220.92 4.33 0.19 7949.74 56.33 0.71 ... Center Care for Infants (6 months) 500.00 Per Week ... Center Care for Toddlers (18 months) 450.00 Per Week",
+          "quote_sha256": "20505282cedd9294f73bcc1a9ca47df96fe58da837dcc4b276f3bc25064670c6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The agency's own table for the current limit replaces the older monthly amount from the plan."
+      },
+      "notes": "New York publishes yearly limits. The monthly figures are one twelfth of those. The family share is 1 percent of income over the state income standard, and at least $1 a week. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 660124,
+          "3": 815448,
+          "4": 970771
+        },
+        "income_limit_step_per_person_monthly_cents": 155323,
+        "continuing_income_limit_monthly_cents_family_of_3": 815448,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1350,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227667,
+        "center_full_time_payment_rate": {
+          "infant_cents": 50000,
+          "toddler_cents": 45000,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ny.json"
+    }
+  ]
+}

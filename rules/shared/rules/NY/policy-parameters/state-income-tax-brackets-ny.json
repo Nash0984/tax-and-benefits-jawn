@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.ny",
-  "title": "NY State Income Tax Brackets (TY2025)",
-  "statement": "NY state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "New York income tax brackets, a single filer or a married person filing separately, tax years 2025, 2026, 2027 to 2032",
+  "statement": "New York's individual income tax brackets for a single filer or a married person filing separately. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "New York State Department of Taxation and Finance",
   "jurisdiction": "NY",
   "kind": "parameter",
   "entity": "household",
@@ -18,27 +19,27 @@
       "status": "active",
       "value": [
         {
-          "upTo": 1715000,
+          "upTo": 850000,
           "rate": 4
         },
         {
-          "upTo": 2360000,
+          "upTo": 1170000,
           "rate": 4.5
         },
         {
-          "upTo": 2790000,
+          "upTo": 1390000,
           "rate": 5.25
         },
         {
-          "upTo": 16155000,
-          "rate": 5.85
+          "upTo": 8065000,
+          "rate": 5.5
         },
         {
-          "upTo": 32320000,
-          "rate": 6.25
+          "upTo": 21540000,
+          "rate": 6
         },
         {
-          "upTo": 215535000,
+          "upTo": 107755000,
           "rate": 6.85
         },
         {
@@ -56,15 +57,290 @@
       ],
       "legal_basis": [
         {
-          "citation": "NY Tax Law § 601(a)(i); NY Tax Law § 601(a)(ii); NY Tax Law § 601(a)(iii)",
-          "role": "sets"
+          "citation": "N.Y. Tax Law 601(c); 2025 Form IT-201 instructions",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "New York State tax rate schedule, single and married filing separately",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 NY state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the income levels for a joint return and rates of 5.85 and 6.25 percent, which ended before 2025. It now holds the single schedule, like the other jurisdictions' records, and the lower rates set for 2026 and 2027."
       }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 850000,
+          "rate": 3.9
+        },
+        {
+          "upTo": 1170000,
+          "rate": 4.4
+        },
+        {
+          "upTo": 1390000,
+          "rate": 5.15
+        },
+        {
+          "upTo": 8065000,
+          "rate": 5.4
+        },
+        {
+          "upTo": 21540000,
+          "rate": 5.9
+        },
+        {
+          "upTo": 107755000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 601(c); 2026 personal income tax changes",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/guidance/new/2026/income.htm",
+          "locator": "Personal income tax rates",
+          "quote": "$215,400 if single or married filing separate.",
+          "quote_sha256": "a8d09847a7b69fd488487886a41c2b467d0e65e22c45e59ea5a8b000e35dcb33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 instructions for Form IT-2105",
+          "role": "implements",
+          "url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf",
+          "locator": "Tax rate schedules",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the income levels for a joint return and rates of 5.85 and 6.25 percent, which ended before 2025. It now holds the single schedule, like the other jurisdictions' records, and the lower rates set for 2026 and 2027."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2032-12-31"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": 850000,
+          "rate": 3.8
+        },
+        {
+          "upTo": 1170000,
+          "rate": 4.3
+        },
+        {
+          "upTo": 1390000,
+          "rate": 5.05
+        },
+        {
+          "upTo": 8065000,
+          "rate": 5.3
+        },
+        {
+          "upTo": 21540000,
+          "rate": 5.8
+        },
+        {
+          "upTo": 107755000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 601(c)(1)(viii)",
+          "role": "sets",
+          "url": "https://nysenate.gov/legislation/laws/TAX/601",
+          "locator": "Subsection (c), table for years after 2026 and before 2033",
+          "quote": "Not over $8,500 3.80% of the New York taxable income",
+          "quote_sha256": "e78fdf41bdb0bf83931c3db7d99a5b8122e8fa8c43ba4e85a7abc11a9567ceb5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the income levels for a joint return and rates of 5.85 and 6.25 percent, which ended before 2025. It now holds the single schedule, like the other jurisdictions' records, and the lower rates set for 2026 and 2027."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "New York brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 850000,
+          "rate": 4
+        },
+        {
+          "upTo": 1170000,
+          "rate": 4.5
+        },
+        {
+          "upTo": 1390000,
+          "rate": 5.25
+        },
+        {
+          "upTo": 8065000,
+          "rate": 5.5
+        },
+        {
+          "upTo": 21540000,
+          "rate": 6
+        },
+        {
+          "upTo": 107755000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ]
+    },
+    {
+      "name": "New York brackets for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 850000,
+          "rate": 3.9
+        },
+        {
+          "upTo": 1170000,
+          "rate": 4.4
+        },
+        {
+          "upTo": 1390000,
+          "rate": 5.15
+        },
+        {
+          "upTo": 8065000,
+          "rate": 5.4
+        },
+        {
+          "upTo": 21540000,
+          "rate": 5.9
+        },
+        {
+          "upTo": 107755000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ]
+    },
+    {
+      "name": "New York brackets for tax year 2027",
+      "on": "2027-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 850000,
+          "rate": 3.8
+        },
+        {
+          "upTo": 1170000,
+          "rate": 4.3
+        },
+        {
+          "upTo": 1390000,
+          "rate": 5.05
+        },
+        {
+          "upTo": 8065000,
+          "rate": 5.3
+        },
+        {
+          "upTo": 21540000,
+          "rate": 5.8
+        },
+        {
+          "upTo": 107755000,
+          "rate": 6.85
+        },
+        {
+          "upTo": 500000000,
+          "rate": 9.65
+        },
+        {
+          "upTo": 2500000000,
+          "rate": 10.3
+        },
+        {
+          "upTo": null,
+          "rate": 10.9
+        }
+      ]
     }
   ],
   "origin": [

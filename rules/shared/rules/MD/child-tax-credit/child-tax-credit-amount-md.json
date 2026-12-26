@@ -1,0 +1,206 @@
+{
+  "format": "rule-record/1",
+  "id": "child-tax-credit.amount.md",
+  "title": "Maryland Child Tax Credit, tax years 2025 and later",
+  "description": "The Maryland credit for each qualified child of a resident with low income.",
+  "statement": "The credit is $500 for each qualified child: a dependent under 6, or a dependent under 17 with a disability. For each child it goes down $50 for each $1,000, or part of $1,000, of federal adjusted gross income over $15,000, so it is gone above $24,000. The limit is the same for every filing status. It is refundable.",
+  "program": "child-tax-credit",
+  "agency": "Comptroller of Maryland",
+  "jurisdiction": "MD",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_children_under_6",
+      "unit": "count"
+    },
+    {
+      "fact": "children_6_to_16_with_a_disability",
+      "unit": "count"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "fact": "qualifying_children_under_6"
+                },
+                {
+                  "fact": "children_6_to_16_with_a_disability"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    50000,
+                    {
+                      "op": "mul",
+                      "args": [
+                        5000,
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "adjusted_gross_income"
+                                        },
+                                        1500000
+                                      ]
+                                    }
+                                  ]
+                                },
+                                99999
+                              ]
+                            },
+                            100000
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code, Tax-General 10-751(b)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-751",
+          "locator": "10-751(b)",
+          "quote": "A taxpayer who is a resident and has federal adjusted gross income lower than the threshold amount of $15,000 may claim a credit against the State income tax for each qualified child in an amount equal to $500.",
+          "quote_sha256": "46ec0859bcb3746d5daf6fc666eb10c899677c9ceebdf503cfdc385af1b6a3bc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Md. Code, Tax-General 10-751(c)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-751",
+          "locator": "10-751(c)",
+          "quote": "The amount of the credit shall be reduced by $50 for each $1,000, or fraction thereof, by which the taxpayer\u2019s federal adjusted gross income exceeds the threshold amount, except that the reduction cannot reduce the credit below zero.",
+          "quote_sha256": "5050b91b133ca0690ed89ee3120987f66a025fb7c14f67e98cfdefb407fab6bb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Md. Code, Tax-General 10-751(d)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-751",
+          "locator": "10-751(d)",
+          "quote": "If the credit allowed under this section in any taxable year exceeds the State income tax for that taxable year, the taxpayer may claim a refund in the amount of the excess.",
+          "quote_sha256": "d64f95e4bb5cbd3fad4d83f0fc778541f2f8b6c9a1f076d20d395da05a61452b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 502CR instructions, Refundable Child Tax Credit Worksheet (21C)",
+          "role": "implements",
+          "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf",
+          "locator": "Worksheet 21C, line 7",
+          "quote": "Multiply Line 6 by the number of qualified children included on Form 502B. This is your total child tax credit.",
+          "quote_sha256": "f3fcd8a9441a25e3f41a20d27079c4ffbad3c975310ce762eadf456e3d414431",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The shared rules did not hold this credit as a formula."
+      },
+      "notes": "The Comptroller's worksheet lowers the $500 first and then multiplies by the number of children, so the $50 comes off for each child. The law sets no end year and no yearly adjustment."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$12,000, two children under 6: $1,000",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "children_6_to_16_with_a_disability": 0,
+        "adjusted_gross_income": 1200000
+      },
+      "expect": 100000
+    },
+    {
+      "name": "$17,500: three steps, $350 for each of two children is $700",
+      "on": "2025-12-31",
+      "facts": {
+        "qualifying_children_under_6": 2,
+        "children_6_to_16_with_a_disability": 0,
+        "adjusted_gross_income": 1750000
+      },
+      "expect": 70000
+    },
+    {
+      "name": "$24,000 in 2026: nine steps leave $50",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 1,
+        "children_6_to_16_with_a_disability": 0,
+        "adjusted_gross_income": 2400000
+      },
+      "expect": 5000
+    },
+    {
+      "name": "$24,001 in 2026: no credit left",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_children_under_6": 3,
+        "children_6_to_16_with_a_disability": 0,
+        "adjusted_gross_income": 2400100
+      },
+      "expect": 0
+    },
+    {
+      "name": "A child of 10 with a disability, $15,000 in 2027: $500",
+      "on": "2027-06-30",
+      "facts": {
+        "qualifying_children_under_6": 0,
+        "children_6_to_16_with_a_disability": 1,
+        "adjusted_gross_income": 1500000
+      },
+      "expect": 50000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/tax-benefits-policy-system",
+      "path": "figures-to-add.csv, the list of the Navigator's figures made on 2026-12-26",
+      "locator": "The Navigator's state_ctc figures for MD. Used as a lead only: every figure here was read again in the linked official source."
+    }
+  ]
+}

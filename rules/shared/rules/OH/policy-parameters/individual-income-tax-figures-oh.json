@@ -1,0 +1,431 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.oh",
+  "title": "Individual income tax figures by tax year, Ohio",
+  "description": "Holds, by tax year, what Ohio's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Ohio, tax year 2025: rates of 0 to 3.125 percent; no standard deduction; a personal exemption of $2,400 for a single filer; a personal credit of $20 for a single filer; $2,400 for each dependent; a credit of $20 for each dependent. Tax year 2026: rates of 0 to 2.75 percent; no standard deduction; a personal exemption of $2,400 for a single filer; a personal credit of $20 for a single filer; $2,400 for each dependent; a credit of $20 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Ohio Department of Taxation",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 240000,
+          "married_filing_jointly": 480000,
+          "married_filing_separately": 240000,
+          "head_of_household": 240000
+        },
+        "dependent_exemption_cents": 240000,
+        "personal_exemption_credit_cents": {
+          "single": 2000,
+          "married_filing_jointly": 4000,
+          "married_filing_separately": 2000,
+          "head_of_household": 2000
+        },
+        "dependent_exemption_credit_cents": 2000,
+        "limits": [
+          "The $20 credit for each exemption is only for income under $30,000 after exemptions.",
+          "The exemption for each person is $2,400 when Ohio modified adjusted gross income is $40,000 or less, $2,150 from $40,001 to $80,000, $1,900 above $80,000 and none at $750,000 or more."
+        ],
+        "other_figures": {
+          "tax_added_once_income_passes_first_bracket_cents": 34200
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio R.C. 5747.02 and 5747.025; 2025 IT 1040 booklet",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf",
+          "locator": "Pages 16 and 18",
+          "quote": "$2,400 $2,150 $1,900 $0",
+          "quote_sha256": "951648e3883b3eec145dea5c8a89432f4ca51e5c4c52d916c6078e7abe4f3110",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Annual Tax Rates",
+          "role": "implements",
+          "url": "https://tax.ohio.gov/individual/file-now/annual-tax-rates",
+          "locator": "Taxable years beginning in 2025",
+          "quote": "|$26,050 - $100,000 |$342.00 + 2.75% of excess over $26,050 |",
+          "quote_sha256": "891c4d37453af7b47093a752ff8e4c1e11a33c5d2fd858c2cfa6124c8239f23c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio R.C. 5747.022",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.022",
+          "locator": "Whole section",
+          "quote": "twenty dollars times the number of exemptions allowed",
+          "quote_sha256": "007a4424f51189d609c09b256278a0b628d517f7954f515ee0e677ab48d8b71f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Ohio adds a fixed amount once taxable income passes $26,050, so the tax jumps there. The brackets alone do not show that. Business income is taxed at 3 percent and is left out. Ohio has no standard deduction. The statute's fixed amount above $100,000 is $2,394.32, about $18.70 more than the brackets give."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 240000,
+          "married_filing_jointly": 480000,
+          "married_filing_separately": 240000,
+          "head_of_household": 240000
+        },
+        "dependent_exemption_cents": 240000,
+        "personal_exemption_credit_cents": {
+          "single": 2000,
+          "married_filing_jointly": 4000,
+          "married_filing_separately": 2000,
+          "head_of_household": 2000
+        },
+        "dependent_exemption_credit_cents": 2000,
+        "limits": [
+          "The $20 credit for each exemption is only for income under $30,000 after exemptions.",
+          "The exemption for each person is $2,400 when Ohio modified adjusted gross income is $40,000 or less, $2,150 from $40,001 to $80,000, $1,900 above $80,000 and none at $500,000 or more."
+        ],
+        "other_figures": {
+          "tax_added_once_income_passes_first_bracket_cents": 33200
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio R.C. 5747.02(A)(3)(c)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5747",
+          "locator": "Section 5747.02",
+          "quote": "(c) For taxable years beginning in 2026 and thereafter, $332.00 plus 2.75% of the amount in excess of $26,050.",
+          "quote_sha256": "c21b6d26dc7fed01df6c34457dad02c4a6afdf0600c4e0c10b8a973d0dd6ed32",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 IT 1040 booklet, draft",
+          "role": "implements",
+          "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf",
+          "locator": "Exemption amount",
+          "quote": "$2,400 $2,150 $1,900",
+          "quote_sha256": "69f4e460fe29ac24cacd400927e24d991418b2ccbd26ebc96ecec64d2c6a4ad5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio R.C. 5747.022",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.022",
+          "locator": "Whole section",
+          "quote": "twenty dollars times the number of exemptions allowed",
+          "quote_sha256": "007a4424f51189d609c09b256278a0b628d517f7954f515ee0e677ab48d8b71f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Ohio adds a fixed amount once taxable income passes $26,050, so the tax jumps there. The brackets alone do not show that. Business income is taxed at 3 percent and is left out. Ohio has no standard deduction. The 2026 exemption amounts come from the department's draft booklet."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Ohio individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": null,
+              "rate": 3.125
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 240000,
+          "married_filing_jointly": 480000,
+          "married_filing_separately": 240000,
+          "head_of_household": 240000
+        },
+        "dependent_exemption_cents": 240000,
+        "personal_exemption_credit_cents": {
+          "single": 2000,
+          "married_filing_jointly": 4000,
+          "married_filing_separately": 2000,
+          "head_of_household": 2000
+        },
+        "dependent_exemption_credit_cents": 2000,
+        "limits": [
+          "The $20 credit for each exemption is only for income under $30,000 after exemptions.",
+          "The exemption for each person is $2,400 when Ohio modified adjusted gross income is $40,000 or less, $2,150 from $40,001 to $80,000, $1,900 above $80,000 and none at $750,000 or more."
+        ],
+        "other_figures": {
+          "tax_added_once_income_passes_first_bracket_cents": 34200
+        }
+      }
+    },
+    {
+      "name": "Ohio individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 2605000,
+              "rate": 0
+            },
+            {
+              "upTo": null,
+              "rate": 2.75
+            }
+          ]
+        },
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": {
+          "single": 240000,
+          "married_filing_jointly": 480000,
+          "married_filing_separately": 240000,
+          "head_of_household": 240000
+        },
+        "dependent_exemption_cents": 240000,
+        "personal_exemption_credit_cents": {
+          "single": 2000,
+          "married_filing_jointly": 4000,
+          "married_filing_separately": 2000,
+          "head_of_household": 2000
+        },
+        "dependent_exemption_credit_cents": 2000,
+        "limits": [
+          "The $20 credit for each exemption is only for income under $30,000 after exemptions.",
+          "The exemption for each person is $2,400 when Ohio modified adjusted gross income is $40,000 or less, $2,150 from $40,001 to $80,000, $1,900 above $80,000 and none at $500,000 or more."
+        ],
+        "other_figures": {
+          "tax_added_once_income_passes_first_bracket_cents": 33200
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "codes.ohio.gov",
+      "path": "Ohio R.C. 5747.02(A)(3)(c)",
+      "locator": "Section 5747.02"
+    }
+  ]
+}

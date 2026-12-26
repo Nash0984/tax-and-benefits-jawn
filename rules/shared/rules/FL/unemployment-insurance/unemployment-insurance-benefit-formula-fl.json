@@ -1,0 +1,148 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.fl",
+  "title": "Unemployment insurance benefit formula and wage tests, Florida",
+  "statement": "Florida pays 1/26 of the highest quarter's wages each week, from $32 to $275, rounded down. A person needs wages in two quarters and base period wages of 1.5 times the highest quarter, at least $3,400. Weekly earnings up to 8 times the federal minimum wage, $58, are ignored.",
+  "program": "unemployment-insurance",
+  "agency": "Florida Department of Commerce",
+  "jurisdiction": "FL",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-01-01"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 3200,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 340000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": 5800,
+        "employer_contribution_percent_minimum": 0.1,
+        "employer_contribution_percent_maximum": 5.4,
+        "employer_contribution_percent_new_employer": 2.7
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. 443.111(2), (3), (4)(b) (2026)",
+          "role": "sets",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/0443.111",
+          "quote": "Minimum total base period wage credits equal to the high quarter wages multiplied by 1.5, but at least $3,400 in the base period. ... an amount equal to one twenty-sixth of the total wages for insured work paid during that quarter of the base period in which the total wages paid were the highest, but not less than $32 or more than $275. ... less that part of the earned income, if any, payable to her or him for the week which is in excess of 8 times the federal hourly minimum wage.",
+          "quote_sha256": "3fe4f040b7ea84bd7829e662de2711d7c2e9f5ad34fa955d5e521db8c4eedc4b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "FL | 1½ x HQW; minimum $3,400; wages in 2 qtrs | 1/26 HQW | $32 | $275 | 8 x Federal hourly minimum wage | Lesser of 25% BPW or 12 x WBA | 9-125 | 20 weeks or $1,500 in any qtr | $7,000 | 0.10% 5.40% 2.70%",
+          "quote_sha256": "6e7f72372ba22b3c1ad2407e4a687503547d688ad582ba867be93a0305448fc4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FloridaCommerce, Florida Reemployment Tax, Employer FAQ",
+          "role": "sets",
+          "url": "https://floridajobs.org/docs/default-source/reemployment-assistance-center/employer-guides/employer-tax-charging-reemployment-assistance-benefit-taxes-faq.pdf?sfvrsn=764a4ab0_2",
+          "quote": "The minimum tax rate for 2020 is 0.001 (0.1%) and will increase to 0.0029 (0.29%) in 2021. From 2016 to 2020, the minimum tax rate was 0.001",
+          "quote_sha256": "c268dcd90f43caea855949c6a32a7a7a4406edeaa01529805db6586e057c1ab5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Florida Department of Revenue, Tax Information Publication 2173B-01 (April 27, 2021)",
+          "role": "changes",
+          "url": "https://floridarevenue.com/taxes/tips/Documents/TIP_2173B-01.pdf",
+          "quote": "Reissuance of 2021 rates",
+          "quote_sha256": "7219b6fef7e6bd57022398b94bb73e92d325693c1f9b5ba2a6454a5cbbf0f3a5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Florida Department of Revenue, Reemployment Tax Rate Information",
+          "role": "explains",
+          "url": "https://www.floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx",
+          "quote": "Effective January 1, 2026, the minimum rate is 0.0010 (0.1%).",
+          "quote_sha256": "3fc993b867d476d23ed0f76172a61b665f6ffe509459c95561498177c9111fde",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2017",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2010-2019/January2017.pdf",
+          "quote": "1½ x HQW; minimum $3,400; wages in 2 qtrs 1/26 HQW $32 $275 8 x federal hourly mini- mum wage",
+          "quote_sha256": "59f30df0201cd06d9863b9fe1043b4971c10fd5f63cefb81aac00dafb851e34a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version started July 1, 2026, the date of a Labor Department table. The agencies' own pages give the true date."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Florida",
+      "notes": "The benefit figures are older than this version. The version starts January 1, 2016, the first year of the 0.1 percent lowest contribution rate. The 2021 rates were first set at 0.29 percent and then reissued at 0.1 percent. 8 x $7.25 = $58. It is a flat amount and not a percent. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "First day in force, 2016-01-01",
+      "on": "2016-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 3200,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 340000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": 5800,
+        "employer_contribution_percent_minimum": 0.1,
+        "employer_contribution_percent_maximum": 5.4,
+        "employer_contribution_percent_new_employer": 2.7
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 3200,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": 340000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": 150,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": null,
+        "partial_earnings_disregard_of": null,
+        "partial_earnings_disregard_minimum_cents": 5800,
+        "employer_contribution_percent_minimum": 0.1,
+        "employer_contribution_percent_maximum": 5.4,
+        "employer_contribution_percent_new_employer": 2.7
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/FL/unemployment-insurance/unemployment-insurance-benefit-formula-fl.json"
+    }
+  ]
+}

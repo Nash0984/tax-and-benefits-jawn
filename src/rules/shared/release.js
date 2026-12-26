@@ -9,6 +9,7 @@ import {
   assessRuleCurrentness, effectivePeriodsOverlap, reviewMark, RULE_CURRENTNESS_STATES,
 } from './currentness.js';
 import { validRuleDate } from './dates.js';
+import { ruleHold } from './holds.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -220,6 +221,11 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
         const candidate = candidates[0];
+        const hold = ruleHold(candidate.record, candidate.version);
+        if (hold) {
+          fail('rule_on_hold', hold.reason,
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, staffReviewRequired: true, source: { ...hold.source } });
+        }
         const sourceEvidence = inspectRuleSources(candidate.record, candidate.version);
         if (sourceEvidence.status === 'invalid') {
           fail('rule_source_invalid', 'The rule has invalid source or evidence fields.',

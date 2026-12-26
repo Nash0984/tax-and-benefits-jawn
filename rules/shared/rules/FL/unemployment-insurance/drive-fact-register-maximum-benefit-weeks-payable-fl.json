@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2022-01-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,62 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Fla. Stat. 443.111(5)(c)1.",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... FL ... 9-12 5 ... [July 2025 edition: FL ... 9-12 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "d07c785efebe98d11bced61b8b37feb18b4353ee85aa9cdcfff3fbb059883e51"
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/0443.111",
+          "quote": "Twelve weeks if this state’s average unemployment rate is at or below 5 percent.",
+          "quote_sha256": "296b3f553971854f015c0ab6068a78ed87ba4c9ae5a6463777ba3fefe402868d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2022",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2022.pdf",
+          "locator": "Florida row, Benefit Weeks Payable",
+          "quote": "25% BPW or 12 x WBA 9-12 5 20 weeks or $1,500",
+          "quote_sha256": "7eb9cb790cf714c80e7db61d0fafdc3cc3773038a5b6dfc64e53383eff30c9a0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/FLUR.txt",
+          "quote": "| 2026-09-01 | 4.4 |",
+          "quote_sha256": "dafd36e215f6253c719264ca278392beede9b6325136e0295f6a998fd9432210",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2027 weeks were worked out from the statute and the published rates."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect since January 1, 2022; the table for July 2021 shows 9 to 19. The most rises with the unemployment rate, up to 23 weeks, and is reset each calendar year from the July to September average. That average was 4.5 percent in 2026 (4.6, 4.5 and 4.4), which is under 5 percent, so claims filed in 2027 also get at most 12 weeks. The agency had printed only 2025 and 2026. The range is the fewest and the most full weeks a claimant can get. Source text: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2022-01-01",
+      "on": "2022-01-01",
+      "facts": {},
+      "expect": {
+        "min": 9,
+        "max": 12
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 9,
         "max": 12
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... FL ... 9-12 5 ... [July 2025 edition: FL ... 9-12 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "d07c785efebe98d11bced61b8b37feb18b4353ee85aa9cdcfff3fbb059883e51"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

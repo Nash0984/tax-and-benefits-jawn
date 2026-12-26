@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ca",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, California",
+  "statement": "The income a family may have to start and to keep child care assistance in California, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $8,054 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 711900,
+          "3": 805400,
+          "4": 963600
+        },
+        "income_limit_step_per_person_monthly_cents": 158200,
+        "continuing_income_limit_monthly_cents_family_of_3": 805400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 150,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 710699,
+        "center_full_time_payment_rate": {
+          "infant_cents": 40672,
+          "toddler_cents": 40672,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        },
+        "no_copayment_below_percent_of_state_median_income": 75
+      },
+      "legal_basis": [
+        {
+          "citation": "California Department of Social Services, Child Care Bulletin 26-17, State Fiscal Year 2026-27 Schedule of Income Ceilings",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/CCBs/2026/CCB_26-17.pdf",
+          "locator": "Schedule of Income Ceilings (85 percent of SMI)",
+          "quote": "The following Schedule of Income Ceilings must be used in determining income eligibility for families initially certified or recertified on or after July 1, 2026.",
+          "quote_sha256": "1c059d320d321b14382620f760ca39b721b503f094d68363dd99471fd8b47be9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California Department of Social Services, Family Fee Schedule 2026-27, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/Portals/9/CalWORKs/CCT/Family%20Fee%20Schedule2026_27_CB_dx.xlsx",
+          "locator": "Monthly full-time table, 85 percent row; part-time table, 75 percent row",
+          "quote": "| 71 | 0.85 | 7119 | 8054 | 9636 | 11178 | 12720 | 13009 | 13298 | ... | 31 | 0.75 | 6282 | 7107 | 8503 | 9863 | 11224 | 11479 | 11734 |",
+          "quote_sha256": "71465e8dc8c6d150d2f9700d13d54ad8e34222378eba3b5c045389d71dd47033",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California Department of Social Services, Child Care Bulletin 26-16, Family Monthly Fee Schedule 2026-27",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/CCBs/2026/CCB_26-16.pdf",
+          "locator": "Background",
+          "quote": "A family with an adjusted monthly family income below 75 percent of the state median income shall not be charged or assessed a family fee.",
+          "quote_sha256": "8d843814329dc5f0d55fe5f763cd1c1f16843997dfb25ece34ad1e6f4f8c7de9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California CCDF Plan, FFY 2025 to 2027, Amendment 3 (approved 2026-10-15)",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/CCDD/ACF-118%20CCDF%20FFY%202025-2027%20For%20California.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 6869.00 60.50 0.88 7785.00 68.60 0.88 ... Center Care for Infants (6 months) 406.72 Per Week ... Center Care for Toddlers (18 months) 406.72 Per Week",
+          "quote_sha256": "18a969bd4de1181762fe251451fde568ecd30decc97ff08a7b744d9dc3b868b1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee schedule for July 2026 replaces the July 2025 fee from the plan, and the income where the fee starts is added."
+      },
+      "notes": "The fee starts at 75 percent of the state median income, $7,107 a month for a family of three, and may not pass 1 percent of income. That line is higher than the 150 percent of poverty the plan gives. Part time care at the limit costs $35 a month. State Preschool has its own, higher limit. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 711900,
+          "3": 805400,
+          "4": 963600
+        },
+        "income_limit_step_per_person_monthly_cents": 158200,
+        "continuing_income_limit_monthly_cents_family_of_3": 805400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
+        "no_copayment_up_to_percent_of_poverty_guideline": 150,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 710699,
+        "center_full_time_payment_rate": {
+          "infant_cents": 40672,
+          "toddler_cents": 40672,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        },
+        "no_copayment_below_percent_of_state_median_income": 75
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ca.json"
+    }
+  ]
+}

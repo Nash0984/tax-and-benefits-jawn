@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.la",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Louisiana",
+  "statement": "The income a family may have to start and to keep child care assistance in Louisiana, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,839 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Louisiana Department of Education",
+  "jurisdiction": "LA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 472700,
+          "3": 583900,
+          "4": 695100
+        },
+        "income_limit_step_per_person_monthly_cents": 111200,
+        "continuing_income_limit_monthly_cents_family_of_3": 583900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1000,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 439700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6800,
+          "toddler_cents": 4200,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Louisiana Department of Education, 2026-2027 Early Childhood Family Eligibility Income Limits",
+          "role": "sets",
+          "url": "https://doe.louisiana.gov/docs/default-source/early-childhood/2026-2027-early-childhood-family-eligibility-income-limits.pdf?sfvrsn=ed801156_3",
+          "locator": "Child Care Assistance Program (CCAP) and CCAP B-3",
+          "quote": "Child Care Assistance Program (CCAP) and CCAP B-3: 85% SMI (effective February 1, 2026) ... 2 People ~ $4,727 3 People ~ $5,839 ... 4 People ~ $6,951",
+          "quote_sha256": "24c5a21602886a56620358d34ddfd8c5279e30edae6efdb8f727a1a9405e393c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Louisiana Department of Education, 85% State Median Income 2026 Sliding Fee Scale",
+          "role": "sets",
+          "url": "https://doe.louisiana.gov/docs/default-source/early-childhood/ccap-sliding-fee-scale.pdf?sfvrsn=a5728c1f_3",
+          "locator": "Columns for 2, 3 and 4 persons",
+          "quote": "85% STATE MEDIAN INCOME 2026 SLIDING FEE SCALE ... $0 $0 - $3,559 $0 - $4,397 $0 - $5,234 $0 - $6,071 ... $10.00 $ 4,394 - $4,727 $ 5,428 - $5,839 $ 6,462 - $6,951 $ 7,495 - $8,064 ... All households with a gross monthly income less than 65% of the State Median Income will have a $0 copayment.",
+          "quote_sha256": "9e4ff37240c9ce3802d4d2f8d263561ffa2873606ac5f6af8e684c42b2b3571f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana CCDF Plan, FFY 2025 to 2027, Amendment 1 (approved 2025-03-26)",
+          "role": "sets",
+          "url": "https://doe.louisiana.gov/docs/default-source/early-childhood/approved-2025-2027-ccdf-state-plan.pdf?sfvrsn=3316f8f1_12",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 68.00 Per Day ... Center Care for Toddlers (18 months) 42.00 Per Day",
+          "quote_sha256": "f79500c39c9208b00e814c55c8ae0210d5bd61c893d5a465025ccab333e30ef1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. A second agency chart gives the true start date, February 1, 2026."
+      },
+      "notes": "The scale does not say whether the copayment is for each child or for the family; the agency says it is applied to the daily child care rate, which is set for each child. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Louisiana child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 472700,
+          "3": 583900,
+          "4": 695100
+        },
+        "income_limit_step_per_person_monthly_cents": 111200,
+        "continuing_income_limit_monthly_cents_family_of_3": 583900,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 1000,
+          "per": "day",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 3.7,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 439700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 6800,
+          "toddler_cents": 4200,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/LA/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-la.json"
+    }
+  ]
+}

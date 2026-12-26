@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.in",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Indiana",
+  "statement": "The income a family may have to start and to keep child care assistance in Indiana, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,074 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Indiana Family and Social Services Administration",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-04-05"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 243500,
+          "3": 307400,
+          "4": 371300
+        },
+        "income_limit_step_per_person_monthly_cents": 63900,
+        "continuing_income_limit_monthly_cents_family_of_3": 640000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Indiana Office of Early Childhood and Out-of-School Learning, Child Care Income Eligibility Determination and Fee Schedule 2026",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/carefinder/files/CCDFSlidingFeeSchedule_withCopays_2026.pdf",
+          "locator": "Family of three and family of four rows",
+          "quote": "100% 101% 110% 119% 136% 141% 151% 161% 171% 201% 226% ... UNDER 109% 118% 135% 140% 150% 160% 170% 200% 225% Max SMI ... $1,803 $1,966 $2,128 $2,435 $2,525 $2,705 ... 0% 5% 6% 7% 7% 8% 9% 10% 13% 16% 19% ... $2,277 $2,482 $2,686 $3,074 $3,187 $3,415 $3,643 $3,870 $4,553 $5,123 $6,400 ... $2,750 $2,998 $3,245 $3,713 $3,850 $4,125 $4,400 $4,675 $5,500 $6,188 $7,619",
+          "quote_sha256": "4570312c18bb363d87f7ab1e182431313b6407e996ef489d4e3542f7d03425d1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana Family and Social Services Administration, Child Care Assistance, Internet Archive copy of May 7, 2026",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20260507060319/https://www.in.gov/fssa/carefinder/child-care-assistance/",
+          "locator": "Income limit for new families",
+          "quote": "A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.",
+          "quote_sha256": "282fd51b4359e68cdab97863bbef7b071b840b19350ca4bb2e777cb5a959d0f2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The copayment is the share a family pays in its first year; it rises each year it stays. New families go on a waiting list. The current payment rates were not read. Not sourced and left empty: a payment rate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Indiana child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 243500,
+          "3": 307400,
+          "4": 371300
+        },
+        "income_limit_step_per_person_monthly_cents": 63900,
+        "continuing_income_limit_monthly_cents_family_of_3": 640000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": null,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 7,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IN/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-in.json"
+    }
+  ]
+}

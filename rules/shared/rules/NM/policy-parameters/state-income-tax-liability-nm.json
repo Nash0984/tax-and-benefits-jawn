@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.liability.nm",
-  "title": "NM State Income Tax Liability (TY2025)",
-  "statement": "Computes NM state income tax liability in whole cents by applying the TY2025 marginal brackets to state taxable income.",
+  "title": "New Mexico income tax before credits, a single filer",
+  "statement": "Figures New Mexico's individual income tax before credits, in cents, for a single filer, by applying the brackets for the tax year to taxable income.",
   "program": "policy-parameters",
+  "agency": "New Mexico Taxation and Revenue Department",
   "jurisdiction": "NM",
   "kind": "computation",
   "entity": "household",
@@ -18,8 +19,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "logic": {
@@ -33,28 +33,53 @@
       },
       "legal_basis": [
         {
-          "citation": "NMSA § 7-2-7(A)(1); NMSA § 7-2-7(A)(2); NMSA § 7-2-7(A)(3)",
-          "role": "sets"
+          "citation": "NMSA 1978, 7-2-7(B)",
+          "role": "sets",
+          "url": "https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf",
+          "locator": "Subsection B",
+          "quote": "Over $5,500 but not over $16,500 $82.50 plus 3.2% of",
+          "quote_sha256": "bdaafa2d9d49840b00b22f49f13f9324ce75a89a3946c954aa26f324682a033c",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Added TY2025 progressive tax liability computation for NM."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Reads the corrected brackets, which now also cover the years after 2025."
       }
     }
   ],
   "tests": [
     {
-      "name": "TY2025 NM $10,000 taxable income",
+      "name": "Tax year 2025, $10,000 of taxable income owes $226.50",
       "on": "2025-06-15",
       "facts": {
         "taxable_income_cents": 1000000
       },
-      "expect": 23750
+      "expect": 22650
     },
     {
-      "name": "TY2025 NM $0 taxable income owes $0",
+      "name": "Tax year 2025, $50,000 of taxable income owes $1,941.00",
+      "on": "2025-06-15",
+      "facts": {
+        "taxable_income_cents": 5000000
+      },
+      "expect": 194100
+    },
+    {
+      "name": "Tax year 2026, $50,000 of taxable income owes $1,941.00",
+      "on": "2026-06-15",
+      "facts": {
+        "taxable_income_cents": 5000000
+      },
+      "expect": 194100
+    },
+    {
+      "name": "No taxable income owes nothing",
       "on": "2025-06-15",
       "facts": {
         "taxable_income_cents": 0

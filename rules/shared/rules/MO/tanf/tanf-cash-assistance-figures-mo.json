@@ -1,0 +1,215 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.mo",
+  "title": "Cash assistance (TANF) figures, Missouri",
+  "statement": "The main cash assistance (TANF) figures for Missouri: the grant for each family size is in the linked rules; the resource limit is $1,000 for an applicant and $5,000 for a recipient; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Missouri Department of Social Services, Family Support Division",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-08-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 55400,
+          "10": 59500,
+          "11": 63500,
+          "12": 67500,
+          "13": 71500,
+          "14": 75500,
+          "15": 79500,
+          "16": 83500,
+          "17": 87500,
+          "18": 91500,
+          "19": 95500,
+          "20": 99500,
+          "21": 103500,
+          "22": 107300
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 100000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The first vehicle is not counted, whatever its value. For a second vehicle, equity up to the cap is not counted.",
+        "vehicle_value_not_counted_cents": 150000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mo"
+          ],
+          "time_limit": [
+            "fr-mo-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "tanf.screen.income-under-limit.mo"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri Temporary Assistance Manual, Appendix C (August 2024)",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf",
+          "locator": "Maximum monthly grant",
+          "quote": "### 8 514 1028 1542 ### 9 554 1108 1662 ### 10 595 1190 1785 ### 11 635 1270 1905 ### 12 675 1350 2025 ### 13 715 1430 2145 ### 14 755 1510 2265 ### 15 795 1590 2385 ### 16 835 1670 2505 ### 17 875 1750 2625 ### 18 915 1830 2745 ### 19 955 1910 2865 ### 20 995 1990 2985 ### 21 1035 2070 3105 ### 22 1073 2146 3219",
+          "quote_sha256": "e082d7a62983bc22baef98be346b7d3eb1eb12a4a4fd59581665eccda23a80aa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2",
+          "role": "sets",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "40-2.310(3)(F)",
+          "quote": "(F) Any combination of more than one thousand dollars ($1,000) for a household, and five thousand dollars ($5,000) for house- holds in which participants have signed Indi- vidual Employment Plans, would make the family ineligible.",
+          "quote_sha256": "da58a6b4a33d79bc739f0ffe62a7879aa547b56c3f61b34a45e3a656136aaa63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2",
+          "role": "sets",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "40-2.310(3)",
+          "quote": "The first automobile shall be exclud- ed, plus one thousand, five hundred dollars ($1,500) equity in a second automobile;",
+          "quote_sha256": "adca47d62bab32951f3e753ebf96bb4d4eb9ac97f577049549b9bba1587dd6a9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mo. Rev. Stat. 208.040",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.040",
+          "locator": "5(5)(a)",
+          "quote": "(a) Any assistance provided with respect to and during the time in which the individual was a minor child, provided that the minor child was not the head of a household or married to the head of a household;",
+          "quote_sha256": "f2d572bc1d1910be0b0d5c7fb1d6d98d79d986cdc01617564c9f5a256fe718e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2",
+          "role": "sets",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "40-2.310(4)",
+          "quote": "2. The first ninety dollars ($90) of each participant’s gross earned income will be dis- regarded;",
+          "quote_sha256": "df89dc47f29cfeccc0cb2e993d6c1e6e2e582e28717b95dee1deb44bc13226db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri Temporary Assistance Manual 0205.075.00",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/temporary-assistance-case-management/0205-075-00",
+          "locator": "Forty-Five (45) Month Lifetime Limit",
+          "quote": "TA is not provided to a family that includes an adult who has received assistance for more than forty-five (45) months.",
+          "quote_sha256": "76b61393b3b6223f26b0c47f22d80f9393d18247368d665899eed960a2466d71",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual shows that the whole family stops, a point this rule had left open."
+      },
+      "notes": "In effect by August 1, 2024; the true start is not shown and may be earlier. Added people bring $38 to $41, and the table stops at 22. The $5,000 limit is for a recipient who has signed an Individual Employment Plan. The limit is for months received by an adult or a minor who heads the home; months a child gets do not count."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Missouri on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 55400,
+          "10": 59500,
+          "11": 63500,
+          "12": 67500,
+          "13": 71500,
+          "14": 75500,
+          "15": 79500,
+          "16": 83500,
+          "17": 87500,
+          "18": 91500,
+          "19": 95500,
+          "20": 99500,
+          "21": 103500,
+          "22": 107300
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 100000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "The first vehicle is not counted, whatever its value. For a second vehicle, equity up to the cap is not counted.",
+        "vehicle_value_not_counted_cents": 150000,
+        "earned_income_flat_deduction_cents": 9000,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mo",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mo"
+          ],
+          "time_limit": [
+            "fr-mo-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "tanf.screen.income-under-limit.mo"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/tanf/tanf-cash-assistance-figures-mo.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

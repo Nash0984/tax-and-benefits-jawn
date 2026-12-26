@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.oh",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Ohio",
+  "statement": "The income a family may have to start and to keep child care assistance in Ohio, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $3,302 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Ohio Department of Children and Youth",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 261500,
+          "3": 330200,
+          "4": 398800
+        },
+        "income_limit_step_per_person_monthly_cents": 68600,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6669,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 8.8,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 32500,
+          "toddler_cents": 29215,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Department of Children and Youth, Procedure Letter 45 (August 18, 2026)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/Tuesday%20Times/2026/8-August/PL_45.pdf",
+          "locator": "Monthly maximum 2026 income levels; weekly copayment desk aid effective October 1, 2026",
+          "quote": "2 $2,615.00 $2,705.00 $3,607.00 $5,410.00 ... 3 $3,302.00 $3,415.00 $4,554.00 $6,830.00 ... 4 $3,988.00 $4,125.00 $5,500.00 $8,250.00 ... 3 $2,164.00 $2,277.00 $0.00 $2,278.00 $2,391.00 $38.54 ... $3,189.00 $3,302.00 $66.69",
+          "quote_sha256": "30b23006c556e38229532a3830fab937ebb16e929d243fb11cf95e120d1c40d1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio CCDF Plan, FFY 2025 to 2027, Amendment 2 (approved 2026-07-16)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners%20and%20Providers/CCDF/Amendment%20Approvals/State_Plan_FFY_2025-2027_Amendment_2.pdf",
+          "locator": "Tables: base payment rates for centers",
+          "quote": "Center Care for Infants (6 months) 325.00 Per Week ... Center Care for Toddlers (18 months) 292.15 Per Week",
+          "quote_sha256": "910a72a934abaa5b3aa46f62e1037cde45ce7172f3774cfe9ec96dca4e8fbf0a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "A family of three whose child has special needs may enter up to $3,415. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Ohio child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 261500,
+          "3": 330200,
+          "4": 398800
+        },
+        "income_limit_step_per_person_monthly_cents": 68600,
+        "continuing_income_limit_monthly_cents_family_of_3": 683000,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 6669,
+          "per": "week",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 8.8,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
+        "center_full_time_payment_rate": {
+          "infant_cents": 32500,
+          "toddler_cents": 29215,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OH/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-oh.json"
+    }
+  ]
+}

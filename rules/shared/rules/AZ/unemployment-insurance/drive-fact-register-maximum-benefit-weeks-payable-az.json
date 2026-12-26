@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2022-07-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,63 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "A.R.S. 23-780(A)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AZ ... 8-24 ... [July 2025 edition: AZ ... 8-24]",
-          "quote_sha256": "ac0834b9eb0a154f5ad843788c36d05656ee4afead268e36b65398c4697b7408"
+          "url": "https://www.azleg.gov/ars/23/00780.htm",
+          "locator": "Unemployment rate below five percent in the prior calendar quarter",
+          "quote": "Twenty-four times the individual's weekly benefit amount",
+          "quote_sha256": "f161c5c949c62a2058d3a3096248445a496df3d07534e4f2eecd1df02a5bba57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2022",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2022.pdf",
+          "locator": "Arizona row, Benefit Weeks Payable",
+          "quote": "calendar qtr is less than 5% 8-24 20 weeks or $1,500 in",
+          "quote_sha256": "d936def2d04e5fbbc2f7c88a5341222d339ddb7060f02afd6ce71ac640f6915e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/AZUR.txt",
+          "quote": "| 2026-11-01 | 4.9 |",
+          "quote_sha256": "c8aba75a14f76654155203b3dd39f3c67b8dc17ea3a3d41fc6287d4a1e5b9b69",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The weeks for the start of 2027 were checked against the latest rates."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by July 1, 2022; the true start is not shown and may be earlier. The most rises to 26 weeks when the average seasonally adjusted rate for the latest published calendar quarter is five percent or more. The rate was 4.9 percent in every month from June to November 2026, so 24 weeks applies as 2027 opens. It is one tenth under the line, so check the fourth quarter average when the December rate comes out in January 2027. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2022-07-01",
+      "on": "2022-07-01",
+      "facts": {},
+      "expect": {
+        "min": 8,
+        "max": 24
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 8,
         "max": 24
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... AZ ... 8-24 ... [July 2025 edition: AZ ... 8-24]",
-          "quote_sha256": "ac0834b9eb0a154f5ad843788c36d05656ee4afead268e36b65398c4697b7408"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

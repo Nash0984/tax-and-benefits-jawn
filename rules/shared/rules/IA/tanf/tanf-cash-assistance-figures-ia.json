@@ -1,0 +1,181 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ia",
+  "title": "Cash assistance (TANF) figures, Iowa",
+  "statement": "The main cash assistance (TANF) figures for Iowa: the most a family of 3 can get is $426 a month; each person from size 11 on adds $87; the resource limit is $2,000 for an applicant and $5,000 for a recipient; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Iowa Department of Health and Human Services",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 18300,
+          "2": 36100,
+          "3": 42600,
+          "4": 49500,
+          "5": 54800,
+          "6": 61000,
+          "7": 67000,
+          "8": 73100,
+          "9": 79100,
+          "10": 86500
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 8700,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle is not counted, whatever its value. For another vehicle for each adult and working teenager, equity up to a yearly amount is not counted. The rule prints $4,115 and raises it each year; the current amount was not found.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 66.4,
+        "earned_income_deduction_note": "20 percent of gross earnings comes off first, then 58 percent of the rest. Together that is 66.4 percent.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ia-tanf-lifetime-limit"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Admin. Code r. 441-41.28",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/441.41.28.pdf",
+          "locator": "41.28(2), Schedule of Basic Needs",
+          "quote": "Schedule of Basic Needs 183 361 426 495 548 610 670 731 791 865 87",
+          "quote_sha256": "a331aca5a037d7a9be9d4172116ebb95ad9d640aab3aad3809f587f5f8c9e1ab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-41.26",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/441.41.26.pdf",
+          "locator": "41.26(1)\"e\"",
+          "quote": "not to exceed $2,000 for applicant assistance units and $5,000 for recipient assistance units.",
+          "quote_sha256": "ce445558b74aaada9fc564dda6e7f0e1cc8ba54948642bb3847701e22274353a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-41.26",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/441.41.26.pdf",
+          "locator": "41.26(1)\"d\"",
+          "quote": "(1) One motor vehicle without regard to its value.",
+          "quote_sha256": "47afb9f6b01c89c6e55ed4e4b738e9749a7d0567e11709ff55108dfbc6d0fd68",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-41.27",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.27.pdf",
+          "locator": "41.27(2)\"a\"",
+          "quote": "entitled to one 20 percent earned income deduction of nonexempt monthly gross earnings.",
+          "quote_sha256": "fc9b5de6a6346424544b3d011f29974c4959f121539601178c99e731e88a46c2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-41.27",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.27.pdf",
+          "locator": "41.27(2)\"c\"",
+          "quote": "the department will disregard 58 percent of the total of the remaining monthly nonexempt earned income",
+          "quote_sha256": "121b28bd847f102bf86888e58cd6ec3db85a48e145da7682a564a3df868809fc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-41.30",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.30.pdf",
+          "locator": "41.30(1)\"a\"",
+          "quote": "An “adult” is any person who is a parent of the FIP child in the home, the parent’s spouse, or included as an optional member",
+          "quote_sha256": "a388f05073ef16d20fe18809adaaed0a5667c5c124d916e388e0bfb77c0c751a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. The rule was last amended July 1, 2025 (ARC 9277C); the amounts themselves are older. The limit counts months for an adult: a parent in the home, the spouse of a parent, or a relative who chose to be on the grant. A relative who is not on the grant has no limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 18300,
+          "2": 36100,
+          "3": 42600,
+          "4": 49500,
+          "5": 54800,
+          "6": 61000,
+          "7": 67000,
+          "8": 73100,
+          "9": 79100,
+          "10": 86500
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 8700,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": 500000,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "One vehicle is not counted, whatever its value. For another vehicle for each adult and working teenager, equity up to a yearly amount is not counted. The rule prints $4,115 and raises it each year; the current amount was not found.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 66.4,
+        "earned_income_deduction_note": "20 percent of gross earnings comes off first, then 58 percent of the rest. Together that is 66.4 percent.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ia-tanf-lifetime-limit"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IA/tanf/tanf-cash-assistance-figures-ia.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

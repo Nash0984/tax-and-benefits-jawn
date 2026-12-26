@@ -5,8 +5,8 @@
     "md.income_tax.brackets.2024",
     "md.income_tax.brackets.2025"
   ],
-  "title": "Maryland State Income Tax Brackets (TY2024–TY2025)",
-  "statement": "Maryland progressive state income tax brackets by filing status for tax years 2024 and 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "Maryland State Income Tax Brackets, tax years from 2024",
+  "statement": "Maryland progressive state income tax brackets by filing status for tax year 2024 and for tax years from 2025, with upper thresholds in whole cents and rates in percent.",
   "program": "maryland-income-tax",
   "agency": "Comptroller of Maryland",
   "jurisdiction": "MD",
@@ -174,8 +174,7 @@
     },
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": {
@@ -350,15 +349,209 @@
       },
       "legal_basis": [
         {
-          "citation": "Comptroller of Maryland, 2025 Maryland Income Tax Rates and Brackets",
+          "citation": "Md. Code, Tax-Gen. 10-105(a)",
           "role": "sets",
-          "url": "https://www.marylandtaxes.gov/individual/income/tax-info/tax-rates.php"
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105",
+          "locator": "Subsection (a)",
+          "quote": "4.75% of Maryland taxable income of $3,001 through $100,000;",
+          "quote_sha256": "e0e2eb0ca75b37e03fbe3bc2c2b785a894090dbfa1d51688c269fe0501de8dd9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Revenue Structure, Exhibit 3.1, Tax Year 2026",
+          "role": "implements",
+          "url": "https://dls.maryland.gov/pubs/prod/RecurRpt/Handbook_Volume_3_MDs_Revenue_Structure.pdf",
+          "locator": "Exhibit 3.1",
+          "quote": "6.25% 500,001 to 1,000,000 6.25% 600,001 to 1,200,000",
+          "quote_sha256": "1a59cf94bcc0cf0bb45d5b0f3664c8ff608e6eba3ac843e31edb6b9157c68a44",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported md.income_tax.brackets.2025 from Nash0984/jawnarch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The figures were right but ended with 2025, and the link went to an old address. The law has no end date and Maryland's own 2026 table shows the same brackets."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland brackets for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "single": [
+          {
+            "upTo": 100000,
+            "rate": 2
+          },
+          {
+            "upTo": 200000,
+            "rate": 3
+          },
+          {
+            "upTo": 300000,
+            "rate": 4
+          },
+          {
+            "upTo": 10000000,
+            "rate": 4.75
+          },
+          {
+            "upTo": 12500000,
+            "rate": 5
+          },
+          {
+            "upTo": 15000000,
+            "rate": 5.25
+          },
+          {
+            "upTo": 25000000,
+            "rate": 5.5
+          },
+          {
+            "upTo": 50000000,
+            "rate": 5.75
+          },
+          {
+            "upTo": 100000000,
+            "rate": 6.25
+          },
+          {
+            "upTo": null,
+            "rate": 6.5
+          }
+        ],
+        "married_filing_separately": [
+          {
+            "upTo": 100000,
+            "rate": 2
+          },
+          {
+            "upTo": 200000,
+            "rate": 3
+          },
+          {
+            "upTo": 300000,
+            "rate": 4
+          },
+          {
+            "upTo": 10000000,
+            "rate": 4.75
+          },
+          {
+            "upTo": 12500000,
+            "rate": 5
+          },
+          {
+            "upTo": 15000000,
+            "rate": 5.25
+          },
+          {
+            "upTo": 25000000,
+            "rate": 5.5
+          },
+          {
+            "upTo": 50000000,
+            "rate": 5.75
+          },
+          {
+            "upTo": 100000000,
+            "rate": 6.25
+          },
+          {
+            "upTo": null,
+            "rate": 6.5
+          }
+        ],
+        "married_filing_jointly": [
+          {
+            "upTo": 100000,
+            "rate": 2
+          },
+          {
+            "upTo": 200000,
+            "rate": 3
+          },
+          {
+            "upTo": 300000,
+            "rate": 4
+          },
+          {
+            "upTo": 15000000,
+            "rate": 4.75
+          },
+          {
+            "upTo": 17500000,
+            "rate": 5
+          },
+          {
+            "upTo": 22500000,
+            "rate": 5.25
+          },
+          {
+            "upTo": 30000000,
+            "rate": 5.5
+          },
+          {
+            "upTo": 60000000,
+            "rate": 5.75
+          },
+          {
+            "upTo": 120000000,
+            "rate": 6.25
+          },
+          {
+            "upTo": null,
+            "rate": 6.5
+          }
+        ],
+        "head_of_household": [
+          {
+            "upTo": 100000,
+            "rate": 2
+          },
+          {
+            "upTo": 200000,
+            "rate": 3
+          },
+          {
+            "upTo": 300000,
+            "rate": 4
+          },
+          {
+            "upTo": 15000000,
+            "rate": 4.75
+          },
+          {
+            "upTo": 17500000,
+            "rate": 5
+          },
+          {
+            "upTo": 22500000,
+            "rate": 5.25
+          },
+          {
+            "upTo": 30000000,
+            "rate": 5.5
+          },
+          {
+            "upTo": 60000000,
+            "rate": 5.75
+          },
+          {
+            "upTo": 120000000,
+            "rate": 6.25
+          },
+          {
+            "upTo": null,
+            "rate": 6.5
+          }
+        ]
       }
     }
   ],

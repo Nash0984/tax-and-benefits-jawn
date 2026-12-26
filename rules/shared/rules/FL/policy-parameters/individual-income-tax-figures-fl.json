@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.fl",
+  "title": "Individual income tax figures by tax year, Florida",
+  "description": "Holds, by tax year, what Florida's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Florida, tax years from 2025: no individual income tax.",
+  "program": "policy-parameters",
+  "agency": "Florida Department of Revenue",
+  "jurisdiction": "FL",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Const. art. VII, section 5; Florida Department of Revenue",
+          "role": "sets",
+          "url": "https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466",
+          "locator": "Answer",
+          "quote": "Florida does not impose a personal income tax, so there are no filing requirements.",
+          "quote_sha256": "da1e8549baa4967eb16048f8bb6953fda4077caa4392a39f131cf4dc58fec68d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "In effect by 2025-01-01; the true start is earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Florida individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": false,
+        "brackets": null,
+        "standard_deduction_basis": "none",
+        "standard_deduction_cents": null,
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": []
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "floridarevenue.com",
+      "path": "Fla. Const. art. VII, section 5; Florida Department of Revenue",
+      "locator": "Answer"
+    }
+  ]
+}

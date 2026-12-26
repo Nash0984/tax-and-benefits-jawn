@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "liheap.income-limit.gu",
+  "title": "LIHEAP income limit, Guam",
+  "statement": "Guam sets its LIHEAP limit at 150 percent of the poverty guideline in its fiscal year 2027 plan. Before that the limit was 130 percent, or $1,696 a month for one person.",
+  "program": "liheap",
+  "agency": "Guam Energy Office",
+  "jurisdiction": "GU",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-23",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": {
+        "basis": "poverty-guideline",
+        "percent": 130
+      },
+      "legal_basis": [
+        {
+          "citation": "Guam Energy Office, LIHEAP frequently asked questions",
+          "role": "sets",
+          "url": "https://energy.guam.gov/wp-content/uploads/2025/02/LIHEAP-FAQs-FY24.pdf",
+          "quote": "Your household's Gross Monthly Income does not exceed the 130% Federal Poverty Level Income",
+          "quote_sha256": "5cefade0f8a5dfa8b65cd5e105646b05fdc2550357ac7441933e374f811f0633",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam Energy Office, Low Income Home Energy Assistance Program",
+          "role": "sets",
+          "url": "https://energy.guam.gov/liheap-test",
+          "quote": "Your household’s Gross Monthly Income does not exceed 130% Federal Poverty Level (FPL)",
+          "quote_sha256": "6623b273f1565793c852b7f76b51eb17aa26103c0965efc74a7bf8ea5c445138",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Guam Energy Office, Low Income Home Energy Assistance Program",
+          "role": "explains",
+          "url": "https://energy.guam.gov/liheap-test",
+          "quote": "|1 |$1,696 |",
+          "quote_sha256": "ec3070548fe8b83bcaeb44dbad2130d245307c66b88300fcabd7cd26cf2208fb",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, Guam",
+      "notes": "In effect by January 23, 2025; the true start is not shown and may be earlier. The dollar limits match the poverty guideline for the 48 contiguous jurisdictions. The program closed to applications in June 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "basis": "poverty-guideline",
+        "percent": 150
+      },
+      "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS ACF, LIHEAP Income Eligibility for States and Territories, FY 2027, from the FY 2027 model plans",
+          "role": "sets",
+          "url": "https://liheapch.ncat.org/node/606",
+          "quote": "| Guam | | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "31aebe1b0c228c51ee483df43f6fadfbb240349192641f4577642a0c1a373b43",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "LIHEAP income limit, Guam",
+      "notes": "From the fiscal year 2027 plan. The Guam Energy Office still showed 130 percent and a closed program on its site, and its own copy of the plan did not open."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-09-30",
+      "on": "2026-09-30",
+      "facts": {},
+      "expect": {
+        "basis": "poverty-guideline",
+        "percent": 130
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "basis": "poverty-guideline",
+        "percent": 150
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/GU/liheap/liheap-income-limit-gu.json"
+    }
+  ]
+}

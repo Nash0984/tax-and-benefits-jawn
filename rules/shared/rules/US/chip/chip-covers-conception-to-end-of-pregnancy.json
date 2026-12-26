@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.covers-conception-to-end-of-pregnancy",
+  "title": "CHIP covers pregnancy from conception to its end",
+  "statement": "True when the jurisdiction uses CHIP to cover a pregnancy from conception until it ends, from its code. It is about the jurisdiction. Income and the other tests still apply.",
+  "program": "chip",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "op": "geoLookup",
+              "table": "chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction",
+              "levels": [
+                "state"
+              ],
+              "keys": {
+                "state": {
+                  "fact": "jurisdiction_code"
+                }
+              }
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Implementation Guide CS9, Coverage From Conception to Birth",
+          "role": "explains",
+          "url": "https://onemac.cms.gov/chp/IG_CS9_CoverageFromConceptionToBirth.pdf",
+          "quote": "The conception to birth option is available only under the separate child health assistance program.",
+          "quote_sha256": "36b7c2f87ec32afcfbaff4bdbfbff879fe8627f04ddbaa2624106b389ef17772",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Health and Human Services, CHIP Perinatal FAQs",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/providers/health-services-providers/chip-perinatal-providers/chip-perinatal-faqs",
+          "quote": "Have a household income at or below 202% of the FPL, but do not qualify for Medicaid because of immigration status.",
+          "quote_sha256": "5d693fadd014f7c7ed81886adac8581a19d9633fc26e58053b59620b27efcf5a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arizona CHIP State Plan Amendment AZ-22-0017, page CS27",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AZ-22-0017.pdf",
+          "quote": "The state elects to provide coverage to the from-conception-to-end-of-pregnancy (FCEP) population (otherwise known as the \"unborn\"). No",
+          "quote_sha256": "e797a2f52ef2a774292ffa9927e1e59577e175f867f366c900d14b6cdb424f01",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "CHIP covers pregnancy from conception to its end",
+      "notes": "It reads the table by jurisdiction, which begins January 1, 2026. Zero in the table means not offered."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas: covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": true
+    },
+    {
+      "name": "Arizona: not covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AZ"
+      },
+      "expect": false
+    },
+    {
+      "name": "Guam: not covered",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "GU"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/chip/chip-covers-conception-to-end-of-pregnancy.json"
+    }
+  ]
+}

@@ -15,59 +15,76 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-07-06",
+        "to": "2026-07-04"
       },
       "status": "active",
       "value": 55300,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "South Dakota Department of Labor and Regulation, Reemployment Assistance Advisory Council, August 5, 2025",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, SD row: \"1/26 HQW $28 $575 1/4 wages over $25\" | July 2025 table: \"1/26 HQW $28 $553 1/4 wages over $25\"",
-          "quote_sha256": "dc60b19f222879a20a4ed9bec23c147820b3fc6648b7082b8f0a9ce3d91ed2db"
+          "url": "https://dlr.sd.gov/ra/advisory_council/meeting_documents/agenda-080525-presentation.pdf",
+          "quote": "The maximum weekly benefit amount for new initial claims filed on and after July 6 increased from $532 to $553.",
+          "quote_sha256": "f6801c11efebb9b8c341e09e5db57b2cde31d433a9eb2da1df7982d771778bd0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $28. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims filed on or after July 6, 2025. Minimum WBA July 2026: $28. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2026-07-05",
+        "to": "2027-07-03"
       },
       "status": "active",
       "value": 57500,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "South Dakota Department of Labor and Regulation, Wage Requirements and Benefit Amounts",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, SD row: \"1/26 HQW $28 $575 1/4 wages over $25\" | July 2025 table: \"1/26 HQW $28 $553 1/4 wages over $25\"",
-          "quote_sha256": "dc60b19f222879a20a4ed9bec23c147820b3fc6648b7082b8f0a9ce3d91ed2db"
+          "url": "https://dlr.sd.gov/ra/individuals/wage_requirements.aspx",
+          "locator": "Effective July 5, 2026",
+          "quote": "range between $28 and $575 per week",
+          "quote_sha256": "2f81ecd4c974216cd321f322ff40cbc5ab4ef56ab35ed5169b542ed569e62669",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $28. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies from July 5, 2026. The yearly change has fallen on the first Sunday of July, which is July 4 in 2027. Minimum WBA July 2026: $28. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-06",
+      "on": "2025-07-06",
+      "facts": {},
+      "expect": 55300
+    },
+    {
+      "name": "From 2026-07-05",
+      "on": "2026-07-05",
+      "facts": {},
+      "expect": 57500
     }
   ],
   "origin": [

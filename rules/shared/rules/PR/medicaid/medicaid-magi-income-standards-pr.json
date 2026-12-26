@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.magi-income-standards.pr",
+  "title": "Medicaid and CHIP MAGI income standards, Puerto Rico (percent of the poverty guideline)",
+  "statement": "Puerto Rico's main MAGI groups have a limit of 133 percent of the federal poverty guideline, plus the 5 point disregard. That is children, pregnant women, parents and caretaker relatives, and adults. Children under 19 with no other insurance are covered up to 266 percent with CHIP money. Puerto Rico has no separate CHIP.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "PR",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-07-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2023-07-01",
+        "medicaid_infants_under_1": 266,
+        "medicaid_children_1_to_5": 266,
+        "medicaid_children_6_to_18": 266,
+        "chip_children": null,
+        "medicaid_pregnant_women": 133,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 133,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false,
+        "medicaid_children_not_paid_with_chip_money": 133
+      },
+      "legal_basis": [
+        {
+          "citation": "Puerto Rico State Plan Amendment PR-23-0001, effective January 1, 2023",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/PR-23-0001.pdf",
+          "quote": "The income limit for MAGI Medicaid is 133% (+5% disregard) of the Puerto Rico Local Poverty Level. The income limit for MAGI M-CHIP is 266% (+5% disregard) of the Puerto Rico Local Poverty Level",
+          "quote_sha256": "12029a5851c854969b91d259e1735ba1ad090fdcba9f4dd79ea1f32584a66384",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Puerto Rico Medicaid Program, 2024 Annual Report to Congress",
+          "role": "changes",
+          "url": "https://docs.pr.gov/files/ASES/Sobre%20ASES/Informes%20al%20Congreso/2024/Puerto%20Rico%202024%20Annual%20Report%20to%20Congress%20.pdf",
+          "quote": "effective July 1, 2023, Puerto Rico increased the poverty level used for eligibility determinations to 100 percent of the FPL",
+          "quote_sha256": "dd638adabb983bbec7fedd307b1310691b84e150ed589e870c4411cb8d007f12",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid & CHIP in Puerto Rico, levels effective April 1, 2026 to April 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/state-overviews/puerto-rico.html",
+          "quote": "|Household Size | |1 |Medicaid | |$1,835.00 |CHIP | |$3,604.00 | |Household Size | |2 |Medicaid | |$2,489.00 |CHIP | |$4,887.00 |",
+          "quote_sha256": "0ce67e6dc6fd68dad7eb2fad2dc2ba6afbb660c532d3b72eaadca952bb288402",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Medicaid and CHIP MAGI income standards, Puerto Rico (percent of the poverty guideline)",
+      "notes": "The 2023 plan change set the percents against a local level of 85 percent of the federal guideline. From July 1, 2023 Puerto Rico uses the full federal guideline for the mainland. The dollar levels CMS shows for 2026 match: $1,835 is 138 percent and $3,604 is 271 percent of the 2026 guideline for one person, which are 133 and 266 with the 5 points. As in CMS's table for other jurisdictions, the children's entries include coverage paid with CHIP money. The approval letter for the July 2023 change was not found, so its date comes from the agency's report. The Navigator's 85 percent is the old local level, not an income limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "The standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "as_of": "2023-07-01",
+        "medicaid_infants_under_1": 266,
+        "medicaid_children_1_to_5": 266,
+        "medicaid_children_6_to_18": 266,
+        "chip_children": null,
+        "medicaid_pregnant_women": 133,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 133,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": false,
+        "medicaid_children_not_paid_with_chip_money": 133
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PR/medicaid/medicaid-magi-income-standards-pr.json"
+    }
+  ]
+}

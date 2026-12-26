@@ -1,0 +1,194 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ak",
+  "title": "Cash assistance (TANF) figures, Alaska",
+  "statement": "The main cash assistance (TANF) figures for Alaska: the most a family of 3 can get is $923 a month; each person from size 9 on adds $102; the resource limit is $2,000, or $3,000 with a member aged 60 or older; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Alaska Division of Public Assistance",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 45200,
+          "2": 82100,
+          "3": 92300,
+          "4": 102500,
+          "5": 112700,
+          "6": 122900,
+          "7": 133100,
+          "8": 143300
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 10200,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": 300000,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle the family needs for basic trips, work, school, training, a disabled member, its business or its home is not counted. The equity in any other vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 15000,
+        "earned_income_percent_deducted": 33,
+        "earned_income_deduction_note": "The percent is 33 for the first 12 months of earnings, then 25, 20, 15 and 10 for each 12 months after, and none after 60 months.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ak-tanf-60-month-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ak",
+            "tanf.gross-income-limit.ak"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised December 2026)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Adult Included, 1/1/2026",
+          "quote": "### 43.13% Ratable Reduction – 1/1/2026 Family Size 185% STD NEED STD MAX SHELTER MAX PAYMENT 2 $3,529 $1,908 $572 $821 3 $3,975 $2,149 $644 $923 4 $4,417 $2,388 $716 $1,025 5 $4,863 $2,629 $788 $1,127 6 $5,309 $2,870 $861 $1,229 7 $5,749 $3,108 $932 $1,331 8 $6,199 $3,351 $1,005 $1,433",
+          "quote_sha256": "54f047ca49a789eb9b277fb2a0306af7cec920f5ef4f59d769d5d54768f304df",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.523",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45.520&secEnd=7.45.530",
+          "locator": "(a)",
+          "quote": "(1) $821 for an assistance unit that includes one caretaker relative and a dependent child, plus $102 for each additional child and $102 for a second parent if the second parent is physically or mentally unable to perform gainful activity",
+          "quote_sha256": "026abe1169c5fdd2f2466457c4e4164c8a9044a6e2015b3b04acb01319305e63",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.523",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45.520&secEnd=7.45.530",
+          "locator": "(a)(2)",
+          "quote": "(2) $452 for a dependent child living in the home of a non-needy relative, plus $102 for each additional dependent child; (3) $514 for a pregnant woman.",
+          "quote_sha256": "c056987d38cd1826ed2899038d2d53917003295537114226021123c9fd80fd7e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.280 and 45.300",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45.280&secEnd=7.45.310",
+          "locator": "7 AAC 45.280(a)",
+          "quote": "in excess of $2,000 or, if the assistance unit includes an individual age 60 or older, $3,000.",
+          "quote_sha256": "1e39bcc324314bee582a440ecc0e652ca3ad766d45b39a8e69599cf0db878c66",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.280 and 45.300",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45.280&secEnd=7.45.310",
+          "locator": "7 AAC 45.300(n)",
+          "quote": "(n) A motor vehicle is exempt if the motor vehicle is used for family transportation necessary to meet basic needs, including obtaining food, medical care, other essentials, or for transportation to or from school, work, or training.",
+          "quote_sha256": "69a6c3a939dfb3cbbe723049c07d02468ab4f7264a3f340fa99abd1349fb8cf1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.480",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45.480&secEnd=7.45.480",
+          "locator": "(b)",
+          "quote": "(1) $150 plus 33 percent of any remaining earned income for the first 12 months of earnings;",
+          "quote_sha256": "d6b78ef6361b41e903beab0e4a0549cde5d1f8fa9fb6302c9ab3a1a233e5b37f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AS 47.27.015",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=47.27.015&secEnd=47.27.015",
+          "locator": "(a)(1)",
+          "quote": "(a) A family is not eligible for cash assistance under the Alaska temporary assistance program if the family includes an adult who (1) has received cash assistance",
+          "quote_sha256": "a2f057201260da89cad3bcd537adf2987a3bfe4a0515aa23874874d556fbd440",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "January 1, 2026 is when the newest figure here began; the others are older. The amounts for 2 or more people are for a caretaker and children. Size 1 is a child living with a relative who is not aided ($452, plus $102 for each more child, so 2 children get $554). A pregnant woman alone gets $514. The same amounts are printed for January 1, 2027. The 60 months stop a family that includes an adult who has had them."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 45200,
+          "2": 82100,
+          "3": 92300,
+          "4": 102500,
+          "5": 112700,
+          "6": 122900,
+          "7": 133100,
+          "8": 143300
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 10200,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 200000,
+        "resource_limit_with_older_or_disabled_member_cents": 300000,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "A vehicle the family needs for basic trips, work, school, training, a disabled member, its business or its home is not counted. The equity in any other vehicle is counted.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": 15000,
+        "earned_income_percent_deducted": 33,
+        "earned_income_deduction_note": "The percent is 33 for the first 12 months of earnings, then 25, 20, 15 and 10 for each 12 months after, and none after 60 months.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ak-tanf-60-month-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ak",
+            "tanf.gross-income-limit.ak"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/tanf/tanf-cash-assistance-figures-ak.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

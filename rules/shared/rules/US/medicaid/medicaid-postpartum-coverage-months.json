@@ -1,0 +1,127 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.postpartum-coverage-months",
+  "title": "Months of Medicaid after pregnancy ends",
+  "statement": "The months of Medicaid a person keeps after a pregnancy ends, from the jurisdiction code. Two means 60 days, to the end of that month. A jurisdiction with no figure in the table gets no answer.",
+  "program": "medicaid",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "months",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "medicaid.param.postpartum-coverage-months-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS, Pregnancy, Prenatal Care, and Newborn Coverage Options (August 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/marketplace/technical-assistance-resources/pregnancy-prenatal-care-newborn-coverage-options.pdf",
+          "locator": "Medicaid/CHIP After Pregnancy: State Option",
+          "quote": "As of May 2026, 48 states, the District of Columbia and the U.S. Virgin Islands have extended postpartum eligibility to 12 months via state plan amendments or approved Medicaid Section 1115 demonstrations. Wisconsin and Arkansas have not extended postpartum eligibility.",
+          "quote_sha256": "5898721d6c6593cdc1866fe13f7755c1d149f1eb60629c4d7825f1745db9cab5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS SHO 21-007 (December 7, 2021)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho21007.pdf",
+          "quote": "States that do not elect the extended postpartum coverage option must continue to provide coverage for pregnant individuals in Medicaid through the 60-day postpartum period as currently required.",
+          "quote_sha256": "5c697a19b18b8958089a7e56b9d77c66f53e25468ed36102dddc640791f69531",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Months of Medicaid after pregnancy ends",
+      "notes": "It reads the table by jurisdiction, which begins May 1, 2026. The person must have had Medicaid while pregnant."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Georgia: 12 months",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "GA"
+      },
+      "expect": 12
+    },
+    {
+      "name": "Arkansas: 60 days",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AR"
+      },
+      "expect": 2
+    },
+    {
+      "name": "Wisconsin before its change",
+      "on": "2026-05-31",
+      "facts": {
+        "jurisdiction_code": "WI"
+      },
+      "expect": 2
+    },
+    {
+      "name": "Wisconsin after its change",
+      "on": "2026-06-01",
+      "facts": {
+        "jurisdiction_code": "WI"
+      },
+      "expect": 12
+    },
+    {
+      "name": "Puerto Rico after its change",
+      "on": "2026-07-01",
+      "facts": {
+        "jurisdiction_code": "PR"
+      },
+      "expect": 12
+    },
+    {
+      "name": "Wyoming after its law ends",
+      "on": "2027-04-01",
+      "facts": {
+        "jurisdiction_code": "WY"
+      },
+      "expect": 2
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/medicaid-postpartum-coverage-months.json"
+    }
+  ]
+}

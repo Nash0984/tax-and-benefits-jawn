@@ -1,0 +1,113 @@
+{
+  "format": "rule-record/1",
+  "id": "summer-ebt.participation-of-jurisdiction",
+  "title": "Whether the household's jurisdiction takes part in Summer EBT, summer 2026",
+  "statement": "Says whether the jurisdiction where the child lives ran Summer EBT in summer 2026: participating, not participating, or Tribal Nations only. The last answer is for Oklahoma, where a child must live on the land of one of five Tribal Nations.",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Administration",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "code",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "geoLookup",
+          "table": "summer-ebt.param.participation-by-jurisdiction",
+          "levels": [
+            "state"
+          ],
+          "keys": {
+            "state": {
+              "fact": "jurisdiction_code"
+            }
+          }
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, Summer EBT Participating Areas, 2026 map, page updated August 14, 2026",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sebt/participating",
+          "locator": "map colors: participating, plans to participate, Tribes participating, not participating",
+          "quote": "2026 Participating Agencies",
+          "quote_sha256": "08230997772d1f5cec7f29627ec53a9643871507455e3db2c6292c3adc5488c1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Summer EBT Participating Areas, 2026 map, page updated August 14, 2026",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/sebt/participating",
+          "quote": "To operate the program an agency must have an approved plan.",
+          "quote_sha256": "77c6ec861ae6eff5c2c047ead06af3f5ce722c60045cc2e29f89dcb35ee7f441",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Summer EBT Participating Areas, 2026 map, page updated August 14, 2026",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sebt/participating",
+          "locator": "Oklahoma",
+          "quote": "The Tribes listed below will be issuing benefits to all eligible children residing on Tribal land, regardless of Tribal membership.",
+          "quote_sha256": "15b32b41a9d22fe834a0385d748576921e3e736fa9fbb3a9f13c622b23d10306",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Whether the household's jurisdiction takes part in Summer EBT, summer 2026",
+      "notes": "It reads the table by jurisdiction, which covers 2026 only."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania takes part",
+      "on": "2026-07-01",
+      "facts": {
+        "jurisdiction_code": "PA"
+      },
+      "expect": "participating"
+    },
+    {
+      "name": "Texas does not",
+      "on": "2026-07-01",
+      "facts": {
+        "jurisdiction_code": "TX"
+      },
+      "expect": "not-participating"
+    },
+    {
+      "name": "Oklahoma: Tribal Nations only",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "OK"
+      },
+      "expect": "tribal-nations-only"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/summer-ebt/summer-ebt-participation-of-jurisdiction.json"
+    }
+  ]
+}

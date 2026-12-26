@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.nm",
-  "title": "NM State Income Tax Brackets (TY2025)",
-  "statement": "NM state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "New Mexico income tax brackets, a single filer, tax years from 2025",
+  "statement": "New Mexico's individual income tax brackets for a single filer. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "New Mexico Taxation and Revenue Department",
   "jurisdiction": "NM",
   "kind": "parameter",
   "entity": "household",
@@ -12,21 +13,24 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01",
-        "to": "2025-12-31"
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": [
         {
           "upTo": 550000,
-          "rate": 1.7
+          "rate": 1.5
         },
         {
-          "upTo": 1100000,
+          "upTo": 1650000,
           "rate": 3.2
         },
         {
-          "upTo": 1600000,
+          "upTo": 3350000,
+          "rate": 4.3
+        },
+        {
+          "upTo": 6650000,
           "rate": 4.7
         },
         {
@@ -40,15 +44,57 @@
       ],
       "legal_basis": [
         {
-          "citation": "NMSA § 7-2-7(A)(1); NMSA § 7-2-7(A)(2); NMSA § 7-2-7(A)(3)",
-          "role": "sets"
+          "citation": "NMSA 1978, 7-2-7(B)",
+          "role": "sets",
+          "url": "https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf",
+          "locator": "Subsection B",
+          "quote": "Over $5,500 but not over $16,500 $82.50 plus 3.2% of",
+          "quote_sha256": "bdaafa2d9d49840b00b22f49f13f9324ce75a89a3946c954aa26f324682a033c",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 NM state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held brackets from before the 2024 law (HB 252). That law set six brackets from January 1, 2025 with no end date."
       }
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": 550000,
+          "rate": 1.5
+        },
+        {
+          "upTo": 1650000,
+          "rate": 3.2
+        },
+        {
+          "upTo": 3350000,
+          "rate": 4.3
+        },
+        {
+          "upTo": 6650000,
+          "rate": 4.7
+        },
+        {
+          "upTo": 21000000,
+          "rate": 4.9
+        },
+        {
+          "upTo": null,
+          "rate": 5.9
+        }
+      ]
     }
   ],
   "origin": [

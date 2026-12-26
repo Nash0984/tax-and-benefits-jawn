@@ -15,59 +15,54 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-01-01"
       },
       "status": "active",
       "value": 950000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "W. Va. Code 21A-1A-28(b)(1)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "WV $2,200 and wages in 2 qtrs 55% of 1/52 of median wages in worker's wage class $24 $662 $60 N/A Uniform duration 26 20 weeks or $1,500 in any qtr $9,500 1.40% 7.00% 2.50%",
-          "quote_sha256": "0dbffe77665b3b8aa9a5e4ef79265db3a9e69f0dfbc541794cd80441c77a7700"
+          "url": "https://code.wvlegislature.gov/21A-1A-28/",
+          "quote": "after remuneration equal to $9,500 is paid during a calendar year to an individual by an employer or his or her predecessor",
+          "quote_sha256": "9174a40d778ead0b972ceed4ab70940d741fa6a75bbea539c555c2185345cea5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2025",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2025.pdf",
+          "locator": "West Virginia row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $9,500 1.50% 7.50% 2.70%",
+          "quote_sha256": "d5a344849c100c64f72db999d9e52217ac45502aceb7679c958ea2194e8896ac",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 1.40% 7.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2025; the true start is not shown and may be earlier. The Labor Department tables for 2024 show $9,521. The statute fixes the amount, so it also covers 2027. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 1.40% 7.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {},
+      "expect": 950000
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 950000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "WV $2,200 and wages in 2 qtrs 55% of 1/52 of median wages in worker's wage class $24 $662 $60 N/A Uniform duration 26 20 weeks or $1,500 in any qtr $9,500 1.40% 7.00% 2.50%",
-          "quote_sha256": "0dbffe77665b3b8aa9a5e4ef79265db3a9e69f0dfbc541794cd80441c77a7700"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 1.40% 7.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 950000
     }
   ],
   "origin": [

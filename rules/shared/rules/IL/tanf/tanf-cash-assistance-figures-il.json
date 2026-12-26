@@ -1,0 +1,195 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.il",
+  "title": "Cash assistance (TANF) figures, Illinois",
+  "statement": "The main cash assistance (TANF) figures for Illinois: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Illinois Department of Human Services",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 179100,
+          "10": 195700,
+          "11": 212200,
+          "12": 228800,
+          "13": 245400,
+          "14": 261900,
+          "15": 278500,
+          "16": 295100,
+          "17": 311600,
+          "18": 328200
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.il"
+          ],
+          "time_limit": [
+            "fr-il-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "fr-il-tanf-eid-200-plus-third"
+          ],
+          "child_only": [
+            "ontology.il-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Illinois DHS, TANF payment levels effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=177396",
+          "locator": "New payment levels",
+          "quote": "|**8 in Unit** |1219 |1625 | |**9 in Unit** |1343 |1791 | |**10 in Unit** |1468 |1957 | |**11 in Unit** |1592 |2122 | |**12 in Unit** |1716 |2288 | |**13 in Unit** |1841 |2454 | |**14 in Unit** |1964 |2619 | |**15 in Unit** |2089 |2785 | |**16 in Unit** |2213 |2951 | |**17 in Unit** |2337 |3116 | |**18 in Unit** |2462 |3282 |",
+          "quote_sha256": "63313be2e3674465042e690ed20371e137bae3cb325b152c7cd2f3919c5a4eab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS, Policy Manual PM 07-01-00",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?Item=14780",
+          "locator": "07-01-00",
+          "quote": "All assets are exempt when figuring eligibility for TANF.",
+          "quote_sha256": "6e18aeb9efbf7f8e955df37431adee0aa32b6b3b5773622ced6dbc8e6378e056",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS Cash, SNAP and Medical Manual PM 03-06-00",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?Item=13316",
+          "locator": "TANF 60-Month Limit",
+          "quote": "The 60-month limit does not apply to child-only cases.",
+          "quote_sha256": "5f11bfa97682ba4536c1aac4e3983b792f76c25104b9857946738136efeabf5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS Cash, SNAP and Medical Manual PM 03-06-04",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=13351",
+          "locator": "Effect of the 60-month Limit",
+          "quote": "When the ineligible adult is a parent, their children who live with them are also ineligible for cash\nbenefits as children.",
+          "quote_sha256": "e76fd1bc51f79b62d0bab22b79434c1041e07282b4740848b440373d465ccb05",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual answers both time limit points that this rule had left open."
+      },
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. Adult and child amounts. Each larger size adds $165 or $166, and the table stops at 18. The linked earned income rule leaves out three fourths of earnings."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 179100,
+          "10": 195700,
+          "11": 212200,
+          "12": 228800,
+          "13": 245400,
+          "14": 261900,
+          "15": 278500,
+          "16": 295100,
+          "17": 311600,
+          "18": 328200
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": false,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": null,
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.il",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.il"
+          ],
+          "time_limit": [
+            "fr-il-tanf-60-month-limit"
+          ],
+          "earned_income": [
+            "fr-il-tanf-eid-200-plus-third"
+          ],
+          "child_only": [
+            "ontology.il-tanf-child-only"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/tanf/tanf-cash-assistance-figures-il.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

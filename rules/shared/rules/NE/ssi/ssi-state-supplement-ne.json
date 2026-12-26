@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.ne",
+  "title": "SSI supplement paid by Nebraska, person or couple living independently",
+  "statement": "Nebraska adds up to $51 a month to full SSI for a person who owns or rents a home, and up to $45 for a couple. The full amount needs housing costs of at least $281 for one person or $349 for a couple.",
+  "program": "ssi",
+  "agency": "Nebraska Department of Health and Human Services",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_most_cents": 5100,
+        "couple_most_cents": 4500,
+        "shelter_allowance_individual_most_cents": 28100,
+        "shelter_allowance_couple_most_cents": 34900
+      },
+      "legal_basis": [
+        {
+          "citation": "Nebraska Medicaid State Plan, Supplement 6 to Attachment 2.6-A, TN 15-0012",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Medicaid%20State%20Plan/Supplement%206%20-%20Standards%20for%20Optional%20State%20Supplementary%20Payments.pdf",
+          "quote": "Own or rent a home State $503 $281* $796 $349*",
+          "quote_sha256": "63e0225e66dcbaea3a992ed64bc874c1f4466475fa046327ca98c7215f4c47d7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska Medicaid State Plan, Supplement 6 to Attachment 2.6-A, TN 15-0012",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Medicaid%20State%20Plan/Supplement%206%20-%20Standards%20for%20Optional%20State%20Supplementary%20Payments.pdf",
+          "quote": "* Maximum for shelter allowance",
+          "quote_sha256": "ffaf61a68d5c5773615988226cbbad3a5414907caf0d718d60e76bb0fe79c604",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS, Aged, Blind and Disabled Standard of Need, one person",
+          "role": "implements",
+          "url": "https://dhhs.ne.gov/Guidance%20Docs/Aged%20Blind%20and%20Disabled%20(ABD)%20Standard%20of%20Need.pdf",
+          "quote": "1 764 799",
+          "quote_sha256": "7e687a5a6ed37afcd2bfe38eb7a2cef354b01717be75e7478c35d162935d1343",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS, Aged, Blind and Disabled Standard of Need, two people",
+          "role": "implements",
+          "url": "https://dhhs.ne.gov/Guidance%20Docs/Aged%20Blind%20and%20Disabled%20(ABD)%20Standard%20of%20Need.pdf",
+          "quote": "2 1,187 1,240",
+          "quote_sha256": "4dbf37e3c753fc377f78d10be68db769a51819c4ebe9f5f97f2c1bd549cb1bf2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Nebraska, person or couple living independently",
+      "notes": "Worked out: the standard of need plus the largest shelter allowance, less full SSI. In 2016, $503 plus $281 less $733 is $51, and $796 plus $349 less $1,100 is $45. In 2026, $764 plus $281 less $994 is $51, and $1,187 plus $349 less $1,491 is $45. In 2027, $799 plus $281 less $1,029 is $51, and $1,240 plus $349 less $1,544 is $45. Lower housing costs lower the payment dollar for dollar. Other income lowers it too. The agency's payment guidance for 2027 (Title 469) prints $800 and $1,241, a dollar more than the $799 and $1,240 used here, next to federal rates of $1,030 and $1,545, which are also a dollar above SSA's. Either set used whole gives $51 and $45."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_most_cents": 5100,
+        "couple_most_cents": 4500,
+        "shelter_allowance_individual_most_cents": 28100,
+        "shelter_allowance_couple_most_cents": 34900
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "individual_most_cents": 5100,
+        "couple_most_cents": 4500,
+        "shelter_allowance_individual_most_cents": 28100,
+        "shelter_allowance_couple_most_cents": 34900
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/ssi/ssi-state-supplement-ne.json"
+    }
+  ]
+}

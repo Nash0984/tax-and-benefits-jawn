@@ -1,0 +1,363 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.ma",
+  "title": "Unemployment insurance benefit formula and wage tests, Massachusetts",
+  "statement": "Massachusetts pays half the average weekly wage each week, rounded down, plus $25 for each dependent child. A person needs base period wages of $6,300 and of 30 times the weekly benefit. Earnings up to one third of the weekly benefit are ignored.",
+  "program": "unemployment-insurance",
+  "agency": "Massachusetts Department of Unemployment Assistance",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.73,
+        "employer_contribution_percent_maximum": 11.13,
+        "employer_contribution_percent_new_employer": 1.87,
+        "dependent_child_allowance_cents": 2500
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 151A, s. 29(a), (b), (c)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29",
+          "quote": "an amount equal to fifty percent of his average weekly wage in the base period, rounded to the next lower full dollar amount, but not more than fifty-seven and one-half per cent of the average weekly wage of all employees covered by this chapter. ... earnings up to one-third of his weekly benefit rate shall be disregarded. ... the sum of twenty-five dollars for each unemancipated child",
+          "quote_sha256": "3c8611b2fce3a17a51e185f8023cc1b049d7ca20bfe9e10efcbb7012b0cce3ae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2024",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2024.pdf",
+          "quote": "MA 30 x WBA; $6,300 minimum 50% AWW + $25 per dep up to 1/2 WBA $60 (no cap on DA) $1,033 (no cap on DA) 1/3 WBA Lesser of 36% BPW or 30 x WBA 10-30 ⁵ 13 weeks or $1,500 in any qtr $15,000 0.73% 11.13% 1.87%",
+          "quote_sha256": "6bfe0618dbc72d56f316105a147aad748880cc4a00ed7283796c0ae0a8046a5b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2023",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2023.pdf",
+          "quote": "MA 30 x WBA; $6,000 minimum",
+          "quote_sha256": "a5e338951ee5463a0a0307900cd59cda4f568ec994d77b0617d78584c6108425",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version started July 1, 2026, the date of a Labor Department table. The $6,300 earnings test began January 1, 2024."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Massachusetts",
+      "notes": "The $6,300 earnings test began in 2024. Contribution rates follow the schedule in force each year, and 2024 used Schedule C. The Labor Department table for January 2023 shows $6,000. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.83,
+        "employer_contribution_percent_maximum": 12.65,
+        "employer_contribution_percent_new_employer": 2.13,
+        "dependent_child_allowance_cents": 2500
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 151A, s. 29(a), (b), (c)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29",
+          "quote": "an amount equal to fifty percent of his average weekly wage in the base period, rounded to the next lower full dollar amount, but not more than fifty-seven and one-half per cent of the average weekly wage of all employees covered by this chapter. ... earnings up to one-third of his weekly benefit rate shall be disregarded. ... the sum of twenty-five dollars for each unemancipated child",
+          "quote_sha256": "3c8611b2fce3a17a51e185f8023cc1b049d7ca20bfe9e10efcbb7012b0cce3ae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2025.pdf",
+          "quote": "MA 30 x WBA; $6,300 minimum 50% AWW + $25 per dep (no cap on DA) $60 (no cap on DA) $1,051 (no cap on DA) 1/3 WBA Lesser of 36% BPW or 30 x WBA 10-30 ⁵ 13 weeks or $1,500 in any qtr $15,000 0.83% 12.65% 2.13%",
+          "quote_sha256": "8539b794b6e0544646bee9142d8868e5f9bfe28c5e939af90d55b79520be7283",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version started July 1, 2026, the date of a Labor Department table. The 2025 contribution schedule differed."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Massachusetts",
+      "notes": "The $6,300 earnings test began in 2024. Contribution rates follow the schedule in force each year, and 2025 used Schedule D. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.94,
+        "employer_contribution_percent_maximum": 14.37,
+        "employer_contribution_percent_new_employer": 2.42,
+        "dependent_child_allowance_cents": 2500
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 151A, s. 29(a), (b), (c)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29",
+          "quote": "an amount equal to fifty percent of his average weekly wage in the base period, rounded to the next lower full dollar amount, but not more than fifty-seven and one-half per cent of the average weekly wage of all employees covered by this chapter. ... earnings up to one-third of his weekly benefit rate shall be disregarded. ... the sum of twenty-five dollars for each unemancipated child",
+          "quote_sha256": "3c8611b2fce3a17a51e185f8023cc1b049d7ca20bfe9e10efcbb7012b0cce3ae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "MA | 30 x WBA; $6,300 minimum | 50% AWW + $25 per dep (no cap on DA) | $60 (no cap on DA) | $1,105 (no cap on DA) | 1/3 WBA | Lesser of 36% BPW or 30 x WBA | 10-305 | 13 weeks or $1,500 in any qtr | $15,000 | 0.94% 14.37% | ... | 2.42%",
+          "quote_sha256": "3d26e4504c0fff1f8f9d4990ce8dabc28f53af66b50decc7d70baee5b3ad38ca",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mass.gov, Unemployment insurance eligibility",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/unemployment-insurance-eligibility",
+          "quote": "Earned at least $6,300 over the last 12 months",
+          "quote_sha256": "83765b989498c3ed0a2de59a8c623a49c4c232082a6126cc9a3af261b014446a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Unemployment Assistance, 2026 UI and COVID-19 Recovery Assessment Rate Schedule",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/ui-and-covid-recovery-assessment-rates/download",
+          "quote": "17.0 or more 0.94 0.178 1.118",
+          "quote_sha256": "071c6559a433896e6bad9bf0e6105550eb26f47407eaf5ff6ecfc47d018f049f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version started July 1, 2026, the date of a Labor Department table. The contribution schedule began January 1, 2026 and the earnings test in 2024, so each year now has its own version."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Massachusetts",
+      "notes": "The $6,300 earnings test began in 2024. Contribution rates follow the schedule in force each year, and 2026 used Schedule E. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "dependent_child_allowance_cents": 2500
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 151A, s. 29(a), (b), (c)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29",
+          "quote": "an amount equal to fifty percent of his average weekly wage in the base period, rounded to the next lower full dollar amount, but not more than fifty-seven and one-half per cent of the average weekly wage of all employees covered by this chapter. ... earnings up to one-third of his weekly benefit rate shall be disregarded. ... the sum of twenty-five dollars for each unemancipated child",
+          "quote_sha256": "3c8611b2fce3a17a51e185f8023cc1b049d7ca20bfe9e10efcbb7012b0cce3ae",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Family and Medical Leave, 2027 mandatory workplace poster",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/2027-paid-family-and-medical-leave-mandatory-workplace-poster-english/download",
+          "quote": "have earned at least 30 times the expected benefit and at least $6,300 (adjusted annually) in the last four completed quarters preceding the application for benefits",
+          "quote_sha256": "d437363339f09ca31b4b71307fd0d338e655f869a814f6f684e22ed510c0905c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Mass.gov, Unemployment insurance eligibility",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/unemployment-insurance-eligibility",
+          "quote": "Earned at least $6,300 over the last 12 months",
+          "quote_sha256": "83765b989498c3ed0a2de59a8c623a49c4c232082a6126cc9a3af261b014446a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts Department of Unemployment Assistance, Unemployment Insurance Trust Fund Annual Outlook Report (October 2026), schedule row and note 7",
+          "role": "explains",
+          "url": "https://malegislature.gov/Reports/55584/October-2026-UITF-Annual-Outlook-Report-ADA-Compliant.pdf",
+          "quote": "Schedule E is currently in effect for calendar 2026 , as established by Chapter 9 of the Acts of 2021.",
+          "quote_sha256": "b3ffe8646d6f85d6d0e30cbc26ae54bf385dc9490d4672593e8e01a9d7a7665a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2027 paid leave poster prints the same $6,300."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Massachusetts",
+      "notes": "The 2027 paid leave poster prints a $6,300 earnings test, and paid leave uses the unemployment earnings test. Worked out: $6,300 / 52 / 2 = $60.58, so the lowest benefit is $60. The 2027 contribution schedule was not published on the pages read. The state's October 2026 outlook expects Schedule F. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2024-01-01",
+      "on": "2024-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.73,
+        "employer_contribution_percent_maximum": 11.13,
+        "employer_contribution_percent_new_employer": 1.87,
+        "dependent_child_allowance_cents": 2500
+      }
+    },
+    {
+      "name": "In force on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.83,
+        "employer_contribution_percent_maximum": 12.65,
+        "employer_contribution_percent_new_employer": 2.13,
+        "dependent_child_allowance_cents": 2500
+      }
+    },
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.94,
+        "employer_contribution_percent_maximum": 14.37,
+        "employer_contribution_percent_new_employer": 2.42,
+        "dependent_child_allowance_cents": 2500
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 6000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 630000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": 30,
+        "partial_earnings_disregard_percent": 33.33,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": null,
+        "employer_contribution_percent_maximum": null,
+        "employer_contribution_percent_new_employer": null,
+        "dependent_child_allowance_cents": 2500
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/unemployment-insurance/unemployment-insurance-benefit-formula-ma.json"
+    }
+  ]
+}

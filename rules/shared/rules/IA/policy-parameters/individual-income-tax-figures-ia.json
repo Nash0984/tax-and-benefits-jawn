@@ -1,0 +1,180 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ia",
+  "title": "Individual income tax figures by tax year, Iowa",
+  "description": "Holds, by tax year, what Iowa's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Iowa, tax years from 2025: a flat 3.8 percent; the federal standard deduction; a personal credit of $40 for a single filer; a credit of $40 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Iowa Department of Revenue",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 4000,
+          "married_filing_jointly": 8000,
+          "married_filing_separately": 4000,
+          "head_of_household": 8000
+        },
+        "dependent_exemption_credit_cents": 4000,
+        "limits": [],
+        "other_figures": {
+          "added_credit_age_65_or_blind_cents": 2000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Code 422.5; IDR 2025 rate announcement",
+          "role": "sets",
+          "url": "https://revenue.iowa.gov/press-release/2024-10-16/idr-announces-2025-individual-income-tax-brackets-and-interest-rates",
+          "locator": "Individual Income Tax Brackets",
+          "quote": "Iowa law provides for a flat tax rate of 3.8 percent for all levels of taxable individual income beginning with tax year 2025.",
+          "quote_sha256": "7c0ef45859b47396ce2b7042504e65871eb4f49d08b92a86bd80bca2b3dfdcab",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Code 422.12; IA 1040 expanded instructions, 2026",
+          "role": "implements",
+          "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits",
+          "locator": "Intro 6, Exemption Credits",
+          "quote": "If you are filing married filing jointly (status 2) or head of household (status 4), you are eligible for an extra credit and should enter 2 in the Personal Credit space.",
+          "quote_sha256": "3181822a2cc39be65c18f868e90d6175f4576ddb6555ee38f9e1a00cdf1bf3fe",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "Iowa starts from federal taxable income, so the federal standard deduction is already taken. Filers other than single filers may owe less under the alternate tax. School districts may add a surtax. Both are left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": null,
+              "rate": 3.8
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 4000,
+          "married_filing_jointly": 8000,
+          "married_filing_separately": 4000,
+          "head_of_household": 8000
+        },
+        "dependent_exemption_credit_cents": 4000,
+        "limits": [],
+        "other_figures": {
+          "added_credit_age_65_or_blind_cents": 2000
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "revenue.iowa.gov",
+      "path": "Iowa Code 422.5; IDR 2025 rate announcement",
+      "locator": "Individual Income Tax Brackets"
+    }
+  ]
+}

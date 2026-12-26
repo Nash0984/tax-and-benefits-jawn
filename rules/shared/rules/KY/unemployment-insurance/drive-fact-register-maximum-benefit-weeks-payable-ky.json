@@ -15,65 +15,88 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2023-07-01"
       },
       "status": "active",
       "value": {
         "min": 16,
-        "max": 24
+        "max": 16
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "KRS 341.385(1)(a)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KY ... 16-24 5 ... [July 2025 edition: KY ... 16-24 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "1da7d7e306c030ea279e1e6bf3ad37f809da3d4a18bb54b2c84ce35a904ee90f"
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54211",
+          "locator": "Amended by 2023 Ky. Acts ch. 80, sec. 9, effective July 1, 2023",
+          "quote": "State average unemployment rate of less than or equal to six and one-half percent (6.5%): sixteen (16) weeks of benefits available;",
+          "quote_sha256": "0c574196150ec56c840c82463d1f3b6461c30aa700c7c4e2fcb7ed79d4e9dc83",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "KRS 341.005(6)",
+          "role": "sets",
+          "url": "https://law.justia.com/codes/kentucky/chapter-341/section-341-005/",
+          "quote": "For the six (6) month period beginning on January 1, the state average unemployment rate shall be the average of Kentucky's seasonal adjusted unemployment rates for the preceding months of July, August, and September.",
+          "quote_sha256": "9da1e8b282cb3eaa91fdc6b1632095f0f12d8a2bebaf1adfd1591ec411a62fa1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kentucky Career Center, 2026 Eligible Weeks flyer",
+          "role": "sets",
+          "url": "https://kcc.ky.gov/career/resources/Documents/Flyers/2026%20Eligible%20Weeks%20Flyer-Digital.pdf",
+          "quote": "Claimants who qualify for benefits on or after July 5, 2026, will receive a maximum of 16 weeks of benefits.",
+          "quote_sha256": "be06e8fe3a7d1e02f67a94f0cd02c1e5c00f672a1aecc59f03f20ca27eaaf1b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2023",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2023.pdf",
+          "locator": "Kentucky row, Benefit Weeks Payable",
+          "quote": "24 x WBA or 1/3 BPW 16-24 ⁵ 20 weeks or $1,500",
+          "quote_sha256": "4f9356524cb4393b29cb8d575f0cc222f5f4a7b3d04754ee9c64194e367b0c9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/KYUR.txt",
+          "quote": "| 2026-09-01 | 4.7 |",
+          "quote_sha256": "35d2aed29db436904ee0d003d1eebaf35aa7e4959283871bddef00669bbf7e0a",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The range covered every unemployment rate. It now gives the weeks that apply at the rate in force. The true start date was read in the statute."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 16-24 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The statute took effect on July 1, 2023. Claims get 16 weeks at 6.5 percent unemployment or less, and one more week for each half point above that, up to 24 weeks above 10 percent. The rate has stayed under 5 percent since the start, so the weeks have stayed at 16. The average for July to September 2026 is 4.7 percent, which keeps 16 weeks through June 30, 2027. The agency had not announced the 2027 weeks. Check again when the January to March 2027 rates come out. A claimant in approved training can get more, and the agency says up to 24 weeks. The Labor Department table prints 16 to 24, which covers every rate. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2023-07-01",
+      "on": "2023-07-01",
+      "facts": {},
+      "expect": {
+        "min": 16,
+        "max": 16
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 16,
-        "max": 24
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... KY ... 16-24 5 ... [July 2025 edition: KY ... 16-24 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "1da7d7e306c030ea279e1e6bf3ad37f809da3d4a18bb54b2c84ce35a904ee90f"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 16-24 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+        "max": 16
+      }
     }
   ],
   "origin": [

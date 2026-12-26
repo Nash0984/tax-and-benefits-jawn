@@ -1,0 +1,175 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.mi",
+  "title": "Cash assistance (TANF) figures, Michigan",
+  "statement": "The main cash assistance (TANF) figures for Michigan: the grant for each family size is in the linked rules; each person from size 9 on adds $95; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Michigan Department of Health and Human Services",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 9500,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted. Only cash, investments, retirement plans, trusts and real property count.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mi"
+          ],
+          "resource_limit": [
+            "workbook.tanf-adapter.asset-limit.mi"
+          ],
+          "time_limit": [
+            "ontology.mi-tanf-time-limit-48"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.mi",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mi"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Michigan Reference Tables Manual RFT 210",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/210.pdf",
+          "locator": "Eligible Grantee",
+          "quote": "### SEVEN 1072 1072 ### EIGHT or more ### **Add $95 for each additional person**",
+          "quote_sha256": "4cf183f688119c85781824b99e6a1e5b2d4b869ff4155ab4b54b1816e17304ef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual 234 (January 1, 2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/234.pdf",
+          "locator": "Federal time limit",
+          "quote": "A family is ineligible when a mandatory member of the FIP group reaches the 60 TANF-funded month federal time limit.",
+          "quote_sha256": "91354fd045b3e424c212ee68a0ccd79b3f6fae72f364dd3d62dd5d618a86d096",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual 234 (January 1, 2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/234.pdf",
+          "locator": "Individual time limit",
+          "quote": "### Individuals who do **not** receive a FIP time limit count are: ### • Dependent children age 18 and younger who are eligible in the FIP group. ### • Ineligible grantees (for example, grandparents, SSI recipients.)",
+          "quote_sha256": "9a0a323bbb038e88fa945ce6055d2abb1d8c75845445a20719d749f6d5fde086",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual BEM 400, Assets (November 1, 2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/400.pdf",
+          "locator": "Asset types",
+          "quote": "**FIP, SDA, RCA, G2U, G2C, CDC and RMA consider only the following types of assets:**",
+          "quote_sha256": "5dd79a8e2b620f810a3439266afbaa539af4e348a4f4f5fab7781203c675201c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual's list of countable assets has no vehicles, a point this rule had listed as not found."
+      },
+      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. The grant table dates from December 1, 2024. The asset manual lists the kinds of property that count for this program, and vehicles are not on the list."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 9500,
+        "maximum_grant_added_person_counts_from_size": 9,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "No vehicle is counted. Only cash, investments, retirement plans, trusts and real property count.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.mi",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.mi"
+          ],
+          "resource_limit": [
+            "workbook.tanf-adapter.asset-limit.mi"
+          ],
+          "time_limit": [
+            "ontology.mi-tanf-time-limit-48"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-flat-cents.mi",
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mi"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/tanf/tanf-cash-assistance-figures-mi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

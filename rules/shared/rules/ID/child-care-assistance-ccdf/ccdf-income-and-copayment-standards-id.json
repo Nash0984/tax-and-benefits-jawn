@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.id",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Idaho",
+  "statement": "The income a family may have to start and to keep child care assistance in Idaho, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $2,888 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Idaho Department of Health and Welfare",
+  "jurisdiction": "ID",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 229200,
+          "3": 288800,
+          "4": 348300
+        },
+        "income_limit_step_per_person_monthly_cents": 59500,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 2.6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 24100,
+          "toddler_cents": 24100,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Idaho Department of Health and Welfare, Apply for Child Care Assistance, maximum monthly income limits",
+          "role": "sets",
+          "url": "https://healthandwelfare.idaho.gov/services-programs/children-families-older-adults/apply-child-care-assistance",
+          "locator": "Maximum monthly income limits table",
+          "quote": "_Effective October 2025_ ... |3 |$2,888 | ... |4 |$3,483 |",
+          "quote_sha256": "e12ecfcfdf30ba781a69a2705e212a2010643ecd5c721fdb48ac159d3c2e2f1a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Provider Payment Rates by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Provider-Payment-Rates-by-State.pdf",
+          "locator": "Tables 2 and 3",
+          "quote": "Idaho $241 100% $159 100%",
+          "quote_sha256": "8a3b7d37219e8ef4d28100def5b98716bf7208bde3a81a5b4bfbaa3ce888fc46",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho Department of Health and Welfare, Idaho Child Care Copay Chart, effective October 1, 2025",
+          "role": "sets",
+          "url": "https://publicdocuments.dhw.idaho.gov/WebLink/DocView.aspx?dbid=0&id=4671&repo=PUBLIC-DOCUMENTS",
+          "locator": "Household of three",
+          "quote": "$0-$2,221 $10.00 $20.00 $2,222-$2,443 $10.00 $25.00 $2,444-$2,665 $25.00 $50.00 $2,666-$2,888 $35.00 $75.00",
+          "quote_sha256": "7ff2cdaa0ed0dfdc9dede9a83cc2fbe4a694e9ae90e74fdd39de6fc59912c8b1",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The empty copayment is filled from the agency's copay chart."
+      },
+      "notes": "Idaho lowered its limit from 175 percent to 130 percent of the poverty guideline in January 2025. The copayment is for full time activity; part time costs $35. Foster families, and families on temporary assistance under the poverty guideline, pay nothing. Not sourced and left empty: the continuing limit in dollars. The CCDF plan put it at 200 percent of the guideline, but the plan is older than the cut and no newer figure was found. The payment rate is from the ACF fact sheet and can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Idaho child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 229200,
+          "3": 288800,
+          "4": 348300
+        },
+        "income_limit_step_per_person_monthly_cents": 59500,
+        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 7500,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 2.6,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": {
+          "infant_cents": 24100,
+          "toddler_cents": 24100,
+          "per": "week",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ID/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-id.json"
+    }
+  ]
+}

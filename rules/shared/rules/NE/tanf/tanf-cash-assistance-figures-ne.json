@@ -1,0 +1,202 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.ne",
+  "title": "Cash assistance (TANF) figures, Nebraska",
+  "statement": "The main cash assistance (TANF) figures for Nebraska: the most a family of 3 can get is $584 a month; each person from size 11 on adds $94; the resource limit is $6,000 for two or more people and $4,000 for one; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Nebraska Department of Health and Human Services",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 39600,
+          "2": 49000,
+          "3": 58400,
+          "4": 67800,
+          "5": 77200,
+          "6": 86600,
+          "7": 96000,
+          "8": 105400,
+          "9": 114800,
+          "10": 124200
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 9400,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 600000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 400000,
+          "two_or_more_people": 600000
+        },
+        "vehicles_not_counted": "One vehicle is not counted when a member needs it for work or medical care. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 50,
+        "earned_income_deduction_note": "50 percent once a family is on aid, for the grant. A new applicant gets 20 percent in the first test.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ne-tanf-lifetime-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ne"
+          ]
+        },
+        "not_found": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Nebraska DHHS, Title 468 guidance document",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Guidance%20Docs/Title%20468%20-%20Aid%20to%20Dependent%20Children.pdf",
+          "locator": "Standard of Need and Payment Standards for ADC",
+          "quote": "Effective July 1, 2025 ### **UNIT SIZE STANDARD** ### **OF NEED** ### **PAYMENT MAXIMUM** ### 1 $727 $396 ### 2 $897 $490 ### 3 $1,067 $584 ### 4 $1,237 $678 ### 5 $1,407 $772 ### 6 $1,577 $866 ### 7 $1,747 $960 ### 8 $1,917 $1,054 ### 9 $2,087 $1,148 ### 10 $2,257 $1,242 Each additional eligible individual ### +$170 +$94",
+          "quote_sha256": "9eb82845bbeef123ebcf9f2ad3fae3f688cb13bc1f136ea5df4b6c3c4a0c7aef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "468 NAC 2-008.08",
+          "role": "sets",
+          "url": "https://public-dhhs.ne.gov/nfocus/Manuals/NAC468/nac468/2_008_08_maximum_available_resources.htm",
+          "locator": "2-008.08",
+          "quote": "is $4,000 for a single individual and $6,000 for two or more.",
+          "quote_sha256": "2cf265fb58e99255f1c207a07645ab287790164d394618abd361af7d570e3544",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS, Title 468 guidance document",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Guidance%20Docs/Title%20468%20-%20Aid%20to%20Dependent%20Children.pdf",
+          "locator": "Non-liquid resources",
+          "quote": "One motor vehicle is disregarded if it is necessary for a household member’s employment or medical treatment. The equity value of all other motor vehicles is included.",
+          "quote_sha256": "cb945b41f21ec4f4ad2bd1635eb659ca760f1ffb62c4e51bdd3da905e52e461c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "468 NAC 3",
+          "role": "sets",
+          "url": "https://govdocs.nebraska.gov/epubs/H8034/R468.0003-2022.pdf",
+          "locator": "001(B)(ii)",
+          "quote": "(ii) Subtract 50 percent of total gross earned income;",
+          "quote_sha256": "195942557a3433d121fbe65268a7dedf63222952bdb387a04b28b83c4f8a36ba",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "468 NAC 4-011",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/468-Neb-Admin-Code-ch-4-SS-011",
+          "locator": "011",
+          "quote": "families that include an adult or minor parent who meets the definition of a work-eligible individual are subject to the time limit",
+          "quote_sha256": "66c9556410ce3b9875cca5293662b1e775449fa9090b94025ee40d75537efa27",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "468 NAC 4-011",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/468-Neb-Admin-Code-ch-4-SS-011",
+          "locator": "011",
+          "quote": "the result will be the loss of Aid to Dependent Children for the entire family",
+          "quote_sha256": "674e4dc06bb6c29cfb9930820438d60699ac90d24d0450dd3c9344d6c28ef08a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Neb. Rev. Stat. 68-1726",
+          "role": "sets",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=68-1726",
+          "locator": "(1)",
+          "quote": "Financial resources, excluding the primary home and furnishings and the primary automobile, shall not exceed four thousand dollars in value for a single individual and six thousand dollars in value for two or more individuals;",
+          "quote_sha256": "dda5e6e8eb9b7a080827617898d8fd8b2c9e4c3015b31bb56f3ef91135dc453d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The main limit held the one person amount; it now holds the amount for a family of 3, and the statute is cited."
+      },
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. The resource limit is $4,000 for one person and $6,000 for two or more, in the statute and in rule text dated October 1, 1997. resource_limit_cents is for a family of 3. The statute leaves out the primary automobile with no test of its use; the agency's guidance leaves one vehicle out only when a member needs it for work or medical care, and this rule follows the guidance. The 60 month limit covers families with an adult or minor parent who can work. No 24 month limit was found. The need standard is due to change on July 1, 2027; no new table was published."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nebraska on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": {
+          "1": 39600,
+          "2": 49000,
+          "3": 58400,
+          "4": 67800,
+          "5": 77200,
+          "6": 86600,
+          "7": 96000,
+          "8": 105400,
+          "9": 114800,
+          "10": 124200
+        },
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 9400,
+        "maximum_grant_added_person_counts_from_size": 11,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": 600000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": {
+          "one_person": 400000,
+          "two_or_more_people": 600000
+        },
+        "vehicles_not_counted": "One vehicle is not counted when a member needs it for work or medical care. The equity in any other vehicle counts.",
+        "vehicle_value_not_counted_cents": null,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": 50,
+        "earned_income_deduction_note": "50 percent once a family is on aid, for the grant. A new applicant gets 20 percent in the first test.",
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-ne-tanf-lifetime-limit"
+          ],
+          "income_limits": [
+            "tanf.standard-of-need.ne"
+          ]
+        },
+        "not_found": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/tanf/tanf-cash-assistance-figures-ne.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

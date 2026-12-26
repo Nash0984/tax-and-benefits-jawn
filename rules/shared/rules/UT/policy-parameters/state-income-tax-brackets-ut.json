@@ -1,9 +1,10 @@
 {
   "format": "rule-record/1",
   "id": "state.income-tax.brackets.ut",
-  "title": "UT State Income Tax Brackets (TY2025)",
-  "statement": "UT state individual income tax marginal brackets for tax year 2025, with upper thresholds in whole cents and rates in percent.",
+  "title": "Utah income tax brackets, every filing status, tax years 2025, from 2026",
+  "statement": "Utah's individual income tax brackets for every filing status. The top of each bracket is in cents of taxable income and rates are in percent.",
   "program": "policy-parameters",
+  "agency": "Utah State Tax Commission",
   "jurisdiction": "UT",
   "kind": "parameter",
   "entity": "household",
@@ -19,20 +20,95 @@
       "value": [
         {
           "upTo": null,
-          "rate": 4.65
+          "rate": 4.5
         }
       ],
       "legal_basis": [
         {
-          "citation": "Utah Code § 59-10-104(2)",
-          "role": "sets"
+          "citation": "Utah Code 59-10-104; Utah income tax rates",
+          "role": "sets",
+          "url": "https://incometax.utah.gov/file-pay/tax-rates",
+          "locator": "Tax rate table",
+          "quote": "|January 1, 2025 – current |4.5% or .045 |",
+          "quote_sha256": "0b5b5573fa928f8467476a4423e1ba554267209f4a5d5d823c05430702959b5f",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported TY2025 UT state tax brackets from Nash0984/JAWNmono1 seedStateTaxBrackets.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 record held the 2023 rate of 4.65 percent. The rate is 4.5 percent for 2025 and 4.45 percent from 2026."
       }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": [
+        {
+          "upTo": null,
+          "rate": 4.45
+        }
+      ],
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-104(2)(b), as amended by SB 60 of 2026",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.html",
+          "locator": "Subsection (2)",
+          "quote": "|(b) |4.45%. |",
+          "quote_sha256": "acfb29a8c8353bd4bce6c278b3392375068c884c3fab3ec2a7627148649119ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "S.B. 60, 2026 General Session, enrolled",
+          "role": "sets",
+          "url": "https://le.utah.gov/Session/2026/bills/enrolled/SB0060.pdf",
+          "locator": "Section 5",
+          "quote": "This bill has retrospective operation for a taxable year beginning on or after January 1, 2026.",
+          "quote_sha256": "c78f9aa7cd567c05dd8b6c1991805d8700cf77cd3f24f5f1e7c79052ff2d34b7",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Cites the enrolled bill in place of a draft form for the 2026 rate."
+      },
+      "notes": "SB 60 took effect May 6, 2026 and reaches back to January 1, 2026. The tax commission's rate page still showed 4.5 percent when read; the law governs."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Utah brackets for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": null,
+          "rate": 4.5
+        }
+      ]
+    },
+    {
+      "name": "Utah brackets for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": [
+        {
+          "upTo": null,
+          "rate": 4.45
+        }
+      ]
     }
   ],
   "origin": [

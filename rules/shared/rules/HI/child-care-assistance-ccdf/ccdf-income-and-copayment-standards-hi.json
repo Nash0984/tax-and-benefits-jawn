@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.hi",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Hawaii",
+  "statement": "The income a family may have to start and to keep child care assistance in Hawaii, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,867 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Hawaii Department of Human Services",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2021-08-06"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 474900,
+          "3": 586700,
+          "4": 698500
+        },
+        "income_limit_step_per_person_monthly_cents": 111800,
+        "continuing_income_limit_monthly_cents_family_of_3": 586700,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 52800,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 9.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 204500,
+        "center_full_time_payment_rate": {
+          "infant_cents": 173300,
+          "toddler_cents": 173300,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Hawaii Department of Human Services, Child Care Gross Income Eligibility Limits and Sliding Fee Scale",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/bessd/files/2021/09/Child-Care-Gross-Income-Eligibility-Limits-and-Sliding-Fee-Scale.pdf",
+          "locator": "Rows for family sizes 3 and 4",
+          "quote": "3 5,867 2,045 | 2,351 | 2,658 | 2,965 | 3,272 | 3,578 3,885 | 4,192 | 4,703 | 5,867 ... 4 6,985 2,468 | 2,838 | 3,208 | 3,578 | 3,948 | 4,319 | 4,689 | 5,059 | 5,676 | 6,985",
+          "quote_sha256": "aecac94870c5dd976d9d8c148a64e2b95c2e183de9acb5e21b230779a6136f67",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/bessd/files/2024/11/ACF-118-CCDF-FFY-2025-2027-For-Hawaii.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 2046.00 20.00 1.00 5867.00 528.00 9.00 ... Center Care for Infants (6 months) 1733.0 0 Per Month ... Center Care for Toddlers (18 months) 1733.0 0 Per Month",
+          "quote_sha256": "18d3b3d64577dd4447a3029ebc97d9ba68c03b1fbd477020ebb07214222fde96",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "The plan's first table prints $6,202 for a family of three, but its copayment table and the agency's own chart, still linked from the program page, use $5,867. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hawaii child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 474900,
+          "3": 586700,
+          "4": 698500
+        },
+        "income_limit_step_per_person_monthly_cents": 111800,
+        "continuing_income_limit_monthly_cents_family_of_3": 586700,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 52800,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 9.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 100,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 204500,
+        "center_full_time_payment_rate": {
+          "infant_cents": 173300,
+          "toddler_cents": 173300,
+          "per": "month",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/HI/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-hi.json"
+    }
+  ]
+}

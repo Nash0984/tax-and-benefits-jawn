@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.ak",
+  "title": "SSI supplement paid by Alaska, person or couple living independently",
+  "statement": "Alaska adds up to $362 a month to the SSI payment of a person living independently, and up to $528 for a couple who both qualify. The program is called Adult Public Assistance.",
+  "program": "ssi",
+  "agency": "Alaska Division of Public Assistance",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2011-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_cents": 36200,
+        "couple_cents": 52800
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2011, Alaska",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2011/ak.html",
+          "quote": "Living independently | 1,036.00 | 1,539.00 | 362.00 | 528.00",
+          "quote_sha256": "dc8b94ec874d46cd68a089c3316756be274a742701ec1558c448c7a03ff4b90b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Adult Public Assistance Program Standards, 2024 to 2027",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/ogzj5t2x/apa-standards.pdf",
+          "quote": "Individual, Independent Living (A1E Household Type) $1,305 $1,329 $1,356 $1,391",
+          "quote_sha256": "52e1702f362d47eb093ebb2350793904a1ae524f060d0ace248c44bea3fc8f0d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Adult Public Assistance Program Standards, 2024 to 2027",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/ogzj5t2x/apa-standards.pdf",
+          "quote": "Couple, Both Eligible Independent Living (A2C Household Type) $1,943 $1,978 $2,019 $2,072",
+          "quote_sha256": "340cfee1d2551924503666903133cd9b8d79708c5b9dc29121e01c8bbca94115",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Alaska, person or couple living independently",
+      "notes": "In effect by January 1, 2011; the true start is not shown and may be earlier. The standards rise with SSI, so the difference stays the same: $1,356 less $994 and $2,019 less $1,491 in 2026, and $1,391 less $1,029 and $2,072 less $1,544 in 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 36200,
+        "couple_cents": 52800
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/ssi/ssi-state-supplement-ak.json"
+    }
+  ]
+}

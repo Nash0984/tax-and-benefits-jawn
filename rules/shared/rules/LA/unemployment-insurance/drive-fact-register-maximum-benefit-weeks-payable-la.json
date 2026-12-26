@@ -15,65 +15,88 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2025-01-05"
       },
       "status": "active",
       "value": {
         "min": 12,
-        "max": 20
+        "max": 12
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "La. R.S. 23:1595(B)(2)(a)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... LA ... 12-20 ... [July 2025 edition: LA ... 12-20]",
-          "quote_sha256": "26f982973d876d926549e379f39a594bc5e17839b5e115d6e3e498cac7df8df8"
+          "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=83608",
+          "locator": "Acts 2024, No. 412, eff. Jan. 1, 2025",
+          "quote": "When the average unemployment rate is five percent or less ... limited to twelve weeks",
+          "quote_sha256": "7d29eb3d0733fe0306d2b1b800092ad25d6a340f7396cef39e47d40132422973",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Works, Maximum Duration of Weekly Unemployment Insurance Benefits",
+          "role": "explains",
+          "url": "https://www.laworks.net/Downloads/UI/UI_InstructionMemo.pdf",
+          "quote": "| December 2026 | 4.4% | 12 |",
+          "quote_sha256": "41a049cae98347f3c5f3a67d64e9fbb28543fc658a2035e6270b86e5e3d06be9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Louisiana Workforce Commission, Upcoming Changes to Unemployment Insurance Benefits",
+          "role": "sets",
+          "url": "https://www.laworks.net/Downloads/UI/UIPR_UpdatesFor2025.pdf",
+          "quote": "Shorter Time to Receive Benefits (Effective January 1, 2025, for new claims filed on or after January 5, 2025)",
+          "quote_sha256": "2589c8caea84a8ac2727bad15b6da00ddeb8a1abe50c351b66a7d7b81bbf6e5b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2025",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2025.pdf",
+          "locator": "Louisiana row, Benefit Weeks Payable",
+          "quote": "of 1/2 WBA or $50 N/A 12-20 20 weeks or $1,500 in",
+          "quote_sha256": "103b1c74f78c8a581533ec386fab12dbf791d6cdb480a15f029920ef8a61ca03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/LAUR.txt",
+          "quote": "| 2026-11-01 | 3.8 |",
+          "quote_sha256": "0eb468c419d910e19497207a70e0d88ac9a196ea25dd444bbfc6942187aa94b1",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The range covered every unemployment rate. It now gives the weeks that apply at the rate in force. The start now follows the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims filed on or after January 5, 2025, under Act 412 of 2024. Every claimant gets the same number of weeks: 12 at 5 percent unemployment or less, and more above that, up to 20 weeks at 8.5 percent. The rate has stayed at or under 4.5 percent since the start. The agency chart gives 12 weeks for every month through December 2026. Act 184 of 2026 has the agency reset the weeks each January and July. The January 2027 chart was not out on December 26, 2026, but the September to November rates of 4.0, 3.9 and 3.8 percent give 12 weeks. Check again in July 2027. The Labor Department table prints 12 to 20, which covers every rate. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-01-05",
+      "on": "2025-01-05",
+      "facts": {},
+      "expect": {
+        "min": 12,
+        "max": 12
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 12,
-        "max": 20
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... LA ... 12-20 ... [July 2025 edition: LA ... 12-20]",
-          "quote_sha256": "26f982973d876d926549e379f39a594bc5e17839b5e115d6e3e498cac7df8df8"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+        "max": 12
+      }
     }
   ],
   "origin": [

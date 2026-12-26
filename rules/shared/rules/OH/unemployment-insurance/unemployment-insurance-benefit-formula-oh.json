@@ -1,0 +1,241 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.oh",
+  "title": "Unemployment insurance benefit formula and wage tests, Ohio",
+  "statement": "Ohio pays half the average weekly wage each week, rounded down, at least $176 for 2026 applications and $183 from December 27, 2026. A person needs 20 weeks of work at an average weekly wage of at least $352 for 2026 applications and $366 after that. Weekly earnings up to one fifth of the weekly benefit are ignored. Dependents raise the maximum.",
+  "program": "unemployment-insurance",
+  "agency": "Ohio Department of Job and Family Services",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-12-28",
+        "to": "2026-12-26"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 17600,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 704000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.4,
+        "employer_contribution_percent_maximum": 10.1,
+        "employer_contribution_percent_new_employer": 2.7,
+        "average_weekly_wage_minimum_cents": 35200,
+        "weeks_worked_minimum": 20
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Rev. Code 4141.30(B)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.30",
+          "quote": "Computing the individual's weekly benefit amount to be fifty per cent of the individual's average weekly wage except, that the individual's weekly benefit amount shall not exceed the maximum amount shown for the individual's dependency class ... Effective Sunday of the calendar week in which January 1, 1988, occurs and on each similar day of each year thereafter, the current maximum weekly benefit amount for each dependency class shall be adjusted",
+          "quote_sha256": "b62f4c81ff9bfb7f91c0f0afc21c65e41dbd85dafd50036acc0d9f5a18fe52e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "OH | 20 weeks employment with wages averaging 27.5% of State AWW; wages in 2 qtrs | 1/2 claimant’s AWW + DA of $1 - $218 based on claimant’s AWW and number of dep | $176 | $624 - $842 | 1/5 WBA | 20 x WBA + 1 x WBA for each qualifying week in excess of 20 | 20-26 | 20 weeks or $1,500 in any qtr | $9,000 | ... | 0.40% 10.1%",
+          "quote_sha256": "5f90b4a04e6e08ceb1634fd1545d67c4eb74300cd91e200bf289e7d2e66f14a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Unemployment Program Policy, Qualifying Week, Average Weekly Wage, and Weekly Benefit Amount (June 16, 2025)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Qualifying_Week_AWW_and_WBA_FINAL.pdf",
+          "quote": "the individual must have earned OR been paid remuneration at an average weekly wage of not less than 27.5 percent of the statewide average weekly wage.",
+          "quote_sha256": "4ad7a4b0926434ede4aa81d7243444ae1fb3b781b30bfe88be99a6ad472bb1c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Department of Job and Family Services, How UI Benefits are Calculated (2026 amounts)",
+          "role": "sets",
+          "url": "https://jfs.ohio.gov/unemployment-services/for-workers/resources/how-ui-benefits-are-calculated",
+          "quote": "If you file your application during 2026, you must have an average weekly wage of at least $352 before taxes or other deductions.",
+          "quote_sha256": "d29eadf2389e582d14f12ee9794b7a9bffd0470a64e1b8583534963bccd96ad3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "20 weeks or $1,500 in any qtr $9,000 0.40% 10.1% 2.70%",
+          "quote_sha256": "1bcba381f331ddc068f7ca1f3c181fa48b35fce2fa876f2d178dbba96ef1226c",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The version ran to January 2, 2027, but the statute starts the new amounts on December 27, 2026. The rate for new employers was in the source and had been left out."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Ohio",
+      "notes": "The $352 average weekly wage is twice the $176 minimum benefit, because the benefit is half the average weekly wage, rounded down. $7,040 is 20 weeks at $352. The amounts reset on the Sunday of the week that has January 1 in it. For 2027 that Sunday is December 27, 2026. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    },
+    {
+      "effective": {
+        "from": "2026-12-27",
+        "to": "2027-12-25"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 18300,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 732000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.3,
+        "employer_contribution_percent_maximum": 9.9,
+        "employer_contribution_percent_new_employer": 2.7,
+        "average_weekly_wage_minimum_cents": 36600,
+        "weeks_worked_minimum": 20
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Rev. Code 4141.30(B)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.30",
+          "quote": "Computing the individual's weekly benefit amount to be fifty per cent of the individual's average weekly wage except, that the individual's weekly benefit amount shall not exceed the maximum amount shown for the individual's dependency class ... Effective Sunday of the calendar week in which January 1, 1988, occurs and on each similar day of each year thereafter, the current maximum weekly benefit amount for each dependency class shall be adjusted",
+          "quote_sha256": "b62f4c81ff9bfb7f91c0f0afc21c65e41dbd85dafd50036acc0d9f5a18fe52e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 4141.01(R)(1)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.01",
+          "quote": "average weekly wage of not less than twenty-seven and one-half per cent of the statewide average weekly wage for such weeks",
+          "quote_sha256": "578f2419a4689aa257735a4aafe56d3082bb46378513f12147612bc86dce6a81",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Ohio Rev. Code 4141.01(R)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.01",
+          "quote": "The statewide average weekly wage shall be calculated by the director once a year based on the twelve-month period ending the thirtieth day of June, as set forth in division (B)(3) of section 4141.30 of the Revised Code, rounded down to the nearest dollar.",
+          "quote_sha256": "a8b8a79b2d5a0b4bc8391863cdb99053c6c4ccd7b3b41d9e348af07622f9db46",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Ohio Bureau of Workers' Compensation, Compensation Rates 2011 to 2027 (rev. November 18, 2026)",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/forms/comprates.pdf",
+          "quote": "2027 statewide Average weekly wage (AWW)....................................... $1,331",
+          "quote_sha256": "7f9e54dfd73dce280731ac8b6f3840c7c4570fe3c0e5a5afdaa7f8842511c89e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Ohio Bureau of Workers' Compensation, Compensation Rates 2011 to 2027 (rev. November 18, 2026)",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/forms/comprates.pdf",
+          "quote": "2026 $1,281 $854 $427 $640.50",
+          "quote_sha256": "7ae6e47edd0b9e64398e106993054c41e610b43fb5ed9d75c6fa224608647120",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Ohio Department of Job and Family Services, Contribution Rates, 2024 to 2027",
+          "role": "sets",
+          "url": "https://jfs.ohio.gov/unemployment-services/for-employers/file-unemployment-taxes/tax-resources/contribution-rates",
+          "quote": "|Lowest Experience Rate |0.4% |0.4% |0.4% |0.3% | | |Highest Experience Rate |10.1% |10.1% |10.1% |9.9% | | ... |New Employer Rate |2.7% |2.7% |2.85% |2.85% |*except construction |",
+          "quote_sha256": "5a0f3b2aa7461000568df3eab6727f790da798b9f78423c5a875825ee5ea4e3d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Ohio Unemployment Program Policy, Qualifying Week, Average Weekly Wage, and Weekly Benefit Amount (June 16, 2025)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Qualifying_Week_AWW_and_WBA_FINAL.pdf",
+          "quote": "the individual must have earned OR been paid remuneration at an average weekly wage of not less than 27.5 percent of the statewide average weekly wage.",
+          "quote_sha256": "4ad7a4b0926434ede4aa81d7243444ae1fb3b781b30bfe88be99a6ad472bb1c6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The amounts for applications from December 27, 2026 follow from the statute and the published wage, so they were worked out."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Ohio",
+      "notes": "Worked out from the statute, not read on the department's page. 27.5 percent of the $1,330 statewide wage for 2027 is $365.75. A person's average weekly wage is rounded down to a whole dollar, so $366 is the lowest that passes. Half of it is $183, and 20 weeks at $366 is $7,320. An outside rules project reports that the department prints the test as $365, which would make the lowest benefit $182. Check both against the department's page when it can be read. The contribution rates are the department's own for calendar year 2027. The 2.7 percent for new employers leaves out a 0.15 percent fee. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 17600,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 704000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.4,
+        "employer_contribution_percent_maximum": 10.1,
+        "employer_contribution_percent_new_employer": 2.7,
+        "average_weekly_wage_minimum_cents": 35200,
+        "weeks_worked_minimum": 20
+      }
+    },
+    {
+      "name": "In force on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 18300,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 732000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.3,
+        "employer_contribution_percent_maximum": 9.9,
+        "employer_contribution_percent_new_employer": 2.7,
+        "average_weekly_wage_minimum_cents": 36600,
+        "weeks_worked_minimum": 20
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OH/unemployment-insurance/unemployment-insurance-benefit-formula-oh.json"
+    }
+  ]
+}

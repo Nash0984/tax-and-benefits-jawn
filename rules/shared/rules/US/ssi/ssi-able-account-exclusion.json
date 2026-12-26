@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.able-account-exclusion",
+  "title": "SSI: the part of an ABLE account that does not count as a resource",
+  "statement": "SSI does not count the first $100,000 in a person's ABLE account. Only the part over $100,000 counts as a resource.",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2014-12-19"
+      },
+      "status": "active",
+      "value": 10000000,
+      "legal_basis": [
+        {
+          "citation": "Public Law 113-295, division B, section 103(a)(2)",
+          "role": "sets",
+          "url": "https://www.congress.gov/113/plaws/publ295/PLAW-113publ295.pdf",
+          "quote": "shall be considered a resource of the designated beneficiary to the extent that such amount exceeds $100,000.",
+          "quote_sha256": "5310b761e799286d0cd9748501cdfe8fee53ce582e71b7510e047d53b4eef5d1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Public Law 113-295, division B, section 103(c)",
+          "role": "explains",
+          "url": "https://www.congress.gov/113/plaws/publ295/PLAW-113publ295.pdf",
+          "quote": "This section shall take effect on the date of the enactment of this Act.",
+          "quote_sha256": "ac9b749881eed24cb8b20be4e4fdefed15ce0fe8dae7d640c3c8d2ddc05d64f8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01130.740, section C.3",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501130740",
+          "quote": "Exclude up to and including $100,000 of the balance of funds in an ABLE account",
+          "quote_sha256": "d4e2a2b5ad12e5d44e812cb349ff0e4ff435229690e7a0521098e60cd7c16b8f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI: the part of an ABLE account that does not count as a resource",
+      "notes": "The law was enacted on December 19, 2014. When the part over $100,000 takes a person past the resource limit, SSI is suspended, not ended."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": 10000000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/ssi/ssi-able-account-exclusion.json"
+    }
+  ]
+}
