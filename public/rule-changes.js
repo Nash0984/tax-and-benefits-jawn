@@ -1,5 +1,5 @@
 // The rule changes page. The server builds the list from the rules that were loaded, so nothing here is kept by hand.
-import { legalStatusMark } from './legal-status.js';
+import { legalStatusMark, legalSteps } from './legal-status.js';
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
 
 const PAGE_SIZE = 25;
@@ -20,7 +20,6 @@ const WITHOUT_FIGURE = new Map([
 ]);
 const WITHOUT_REASON = new Map([
   ['new', 'This rule was not in the system before.'],
-  ['status', 'The source below made this change.'],
   ['ended', 'No reason was recorded. Check the source before you rely on the old rule.'],
 ]);
 
@@ -76,14 +75,21 @@ function whatChanged(change, today) {
     ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
       h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
   // Case results say when no status is recorded. Repeating that on every row here would bury the changes.
-  const standing = (change.legalStatuses ?? []).map(legalStatusMark);
+  const standing = (change.legalStatuses ?? []).map(change.kind === 'status' ? legalSteps : legalStatusMark);
   return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
 }
+
+const STEP_MEANING = new Map([
+  ['Proposed', 'The agency proposed this rule. It is not in effect.'],
+  ['Final', 'The rule was published as final.'],
+  ['Challenged in court', 'A lawsuit asks a court to set this rule aside. A lawsuit alone does not change the rule.'],
+  ['Stopped by a court', 'A court order stopped this rule.'],
+]);
 
 function why(change) {
   const source = change.source;
   return [
-    h('p', {}, change.why ?? WITHOUT_REASON.get(change.kind) ?? 'No reason was recorded. Read the source for the details.'),
+    h('p', {}, change.why ?? STEP_MEANING.get(change.kind === 'status' ? change.after : '') ?? WITHOUT_REASON.get(change.kind) ?? 'No reason was recorded. Read the source for the details.'),
     h('p', { class: 'change-source' }, 'Source: ', source?.url
       ? h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.citation, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'))
       : source?.citation ?? 'none recorded'),

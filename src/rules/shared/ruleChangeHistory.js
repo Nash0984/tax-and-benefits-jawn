@@ -51,7 +51,7 @@ export function listRuleChanges({ jurisdiction = '', program = '', kind = '', of
   // One row can cover several rules, so each status that differs is shown once.
   const statusesFor = (change) => {
     const on = change.starts && change.starts > today ? change.starts : today;
-    const found = change.kind === 'status' ? [] : change.rules.map((id) => release.legalStatus(id, change.jurisdiction, { on, asOf: today }))
+    const found = change.rules.map((id) => release.legalStatus(id, change.jurisdiction, { on, asOf: today }))
       .filter((status) => status && status.state !== 'not_recorded').map(({ orderOnDay, ...status }) => status);
     return [...new Map(found.map((status) => [JSON.stringify(status), status])).values()];
   };
