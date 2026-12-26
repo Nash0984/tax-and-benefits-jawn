@@ -72,9 +72,9 @@ new release corrects the figure, as the sign to remove the hold. A hold can also
 name one `place` that a wider rule answers wrongly for, such as Texas under a
 national rule. That rule still answers for every other jurisdiction.
 
-A version can carry `legal_status`: the day it was checked, and dated steps such as
-`proposed`, `final`, `challenged` or `stopped`. It describes the rule and never
-changes an answer.
+A version can carry `legal_status`, which says whether the rule is proposed, final,
+challenged in court or stopped by a court. Only a court order that covers everyone
+changes an answer. See [Legal status](#legal-status).
 
 The program packages in `rules/portfolio/` are older copies of some of the same
 checks. When every version of the matching shared rule is retired,
@@ -147,6 +147,53 @@ These are **policy-authoring tests**, not case evaluations or determinations.
 They do not change a case, activate policy, create a human decision or submit an
 application. Do not put personal information in fictional test inputs.
 
+## Rule changes page
+
+`/rule-changes.html` tells signed-in staff what changed in the rules, when it
+starts and why. `GET /api/shared-rules/changes` serves it with optional
+`jurisdiction`, `program`, `kind`, `offset` and `limit`. It opens at the agency's own
+jurisdiction, and it includes the places inside that jurisdiction and the federal
+rules. It holds no case data, so it needs a staff sign-in and no program assignment.
+
+- **A change** is a rule whose answer differs on the day the release was loaded, or on
+  the later day when a dated version starts. A new citation, a new note or a new
+  spelling of a fact name is not a change. An app setting that no law sets is not a
+  rule, so it is left out.
+- **The reason** is the rules library's own note, in `change.reason`.
+  `src/rules/shared/ruleChangeWords.js` leaves out sentences written for the library's
+  keepers, such as which tool asked for a figure. When nothing is left, the page says
+  that no reason was recorded.
+- **Units** are never guessed. A large number in a table with no stated unit is listed
+  as changed, without its figures.
+- The list starts with the release loaded on December 25, 2026. Earlier releases were
+  not compared.
+
+## Legal status
+
+A rule version can carry `legal_status`: the day someone last checked (`checked_on`)
+and dated `steps`, each with a `state`, a `citation` and a link. The states are
+`proposed`, `final`, `challenged` and `stopped`. The last step on or before a day is the
+status for that day. `src/rules/shared/legalStatus.js` reads it, and a release with a
+status that is not well formed does not load.
+
+- **A lawsuit is only a label.** It never changes an answer.
+- **A court order that covers everyone stops an answer.** From the day of the order, a
+  version that began before it returns `rule_stopped_by_court` and staff decide. A
+  version that begins on or after the order still answers, because the rules library
+  wrote it to say what applies now.
+- **An order that covers some people** keeps the answer and tells staff whom it covers.
+- **A rule with no recorded status** says "Legal status not recorded yet". The app never
+  works a status out from the wording of a rule.
+
+Staff see the status beside each check on a program case, in the package's list of rules,
+on the rule changes page, and in the owner's rule review. A case check that was copied
+from the library keeps the rule's id, so it takes that rule's status
+(`src/programs/ruleLegalStatus.js`). The app wrote 23 checks itself from published
+figures, such as 12 adult Medicaid income checks. No library rule is linked to them, and
+the screen says so. When an order covers a check on the day a case is for, the case and
+its renewals list it under what staff must settle. The applicant's copy of a case has no
+legal status and none of those reasons.
+
 ## Remaining integration work
 
 The existing case evaluation workflow still uses its existing package adapters.
@@ -199,6 +246,12 @@ installed jurisdiction hierarchy and the records that exist only in this
 application. Corrections are made in the rules repository, never here. It is a development operation, not an application startup task.
 A replacement is reviewed as a pull request. With `PA_SHARED_RULES_STORAGE=postgres`,
 run `npm run db:migrate:pa-shared-rules` for the new manifest before starting.
+
+`--replace` also compares the new release with the installed one and writes the
+result to `rules/rule-changes/`, one file for each release. Commit that file with
+the rules. The staff page `/rule-changes.html` reads it, and a test fails when the
+newest file does not end at the installed revision. See
+[Rule changes page](#rule-changes-page).
 
 Run focused behavior checks with:
 

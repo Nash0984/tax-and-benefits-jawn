@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { startTestServer } from './helpers/startTestServer.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
-import { emergencyOrderFamily } from '../src/programs/programEmergencyOrders.js';
+import { createProgramEmergencyOrders, emergencyOrderFamily } from '../src/programs/programEmergencyOrders.js';
+import { openDatabase } from '../src/database/openDatabase.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 
 // The test server's clock reads November 6, 2026.
@@ -201,6 +202,14 @@ test('only an administrator assigned to the programs records an order, and every
   await openCase(app, 'nj_tanf');
   app.db.prepare("DELETE FROM staff_program_assignments WHERE program_code='NJ_TANF' AND staff_id=(SELECT id FROM staff_users WHERE username='tester')").run();
   assert.equal((await post(app, ORDERS, order({ title: 'Second order' }))).json.error, 'staff_program_access_required');
+});
+
+test('an order is refused when the program assignments cannot be read', (t) => {
+  const db = openDatabase(':memory:'); t.after(() => db.close());
+  const orders = createProgramEmergencyOrders({ db, agencyId: 'agency', catalog: loadPortfolioCatalog(),
+    store: { now: () => '2026-11-06T15:00:00.000Z' } });
+  assert.throws(() => orders.record(order(), { id: 1, role: 'admin' }), { code: 'staff_program_access_required' });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM program_emergency_orders').get().n, 0);
 });
 
 test('every current program belongs to a family an order can name', () => {

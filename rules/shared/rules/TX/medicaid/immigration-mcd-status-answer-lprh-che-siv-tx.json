@@ -1,0 +1,226 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lprh-che-siv.tx",
+  "title": "Texas: Medicaid answer for 3 immigration statuses",
+  "description": "Texas answer in Medicaid for the statuses lprh, che, siv. Any other status takes the federal answer.",
+  "statement": "Texas gives Medicaid to adults in these groups for the first seven years after their legal date of entry. After that a green card holder needs 40 quarters of work or another exception such as a military tie. Children who live here lawfully are covered whatever their date of entry. Answer: Children, and adults for the first seven years after entry. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lprh (Green card holder who came as a refugee, asylee or entrant); che (Cuban or Haitian entrant); siv (Afghan or Iraqi special immigrant). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+                "quote_sha256": "9d257fe97e213374ad63177ca087fe3aeb27b60f72aff87ef50a2ae3fe38f590",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+                "quote_sha256": "4f6b4493e40a81519e75b6190b284b866f7e9ad167345390bf2a8e63eca66825",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+                "quote_sha256": "9d257fe97e213374ad63177ca087fe3aeb27b60f72aff87ef50a2ae3fe38f590",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+                "quote_sha256": "4f6b4493e40a81519e75b6190b284b866f7e9ad167345390bf2a8e63eca66825",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+                "quote_sha256": "9d257fe97e213374ad63177ca087fe3aeb27b60f72aff87ef50a2ae3fe38f590",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "explains",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+                "quote_sha256": "4f6b4493e40a81519e75b6190b284b866f7e9ad167345390bf2a8e63eca66825",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+          "quote_sha256": "9d257fe97e213374ad63177ca087fe3aeb27b60f72aff87ef50a2ae3fe38f590",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+          "quote_sha256": "4f6b4493e40a81519e75b6190b284b866f7e9ad167345390bf2a8e63eca66825",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+          "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+          "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The national answer is a plain yes, and the Texas handbook limits these groups to the first seven years after entry."
+      },
+      "notes": "Since October 1, 2026 a person in these groups must also hold a green card or be a Cuban or Haitian entrant. The September 2026 bulletin does not say that the seven years changed, and the handbook is due to be updated in February 2027.",
+      "title": "Texas: Medicaid answer for 3 immigration statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Cuban or Haitian entrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant in Texas: Some people or some places",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/medicaid/immigration-mcd-status-answer-lprh-che-siv-tx.json"
+    }
+  ]
+}

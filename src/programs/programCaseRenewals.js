@@ -515,7 +515,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
         completeEligibilityDetermination: false, staffDeterminationRequired: true,
-        ...staffReviewReasons(pkg, caseRow.jurisdiction_code, row.effective_on, row.event_type),
+        ...staffReviewReasons(pkg, caseRow.jurisdiction_code, row.effective_on, row.event_type, clock()),
         explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
       const current = findEvent(caseId, eventId);
       assertEventVersion(current, row.version);

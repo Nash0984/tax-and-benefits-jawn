@@ -6,6 +6,7 @@ import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
 import { residentFactLine, residentFactRequest } from '../../public/residentFactWords.js';
 import { communityEngagementGap, isMedicaidProgramCode } from './communityEngagementNotice.js';
+import { courtOrderGaps, legalStatusDays } from './ruleLegalStatus.js';
 
 export const MEDICAID_EX_PARTE_RULE_ID = 'medicaid.renewal.ex-parte-sufficiency';
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -157,7 +158,7 @@ function validRuleFactValue(value, unit) {
   return false;
 }
 
-function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
+function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn, reviewedAt) {
   const gaps = [];
   if (!pkg || !sameCode(pkg.jurisdictionCode, jurisdiction)) {
     return [{
@@ -185,6 +186,7 @@ function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
   }
   const engagementGap = communityEngagementGap(pkg, jurisdiction, effectiveOn, 'renewal');
   if (engagementGap) gaps.push(engagementGap);
+  gaps.push(...courtOrderGaps(pkg, legalStatusDays(effectiveOn, new Date(reviewedAt))));
   if (pkg.manualRules?.length) {
     gaps.push({
       criterion: `The Medicaid package for ${jurisdiction} has criteria that require staff review.`,
@@ -363,7 +365,7 @@ export async function evaluateMedicaidExParteRenewal({
     ? availableNonMagiGroups.find((group) => group.id === reviewInput.coverageGroup) ?? null
     : null;
   const magiPackageGaps = reviewInput.pathway === 'magi'
-    ? medicaidMagiPackageGaps(pkg, caseRow.jurisdiction_code, reviewInput.effectiveOn)
+    ? medicaidMagiPackageGaps(pkg, caseRow.jurisdiction_code, reviewInput.effectiveOn, reviewedAt)
     : [];
   const requiredNames = reviewInput.pathway === 'magi'
     ? (pkg?.requiredFacts ?? [])

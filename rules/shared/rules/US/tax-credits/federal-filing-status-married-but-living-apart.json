@@ -1,0 +1,179 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.filing-status.married-but-living-apart",
+  "title": "Married person who lives apart and is treated as not married (26 U.S.C. 7703(b))",
+  "statement": "A married person is treated as not married when they file a separate return, paid more than half the cost of the home, their child lived there more than half the year, they can claim that child, and their spouse did not live there in the last 6 months of the year.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "files_separate_return",
+      "unit": "bool"
+    },
+    {
+      "fact": "paid_over_half_cost_of_home",
+      "unit": "bool"
+    },
+    {
+      "fact": "own_child_lived_in_home_over_half_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "can_claim_own_child_or_only_custody_release_prevents_it",
+      "unit": "bool"
+    },
+    {
+      "fact": "spouse_lived_in_home_in_last_6_months",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2005-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "files_separate_return"
+            },
+            {
+              "fact": "paid_over_half_cost_of_home"
+            },
+            {
+              "fact": "own_child_lived_in_home_over_half_year"
+            },
+            {
+              "fact": "can_claim_own_child_or_only_custody_release_prevents_it"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "spouse_lived_in_home_in_last_6_months"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7703(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7703",
+          "quote": "principal place of abode of a child (within the meaning of section 152(f)(1)) with respect to whom such individual is entitled to a deduction for the taxable year under section 151 (or would be so entitled but for section 152(e))",
+          "quote_sha256": "62849565f9640e6cf49b642c723462e14448e8c69929cd63bdb2db478ba3c96c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "26 U.S.C. 7703(b)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7703",
+          "quote": "such individual furnishes over one-half of the cost of maintaining such household during the taxable year, and",
+          "quote_sha256": "98e9e5802bc0bd1d882c3a5250a3a78f4fc7a0e594af7a50f5551a518bc6f795",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "26 U.S.C. 7703(b)(3)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7703",
+          "quote": "spouse is not a member of such household",
+          "quote_sha256": "704bb6f62f870d732bf6436b3b7469321d88a05dc90cfc48c74c5febeb7283eb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pub. L. 108-311, sec. 208 (note under 26 U.S.C. 2)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s2",
+          "quote": "shall apply to taxable years beginning after December 31, 2004.",
+          "quote_sha256": "b2c8f532ac9b159db2b3d0b32533ec3dbd21604995d979a53e8041aecb5d6864",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS Publication 501 (2025), Considered Unmarried",
+          "role": "explains",
+          "url": "https://www.irs.gov/publications/p501",
+          "quote": "Your home was the main home of your child, stepchild, or foster child for more than half the year.",
+          "quote_sha256": "bad4f77f0b50aa95a78c74414551f7e74d9fdd4ecd03a74e80012c3f83599c95",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The head of household rule left this exception out."
+      },
+      "title": "Married person who lives apart and is treated as not married (26 U.S.C. 7703(b))",
+      "notes": "The child must be the person's own child, stepchild, adopted child or eligible foster child (26 U.S.C. 152(f)(1)). A grandchild, brother or sister does not count here. A child still counts when the only reason the person can't claim them is that the other parent may claim them under section 152(e). A spouse who is away for a short time, as for illness, school or military service, still counts as living in the home. The rule is older; this version starts with the words now in force."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Spouse moved out in May, child lives with the filer",
+      "on": "2026-12-31",
+      "facts": {
+        "files_separate_return": true,
+        "paid_over_half_cost_of_home": true,
+        "own_child_lived_in_home_over_half_year": true,
+        "can_claim_own_child_or_only_custody_release_prevents_it": true,
+        "spouse_lived_in_home_in_last_6_months": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Spouse moved out in August",
+      "on": "2026-12-31",
+      "facts": {
+        "files_separate_return": true,
+        "paid_over_half_cost_of_home": true,
+        "own_child_lived_in_home_over_half_year": true,
+        "can_claim_own_child_or_only_custody_release_prevents_it": true,
+        "spouse_lived_in_home_in_last_6_months": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Files a joint return",
+      "on": "2026-12-31",
+      "facts": {
+        "files_separate_return": false,
+        "paid_over_half_cost_of_home": true,
+        "own_child_lived_in_home_over_half_year": true,
+        "can_claim_own_child_or_only_custody_release_prevents_it": true,
+        "spouse_lived_in_home_in_last_6_months": false
+      },
+      "expect": false
+    },
+    {
+      "name": "The child who lives there is a grandchild",
+      "on": "2026-12-31",
+      "facts": {
+        "files_separate_return": true,
+        "paid_over_half_cost_of_home": true,
+        "own_child_lived_in_home_over_half_year": false,
+        "can_claim_own_child_or_only_custody_release_prevents_it": true,
+        "spouse_lived_in_home_in_last_6_months": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/tax-credits/federal-filing-status-married-but-living-apart.json"
+    }
+  ]
+}

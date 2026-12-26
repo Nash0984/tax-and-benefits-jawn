@@ -58,6 +58,11 @@ export class JurisdictionTree {
     return this.#byCode.has(ruleCode(id));
   }
 
+  /** The name people use for a jurisdiction, or its code when the tree does not hold it. */
+  name(id) {
+    return this.#byCode.get(ruleCode(id))?.name ?? id;
+  }
+
   isWithin(descendant, ancestor) {
     return this.chain(descendant).some(({ id }) => ruleCode(id) === ruleCode(ancestor));
   }

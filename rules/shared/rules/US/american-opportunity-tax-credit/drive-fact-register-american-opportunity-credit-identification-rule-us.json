@@ -20,7 +20,7 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": "Student SSN and institution EIN required",
+      "value": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent. The return must also show the school's employer identification number.",
       "legal_basis": [
         {
           "citation": "26 U.S.C. 25A(g)(1); P.L. 119-21 sec. 70606",
@@ -28,26 +28,58 @@
           "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
           "quote": "(A) Social security number requirement.--No credit shall be allowed under subsection (a) to an individual unless the individual includes on the return of tax for the taxable year--(i) such individual's social security number ... (B) Institution.--No American Opportunity Tax Credit shall be allowed under this section unless the taxpayer includes the employer identification number of any institution",
           "quote_sha256": "3da11ec3943ac5c1a6f2e2b937250a6666df66efe5409826bceb263f06ab7b7a"
+        },
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(A)(ii), as amended by P.L. 119-21 sec. 70606(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "in the case of a credit with respect to the qualified tuition and related expenses of an individual other than the taxpayer or the taxpayer's spouse, the name and social security number of such individual.",
+          "quote_sha256": "56c549b4729e43321ae1224e893b47981c2aa1e453f8c4fcbc1d4f875b73f5aa",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "P.L. 119-21 sec. 70606(c)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "The amendments made by this section shall apply to taxable years beginning after December 31, 2025.",
+          "quote_sha256": "338f9e380a6af7798c6e5045e5efb9a7ea2c5be9f70d8d7cf6208a07e2f72333",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, New Social Security number requirements for education tax credits",
+          "role": "explains",
+          "url": "https://www.irs.gov/tax-professionals/eitc-central/new-social-security-number-requirements-for-education-tax-credits",
+          "quote": "The taxpayer or their spouse (if filing jointly) and the student (if the student is a dependent) must have a valid SSN issued by the Social Security Administration before the due date of the tax return, including extensions. A valid SSN is one that is valid for employment in the United States.",
+          "quote_sha256": "ad1624714a90ab0af79a75dcabc92ee667f195684de091ef124cd79de2ee323b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, Understanding your CP321L notice",
+          "role": "explains",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp321l-notice",
+          "quote": "If you are filing a joint return, only one spouse is required to have a valid SSN. The other spouse can have an ITIN.",
+          "quote_sha256": "7eb3b599b1c919a4692e44f653edbbbab6e20fe64f9701e4c9040aee448c0f9c",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The value named only the student's number and the school's. The filer needs a work-valid Social Security number too, from tax year 2026."
       },
       "title": "American Opportunity credit identification rule",
-      "notes": "Effective for taxable years beginning after Dec. 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+      "notes": "For tax years that begin after December 31, 2025. A student who is the filer or the spouse has no separate requirement. An ITIN no longer qualifies the filer. federal.lifetime-learning-credit.identification-rule gives the rule for the other education credit."
     },
     {
       "effective": {
         "from": "2027-01-01"
       },
       "status": "active",
-      "value": "Student SSN and institution EIN required",
+      "value": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent. The return must also show the school's employer identification number.",
       "legal_basis": [
         {
           "citation": "26 U.S.C. 25A(g)(1)(A)",
@@ -66,19 +98,51 @@
           "quote": "No American Opportunity Tax Credit shall be allowed under this section unless the taxpayer includes the employer identification number of any institution to which the taxpayer paid qualified tuition and related expenses taken into account under this section on the return of tax for the taxable year.",
           "quote_sha256": "56c07cdbe6c29a4dc07207ea9845503f6516d72425ebaff3687a77d1b46f8cbe",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(A)(ii), as amended by P.L. 119-21 sec. 70606(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "in the case of a credit with respect to the qualified tuition and related expenses of an individual other than the taxpayer or the taxpayer's spouse, the name and social security number of such individual.",
+          "quote_sha256": "56c549b4729e43321ae1224e893b47981c2aa1e453f8c4fcbc1d4f875b73f5aa",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "P.L. 119-21 sec. 70606(c)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "The amendments made by this section shall apply to taxable years beginning after December 31, 2025.",
+          "quote_sha256": "338f9e380a6af7798c6e5045e5efb9a7ea2c5be9f70d8d7cf6208a07e2f72333",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, New Social Security number requirements for education tax credits",
+          "role": "explains",
+          "url": "https://www.irs.gov/tax-professionals/eitc-central/new-social-security-number-requirements-for-education-tax-credits",
+          "quote": "The taxpayer or their spouse (if filing jointly) and the student (if the student is a dependent) must have a valid SSN issued by the Social Security Administration before the due date of the tax return, including extensions. A valid SSN is one that is valid for employment in the United States.",
+          "quote_sha256": "ad1624714a90ab0af79a75dcabc92ee667f195684de091ef124cd79de2ee323b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "IRS, Understanding your CP321L notice",
+          "role": "explains",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp321l-notice",
+          "quote": "If you are filing a joint return, only one spouse is required to have a valid SSN. The other spouse can have an ITIN.",
+          "quote_sha256": "7eb3b599b1c919a4692e44f653edbbbab6e20fe64f9701e4c9040aee448c0f9c",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The value named only the student's number and the school's. The filer needs a work-valid Social Security number too, from tax year 2026."
       },
       "title": "American Opportunity credit identification rule",
-      "notes": "The law also needs the filer's own Social Security number. No end date because the law has none."
+      "notes": "For tax years that begin after December 31, 2025. A student who is the filer or the spouse has no separate requirement. An ITIN no longer qualifies the filer. federal.lifetime-learning-credit.identification-rule gives the rule for the other education credit."
     }
   ],
   "tests": [
@@ -86,7 +150,13 @@
       "name": "In force on 2027-01-05",
       "on": "2027-01-05",
       "facts": {},
-      "expect": "Student SSN and institution EIN required"
+      "expect": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent. The return must also show the school's employer identification number."
+    },
+    {
+      "name": "Tax year 2026",
+      "on": "2026-12-31",
+      "facts": {},
+      "expect": "A Social Security number that is valid for work and was issued before the due date of the return, including extensions, for the filer (one spouse is enough on a joint return) and for a student who is a dependent. The return must also show the school's employer identification number."
     }
   ],
   "origin": [

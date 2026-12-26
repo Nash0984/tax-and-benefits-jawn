@@ -4,6 +4,7 @@ import { runZ3 } from '../z3Engine.js';
 import { reviewMark, settingMark } from './currentness.js';
 import { requiredFacts } from './requiredFacts.js';
 import { inspectRuleSources } from './sourceEvidence.js';
+import { legalStatusOn } from './legalStatus.js';
 
 const marks = (evidence) => ({ ...reviewMark(evidence?.reviewMark), ...settingMark(evidence?.settingMark) });
 
@@ -21,7 +22,10 @@ export async function evaluateSharedRules(request, { release = installedSharedRu
     }
     const notYetReviewed = compiled.rules.filter(({ record, versionIndex }) =>
       inspectRuleSources(record, record.versions[versionIndex]).missingReviewEvidence).map(({ record }) => record.id);
-    return { status: 'completed', values: result.values, notYetReviewed,
+    const today = new Date().toISOString().slice(0, 10);
+    const legalStatuses = compiled.rules.map(({ record, versionIndex }) =>
+      ({ ruleId: record.id, jurisdiction: record.jurisdiction, ...legalStatusOn(record.versions[versionIndex], today) }));
+    return { status: 'completed', values: result.values, notYetReviewed, legalStatuses,
       evidence: { ...compiled, solver: result }, humanDecision: null, ...marks(compiled) };
   } catch (error) {
     if (!(error instanceof SharedRuleError)) throw error;
