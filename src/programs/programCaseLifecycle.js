@@ -5,6 +5,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { onFileRecord, requestedFacts } from './informationOnFile.js';
+import { dueDateChanges } from './programEmergencyOrders.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_information_request', message); };
 const validText = (value, min = 1, max = 1500) => typeof value === 'string'
@@ -15,6 +16,7 @@ export function programRequests(db, agencyId, id, applicant = false) {
     WHERE agency_id=? AND case_id=? ORDER BY requested_at DESC,rowid DESC`).all(agencyId, id).map((item) => {
     const response = item.response_json ? JSON.parse(item.response_json) : null;
     return { id: item.id, items: JSON.parse(item.items_json), dueOn: item.due_on,
+      dueDateChanges: dueDateChanges(db, agencyId, 'information_request', item.id),
       responsibleParty: item.responsible_party, status: item.status, requestedAt: item.requested_at,
       respondedAt: item.responded_at, response: response && (applicant
         ? { note: response.note, at: response.at } : response),
@@ -55,7 +57,7 @@ export function programLifecycle(db, agencyId, row, applicant = false) {
     appealRequestCount: reviewRequests.length };
 }
 
-export function createProgramCaseLifecycle({ db, agencyId, store }) {
+export function createProgramCaseLifecycle({ db, agencyId, store, emergencyOrders }) {
   const own = (id, person) => {
     const row = store.find(id);
     if (row.person_id !== person.personId) throw new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
@@ -93,6 +95,7 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
       store.audit(actorIdentifier(user), 'program.information_requested', row, {
         requestId, itemsHash: evidenceHash(items), dueOn, responsibleParty: body.responsibleParty,
         onFileHash: evidenceHash(onFileAtRequest), askedAgain: asked.filter(({ reason }) => reason).map(({ name, reason }) => ({ name, reason })) });
+      emergencyOrders?.applyToCase(id);
     });
     return store.view(id);
   }

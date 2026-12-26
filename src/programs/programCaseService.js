@@ -13,6 +13,7 @@ import { actorIdentifier } from '../audit/actorIdentity.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
+import { createProgramEmergencyOrders } from './programEmergencyOrders.js';
 import { createSharedPolicyService } from '../rules/shared/service.js';
 import { applicationReportedFacts } from '../applications/applicationReportedFacts.js';
 
@@ -31,10 +32,11 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const caseEvidence = createProgramCaseEvidence({ db, agencyId, store, environment, clock, partnerRules });
-  const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
-  const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
+  const emergencyOrders = createProgramEmergencyOrders({ db, agencyId, store, catalog, access });
+  const lifecycle = createProgramCaseLifecycle({ db, agencyId, store, emergencyOrders });
+  const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access, emergencyOrders });
   const renewals = createProgramCaseRenewals({
-    db, agencyId, environment, store, catalog, documentStore, clock, solver, access, medicaidRenewalRuleStore,
+    db, agencyId, environment, store, catalog, documentStore, clock, solver, access, medicaidRenewalRuleStore, emergencyOrders,
   });
   const staffActor = actorIdentifier;
   const syntheticOnly = () => {
@@ -246,6 +248,11 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     attest: (id, body, person) => { syntheticOnly(); return lifecycle.file(id, body, person); },
     listLifecycleDeadlines: renewals.listDeadlines,
     listLifecycleQueue: renewals.listQueue,
+    listEmergencyOrders: emergencyOrders.list,
+    previewEmergencyOrder: (body, user) => { syntheticOnly(); return emergencyOrders.preview(body, user); },
+    recordEmergencyOrder: (body, user) => { syntheticOnly(); return emergencyOrders.record(body, user); },
+    recordEmergencyOrderApproval: (id, body, user) => { syntheticOnly(); return emergencyOrders.recordApproval(id, body, user); },
+    endEmergencyOrder: (id, body, user) => { syntheticOnly(); return emergencyOrders.end(id, body, user); },
     configureLifecycleDeadline: (body, user) => renewals.configureDeadline(body, user),
     createLifecycleEvent: (id, body, person) => { syntheticOnly(); return renewals.createEvent(id, body, person); },
     saveLifecycleEvent: (id, eventId, body, person) => { syntheticOnly(); return renewals.saveEvent(id, eventId, body, person); },

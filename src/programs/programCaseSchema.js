@@ -169,6 +169,52 @@ CREATE TABLE IF NOT EXISTS program_lifecycle_deadlines (
 );
 CREATE INDEX IF NOT EXISTS program_lifecycle_deadline_lookup
   ON program_lifecycle_deadlines(agency_id,package_id,event_type,effective_from,effective_to,revision);
+CREATE TABLE IF NOT EXISTS program_emergency_orders (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  issued_by TEXT NOT NULL,
+  issued_on TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  families_json TEXT NOT NULL CHECK(json_valid(families_json)),
+  jurisdiction_code TEXT,
+  kinds_json TEXT NOT NULL CHECK(json_valid(kinds_json)),
+  due_from TEXT NOT NULL,
+  due_through TEXT NOT NULL CHECK(due_through>=due_from),
+  new_due_on TEXT NOT NULL CHECK(new_due_on>due_through),
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  ended_at TEXT,
+  ended_by TEXT,
+  end_note TEXT
+);
+CREATE INDEX IF NOT EXISTS program_emergency_orders_agency ON program_emergency_orders(agency_id,ended_at,created_at);
+CREATE TABLE IF NOT EXISTS program_emergency_order_approvals (
+  order_id TEXT NOT NULL REFERENCES program_emergency_orders(id),
+  agency_id TEXT NOT NULL,
+  family_id TEXT NOT NULL,
+  reference TEXT NOT NULL,
+  approved_on TEXT NOT NULL,
+  source_url TEXT,
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY(order_id,family_id)
+);
+CREATE TABLE IF NOT EXISTS program_due_date_changes (
+  sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+  agency_id TEXT NOT NULL,
+  order_id TEXT NOT NULL REFERENCES program_emergency_orders(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  kind TEXT NOT NULL CHECK(kind IN ('renewal','change_report','information_request','review_request')),
+  subject_id TEXT NOT NULL,
+  previous_due_on TEXT NOT NULL,
+  new_due_on TEXT NOT NULL CHECK(new_due_on>previous_due_on),
+  changed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_due_date_changes_subject
+  ON program_due_date_changes(agency_id,kind,subject_id,sequence);
+CREATE INDEX IF NOT EXISTS program_due_date_changes_order ON program_due_date_changes(agency_id,order_id,kind);
 CREATE TABLE IF NOT EXISTS program_case_lifecycle_events (
   id TEXT PRIMARY KEY,
   case_id TEXT NOT NULL REFERENCES program_cases(id),

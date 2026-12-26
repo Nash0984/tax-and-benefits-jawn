@@ -267,8 +267,47 @@ try {
     await evaluate("document.activeElement?.blur();document.querySelector('#information-on-file').scrollIntoView()");
     await browser.screenshot(name);
   }
+
+  // One emergency order moves the due date on an open request. Staff check the count first, and the case says why it moved.
+  const inDays = (count) => new Date(Date.now() + count * 86400000).toISOString().slice(0, 10);
+  const lateCase = await post('/api/program-cases', { packageId: selected.id, policyDate: today });
+  await post(`/api/program-cases/${lateCase.id}/information-requests`, { version: lateCase.version, items: ['A recent pay statement.'],
+    dueOn: inDays(10), responsibleParty: 'applicant' });
+  await navigate(`${app.baseUrl}/program-cases.html#emergency-orders`);
+  await wait("!!document.querySelector('#emergency-order-form')");
+  await evaluate("document.querySelector('.pc-order-new > summary').click()");
+  for (const [id, value] of [['order-title', 'Executive Order 26-08'], ['order-issued-by', 'Governor'], ['order-issued-on', today],
+    ['order-source', 'https://example.gov/orders/26-08'], ['order-reason', 'Flooding closed county offices.'],
+    ['order-due-from', today], ['order-due-through', inDays(30)], ['order-new-due', inDays(60)]]) await set(id, value);
+  const tick = (name, value) => evaluate(`document.querySelector('input[name="${name}"][value="${value}"]').click()`);
+  assert.equal(await evaluate("document.querySelector('#order-snap-reference').closest('fieldset').hidden"), true);
+  await tick('families', 'SNAP');
+  assert.equal(await evaluate("document.querySelector('#order-snap-reference').closest('fieldset').hidden"), false, 'SNAP asks for the federal approval');
+  assert.match(await evaluate("document.querySelector('#order-snap-reference').closest('fieldset').textContent"), /Only the Food and Nutrition Service can waive one\. 7 CFR 272\.3\(c\)/);
+  await tick('families', 'MEDICAID'); await tick('kinds', 'information_request');
+  await responsive('Emergency order form');
+  await click('Check which dates this moves');
+  await wait("document.querySelector('.pc-order-result').textContent.includes('This moves 1 due date to')");
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 2350, deviceScaleFactor: 1, mobile: false });
+  await evaluate("document.activeElement?.blur();document.querySelector('.pc-emergency-orders').scrollIntoView()");
+  await browser.screenshot('emergency-order-form');
+  await click('Record the order and move 1 due date');
+  await wait("document.querySelector('.pc-order-card')?.textContent.includes('1 due date moved to')");
+  assert.match(await evaluate("document.querySelector('.pc-order-card').textContent"), /In force.*Flooding closed county offices\..*\(1 information request\).*Record the federal approval for Food assistance \(SNAP\)/s);
+  await responsive('Recorded emergency order');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await evaluate("document.activeElement?.blur();document.querySelector('.pc-emergency-orders').scrollIntoView()");
+  await browser.screenshot('emergency-orders');
+  await navigate(`${app.baseUrl}/program-cases.html?case=${lateCase.id}`);
+  await wait("!!document.querySelector('.pc-due-date-moved')");
+  assert.match(await evaluate("document.querySelector('.pc-due-date-moved').textContent"),
+    /^Due date moved from .+ to .+Executive Order 26-08, issued by Governor on .+\. Flooding closed county offices\. Read the order$/);
+  await responsive('Case with a moved due date');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await evaluate("document.activeElement?.blur();document.querySelector('.pc-due-date-moved').closest('section').scrollIntoView()");
+  await browser.screenshot('emergency-order-on-case');
   assert.deepEqual(browser.exceptions, []);
-  console.log('Program case browser passed: staff create, information on file before a request, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
+  console.log('Program case browser passed: staff create, information on file before a request, an emergency order that moves a due date, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {
   await browser.close(); await app.close();
 }

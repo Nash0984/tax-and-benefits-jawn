@@ -1,5 +1,6 @@
 import { h } from './shared.js';
 import { evidenceHelp, reviewMarkNote, snapshotMatchLabel } from './evidence-help.js';
+import { dueDateMoves, movedDueOn } from './emergency-orders.js';
 import { onFileReminder } from './information-on-file.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
@@ -88,7 +89,8 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
     reviewMarkNote(revision),
     h('p', { class: 'pc-source' }, `Type: ${statusLabel(revision.kind)}`),
     savedRecordCheck(revision.snapshotReproducible, revision.snapshotHash, applicant, 'This notice'),
-    revision.appealDeadlineOn ? h('p', {}, `Appeal date recorded: ${formatDate(revision.appealDeadlineOn)}. This is not a legal deadline determination.`) : null,
+    revision.appealDeadlineOn ? h('p', {}, `Appeal date recorded: ${formatDate(movedDueOn(revision.appealDeadlineOn, revision.dueDateChanges))}. This is not a legal deadline determination.`) : null,
+    dueDateMoves(revision.dueDateChanges),
     revision.deadlineSource ? h('p', { class: 'pc-source' },
       `Deadline source: ${revision.deadlineSource.title} · ${revision.deadlineSource.url} · checked ${formatDate(revision.deadlineSource.checkedOn)}`) : null);
   if (!applicant && revision.reviewNote) card.append(h('p', {}, `Staff review note: ${revision.reviewNote}`));
@@ -166,7 +168,8 @@ function appealCard(appeal, applicant, actions) {
     reviewMarkNote(appeal),
     appeal.accessNeeds ? h('p', {}, h('strong', {}, 'Access needs: '), appeal.accessNeeds) : null,
     savedRecordCheck(appeal.evidenceSnapshotReproducible, appeal.evidenceHash, applicant, 'This request for review'),
-    appeal.appealDeadlineOn ? h('p', { class: 'pc-muted' }, `Notice recorded date: ${formatDate(appeal.appealDeadlineOn)}. The agency must confirm applicable deadlines.`) : null);
+    appeal.appealDeadlineOn ? h('p', { class: 'pc-muted' }, `Notice recorded date: ${formatDate(movedDueOn(appeal.appealDeadlineOn, appeal.dueDateChanges))}. The agency must confirm applicable deadlines.`) : null,
+    dueDateMoves(appeal.dueDateChanges));
   if (!applicant) {
     card.append(h('details', { class: 'disclosure' },
       h('summary', {}, 'Open the case and decision evidence saved with this request'),

@@ -1,5 +1,6 @@
 import { h } from './shared.js';
 import { onFileWhenAsked } from './information-on-file.js';
+import { dueDateMoves } from './emergency-orders.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('p', { class: 'hint' }, hint) : null);
@@ -20,7 +21,8 @@ export function caseLifecyclePanel(view, applicant, actions) {
       h('h4', {}, request.status === 'open' ? 'Information needed' : 'Information response received'),
       h('ul', {}, request.items.map((item) => h('li', {}, item))),
       h('p', {}, `To be answered by: ${request.responsibleParty === 'staff' ? 'Agency staff' : 'Applicant'}`),
-      h('p', {}, request.dueOn ? `Due ${new Date(`${request.dueOn}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}` : 'No due date set'));
+      h('p', {}, request.dueOn ? `Due ${new Date(`${request.dueOn}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}` : 'No due date set'),
+      dueDateMoves(request.dueDateChanges));
     if (request.response) entry.append(h('p', {}, request.response.note),
       h('p', { class: 'pc-muted' }, `Received ${date(request.respondedAt)}`));
     if (!applicant && request.onFile) entry.append(onFileWhenAsked(request, view));
