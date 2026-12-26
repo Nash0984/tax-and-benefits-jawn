@@ -1,0 +1,190 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.wa",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Washington State",
+  "statement": "The programs in Washington State that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Apple Health for Pregnant Individuals (noncitizen group), then After-Pregnancy Coverage and After-Pregnancy Coverage for people not lawfully present (programs N24 and N27). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Apple Health for Pregnant Individuals (noncitizen group), then After-Pregnancy Coverage",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 210,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 215,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The rule prints no test about other insurance.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Washington Healthplanfinder",
+            "takes_applications_only_before_the_birth": false
+          },
+          {
+            "program_name": "After-Pregnancy Coverage for people not lawfully present (programs N24 and N27)",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 210,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 215,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "No rule about private insurance is printed; the person must not be on another Apple Health program.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Washington Healthplanfinder",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Washington CHIP State Plan Amendment WA-24-5000, effective November 1, 2024",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/WA-24-3000-and-WA-24-5000.pdf",
+          "quote": "SPA WA-24-5000 increases the income level from 193 to 210 percent of the federal poverty level (FPL) for the from-conception-to-end-of-pregnancy (FCEP) population.",
+          "quote_sha256": "06e5d070684defdfd0c28558a07c2386e558be262e15754c32de347d17020503",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WAC 182-505-0115(2)",
+          "role": "explains",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=182-505-0115",
+          "quote": "A noncitizen pregnant person who does not meet the requirements in subsection (1)(a) or (b) of this section is eligible for apple health pregnancy coverage if they meet countable income standards for CN or MN coverage as described in subsection (1)(d) of this section.",
+          "quote_sha256": "4dea544d1611573204eb2f4ba804f31f277ffe661803bf2ffa564c58bead804d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WAC 182-505-0115(4)",
+          "role": "explains",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=182-505-0115",
+          "quote": "A person who was eligible for and covered under any CN or MN scope of coverage apple health program on the last day of pregnancy remains continuously eligible for after-pregnancy coverage for 12 months, beginning the month after their pregnancy ends.",
+          "quote_sha256": "60ac4e339041a66d45d86b481bc4925693127b5b54be2b1f26ca10e20043675f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington Apple Health Eligibility Overview, 22-315 (April 2026)",
+          "role": "explains",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/22-315.pdf",
+          "quote": "This program provides CN coverage to pregnant individuals with countable income at or below 215 percent of the FPL without regard to citizenship or immigration status.",
+          "quote_sha256": "fc7640d410d278300550039f416b21c45fd338fc26b4be6f0691ad9ed80e468c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington Health Care Authority, After-Pregnancy Coverage webinar (March 2025)",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/webinar-march-2025.pdf",
+          "quote": "Have countable income equal to or below 210% of the federal poverty level, and Not be active in another Apple Health program. Immigration status does not apply.",
+          "quote_sha256": "ae45d7b96e30d89c42ba3d447d16e1eb239d18430aa1bc3502f7f63226901399",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington HCA, Medical Coverage Groups Used in LTSS (June 10, 2024), N27",
+          "role": "explains",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/Medicaid-Programs-LTSS%20Chart.pdf",
+          "quote": "State funded-Categorically Needy, After- Pregnancy, not lawfully present, not Medicaid eligible during pregnancy",
+          "quote_sha256": "f11025b94c8a2f2b5cfc930b7487e78e37db596ddecd92bba3b0bb482f7354db",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington CHIP State Plan Amendment WA-24-5000, effective November 1, 2024; same chart, N24",
+          "role": "explains",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/Medicaid-Programs-LTSS%20Chart.pdf",
+          "quote": "Categorically Needy, After-Pregnancy, not lawfully present|State funds CN",
+          "quote_sha256": "620b90608c4fc226dbd8fd6d6f86ff397d06b647cb773fa285dae0a511e244ac",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WAC 182-505-0115(6)",
+          "role": "explains",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=182-505-0115",
+          "quote": "Apply any time during their 12-month postpartum period to receive ongoing medical coverage until the end of the 12th month after their pregnancy ends.",
+          "quote_sha256": "2d1d9d8905e6bf1a6aec3a6d18764ff23ff5f18f3aa0abefd0984bf6886ac57e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington Apple Health Eligibility Overview, 22-315 (April 2026)",
+          "role": "explains",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/22-315.pdf",
+          "quote": "This program provides CN coverage to individuals with income at or below 215 percent of the FPL, regardless of immigration status.",
+          "quote_sha256": "2af9a29aedb52ebc3174c96c7acf62faded846330ce9919926105d538ea8d44e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Washington HCA, Apple Health coverage options for noncitizens (November 19, 2026)",
+          "role": "explains",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/ah-coverage-options-noncitizens-nov-19-2026.pdf",
+          "quote": "After-Pregnancy Coverage is postpartum follow-up care and provides additional health care services at no cost to the client",
+          "quote_sha256": "8902f3ce0ca3cd5fb8a40f2a0bce060b962e8d0b40b2efef39405850604a96a4",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Apple Health for Pregnant Individuals (noncitizen group), then After-Pregnancy Coverage: Whatever the citizenship or immigration status. The program began 2024-11-01. After-Pregnancy Coverage for people not lawfully present (programs N24 and N27): Not a test. The program began 2024-11-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Washington State"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Washington State on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Apple Health for Pregnant Individuals (noncitizen group), then After-Pregnancy Coverage",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 210,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 215,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The rule prints no test about other insurance.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Washington Healthplanfinder",
+            "takes_applications_only_before_the_birth": false
+          },
+          {
+            "program_name": "After-Pregnancy Coverage for people not lawfully present (programs N24 and N27)",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 210,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 215,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "No rule about private insurance is printed; the person must not be on another Apple Health program.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Washington Healthplanfinder",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WA/chip/pregnancy-coverage-beyond-medicaid-wa.json"
+    }
+  ]
+}

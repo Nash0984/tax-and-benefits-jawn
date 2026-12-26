@@ -1,0 +1,124 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ne",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Nebraska",
+  "statement": "The programs in Nebraska that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: 599 CHIP. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "599 CHIP",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 197,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 202,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered if the pregnant person has creditable health insurance; a plan with no prenatal or maternity care does not count.",
+            "cost": "No copays: Nebraska Medicaid exempts pregnant people (the page does not name 599 CHIP).",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "iServe Nebraska",
+            "takes_applications_only_before_the_birth": null,
+            "leaves_out_the_income_of_a_pregnant_minors_parents": true
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Nebraska CHIP state plan page CS9",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/CHIP_CS9.pdf",
+          "quote": "The statewide income standard is: From zero up to 197 % FPL",
+          "quote_sha256": "91ca895bed6197a89c4e3902a4b17020b3afb7fc15cddbf5a8b1e6f9f89cf020",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nebraska 477-000-012 (October 29, 2026)",
+          "role": "explains",
+          "url": "https://dhhs.ne.gov/Documents/477-000-012.pdf",
+          "quote": "(Unless otherwise noted figures are effective 1/1/2026)",
+          "quote_sha256": "baba70993da7d52ff4fcb0dd9fd646a9ef676be3fba3b0cb3437ac0767311021",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nebraska DHHS annual Medicaid report, December 1, 2026",
+          "role": "explains",
+          "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Health_and_Human_Services__Department_of/107_20261201-104417.pdf",
+          "quote": "This CHIP program covers prenatal and delivery services for the unborn child of a pregnant woman who is not eligible for Medicaid. 197% of the FPL",
+          "quote_sha256": "13986ca5b9f5d584c3bc4c8170d38fe9000b4fc8ce1e56ee7db1937c9f9eedf2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nebraska DHHS 599 CHIP one-pager (March 21, 2025)",
+          "role": "explains",
+          "url": "https://dhhs.ne.gov/Documents/599%20CHIP%20one-pager.pdf",
+          "quote": "A pregnant minor’s parent’s income is not included in the review",
+          "quote_sha256": "4d3806d12a49f160a66cb5f75abef8c21689edba36c2c17ec3b3ed86daa5bb0e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Nebraska DHHS Medicaid Cost Sharing",
+          "role": "explains",
+          "url": "https://dhhs.ne.gov/Pages/Medicaid-Cost-Sharing.aspx",
+          "quote": "These Medicaid members are exempt from cost sharing: * Pregnant Women",
+          "quote_sha256": "7e665fa7fe8240fd64788531065b8f4396b4f01cfcf6ba11d23e4b6029c78f1e",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "599 CHIP: No citizenship or immigration requirement. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Nebraska"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nebraska on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "599 CHIP",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 197,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 202,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered if the pregnant person has creditable health insurance; a plan with no prenatal or maternity care does not count.",
+            "cost": "No copays: Nebraska Medicaid exempts pregnant people (the page does not name 599 CHIP).",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "iServe Nebraska",
+            "takes_applications_only_before_the_birth": null,
+            "leaves_out_the_income_of_a_pregnant_minors_parents": true
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/chip/pregnancy-coverage-beyond-medicaid-ne.json"
+    }
+  ]
+}

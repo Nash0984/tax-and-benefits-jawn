@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.mn",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Minnesota",
+  "statement": "The programs in Minnesota that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: CHIP-funded Medical Assistance for pregnant people. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "CHIP-funded Medical Assistance for pregnant people",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 278,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 283,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Cannot be enrolled in other health coverage; being offered a job plan does not matter.",
+            "cost": "No cost: no copays or monthly premiums.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "The Department of Human Services online application, or MNsure",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.2.2.1.2",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+          "quote_sha256": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.2.2.1.2",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "Ends the last day of the month 12 month after the pregnancy ends.",
+          "quote_sha256": "0d1d9404c7f53ab8521ff4e2575c1862ac7bf210fea4206b2450b2b4b5e081ce",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota DHS, Immigration Status and Minnesota Health Care Programs (effective October 1, 2026)",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/assets/docs/Immigration_Chart.pdf",
+          "quote": "People receiving services at the CVT who are not eligible for MA without a spenddown or CHIP-funded MA may be eligible for MA-CVT.",
+          "quote_sha256": "a78756cc9684a640b8fa78d4485d54bd904cf609e47309e6e983feac24b50ed7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.2.2.1.2",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "A person may apply under this basis during or after her pregnancy.",
+          "quote_sha256": "baaf1d6297c0be12589045c35a68f092cf00c400b0c8390f7a715181704eb943",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.2.2.1.2",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "An applicant or enrollee is ineligible for CHIP-funded MA only if enrolled in other health coverage.",
+          "quote_sha256": "b8ae575886a95574bcaf7cd5b94a40f6a4d0710943485a9f96a01bc5f69ee4c2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.2.3.3",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+          "quote": "This disregard effectively raises the MA-FCA income limits by 5%.",
+          "quote_sha256": "9d43939e3b7fe8a344f456a03db829dc2c0516527815bf808e25bac947c2c804",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Minnesota DHS, Health care coverage for people who are pregnant",
+          "role": "explains",
+          "url": "https://mn.gov/dhs/health-care/pregnant-people",
+          "quote": "There is no cost to you. Pregnant people do not have copays or monthly premiums.",
+          "quote_sha256": "242a2eacec254e59af3b0a09d38891921ec2ec61ddf79e65cfea4485966f58d6",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "CHIP-funded Medical Assistance for pregnant people: For people whom immigration status keeps out of Medical Assistance; no Social Security number or proof of status is asked for. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Minnesota"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minnesota on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "CHIP-funded Medical Assistance for pregnant people",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 278,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 283,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Cannot be enrolled in other health coverage; being offered a job plan does not matter.",
+            "cost": "No cost: no copays or monthly premiums.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "The Department of Human Services online application, or MNsure",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/chip/pregnancy-coverage-beyond-medicaid-mn.json"
+    }
+  ]
+}

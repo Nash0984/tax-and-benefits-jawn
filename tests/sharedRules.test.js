@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createSharedRuleRelease, installedSharedRules, loadSharedRuleRelease, compileSharedRules, evaluateSharedRules,
   JurisdictionTree, parseJurisdictionTree, SharedRuleError } from '../src/rules/shared/index.js';
-import { RULE_HOLDS } from '../src/rules/shared/holds.js';
+import { RULE_HOLDS, ruleHold } from '../src/rules/shared/holds.js';
+import { unsettledFields } from '../src/rules/shared/unsettledFields.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { join } from 'node:path';
@@ -41,9 +42,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7682);
-  assert.equal(release.identity.versionCount, 9746);
-  assert.equal(release.identity.revision, '36787f1751a5efbd94d2983fdd1afaf50b9818bd');
+  assert.equal(release.identity.recordCount, 7711);
+  assert.equal(release.identity.versionCount, 9777);
+  assert.equal(release.identity.revision, 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -191,7 +192,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 9281, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
+    'active resolved': 9312, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
   });
 });
 
@@ -226,7 +227,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '36787f1751a5efbd94d2983fdd1afaf50b9818bd');
+  assert.equal(result.evidence.release.revision, 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -481,19 +482,40 @@ test('a figure that is wrong for some people is held for staff, with the reason'
   }
 });
 
-test('Nevada’s out-of-date pregnancy limit is held from the day it was replaced', () => {
+test('a hold matches one wrong figure from its first wrong day, and a corrected figure answers', () => {
+  const hold = { id: 'limits', program: 'medicaid', jurisdiction: 'NV', field: 'pregnancy', value: 160, from: '2024-01-01' };
+  const held = (value, on, changes = {}) => ruleHold({ id: 'limits', program: 'medicaid', jurisdiction: 'NV', ...changes },
+    { value: { pregnancy: value } }, on, [hold]);
+  assert.equal(held(160, '2023-12-31'), null);
+  assert.equal(held(160, '2024-01-01'), hold);
+  assert.equal(held(200, '2026-12-26'), null);
+  assert.equal(held(160, '2026-12-26', { jurisdiction: 'AZ' }), null);
+});
+
+test('Nevada’s Medicaid pregnancy limit follows CMS’s approvals, before the 5 point disregard', () => {
   const release = installedSharedRules();
-  const id = 'medicaid.magi-income-standards.nv';
   const on = (day) => ({ program: 'medicaid', jurisdiction: 'NV', on: day });
-  assert.equal(release.resolve(id, on('2023-12-31')).version.value.medicaid_pregnant_women, 160, 'right until 2024');
-  for (const day of ['2024-01-01', '2025-07-01', '2026-12-26']) {
-    assert.throws(() => release.resolve(id, on(day)), (error) => error.code === 'rule_on_hold'
-      && /200% since July 1, 2025/.test(error.message) && /NV-25-0006/.test(error.details.source.citation), day);
-  }
-  const table = (percent) => fixtureRelease([{ ...record(id, null, 'json', 'none'), kind: 'parameter', program: 'medicaid', jurisdiction: 'NV',
-    versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value: { medicaid_pregnant_women: percent } }] }]);
-  assert.throws(() => table(160).resolve(id, on('2026-12-26')), { code: 'rule_on_hold' });
-  assert.equal(table(200).resolve(id, on('2026-12-26')).version.value.medicaid_pregnant_women, 200);
+  const limit = (day) => release.resolve('medicaid.magi-income-standards.nv', on(day)).version.value.medicaid_pregnant_women;
+  assert.deepEqual(['2023-12-31', '2024-01-01', '2025-06-30', '2025-07-01', '2026-12-26'].map(limit), [160, 185, 185, 200, 200]);
+  // The table holds the limit alone. The income test is the one place that adds the disregard.
+  const incomeTest = release.resolve('medicaid.magi-income-at-or-under-standard', on('2026-12-26')).version.logic;
+  const disregard = { op: 'if', args: [{ fact: 'group_has_highest_income_standard' }, 5, 0] };
+  assert.equal(JSON.stringify(incomeTest).split(JSON.stringify(disregard)).length - 1, 1);
+});
+
+test('the pregnancy programs beyond Medicaid say which parts their sources leave open', () => {
+  const release = installedSharedRules();
+  const read = (jurisdiction) => {
+    const { record, version } = release.resolve(`pregnancy.coverage-beyond-medicaid.${jurisdiction.toLowerCase()}`,
+      { program: 'chip', jurisdiction, on: '2026-12-26' });
+    return unsettledFields(record, version);
+  };
+  assert.deepEqual(read('AL'), [{ field: 'programs[0].immigration_status_rule', state: 'sources disagree' }]);
+  assert.deepEqual(read('KY'), [{ field: 'programs[0].cost', state: 'unknown' }]);
+  assert.deepEqual(read('OK'), []);
+  const table = release.resolve('medicaid.magi-income-standards.nv', { program: 'medicaid', jurisdiction: 'NV', on: '2026-12-26' });
+  assert.equal(table.version.value.chip_pregnant_women, null);
+  assert.deepEqual(unsettledFields(table.record, table.version), [], 'in this table a null means the group is not covered');
 });
 
 test('a children’s limit that depends on age or county gives the right figure, or says which facts are missing', async () => {
@@ -741,7 +763,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7682);
+  assert.equal(listed.json.release.recordCount, 7711);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });
@@ -752,6 +774,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   const figure = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.param.gross-limit', scope } });
   assert.equal(figure.json.needsFacts, undefined, 'a plain figure needs no facts');
+  assert.equal(figure.json.unsettled, undefined);
   const evaluated = await call('/api/shared-rules/policy-tests', { method: 'POST', body: request() });
   assert.equal(evaluated.status, 201, evaluated.text);
   assert.equal(evaluated.json.result.status, 'completed');

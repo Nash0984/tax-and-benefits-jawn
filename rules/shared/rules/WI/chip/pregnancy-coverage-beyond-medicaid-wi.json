@@ -1,0 +1,122 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.wi",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Wisconsin",
+  "statement": "The programs in Wisconsin that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: BadgerCare Plus Prenatal Program. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "BadgerCare Plus Prenatal Program",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 301,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 306,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must not have current health insurance that counts as minimum essential coverage.",
+            "cost": "No copays while pregnant.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Wisconsin ACCESS",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Wisconsin BadgerCare Plus Handbook, Release 26-03, section 41.2",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/publications/p10171-26-03.pdf",
+          "quote": "The applicant’s net countable income must not exceed 306% of the FPL.",
+          "quote_sha256": "0812618939217e0689df20405c9b1e11042257c781d5494f584c6ac3e6452b0c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BadgerCare Plus Handbook 41.6",
+          "role": "explains",
+          "url": "https://www.dhs.wisconsin.gov/publications/p10171-26-03.pdf",
+          "quote": "BadgerCare Plus Prenatal Program eligibility ends when the pregnancy ends. Benefits will continue through the end of the month following timely notice requirements.",
+          "quote_sha256": "11eeca6073b3623b0e8f7bf99da24fac2541e51307048b62bfad9f4247f29a5c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BadgerCare Plus Handbook 41.2.1",
+          "role": "explains",
+          "url": "https://www.dhs.wisconsin.gov/publications/p10171-26-03.pdf",
+          "quote": "Unlike BadgerCare Plus for Pregnant Members, Prenatal Program members are not eligible for the 12-month postpartum coverage period. They are, however, eligible for Emergency Services until the end of the month 60 days after the end of the pregnancy.",
+          "quote_sha256": "bac66107a50c5eaf17011a20265ff01d1a5c1e7652547c9ea05b6d6bd013e2ab",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BadgerCare Plus Handbook 7.4.2",
+          "role": "explains",
+          "url": "https://www.emhandbooks.wisconsin.gov/bcplus/policyfiles/2/07/7.4.htm",
+          "quote": "are not eligible for the BadgerCare Plus Prenatal Program if they are currently covered by any health insurance plan which qualifies as minimum essential coverage",
+          "quote_sha256": "b0940a852184f259fe7a1ba955ad9a7dddf62f40aef8949bb636e9b851f9d3dc",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Wisconsin DHS fact sheet P-10026 (January 2026)",
+          "role": "explains",
+          "url": "https://www.dhs.wisconsin.gov/publications/p1/p10026.pdf",
+          "quote": "You do not have insurance or access to an employer-sponsored health insurance plan for which the employer pays 80% or more of the monthly premium.",
+          "quote_sha256": "83f56546c6dae6a29a2624719b31598ea5452d0a3a7449f3c1a0e78173eebb66",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "BadgerCare Plus Prenatal Program: For noncitizens whom immigration status keeps out of BadgerCare Plus; undocumented people are not run through SAVE; no Social Security number. No page read gives its first day. 301 is 300 plus one point for the change to MAGI. The handbook tests at 306. A January 2026 fact sheet also bars people who could get an employer plan that pays 80 percent or more of the premium; the handbook does not. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Wisconsin"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "BadgerCare Plus Prenatal Program",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 301,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 306,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must not have current health insurance that counts as minimum essential coverage.",
+            "cost": "No copays while pregnant.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Wisconsin ACCESS",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/chip/pregnancy-coverage-beyond-medicaid-wi.json"
+    }
+  ]
+}

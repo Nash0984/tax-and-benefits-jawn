@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.tx",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Texas",
+  "statement": "The programs in Texas that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: CHIP Perinatal. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "CHIP Perinatal",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 202,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 207,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered with any private health insurance, even a plan that does not cover maternity care.",
+            "cost": "Free: no enrollment fee and no copays.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "YourTexasBenefits.com",
+            "takes_applications_only_before_the_birth": true,
+            "income_above_percent_for_people_who_meet_medicaid_immigration_rules": 198
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas HHS, CHIP Perinatal FAQs",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/providers/health-services-providers/chip-perinatal-providers/chip-perinatal-faqs",
+          "quote": "Have a household income between 199% and 202% of the Federal Poverty Level (FPL). Have a household income at or below 202% of the FPL, but do not qualify for Medicaid because of immigration status.",
+          "quote_sha256": "652f1d6bd054130a03883709132ccb245fd8d244004181c4c10a95a0e72c588f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas HHS, CHIP Perinatal FAQs",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/providers/health-services-providers/chip-perinatal-providers/chip-perinatal-faqs",
+          "quote": "Co-payments and enrollment fees that may apply in traditional CHIP do not apply in CHIP Perinatal.",
+          "quote_sha256": "80e145e766e036123a187695c026e5265a1dd4f5be562010fb8f412af1abe028",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas HHS, Medicaid for Pregnant Women and CHIP Perinatal",
+          "role": "explains",
+          "url": "https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-programs-services/medicaid-pregnant-women-chip-perinatal",
+          "quote": "You cannot have other health insurance to qualify for CHIP Perinatal.",
+          "quote_sha256": "9c9630b1c32329369c6a5f894d7e9ae1fd997339302ac6354baa67a20eb16e01",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-1341",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1340-income-limits",
+          "quote": "The standard MAGI disregard is an income disregard equal to five percentage points of the FPL. It is a standard amount based on the applicable household size across all Medical Programs that use MAGI rules to determine income.",
+          "quote_sha256": "34c634d793a7966535e7fb0ea93dd0d2ac14cf5c8ed0d6eb1377be7c1d12795c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook D-122.1",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/d-120-eligibility-qualifications",
+          "quote": "A woman is not eligible for perinatal coverage if she applies after the child is born.",
+          "quote_sha256": "b4c20dc6854d2144c8d180d368a92acd72014a821af03e0a693ff8b592e524d3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook D-1210",
+          "role": "explains",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/d-1210-health-insurance",
+          "quote": "Pregnant women with any type of private health insurance are not eligible for perinatal coverage, even if the current health insurance does not provide maternity coverage.",
+          "quote_sha256": "ff1b4cff816df811d3afc51283dbbd618e166080d278cd6fe2e2389ae0f2f8f3",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "CHIP Perinatal: For citizens and qualified immigrants: 199 to 202 percent. For people whom immigration status keeps out of Medicaid: 0 to 202 percent. No page read gives its first day. A person who meets Medicaid's immigration rules is in this program only above 198 percent, where Medicaid stops. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Texas"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Texas on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "CHIP Perinatal",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 202,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 207,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered with any private health insurance, even a plan that does not cover maternity care.",
+            "cost": "Free: no enrollment fee and no copays.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "YourTexasBenefits.com",
+            "takes_applications_only_before_the_birth": true,
+            "income_above_percent_for_people_who_meet_medicaid_immigration_rules": 198
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/chip/pregnancy-coverage-beyond-medicaid-tx.json"
+    }
+  ]
+}

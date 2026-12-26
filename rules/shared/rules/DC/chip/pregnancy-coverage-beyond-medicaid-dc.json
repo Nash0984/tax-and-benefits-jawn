@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.dc",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, District of Columbia",
+  "statement": "The programs in District of Columbia that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: CHIP From Conception to End of Pregnancy. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "CHIP From Conception to End of Pregnancy",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 319,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 324,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Cannot be enrolled in or eligible for Medicaid or Medicare.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "District Direct",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "DC Department of Health Care Finance, Pregnant Individual",
+          "role": "sets",
+          "url": "https://dhcf.dc.gov/service/pregnant-individual",
+          "quote": "District of Columbia Medicaid provides two types of medical coverage to pregnant individuals with income up to 319% of the federal poverty level (FPL). CHIP From Conception to End of Pregnancy (previously known as Unborn Child) and Medicaid for pregnant individuals",
+          "quote_sha256": "1dd26131d3c1ea20f30bc62a95638c161f82bcf5a60fd3f1f07f68e9c1aa52fd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DC Department of Health Care Finance, Pregnant Individual (table)",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/service/pregnant-individual",
+          "quote": "Threshold in FPL | 319% + 5% disregard",
+          "quote_sha256": "20f3ca87217495c1934a920bd315b9ed5dba6123feae1b5707a993c4d770bbe5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DC Department of Health Care Finance, Pregnant Individual",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/service/pregnant-individual",
+          "quote": "CHIP From Conception to End of Pregnancy offers an additional two (2) months post-partum care, and Medicaid offers an additional twelve (12) months of post-partum care.",
+          "quote_sha256": "a0f815f38e58c63051eb921fecf4b38a2195b884651fe49fd9e7a0b15b6d4b7e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DC DHCF, Health Coverage for Pregnant Individuals FAQ",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/sites/default/files/u23/Pregnancy%20Eligibility%20Frequently%20Asked%20Questions.pdf",
+          "quote": "Post Partum Care (Period following childbirth): Two (2) months after the end of pregnancy.",
+          "quote_sha256": "dc9a7c364b8de86bcd2091539a2a6b895fa5fa4d0302fcf6d2720d2c24a445ee",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DC Department of Health Care Finance, Pregnant Individual",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/service/pregnant-individual",
+          "quote": "A pregnant individual may apply for CHIP From Conception to End of Pregnancy or Medicaid coverage before or after they deliver.",
+          "quote_sha256": "ecfa0ed37572b60afc1d04769ed4be7f9c39389aa6bda0e1c11d23004d099b52",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "DC DHCF, Health Coverage for Pregnant Individuals FAQ",
+          "role": "explains",
+          "url": "https://dhcf.dc.gov/sites/default/files/u23/Pregnancy%20Eligibility%20Frequently%20Asked%20Questions.pdf",
+          "quote": "Not enrolled or eligible for Medicaid or Medicare",
+          "quote_sha256": "a7d2a948c89b6c9ceacbbff8b25727cc0b0f43a031f653d3537b526c7aaac2ea",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "CHIP From Conception to End of Pregnancy: Whatever the immigration status. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, District of Columbia"
+    }
+  ],
+  "tests": [
+    {
+      "name": "District of Columbia on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "CHIP From Conception to End of Pregnancy",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 319,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 324,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Cannot be enrolled in or eligible for Medicaid or Medicare.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "District Direct",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/DC/chip/pregnancy-coverage-beyond-medicaid-dc.json"
+    }
+  ]
+}

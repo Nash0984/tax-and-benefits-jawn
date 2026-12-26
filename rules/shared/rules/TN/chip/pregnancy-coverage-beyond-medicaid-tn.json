@@ -1,0 +1,122 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.tn",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Tennessee",
+  "statement": "The programs in Tennessee that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: CoverKids Pregnant Woman (HealthyTNBabies). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "TN",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "CoverKids Pregnant Woman (HealthyTNBabies)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 250,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 255,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Must have no health insurance, unless the plan has no maternity benefits or they are used up.",
+            "cost": "Free: no premiums and no copays while pregnant.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "TennCare Connect",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "TennCare Families and Children Manual 025.005, CoverKids (November 6, 2025)",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/CoverKids.pdf",
+          "quote": "CoverKids Pregnant Woman COE is available to unborn babies of pregnant women not eligible for TennCare Medicaid, whose household income is at or below 250% of FPL based on EDG size, and who meet all non-financial eligibility requirements.",
+          "quote_sha256": "2a5153ff5f96edc799e8475d989cf228e21956b4d4b40b4f67211103c76616c0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "TennCare Families and Children Manual 025.005, CoverKids (November 6, 2025); same manual, section 3.b",
+          "role": "explains",
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/CoverKids.pdf",
+          "quote": "Women who are eligible for the CoverKids Pregnant Woman COE will remain eligible for benefits through a 60-day postpartum period, beginning the last day of the pregnancy and ending on the last day of the month in which the 60-day period ends.",
+          "quote_sha256": "4549b6437120e77f92979aff3a7db28d728d948333e84de191aa54c42251db3d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "TennCare Families and Children Manual 025.005, CoverKids (November 6, 2025); same manual, section 6.b",
+          "role": "explains",
+          "url": "https://www.tn.gov/content/dam/tn/tenncare/documents/CoverKids.pdf",
+          "quote": "The unborn child of a pregnant woman is presumed to be a U.S. citizen, regardless of the citizenship or immigration status of the mother.",
+          "quote_sha256": "242342eab359b8e78ba44bb072b59292ca28574b6c890b5cae721c8e59f23841",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Tennessee Rule 1200-13-21-.07(6) (December 2026)",
+          "role": "explains",
+          "url": "https://publications.tnsosfiles.com/rules_all/2018/1200-13-21.20261215.pdf",
+          "quote": "Pregnant enrollees are exempt from all copay requirements.",
+          "quote_sha256": "fdeff5cc06f33637d9201ee0bfe1ca4e4b7f584161342ff46805ca38182ae424",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Tennessee Rule 1200-13-20-.07, CoverKids Pregnant Women (April 2026)",
+          "role": "explains",
+          "url": "https://publications.tnsosfiles.com/rules/1200/1200-13/1200-13-20.20260423.pdf",
+          "quote": "Includes Pregnant Women who do not have Health Insurance, as defined in Rule .02, or do not have maternity benefits or have exhausted maternity benefits.",
+          "quote_sha256": "8be6f8fd4cb878cd9060c029c1b37cee0231913e5cb5097e596ca46936bd7b0a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "CoverKids Pregnant Woman (HealthyTNBabies): None for the pregnant person: the unborn child is presumed to be a U.S. citizen. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Tennessee"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Tennessee on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "CoverKids Pregnant Woman (HealthyTNBabies)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 250,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 255,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Must have no health insurance, unless the plan has no maternity benefits or they are used up.",
+            "cost": "Free: no premiums and no copays while pregnant.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "TennCare Connect",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TN/chip/pregnancy-coverage-beyond-medicaid-tn.json"
+    }
+  ]
+}

@@ -64,7 +64,8 @@ function ruleVersion(row) {
   const content = row.value !== null ? row.value : row.logic;
   const ruleContent = content === null || content === undefined
     ? 'No separate value or expression is recorded.'
-    : JSON.stringify(content, null, 2);
+    : JSON.stringify(content, row.unsettled?.some(({ state }) => state === 'unknown')
+      ? (_key, value) => (value === null ? 'unknown' : value) : null, 2);
   const isProgramReference = row.recordType === 'program-reference';
   return h('details', { class: 'owner-currentness-record' },
     h('summary', { class: 'owner-currentness-summary' },

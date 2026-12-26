@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.mi",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Michigan",
+  "statement": "The programs in Michigan that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Maternity Outpatient Medical Services (MOMS). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Maternity Outpatient Medical Services (MOMS)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 195,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 200,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The state plan says no employer health plan that covers prenatal care; the caseworker manual says private insurance is allowed and is billed first.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "MI Bridges, or a local health department",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Michigan Bridges Eligibility Manual (December 1, 2026 edition)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EXF/BP/Mobile/BEM/BEM%20Mobile.pdf",
+          "quote": "• MOMS. The income limit for pregnant women of any age is 195 percent FPL.",
+          "quote_sha256": "fbeb3716a0a17302ff6ff2f88eb37b955216c9411dc6120f37b0c7dedbc8b9fd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BEM 657, Maternity Outpatient Medical Services",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/657.pdf",
+          "quote": "Postpartum care through two calendar months after the pregnancy ends.",
+          "quote_sha256": "cf6ee5ac6835e4558af3b8e029c9274bbe8cd520754d96c75f0e27290ccb0175",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Michigan CHIP State Plan Amendment MI-24-0025-CHIP",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MI-24-0025-CHIP.pdf",
+          "quote": "conception through birth, the adjusted gross income is 0 to 195% of the federal poverty level (FPL).",
+          "quote_sha256": "cc313df269c8af292f4dbe1fc55e8702b87f5104e3e9e4834ecf0cdb064eac89",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BEM 657, Maternity Outpatient Medical Services",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/657.pdf",
+          "quote": "Private insurance coverage must be billed first. MOMS will be the secondary payer of services if private insurance coverage exists.",
+          "quote_sha256": "87b35771257f4132dc77e238809d208fa82060e965c7756e78dfa0de01a93f3b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Michigan CHIP State Plan Amendment MI-24-0025-CHIP",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MI-24-0025-CHIP.pdf",
+          "quote": "The pregnant woman of the unborn child must have no comprehensive employer-based insurance coverage.",
+          "quote_sha256": "c705b3e9b893da16b2fefce7c95ef758ef6e3c8791db073493ca5ea72b563335",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "BEM 657, target group",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/657.pdf",
+          "quote": "Women who are pregnant or within two calendar months following the month pregnancy ended and are:",
+          "quote_sha256": "bc787f749a3792d4303feb3fc23bb5795c50d0e944dbfa23a78c1fd7f74d5ceb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Michigan MDHHS, Health Care Programs Eligibility",
+          "role": "explains",
+          "url": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/health-care-programs-eligibility",
+          "quote": "Contact the local MDHHS office in your county to apply for this program or apply online at michigan.gov/mibridges .",
+          "quote_sha256": "395241de110ad6d583683a7ef6fcfb7778bf1965a530d0dbbf8065ff610fe5ea",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Maternity Outpatient Medical Services (MOMS): For people limited to Emergency Services Only because of immigration status; no Social Security number needed. No page read gives its first day. The state plan and the caseworker manual disagree on private insurance. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Michigan"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Michigan on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Maternity Outpatient Medical Services (MOMS)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 195,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 200,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "The state plan says no employer health plan that covers prenatal care; the caseworker manual says private insurance is allowed and is billed first.",
+            "cost": null,
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "MI Bridges, or a local health department",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/chip/pregnancy-coverage-beyond-medicaid-mi.json"
+    }
+  ]
+}

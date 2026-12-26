@@ -107,6 +107,11 @@ when the supplied facts already settle that condition, so a child aged 7 is not
 asked a question about children under 2. An eligibility answer still needs every
 fact.
 
+Some values have parts that the sources leave open, such as the cost of a
+pregnancy program. The lookup lists them under `unsettled` as `unknown` or
+`sources disagree`. A null counts as unknown only where the rule's statement says
+so, because in other tables it means that the group is not covered.
+
 Unsupported shapes, missing facts, type conflicts, ambiguous versions, unknown
 references and inconclusive solver results return `needs_attention` with no
 value. They never become a failed eligibility test or denial.

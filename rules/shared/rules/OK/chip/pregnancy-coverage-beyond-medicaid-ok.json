@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ok",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Oklahoma",
+  "statement": "The programs in Oklahoma that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Soon-to-be-Sooners (STBS). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "OK",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Soon-to-be-Sooners (STBS)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 205,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 210,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered if the person has creditable health insurance, such as a group health plan.",
+            "cost": "No copays for pregnancy care.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "mysoonercare.org",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Oklahoma Title XXI State Plan effective January 1, 2024",
+          "role": "sets",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okhca/docs/research/title-xxi-state-plans/2025/Title%20XXI%20State%20Plan%20effective%201.1.24.pdf",
+          "quote": "For unborn children, the countable income must be less than the appropriate standard according to the family size, which is 205 percent of the Federal Poverty Level (after exclusions, deductions and disregards).",
+          "quote_sha256": "d40545be8ee635cdea837db316114ddf87e72d20b87506fb158f4d4c28b306fb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oklahoma Title XXI State Plan effective January 1, 2024; same plan, section 4.1.8",
+          "role": "explains",
+          "url": "https://oklahoma.gov/content/dam/ok/en/okhca/docs/research/title-xxi-state-plans/2025/Title%20XXI%20State%20Plan%20effective%201.1.24.pdf",
+          "quote": "STBS- Eligible unborn children receive coverage from confirmation of pregnancy and enrollment in the Soon-To-Be-Sooners (separate SCHIP) program, through delivery (birth).",
+          "quote_sha256": "11f32ef7bddf4b9a518f0967d0b511cbe9eff30944213b53d319494aeb22c833",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "OAC 317:35-22-4",
+          "role": "explains",
+          "url": "https://aem-prod.oklahoma.gov/ohca/policies-and-rules/xpolicy/medical-assistance-for-adults-and-children-eligibility/pregnancy-related-benefits-covered-under-title-xxi/citizenship.html",
+          "quote": "Citizenship is not a factor of eligibility for the pregnant individual.",
+          "quote_sha256": "0e94600594e3cde242213a9ed4af0822b98acdf6cce56607063502291871ac8e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "OAC 317:35-22-8",
+          "role": "explains",
+          "url": "https://oklahoma.gov/ohca/policies-and-rules/xpolicy/medical-assistance-for-adults-and-children-eligibility/pregnancy-related-benefits-covered-under-title-xxi/period-of-eligibility.html",
+          "quote": "Eligibility is terminated at the end of the month of the delivery or upon termination of the pregnancy.",
+          "quote_sha256": "90f7ec53f9957abaf3c9f20d33a5b94f5c72cb44411564a1cfcc00050d7e2f36",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "OAC 317:35-22-3",
+          "role": "explains",
+          "url": "https://oklahoma.gov/ohca/policies-and-rules/xpolicy/medical-assistance-for-adults-and-children-eligibility/pregnancy-related-benefits-covered-under-title-xxi/need-for-pregnancy-related-services-for-the-unborn-child.html",
+          "quote": "The woman must be pregnant and not eligible under OAC 317:35-5-6.",
+          "quote_sha256": "445704979ca8855bbe14edf2c868b6c1421bbd401212caa29c97a5bd2b673d68",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Oklahoma Health Care Authority, Citizenship Guidelines",
+          "role": "explains",
+          "url": "https://oklahoma.gov/ohca/individuals/mysoonercare/apply-for-soonercare-online/eligibility/citizenship-guidelines.html",
+          "quote": "If legal status cannot be verified, the appropriate law enforcement agency will be notified.",
+          "quote_sha256": "280dd42609d119f6c2d87574c127719f67bf3f83c5b960e48f7b5d3a0ae87840",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Soon-to-be-Sooners (STBS): Citizenship, immigration status and a Social Security number are not factors for the pregnant person, who must intend to stay in Oklahoma until the birth. The agency's citizenship page warns that it notifies law enforcement when legal status cannot be verified. The program began 2008-01-01. The agency's April 2026 dollar table works out to 211 percent, one point above 205 plus 5. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Oklahoma"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Oklahoma on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Soon-to-be-Sooners (STBS)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 205,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 210,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Not covered if the person has creditable health insurance, such as a group health plan.",
+            "cost": "No copays for pregnancy care.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "mysoonercare.org",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OK/chip/pregnancy-coverage-beyond-medicaid-ok.json"
+    }
+  ]
+}

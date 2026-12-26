@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.mo",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Missouri",
+  "statement": "The programs in Missouri that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Show-Me Healthy Babies, coverage for the mother (targeted low-income pregnant women, ME 95) and Show-Me Healthy Babies (SMHB). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Show-Me Healthy Babies, coverage for the mother (targeted low-income pregnant women, ME 95)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 196,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "federal_medicaid_status_rules",
+            "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits (the affordability test applies above 150 percent of poverty).",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Missouri Family Support Division",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "Show-Me Healthy Babies (SMHB)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits; the manual says undocumented immigrants do not have access to affordable insurance.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Missouri Family Support Division",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS manual 1855.020.30",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1855-000-00/1855-020-00/1855-020-30/",
+          "quote": "An unborn child, whose mother was denied on MPW for excessive income, cannot have income that is 201% of FPL (196% of FPL plus the 5% disregard) or less and does not exceed 305% of FPL (300% of FPL plus the 5% disregard)",
+          "quote_sha256": "843bbfa55c5e699f14a966f778b3a53455ea7d7432e1c8c73ea4fe426faf9d67",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS manual 1855.030.15",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1855-000-00/1855-030-00/1855-030-15",
+          "quote": "Postpartum coverage for mothers who were denied for Medicaid for Pregnant Women (MPW) due to excessive income only and are eligible for Show Me Healthy Babies (SMHB), ME 95, will begin on the day the pregnancy ends, and continue through the last day of the month in which the 12th month ends.",
+          "quote_sha256": "822f99886f23e9c7ae338c5db9c877f674a8dc92d777ef5a49afb09c36dd0ba8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS manual 1855.020.10",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1855-000-00/1855-020-00/1855-020-10/",
+          "quote": "If an application is submitted the same day a child is born or after, the child and mother are not eligible for SMHB as there is no longer an unborn child in the household.",
+          "quote_sha256": "870ebb424e4744b071e3092d2dc7e84622c5c9ffbeeb26612cb5a58b5e48199e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "RSMo 208.662.6(2)(a)",
+          "role": "explains",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.662",
+          "quote": "beginning on July 6, 2023, mothers eligible to receive coverage under this section shall receive medical assistance benefits during the pregnancy and during the twelve-month period that begins on the last day of the woman's pregnancy",
+          "quote_sha256": "07398a1fbe185d2977db8ad9379a2403835a69c2a80084eeafda762934d1e9a6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "RSMo 208.662",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.662",
+          "quote": "the unborn child shall be in a family with income eligibility of no more than three hundred percent of the federal poverty level, or the equivalent modified adjusted gross income",
+          "quote_sha256": "19dc2a6d142c123321010a469090084f7acd78ad95215dd538ded6682cca92ec",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS, MAGI MO HealthNet Program Descriptions (April 2026)",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2020/03/MAGI-Appendix-I.pdf",
+          "quote": "MAGI household income does not exceed 305% FPL for household size (including unborn child). Pregnant women in families with gross income over 150% FPL cannot have access to affordable health insurance ($102 to $256/mo based on household size and income).",
+          "quote_sha256": "5e0ec340736394db49c8a96f009453bdc97556f734bf71500a5e82558269fc6c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS, Eligibility Requirements for MO HealthNet Coverage",
+          "role": "explains",
+          "url": "https://dss-d11.dss.mo.gov/eligibility-requirements-mo-healthnet-coverage",
+          "quote": "Ineligible aliens income guidelines are from 0% up to 300% of the federal poverty level",
+          "quote_sha256": "b017e472fd5f679b7c519f5a9c46137e9a9d440089ed260b115162ab1e7a5d9f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS manual 1855.030.15",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1855-000-00/1855-030-00/1855-030-15",
+          "quote": "For all mothers who were denied MPW due to citizenship, postpartum coverage will be limited and SMHB will end the day following discharge from the hospital after the birth of their child.",
+          "quote_sha256": "3ab6dc15a5b75741ad5a404a20417a47caefe988d64f5ea64914ea78fdf8d71e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Missouri DSS manual 1855.020.30",
+          "role": "explains",
+          "url": "https://dssmanuals.mo.gov/family-mo-healthnet-magi/1855-000-00/1855-020-00/1855-020-30/",
+          "quote": "An unborn child, whose mother was denied on MPW for citizenship, must have income that does not exceed 305% of FPL (300% of FPL plus the 5% disregard)",
+          "quote_sha256": "79464736e7e57ec4f36dd51ec2023ec6d0dc148a2bc3e8595ac840b6eae3172a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Show-Me Healthy Babies, coverage for the mother (targeted low-income pregnant women, ME 95): Must have been denied MO HealthNet for Pregnant Women for income only, so the regular Medicaid citizenship and immigration rules are met. Missouri is not on CMS's list of jurisdictions covering lawfully residing pregnant people. No page read gives its first day. Show-Me Healthy Babies (SMHB): No Social Security number is needed for noncitizens; ineligible noncitizens are covered from 0 percent. No page read gives its first day. Coverage for a person whom Medicaid turned down for citizenship ends the day after discharge from the hospital. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Missouri"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Missouri on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Show-Me Healthy Babies, coverage for the mother (targeted low-income pregnant women, ME 95)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 196,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "federal_medicaid_status_rules",
+            "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits (the affordability test applies above 150 percent of poverty).",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Missouri Family Support Division",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "Show-Me Healthy Babies (SMHB)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits; the manual says undocumented immigrants do not have access to affordable insurance.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Missouri Family Support Division",
+            "takes_applications_only_before_the_birth": true
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/chip/pregnancy-coverage-beyond-medicaid-mo.json"
+    }
+  ]
+}

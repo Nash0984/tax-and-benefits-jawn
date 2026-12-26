@@ -1,0 +1,166 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ct",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Connecticut",
+  "statement": "The programs in Connecticut that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: HUSKY B Prenatal Care (coverage from conception to end of pregnancy) and State Medical Postpartum Coverage. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "CT",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "HUSKY B Prenatal Care (coverage from conception to end of pregnancy)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 258,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 263,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured.",
+            "cost": "No premium and no copays for pregnancy care, but copays for some other services such as specialist and dental visits.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Access Health CT",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "State Medical Postpartum Coverage",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 258,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 263,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": null,
+            "cost": null,
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Access Health CT",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Connecticut CHIP State Plan Amendment CT-23-0002-CHIP",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/CT-23-0002-CHIP.pdf",
+          "quote": "For unborn children with family income up to 258% FPL, no premiums are required.",
+          "quote_sha256": "4977f395bce3fd1bb46e1a59aed7fce409fc4386e44a79dc2ac8489da10cc3ee",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Connecticut DSS, HUSKY B-Prenatal Care FAQ, April 1, 2022",
+          "role": "explains",
+          "url": "https://portal.ct.gov/-/media/hh/final-unborn-child-faq-33122-clean-copy.pdf?rev=a7f9d13251154db68c02c48b12bfa0e4",
+          "quote": "have a household income up to 263% of the federal poverty income limit (FPL).",
+          "quote_sha256": "5676832115bdf497a2389ac3ddc19612921535d8bf142f76f558f6c821c477af",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Connecticut DSS Provider Bulletin 2022-34",
+          "role": "explains",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb22_34.pdf&URI=Bulletins%2Fpb22_34.pdf",
+          "quote": "All applications received and approved in April will have an effective date of April 1, 2022.",
+          "quote_sha256": "e82cb910a9bc92f267eee14d7ffbedc89e32dfeeaa4f5112682f81b0c4055ad0",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Connecticut DSS, Prenatal Coverage FAQ",
+          "role": "explains",
+          "url": "https://portal.ct.gov/HUSKY/New-Prenatal-Coverage-and-Extended-Postpartum-Coverage-Home/FAQ",
+          "quote": "Have a household income under 264% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "3d1604ddee2bd72ec469891ed973090acb6dcb425aa1084b207cc7c2c8791d9d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 17b-257e",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/current/pub/chap_319v.htm",
+          "quote": "On or after April 1, 2023, the Commissioner of Social Services shall, within available appropriations, provide state-funded medical assistance for postpartum care for twelve months after birth to a woman who does not qualify for Medicaid due to immigration status and whose household income does not exceed two hundred sixty-three per cent of the federal poverty level.",
+          "quote_sha256": "ed5377801575b3b2e175d9f165d62af058a074eb306c5514eeb2528a7c795b90",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Connecticut DSS, State Medical Postpartum Coverage FAQ",
+          "role": "explains",
+          "url": "https://portal.ct.gov/HUSKY/New-State-Medical-Postpartum-Coverage/FAQ",
+          "quote": "Effective April 1, 2023, state-funded postpartum coverage will provide 12 months of postpartum care to recently pregnant individuals who do not qualify for Medicaid due to their immigration status (i.e., those who qualify for the HUSKY B – Prenatal Coverage group).",
+          "quote_sha256": "be49d62a7905382217e4f11d8f74d63ac5182a7b207f1e4ee64c1c7f893eac57",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Connecticut DSS, State Medical Postpartum Coverage FAQ",
+          "role": "explains",
+          "url": "https://portal.ct.gov/HUSKY/New-State-Medical-Postpartum-Coverage/FAQ",
+          "quote": "Meet all other applicable Medicaid eligibility criteria, including having a household income under 264% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "c797ce64d6f77791947681425ba71ee4bbc21d1b2cfb2425d39bcfb2f407778a",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "HUSKY B Prenatal Care (coverage from conception to end of pregnancy): For people whom immigration status keeps out of Medicaid; no status is required. The program began 2022-04-01. State Medical Postpartum Coverage: For people whom immigration status keeps out of Medicaid. The program began 2023-04-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Connecticut"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Connecticut on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "HUSKY B Prenatal Care (coverage from conception to end of pregnancy)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 258,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 263,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured.",
+            "cost": "No premium and no copays for pregnancy care, but copays for some other services such as specialist and dental visits.",
+            "months_covered_after_the_pregnancy": 0,
+            "apply_at": "Access Health CT",
+            "takes_applications_only_before_the_birth": true
+          },
+          {
+            "program_name": "State Medical Postpartum Coverage",
+            "kind": "paid_by_the_jurisdiction",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 258,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 263,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": null,
+            "cost": null,
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Access Health CT",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CT/chip/pregnancy-coverage-beyond-medicaid-ct.json"
+    }
+  ]
+}

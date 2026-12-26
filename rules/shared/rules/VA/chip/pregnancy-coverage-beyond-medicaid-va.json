@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.va",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Virginia",
+  "statement": "The programs in Virginia that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: FAMIS MOMS (section 1115 demonstration) and FAMIS Prenatal Coverage. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "FAMIS MOMS (section 1115 demonstration)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 143,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+            "cost": "Free: no enrollment fees, premiums or copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Cover Virginia",
+            "takes_applications_only_before_the_birth": false
+          },
+          {
+            "program_name": "FAMIS Prenatal Coverage",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+            "cost": "Free: no premiums, copays or other costs.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "Cover Virginia",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, M2210.100 (April 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/tofpszdv/chapter-m22-famis-moms-2026-4-1.pdf",
+          "quote": "FAMIS MOMS covers uninsured low-income pregnant women who are not eligible for Medicaid due to excess income, and whose countable income is less than or equal to 200% of the FPL.",
+          "quote_sha256": "5ed21076da3bd0a665ac40aa2fbf1c7002cfa03750d80563cacc547718e0b8fb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia DMAS, Upcoming Medicaid Eligibility Changes for Noncitizen Adults (2026)",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/media/nn5hyjrv/upcoming-medicaid-eligibility-changes-for-noncitizen-adults.pdf",
+          "quote": "FAMIS and FAMIS MOMS: Income >148% FPL and < 205% FPL",
+          "quote_sha256": "323602ee87db9a35ab7e16ae5514497f7b91339b3e81cec9c157d1f83f691c72",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia DMAS, CHIP State Plan and Waiver-Related Documents",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/about-us/mission-and-values/state-plan/chip-state-plan-and-waiver-related-documents",
+          "quote": "Virginia's FAMIS MOMS/Select and 12 Months Postpartum Demonstration is currently approved through June 30, 2029.",
+          "quote_sha256": "9d50ebefded1a5ecdcd3b40b90f47d07dae9f0b342924a4775ed6135ffc71e33",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Cover Virginia, Pregnant Women Fact Sheet (2026)",
+          "role": "explains",
+          "url": "https://coverva.dmas.virginia.gov/media/rxnj5vve/fact-sheet-pregnant-women-021226.pdf",
+          "quote": "Individuals in the 12 months following the end of their pregnancy can still apply for MPW and FAMIS MOMS",
+          "quote_sha256": "39a381c8b96e1d46ab91717bb35b6761bc06432aa51fd16606accba8b7d99147",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Cover Virginia, FAMIS MOMS flyer (January 20, 2026)",
+          "role": "explains",
+          "url": "https://coverva.dmas.virginia.gov/media/u3ibuqm1/famis-moms-flyer-en-final-01-20-26.pdf",
+          "quote": "There are no enrollment fees, monthly premiums, or co-pays.",
+          "quote_sha256": "7282e35b06b435dd6d58a222bbdb705a05970849fdb387c853641393beec65f3",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia CHIP State Plan, section 4.1.2 (approved copy of September 12, 2025)",
+          "role": "sets",
+          "url": "https://dmas.virginia.gov/media/r4cdhbz1/approved-chip-state-plan-09-12-25-1.pdf",
+          "quote": "Effective July 1, 2021, under the unborn child option, called FAMIS Prenatal, Virginia’s separate CHIP program covers uninsured pregnant women with incomes from 0-200% FPL not otherwise eligible for Medicaid, FAMIS, or FAMIS MOMS, regardless of immigration status requirements.",
+          "quote_sha256": "70f01eaa12ad8fc1939c66aa08a49168abf7f3c162389e60a1003ed26023e7d6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia DMAS, FAMIS Prenatal provider fact sheet",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/media/3558/provider-fact-sheet-famis-prenatal-coverage-06-24-2021.pdf",
+          "quote": "There are no premiums, co payments, or other cost sharing for FAMIS Prenatal enrollees.",
+          "quote_sha256": "c328fff3698f0e792cd26bd3c8ab98e5e1b4f896074dc4820a31a4932d9022c6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia DMAS, Upcoming Medicaid Eligibility Changes for Noncitizen Adults (2026)",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/media/nn5hyjrv/upcoming-medicaid-eligibility-changes-for-noncitizen-adults.pdf",
+          "quote": "FAMIS Prenatal Income Limit: Income < 205% FPL",
+          "quote_sha256": "a5e4458511b03223a2c48f3d6f5de273a4bd6449f6df0042b4d3baca0d0212c2",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual M2310.100 (April 2026)",
+          "role": "explains",
+          "url": "https://www.dmas.virginia.gov/media/2qapsay2/chapter-m23-famis-prenatal-coverage-2026-4-1.pdf",
+          "quote": "she applies for coverage while pregnant or in the month of the birth of her infant child",
+          "quote_sha256": "e04400e20afe258d6d01899d7e3e17bb7b92ba37a4e70385a1fc1b23f83140c0",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "FAMIS MOMS (section 1115 demonstration): Citizen or lawfully residing immigrant. The program began 2014-12-01. FAMIS Prenatal Coverage: Whatever the immigration status; no immigration papers or Social Security number. The program began 2021-07-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Virginia"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "FAMIS MOMS (section 1115 demonstration)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 143,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+            "cost": "Free: no enrollment fees, premiums or copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Cover Virginia",
+            "takes_applications_only_before_the_birth": false
+          },
+          {
+            "program_name": "FAMIS Prenatal Coverage",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+            "cost": "Free: no premiums, copays or other costs.",
+            "months_covered_after_the_pregnancy": 2,
+            "apply_at": "Cover Virginia",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/chip/pregnancy-coverage-beyond-medicaid-va.json"
+    }
+  ]
+}

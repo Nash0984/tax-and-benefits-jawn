@@ -1,0 +1,146 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.ma",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Massachusetts",
+  "statement": "The programs in Massachusetts that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: MassHealth Standard for pregnant people (CHIP conception group). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "MassHealth Standard for pregnant people (CHIP conception group)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "The rule for pregnant people lists no test about other insurance.",
+            "cost": "No premium and no copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Massachusetts Health Connector, or a MassHealth Enrollment Center",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "130 CMR 505.002(D)(1), Rev. February 13, 2026",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/130-cmr-505000-masshealth-coverage-types-5/download",
+          "quote": "the modified adjusted gross income of the MassHealth MAGI household is less than or equal to 200% of the FPL; and (b) the individual is a citizen as described in 130 CMR 504.002: U.S. Citizens , lawfully present immigrant, nonqualified PRUCOL, or other noncitizen as described in 130 CMR 504.003: Immigrants .",
+          "quote_sha256": "bddde559d3406db2741c1469a4197721aeb5bf2b2a77e264d976fb9ee1f42b56",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "130 CMR 505.002(L)",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/130-cmr-505000-masshealth-coverage-types-5/download",
+          "quote": "For people who are pregnant, MassHealth will provide postpartum care for 12 months following the termination of a pregnancy plus an additional period extending to the end of the month in which the 12-month period ends.",
+          "quote_sha256": "fc650baf591a832fb27e5e51e4fdcd17c6690dc2d89d4a72b4c88d3a1e00f252",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MassHealth Eligibility Operations Memo 22-12",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/eom-22-12-extension-of-postpartum-coverage-for-eligible-individuals-revised-eligibility-criteria-0/download",
+          "quote": "Effective April 1, 2022, MassHealth extended its postpartum coverage period to provide 12 months of coverage to individuals, regardless of immigration status.",
+          "quote_sha256": "3d52cfd3bd8f94cf11bb6e02a6e8e4054e4b051ce0b0c0b44557e30aac0bfe0a",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts CHIP State Plan Amendment MA-24-0024",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MA-24-0024.pdf",
+          "quote": "children in households with income up to and including 200% FPL whose mothers are not otherwise eligible for MassHealth Standard",
+          "quote_sha256": "3a852adf614148550423160285774a563018f55fea645f72f57d940793786ac4",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts CHIP State Plan Amendment MA-24-0024",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MA-24-0024.pdf",
+          "quote": "50% FFP under MassHealth Limited is available for emergency services provided during the postpartum period and no FFP is available for non-bundled non-emergency services provided during the postpartum period.",
+          "quote_sha256": "22263f82e0105682c81cd9d6179deed6c5d4c293c01f210155eb4e2cc4f0ac5c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MassHealth Premium Information for Members",
+          "role": "explains",
+          "url": "https://www.mass.gov/info-details/masshealth-premium-information-for-members",
+          "quote": "You are pregnant or have recently given birth (are in a postpartum period)",
+          "quote_sha256": "4aa98a59ec353d39c421f434a4ea5d243dac024c6b0689f852fe77e0fba14b06",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "130 CMR 506.014 (Rev. January 30, 2026)",
+          "role": "explains",
+          "url": "https://www.mass.gov/doc/130-cmr-506000-masshealth-financial-requirements-4/download",
+          "quote": "The MassHealth agency does not require its members to make any copayments.",
+          "quote_sha256": "d096d0f0b9723c793fb063a77726f77379556746d09d6fe2fdcf57f108c5567e",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MassHealth Information for Noncitizens",
+          "role": "explains",
+          "url": "https://www.mass.gov/info-details/masshealth-information-for-noncitizens",
+          "quote": "Pregnant people in any noncitizen group may be eligible for full MassHealth benefits while they are pregnant and for 12 months postpartum, if they are otherwise eligible and meet financial guidelines.",
+          "quote_sha256": "3c62fc0c9d450d7ed1d8928c7acdd389aa022776f442d0e59898e5e31bd43557",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "MassHealth Standard for pregnant people (CHIP conception group): Citizens, lawfully present immigrants, nonqualified PRUCOL and other noncitizens all qualify. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Massachusetts"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Massachusetts on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "MassHealth Standard for pregnant people (CHIP conception group)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 200,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 205,
+            "immigration_status_rule": "any_status",
+            "other_insurance_rule": "The rule for pregnant people lists no test about other insurance.",
+            "cost": "No premium and no copays.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "Massachusetts Health Connector, or a MassHealth Enrollment Center",
+            "takes_applications_only_before_the_birth": null
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/chip/pregnancy-coverage-beyond-medicaid-ma.json"
+    }
+  ]
+}

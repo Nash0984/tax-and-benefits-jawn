@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.il",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, Illinois",
+  "statement": "The programs in Illinois that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: Moms & Babies (unborn child group). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "Moms & Babies (unborn child group)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": null,
+            "cost": "No copays or premiums.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "ABE, or an office of the Department of Human Services",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Illinois CHIP State Plan Amendment IL-18-0002",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/IL-18-0002.pdf",
+          "quote": "Illinois has chosen to target the unborn children (conception to birth) of mothers who do not meet legal immigration status with incomes to 208% FPL throughout the state.",
+          "quote_sha256": "393f0c36bb1e77877c4792a8b0ee7ae46fbd8ae43def0f973c922d62f9bd2ee9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois HFS, Medical Programs",
+          "role": "explains",
+          "url": "https://hfs.illinois.gov/medicalclients/medicalprograms.html",
+          "quote": "To be eligible, pregnant women must have countable family income at or below 213 percent of the FPL.",
+          "quote_sha256": "e2af2183a792e945597798b1e318f674d0003b455b83a09a0fd2b0ec64d53e84",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois HFS, Moms and Babies",
+          "role": "explains",
+          "url": "https://hfs.illinois.gov/medicalprograms/allkids/momsandbabies",
+          "quote": "There are no co-payments or premiums in Moms & Babies.",
+          "quote_sha256": "06d5ecc8daec72f2bcd845c5685b4a9c5a9d97aebf05e4db4955fea3ca51da21",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois CHIP State Plan Amendment IL-21-0014",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/IL/IL-21-0014.pdf",
+          "quote": "This SPA revises the state’s existing Health Services Initiative (HSI) to extend the postpartum period from 60-days to 12 months for women whose newborns had been covered as targeted low-income children from conception to birth.",
+          "quote_sha256": "2794dd3dd68a5405d422d861d65316da164fc8c4b0bd741bff0c503126b540bf",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois CHIP State Plan Amendment IL-21-0014",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/IL/IL-21-0014.pdf",
+          "quote": "Effective January 1, 2003, Illinois began covering unborn children whose mothers are not eligible for Medicaid and whose family income is between 0 and 200% of the FPL.",
+          "quote_sha256": "53ccf0f59ec6ae8e6185a6b565997317c7648c8d170e4900d236bc7f2b049f29",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois DHS, PM 06-09-02",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/page.aspx?Item=14016",
+          "quote": "Moms and Babies coverage is available to a woman aged 19 and older, whose pregnancy has ended, but who would have qualified had the pregnancy continued.",
+          "quote_sha256": "fc8c5b47c657f5c753555e8073fc7bbb3a1660dd8c2e9ac787d370ab6ed7a80b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois HFS, Moms and Babies",
+          "role": "explains",
+          "url": "https://hfs.illinois.gov/medicalprograms/allkids/momsandbabies",
+          "quote": "You do not have to be a citizen or a legal immigrant to get Moms & Babies.",
+          "quote_sha256": "46fb42d5e865fbe2d2a0c8e37e70b213e81156a8bc045f6e28047c3a7e353037",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "Moms & Babies (unborn child group): Whatever the citizenship or immigration status. The program began 2003-01-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, Illinois"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Illinois on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "Moms & Babies (unborn child group)",
+            "kind": "chip_from_conception_to_end_of_pregnancy",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 208,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 213,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": null,
+            "cost": "No copays or premiums.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "ABE, or an office of the Department of Human Services",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IL/chip/pregnancy-coverage-beyond-medicaid-il.json"
+    }
+  ]
+}

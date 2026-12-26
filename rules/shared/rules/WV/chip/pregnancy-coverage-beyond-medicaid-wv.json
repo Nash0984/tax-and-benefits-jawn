@@ -1,0 +1,162 @@
+{
+  "format": "rule-record/1",
+  "id": "pregnancy.coverage-beyond-medicaid.wv",
+  "title": "Coverage for pregnant people whom regular Medicaid leaves out, West Virginia",
+  "statement": "The programs in West Virginia that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: WVCHIP maternity coverage. For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "program": "chip",
+  "jurisdiction": "WV",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "programs": [
+          {
+            "program_name": "WVCHIP maternity coverage",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 185,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must have no other creditable health insurance when applying; insurance gained later does not end coverage before the 12 months are over.",
+            "cost": "No copays; a monthly premium of $35 (one member) or $71 (two or more) when household income is over 211 percent of poverty.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "WV PATH",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "West Virginia CHIP State Plan Amendment WV-24-0009-CHIP, section 4.1.3",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/WV-24-0009-CHIP.pdf",
+          "quote": "19+ Above 185%FPL and Up to & Including 300%FPL",
+          "quote_sha256": "0314dbbae91c21f6f3429f4347cc6dd4c2510431e48f4ab623b7fa9d6e79796b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WVCHIP Summary Plan Description 2026",
+          "role": "explains",
+          "url": "https://chip.wv.gov/sites/default/files/2026-06/SPD2025_2026FINAL.pdf",
+          "quote": "There are no copayments for preventive services, maternity services, behavioral health services, or for pregnant women over 19, although some pregnant women over 19 do require premiums.",
+          "quote_sha256": "6b6eaeb4087c82f70122827deb33a6c83aa8eeb9f4d68765d081cccc5584e421",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WVCHIP Summary Plan Description 2026",
+          "role": "explains",
+          "url": "https://chip.wv.gov/sites/default/files/2026-06/SPD2025_2026FINAL.pdf",
+          "quote": "The monthly premium for families with one member enrolled is $35. The monthly premium for families with two or more members enrolled is $71.",
+          "quote_sha256": "230ac8189463bc939a7ec0d51e2bf97a552e9cf5a77f2292c7dc4a48bc1d8d6b",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WVCHIP Summary Plan Description 2026",
+          "role": "explains",
+          "url": "https://chip.wv.gov/sites/default/files/2026-06/SPD2025_2026FINAL.pdf",
+          "quote": "Pregnant women over age 19 are covered throughout the pregnancy and 12 months after the pregnancy ends.",
+          "quote_sha256": "95664ae1545d4572eb2e7b7c63575e99cd7cdc96b8a98028afdebb2788149abb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "WVCHIP Summary Plan Description, July 2021 to June 2022",
+          "role": "explains",
+          "url": "https://chip.wv.gov/sites/default/files/2025-08/WVCHIP%202022%20SPD%20Finalized.pdf",
+          "quote": "Starting July 1, 2019, WVCHIP also covers pregnant women 19 years of age and older.",
+          "quote_sha256": "ec9d9b9179d4af4393c28ef8dcf1ec28f7691e28da8ce152c0450fdff4aca97d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia DHHR, November 12, 2019",
+          "role": "explains",
+          "url": "https://dohs.wv.gov/article/west-virginia-chip-announces-maternity-services-coverage",
+          "quote": "Eligible populations include current WVCHIP members and newly pregnant women over age 19 with incomes between 185% and 300% of the Federal Poverty Level and no other health insurance coverage.",
+          "quote_sha256": "95474b0d4c607bfd682462c55efb8ae732f1c9bbc97c60ca382386d78621cbc7",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 22.17.3.B (November 2026 copy)",
+          "role": "explains",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "quote": "The policy/procedures in Section 15.7.5 apply to the WVCHIP Pregnancy coverage group.",
+          "quote_sha256": "fa7652ccdd34037a7deec5a0d63229c689b3ede90e05adf4b391afabf608ef06",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 15.7.5.B.2",
+          "role": "explains",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "quote": "Lawfully present pregnant women and children age 18 and under, who meet the State residency requirements in Section 2.2, and who are otherwise financially eligible, may qualify for Medicaid.",
+          "quote_sha256": "3aacb65e419b7b8e02ba43115a2c5110144978fa7a7d5d8bf565d4f02a68952d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "West Virginia Income Maintenance Manual 22.17.1.A",
+          "role": "explains",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "quote": "If the pregnant woman applies within three months after the end of the pregnancy and is determined to have been eligible in one of the past months, she is eligible for postpartum coverage.",
+          "quote_sha256": "b8c63b3c916ba5565631acb22f39de5bc73543d45f6a1e11420bcc02d5b16b74",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS list of lawfully residing coverage (April 2, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+          "quote": "| West Virginia | Children and pregnant women | Children and pregnant women* |",
+          "quote_sha256": "d311c1a9ee419e9f3382d3d6ff62db730908c432eaf7f46e7d87a5356ed4005f",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+      },
+      "notes": "WVCHIP maternity coverage: Citizens and lawfully present noncitizens, with no five year wait. The 2026 member booklet's 'lawful permanent resident' wording is narrower than the agency's own manual and CMS's list. The program began 2019-07-01. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "title": "Coverage for pregnant people whom regular Medicaid leaves out, West Virginia"
+    }
+  ],
+  "tests": [
+    {
+      "name": "West Virginia on December 26, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "programs": [
+          {
+            "program_name": "WVCHIP maternity coverage",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 185,
+            "income_up_to_percent_of_poverty": 300,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 305,
+            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "other_insurance_rule": "Must have no other creditable health insurance when applying; insurance gained later does not end coverage before the 12 months are over.",
+            "cost": "No copays; a monthly premium of $35 (one member) or $71 (two or more) when household income is over 211 percent of poverty.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "WV PATH",
+            "takes_applications_only_before_the_birth": false
+          }
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WV/chip/pregnancy-coverage-beyond-medicaid-wv.json"
+    }
+  ]
+}
