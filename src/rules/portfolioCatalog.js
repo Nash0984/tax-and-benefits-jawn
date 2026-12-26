@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { inspectPortfolioExpression } from './portfolioExpressions.js';
 import { portfolioFactMetadata } from './portfolioFactSchema.js';
-import { hasReviewedReplacement, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
+import { EARLIER_PORTFOLIO_WORKFLOWS, hasReviewedReplacement, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 
 const directory = fileURLToPath(new URL('../../rules/portfolio/', import.meta.url));
@@ -93,7 +93,7 @@ export function loadPortfolioCatalog() {
     return { ...value, hash, current: !manifest.currentPackageIds || manifest.currentPackageIds.includes(value.id) };
   });
   const verifiedSourceDates = loadVerifiedMedicaidSourceDates(imported, manifest);
-  const packages = [...imported, ...REVIEWED_PORTFOLIO_WORKFLOWS].map((value) => {
+  const packages = [...imported, ...REVIEWED_PORTFOLIO_WORKFLOWS, ...EARLIER_PORTFOLIO_WORKFLOWS].map((value) => {
     const rules = value.rules.map((rule) => {
       if (rule.effectiveDate || !value.current) return rule;
       const verified = verifiedSourceDates.get(normalizedRuleId(rule.id));

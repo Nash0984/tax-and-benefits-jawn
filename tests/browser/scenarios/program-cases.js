@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { canonicalJson } from '../../../src/partners/canonicalJson.js';
+import { createProgramReferenceStore } from '../../../src/rules/programReferenceStore.js';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { browserDriver } from '../../../scripts/browser/driver.js';
 
-const app = await startTestServer({ clock: () => new Date() });
+const app = await startTestServer({
+  clock: () => new Date(), programReferenceStore: createProgramReferenceStore({ candidates: [] }),
+});
 const browser = await browserDriver();
 const { send, evaluate, wait, navigate, responsive } = browser;
 const click = (text) => evaluate(`(() => {const button=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});if(!button)throw new Error('Missing button');button.click();})()`);
@@ -123,6 +126,16 @@ try {
   await responsive('Philadelphia debt status unresolved');
   await evaluate('document.activeElement?.blur()');
   await browser.screenshot('program-case-philadelphia-unresolved');
+  const lifelinePackage = packages.find((item) => item.title === 'Lifeline income check' && item.current);
+  for (const [policyDate, shown] of [['2026-12-31', false], ['2027-01-01', true]]) {
+    const created = await app.call('/api/program-cases', { method: 'POST', body: { packageId: lifelinePackage.id, policyDate } });
+    assert.equal(created.status, 201, created.text);
+    await navigate(`${app.baseUrl}/program-cases.html?case=${created.json.id}`);
+    await wait("!!document.querySelector('#fact-programHouseholdSize')");
+    assert.equal(await evaluate("document.body.textContent.includes('This uses the 2026 figures, carried into 2027.')"), shown,
+      `the ${policyDate} case ${shown ? 'says' : 'does not say'} it uses carried figures`);
+  }
+  await responsive('Case on figures carried into 2027');
   assert.deepEqual(browser.exceptions, []);
   console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {

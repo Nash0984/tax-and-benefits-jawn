@@ -12,8 +12,9 @@ const currentnessLabel = (status) => ({
   expired: 'expired',
   future: 'not effective yet',
 }[status] ?? 'unresolved');
-export const referenceLabel = ({ program, key, layer, jurisdiction, basis }) =>
-  `${program} · ${jurisdiction} · ${key} (${layer}, ${basis})`;
+export const referenceLabel = ({ program, key, layer, jurisdiction, basis, figuresYear, untilReplaced }) =>
+  `${program} · ${jurisdiction} · ${key} (${layer}, ${basis})${figuresYear ? ` · ${figuresYear} figures` : ''}`
+  + (untilReplaced ? ' · used until a newer version is added' : '');
 
 export function mountProgramReferenceCoverage(section, target) {
   section.hidden = false;

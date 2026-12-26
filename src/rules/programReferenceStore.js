@@ -2,7 +2,7 @@ import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { PROGRAM_REFERENCES } from './programReferenceData.js';
 import { loadParameterCandidates } from './programReferenceCandidates.js';
 import {
-  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
+  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences, withoutReplaced,
 } from './programReferencePolicy.js';
 import { isUsableCurrentness } from './shared/currentness.js';
 
@@ -42,13 +42,17 @@ export function createProgramReferenceStore({
         && candidate.reference.from <= asOf && asOf <= candidate.reference.through
         && (candidate.reference.status === undefined || candidate.reference.status === 'active'
           || candidate.reference.status === 'withdrawn' && candidate.reference.withdrawnOn > asOf));
-      if (overlapsAsOf.length > 1) {
-        for (const conflict of overlapsAsOf) conflict.conflicting = true;
+      const inForce = withoutReplaced(overlapsAsOf, ({ reference }) => reference);
+      for (const replaced of overlapsAsOf) replaced.replaced = !inForce.includes(replaced);
+      if (inForce.length > 1) {
+        for (const conflict of inForce) conflict.conflicting = true;
       }
     }
-    return rows.map(({ reference, conflicting }) => ({
+    return rows.map(({ reference, conflicting, replaced }) => ({
       reference,
-      currentness: assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+      currentness: assessProgramReferenceCurrentness(reference, {
+        asOf, conflicting, ...(replaced ? { status: 'retired' } : {}),
+      }),
     }));
   }
 
@@ -69,9 +73,10 @@ export function createProgramReferenceStore({
         available.push({ ...structuredClone(reference), contentHash });
       }
     }
-    if (available.length > 1) return { status: 'ambiguous' };
-    if (!available.length) return { status: 'outside_period' };
-    const reference = available[0];
+    const inForce = withoutReplaced(available);
+    if (inForce.length > 1) return { status: 'ambiguous' };
+    if (!inForce.length) return { status: 'outside_period' };
+    const reference = inForce[0];
     const currentness = assessProgramReferenceCurrentness(reference, {
       asOf: clock().toISOString().slice(0, 10),
       effectiveOn: date,

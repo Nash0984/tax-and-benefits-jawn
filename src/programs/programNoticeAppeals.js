@@ -5,7 +5,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 import { actorIdentifier } from '../audit/actorIdentity.js';
-import { caseInputReviewMark } from '../rules/programReferencePolicy.js';
+import { caseInputMarks } from '../rules/programReferencePolicy.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -170,7 +170,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
        delivery: noticeDelivery.delivery(r.id, personId ?? r.casePersonId),
       decisionId: r.decision_id, snapshotHash: r.snapshot_hash,
       snapshotReproducible: evidenceHash(parseJson(r.case_snapshot_json)) === r.snapshot_hash,
-      ...caseInputReviewMark(parseJson(r.case_snapshot_json).input),
+      ...caseInputMarks(parseJson(r.case_snapshot_json).input),
       createdAt: r.created_at, ...(applicant ? { approvedAt: r.reviewed_at } : {
         createdBy: r.created_by, reviewedBy: r.reviewed_by, reviewedAt: r.reviewed_at,
         reviewNote: r.review_note,
@@ -209,7 +209,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store, access }
       deadlineSource: item.deadline_source_json ? parseJson(item.deadline_source_json) : null,
       status: item.status, createdAt: item.created_at, updatedAt: item.updated_at,
       events, evidenceHash: item.evidence_hash,
-      ...caseInputReviewMark(parseJson(item.notice_case_json).input),
+      ...caseInputMarks(parseJson(item.notice_case_json).input),
       evidenceSnapshotReproducible: evidenceHash(snapshot) === item.evidence_hash,
       ...(applicant ? {} : { personId: item.person_id, statement: item.statement,
         accessNeeds: item.access_needs, evidenceSnapshot: snapshot }),

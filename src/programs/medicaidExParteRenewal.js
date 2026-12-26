@@ -159,6 +159,10 @@ function validRuleFactValue(value, unit) {
   return false;
 }
 
+// 42 CFR § 435.559(a): community engagement applies to adult group coverage furnished from this date. The adult group's
+// income check says nothing about it, so a renewal from then on needs staff to look at it.
+const COMMUNITY_ENGAGEMENT_STARTS = '2027-01-01';
+
 function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
   const gaps = [];
   if (!pkg || !sameCode(pkg.jurisdictionCode, jurisdiction)) {
@@ -183,6 +187,12 @@ function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
     gaps.push({
       criterion: `The Medicaid package for ${jurisdiction} is not fully executable.`,
       detail: pkg.executionIssue,
+    });
+  }
+  if (pkg.referenceWorkflow?.calculation === 'medicaid-expansion-income' && effectiveOn >= COMMUNITY_ENGAGEMENT_STARTS) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} does not check community engagement.`,
+      detail: 'Staff must review the adult group’s community engagement requirement (42 CFR §§ 435.550 to 435.560) because this package checks income only.',
     });
   }
   if (pkg.manualRules?.length) {

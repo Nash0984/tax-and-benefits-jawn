@@ -1,6 +1,6 @@
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
 import { REVIEWED_PORTFOLIO_WORKFLOWS, referenceApplicability } from './portfolioReferenceWorkflows.js';
-import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferencePolicy.js';
+import { programReferenceSelector, validateProgramReferences, validPolicyDate, withoutReplaced } from './programReferencePolicy.js';
 
 const dayMs = 86_400_000;
 const day = (date) => Date.parse(date) / dayMs;
@@ -28,7 +28,9 @@ function groupByScope(records) {
   for (const row of records) {
     const key = scopeKey(row);
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ id: row.id, start: day(row.from), end: day(row.through) + 1 });
+    groups.get(key).push({
+      id: row.id, start: day(row.from), end: day(row.through) + 1, untilReplaced: row.untilReplaced,
+    });
   }
   return groups;
 }
@@ -43,7 +45,7 @@ function envelope(rows) {
 
 const inclusive = ({ start, end }) => ({ from: date(start), through: date(end - 1) });
 const includes = (range, point) => range !== null && range.start <= point && point < range.end;
-const idsAt = (rows, point) => rows.filter((row) => includes(row, point)).map(({ id }) => id).sort();
+const idsAt = (rows, point) => withoutReplaced(rows.filter((row) => includes(row, point))).map(({ id }) => id).sort();
 const unionIds = (left, right) => [...new Set([...left, ...right])].sort();
 
 function changesForScope(prior, proposed, before, after) {

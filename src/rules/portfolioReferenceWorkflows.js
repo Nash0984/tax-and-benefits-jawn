@@ -16,7 +16,20 @@ const lifelineArea = (state) => state === 'AK' || state === 'HI' ? state : suppo
 const medicaidPovertyGuidelines = (area) => selector('poverty-guidelines', 'federal-area', area, 'annual-household-cents');
 const medicaidExpansionStatus = (state) => selector('adult-group-status', 'state', state, 'expansion-adult-group-status');
 
-const medicaidExpansionWorkflows = [
+// The wording cases opened in 2026 were checked under. It stays so their saved source still matches.
+const firstMedicaidExpansionText = {
+  note: 'Checks only the income ceiling and federal population conditions for this jurisdiction’s adult expansion group, using the 2026 HHS poverty guideline for the correct area. It does not make an eligibility decision or check citizenship, residency, other eligibility pathways, or criteria that require staff review.',
+  citation: '42 CFR §§ 435.119 and 435.603(d)(4); HHS 2026 Poverty Guidelines; CMS Medicaid Enrollment - New Adult Group',
+  through: '2026-12-31',
+};
+// The 138% test itself has no end date. The dated tables decide which year's guideline applies, so the text names no year.
+const medicaidExpansionText = {
+  note: 'Checks only the income ceiling and federal population conditions for this jurisdiction’s adult expansion group, using the HHS poverty guideline in force on the check date for the correct area. It does not make an eligibility decision or check citizenship, residency, community engagement requirements, other eligibility pathways, or criteria that require staff review.',
+  citation: '42 CFR §§ 435.4, 435.119 and 435.603(d)(4); HHS Poverty Guidelines; CMS Medicaid Enrollment - New Adult Group',
+  through: '2027-12-31',
+};
+
+const medicaidExpansionWorkflows = ({ note, citation, through }) => [
   ['AK', 'Alaska'],
   ['HI', 'Hawaii'],
   ['ID', 'Idaho'],
@@ -34,7 +47,7 @@ const medicaidExpansionWorkflows = [
   jurisdiction: state.toLowerCase(),
   state,
   title: `${name} Medicaid adult expansion income check`,
-  note: 'Checks only the income ceiling and federal population conditions for this jurisdiction’s adult expansion group, using the 2026 HHS poverty guideline for the correct area. It does not make an eligibility decision or check citizenship, residency, other eligibility pathways, or criteria that require staff review.',
+  note,
   sources: [
     medicaidExpansionStatus(state),
     medicaidPovertyGuidelines(state === 'AK' || state === 'HI' ? state : 'US-CONUS-DC'),
@@ -42,7 +55,7 @@ const medicaidExpansionWorkflows = [
   checks: [[
     `medicaid-${state.toLowerCase()}-adult-expansion-income`,
     `${name} adult expansion population and income check`,
-    '42 CFR §§ 435.119 and 435.603(d)(4); HHS 2026 Poverty Guidelines; CMS Medicaid Enrollment - New Adult Group',
+    citation,
     '(assert (and (>= age 19) (< age 65) (not isPregnant) (not medicareEnrolled) (not otherwiseMandatoryMedicaid) (<= (* 100 annualMagiIncomeCents) (* 138 referencePovertyLevelCents))))',
   ]],
   facts: [
@@ -55,7 +68,7 @@ const medicaidExpansionWorkflows = [
   ],
   calculation: 'medicaid-expansion-income',
   ruleEffectiveFrom: '2026-10-01',
-  ruleEffectiveThrough: '2026-12-31',
+  ruleEffectiveThrough: through,
 }));
 
 const energyWorkflow = (state, input, basis, authorityName) => ({
@@ -73,7 +86,7 @@ const energyWorkflow = (state, input, basis, authorityName) => ({
 });
 
 const workflows = [
-  ...medicaidExpansionWorkflows,
+  ...medicaidExpansionWorkflows(medicaidExpansionText),
   energyWorkflow('MD', 'grossMonthlyIncomeCents', 'monthly-gross-cents', 'Maryland'),
   energyWorkflow('IL', 'grossIncomeLast30DaysCents', 'last-30-days-gross-cents', 'Illinois'),
   {
@@ -153,7 +166,7 @@ const workflows = [
   },
 ];
 
-export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
+const packageFor = (current) => (workflow) => {
   const hash = evidenceHash(workflow);
   const rules = workflow.checks.map(([id, ruleName, statutoryCitation, z3Logic]) => ({
     id, key: id, ruleName, description: `${ruleName}. ${workflow.note}`,
@@ -166,10 +179,15 @@ export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
   }));
   return {
     id: `portfolio-${hash.slice(0, 24)}`, hash, programCode: workflow.program, jurisdictionCode: workflow.jurisdiction,
-    title: workflow.title, legalCoverage: workflow.note, sourceRevision: hash, current: true, rules,
+    title: workflow.title, legalCoverage: workflow.note, sourceRevision: hash, current, rules,
     referenceWorkflow: workflow,
   };
-});
+};
+
+export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map(packageFor(true));
+
+// Earlier versions are listed as history only, so a case opened under one can still be read and checked.
+export const EARLIER_PORTFOLIO_WORKFLOWS = medicaidExpansionWorkflows(firstMedicaidExpansionText).map(packageFor(false));
 
 // Retain the original source and any case history, but do not advertise the
 // replaced checks as alternatives to the reviewed workflow in these scopes.

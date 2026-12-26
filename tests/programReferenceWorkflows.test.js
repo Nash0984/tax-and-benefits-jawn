@@ -487,7 +487,8 @@ test('bound case detail diagnoses each missing or overlapping reference at the s
     app.db.prepare('SELECT count(*) AS count FROM audit_log').get(),
   ];
   const before = records();
-  release = published([...PROGRAM_REFERENCES.filter((row) => row.id !== federal.id),
+  const inFederalScope = (row) => ['program', 'key', 'layer', 'jurisdiction', 'basis'].every((field) => row[field] === federal[field]);
+  release = published([...PROGRAM_REFERENCES.filter((row) => !inFederalScope(row)),
     { ...PROGRAM_REFERENCES.find((row) => row.id === area.id), id: 'synthetic-overlapping-lifeline-area' }]);
   const detail = await app.call(`/api/program-cases/${id}`);
   assert.equal(detail.status, 200, detail.text);
