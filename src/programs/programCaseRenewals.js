@@ -19,6 +19,7 @@ import {
   validateExParteReviewInput,
 } from './medicaidExParteRenewal.js';
 import { communityEngagementGap } from './communityEngagementNotice.js';
+import { courtOrderGaps, legalStatusDays } from './ruleLegalStatus.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
 import { buildRenewalReport } from './programRenewalReporting.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
@@ -504,11 +505,13 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       }
       const engagementGap = row.event_type === 'renewal'
         ? communityEngagementGap(pkg, caseRow.jurisdiction_code, row.effective_on, 'renewal') : null;
+      const staffReviewReasons = [engagementGap,
+        ...courtOrderGaps(pkg, legalStatusDays(row.effective_on ?? caseRow.policy_date, clock()))].filter(Boolean);
       const result = { compilerVersion: 'portfolio-smtlib-v1', solver: solved,
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
         completeEligibilityDetermination: false, staffDeterminationRequired: true,
-        ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}),
+        ...(staffReviewReasons.length ? { staffReviewReasons } : {}),
         explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
       const current = findEvent(caseId, eventId);
       assertEventVersion(current, row.version);

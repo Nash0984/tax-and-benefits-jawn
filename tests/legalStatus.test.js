@@ -120,3 +120,20 @@ test('every case check finds its library rule, so none can miss a recorded statu
     }
   }
 });
+
+test('staff see a status for every check on a case, and the applicant’s copy of the case has none', async () => {
+  const { startTestServer } = await import('./helpers/startTestServer.js');
+  const { loadPortfolioCatalog } = await import('../src/rules/portfolioCatalog.js');
+  const app = await startTestServer();
+  try {
+    const item = loadPortfolioCatalog().list().find(({ current, programCode }) => current && programCode === 'AOTC');
+    const created = await app.call('/api/program-cases', { method: 'POST', body: { packageId: item.id, policyDate: '2026-11-01' } });
+    assert.deepEqual(Object.keys(created.json.legalStatuses).sort(), item.rules.map(({ id }) => id).sort());
+    for (const value of Object.values(created.json.legalStatuses)) assert.ok(value.label, 'a missing status is said in words');
+    const issued = await app.call(`/api/program-cases/${created.json.id}/access-code`, { method: 'POST', body: {} });
+    const person = { as: (await app.personSignIn(issued.json.personId, issued.json.code)).cookie };
+    const own = await app.call(`/api/person/program-cases/${created.json.id}`, person);
+    assert.equal(own.status, 200, own.text);
+    assert.doesNotMatch(own.text, /legalStatus/);
+  } finally { await app.close(); }
+});

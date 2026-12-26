@@ -11,6 +11,7 @@ import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
 import { communityEngagementGap } from './communityEngagementNotice.js';
 import { taxCreditRefundNote } from './taxCreditRefundNote.js';
+import { courtOrderGaps, legalStatusDays, ruleLegalStatuses } from './ruleLegalStatus.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -169,6 +170,9 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         ...(run.result_json ? JSON.parse(run.result_json) : {}), errorCode: run.error_code, createdAt: run.created_at, completedAt: run.completed_at }));
     const engagementGap = applicant ? null
       : communityEngagementGap(catalog.get(row.package_id), row.jurisdiction_code, row.policy_date, 'application');
+    const casePackage = applicant ? null : catalog.get(row.package_id);
+    const statusDays = legalStatusDays(row.policy_date, clock());
+    const staffReviewReasons = [engagementGap, ...courtOrderGaps(casePackage, statusDays)].filter(Boolean);
     const refundNote = applicant ? null : taxCreditRefundNote(row.program_code, row.policy_date);
     const submissions = db.prepare('SELECT id,packet_hash AS packetHash,receipt_id AS receiptId,submitted_at AS submittedAt FROM program_case_submissions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
       .all(id, agencyId).map((submission) => ({ ...submission, status: 'accepted-synthetic', environment: 'synthetic', authorityReceipt: false }));
@@ -187,7 +191,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
       ...(interview ? { residentInterview: JSON.parse(interview.interview) } : {}),
       ...(intakePolicy ? { intakePolicy } : {}),
-      ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}),
+      ...(staffReviewReasons.length ? { staffReviewReasons } : {}),
+      ...(applicant ? {} : { legalStatuses: ruleLegalStatuses(casePackage, statusDays) }),
       ...(refundNote ? { staffNotes: [refundNote] } : {}),
       ...programLifecycle(db, agencyId, row, applicant) };
   }

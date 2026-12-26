@@ -162,6 +162,29 @@ rules. It holds no case data, so it needs a staff sign-in and no program assignm
 - The list starts with the release loaded on December 25, 2026. Earlier releases were
   not compared.
 
+## Legal status
+
+A rule version can carry `legal_status`: the day someone last checked (`checked_on`)
+and dated `steps`, each with a `state`, a `citation` and a link. The states are
+`proposed`, `final`, `challenged` and `stopped`. The last step on or before a day is the
+status for that day. `src/rules/shared/legalStatus.js` reads it, and a release with a
+status that is not well formed does not load.
+
+- **A lawsuit is only a label.** It never changes an answer.
+- **A court order that covers everyone stops an answer.** From the day of the order, a
+  version that began before it returns `rule_stopped_by_court` and staff decide. A
+  version that begins on or after the order still answers, because the rules library
+  wrote it to say what applies now.
+- **An order that covers some people** keeps the answer and tells staff whom it covers.
+- **A rule with no recorded status** says "Legal status not recorded yet". The app never
+  works a status out from the wording of a rule.
+
+Staff see the status beside each check on a program case, in the package's list of rules,
+on the rule changes page, and in the owner's rule review. Each case check is a copy of a
+library rule with the same id, so it takes that rule's status
+(`src/programs/ruleLegalStatus.js`). When an order stops a check on a case, the case
+lists it under what staff must settle. The applicant's copy of a case has no legal status.
+
 ## Remaining integration work
 
 The existing case evaluation workflow still uses its existing package adapters.

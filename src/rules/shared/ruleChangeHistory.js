@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installedSharedRules } from './release.js';
-import { validRuleDate } from './dates.js';
-import { easternDay, RULE_CHANGE_KINDS, RULE_CHANGES_FORMAT } from './ruleChanges.js';
+import { easternDay, validRuleDate } from './dates.js';
+import { RULE_CHANGE_KINDS, RULE_CHANGES_FORMAT } from './ruleChanges.js';
 import { programDisplayName } from './ruleChangeWords.js';
 
 export const RULE_CHANGES_DIRECTORY = fileURLToPath(new URL('../../../rules/rule-changes/', import.meta.url));

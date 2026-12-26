@@ -1,6 +1,10 @@
 // The legal status of each check on a program case. The checks are copies of rules in the shared library, so the
 // library's record of a proposal, a lawsuit or a court order is what staff see beside a result.
 import { installedSharedRules } from '../rules/shared/release.js';
+import { easternDay } from '../rules/shared/dates.js';
+
+/** The two days a status needs: the one the check is for, and today. A case with no recorded date is checked as of today. */
+export const legalStatusDays = (on, now) => ({ on: on ?? easternDay(now), asOf: easternDay(now) });
 
 const statusOf = (rule, pkg, dates, release) => {
   const own = release.legalStatus(rule.id, pkg.jurisdictionCode, dates);
@@ -9,7 +13,7 @@ const statusOf = (rule, pkg, dates, release) => {
 
 /** The status of every rule in a package, by rule id. `on` is the case's policy date, and `asOf` is today. */
 export function ruleLegalStatuses(pkg, { on, asOf }, release = installedSharedRules()) {
-  return Object.fromEntries((pkg?.rules ?? []).map((rule) => [rule.id, statusOf(rule, pkg, { on: on ?? asOf, asOf }, release)]));
+  return Object.fromEntries((pkg?.rules ?? []).map((rule) => [rule.id, statusOf(rule, pkg, { on, asOf }, release)]));
 }
 
 /**
@@ -18,7 +22,7 @@ export function ruleLegalStatuses(pkg, { on, asOf }, release = installedSharedRu
  */
 export function courtOrderGaps(pkg, { on, asOf }, release = installedSharedRules()) {
   return (pkg?.rules ?? []).flatMap((rule) => {
-    const status = statusOf(rule, pkg, { on: on ?? asOf, asOf }, release);
+    const status = statusOf(rule, pkg, { on, asOf }, release);
     if (status.state !== 'stopped' || !status.stopsAnswer && status.covers !== 'some') return [];
     const name = rule.ruleName || rule.id;
     return [{

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { validRuleDate } from './dates.js';
+import { easternDay, validRuleDate } from './dates.js';
 import { ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 import { legalStatusOn } from './legalStatus.js';
@@ -18,8 +18,6 @@ const lastBefore = (record, on) => (record?.versions ?? []).filter((version) => 
   && validRuleDate(version.effective?.to) && version.effective.to < on)
   .sort((a, b) => b.effective.to.localeCompare(a.effective.to))[0] ?? null;
 const shiftDay = (day, by) => new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
-/** Federal rules start on Eastern time dates, so a day here follows that clock and not the server's. */
-export const easternDay = (moment) => moment.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 
 const isTable = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 

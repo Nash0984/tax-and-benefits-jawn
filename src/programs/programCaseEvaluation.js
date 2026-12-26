@@ -13,6 +13,7 @@ import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { evaluateSnapBenefit } from './snapBenefitEvaluation.js';
 import { communityEngagementGap } from './communityEngagementNotice.js';
 import { taxCreditRefundNote } from './taxCreditRefundNote.js';
+import { courtOrderGaps, legalStatusDays } from './ruleLegalStatus.js';
 
 export function createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver = runZ3 }) {
   const inFlight = new Set();
@@ -73,10 +74,11 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
     const runId = randomUUID();
     const inputHash = evidenceHash(input);
     const engagementGap = communityEngagementGap(packageValue, row.jurisdiction_code, row.policy_date, 'application');
+    const staffReviewReasons = [engagementGap, ...courtOrderGaps(packageValue, legalStatusDays(row.policy_date, clock()))].filter(Boolean);
     const refundNote = taxCreditRefundNote(row.program_code, row.policy_date);
     const evidence = { compilerVersion: 'portfolio-smtlib-v1', llmStatus: provider.enabled ? 'not_called' : 'disabled', solver: null,
       manualRules: packageValue.manualRules, completeEligibilityDetermination: false,
-      ...(engagementGap ? { staffReviewReasons: [engagementGap] } : {}),
+      ...(staffReviewReasons.length ? { staffReviewReasons } : {}),
       ...(refundNote ? { staffNotes: [refundNote] } : {}) };
     const persistEvidence = () => db.prepare('UPDATE program_case_evaluations SET result_json=? WHERE id=? AND agency_id=?')
       .run(JSON.stringify(evidence), runId, agencyId);

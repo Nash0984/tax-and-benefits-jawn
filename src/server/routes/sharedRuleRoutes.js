@@ -1,6 +1,7 @@
 import { AppError } from '../../errors.js';
 import { listRuleChanges } from '../../rules/shared/ruleChangeHistory.js';
-import { easternDay, RULE_CHANGE_KINDS } from '../../rules/shared/ruleChanges.js';
+import { easternDay } from '../../rules/shared/dates.js';
+import { RULE_CHANGE_KINDS } from '../../rules/shared/ruleChanges.js';
 import { installedSharedRules } from '../../rules/shared/release.js';
 
 const CHANGE_FILTERS = ['jurisdiction', 'program', 'kind', 'offset', 'limit'];
