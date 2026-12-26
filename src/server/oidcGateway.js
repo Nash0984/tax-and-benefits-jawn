@@ -82,7 +82,6 @@ export function createOidcGateway({
   const appBaseUrl = oidcConfig.appBaseUrl ?? process.env.APP_BASE_URL ?? '';
   const sessionSecret = oidcConfig.sessionSecret
     ?? process.env.OIDC_SESSION_SECRET
-    ?? process.env.SESSION_SECRET
     ?? randomBytes(32).toString('hex');
 
   const oidc = issuerUrl && clientId

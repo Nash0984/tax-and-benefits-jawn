@@ -53,6 +53,7 @@ function isValidDate(text) {
 }
 
 export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
+export const DEFAULT_MAX_RECORD_AGE_MS = 7 * DAY_MS;
 
 const PROGRAMS = ['snap', 'medicaid'];
 
@@ -64,6 +65,10 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   isProgramCasePerson = () => false, medicaidRules = null }) {
   const now = () => clock().toISOString();
   const cap = { ...DEFAULT_PARTNER_LIMITS, ...limits };
+  const maxRecordAgeMs = cap.maxRecordAgeMs ?? DEFAULT_MAX_RECORD_AGE_MS;
+  if (!Number.isSafeInteger(maxRecordAgeMs) || maxRecordAgeMs <= 0) {
+    throw new TypeError('limits.maxRecordAgeMs must be a positive whole number of milliseconds.');
+  }
   // Every attempt counts, accepted or refused, by the partner ID the sender claims. A partner sending a whole sheet stays well under it.
   const attempts = createRateLimiter({ limit: cap.attemptsPerMinute, windowMs: 60 * 1000, clock });
   // A refusal is written to the audit log, so a flood of refusals could fill it. Past this many a minute the log gets one summary line instead.
@@ -263,6 +268,9 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     const issued = new Date(record.issuedAt ?? '');
     if (Number.isNaN(issued.getTime())) throw reject(400, 'invalid_value', 'issuedAt must be a date and time.');
     if (issued.getTime() > clock().getTime() + ALLOWED_CLOCK_SKEW_MS) throw reject(400, 'issued_in_future', 'issuedAt is in the future.');
+    if (clock().getTime() - issued.getTime() > maxRecordAgeMs) {
+      throw reject(400, 'issued_too_old', 'issuedAt is too old. Sign and send a fresh record.');
+    }
     if (record.program !== undefined && !PROGRAMS.includes(record.program)) throw reject(400, 'invalid_value', 'program must be snap or medicaid.');
     const program = programOf(record);
     if (program === 'medicaid' && !medicaid) throw reject(403, 'program_not_enabled', 'This agency does not take Medicaid records from partners.');

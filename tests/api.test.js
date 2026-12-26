@@ -90,6 +90,8 @@ describe('caseworker API', () => {
     });
     assert.equal(refused.status, 409);
     assert.equal(refused.json.error, 'amount_mismatch');
+    assert.doesNotMatch(refused.json.message, /award a different amount/i);
+    assert.match(refused.json.message, /re-evaluate|supervisor for review/i);
     assert.equal(refused.json.details.calculated, 217);
     const detail = await app.call(`/api/cases/${id}`);
     assert.equal(detail.json.status, 'ready');

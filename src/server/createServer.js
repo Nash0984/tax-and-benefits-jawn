@@ -80,7 +80,7 @@ export function createServer({
   identityDirectory = null,
   sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null,
   telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
-  supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
+  supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
   vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, medicaidRenewalRuleStore = null,
   logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
@@ -331,7 +331,7 @@ export function createServer({
 
   registerProgramCaseRoutes({
     route: caseworkRoute, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, agencyRuntime: currentRuntime,
-    readJson, readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES,
+    readJson, readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES, trustProxy,
   });
   registerProgramReferenceCoverageRoutes({
     route, adminRoute, readJson, agencyRuntime: currentRuntime, clock, sharedReferences, platformSuggestionQueue,
@@ -388,7 +388,7 @@ export function createServer({
   registerPartnerMembershipRoutes({
     publicRoute, accountRoute, adminRoute, agencies,
     runtimeForRequest: () => requestScope.getStore(),
-    readJson, getVerifiedClerkEmail, clock,
+    readJson, getVerifiedClerkEmail, clock, trustProxy,
     limitSubmission: (request) => limitRequest(publicPosts, request),
     limitInvitation: async (request, actorKey, email) => {
       await limitRequest(staffInvitations, request, actorKey);
@@ -535,7 +535,7 @@ export function createServer({
   });
   registerPartnerAndRulesRoutes({
     publicRoute, route, adminRoute, personRoute, snapRoute, snapCaseworkRoute, currentRuntime,
-    abawdRules, partnerApiSpec, partnerRules, partners, partnerEvaluations, personAuth, rulesContext, readJson,
+    abawdRules, partnerApiSpec, partnerRules, partners, partnerEvaluations, personAuth, rulesContext, readJson, trustProxy,
   });
 
   const handleStaticRequest = createStaticHandler({

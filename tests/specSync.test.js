@@ -105,6 +105,7 @@ describe('the spec against a live server', () => {
       [{ record: { ...base, recordId: 'spec-rec-3' }, signature: 'AAAA' }, 401, 'bad_signature'],
       [signed({ ...base, recordId: 'spec-rec-4', personId: 'person-2' }), 403, 'no_consent'],
       [signed({ ...base, recordId: 'spec-rec-5', recordType: 'exemption', exemption: { code: 'veteran', startsOn: '2026-10-01', endsOn: '2026-12-31' }, hours: undefined }), 422, 'exemption_removed'],
+      [signed({ ...base, recordId: 'spec-rec-6', issuedAt: '2026-10-01T12:00:00Z' }), 400, 'issued_too_old'],
     ]) {
       const result = await app.call('/api/partner/records', { method: 'POST', body });
       assert.equal(result.status, status, code);

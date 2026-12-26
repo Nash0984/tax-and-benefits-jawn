@@ -146,3 +146,23 @@ export function clientIpForRequest(request, trustProxy = false) {
   }
   return request.socket?.remoteAddress ?? 'unknown';
 }
+
+export function isSecureRequest(request, trustProxy = false) {
+  if (request.socket?.encrypted === true) return true;
+  if (trustProxy === true) {
+    const rawProto = request.headers?.['x-forwarded-proto'];
+    const protoValue = Array.isArray(rawProto) ? rawProto[0] : rawProto;
+    if (typeof protoValue === 'string') {
+      const proto = protoValue.split(',')[0].trim().toLowerCase();
+      return proto === 'https';
+    }
+  }
+  return false;
+}
+
+export function requireHttpsForExternalHost(request, trustProxy = false) {
+  const hostname = normalizeHostHeader(request.headers?.host);
+  if (hostname && !isLoopbackHostname(hostname) && !isSecureRequest(request, trustProxy)) {
+    throw new AppError(403, 'https_required', 'Send partner records over HTTPS.');
+  }
+}

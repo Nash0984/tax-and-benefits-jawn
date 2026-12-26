@@ -15,8 +15,8 @@ const keys = generateKeyPairSync('ed25519');
 const publicKeyPem = keys.publicKey.export({ type: 'spki', format: 'pem' });
 const DAY = 24 * 60 * 60 * 1000;
 
-function hours(recordId, personId, month = '2026-05', amount = 80) {
-  const record = { schemaVersion: '1.0', recordId, partnerId: 'pantry-5', personId, recordType: 'hours', issuedAt: '2026-11-01T12:00:00Z', hours: { month, activity: 'volunteer', hours: amount } };
+function hours(recordId, personId, month = '2026-05', amount = 80, issuedAt = '2026-11-01T12:00:00Z') {
+  const record = { schemaVersion: '1.0', recordId, partnerId: 'pantry-5', personId, recordType: 'hours', issuedAt, hours: { month, activity: 'volunteer', hours: amount } };
   return { record, signature: sign(null, Buffer.from(canonicalJson(record), 'utf8'), keys.privateKey).toString('base64') };
 }
 
@@ -48,7 +48,7 @@ describe('rate limiter', () => {
 describe('consent expiry', () => {
   let app;
   let now = new Date('2026-11-06T15:00:00Z').getTime();
-  const send = (id, person) => app.call('/api/partner/records', { method: 'POST', body: hours(id, person) });
+  const send = (id, person) => app.call('/api/partner/records', { method: 'POST', body: hours(id, person, '2026-05', 80, new Date(now).toISOString()) });
   // The clock jumps months ahead in these tests, so staff sign in again for each call, as a real person would.
   const asStaff = async (path, options = {}) => app.call(path, { ...options, as: (await app.signIn('tester')).cookie });
   const consent = (body) => asStaff('/api/consents', { method: 'POST', body });

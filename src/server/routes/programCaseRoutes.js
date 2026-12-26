@@ -1,7 +1,8 @@
+import { requireHttpsForExternalHost } from '../httpHelpers.js';
 import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
 
 export function registerProgramCaseRoutes({ route: register, adminRoute, publicRoute, personRoute, cases, qcCorrections, agencyRuntime,
-  readJson, readBody, maximumDocumentBytes }) {
+  readJson, readBody, maximumDocumentBytes, trustProxy = false }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
   const event = `${item}/lifecycle-events/([a-f0-9-]{36})`;
@@ -128,7 +129,10 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
     staffCase(cases.requestInformation(match[1], await readJson(request), user), user, 201));
   route('POST', `${item}/information-requests/([a-f0-9-]{36}|retained-[a-f0-9-]{36})/response`, async (match, request, user) =>
     staffCase(cases.respondInformation(match[1], match[2], await readJson(request), user), user));
-  publicRoute('POST', '/api/partner/program-evidence', async (_match, request) => ({ status: 201, body: cases.submitPartnerEvidence(await readJson(request)) }));
+  publicRoute('POST', '/api/partner/program-evidence', async (_match, request) => {
+    requireHttpsForExternalHost(request, trustProxy);
+    return { status: 201, body: cases.submitPartnerEvidence(await readJson(request)) };
+  });
   route('POST', `${item}/evidence/([a-f0-9-]{36})/review`, async (match, request, user) =>
     staffCase(cases.reviewEvidence(match[1], match[2], await readJson(request), user), user));
   const applicant = '/api/person/program-cases';
