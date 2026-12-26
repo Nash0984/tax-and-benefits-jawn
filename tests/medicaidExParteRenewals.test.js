@@ -497,7 +497,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
     reviewedAt: `${effectiveOn}T10:00:00.000Z`,
     release,
   });
-  const engagement = 'The Medicaid package for AK does not check community engagement.';
+  const engagement = 'The community engagement requirement has not been checked for this AK renewal.';
   const ended = (date) => `A MAGI income rule for AK is no longer within its reviewed source period on ${date}.`;
   for (const [date, criteria] of [
     ['2026-12-31', []], ['2027-01-01', [engagement]], ['2028-01-01', [engagement, ended('2028-01-01')]],
@@ -506,6 +506,48 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
     assert.equal(result.reviewOutcome, criteria.length ? 'staff_review_required' : 'review_ready', date);
     assert.deepEqual(result.unsupportedCriteria, criteria, date);
   }
+
+  // Every income check that covers adults goes to staff from January 1, 2027, and none does the day before.
+  const childOrParentOnly = ['AL', 'FL', 'KS', 'MS', 'SC', 'TN', 'TX'];
+  const sentToStaff = new Set();
+  const stillReady = new Set();
+  for (const pkg of currentPackages.map((item) => catalog.get(item.id))) {
+    const jurisdiction = pkg.jurisdictionCode.toUpperCase();
+    if (jurisdiction === 'US') continue;
+    for (const date of ['2026-12-31', '2027-01-01']) {
+      const result = await evaluateMedicaidExParteRenewal({
+        caseRow: { program_code: pkg.programCode, jurisdiction_code: pkg.jurisdictionCode },
+        pkg,
+        reviewInput: validateExParteReviewInput({
+          effectiveOn: date, pathway: 'magi', unsupportedCriteria: [], otherBasesConsidered: true,
+          factProvenance: pkg.requiredFacts.filter((fact) => fact.role !== 'policy_parameter').map((fact) => ({
+            factName: fact.name,
+            value: fact.type === 'Bool' ? true : fact.type === 'Int' ? Math.max(fact.minimum ?? 1, 1000) : fact.defaultValue ?? 'verified',
+            sourceName: 'Current jurisdiction Medicaid case record', sourceScope: 'case_record',
+            observedOn: date, verificationStatus: 'verified', reliable: true,
+          })),
+        }),
+        actor: 'community-engagement-test', reviewedAt: `${date}T10:00:00.000Z`, release,
+      });
+      if (date === '2026-12-31' || childOrParentOnly.includes(jurisdiction)) {
+        assert.equal(result.reviewOutcome, 'review_ready', `${jurisdiction} ${date}`);
+        if (date === '2027-01-01') stillReady.add(jurisdiction);
+        continue;
+      }
+      assert.equal(result.reviewOutcome, 'staff_review_required', `${jurisdiction} ${date}`);
+      assert.equal(result.routingReason, 'unsupported_pathway_criteria');
+      assert.deepEqual(result.unsupportedCriteria,
+        [`The community engagement requirement has not been checked for this ${jurisdiction} renewal.`]);
+      assert.match(result.missingInformation[0].detail,
+        /“has demonstrated or is deemed to have demonstrated community engagement” \(42 CFR § 435\.557\(c\)\)/);
+      assert.equal(result.focusedRequestSuggestion, null, 'the resident is not asked to settle what the agency must check');
+      sentToStaff.add(jurisdiction);
+    }
+  }
+  assert.deepEqual([...stillReady].sort(), childOrParentOnly);
+  assert.deepEqual([...sentToStaff].sort(), ['AK', 'AR', 'AZ', 'CA', 'CO', 'CT', 'DC', 'DE', 'GA', 'HI', 'IA', 'ID', 'IL', 'IN',
+    'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV', 'NY', 'NYC', 'OH', 'OK', 'OR',
+    'PA', 'RI', 'SD', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV']);
 
   const exactNonMagiJurisdictions = ['AK', 'HI', 'ID', 'IL', 'MD', 'ME', 'MT', 'ND', 'NH', 'RI', 'SD', 'VT', 'WY'];
   for (const jurisdiction of exactNonMagiJurisdictions) {

@@ -41,6 +41,15 @@ The Lifeline and adult Medicaid tables were entered through December 31, 2026, b
 - **Never edit a saved row:** the platform database compares every row it holds with the repository at startup and stops if one changed. Give a changed row a new ID.
 - **Not carried:** the Child Tax Credit row covers tax year 2026 and ends with it.
 
+## Adult Medicaid renewals from January 1, 2027
+
+Community engagement is a condition of eligibility for coverage furnished on or after January 1, 2027 ([42 CFR § 435.559](https://www.ecfr.gov/current/title-42/section-435.559)). The agency must verify it at renewal (§ 435.557(c)). The app's Medicaid renewal checks look at income only, so a renewal effective from that date goes to staff with that reason. This covers both the agency's ex parte review and a renewal that a resident submits.
+
+- **Who it covers:** every Medicaid income check except seven that cover only children under 19 or parents and caretaker relatives: AL, SC, TN, FL, KS, MS and TX. A package added later goes to staff until its rule is added to that list.
+- **Exemptions:** CMS can exempt a jurisdiction for a time (§ 435.560). The app does not apply exemptions. Staff check for one.
+- **Resident messages:** the suggested request to the resident leaves this out, because the agency must check its own information first.
+- **When it ends:** when the app can check the requirement for the person and month.
+
 ## Record and publish program reference reviews
 
 - **Agency:** Open **Program policy versions → Publish this agency’s reviewed tables**. An agency administrator can publish directly or use **Manage agency policy publishers** to grant or revoke this permission for an existing staff member. A grant does not give access to other administrator functions. Agency publication is limited to applicable state and local tables in the signed-in agency's own store.
