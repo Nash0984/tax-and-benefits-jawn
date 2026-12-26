@@ -68,7 +68,13 @@ A figure that is right for some people and wrong for others can be put on hold i
 `src/rules/shared/holds.js` until the rules repository corrects it. A held figure
 returns `rule_on_hold` with the reason and a primary source, never a value, so
 staff decide. The hold matches the wrong value only, and its test fails once a
-new release corrects the figure, as the sign to remove the hold.
+new release corrects the figure, as the sign to remove the hold. A hold can also
+name one `place` that a wider rule answers wrongly for, such as Texas under a
+national rule. That rule still answers for every other jurisdiction.
+
+A version can carry `legal_status`: the day it was checked, and dated steps such as
+`proposed`, `final`, `challenged` or `stopped`. It describes the rule and never
+changes an answer.
 
 The program packages in `rules/portfolio/` are older copies of some of the same
 checks. When every version of the matching shared rule is retired,

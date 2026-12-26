@@ -1,0 +1,187 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-am-ce.ny",
+  "title": "New York: Medicaid answer for 2 immigration statuses",
+  "description": "New York answer in Medicaid for the statuses am, ce. Any other status takes the federal answer.",
+  "statement": "Amerasians and conditional entrants without a green card keep coverage in New York after losing federal Medicaid on October 1, 2026. Adults 21 to 64 move to the Essential Plan if they fit it, and the rest stay on Medicaid paid by New York. Answer: Yes, Medicaid paid by New York or the Essential Plan. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: am (Amerasian); ce (Conditional entrant, before 1980). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "53aa463d7213d7054b8b1e8294f3dc63d31131c563d2de1df76c3d3ba96897f5",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "State/federal charge code 78 (HR 1 FNP Adults (21+) Qualified Non-Citizens/ HR1FNPAD) will be used for Medicaid recipients who are not identified as Lawful Permanent Residents (LPRs), Cuban-Haitian entrants, or COFA migrants.",
+                "quote_sha256": "004f4141a7d689185e6b704f1d591e2b5a94a191294c475037a9dafc97164536",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Refugees and Amerasians will continue to be assigned ACI code",
+                "quote_sha256": "949e495bf530f41a05d1a6f5a6d63bcce82e342e00e95a5a7df7c659ef40bd57",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "53aa463d7213d7054b8b1e8294f3dc63d31131c563d2de1df76c3d3ba96897f5",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "State/federal charge code 78 (HR 1 FNP Adults (21+) Qualified Non-Citizens/ HR1FNPAD) will be used for Medicaid recipients who are not identified as Lawful Permanent Residents (LPRs), Cuban-Haitian entrants, or COFA migrants.",
+                "quote_sha256": "004f4141a7d689185e6b704f1d591e2b5a94a191294c475037a9dafc97164536",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "8 U.S.C. 1641(b)(6)",
+                "role": "explains",
+                "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim",
+                "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act as in effect prior to April 1, 1980,",
+                "quote_sha256": "679ca3d03bd4d0b735fa78233c57f246bc2d866fef7bea46fcdc8ab9c5fb6599",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+          "quote": "these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+          "quote_sha256": "53aa463d7213d7054b8b1e8294f3dc63d31131c563d2de1df76c3d3ba96897f5",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+          "quote": "State/federal charge code 78 (HR 1 FNP Adults (21+) Qualified Non-Citizens/ HR1FNPAD) will be used for Medicaid recipients who are not identified as Lawful Permanent Residents (LPRs), Cuban-Haitian entrants, or COFA migrants.",
+          "quote_sha256": "004f4141a7d689185e6b704f1d591e2b5a94a191294c475037a9dafc97164536",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+          "quote": "Refugees and Amerasians will continue to be assigned ACI code",
+          "quote_sha256": "949e495bf530f41a05d1a6f5a6d63bcce82e342e00e95a5a7df7c659ef40bd57",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(6)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim",
+          "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act as in effect prior to April 1, 1980,",
+          "quote_sha256": "679ca3d03bd4d0b735fa78233c57f246bc2d866fef7bea46fcdc8ab9c5fb6599",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule covered fewer immigration statuses than the source it quotes, found in the check of December 26, 2026."
+      },
+      "notes": "The notice speaks of every qualified noncitizen who loses federal funding. It names Amerasians. It does not name conditional entrants, who are qualified under federal law.",
+      "title": "New York: Medicaid answer for 2 immigration statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Amerasian in New York: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980 in New York: Yes",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/medicaid/immigration-mcd-status-answer-am-ce-ny.json"
+    }
+  ]
+}
