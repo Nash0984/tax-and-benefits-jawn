@@ -185,7 +185,7 @@ export function createProgramEmergencyOrders({ db, agencyId, store, catalog, acc
   // An administrator can move dates only in programs assigned to them.
   function requireFamilies(families, user) {
     const allowed = new Set((access?.currentCodes() ?? []).map((code) => code.toUpperCase()));
-    if (!access || user?.isPlatformOwner === true) return;
+    if (user?.isPlatformOwner === true) return;
     const used = db.prepare('SELECT DISTINCT program_code FROM program_cases WHERE agency_id=?').all(agencyId)
       .map(({ program_code: code }) => code.toUpperCase()).filter((code) => families.includes(emergencyOrderFamily(code)));
     const known = new Set([...allowed].map(emergencyOrderFamily));
