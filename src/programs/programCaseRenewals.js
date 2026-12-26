@@ -18,8 +18,7 @@ import {
   listMedicaidNonMagiRenewalGroups,
   validateExParteReviewInput,
 } from './medicaidExParteRenewal.js';
-import { communityEngagementGap } from './communityEngagementNotice.js';
-import { courtOrderGaps, legalStatusDays } from './ruleLegalStatus.js';
+import { staffReviewReasons } from './staffReviewReasons.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
 import { buildRenewalReport } from './programRenewalReporting.js';
 import { caseInputMarks } from '../rules/programReferencePolicy.js';
@@ -65,7 +64,7 @@ function applicantExParte(exParte) {
 // What staff were told to check or know with a result stays out of what the applicant can read.
 function applicantResult(result) {
   if (!result) return result;
-  const { staffNotes, staffReviewReasons, ...visible } = result;
+  const { staffNotes, staffReviewReasons: reasons, ...visible } = result;
   return visible;
 }
 
@@ -508,15 +507,11 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         || !pkg.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');
       }
-      const engagementGap = row.event_type === 'renewal'
-        ? communityEngagementGap(pkg, caseRow.jurisdiction_code, row.effective_on, 'renewal') : null;
-      const staffReviewReasons = [engagementGap,
-        ...courtOrderGaps(pkg, legalStatusDays(row.effective_on ?? caseRow.policy_date, clock()))].filter(Boolean);
       const result = { compilerVersion: 'portfolio-smtlib-v1', solver: solved,
         ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
           met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
         completeEligibilityDetermination: false, staffDeterminationRequired: true,
-        ...(staffReviewReasons.length ? { staffReviewReasons } : {}),
+        ...staffReviewReasons(pkg, caseRow.jurisdiction_code, row.effective_on, row.event_type, clock()),
         explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
       const current = findEvent(caseId, eventId);
       assertEventVersion(current, row.version);

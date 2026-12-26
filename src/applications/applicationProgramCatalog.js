@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { familyForSourceProgram, listProgramFamilies } from '../programs/programFamilies.js';
+import { packageDateIssue } from '../rules/packagePeriod.js';
 
 const sourceConfiguration = JSON.parse(readFileSync(
   new URL('../../config/benefit-application-sources.json', import.meta.url), 'utf8',
@@ -29,7 +30,10 @@ export function applicationProgramCatalog({
   const availablePrograms = [];
   const unavailablePrograms = [];
   if (snapInterviewPolicy && !groups.has('SNAP')) groups.set('SNAP', { familyId: 'SNAP', sources: [] });
-  for (const { familyId, sources } of groups.values()) {
+  for (const { familyId, sources: every } of groups.values()) {
+    // A program whose limit changes has a package for each period. Offer the one in force on the filing date.
+    const inForce = every.filter((source) => !packageDateIssue(source, policyDate));
+    const sources = inForce.length ? inForce : every;
     const name = familyNames.get(familyId) ?? sources[0]?.programCode ?? familyId;
     if (familyId === 'SNAP' && snapInterviewPolicy) {
       const option = snapInterviewPolicy.forDate(policyDate);
@@ -50,8 +54,7 @@ export function applicationProgramCatalog({
     const issue = configured.length > 1 ? 'Multiple application source bindings need reconciliation.'
       : !selected ? 'The program has multiple source candidates or a missing binding; agency policy configuration must select its filing source.'
       : selected.scopeIssue ?? selected.executionIssue
-        ?? (selected.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > policyDate)
-          ? 'The selected source is not effective on the filing date.' : null);
+        ?? (packageDateIssue(selected, policyDate) ? 'The selected source is not effective on the filing date.' : null);
     if (issue) {
       unavailablePrograms.push({
         name, programCode: familyId, jurisdictionCode: stateCode, reason: issue,
