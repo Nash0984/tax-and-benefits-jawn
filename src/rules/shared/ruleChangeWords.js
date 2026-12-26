@@ -95,6 +95,7 @@ export function plainRuleTitle(title, jurisdiction) {
   text = text.replace(CODE_WORD, (code) => (/^(?:[a-z]\.){2,}|\.(?:gov|org|com)|^U\.S/i.test(code) ? code : wordsOf(code)));
   text = text.replace(/\b(gte|lte)\b/g, (word) => WORDS.get(word)).replace(/\bhas (?=broad-based)/, '')
     .replace(/\s+([,.;:)])/g, '$1').replace(/\s{2,}/g, ' ').trim().replace(/[:,;]$/, '');
+  text = text.replace(/\b(?:ssi|snap|tanf|wic|eitc|liheap|ccdf|abawd|magi|chip)\b/g, (word) => WORDS.get(word));
   return capital(text.replace(/^Tax (?=Child Tax Credit|EITC)/i, ''));
 }
 
